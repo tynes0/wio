@@ -265,14 +265,20 @@ namespace wio::codegen
 
     std::string NativeDependencySnapshot::probe(const std::string& argument)
     {
+        // Only share successful queries inside this observation. The separate
+        // post-build snapshot must query the current toolchain independently.
+        if (const auto found = probeResults_.find(argument); found != probeResults_.end())
+            return found->second;
         const auto result = runner_({common::filesystem::toUtf8(config_.compiler), argument});
         if (result.exitCode != 0 || result.output.size() > DependencyLimit)
         {
             reason("toolchain-probe-failed: " + argument);
             return {};
         }
-        probes_[argument] = runtime::std_hash::Sha256(trim(result.output));
-        return trim(result.output);
+        const auto value = trim(result.output);
+        probes_[argument] = runtime::std_hash::Sha256(value);
+        probeResults_[argument] = value;
+        return value;
     }
 
     bool NativeDependencySnapshot::preprocessingArguments(std::vector<std::string>& result)
@@ -564,11 +570,37 @@ namespace wio::codegen
 
     void NativeDependencySnapshot::captureAfterBuild(const std::filesystem::path& artifact, bool reused)
     {
+        finishAfterBuild(artifact, reused, nullptr);
+    }
+
+    void NativeDependencySnapshot::captureAfterBuild(const std::filesystem::path& artifact, bool reused,
+                                                     const NativeDependencySnapshot& revalidated)
+    {
+        finishAfterBuild(artifact, reused, &revalidated == this ? nullptr : &revalidated);
+    }
+
+    void NativeDependencySnapshot::finishAfterBuild(const std::filesystem::path& artifact, bool reused,
+                                                    const NativeDependencySnapshot* revalidated)
+    {
         common::profiling::Scope captureScope("Native.CaptureAfter");
         // Validate files observed before the compiler/linker ran. This detects
         // ordinary concurrent changes, not arbitrary A->B->A filesystem races.
         for (const auto& [key, input] : inputs_)
         {
+            if (revalidated)
+            {
+                const auto found = revalidated->inputs_.find(key);
+                if (found != revalidated->inputs_.end())
+                {
+                    const auto& current = found->second;
+                    if (current.sha256 != input.sha256 || current.resolvedPath != input.resolvedPath)
+                    {
+                        knownInputsStable_ = false;
+                        reason("input-changed-during-build: " + key);
+                    }
+                    continue;
+                }
+            }
             std::string bytes;
             const auto path = common::filesystem::fromUtf8(key);
             if (!readBounded(path, bytes, FileLimit) || resolvedText(path) != input.resolvedPath ||

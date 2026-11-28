@@ -3945,12 +3945,6 @@ namespace wio
                     }
                     if (dependencies)
                     {
-                        dependencies->captureAfterBuild(nativeArtifact, cacheHit);
-                        if (overwritesDependencyInput(*dependencies))
-                        {
-                            WIO_LOG_FATAL("Native reports/cache must not overwrite linker inputs.");
-                            return EXIT_FAILURE;
-                        }
                         if (adapterCache && !adapterKey.empty())
                         {
                             codegen::NativeDependencySnapshot current(dependencyConfig, runNativeProbe);
@@ -3962,16 +3956,24 @@ namespace wio
                                               "build inputs.");
                                 return EXIT_FAILURE;
                             }
-                            if (!cacheHit && dependencies->cacheKey() == adapterKey)
+                            dependencies->captureAfterBuild(nativeArtifact, cacheHit, current);
+                        }
+                        else
+                            dependencies->captureAfterBuild(nativeArtifact, cacheHit);
+                        if (overwritesDependencyInput(*dependencies))
+                        {
+                            WIO_LOG_FATAL("Native reports/cache must not overwrite linker inputs.");
+                            return EXIT_FAILURE;
+                        }
+                        if (adapterCache && !adapterKey.empty() && !cacheHit && dependencies->cacheKey() == adapterKey)
+                        {
+                            try
                             {
-                                try
-                                {
-                                    adapterCache->store(adapterKey, nativeArtifact);
-                                }
-                                catch (const std::exception& error)
-                                {
-                                    WIO_LOG_WARN("Native adapter cache was not updated: {}", error.what());
-                                }
+                                adapterCache->store(adapterKey, nativeArtifact);
+                            }
+                            catch (const std::exception& error)
+                            {
+                                WIO_LOG_WARN("Native adapter cache was not updated: {}", error.what());
                             }
                         }
                         dependencies->setCacheStatus(!adapterCache ? cacheDirectory.empty() ? "disabled" : "unavailable"
