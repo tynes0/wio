@@ -24,6 +24,9 @@ native/VM/backend/SDK contracts, source rejection paths, performance audit, and
 GitHub issue/PR/release metadata. There were no open GitHub issues or PRs in
 `tynes0/wio` at the snapshot. That does **not** mean there are no known bugs.
 
+The 2026-11-29 packaging followup adds KI-016, observed while preparing
+0.20.6. It does not refresh the older entries or claim a new complete audit.
+
 ## How to read this register
 
 - **Defect**: an observed failure or a documented implementation/performance
@@ -435,6 +438,33 @@ pre-existing VM limitation: a dedicated branch runs in native C++ and is
 required to reject with WVM1225 in the VM, not counted as positive parity.
 Final acceptance
 still requires fresh execution evidence; a code edit alone is not qualification.
+
+### KI-016 — Deep Windows package staging cleanup stall (open)
+
+**Priority/scope:** P2 defect, observed during 0.20.6 packaging on Windows in a
+deeply nested release worktree. `wio package --clean` stopped making progress
+while removing the previous generated MinGW toolchain copy: the remaining file
+count stayed at 3,283 while the packaging process continued consuming CPU.
+The exact root cause is not fully isolated; this does not establish that all
+long-path filesystem operations fail.
+
+Stopping only that owned packaging process and deleting its verified,
+disposable version folder through Windows filesystem tools completed promptly;
+packaging then resumed normally. The compiler/runtime inputs, original
+toolchain, other releases and ZIP were preserved. Native/cache, VM and SDK
+package smoke tests are separate and passed.
+
+**Workaround:** choose a new empty package output directory so no old staging
+tree needs cleaning, or stop the affected package command and clean only its
+confirmed generated version folder with native Windows filesystem tools before
+retrying. Never recursively delete a repository, dependency source, workspace
+root or an unverified computed target.
+
+**Closure gate:** reproduce a deeply nested toolchain staging tree in a Windows
+cleanup regression; qualify bounded completion and correct error reporting,
+including long paths, while preserving files outside the selected owned output.
+No compiler/runtime implementation change is included in this documentation
+followup.
 
 ## 2. Native, VM, ownership and SDK limitations
 
