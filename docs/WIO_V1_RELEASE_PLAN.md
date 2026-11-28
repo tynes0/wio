@@ -199,6 +199,10 @@ backend functionality.
 
 #### Native VM warm build followup
 
+Implementation and local latency findings are tracked in
+[Wio VM warm build status](WIO_VM_WARM_BUILD_STATUS.md). Warm native cache hits
+still taking seconds do not close this acceptance gate.
+
 Open user report recorded on **2026-11-28**, prioritized for `0.20.6` planning:
 a project using native headers/libraries still appears to generate and compile
 C++ after changes confined to Wio code. Reproduce with the exact installed

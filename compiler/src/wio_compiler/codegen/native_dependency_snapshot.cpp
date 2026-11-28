@@ -4,8 +4,10 @@
 #include "std_hash.h"
 #include "std_serialization.h"
 #include "wio/common/filesystem/filesystem.h"
+#include "wio/common/profiling.h"
 
 #include <algorithm>
+#include <cerrno>
 #include <cctype>
 #include <cstdlib>
 #include <fstream>
@@ -19,6 +21,8 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#else
+#include <sys/stat.h>
 #endif
 
 namespace wio::codegen
@@ -86,6 +90,71 @@ namespace wio::codegen
 #endif
             return a == b;
         }
+
+        struct FileIdentity final
+        {
+            std::uint64_t volume = 0;
+            std::uint64_t file = 0;
+            bool valid = false;
+            bool missing = false;
+        };
+
+        FileIdentity fileIdentity(const std::filesystem::path& path)
+        {
+#ifdef _WIN32
+            // Follow reparse points, just like filesystem::equivalent. Query
+            // current identities, not identities saved by an earlier build.
+            const auto handle =
+                CreateFileW(path.c_str(), FILE_READ_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                            nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+            if (handle == INVALID_HANDLE_VALUE)
+            {
+                const auto error = GetLastError();
+                return {0, 0, false, error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND};
+            }
+            BY_HANDLE_FILE_INFORMATION info{};
+            const bool success = GetFileInformationByHandle(handle, &info) != 0;
+            CloseHandle(handle);
+            const auto file = (static_cast<std::uint64_t>(info.nFileIndexHigh) << 32) | info.nFileIndexLow;
+            return {info.dwVolumeSerialNumber, file, success && file != 0, false};
+#else
+            struct stat info{};
+            if (::stat(path.c_str(), &info) != 0)
+                return {0, 0, false, errno == ENOENT || errno == ENOTDIR};
+            return {static_cast<std::uint64_t>(info.st_dev), static_cast<std::uint64_t>(info.st_ino), info.st_ino != 0,
+                    false};
+#endif
+        }
+
+        struct ProtectedPath final
+        {
+            std::filesystem::path path;
+            std::string resolved;
+            FileIdentity identity;
+
+            explicit ProtectedPath(const std::filesystem::path& value)
+                : path(value), resolved(resolvedText(value)), identity(fileIdentity(value))
+            {
+#ifdef _WIN32
+                std::ranges::transform(resolved, resolved.begin(),
+                                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+#endif
+            }
+
+            bool aliases(const ProtectedPath& other) const
+            {
+                if (resolved == other.resolved)
+                    return true;
+                if (identity.valid && other.identity.valid)
+                    return identity.volume == other.identity.volume && identity.file == other.identity.file;
+                if (identity.missing || other.identity.missing)
+                    return false;
+                // Unsupported file identities or access errors must not weaken
+                // the original equivalence check on unusual filesystems.
+                std::error_code error;
+                return std::filesystem::equivalent(path, other.path, error) && !error;
+            }
+        };
 
         std::string trim(std::string value)
         {
@@ -331,6 +400,7 @@ namespace wio::codegen
 
     void NativeDependencySnapshot::captureBeforeBuild()
     {
+        common::profiling::Scope captureScope("Native.CaptureBefore");
         addInput(config_.compiler, "compiler");
         addInput(config_.generator, "wio-generator");
         addInput(config_.generatedSource, "generated-source");
@@ -494,6 +564,7 @@ namespace wio::codegen
 
     void NativeDependencySnapshot::captureAfterBuild(const std::filesystem::path& artifact, bool reused)
     {
+        common::profiling::Scope captureScope("Native.CaptureAfter");
         // Validate files observed before the compiler/linker ran. This detects
         // ordinary concurrent changes, not arbitrary A->B->A filesystem races.
         for (const auto& [key, input] : inputs_)
@@ -572,6 +643,11 @@ namespace wio::codegen
     void NativeDependencySnapshot::setCacheStatus(std::string status)
     {
         cacheStatus_ = std::move(status);
+    }
+
+    void NativeDependencySnapshot::setBuildWork(NativeBuildWork work)
+    {
+        buildWork_ = std::move(work);
     }
 
     std::string NativeDependencySnapshot::cacheKey() const
@@ -721,16 +797,37 @@ namespace wio::codegen
             {
                 const auto file = directory / common::filesystem::fromUtf8(candidate);
                 std::error_code error;
-                if (std::filesystem::is_regular_file(file, error))
+                const auto status = std::filesystem::symlink_status(file, error);
+                if (error && error != std::errc::no_such_file_or_directory && error != std::errc::not_a_directory)
                 {
+                    reason("link-library-candidate-unreadable: " + pathText(file));
+                    continue;
+                }
+                if (searchState_.size() >= InputLimit)
+                {
+                    reason("link-library-candidate-limit");
+                    return;
+                }
+                auto& state = searchState_["library-candidate:" + pathText(file)];
+                if (!std::filesystem::exists(status))
+                    state = "missing";
+                else if (std::filesystem::is_regular_file(file, error))
+                {
+                    state = resolvedText(file);
                     addInput(file, "link-library-candidate");
                     captureLinkScript(file);
+                }
+                else
+                {
+                    state = "non-regular";
+                    reason("link-library-candidate-unclassified: " + pathText(file));
                 }
             }
     }
 
     void NativeDependencySnapshot::captureLinkContext()
     {
+        common::profiling::Scope captureScope("Native.LinkContext");
         for (const auto& arg : config_.compileArguments)
             if (arg.starts_with("-std=") && arg != "-std=c++20" && arg != "-std=gnu++20")
                 reason("cache-language-mode-unclassified: " + arg);
@@ -923,26 +1020,11 @@ namespace wio::codegen
                 reason("link-search-directory-unreadable: " + pathText(directory));
                 continue;
             }
-            std::vector<std::string> names;
-            if (std::filesystem::is_directory(status))
-            {
-                for (std::filesystem::directory_iterator iterator(directory, error), end; !error && iterator != end;
-                     iterator.increment(error))
-                {
-                    names.push_back(common::filesystem::toUtf8(iterator->path().filename()));
-                    if (names.size() > InputLimit)
-                    {
-                        reason("link-search-directory-limit");
-                        break;
-                    }
-                }
-                if (error)
-                    reason("link-search-directory-unreadable: " + pathText(directory));
-            }
-            std::ranges::sort(names);
+            // Track qualified library candidates below, not every directory
+            // entry. Our private workspaces and unrelated build outputs must
+            // not invalidate -L searches, while a higher-priority library must.
             searchState_[pathText(directory)] = runtime::std_hash::Sha256(
-                resolvedText(directory) + (std::filesystem::is_directory(status) ? "directory:" : "missing:") +
-                jsonArray(names));
+                resolvedText(directory) + (std::filesystem::is_directory(status) ? "directory" : "missing"));
         }
         for (const auto& library : libraries)
             captureLibraryCandidates(library);
@@ -1031,20 +1113,43 @@ namespace wio::codegen
 
     bool NativeDependencySnapshot::containsInput(const std::filesystem::path& path) const
     {
-        if (samePath(path, config_.generatedSource) || samePath(path, config_.generator) ||
-            samePath(path, config_.compiler))
+        return containsAnyInput(std::span(&path, 1));
+    }
+
+    bool NativeDependencySnapshot::containsAnyInput(std::span<const std::filesystem::path> paths) const
+    {
+        common::profiling::Scope guardScope("Native.InputProtection");
+        if (paths.empty())
+            return false;
+        std::vector<ProtectedPath> destinations;
+        destinations.reserve(paths.size());
+        for (const auto& path : paths)
+            destinations.emplace_back(path);
+
+        // One current observation per distinct input for the entire batch.
+        // A header can occur in inputs_, observedPaths_ and config_.sources;
+        // repeatedly canonicalizing every pair makes a warm build I/O-bound.
+        std::set<std::string> visited;
+        const auto contains = [&](const std::filesystem::path& path)
+        {
+            if (path.empty() || !visited.insert(pathText(path)).second)
+                return false;
+            const ProtectedPath input(path);
+            return std::ranges::any_of(destinations, [&](const auto& target) { return input.aliases(target); });
+        };
+        if (contains(config_.generatedSource) || contains(config_.generator) || contains(config_.compiler))
             return true;
         for (const auto& [key, input] : inputs_)
-            if (samePath(path, common::filesystem::fromUtf8(key)))
+            if (contains(common::filesystem::fromUtf8(key)))
                 return true;
         for (const auto& input : observedPaths_)
-            if (samePath(path, input))
+            if (contains(input))
                 return true;
         for (const auto& source : config_.sources)
-            if (samePath(path, source))
+            if (contains(source))
                 return true;
         for (const auto& input : config_.explicitInputs)
-            if (samePath(path, input))
+            if (contains(input))
                 return true;
         return false;
     }
@@ -1061,6 +1166,13 @@ namespace wio::codegen
         out += captureFinished_ && reasons_.empty() ? "true" : "false";
         out += ",\n  \"knownInputsStable\": " + std::string(knownInputsStable_ ? "true" : "false");
         out += ",\n  \"cacheStatus\": " + JsonQuote(cacheStatus_);
+        out += ",\n  \"buildWork\": {\"sourceCacheStatus\": " + JsonQuote(buildWork_.sourceCacheStatus) +
+               ", \"cppGenerationInvocations\": " + std::to_string(buildWork_.cppGenerationInvocations) +
+               ", \"preprocessingInvocations\": " + std::to_string(buildWork_.preprocessingInvocations) +
+               ", \"toolchainQueryInvocations\": " + std::to_string(buildWork_.toolchainQueryInvocations) +
+               ", \"objectCompilationInvocations\": " + std::to_string(buildWork_.objectCompilationInvocations) +
+               ", \"linkInvocations\": " + std::to_string(buildWork_.linkInvocations) +
+               ", \"compileLinkInvocations\": " + std::to_string(buildWork_.compileLinkInvocations) + '}';
         out += ",\n  \"cacheKey\": " + JsonQuote(cacheKey());
         out += ",\n  \"requirementsSha256\": " + JsonQuote(config_.requirementsSha256);
         out += ",\n  \"artifactSha256\": " + JsonQuote(artifactSha256_);

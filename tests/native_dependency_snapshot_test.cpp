@@ -106,6 +106,26 @@ int main()
         Snapshot changed(config, runner);
         changed.captureBeforeBuild();
         require(changed.containsInput(header), "protect observed header destinations");
+        const auto unrelated = fixtures.file("unrelated");
+        write(unrelated, "not an input");
+        const std::vector<std::filesystem::path> unrelatedTargets{unrelated, fixtures.file("missing-output")};
+        require(!changed.containsAnyInput(unrelatedTargets), "batch ignores unrelated and missing destinations");
+        const auto hardLink = fixtures.file("header-hard-link");
+        std::filesystem::create_hard_link(header, hardLink);
+        const std::vector<std::filesystem::path> aliasedTargets{unrelated, hardLink};
+        require(changed.containsAnyInput(aliasedTargets), "batch protects a hard-link alias in any position");
+        require(changed.containsInput(hardLink), "single-file guard protects hard-link aliases");
+        // Observe identities anew on each guard: a formerly unrelated output
+        // can become a hard link after dependency capture.
+        std::filesystem::remove(unrelated);
+        std::filesystem::create_hard_link(header, unrelated);
+        require(changed.containsAnyInput(unrelatedTargets), "do not cache stale file identities across guards");
+        const auto symbolicLink = fixtures.file("header-symbolic-link");
+        std::error_code linkError;
+        std::filesystem::create_symlink(header, symbolicLink, linkError);
+        if (!linkError)
+            require(changed.containsInput(symbolicLink), "follow symbolic-link aliases when supported");
+        require(!changed.containsAnyInput({}), "empty output batch is safe");
         write(header, "after");
         changed.captureAfterBuild(artifact);
         const auto json = changed.toJson();

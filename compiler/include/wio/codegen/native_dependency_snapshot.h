@@ -3,9 +3,11 @@
 #include "wio/common/filesystem/backend_workspace.h"
 
 #include <filesystem>
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <set>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -34,6 +36,17 @@ namespace wio::codegen
         std::string target;
     };
 
+    struct NativeBuildWork final
+    {
+        std::string sourceCacheStatus = "disabled";
+        std::uint64_t cppGenerationInvocations = 0;
+        std::uint64_t preprocessingInvocations = 0;
+        std::uint64_t toolchainQueryInvocations = 0;
+        std::uint64_t objectCompilationInvocations = 0;
+        std::uint64_t linkInvocations = 0;
+        std::uint64_t compileLinkInvocations = 0;
+    };
+
     // Fresh dependency validity record. JSON alone never authorizes reuse: the
     // cache layer also requires a nonempty key, artifact verification, post-build
     // context revalidation, and request-private cohort publication.
@@ -48,7 +61,9 @@ namespace wio::codegen
         void captureAfterBuild(const std::filesystem::path& artifact, bool reused = false);
         [[nodiscard]] std::string cacheKey() const;
         void setCacheStatus(std::string status);
+        void setBuildWork(NativeBuildWork work);
         [[nodiscard]] bool containsInput(const std::filesystem::path& path) const;
+        [[nodiscard]] bool containsAnyInput(std::span<const std::filesystem::path> paths) const;
         [[nodiscard]] std::string toJson() const;
 
         [[nodiscard]] static bool parseMakeDependencies(std::string_view text, std::vector<std::string>& paths);
@@ -88,6 +103,7 @@ namespace wio::codegen
         bool captureFinished_ = false;
         bool optionsUnderstood_ = false;
         std::string cacheStatus_ = "disabled";
+        NativeBuildWork buildWork_;
 
         void reason(std::string message);
         void addInput(const std::filesystem::path& path, std::string_view role);

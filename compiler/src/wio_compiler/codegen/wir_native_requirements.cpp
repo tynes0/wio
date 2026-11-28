@@ -357,6 +357,41 @@ namespace wio::codegen
         for (const auto& key : payloadIdentity)
             append(identity, key);
         result.sha256 = runtime::std_hash::Sha256(identity);
+        std::string sourceIdentity = "wio-native-cpp-source-v1\n";
+        append(sourceIdentity, result.sha256);
+        append(sourceIdentity, source.name);
+        append(sourceIdentity, source.contract.logicalName);
+        append(sourceIdentity, source.contract.stableKey);
+        append(sourceIdentity, std::to_string(source.contract.stableId));
+        // Canonical ABI identities sort globals. C++ static initialization order
+        // is observable, so a source cache must retain the original native order.
+        for (const auto& global : plan.module.globals)
+            append(sourceIdentity, global.name);
+        // These are the only source locations emitted as #line directives by
+        // the C++ backend. Keep native diagnostics current without depending on
+        // unrelated Wio-only declaration IDs or locations.
+        std::map<std::string, std::string> locations;
+        for (const auto& function : plan.module.functions)
+        {
+            std::string value;
+            const auto location = [&](const wir::SourceSpan& span)
+            {
+                append(value, span.hasSourceContext() ? span.begin.file : std::string{});
+                append(value, span.hasSourceContext() ? std::to_string(span.begin.line) : "0");
+            };
+            if (function.isExternal && function.nativeBinding)
+                location(function.source);
+            for (const auto& block : function.blocks)
+                for (const auto& instruction : block.instructions)
+                    location(instruction.source);
+            locations.emplace(functionKey(plan.module, function), std::move(value));
+        }
+        for (const auto& [key, value] : locations)
+        {
+            append(sourceIdentity, key);
+            append(sourceIdentity, value);
+        }
+        result.cppSourceSha256 = runtime::std_hash::Sha256(sourceIdentity);
         for (const auto& function : plan.module.functions)
         {
             if (function.nativeBinding && function.genericParameters.empty())
@@ -383,7 +418,7 @@ namespace wio::codegen
         using runtime::std_serialization::JsonQuote;
         std::string output = "{\n  \"schemaVersion\": 1,\n  \"kind\": \"wio-native-requirements\",\n"
                              "  \"algorithm\": \"sha256\",\n  \"sha256\": " +
-                             JsonQuote(sha256) +
+                             JsonQuote(sha256) + ",\n  \"cppSourceSha256\": " + JsonQuote(cppSourceSha256) +
                              ",\n  \"cacheReuseEnabled\": false,\n  \"dependencyClosureIncluded\": false,\n"
                              "  \"abiDescriptorVersion\": " +
                              std::to_string(wir::ModuleAbiDescriptorVersion);

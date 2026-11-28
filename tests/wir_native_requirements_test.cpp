@@ -8,6 +8,7 @@
 #include "wio/wir/typed_ir_builder.h"
 
 #include <iostream>
+#include <algorithm>
 #include <stdexcept>
 
 namespace
@@ -48,6 +49,20 @@ int main()
         const auto baseline = WirNativeRequirements::build(source);
         require(baseline.sha256.size() == 64 && baseline.nativeBindings.size() == 1, "missing native fingerprint");
         require(WirNativeRequirements::build(source).sha256 == baseline.sha256, "nondeterministic fingerprint");
+        require(baseline.cppSourceSha256.size() == 64 &&
+                    WirNativeRequirements::build(source).cppSourceSha256 == baseline.cppSourceSha256,
+                "nondeterministic C++ source context");
+        auto relocated = source;
+        for (auto& function : relocated.functions)
+            if (function.nativeBinding)
+                ++function.source.begin.line;
+        require(WirNativeRequirements::build(relocated).sha256 == baseline.sha256 &&
+                    WirNativeRequirements::build(relocated).cppSourceSha256 != baseline.cppSourceSha256,
+                "native diagnostics move without changing the native ABI identity");
+        auto moduleName = source;
+        moduleName.name += "_other";
+        require(WirNativeRequirements::build(moduleName).cppSourceSha256 != baseline.cppSourceSha256,
+                "source context includes the concrete module identity");
         const auto changed = build("fn Unrelated() -> string { return \"ignored\"; }\n" + declaration +
                                        "component VmOnly { public value: string; }\nfn Entry() -> i32 { let x = "
                                        "VmOnly(); return Native(9) + 2; }",
@@ -101,6 +116,18 @@ int main()
         require(WirNativeRequirements::build(embedded("3")).sha256 !=
                     WirNativeRequirements::build(embedded("7")).sha256,
                 "C++-retained field initialization body change was lost");
+        auto globals = build(declaration +
+                             "mut nativeStart: i32 = Native(1);\nmut nativeEnd: i32 = Native(2);\n"
+                             "component Pair { public left: i32 = nativeStart; public right: i32 = nativeEnd; }\n"
+                             "[Native, CppName(Read)] fn Read(value: Pair) -> i32;\nfn Entry() -> i32 { return 0; }");
+        require(wio::codegen::WirNativeBridgePlan::build(globals).module.globals.size() == 2,
+                "global-order fixture must retain its native globals");
+        const auto orderedGlobals = WirNativeRequirements::build(globals);
+        std::ranges::reverse(globals.globals);
+        const auto reorderedGlobals = WirNativeRequirements::build(globals);
+        require(orderedGlobals.sha256 == reorderedGlobals.sha256 &&
+                    orderedGlobals.cppSourceSha256 != reorderedGlobals.cppSourceSha256,
+                "C++ source reuse must preserve native static initialization order");
         std::cout << "Native requirements cover ABI/layout/generics/Any and retained C++ bodies, not VM-only bodies\n";
         return 0;
     }

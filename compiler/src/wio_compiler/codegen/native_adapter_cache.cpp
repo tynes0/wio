@@ -173,33 +173,72 @@ namespace wio::codegen
 
     bool NativeAdapterCache::restore(const std::string& key, const std::filesystem::path& destination) const
     {
-        const NativeBuildLock lock(directory_);
-        if (!digest(key))
-            return false;
-        std::string entry;
-        if (!read(directory_ / "entry-v1", entry, 256) || entry.size() != 3 + 64 + 1 + 64 + 1 ||
-            entry.substr(0, 3) != "v1\n" || entry.substr(3, 64) != key || entry[67] != '\n' || entry.back() != '\n')
-            return false;
-        const auto expected = entry.substr(68, 64);
         std::string bytes;
-        if (!digest(expected) || !read(directory_ / "producer-v1", bytes, BlobLimit) ||
-            runtime::std_hash::Sha256(bytes) != expected)
+        if (!restoreBytes(key, bytes, false))
             return false;
         std::ofstream output(destination, std::ios::binary);
         output.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
         output.close();
         std::string copied;
-        return output && read(destination, copied, BlobLimit) && runtime::std_hash::Sha256(copied) == expected;
+        return output && read(destination, copied, BlobLimit) &&
+               runtime::std_hash::Sha256(copied) == runtime::std_hash::Sha256(bytes);
+    }
+
+    bool NativeAdapterCache::restoreSource(const std::string& key, std::string& cpp) const
+    {
+        return restoreBytes(key, cpp, true);
+    }
+
+    std::string NativeAdapterCache::sourceKey(std::string_view emissionIdentity, const std::filesystem::path& generator,
+                                              std::string_view configuration)
+    {
+        std::string generatorBytes;
+        if (!digest(emissionIdentity) || !read(generator, generatorBytes, BlobLimit))
+            return {};
+        std::string identity = "wio-native-source-context-v1\n";
+        identity += std::string(emissionIdentity) + '\n' + runtime::std_hash::Sha256(generatorBytes) + '\n';
+        identity += std::to_string(configuration.size()) + ':';
+        identity += configuration;
+        return runtime::std_hash::Sha256(identity);
+    }
+
+    bool NativeAdapterCache::restoreBytes(const std::string& key, std::string& bytes, bool source) const
+    {
+        const NativeBuildLock lock(directory_);
+        if (!digest(key))
+            return false;
+        std::string entry;
+        if (!read(directory_ / (source ? "source-entry-v1" : "entry-v1"), entry, 256) ||
+            entry.size() != 3 + 64 + 1 + 64 + 1 || entry.substr(0, 3) != "v1\n" || entry.substr(3, 64) != key ||
+            entry[67] != '\n' || entry.back() != '\n')
+            return false;
+        const auto expected = entry.substr(68, 64);
+        std::string content;
+        if (!digest(expected) || !read(directory_ / (source ? "source-v1" : "producer-v1"), content, BlobLimit) ||
+            runtime::std_hash::Sha256(content) != expected)
+            return false;
+        bytes = std::move(content);
+        return true;
     }
 
     void NativeAdapterCache::store(const std::string& key, const std::filesystem::path& artifact) const
     {
-        const NativeBuildLock lock(directory_);
-        if (!digest(key))
-            throw std::runtime_error("Native adapter cache key is invalid");
         std::string bytes;
         if (!read(artifact, bytes, BlobLimit))
             throw std::runtime_error("Native adapter cache artifact could not be read");
+        storeBytes(key, bytes, false);
+    }
+
+    void NativeAdapterCache::storeSource(const std::string& key, const std::string& cpp) const
+    {
+        storeBytes(key, cpp, true);
+    }
+
+    void NativeAdapterCache::storeBytes(const std::string& key, const std::string& bytes, bool source) const
+    {
+        const NativeBuildLock lock(directory_);
+        if (!digest(key) || bytes.size() > BlobLimit)
+            throw std::runtime_error("Native adapter cache key or content is invalid");
         const auto expected = runtime::std_hash::Sha256(bytes);
         common::filesystem::BackendWorkspace workspace(directory_);
         const auto producer = workspace.file("producer");
@@ -220,8 +259,8 @@ namespace wio::codegen
         }
         // A crash between these two replaces yields a digest mismatch / miss,
         // never a successful lookup against the wrong producer.
-        publish(producer, directory_ / "producer-v1");
-        publish(entry, directory_ / "entry-v1");
+        publish(producer, directory_ / (source ? "source-v1" : "producer-v1"));
+        publish(entry, directory_ / (source ? "source-entry-v1" : "entry-v1"));
     }
 
     NativeBuildCohort::NativeBuildCohort(const std::filesystem::path& directory,

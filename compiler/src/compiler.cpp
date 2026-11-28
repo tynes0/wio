@@ -3457,8 +3457,17 @@ namespace wio
             if (!nativeBridgeFlags.empty() && nativeBridgeFlags.front())
                 nativeBuildLock = std::make_unique<codegen::NativeBuildLock>(outputPath);
             std::string cppCode;
+            std::unique_ptr<codegen::NativeAdapterCache> adapterCache;
+            const auto cacheDirectory = gAppData.argParser.GetValuesOf<std::string>("NATIVE-ADAPTER-CACHE");
+            const auto rebuildFlags = gAppData.argParser.GetValuesOf<bool>("NATIVE-ADAPTER-REBUILD");
+            const bool forceAdapter = !rebuildFlags.empty() && rebuildFlags.front();
+            std::string cppSourceKey;
+            bool cppSourceReused = false;
+            bool nativeArtifactReused = false;
+            codegen::NativeBuildWork buildWork;
             std::string nativeRequirements;
             std::string nativeRequirementsSha256;
+            std::string nativeCppSourceSha256;
             std::string nativeDependencies;
             std::filesystem::path nativeRequirementsOutputPath;
             std::filesystem::path nativeDependenciesOutputPath;
@@ -3529,6 +3538,7 @@ namespace wio
                     const auto requirements = codegen::WirNativeRequirements::build(loweringResult.module());
                     nativeRequirements = requirements.toJson();
                     nativeRequirementsSha256 = requirements.sha256;
+                    nativeCppSourceSha256 = requirements.cppSourceSha256;
                 }
 
                 codegen::WirCppBackendOptions backendOptions;
@@ -3537,13 +3547,40 @@ namespace wio
                 const auto bridgeOnlyFlags = gAppData.argParser.GetValuesOf<bool>("NATIVE-BRIDGE-ONLY");
                 backendOptions.nativeBridgeOnly = !bridgeOnlyFlags.empty() && bridgeOnlyFlags.front();
                 backendOptions.verifyInput = false;
-                common::profiling::Scope backendScope("Backend.Cpp.Generate");
-                codegen::WirCppGenerationResult generation =
-                    codegen::WirCppBackend{}.generate(loweringResult.module(), backendOptions);
-                backendScope.stop();
-                reportWirCppDiagnostics(generation);
-                WIO_LOG_PROCESS_ERRORS(CompilationError);
-                cppCode = generation.code();
+                if (!cacheDirectory.empty())
+                {
+                    try
+                    {
+                        adapterCache =
+                            std::make_unique<codegen::NativeAdapterCache>(filesystem::fromUtf8(cacheDirectory.front()));
+                        std::string configuration = WIO_VERSION;
+                        for (const bool option :
+                             {backendOptions.emitMain, backendOptions.emitLineDirectives, backendOptions.emitComments,
+                              backendOptions.emitNativeTaskSidecars, backendOptions.nativeBridgeOnly})
+                            configuration += option ? ":1" : ":0";
+                        cppSourceKey = codegen::NativeAdapterCache::sourceKey(nativeCppSourceSha256,
+                                                                              getExecutablePath(), configuration);
+                        cppSourceReused = !forceAdapter && adapterCache->restoreSource(cppSourceKey, cppCode);
+                        buildWork.sourceCacheStatus = cppSourceReused ? "hit" : "miss";
+                    }
+                    catch (const std::exception& error)
+                    {
+                        buildWork.sourceCacheStatus = "unavailable";
+                        adapterCache.reset();
+                        WIO_LOG_WARN("Native adapter cache is unavailable; building without reuse: {}", error.what());
+                    }
+                }
+                if (!cppSourceReused)
+                {
+                    common::profiling::Scope backendScope("Backend.Cpp.Generate");
+                    ++buildWork.cppGenerationInvocations;
+                    codegen::WirCppGenerationResult generation =
+                        codegen::WirCppBackend{}.generate(loweringResult.module(), backendOptions);
+                    backendScope.stop();
+                    reportWirCppDiagnostics(generation);
+                    WIO_LOG_PROCESS_ERRORS(CompilationError);
+                    cppCode = generation.code();
+                }
             }
             else
             {
@@ -3569,7 +3606,10 @@ namespace wio
             }
             generatedWriteScope.stop();
 
-            WIO_LOG_INFO("Generated C++ output: {}", pathToDisplayString(cppPath));
+            if (cppSourceReused)
+                WIO_LOG_INFO("Reused native adapter C++ (no C++ generation): {}", pathToDisplayString(cppPath));
+            else
+                WIO_LOG_INFO("Generated C++ output: {}", pathToDisplayString(cppPath));
 
             if (gAppData.flags.get_EmitCpp())
                 return EXIT_SUCCESS;
@@ -3690,35 +3730,37 @@ namespace wio
                 else
                 {
                     std::unique_ptr<codegen::NativeDependencySnapshot> dependencies;
-                    std::unique_ptr<codegen::NativeAdapterCache> adapterCache;
+                    const auto runNativeProbe = [&](const std::vector<std::string>& arguments)
+                    {
+                        const bool preprocessing = std::ranges::find(arguments, "-E") != arguments.end();
+                        common::profiling::Scope probeScope(preprocessing ? "Native.PreprocessProbe"
+                                                                          : "Native.ToolchainProbe");
+                        if (preprocessing)
+                            ++buildWork.preprocessingInvocations;
+                        else
+                            ++buildWork.toolchainQueryInvocations;
+                        std::stringstream command;
+                        command << quoteCommand(arguments.front());
+                        appendBackendArguments(command, {arguments.begin() + 1, arguments.end()});
+                        const auto result = runCommandCaptureOutput(command.str(), {backendCompilerPath.parent_path()});
+                        return codegen::NativeProbeResult{result.exitCode, result.output};
+                    };
                     codegen::NativeDependencyConfig dependencyConfig;
                     std::vector<std::filesystem::path> nativeObjects;
                     const auto overwritesDependencyInput = [&](const codegen::NativeDependencySnapshot& snapshot)
                     {
-                        if ((!nativeDependenciesOutputPath.empty() &&
-                             snapshot.containsInput(nativeDependenciesOutputPath)) ||
-                            (!nativeRequirementsOutputPath.empty() &&
-                             snapshot.containsInput(nativeRequirementsOutputPath)))
-                            return true;
+                        std::vector<std::filesystem::path> destinations;
+                        if (!nativeDependenciesOutputPath.empty())
+                            destinations.push_back(nativeDependenciesOutputPath);
+                        if (!nativeRequirementsOutputPath.empty())
+                            destinations.push_back(nativeRequirementsOutputPath);
                         if (adapterCache)
-                            for (const auto* name : {"owner-v1", "entry-v1", "producer-v1"})
-                                if (snapshot.containsInput(adapterCache->directory() / name))
-                                    return true;
-                        return false;
+                            for (const auto name : codegen::NativeAdapterCache::ownedFiles)
+                                destinations.push_back(adapterCache->directory() / name);
+                        return snapshot.containsAnyInput(destinations);
                     };
-                    const auto cacheDirectory = gAppData.argParser.GetValuesOf<std::string>("NATIVE-ADAPTER-CACHE");
                     if (!cacheDirectory.empty())
                     {
-                        try
-                        {
-                            adapterCache = std::make_unique<codegen::NativeAdapterCache>(
-                                filesystem::fromUtf8(cacheDirectory.front()));
-                        }
-                        catch (const std::exception& error)
-                        {
-                            WIO_LOG_WARN("Native adapter cache is unavailable; building without reuse: {}",
-                                         error.what());
-                        }
                         const auto cohortDirectory =
                             gAppData.argParser.GetValuesOf<std::string>("NATIVE-COHORT-OUTPUT");
                         nativeCohort = std::make_unique<codegen::NativeBuildCohort>(
@@ -3784,17 +3826,8 @@ namespace wio
                             config.derivedObjects = nativeObjects;
                         }
                         dependencyConfig = config;
-                        dependencies = std::make_unique<codegen::NativeDependencySnapshot>(
-                            std::move(config),
-                            [&](const std::vector<std::string>& arguments)
-                            {
-                                std::stringstream command;
-                                command << quoteCommand(arguments.front());
-                                appendBackendArguments(command, {arguments.begin() + 1, arguments.end()});
-                                const auto result =
-                                    runCommandCaptureOutput(command.str(), {backendCompilerPath.parent_path()});
-                                return codegen::NativeProbeResult{result.exitCode, result.output};
-                            });
+                        dependencies =
+                            std::make_unique<codegen::NativeDependencySnapshot>(std::move(config), runNativeProbe);
                         dependencies->captureBeforeBuild();
                         if (overwritesDependencyInput(*dependencies))
                         {
@@ -3806,10 +3839,9 @@ namespace wio
                     const auto captureArguments =
                         dependencies ? dependencies->linkerCaptureArguments() : std::vector<std::string>{};
                     const std::string adapterKey = dependencies ? dependencies->cacheKey() : std::string{};
-                    const auto rebuildFlags = gAppData.argParser.GetValuesOf<bool>("NATIVE-ADAPTER-REBUILD");
-                    const bool forceAdapter = !rebuildFlags.empty() && rebuildFlags.front();
                     const bool cacheHit =
                         adapterCache && !forceAdapter && adapterCache->restore(adapterKey, nativeArtifact);
+                    nativeArtifactReused = cacheHit;
                     if (cacheHit)
                         WIO_LOG_INFO("Native adapter cache: hit (no native compilation or link).");
                     else if (adapterCache)
@@ -3826,6 +3858,7 @@ namespace wio
                             objectCommand << quoteCommand(backendCompiler) << " -c ";
                             appendBackendArguments(objectCommand, dependencyConfig.compileArguments);
                             objectCommand << ' ' << quotePath(sources[i]) << " -o " << quotePath(nativeObjects[i]);
+                            ++buildWork.objectCompilationInvocations;
                             const auto compiled =
                                 runCommandCaptureOutput(objectCommand.str(), {backendCompilerPath.parent_path()});
                             if (compiled.exitCode != 0)
@@ -3893,9 +3926,15 @@ namespace wio
                     appendBackendArguments(cmd, captureArguments);
                     cmd << " -o " << quotePath(nativeArtifact);
 
-                    const CommandResult backendResult =
-                        cacheHit ? CommandResult{0, {}, {}}
-                                 : runCommandCaptureOutput(cmd.str(), {backendCompilerPath.parent_path()});
+                    CommandResult backendResult{0, {}, {}};
+                    if (!cacheHit)
+                    {
+                        if (separateObjects)
+                            ++buildWork.linkInvocations;
+                        else
+                            ++buildWork.compileLinkInvocations;
+                        backendResult = runCommandCaptureOutput(cmd.str(), {backendCompilerPath.parent_path()});
+                    }
                     exitCode = backendResult.exitCode;
 
                     if (exitCode != 0)
@@ -3914,17 +3953,7 @@ namespace wio
                         }
                         if (adapterCache && !adapterKey.empty())
                         {
-                            codegen::NativeDependencySnapshot current(
-                                dependencyConfig,
-                                [&](const std::vector<std::string>& arguments)
-                                {
-                                    std::stringstream command;
-                                    command << quoteCommand(arguments.front());
-                                    appendBackendArguments(command, {arguments.begin() + 1, arguments.end()});
-                                    const auto observed =
-                                        runCommandCaptureOutput(command.str(), {backendCompilerPath.parent_path()});
-                                    return codegen::NativeProbeResult{observed.exitCode, observed.output};
-                                });
+                            codegen::NativeDependencySnapshot current(dependencyConfig, runNativeProbe);
                             current.captureBeforeBuild();
                             static_cast<void>(current.linkerCaptureArguments());
                             if (current.cacheKey() != adapterKey)
@@ -3949,6 +3978,18 @@ namespace wio
                                                      : cacheHit    ? "hit"
                                                      : adapterKey.empty() ? "bypass"
                                                                           : "miss");
+                        if (adapterCache && !cppSourceReused && !cppSourceKey.empty())
+                        {
+                            try
+                            {
+                                adapterCache->storeSource(cppSourceKey, cppCode);
+                            }
+                            catch (const std::exception& error)
+                            {
+                                WIO_LOG_WARN("Native adapter C++ cache was not updated: {}", error.what());
+                            }
+                        }
+                        dependencies->setBuildWork(buildWork);
                         nativeDependencies = dependencies->toJson();
                     }
                 }
@@ -3979,7 +4020,8 @@ namespace wio
                     return EXIT_FAILURE;
                 }
 
-                WIO_LOG_INFO("Generated backend output: {}", pathToDisplayString(outputPath));
+                WIO_LOG_INFO("{} backend output: {}", nativeArtifactReused ? "Reused" : "Generated",
+                             pathToDisplayString(outputPath));
 
                 if (gAppData.flags.get_Run())
                 {
