@@ -53,6 +53,13 @@ through the safe fallback. Source reuse alone does not imply artifact reuse
 or macOS native cache parity. Shared/static host-wrapper separation and full
 SDK kit closure remain separate work.
 
+Windows `wio package --clean` can stall while deleting a previous toolchain
+copy in a deeply nested checkout. This was observed during release packaging;
+use a new empty output directory, or stop that packaging process and clean only
+its verified disposable version folder with Windows filesystem tools before
+retrying. Source/dependency directories must not be removed. See
+[KI-016](WIO_KNOWN_ISSUES.md#ki-016--deep-windows-package-staging-cleanup-stall-open).
+
 Module ABI descriptor **11** and bytecode **1.1** are unchanged. SDK, runtime,
 compiler, CLI, standard library, VS Code metadata and web documentation advance
 together to 0.20.6. This patch does not freeze the remaining warm-latency gate
