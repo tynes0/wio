@@ -84,3 +84,17 @@ This patch covers project VM executables. Shared/static host-wrapper build
 separation remains the next 0.20.x slice; SDK feature closure remains a separate
 0.23.x gate. Native execution stays the default. Module ABI descriptor 11 and
 bytecode format 1.1 are unchanged.
+
+## Release qualification
+
+The implementation at `dcbb36a` passed seven affected CTest gates on each of
+Windows, Ubuntu and macOS in [the scoped validation run](https://github.com/tynes0/wio/actions/runs/46157358940).
+macOS cache-hit tests are intentionally excluded under the accepted fallback
+policy; its native execution, private cohorts and fresh project bytecode remain
+covered. This is affected-area qualification, not a new full-suite run.
+
+The Windows distribution passed five native/cache project smoke scenarios and
+a pure-bytecode incremental scenario using its own bundled toolchain. Its ZIP
+metadata and CRC were verified. The VS Code metadata-only companion passed 33
+Node tests (nine optional integration fixtures skipped) and manifest checks.
+The website's release/version alignment passed its 27 Node tests.
