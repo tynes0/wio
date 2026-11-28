@@ -2,6 +2,17 @@
 
 All notable user-facing changes to Wio are recorded here.
 
+## [0.20.6] - 2026-11-29
+
+- Reuse validated native adapter C++ after Wio-only edits, including unrelated VM helper insertion.
+- Report actual native work counts and distinguish reused outputs from generated outputs.
+- Avoid library-search false misses from unrelated directory entries; preserve dependency invalidation.
+- Batch file alias guards and share independently revalidated native file observations.
+- Remove SHA-256 full-input padding allocations without changing digests or the hash API.
+- Align SDK/editor/web metadata; retain the documented macOS safe native-cache fallback.
+
+See [release notes](docs/WIO_0_20_6_RELEASE_NOTES.md) for scope and limitations.
+
 ## [0.20.5] - 2026-11-28
 
 ### Added
