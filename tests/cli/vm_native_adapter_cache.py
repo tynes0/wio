@@ -117,6 +117,95 @@ fn Entry() -> i32 { return Answer(41) == 42 ? 0 : 9; }
 
 class NativeAdapterCache(NativeFixture, unittest.TestCase):
     @requires_reuse
+    def test_vm_helper_insertion_preserves_native_producer(self):
+        self.write("bindings.wio", '''using cpp::header("fixture.h");
+[Native, CppName(Answer)] fn Answer(value: i32) -> i32;
+''')
+        self.write("main.wio", '''use bindings;
+use std::console as console;
+fn Entry() -> i32 { console::PrintLine!("cache-probe"); return Answer(41) == 42 ? 0 : 9; }
+''')
+        before = self.warm()
+        self.write("main.wio", '''use bindings;
+use std::console as console;
+fn Increment(value: i32) -> i32 { return value + 1; }
+fn Entry() -> i32 { console::PrintLine!("cache-probe"); return Answer(41) == 42 and Increment(41) == 42 ? 5 : 9; }
+''')
+        _, after, cohort = self.compile()
+        self.assertEqual(before["requirementsSha256"], after["requirementsSha256"])
+        self.assertEqual(after["cacheStatus"], "hit", after["incompleteReasons"])
+        self.assertEqual(before["artifactSha256"], after["artifactSha256"])
+        self.assert_no_native_work(after)
+        self.run_cohort(cohort, expected=5)
+
+    def assert_no_native_work(self, report):
+        work = report["buildWork"]
+        self.assertEqual(work["sourceCacheStatus"], "hit")
+        for operation in ("cppGenerationInvocations", "objectCompilationInvocations",
+                          "linkInvocations", "compileLinkInvocations"):
+            self.assertEqual(work[operation], 0, operation)
+        self.assertGreater(work["preprocessingInvocations"], 0)
+        self.assertGreater(work["toolchainQueryInvocations"], 0)
+
+    @requires_reuse
+    def test_any_codec_keeps_identity_after_vm_helper_insertion(self):
+        self.write("native/fixture.h", '''#pragma once
+#include <any.h>
+#include "inner.h"
+inline wio::runtime::Any Echo(wio::runtime::Any value) { return value; }
+int Answer(int value);
+''')
+        self.write("bindings.wio", '''using cpp::header("fixture.h");
+[Native, CppName(Echo)] fn Echo(value: any) -> any;
+''')
+        self.write("main.wio", '''use bindings;
+fn Entry() -> i32 { let value: any = 41; return (Echo(value) fit i32) == 41 ? 0 : 9; }
+''')
+        before = self.warm()
+        self.write("main.wio", '''use bindings;
+fn Increment(value: i32) -> i32 { return value + 1; }
+fn Entry() -> i32 {
+    let value: any = 41;
+    return (Echo(value) fit i32) == 41 and Increment(41) == 42 ? 7 : 9;
+}
+''')
+        _, after, cohort = self.compile()
+        self.assertEqual(before["requirementsSha256"], after["requirementsSha256"])
+        self.assertEqual(after["cacheStatus"], "hit")
+        self.assert_no_native_work(after)
+        self.run_cohort(cohort, expected=7)
+
+    @requires_reuse
+    def test_native_task_sidecar_survives_vm_helper_insertion(self):
+        self.write("native/fixture.h", '''#pragma once
+#include <std_async.h>
+#include "inner.h"
+inline wio::runtime::AsyncTask<std::int32_t> ForwardTask(wio::runtime::AsyncTask<std::int32_t> task) { return task; }
+int Answer(int value);
+''')
+        self.write("bindings.wio", '''using cpp::header("fixture.h");
+[Native, CppName(ForwardTask)] fn ForwardTask(task: coroutine<i32>) -> coroutine<i32>;
+''')
+        self.write("main.wio", '''use bindings;
+async fn Value() -> i32 { return 42; }
+async fn Entry() -> i32 { let value = await ForwardTask(Value()); return value == 42 ? 0 : 9; }
+''')
+        before = self.warm()
+        self.write("main.wio", '''use bindings;
+fn Increment(value: i32) -> i32 { return value + 1; }
+async fn Value() -> i32 { return 42; }
+async fn Entry() -> i32 {
+    let value = await ForwardTask(Value());
+    return value == 42 and Increment(41) == 42 ? 8 : 9;
+}
+''')
+        _, after, cohort = self.compile()
+        self.assertEqual(before["requirementsSha256"], after["requirementsSha256"])
+        self.assertEqual(after["cacheStatus"], "hit")
+        self.assert_no_native_work(after)
+        self.run_cohort(cohort, expected=8)
+
+    @requires_reuse
     def test_vm_body_edit_reuses_native_producer(self):
         before = self.warm()
         self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace(
@@ -124,6 +213,7 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
         output, after, cohort = self.compile()
         self.assertIn("cache: hit (no native compilation or link)", output)
         self.assertEqual(after["cacheStatus"], "hit")
+        self.assert_no_native_work(after)
         self.assertEqual(before["cacheKey"], after["cacheKey"])
         self.assertEqual(before["artifactSha256"], after["artifactSha256"])
         self.run_cohort(cohort)
@@ -192,6 +282,18 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
         self.assertEqual(report["cacheStatus"], "hit", report["incompleteReasons"])
         self.run_cohort(cohort)
 
+    @requires_reuse
+    def test_project_root_library_search_ignores_unrelated_files(self):
+        self.write("native/fixture.cpp", '#include "fixture.h"\nint External();\nint Answer(int value) { return value + External(); }\n')
+        self.archive(".", 1)
+        before = self.warm("--link-dir", ".", "--link-lib", "shadow")
+        self.write("unrelated-build-output.tmp", "not a linker input")
+        _, after, cohort = self.compile("--link-dir", ".", "--link-lib", "shadow")
+        self.assertEqual(after["cacheStatus"], "hit", after["incompleteReasons"])
+        self.assertEqual(before["cacheKey"], after["cacheKey"])
+        self.assert_no_native_work(after)
+        self.run_cohort(cohort)
+
     @unittest.skipIf(os.name != "nt" and os.uname().sysname == "Darwin", "GNU assembler fixture")
     def test_external_assembler_input_bypasses_reuse(self):
         (self.root / "native/payload.bin").write_bytes(b"\x90")
@@ -211,6 +313,16 @@ int Answer(int value) { return value + 1; }
         (self.root / "cache/producer-v1").write_bytes(b"corrupt cached native library")
         _, report, cohort = self.compile()
         self.assertEqual(report["cacheStatus"], "miss")
+        self.run_cohort(cohort)
+
+    @requires_reuse
+    def test_corrupt_source_cache_regenerates_without_stale_code(self):
+        self.warm()
+        self.write("cache/source-v1", "corrupt generated source")
+        _, report, cohort = self.compile()
+        self.assertEqual(report["buildWork"]["sourceCacheStatus"], "miss")
+        self.assertEqual(report["buildWork"]["cppGenerationInvocations"], 1)
+        self.assertNotEqual((self.root / "cache/source-v1").read_text(encoding="utf-8"), "corrupt generated source")
         self.run_cohort(cohort)
 
     @requires_reuse
@@ -287,6 +399,17 @@ int Answer(int value) { return value + ANSWER_OFFSET; }
                   for name in ("owner-v1", "entry-v1", "producer-v1")}
         output = self.compile(success=False)
         self.assertIn("Native reports/cache must not overwrite", output)
+        for name, content in before.items():
+            self.assertEqual((self.root / "cache" / name).read_bytes(), content)
+
+    @requires_reuse
+    def test_source_cache_storage_cannot_overwrite_a_native_input(self):
+        self.warm()
+        self.write("cache/source-v1", "#define ANSWER_OFFSET 1\n")
+        self.write("native/inner.h", '#pragma once\n#include "../cache/source-v1"\n')
+        before = {name: (self.root / "cache" / name).read_bytes()
+                  for name in ("owner-v1", "source-entry-v1", "source-v1")}
+        self.assertIn("Native reports/cache must not overwrite", self.compile(success=False))
         for name, content in before.items():
             self.assertEqual((self.root / "cache" / name).read_bytes(), content)
 

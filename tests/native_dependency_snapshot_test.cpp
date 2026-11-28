@@ -106,11 +106,112 @@ int main()
         Snapshot changed(config, runner);
         changed.captureBeforeBuild();
         require(changed.containsInput(header), "protect observed header destinations");
+        const auto unrelated = fixtures.file("unrelated");
+        write(unrelated, "not an input");
+        const std::vector<std::filesystem::path> unrelatedTargets{unrelated, fixtures.file("missing-output")};
+        require(!changed.containsAnyInput(unrelatedTargets), "batch ignores unrelated and missing destinations");
+        const auto hardLink = fixtures.file("header-hard-link");
+        std::filesystem::create_hard_link(header, hardLink);
+        const std::vector<std::filesystem::path> aliasedTargets{unrelated, hardLink};
+        require(changed.containsAnyInput(aliasedTargets), "batch protects a hard-link alias in any position");
+        require(changed.containsInput(hardLink), "single-file guard protects hard-link aliases");
+        // Observe identities anew on each guard: a formerly unrelated output
+        // can become a hard link after dependency capture.
+        std::filesystem::remove(unrelated);
+        std::filesystem::create_hard_link(header, unrelated);
+        require(changed.containsAnyInput(unrelatedTargets), "do not cache stale file identities across guards");
+        const auto symbolicLink = fixtures.file("header-symbolic-link");
+        std::error_code linkError;
+        std::filesystem::create_symlink(std::filesystem::absolute(header), symbolicLink, linkError);
+        if (!linkError)
+        {
+            require(changed.containsInput(symbolicLink), "follow symbolic-link aliases when supported");
+            const auto relativeLink = fixtures.file("header-relative-symbolic-link");
+            std::filesystem::create_symlink(header.filename(), relativeLink);
+            require(changed.containsInput(relativeLink), "follow valid relative symbolic-link aliases");
+        }
+        require(!changed.containsAnyInput({}), "empty output batch is safe");
         write(header, "after");
         changed.captureAfterBuild(artifact);
         const auto json = changed.toJson();
         require(json.find("\"knownInputsStable\": false") != std::string::npos, "detect concurrent input changes");
         require(json.find("input-changed-during-build") != std::string::npos, "explain changed inputs");
+
+        int linkerQueries = 0;
+        int versionQueries = 0;
+        const auto countingRunner = [&](const std::vector<std::string>& args)
+        {
+            linkerQueries += args.back() == "-print-prog-name=ld";
+            versionQueries += args.back() == "--version";
+            return runner(args);
+        };
+        Snapshot before(config, countingRunner);
+        before.captureBeforeBuild();
+        require(!before.linkerCaptureArguments().empty() && !before.linkerCaptureArguments().empty(),
+                "repeated linker capture remains available");
+        require(linkerQueries == 1 && versionQueries == 1, "query each tool option once per observation");
+        Snapshot fresh(config, countingRunner);
+        fresh.captureBeforeBuild();
+        require(linkerQueries == 2 && versionQueries == 2, "post-build snapshot independently queries tools");
+        before.captureAfterBuild(artifact, true, fresh);
+        require(before.toJson().find("\"knownInputsStable\": true") != std::string::npos,
+                "share fresh unchanged file observations");
+
+        Snapshot changedBefore(config, runner);
+        changedBefore.captureBeforeBuild();
+        write(header, "changed after first observation");
+        Snapshot changedFresh(config, runner);
+        changedFresh.captureBeforeBuild();
+        changedBefore.captureAfterBuild(artifact, true, changedFresh);
+        require(changedBefore.toJson().find("\"knownInputsStable\": false") != std::string::npos,
+                "fresh shared observations still detect content changes");
+        if (!linkError)
+        {
+            const auto replacement = fixtures.file("replacement-header");
+            write(replacement, "changed after first observation");
+            auto aliasConfig = config;
+            aliasConfig.explicitInputs.push_back(symbolicLink);
+            Snapshot aliasBefore(aliasConfig, runner);
+            aliasBefore.captureBeforeBuild();
+            std::filesystem::remove(symbolicLink);
+            std::filesystem::create_symlink(std::filesystem::absolute(replacement), symbolicLink);
+            Snapshot aliasFresh(aliasConfig, runner);
+            aliasFresh.captureBeforeBuild();
+            aliasBefore.captureAfterBuild(artifact, true, aliasFresh);
+            require(aliasBefore.toJson().find("\"knownInputsStable\": false") != std::string::npos,
+                    "shared observations detect same-content symlink retargeting");
+        }
+
+        const auto extra = fixtures.file("extra-input");
+        write(extra, "original extra input");
+        auto extraConfig = config;
+        extraConfig.explicitInputs.push_back(extra);
+        Snapshot extraBefore(extraConfig, runner);
+        extraBefore.captureBeforeBuild();
+        Snapshot withoutExtra(config, runner);
+        withoutExtra.captureBeforeBuild();
+        write(extra, "changed extra input");
+        extraBefore.captureAfterBuild(artifact, true, withoutExtra);
+        require(extraBefore.toJson().find("\"knownInputsStable\": false") != std::string::npos,
+                "unshared inputs receive a direct post-build check");
+
+        Snapshot self(config, runner);
+        self.captureBeforeBuild();
+        write(header, "changed before self revalidation");
+        self.captureAfterBuild(artifact, true, self);
+        require(self.toJson().find("\"knownInputsStable\": false") != std::string::npos,
+                "a snapshot cannot authorize its own stale observations");
+
+        int retriedQueries = 0;
+        Snapshot retry(config,
+                       [&](const std::vector<std::string>& args)
+                       {
+                           if (args.back() == "-print-prog-name=ld" && ++retriedQueries == 1)
+                               return wio::codegen::NativeProbeResult{1, "transient probe failure"};
+                           return runner(args);
+                       });
+        retry.captureBeforeBuild();
+        require(!retry.linkerCaptureArguments().empty() && retriedQueries == 2, "failed tool queries are not memoized");
 
         config.compileArguments.push_back("@untrusted-response-file");
         bool preprocessed = false;

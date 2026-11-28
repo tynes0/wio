@@ -75,6 +75,18 @@ int main()
         require(!cache.restore(key, target), "empty cache misses");
         cache.store(key, source);
         require(cache.restore(key, target) && read(target) == "native bytes", "verified cache hit");
+        const auto sourceKey = NativeAdapterCache::sourceKey(key, source, "generator-options");
+        require(!sourceKey.empty(), "source context identity");
+        require(sourceKey != NativeAdapterCache::sourceKey(key, source, "changed-options"),
+                "source context includes code-generation options");
+        require(NativeAdapterCache::sourceKey("bad", source, "options").empty(), "reject invalid source identity");
+        cache.storeSource(sourceKey, "valid generated C++");
+        std::string cachedCpp;
+        require(cache.restoreSource(sourceKey, cachedCpp) && cachedCpp == "valid generated C++", "verified source hit");
+        write(root / "source-v1", "corrupt source");
+        require(!cache.restoreSource(sourceKey, cachedCpp) && cachedCpp == "valid generated C++",
+                "source corruption misses without exposing unchecked content");
+        cache.storeSource(sourceKey, "valid generated C++");
         require(!cache.restore(std::string(64, 'b'), target), "changed context misses");
         write(root / "producer-v1", "corrupt");
         require(!cache.restore(key, target) && read(target) == "native bytes",
@@ -128,7 +140,7 @@ int main()
         }
         require(refused && read(unowned / "hand-written") == "preserve", "unowned directories are protected");
 
-        for (const auto& file : {"producer-v1", "entry-v1", "owner-v1"})
+        for (const auto file : NativeAdapterCache::ownedFiles)
             fs::remove(root / file);
         fs::remove(root);
         fs::remove(fs::path(root.string() + ".build-lock"));

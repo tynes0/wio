@@ -3,9 +3,11 @@
 #include "wio/common/filesystem/backend_workspace.h"
 
 #include <filesystem>
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <set>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -34,6 +36,17 @@ namespace wio::codegen
         std::string target;
     };
 
+    struct NativeBuildWork final
+    {
+        std::string sourceCacheStatus = "disabled";
+        std::uint64_t cppGenerationInvocations = 0;
+        std::uint64_t preprocessingInvocations = 0;
+        std::uint64_t toolchainQueryInvocations = 0;
+        std::uint64_t objectCompilationInvocations = 0;
+        std::uint64_t linkInvocations = 0;
+        std::uint64_t compileLinkInvocations = 0;
+    };
+
     // Fresh dependency validity record. JSON alone never authorizes reuse: the
     // cache layer also requires a nonempty key, artifact verification, post-build
     // context revalidation, and request-private cohort publication.
@@ -46,9 +59,15 @@ namespace wio::codegen
         void captureBeforeBuild();
         [[nodiscard]] std::vector<std::string> linkerCaptureArguments();
         void captureAfterBuild(const std::filesystem::path& artifact, bool reused = false);
+        // Reuse file observations from a distinct snapshot freshly captured
+        // after the build. Missing observations still receive a direct read.
+        void captureAfterBuild(const std::filesystem::path& artifact, bool reused,
+                               const NativeDependencySnapshot& revalidated);
         [[nodiscard]] std::string cacheKey() const;
         void setCacheStatus(std::string status);
+        void setBuildWork(NativeBuildWork work);
         [[nodiscard]] bool containsInput(const std::filesystem::path& path) const;
+        [[nodiscard]] bool containsAnyInput(std::span<const std::filesystem::path> paths) const;
         [[nodiscard]] std::string toJson() const;
 
         [[nodiscard]] static bool parseMakeDependencies(std::string_view text, std::vector<std::string>& paths);
@@ -71,6 +90,7 @@ namespace wio::codegen
         common::filesystem::BackendWorkspace workspace_;
         std::map<std::string, Input> inputs_;
         std::map<std::string, std::string> probes_;
+        std::map<std::string, std::string> probeResults_;
         std::map<std::string, std::string> environment_;
         std::map<std::string, std::string> searchState_;
         std::vector<std::filesystem::path> cacheSearchDirectories_;
@@ -88,8 +108,11 @@ namespace wio::codegen
         bool captureFinished_ = false;
         bool optionsUnderstood_ = false;
         std::string cacheStatus_ = "disabled";
+        NativeBuildWork buildWork_;
 
         void reason(std::string message);
+        void finishAfterBuild(const std::filesystem::path& artifact, bool reused,
+                              const NativeDependencySnapshot* revalidated);
         void addInput(const std::filesystem::path& path, std::string_view role);
         [[nodiscard]] bool readBounded(const std::filesystem::path& path, std::string& bytes, std::size_t limit) const;
         std::string probe(const std::string& argument);
