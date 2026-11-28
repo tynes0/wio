@@ -48,7 +48,7 @@ realm SelfHostedProject
         ]);
     }
 
-    fn BuildVmLibrary(info: ProjectInfo, forceRebuild: bool) -> std::Result<i32>
+    fn BuildVmLibrary(info: ProjectInfo, forceRebuild: bool, producer: string) -> std::Result<i32>
     {
         let package = VmRuntimePackage(info);
         if (not fs::IsFile(path::Join(package, "WioVmRuntimeConfig.cmake")))
@@ -56,7 +56,7 @@ realm SelfHostedProject
             return Failure<i32>("VM library builds require an installed WioVmRuntime. Set vm.runtimePrefix to its prefix; its C++ toolchain and configuration must match the wrapper/host.");
         }
 
-        mut producers: string[] = [info.vmBridgeOutput];
+        mut producers: string[] = [producer];
         for library in info.vmNativeLibraries
         {
             producers.Push(library);

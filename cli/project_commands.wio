@@ -205,7 +205,7 @@ realm SelfHostedProject {
 
     fn VmBytecodeArguments(info: ProjectInfo, noBuiltin: bool, output: string) -> string[]
     {
-        mut arguments: string[] = [info.wioEntry, "--target", "exe", "--emit-bytecode",
+        mut arguments: string[] = [info.wioEntry, "--target", info.wioTarget, "--emit-bytecode",
             "--bytecode-output", output];
         AppendFrontendArguments(ref arguments, info, "");
         if (noBuiltin) arguments.Push("--no-builtin");
@@ -300,8 +300,15 @@ realm SelfHostedProject {
         if (supported.exitCode == 0)
         {
             PublishVmBytecode?(info, working);
-            console::PrintLine!("Project VM native support: reusing the standard adapter; no project C++ build.");
-            return PackageVmExecutable(info, forceRebuild, info.vmStandardNativeLibrary, working);
+            if (info.wioTarget == "exe")
+            {
+                console::PrintLine!("Project VM native support: reusing the standard adapter; no project C++ build.");
+                return PackageVmExecutable(info, forceRebuild, info.vmStandardNativeLibrary, working);
+            }
+
+            console::PrintLine!("Project VM native support: reusing the standard adapter; no project C++ adapter build.");
+            console::PrintLine!($"Project VM ${info.wioTarget} wrapper: building the embedded-bytecode module and host incrementally.");
+            return BuildVmLibrary(info, forceRebuild, info.vmStandardNativeLibrary);
         }
 
         console::PrintLine!(supported.text.Trim());
@@ -430,9 +437,12 @@ realm SelfHostedProject {
         }
 
         // Explicit native build inputs retain their established producer path.
-        // Ordinary executable projects first compile bytecode, then query the
+        // Standard-covered projects first compile bytecode, then query the
         // trusted, reusable standard adapter without executing application code.
-        if (backend == "vm" and info.wioTarget == "exe" and info.wioNativeSources.Count() == 0usize and
+        let standardToolsAvailable = backend == "vm" and (info.wioTarget == "exe" or
+            (fs::IsFile(info.vmRunner) and fs::IsFile(info.vmStandardNativeLibrary) and
+             fs::IsFile(info.vmStandardNativeCatalog)));
+        if (backend == "vm" and standardToolsAvailable and info.wioNativeSources.Count() == 0usize and
             info.wioLinkLibraries.Count() == 0usize and info.wioBackendArgs.Count() == 0usize and
             info.vmNativeLibraries.Count() == 0usize and (cppBackend == "" or cppBackend == "wir"))
         {
@@ -542,7 +552,7 @@ realm SelfHostedProject {
 
                 return PackageVmExecutable(info, forceRebuild, producer, bytecode);
             }
-            return info.wioTarget == "exe" ? PackageVmExecutable(info, forceRebuild, info.vmBridgeOutput, info.vmBytecodeOutput) : BuildVmLibrary(info, forceRebuild);
+            return info.wioTarget == "exe" ? PackageVmExecutable(info, forceRebuild, info.vmBridgeOutput, info.vmBytecodeOutput) : BuildVmLibrary(info, forceRebuild, info.vmBridgeOutput);
         }
         if (not info.hostEnabled) { return std::Ok<i32>(0); }
 

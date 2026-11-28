@@ -26,6 +26,8 @@ GitHub issue/PR/release metadata. There were no open GitHub issues or PRs in
 
 The 2026-11-29 packaging followup adds KI-016, observed while preparing
 0.20.6. It does not refresh the older entries or claim a new complete audit.
+The same day's VM library build-path work adds KI-017 for GNU Windows CMake
+wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 
 ## How to read this register
 
@@ -465,6 +467,31 @@ cleanup regression; qualify bounded completion and correct error reporting,
 including long paths, while preserving files outside the selected owned output.
 No compiler/runtime implementation change is included in this documentation
 followup.
+
+### KI-017 — VM library CMake output paths with MinGW on Windows (open)
+
+**Priority/scope:** P2 build defect, reproduced on 2026-11-29 with GNU 15.2.0
+on Windows Release. The VM library wrapper is built by the installed runtime's
+CMake project, not the compiler's private native-output workspace. With Ninja,
+linking a wrapper to a Turkish/emoji output path fails in GNU ld with
+`cannot open output file ... Invalid argument`. MinGW Makefiles can fail
+earlier while resolving emoji-containing CMake dependencies.
+
+The existing `wio_vm_project_library_cli` fixture fails at the same wrapper
+link stage with both the published 0.20.6 toolchain and the development CLI.
+ASCII-path shared/static wrappers and relocated packages pass the new focused
+library tests. This is separate from the fixed NI-011 compiler output path;
+it does not invalidate historical MSVC wrapper qualification or establish a
+failure on Linux/macOS.
+
+**Workaround:** keep MinGW CMake build, runtime-prefix and wrapper/host output
+paths ASCII, or use an MSVC wrapper toolchain with a matching installed VM
+runtime. Spaces alone are covered by the focused tests.
+
+**Closure gate:** qualify shared/static CMake wrappers and hosts with Unicode
+paths under the affected GNU Windows toolchains, including failed-build
+preservation, incremental rebuilds and relocated package execution. Do not
+silently rename or lossy-convert the user's destination.
 
 ## 2. Native, VM, ownership and SDK limitations
 

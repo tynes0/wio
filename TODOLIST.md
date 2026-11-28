@@ -1501,6 +1501,10 @@ Rider, and CLion are defined in
   compile/link invocations, fix unintended cache misses and remove unnecessary
   adapter emission without weakening invalidation. See the release plan's
   native VM warm build followup; do not close this from narrow fixture results.
+  Development after 0.20.6 extends std producer reuse to shared/static libraries:
+  direct library bytecode, no per-project adapter build, and incremental CMake
+  embedding wrappers/hosts. Custom-native library adapter caching and private
+  cohorts remain open. See `docs/WIO_VM_ARTIFACTS.md`, project CLI library section.
 
 - [ ] After the three passes, rerun the same Mandelbrot case across C++, Wio
   native, Wio VM, C# and Python, with separate compute/format-buffer/full-PPM

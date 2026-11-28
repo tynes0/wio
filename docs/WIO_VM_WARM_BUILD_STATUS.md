@@ -119,6 +119,9 @@ The padding copy is removed, but file observation still reads full inputs into
 memory. Toolchain content hashing and preprocessing remain separate costs to
 measure, rather than reasons to trust old dependency metadata blindly.
 
-Shared/static host-wrapper separation remains a distinct subsequent build-path
-slice, as recorded in the
-[release plan](WIO_V1_RELEASE_PLAN.md#native-vm-warm-build-followup).
+The development branch after 0.20.6 extends standard-producer reuse to
+shared/static libraries. It skips project adapter C++ generation/compilation,
+while retaining necessary bytecode embedding-wrapper and C++ host builds.
+Unchanged bytecode preserves the wrapper's incremental build. Custom-native
+library adapter caching and private-cohort extension remain separate open work;
+see [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).
