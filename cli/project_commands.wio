@@ -387,6 +387,28 @@ realm SelfHostedProject {
         noBuiltin: bool,
         cppBackend: string,
         backend: string
+    ) -> std::Result<i32>
+    {
+        if (backend != "vm" or info.wioTarget != "exe")
+            return BuildResolvedWorking(info, forceRebuild, emitMode, irOutput, noBuiltin, cppBackend, backend, "");
+
+        let directory = path::Join3(info.outputDirectory, ".vnc", uuid::NewV4());
+        let cleanup = resource::Owned<string>(directory, CleanupVmBytecodeStage);
+        let outcome = BuildResolvedWorking(info, forceRebuild, emitMode, irOutput, noBuiltin, cppBackend, backend,
+            path::Join(directory, "cohort"));
+        cleanup.Dispose();
+        return outcome;
+    }
+
+    fn BuildResolvedWorking(
+        info: ProjectInfo,
+        forceRebuild: bool,
+        emitMode: string,
+        irOutput: string,
+        noBuiltin: bool,
+        cppBackend: string,
+        backend: string,
+        nativeCohort: string
     ) -> std::Result<i32> {
         if (not fs::IsFile(info.wioEntry)) {
             return Failure<i32>($"Wio entry file was not found: ${info.wioEntry}");
@@ -419,6 +441,9 @@ realm SelfHostedProject {
             console::PrintLine!("Project VM native support: building a project-specific adapter.");
         }
         let compileTarget = backend == "vm" ? "shared" : info.wioTarget;
+        let nativeCache = backend == "vm" and info.wioTarget == "exe";
+        if (nativeCache)
+            fs::EnsureDirectory?(path::ParentPath(nativeCohort));
         let compileOutput = backend == "vm" ? info.vmBridgeOutput : info.wioOutput;
         mut compileArgs: string[] = [
             info.wioEntry, "--target", compileTarget, "--output", compileOutput
@@ -439,6 +464,15 @@ realm SelfHostedProject {
             {
                 compileArgs.Push("--native-dependencies-output");
                 compileArgs.Push(info.vmNativeDependenciesOutput);
+                if (nativeCache)
+                {
+                    compileArgs.Push("--native-adapter-cache");
+                    compileArgs.Push(info.vmNativeAdapterCacheDirectory);
+                    compileArgs.Push("--native-cohort-output");
+                    compileArgs.Push(nativeCohort);
+                    if (forceRebuild)
+                        compileArgs.Push("--native-adapter-rebuild");
+                }
             }
             if (info.wioTarget != "exe")
             {
@@ -474,7 +508,7 @@ realm SelfHostedProject {
 
         let signatureFile = compileOutput + ".build-args";
         outputCurrent = outputCurrent and fs::IsFile(signatureFile) and fs::ReadTextRaw(signatureFile) == signature;
-        if (emitMode != "" or cppBackend != "" or noBuiltin or forceRebuild or not outputCurrent) {
+        if (nativeCache or emitMode != "" or cppBackend != "" or noBuiltin or forceRebuild or not outputCurrent) {
             if (emitMode == "" and not fs::TryWriteTextEnsured(signatureFile, ""))
             {
                 return Failure<i32>($"Could not invalidate project compiler arguments: ${signatureFile}");
@@ -493,6 +527,21 @@ realm SelfHostedProject {
         if (emitMode != "") { return std::Ok<i32>(0); }
         if (backend == "vm")
         {
+            if (nativeCache)
+            {
+                let receipt = fs::ReadTextRaw(path::Join(nativeCohort, "receipt-v1")).Split("\n");
+                if (receipt.Count() != 4usize or receipt[0usize] != "wio-native-cohort-v1")
+                    return Failure<i32>("Native compiler did not publish a complete private build cohort.");
+
+                let producer = serialization::UnquoteJson(receipt[1usize]);
+                let bytecode = serialization::UnquoteJson(receipt[2usize]);
+                if (not SameOutputPath(producer, path::Join(nativeCohort, path::FileName(info.vmBridgeOutput))) or
+                    not SameOutputPath(bytecode, path::Join(nativeCohort, "module.wiob")) or
+                    not fs::IsFile(producer) or not fs::IsFile(bytecode))
+                    return Failure<i32>("Native build cohort receipt contains invalid paths.");
+
+                return PackageVmExecutable(info, forceRebuild, producer, bytecode);
+            }
             return info.wioTarget == "exe" ? PackageVmExecutable(info, forceRebuild, info.vmBridgeOutput, info.vmBytecodeOutput) : BuildVmLibrary(info, forceRebuild);
         }
         if (not info.hostEnabled) { return std::Ok<i32>(0); }

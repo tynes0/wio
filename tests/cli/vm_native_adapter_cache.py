@@ -1,0 +1,241 @@
+"""Native adapter reuse, content validation, and per-request cohort isolation."""
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import shutil
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+import uuid
+
+PARSER = argparse.ArgumentParser()
+PARSER.add_argument("--wio", type=Path, required=True)
+PARSER.add_argument("--runner", type=Path, required=True)
+PARSER.add_argument("--scratch", type=Path, required=True)
+PARSER.add_argument("--wio-root", type=Path)
+OPTIONS, TEST_ARGS = PARSER.parse_known_args()
+WIO = OPTIONS.wio.resolve()
+RUNNER = OPTIONS.runner.resolve()
+
+
+class NativeAdapterCache(unittest.TestCase):
+    def setUp(self):
+        OPTIONS.scratch.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(prefix="adapter-", dir=OPTIONS.scratch)
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve() / "Project İstanbul"
+        self.root.mkdir()
+        (self.root / "cohorts").mkdir()
+        self.environment = os.environ.copy()
+        if OPTIONS.wio_root:
+            self.environment["WIO_ROOT"] = str(OPTIONS.wio_root.resolve())
+            bundled = OPTIONS.wio_root.resolve() / "toolchains/windows-x64-mingw/bin"
+            if bundled.is_dir():
+                self.environment["PATH"] = str(bundled) + os.pathsep + self.environment.get("PATH", "")
+        self.write("native/inner.h", "#pragma once\n#ifndef ANSWER_OFFSET\n#define ANSWER_OFFSET 1\n#endif\n")
+        self.write("native/fixture.h", '#pragma once\n#include "inner.h"\nint Answer(int value);\n')
+        self.write("native/fixture.cpp", '#include "fixture.h"\nint Answer(int value) { return value + ANSWER_OFFSET; }\n')
+        self.write("main.wio", '''using cpp::header("fixture.h");
+[Native, CppName(Answer)] fn Answer(value: i32) -> i32;
+fn Entry() -> i32 { return Answer(41) == 42 ? 0 : 9; }
+''')
+        self.native = self.root / ("bridge.dll" if os.name == "nt" else "bridge.dylib" if os.uname().sysname == "Darwin" else "bridge.so")
+
+    def write(self, name, content):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    def arguments(self, cohort, extra=()):
+        return [str(WIO), "main.wio", "--target", "shared", "--output", str(self.native),
+                "--native-bridge-only", "--bytecode-sidecar", "program.wiob", "--include-dir", "native",
+                "--backend-arg", "native/fixture.cpp", "--native-requirements-output", "requirements.json",
+                "--native-dependencies-output", "dependencies.json", "--native-adapter-cache", "cache",
+                "--native-cohort-output", str(cohort), *extra]
+
+    def compile(self, *extra, success=True):
+        cohort = self.root / "cohorts" / uuid.uuid4().hex
+        result = subprocess.run(self.arguments(cohort, extra), cwd=self.root, env=self.environment,
+                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
+        output = result.stdout + result.stderr
+        if success:
+            self.assertEqual(result.returncode, 0, output)
+            report = json.loads((self.root / "dependencies.json").read_text(encoding="utf-8"))
+            return output, report, cohort
+        self.assertNotEqual(result.returncode, 0, output)
+        self.assertFalse((cohort / "receipt-v1").exists())
+        return output
+
+    def run_cohort(self, cohort, expected=0):
+        receipt = (cohort / "receipt-v1").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(receipt[0], "wio-native-cohort-v1")
+        producer, bytecode = map(json.loads, receipt[1:])
+        self.assertEqual(Path(producer).parent, cohort)
+        self.assertEqual(Path(bytecode).parent, cohort)
+        result = subprocess.run([str(RUNNER), bytecode, "--native-library", producer], cwd=self.root,
+                                env=self.environment, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+
+    def warm(self, *arguments):
+        output, report, cohort = self.compile(*arguments)
+        self.assertEqual(report["cacheStatus"], "miss", report["incompleteReasons"])
+        self.assertRegex(report["cacheKey"], "^[0-9a-f]{64}$", report["incompleteReasons"])
+        self.assertTrue((self.root / "cache/entry-v1").exists(), report["incompleteReasons"])
+        self.run_cohort(cohort)
+        return report
+
+    def compiler(self):
+        found = shutil.which("g++", path=self.environment.get("PATH"))
+        self.assertTrue(found, "fixture compiler is required")
+        return found
+
+    def archive(self, directory, value):
+        self.write("archive.cpp", f"int External() {{ return {value}; }}\n")
+        result = subprocess.run([self.compiler(), "-std=c++20", "-fPIC", "-c", "archive.cpp", "-o", "archive.o"],
+                                cwd=self.root, env=self.environment, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = subprocess.run([self.compiler(), "-print-prog-name=ar"], env=self.environment,
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        archiver = result.stdout.strip()
+        (self.root / directory).mkdir(parents=True, exist_ok=True)
+        result = subprocess.run([archiver, "rcs", directory + "/libshadow.a", "archive.o"],
+                                cwd=self.root, env=self.environment, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_vm_body_edit_reuses_native_producer(self):
+        before = self.warm()
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace(
+            "return Answer(41)", "let vmOnly = 123; return Answer(41)"))
+        output, after, cohort = self.compile()
+        self.assertIn("cache: hit (no native compilation or link)", output)
+        self.assertEqual(after["cacheStatus"], "hit")
+        self.assertEqual(before["cacheKey"], after["cacheKey"])
+        self.assertEqual(before["artifactSha256"], after["artifactSha256"])
+        self.run_cohort(cohort)
+
+    def test_transitive_header_change_invalidates_native(self):
+        before = self.warm()
+        self.write("native/inner.h", "#pragma once\n#define ANSWER_OFFSET 2\n")
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
+        _, after, cohort = self.compile()
+        self.assertEqual(after["cacheStatus"], "miss")
+        self.assertNotEqual(before["cacheKey"], after["cacheKey"])
+        self.run_cohort(cohort)
+
+    def test_new_optional_header_invalidates_native(self):
+        self.write("native/inner.h", '''#pragma once
+#if __has_include("optional.h")
+#include "optional.h"
+#else
+#define ANSWER_OFFSET 1
+#endif
+''')
+        before = self.warm()
+        self.write("native/optional.h", "#define ANSWER_OFFSET 2\n")
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
+        _, after, cohort = self.compile()
+        self.assertEqual(after["cacheStatus"], "miss")
+        self.assertNotEqual(before["cacheKey"], after["cacheKey"])
+        self.run_cohort(cohort)
+
+    def test_higher_priority_library_and_contents_are_revalidated(self):
+        self.write("native/fixture.cpp", '#include "fixture.h"\nint External();\nint Answer(int value) { return value + External(); }\n')
+        (self.root / "native/high").mkdir()
+        self.archive("native/low", 1)
+        arguments = ("--link-dir", "native/high", "--link-dir", "native/low", "--link-lib", "shadow")
+        before = self.warm(*arguments)
+        self.archive("native/high", 2)
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
+        _, after, cohort = self.compile(*arguments)
+        self.assertEqual(after["cacheStatus"], "miss")
+        self.assertNotEqual(before["cacheKey"], after["cacheKey"])
+        self.run_cohort(cohort)
+        self.archive("native/high", 3)
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 43", "== 44"))
+        _, changed, cohort = self.compile(*arguments)
+        self.assertEqual(changed["cacheStatus"], "miss")
+        self.assertNotEqual(after["cacheKey"], changed["cacheKey"])
+        self.run_cohort(cohort)
+
+    def test_unowned_cache_falls_back_without_modifying_user_files(self):
+        (self.root / "cache").mkdir()
+        self.write("cache/hand-written.txt", "preserve this")
+        _, report, cohort = self.compile()
+        self.assertEqual(report["cacheStatus"], "unavailable")
+        self.assertEqual((self.root / "cache/hand-written.txt").read_text(), "preserve this")
+        self.run_cohort(cohort)
+
+    @unittest.skipIf(os.name != "nt" and os.uname().sysname == "Darwin", "GNU assembler fixture")
+    def test_external_assembler_input_bypasses_reuse(self):
+        (self.root / "native/payload.bin").write_bytes(b"\x90")
+        self.write("native/fixture.cpp", r'''#include "fixture.h"
+asm(".inc" "bin \"native/payload.bin\"\n");
+int Answer(int value) { return value + 1; }
+''')
+        _, report, cohort = self.compile()
+        self.assertEqual(report["cacheStatus"], "bypass")
+        self.assertTrue(any("assembler-external-inputs" in reason for reason in report["incompleteReasons"]))
+        self.assertFalse((self.root / "cache/entry-v1").exists())
+        self.run_cohort(cohort)
+
+    def test_corrupt_native_cache_is_a_miss(self):
+        self.warm()
+        (self.root / "cache/producer-v1").write_bytes(b"corrupt cached native library")
+        _, report, cohort = self.compile()
+        self.assertEqual(report["cacheStatus"], "miss")
+        self.run_cohort(cohort)
+
+    def test_explicit_rebuild_does_not_hit(self):
+        self.warm()
+        output, report, cohort = self.compile("--native-adapter-rebuild")
+        self.assertNotIn("cache: hit", output)
+        self.assertEqual(report["cacheStatus"], "miss")
+        self.run_cohort(cohort)
+
+    def test_failed_native_build_preserves_last_success(self):
+        self.warm()
+        before = {name: (self.root / name).read_bytes() for name in
+                  (self.native.name, "program.wiob", "requirements.json", "dependencies.json", "cache/entry-v1")}
+        self.write("native/inner.h", "#error deliberate native compile failure\n")
+        self.compile(success=False)
+        for name, content in before.items():
+            self.assertEqual((self.root / name).read_bytes(), content, name)
+
+    def test_unclassified_options_bypass_reuse(self):
+        self.warm()
+        _, report, cohort = self.compile("--backend-arg=-fno-omit-frame-pointer")
+        self.assertEqual(report["cacheStatus"], "bypass")
+        self.run_cohort(cohort)
+
+    def test_private_cohorts_survive_later_builds(self):
+        _, _, first = self.compile()
+        initial = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in first.iterdir()}
+        _, _, second = self.compile("--native-adapter-rebuild")
+        self.assertEqual(initial, {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in first.iterdir()})
+        self.run_cohort(first)
+        self.run_cohort(second)
+
+    def test_concurrent_builds_keep_their_own_native_flavor(self):
+        self.write("main.wio", '''using cpp::header("fixture.h");
+[Native, CppName(Answer)] fn Answer(value: i32) -> i32;
+fn Entry() -> i32 { return Answer(0); }
+''')
+        cohorts = [self.root / "cohorts" / uuid.uuid4().hex for _ in range(2)]
+        def launch(index):
+            result = subprocess.run(self.arguments(cohorts[index], [f"--backend-arg=-DANSWER_OFFSET={index + 1}"]),
+                                    cwd=self.root, env=self.environment, capture_output=True, text=True,
+                                    encoding="utf-8", errors="replace", timeout=180)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(launch, range(2)))
+        for index, cohort in enumerate(cohorts):
+            self.run_cohort(cohort, expected=index + 1)
+
+
+if __name__ == "__main__":
+    unittest.main(argv=[__file__, *TEST_ARGS])

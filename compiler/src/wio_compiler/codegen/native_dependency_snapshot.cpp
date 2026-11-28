@@ -1,4 +1,5 @@
 #include "wio/codegen/native_dependency_snapshot.h"
+#include "wio/codegen/native_cpp_cache_policy.h"
 
 #include "std_hash.h"
 #include "std_serialization.h"
@@ -8,6 +9,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <fstream>
+#include <regex>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -129,14 +131,14 @@ namespace wio::codegen
     void NativeDependencySnapshot::addInput(const std::filesystem::path& path, std::string_view role)
     {
         const auto key = pathText(path);
-        observedPaths_.push_back(path);
         if (inputs_.contains(key))
             return;
-        if (inputs_.size() >= InputLimit)
+        if (observedPaths_.size() >= InputLimit)
         {
             reason("input-count-limit");
             return;
         }
+        observedPaths_.push_back(path);
         std::string bytes;
         if (!readBounded(path, bytes, std::min(FileLimit, TotalLimit - hashedBytes_)))
         {
@@ -254,9 +256,26 @@ namespace wio::codegen
             addInput(source, "native-source");
         for (const auto& input : config_.explicitInputs)
             addInput(input, "explicit-native-input");
-        for (const char* key : {"PATH", "CPATH", "CPLUS_INCLUDE_PATH", "C_INCLUDE_PATH", "LIBRARY_PATH",
-                                "COMPILER_PATH", "GCC_EXEC_PREFIX", "SDKROOT", "DEVELOPER_DIR", "INCLUDE", "LIB",
-                                "LANG", "LC_ALL", "SOURCE_DATE_EPOCH", "MACOSX_DEPLOYMENT_TARGET"})
+        for (const char* key : {"PATH",
+                                "CPATH",
+                                "CPLUS_INCLUDE_PATH",
+                                "C_INCLUDE_PATH",
+                                "LIBRARY_PATH",
+                                "COMPILER_PATH",
+                                "GCC_EXEC_PREFIX",
+                                "SDKROOT",
+                                "DEVELOPER_DIR",
+                                "INCLUDE",
+                                "LIB",
+                                "LANG",
+                                "LC_ALL",
+                                "LC_CTYPE",
+                                "SOURCE_DATE_EPOCH",
+                                "MACOSX_DEPLOYMENT_TARGET",
+                                "LD_PRELOAD",
+                                "LD_LIBRARY_PATH",
+                                "DYLD_INSERT_LIBRARIES",
+                                "DYLD_LIBRARY_PATH"})
         {
             const auto [present, value] = environmentValue(key);
             environment_[key] = present ? runtime::std_hash::Sha256(std::string("set:") + value) : "unset";
@@ -313,10 +332,16 @@ namespace wio::codegen
             for (const auto& path : paths)
                 addInput(common::filesystem::fromUtf8(path), "preprocessor-input");
             if (readBounded(preprocessed, bytes, FileLimit))
+            {
                 preprocessed_.push_back(runtime::std_hash::Sha256(bytes));
+                if (config_.enableCache && NativeCppCachePolicy::hasExternalAssemblerInputs(bytes))
+                    reason("assembler-external-inputs-unclassified: " + pathText(sources[i]));
+            }
             else
                 reason("preprocessed-output-unreadable-or-oversized: " + pathText(sources[i]));
         }
+        if (config_.enableCache)
+            captureLinkContext();
     }
 
     std::vector<std::string> NativeDependencySnapshot::linkerCaptureArguments()
@@ -374,7 +399,7 @@ namespace wio::codegen
         return {};
     }
 
-    void NativeDependencySnapshot::captureAfterBuild(const std::filesystem::path& artifact)
+    void NativeDependencySnapshot::captureAfterBuild(const std::filesystem::path& artifact, bool reused)
     {
         // Validate files observed before the compiler/linker ran. This detects
         // ordinary concurrent changes, not arbitrary A->B->A filesystem races.
@@ -389,7 +414,7 @@ namespace wio::codegen
                 reason("input-changed-during-build: " + key);
             }
         }
-        if (!linkerDependencies_.empty())
+        if (!reused && !linkerDependencies_.empty())
         {
             std::string bytes;
             std::vector<std::string> paths;
@@ -400,7 +425,18 @@ namespace wio::codegen
                 reason("linker-dependency-capture-malformed");
             else
                 for (const auto& path : paths)
-                    addInput(common::filesystem::fromUtf8(path), "linker-input");
+                {
+                    const auto file = common::filesystem::fromUtf8(path);
+                    if (std::ranges::any_of(config_.derivedObjects,
+                                            [&](const auto& derived) { return samePath(file, derived); }))
+                        continue;
+                    if (config_.enableCache && !inputs_.contains(pathText(file)))
+                        reason("unpredicted-linker-input: " + pathText(file));
+                    addInput(file, "linker-input");
+                    if (auto found = inputs_.find(pathText(file));
+                        found != inputs_.end() && found->second.role == "link-library-candidate")
+                        found->second.role = "linker-input";
+                }
         }
         std::string bytes;
         if (readBounded(artifact, bytes, FileLimit))
@@ -408,6 +444,446 @@ namespace wio::codegen
         else
             reason("artifact-unreadable-or-oversized");
         captureFinished_ = true;
+    }
+
+    void NativeDependencySnapshot::setCacheStatus(std::string status)
+    {
+        cacheStatus_ = std::move(status);
+    }
+
+    std::string NativeDependencySnapshot::cacheKey() const
+    {
+        if (!config_.enableCache || !optionsUnderstood_ || !reasons_.empty() || !knownInputsStable_ ||
+            searchState_.empty())
+            return {};
+        std::string key = "wio-native-adapter-key-v1\n";
+        const auto append = [&](std::string_view value)
+        {
+            key += std::to_string(value.size()) + ':';
+            key += value;
+        };
+        append(config_.requirementsSha256);
+        append(config_.version);
+        append(config_.target);
+        append(pathText(std::filesystem::current_path()));
+        append(jsonArray(config_.compileArguments));
+        append(jsonArray(config_.linkArguments));
+        append(jsonArray(preprocessed_));
+        for (const auto* map : {&probes_, &environment_, &searchState_})
+            for (const auto& [name, value] : *map)
+            {
+                append(name);
+                append(value);
+            }
+        for (const auto& [name, input] : inputs_)
+        {
+            append(name);
+            append(input.resolvedPath);
+            append(input.sha256);
+        }
+        return runtime::std_hash::Sha256(key);
+    }
+
+    void NativeDependencySnapshot::captureLinkScript(const std::filesystem::path& path)
+    {
+        if (!inspectedScripts_.insert(pathText(path)).second)
+            return;
+        std::string bytes;
+        if (!readBounded(path, bytes, FileLimit))
+            return;
+        // Archives, ELF, PE and Mach-O are binary linker inputs. Text-based
+        // Darwin stubs are themselves hashed; external references are handled
+        // conservatively by the actual-link dependency closure check.
+        if (bytes.starts_with("!<arch>\n") ||
+            bytes.starts_with("\x7f"
+                              "ELF") ||
+            bytes.starts_with("MZ") || bytes.starts_with("---") ||
+            (bytes.size() >= 4 &&
+             (static_cast<unsigned char>(bytes[0]) == 0xcf || static_cast<unsigned char>(bytes[0]) == 0xce ||
+              static_cast<unsigned char>(bytes[0]) == 0xfe || static_cast<unsigned char>(bytes[0]) == 0xca)))
+            return;
+        if (bytes.find('\0') != std::string::npos)
+            return;
+        if (bytes.find("SEARCH_DIR") != std::string::npos || bytes.find("INCLUDE") != std::string::npos)
+        {
+            reason("link-script-search-unclassified: " + pathText(path));
+            return;
+        }
+        // The common GNU libc/libm GROUP scripts reference absolute inputs.
+        // Reject relative file searches rather than guessing ld's resolution.
+        bytes = std::regex_replace(bytes, std::regex(R"(/\*[\s\S]*?\*/)"), " ");
+        bytes = std::regex_replace(bytes, std::regex(R"(OUTPUT_FORMAT\s*\([^)]*\))"), " ");
+        std::istringstream tokens(bytes);
+        std::string token;
+        while (tokens >> token)
+        {
+            for (char& c : token)
+                if (c == '(' || c == ')' || c == ';' || c == ',')
+                    c = ' ';
+            std::istringstream parts(token);
+            std::string part;
+            while (parts >> part)
+            {
+                if (part == "GROUP" || part == "INPUT" || part == "AS_NEEDED")
+                    continue;
+                if (part.starts_with("-l") && part.size() > 2)
+                {
+                    captureLibraryCandidates(part.substr(2));
+                    continue;
+                }
+                const auto input = common::filesystem::fromUtf8(part);
+                if (!input.is_absolute())
+                {
+                    if (input.has_parent_path())
+                    {
+                        reason("link-script-input-unclassified: " + pathText(path));
+                        return;
+                    }
+                    bool found = false;
+                    // GNU script bare inputs use the same search directories.
+                    // Include cwd explicitly, without making it a general -l dir.
+                    auto directories = cacheSearchDirectories_;
+                    directories.push_back(std::filesystem::current_path());
+                    for (const auto& directory : directories)
+                    {
+                        const auto file = directory / input;
+                        std::error_code error;
+                        const bool exists = std::filesystem::is_regular_file(file, error);
+                        searchState_["script-input:" + pathText(file)] = exists ? resolvedText(file) : "missing";
+                        if (exists)
+                        {
+                            found = true;
+                            addInput(file, "link-script-input");
+                            captureLinkScript(file);
+                        }
+                    }
+                    if (!found)
+                        reason("link-script-input-unresolved: " + part);
+                    continue;
+                }
+                const bool observed = inputs_.contains(pathText(input));
+                addInput(input, "link-script-input");
+                if (!observed)
+                    captureLinkScript(input);
+            }
+        }
+    }
+
+    void NativeDependencySnapshot::captureLibraryCandidates(const std::string& library)
+    {
+        std::vector<std::string> candidates;
+        if (library.starts_with(':') && !common::filesystem::fromUtf8(library.substr(1)).has_parent_path())
+            candidates.push_back(library.substr(1));
+        else if (!library.empty() &&
+                 library.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_+.-") ==
+                     std::string::npos)
+            candidates = {"lib" + library + ".so",
+                          "lib" + library + ".a",
+                          "lib" + library + ".dylib",
+                          "lib" + library + ".tbd",
+                          "lib" + library + ".dll.a",
+                          library + ".dll.a",
+                          library + ".lib",
+                          "lib" + library + ".lib",
+                          dllSearchPrefix_ + library + ".dll",
+                          "lib" + library + ".dll",
+                          library + ".dll"};
+        else
+        {
+            reason("library-search-name-unclassified: " + library);
+            return;
+        }
+        for (const auto& directory : cacheSearchDirectories_)
+            for (const auto& candidate : candidates)
+            {
+                const auto file = directory / common::filesystem::fromUtf8(candidate);
+                std::error_code error;
+                if (std::filesystem::is_regular_file(file, error))
+                {
+                    addInput(file, "link-library-candidate");
+                    captureLinkScript(file);
+                }
+            }
+    }
+
+    void NativeDependencySnapshot::captureLinkContext()
+    {
+        for (const auto& arg : config_.compileArguments)
+            if (arg.starts_with("-std=") && arg != "-std=c++20" && arg != "-std=gnu++20")
+                reason("cache-language-mode-unclassified: " + arg);
+        for (const auto* name : {"LD_PRELOAD", "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES", "DYLD_LIBRARY_PATH"})
+        {
+            const auto [present, value] = environmentValue(name);
+            if (present && !value.empty())
+                reason(std::string("tool-loader-environment-unclassified: ") + name);
+        }
+        std::vector<std::string> command{common::filesystem::toUtf8(config_.compiler), "-###"};
+        command.insert(command.end(), config_.compileArguments.begin(), config_.compileArguments.end());
+        command.push_back(common::filesystem::toUtf8(config_.generatedSource));
+        command.insert(command.end(), config_.linkArguments.begin(), config_.linkArguments.end());
+        const auto planned = runner_(command);
+        if (planned.exitCode != 0 || planned.output.size() > DependencyLimit)
+        {
+            reason("driver-link-plan-unavailable");
+            return;
+        }
+        const auto words = [](std::string_view line)
+        {
+            std::vector<std::string> result;
+            std::string word;
+            char quote = 0;
+            for (std::size_t i = 0; i < line.size(); ++i)
+            {
+                const char c = line[i];
+                if (c == '\\' && i + 1 < line.size() &&
+                    (line[i + 1] == '\\' || line[i + 1] == '"' || line[i + 1] == '\'' || line[i + 1] == ' '))
+                    word += line[++i];
+                else if (quote)
+                {
+                    if (c == quote)
+                        quote = 0;
+                    else
+                        word += c;
+                }
+                else if (c == '"' || c == '\'')
+                    quote = c;
+                else if (std::isspace(static_cast<unsigned char>(c)))
+                {
+                    if (!word.empty())
+                    {
+                        result.push_back(word);
+                        word.clear();
+                    }
+                }
+                else
+                    word += c;
+            }
+            if (!word.empty())
+                result.push_back(word);
+            if (quote)
+                result.clear();
+            return result;
+        };
+        std::set<std::string> libraries;
+        std::set<std::filesystem::path> directories;
+        std::set<std::filesystem::path> tools;
+        std::string sysroot;
+        std::string dllPrefix = "cyg";
+        bool foundLinker = false;
+        std::istringstream lines(planned.output);
+        std::string line;
+        while (std::getline(lines, line))
+        {
+            auto args = words(line);
+            if (args.empty())
+                continue;
+            if (args.front().starts_with("COLLECT_GCC="))
+            {
+                const auto tool = resolveTool(args.front().substr(12));
+                if (!tool.empty())
+                {
+                    tools.insert(tool);
+                    addInput(tool, "toolchain-implementation");
+                }
+            }
+            const auto program = common::filesystem::fromUtf8(args.front());
+            const auto name = common::filesystem::toUtf8(program.filename());
+            const bool link = name == "ld" || name == "ld.exe" || name.starts_with("ld.") || name == "collect2" ||
+                              name == "collect2.exe";
+            foundLinker |= link;
+            for (std::size_t i = 0; i < args.size(); ++i)
+            {
+                const auto& arg = args[i];
+                if (arg == "-o")
+                {
+                    ++i;
+                    continue;
+                }
+                std::error_code error;
+                const auto file = common::filesystem::fromUtf8(arg);
+                if (file.is_absolute() && std::filesystem::is_regular_file(file, error))
+                {
+                    addInput(file, i == 0 ? "toolchain-implementation" : "driver-input");
+                    if (i == 0)
+                        tools.insert(file);
+                }
+                if (!link)
+                    continue;
+                if ((arg == "-L" || arg == "-l" || arg == "-syslibroot" || arg == "--sysroot") && i + 1 < args.size())
+                {
+                    const auto value = args[++i];
+                    if (arg == "-L")
+                        directories.insert(common::filesystem::fromUtf8(value));
+                    else if (arg == "-l")
+                        libraries.insert(value);
+                    else
+                        sysroot = value;
+                }
+                else if (arg.starts_with("-L") && arg.size() > 2)
+                    directories.insert(common::filesystem::fromUtf8(arg.substr(2)));
+                else if (arg.starts_with("-l") && arg.size() > 2)
+                    libraries.insert(arg.substr(2));
+                else if (arg.starts_with("--sysroot="))
+                    sysroot = arg.substr(10);
+                else if (arg.starts_with("--dll-search-prefix="))
+                    dllPrefix = arg.substr(20);
+                else if (arg == "-framework" || arg == "-weak_framework")
+                    reason("framework-link-search-unclassified");
+            }
+        }
+        if (!foundLinker || libraries.empty())
+        {
+            reason("driver-link-plan-unrecognized");
+            return;
+        }
+        const auto linker = resolveTool(probe("-print-prog-name=ld"));
+        if (linker.empty())
+        {
+            reason("linker-search-context-unavailable");
+            return;
+        }
+#ifdef __APPLE__
+        directories.insert(common::filesystem::fromUtf8(sysroot + "/usr/lib"));
+        const auto platform = runner_({"/usr/bin/sw_vers", "-buildVersion"});
+        if (platform.exitCode != 0)
+            reason("host-platform-context-unavailable");
+        else
+            probes_["host-platform-build"] = runtime::std_hash::Sha256(platform.output);
+#else
+        const auto script = runner_({common::filesystem::toUtf8(linker), "--verbose"});
+        if (script.output.find("SEARCH_DIR(") == std::string::npos || script.output.size() > DependencyLimit)
+        {
+            reason("linker-search-context-unclassified");
+            return;
+        }
+        probes_["linker-default-script"] = runtime::std_hash::Sha256(script.output);
+        if (sysroot.empty())
+            sysroot = probe("-print-sysroot");
+        const std::regex directoryPattern(R"wio(SEARCH_DIR\("([^"]*)"\))wio");
+        for (auto i = std::sregex_iterator(script.output.begin(), script.output.end(), directoryPattern);
+             i != std::sregex_iterator(); ++i)
+        {
+            auto value = (*i)[1].str();
+            if (value.starts_with('='))
+                value = sysroot + value.substr(1);
+            directories.insert(common::filesystem::fromUtf8(value));
+        }
+#endif
+        cacheSearchDirectories_.assign(directories.begin(), directories.end());
+        dllSearchPrefix_ = dllPrefix;
+        for (const auto& directory : directories)
+        {
+            std::error_code error;
+            const auto status = std::filesystem::status(directory, error);
+            if (error && error != std::errc::no_such_file_or_directory)
+            {
+                reason("link-search-directory-unreadable: " + pathText(directory));
+                continue;
+            }
+            std::vector<std::string> names;
+            if (std::filesystem::is_directory(status))
+            {
+                for (std::filesystem::directory_iterator iterator(directory, error), end; !error && iterator != end;
+                     iterator.increment(error))
+                {
+                    names.push_back(common::filesystem::toUtf8(iterator->path().filename()));
+                    if (names.size() > InputLimit)
+                    {
+                        reason("link-search-directory-limit");
+                        break;
+                    }
+                }
+                if (error)
+                    reason("link-search-directory-unreadable: " + pathText(directory));
+            }
+            std::ranges::sort(names);
+            searchState_[pathText(directory)] = runtime::std_hash::Sha256(
+                resolvedText(directory) + (std::filesystem::is_directory(status) ? "directory:" : "missing:") +
+                jsonArray(names));
+        }
+        for (const auto& library : libraries)
+            captureLibraryCandidates(library);
+        for (const auto& input : config_.explicitInputs)
+            captureLinkScript(input);
+        // Compiler implementation dependencies in a bundled Windows toolchain
+        // can change independently of g++.exe. Fingerprint its adjacent DLLs.
+#ifdef _WIN32
+        std::wstring system(MAX_PATH, L'\0');
+        const auto length = GetSystemDirectoryW(system.data(), static_cast<UINT>(system.size()));
+        if (length == 0 || length >= system.size())
+            reason("host-platform-context-unavailable");
+        else
+        {
+            system.resize(length);
+            for (const auto* library : {L"kernel32.dll", L"kernelbase.dll", L"ntdll.dll", L"ucrtbase.dll"})
+            {
+                const auto file = std::filesystem::path(system) / library;
+                std::error_code error;
+                if (std::filesystem::is_regular_file(file, error))
+                    addInput(file, "host-platform-library");
+            }
+        }
+        tools.insert(config_.compiler);
+        std::set<std::filesystem::path> toolDirectories;
+        for (const auto& tool : tools)
+            toolDirectories.insert(tool.parent_path());
+        for (const auto& directory : toolDirectories)
+        {
+            std::error_code error;
+            for (std::filesystem::directory_iterator iterator(directory, error), end; !error && iterator != end;
+                 iterator.increment(error))
+            {
+                auto extension = common::filesystem::toUtf8(iterator->path().extension());
+                std::ranges::transform(extension, extension.begin(),
+                                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+                if (extension == ".dll")
+                    addInput(iterator->path(), "toolchain-library");
+            }
+            if (error)
+                reason("toolchain-directory-unreadable");
+        }
+#else
+        for (const auto& tool : tools)
+        {
+#ifdef __APPLE__
+            const auto dependencies = runner_({"/usr/bin/otool", "-L", common::filesystem::toUtf8(tool)});
+#else
+            const auto dependencies = runner_({"ldd", common::filesystem::toUtf8(tool)});
+#endif
+            if (dependencies.exitCode != 0)
+            {
+                if (dependencies.output.find("not a dynamic executable") == std::string::npos &&
+                    dependencies.output.find("statically linked") == std::string::npos)
+                    reason("toolchain-dynamic-dependencies-unclassified: " + pathText(tool));
+                continue;
+            }
+            std::istringstream entries(dependencies.output);
+            std::string entry;
+            while (std::getline(entries, entry))
+            {
+                if (entry.find("not found") != std::string::npos)
+                    reason("toolchain-dynamic-dependency-unresolved");
+                if (const auto arrow = entry.find("=>"); arrow != std::string::npos)
+                    entry = entry.substr(arrow + 2);
+                if (const auto bracket = entry.find(" ("); bracket != std::string::npos)
+                    entry.resize(bracket);
+                entry = trim(entry);
+                const auto file = common::filesystem::fromUtf8(entry);
+                if (file.is_absolute())
+                {
+                    std::error_code error;
+                    if (std::filesystem::is_regular_file(file, error))
+                        addInput(file, "toolchain-library");
+#ifdef __APPLE__
+                    else if (!entry.starts_with("/usr/lib/") && !entry.starts_with("/System/Library/"))
+                        reason("toolchain-dynamic-dependency-unresolved: " + entry);
+#endif
+                }
+                else if (entry.starts_with("@"))
+                    reason("toolchain-dynamic-dependency-unresolved: " + entry);
+            }
+        }
+#endif
     }
 
     bool NativeDependencySnapshot::containsInput(const std::filesystem::path& path) const
@@ -434,11 +910,15 @@ namespace wio::codegen
     {
         using runtime::std_serialization::JsonQuote;
         std::string out = "{\n  \"schemaVersion\": 1,\n  \"kind\": \"wio-native-dependencies\",\n"
-                          "  \"algorithm\": \"sha256\",\n  \"cacheReuseEnabled\": false,\n"
+                          "  \"algorithm\": \"sha256\",\n  \"cacheReuseEnabled\": " +
+                          std::string(config_.enableCache ? "true" : "false") +
+                          ",\n"
                           "  \"requiresFreshPreprocessing\": true,\n  \"requiresFreshLinkResolution\": true,\n"
                           "  \"hermeticBuild\": false,\n  \"observationComplete\": ";
         out += captureFinished_ && reasons_.empty() ? "true" : "false";
         out += ",\n  \"knownInputsStable\": " + std::string(knownInputsStable_ ? "true" : "false");
+        out += ",\n  \"cacheStatus\": " + JsonQuote(cacheStatus_);
+        out += ",\n  \"cacheKey\": " + JsonQuote(cacheKey());
         out += ",\n  \"requirementsSha256\": " + JsonQuote(config_.requirementsSha256);
         out += ",\n  \"artifactSha256\": " + JsonQuote(artifactSha256_);
         out += ",\n  \"wioVersion\": " + JsonQuote(config_.version);
@@ -465,6 +945,7 @@ namespace wio::codegen
         };
         object("toolchainProbeSha256", probes_);
         object("environmentSha256", environment_);
+        object("linkSearchStateSha256", searchState_);
         out += ",\n  \"inputs\": [";
         bool first = true;
         for (const auto& [key, input] : inputs_)
