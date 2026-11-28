@@ -35,6 +35,7 @@ realm SelfHostedProject {
         vmBridgeOutput: string;
         vmNativeRequirementsOutput: string;
         vmNativeDependenciesOutput: string;
+        vmNativeAdapterCacheDirectory: string;
         vmExecutableOutput: string;
         vmRunner: string;
         vmStandardNativeLibrary: string;
@@ -461,6 +462,7 @@ realm SelfHostedProject {
         );
         info.vmNativeRequirementsOutput = info.vmBridgeOutput + ".requirements.json";
         info.vmNativeDependenciesOutput = info.vmBridgeOutput + ".dependencies.json";
+        info.vmNativeAdapterCacheDirectory = info.vmBridgeOutput + ".cache";
         info.vmNativeLibraries = ResolvePaths(info.projectRoot, ManifestArray(manifest, "vm.nativeLibraries"));
         info.vmExecutableOutput = path::AbsoluteFromRaw(
             info.projectRoot,
@@ -577,6 +579,7 @@ realm SelfHostedProject {
         description += ", \"bridge\": " + serialization::QuoteJson(info.vmBridgeOutput);
         description += ", \"nativeRequirements\": " + serialization::QuoteJson(info.vmNativeRequirementsOutput);
         description += ", \"nativeDependencies\": " + serialization::QuoteJson(info.vmNativeDependenciesOutput);
+        description += ", \"nativeAdapterCache\": " + serialization::QuoteJson(info.vmNativeAdapterCacheDirectory);
         description += ", \"executable\": " + serialization::QuoteJson(info.vmExecutableOutput);
         description += ", \"runner\": " + serialization::QuoteJson(info.vmRunner);
         description += ", \"standardNativeLibrary\": " + serialization::QuoteJson(info.vmStandardNativeLibrary);

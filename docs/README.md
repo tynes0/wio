@@ -2,6 +2,8 @@
 
 This directory is the main documentation map for Wio.
 
+Wio 0.20.5: [native VM adapter cache and private build cohorts](WIO_0_20_5_RELEASE_NOTES.md).
+
 Wio 0.20.4: [native dependency records](WIO_0_20_4_RELEASE_NOTES.md).
 
 Wio 0.20.3: [native adapter requirements identities](WIO_0_20_3_RELEASE_NOTES.md).

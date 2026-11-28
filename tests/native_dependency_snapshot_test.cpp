@@ -1,6 +1,7 @@
 #include "wio/codegen/native_dependency_snapshot.h"
 #include "wio/common/filesystem/filesystem.h"
 
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -35,6 +36,16 @@ int main()
         require(!Snapshot::parseMakeDependencies("no rule", paths), "reject malformed rules");
         require(!Snapshot::parseMakeDependencies("t:\n", paths), "empty closure is not complete");
         require(!Snapshot::parseMakeDependencies(std::string("t: a\0b", 7), paths), "reject NUL");
+
+        const std::string linkPath = R"(C:\Project İstanbul\native/libshadow.a)";
+        require(Snapshot::parseGnuLinkDependencies("out.dll: \\\r\n  " + linkPath +
+                                                       " \\\r\n  /native/last object.o\r\n\r\n" + linkPath + ":\r\n",
+                                                   paths),
+                "GNU ld raw paths, continuations and CRLF");
+        require(paths == std::vector<std::string>({"/native/last object.o", linkPath}), "GNU ld path boundaries");
+        require(!Snapshot::parseGnuLinkDependencies("out: \\\n  one.a \\\n", paths), "reject truncated ld inputs");
+        require(!Snapshot::parseGnuLinkDependencies("out: \\\n  one.a\nunknown.a:\n", paths), "reject unknown ld rule");
+        require(!Snapshot::parseGnuLinkDependencies("out: one.a two.a\n", paths), "do not guess alternate ld formats");
 
         std::vector<std::string> missing;
         std::string darwin;
@@ -116,6 +127,54 @@ int main()
         unknown.captureAfterBuild(artifact);
         require(unknown.toJson().find("unclassified-compile-option") != std::string::npos, "unknown input reason");
         config.compileArguments.pop_back();
+        config.enableCache = true;
+        bool guardedDateExpansion = false;
+        Snapshot guarded(config,
+                         [&](const std::vector<std::string>& args)
+                         {
+                             if (std::ranges::find(args, "-E") != args.end())
+                                 guardedDateExpansion = std::ranges::find(args, "-Werror=date-time") != args.end();
+                             return runner(args);
+                         });
+        guarded.captureBeforeBuild();
+        require(guardedDateExpansion, "volatile date expansion must not authorize reuse");
+        for (const auto* argument :
+             {"-DONLY_LINK=1", "-Wl,@hidden.rsp", "-Wl,-T,hidden.ld", "-fplugin=hidden.so", "@hidden.rsp"})
+        {
+            config.linkArguments = {argument};
+            bool planned = false;
+            Snapshot unclassifiedLink(config,
+                                      [&](const std::vector<std::string>& args)
+                                      {
+                                          planned |= std::ranges::find(args, "-###") != args.end();
+                                          require(std::ranges::find(args, argument) == args.end(),
+                                                  "unknown link flags are not probed");
+                                          return runner(args);
+                                      });
+            unclassifiedLink.captureBeforeBuild();
+            require(!planned && unclassifiedLink.cacheKey().empty(), "unclassified link context never reuses");
+            require(unclassifiedLink.containsInput(header), "safe header observations remain available");
+            require(unclassifiedLink.toJson().find("unclassified-link-option") != std::string::npos,
+                    "explain link-only flag bypass");
+        }
+        config.linkArguments.clear();
+        for (const auto* argument : {"-march=native", "-mtune=native", "-mcpu=native"})
+        {
+            config.compileArguments.push_back(argument);
+            Snapshot cpu(config, runner);
+            cpu.captureBeforeBuild();
+            require(cpu.cacheKey().empty(), "host-dependent CPU expansion is not cacheable");
+            require(cpu.toJson().find("host-cpu-option-unclassified") != std::string::npos,
+                    "explain CPU context bypass");
+            config.compileArguments.pop_back();
+        }
+        config.enableCache = false;
+        config.compileArguments.insert(config.compileArguments.end(), {"-D", "PAIR_VALUE=1"});
+        config.linkArguments = {"-D", "PAIR_VALUE=1"};
+        Snapshot repeatedPair(config, runner);
+        repeatedPair.captureBeforeBuild();
+        require(!repeatedPair.linkerCaptureArguments().empty(), "complete repeated compile options are accepted");
+        config.compileArguments.resize(1);
         config.linkArguments = {"-fuse-ld=custom"};
         Snapshot customLinker(config, runner);
         customLinker.captureBeforeBuild();

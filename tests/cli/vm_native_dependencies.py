@@ -1,4 +1,4 @@
-"""Native dependency observations. No adapter cache reuse is enabled here."""
+"""Native dependency observations, including forced rebuilds of the project adapter."""
 
 import argparse
 import hashlib
@@ -70,7 +70,7 @@ fn Entry() -> i32 { return Answer(41) == 42 ? 0 : 9; }
         value = json.loads(self.report_path.read_text(encoding="utf-8"))
         self.assertEqual(value["kind"], "wio-native-dependencies")
         self.assertEqual(value["schemaVersion"], 1)
-        self.assertFalse(value["cacheReuseEnabled"])
+        self.assertTrue(value["cacheReuseEnabled"])
         self.assertFalse(value["hermeticBuild"])
         self.assertTrue(value["requiresFreshPreprocessing"])
         self.assertTrue(value["requiresFreshLinkResolution"])

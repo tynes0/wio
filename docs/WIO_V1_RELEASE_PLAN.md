@@ -185,6 +185,17 @@ backend functionality.
   Fresh preprocessing and link resolution are required for future cache validity.
   The next slice remains 0.20.5 safe adapter cache integration, not SDK closure.
   See [dependency scope](WIO_0_20_4_RELEASE_NOTES.md).
+  **0.20.5 implementation:** project VM executables can reuse a verified native
+  adapter after fresh dependency/toolchain/link-resolution probes; ordinary Wio
+  bodies still produce fresh bytecode. Private per-request cohorts connect the
+  compiler output to CLI packaging. Unknown contexts bypass reuse. This does
+  not close shared/static wrapper separation or SDK feature parity. See
+  [cache scope](WIO_0_20_5_RELEASE_NOTES.md); release qualification is required
+  before treating the implementation as shipped.
+  **Accepted 0.20.5 platform boundary (2026-11-28):** qualify native adapter reuse
+  for classified Windows/Linux GNU toolchains. macOS keeps native compilation
+  and private-cohort packaging through an explicit safe bypass. Apple rpath and
+  SDK re-export cache closure remains open; do not claim macOS cache parity.
 
 The first blocker belongs to VM runtime/CLI correctness and pass 2; the second
 belongs to the existing generated-build-cost gate and pass 3. Under the approved
@@ -230,6 +241,37 @@ or marked complete by this reorder. Keep baselines/regression checks during
 earlier families and fix severe correctness, scaling or performance regressions
 when found rather than waiting for `0.24.x`. Remaining lifecycle/borrow/cleanup
 and compatibility hardening belongs to the existing gates, not new feature scope.
+
+### Website reference and bilingual polish (accepted 2026-11-28)
+
+Complete the learning/reference website alongside the IDE/tooling and product
+closure work, before starting the heavy optimization families. This is part of
+the existing documentation/product gates, not an additional release family.
+
+- Provide exactly two supported site languages initially: English and Turkish.
+  Localization covers navigation, search, controls, examples and explanations,
+  every documentation page, std/builtin references, release content and IDE/tool
+  installation instructions, not only the landing page.
+- Explain the language's supported behavior systematically, including ownership,
+  initialization, conversions, failure, async and native boundaries. The reference
+  must be usable by the language author as well as new users; an index of source
+  signatures is not a substitute for explanations.
+- Document all public std functions/types/enums, attributes and user-facing
+  builtins with purpose, parameters, return values, errors, relevant lifetime or
+  ownership rules, restrictions and runnable examples. Keep internal/compatibility
+  declarations clearly distinct from recommended APIs.
+- Add the shipped IDE/editor tools and their setup paths as those clients reach
+  their release gates. Keep reference coverage and both translations aligned
+  with each documented release; identify missing/stale translations explicitly.
+- Finish the reference-inspired interaction/motion pass, including usable
+  navigation previews and visible scroll transitions, with keyboard, mobile and
+  reduced-motion behavior. The current website is not the final visual gate.
+
+A live compiler/playground remains a proposed website feature. An initial
+release-aligned check/VM-run service needs isolated execution, bounded time,
+memory/output, network restrictions and an agreed hosting budget before public
+execution is enabled. No paid execution service is authorized by this note.
+This website work does not interrupt the active 0.20.5 adapter-cache patch.
 
 ### Historical planning scopes (v0.13-v0.19)
 
