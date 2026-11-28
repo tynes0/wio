@@ -741,6 +741,12 @@ namespace wio::codegen
             if (present && !value.empty())
                 reason(std::string("tool-loader-environment-unclassified: ") + name);
         }
+#ifdef __APPLE__
+        // The Apple rpath/re-export closure is not a classified cache contract
+        // yet. Keep native builds working without promising unsafe reuse.
+        reason("apple-toolchain-cache-reuse-pending");
+        return;
+#endif
         std::vector<std::string> command{common::filesystem::toUtf8(config_.compiler), "-###"};
         command.insert(command.end(), config_.compileArguments.begin(), config_.compileArguments.end());
         command.push_back(common::filesystem::toUtf8(config_.generatedSource));

@@ -6,13 +6,16 @@ All notable user-facing changes to Wio are recorded here.
 
 ### Added
 
-- Verified project VM executable native-adapter reuse after fresh native
+- Verified project VM executable native-adapter reuse on classified Windows/Linux
+  GNU toolchains after fresh native
   requirement, preprocessing, toolchain and linker-resolution observations.
 - Owned, digest-checked single-entry cache; `--rebuild` forces recompilation.
 - Per-request producer/bytecode cohorts and receipts for CLI packaging, plus
   OS-backed build/cache locks and conservative bypass for unclassified contexts.
 - Separate GNU ld dependency parsing for raw filenames, including Windows ANSI
   paths already present in the observed native inputs.
+- Explicit macOS safe bypass while Apple toolchain rpath/re-export cache closure
+  remains open; normal native builds and private-cohort VM packaging remain supported.
 
 Ordinary Wio bodies still compile to fresh bytecode. Native execution remains
 the default; shared/static wrapper separation remains a later 0.20.x patch.

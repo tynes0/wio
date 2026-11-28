@@ -1,6 +1,6 @@
 # Wio 0.20.5 native VM adapter cache
 
-Project-specific VM executable adapters can now be reused after a Wio-only
+On classified Windows/Linux GNU toolchains, project-specific VM executable adapters can now be reused after a Wio-only
 change that preserves the native binding contract. The program is still checked
 and compiled to fresh bytecode; a hit skips native object compilation and linking.
 This is a correctness/build-path patch, not a claim that all warm builds are fast.
@@ -72,6 +72,13 @@ multi-file transaction. Consumers that independently race on a public executable
 path are outside that private-handoff guarantee.
 
 ## Scope
+
+macOS uses an explicit safe fallback: `apple-toolchain-cache-reuse-pending`.
+Apple toolchain rpath and SDK re-export closure classification remains open.
+Native adapters are rebuilt normally; VM execution, fresh bytecode packaging
+and private-cohort isolation remain supported and tested. Cache-hit tests are
+not claimed for macOS in this patch. This release boundary was accepted on
+2026-11-28; the Apple cache resolver must be qualified before enabling reuse.
 
 This patch covers project VM executables. Shared/static host-wrapper build
 separation remains the next 0.20.x slice; SDK feature closure remains a separate

@@ -20,6 +20,8 @@ PARSER.add_argument("--wio-root", type=Path)
 OPTIONS, TEST_ARGS = PARSER.parse_known_args()
 WIO = OPTIONS.wio.resolve()
 RUNNER = OPTIONS.runner.resolve()
+APPLE_TOOLCHAIN = os.name != "nt" and os.uname().sysname == "Darwin"
+requires_reuse = unittest.skipIf(APPLE_TOOLCHAIN, "Apple adapter reuse is deferred; safe fallback is tested separately")
 
 
 class NativeFixture:
@@ -114,6 +116,7 @@ fn Entry() -> i32 { return Answer(41) == 42 ? 0 : 9; }
 
 
 class NativeAdapterCache(NativeFixture, unittest.TestCase):
+    @requires_reuse
     def test_vm_body_edit_reuses_native_producer(self):
         before = self.warm()
         self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace(
@@ -125,6 +128,7 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
         self.assertEqual(before["artifactSha256"], after["artifactSha256"])
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_transitive_header_change_invalidates_native(self):
         before = self.warm()
         self.write("native/inner.h", "#pragma once\n#define ANSWER_OFFSET 2\n")
@@ -134,6 +138,7 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
         self.assertNotEqual(before["cacheKey"], after["cacheKey"])
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_new_optional_header_invalidates_native(self):
         self.write("native/inner.h", '''#pragma once
 #if __has_include("optional.h")
@@ -150,6 +155,7 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
         self.assertNotEqual(before["cacheKey"], after["cacheKey"])
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_higher_priority_library_and_contents_are_revalidated(self):
         self.write("native/fixture.cpp", '#include "fixture.h"\nint External();\nint Answer(int value) { return value + External(); }\n')
         (self.root / "native/high").mkdir()
@@ -177,6 +183,7 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
         self.assertEqual((self.root / "cache/hand-written.txt").read_text(), "preserve this")
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_explicit_library_in_unicode_project(self):
         self.write("native/fixture.cpp", '#include "fixture.h"\nint External();\nint Answer(int value) { return value + External(); }\n')
         self.archive("native/low", 1)
@@ -198,6 +205,7 @@ int Answer(int value) { return value + 1; }
         self.assertFalse((self.root / "cache/entry-v1").exists())
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_corrupt_native_cache_is_a_miss(self):
         self.warm()
         (self.root / "cache/producer-v1").write_bytes(b"corrupt cached native library")
@@ -205,6 +213,7 @@ int Answer(int value) { return value + 1; }
         self.assertEqual(report["cacheStatus"], "miss")
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_explicit_rebuild_does_not_hit(self):
         self.warm()
         output, report, cohort = self.compile("--native-adapter-rebuild")
@@ -212,6 +221,7 @@ int Answer(int value) { return value + 1; }
         self.assertEqual(report["cacheStatus"], "miss")
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_failed_native_build_preserves_last_success(self):
         self.warm()
         before = {name: (self.root / name).read_bytes() for name in
@@ -222,7 +232,8 @@ int Answer(int value) { return value + 1; }
             self.assertEqual((self.root / name).read_bytes(), content, name)
 
     def test_unclassified_options_bypass_reuse(self):
-        self.warm()
+        if not APPLE_TOOLCHAIN:
+            self.warm()
         _, report, cohort = self.compile("--backend-arg=-fno-omit-frame-pointer")
         self.assertEqual(report["cacheStatus"], "bypass")
         self.run_cohort(cohort)
@@ -247,7 +258,8 @@ int Answer(int value) { return value + ANSWER_OFFSET; }
         self.run_cohort(cohort)
 
     def test_link_only_compile_flag_preserves_one_shot_semantics(self):
-        self.warm()
+        if not APPLE_TOOLCHAIN:
+            self.warm()
         self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
         _, report, cohort = self.compile("--link-lib=-DANSWER_OFFSET=2")
         self.assertEqual(report["cacheStatus"], "bypass")
@@ -259,12 +271,14 @@ int Answer(int value) { return value + ANSWER_OFFSET; }
                                    input="int fixture;", env=self.environment, capture_output=True, text=True, timeout=30)
         if supported.returncode:
             self.skipTest("backend does not support -march=native")
-        self.warm()
+        if not APPLE_TOOLCHAIN:
+            self.warm()
         _, report, cohort = self.compile("--backend-arg=-march=native")
         self.assertEqual(report["cacheStatus"], "bypass")
         self.assertTrue(any("host-cpu-option-unclassified" in reason for reason in report["incompleteReasons"]))
         self.run_cohort(cohort)
 
+    @requires_reuse
     def test_cache_storage_cannot_overwrite_a_native_input(self):
         self.warm()
         self.write("cache/producer-v1", "#define ANSWER_OFFSET 1\n")
@@ -332,6 +346,7 @@ enabled = false
         for staging in self.root.rglob(".vnc"):
             self.assertEqual(list(staging.iterdir()), [], "project packaging must release its private cohort")
 
+    @requires_reuse
     def test_project_run_repackages_fresh_bytecode_on_native_hit(self):
         self.execute("project", "run", "--backend", "vm")
         before = self.report()
@@ -345,6 +360,7 @@ enabled = false
         self.assertEqual(after["artifactSha256"], before["artifactSha256"])
         self.assert_cohorts_cleaned()
 
+    @requires_reuse
     def test_project_rebuild_and_failure_preserve_owned_cache(self):
         self.execute("project", "build", "--backend", "vm")
         self.report()
@@ -363,6 +379,18 @@ enabled = false
         self.write("wio.makewio", manifest.replace("[host]", 'linkLibraries = ["-DANSWER_OFFSET=2"]\n[host]'))
         self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
         self.execute("project", "run", "--backend", "vm")
+        self.assertEqual(self.report()["cacheStatus"], "bypass")
+        self.assert_cohorts_cleaned()
+
+    @unittest.skipUnless(APPLE_TOOLCHAIN, "Apple toolchain policy")
+    def test_apple_toolchain_uses_safe_project_fallback(self):
+        self.execute("project", "run", "--backend", "vm")
+        before = self.report()
+        self.assertEqual(before["cacheStatus"], "bypass")
+        self.assertIn("apple-toolchain-cache-reuse-pending", before["incompleteReasons"])
+        self.assertFalse((self.cache / "entry-v1").exists())
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("? 0 : 9", "? 7 : 9"))
+        self.execute("project", "run", "--backend", "vm", expected=7)
         self.assertEqual(self.report()["cacheStatus"], "bypass")
         self.assert_cohorts_cleaned()
 

@@ -192,6 +192,10 @@ backend functionality.
   not close shared/static wrapper separation or SDK feature parity. See
   [cache scope](WIO_0_20_5_RELEASE_NOTES.md); release qualification is required
   before treating the implementation as shipped.
+  **Accepted 0.20.5 platform boundary (2026-11-28):** qualify native adapter reuse
+  for classified Windows/Linux GNU toolchains. macOS keeps native compilation
+  and private-cohort packaging through an explicit safe bypass. Apple rpath and
+  SDK re-export cache closure remains open; do not claim macOS cache parity.
 
 The first blocker belongs to VM runtime/CLI correctness and pass 2; the second
 belongs to the existing generated-build-cost gate and pass 3. Under the approved
