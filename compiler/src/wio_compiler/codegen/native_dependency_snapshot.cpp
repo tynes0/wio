@@ -403,6 +403,11 @@ namespace wio::codegen
             const auto preprocessed = workspace_.file("preprocessed", i);
             std::vector<std::string> command{common::filesystem::toUtf8(config_.compiler)};
             command.insert(command.end(), arguments.begin(), arguments.end());
+            // A timestamp expanded again during compilation need not equal the
+            // probe's expansion. Keep these valid programs on the one-shot
+            // path instead of caching, or failing post-build revalidation.
+            if (config_.enableCache)
+                command.emplace_back("-Werror=date-time");
             for (const auto& argument : {"-E", "-P", "-MD", "-MF"})
                 command.emplace_back(argument);
             command.push_back(common::filesystem::toUtf8(dependencies));
@@ -535,14 +540,15 @@ namespace wio::codegen
                                                     static_cast<int>(path.size()), decoded.data(), size) == size)
                                 file = std::filesystem::path(decoded);
                         }
-                        if (!file.empty() && inputs_.contains(pathText(file)))
+                        const bool observed = !file.empty() && inputs_.contains(pathText(file));
+#else
+                        const bool observed = false;
+#endif
+                        if (!observed)
                         {
-                            addInput(file, "linker-input");
+                            reason("linker-dependency-path-encoding-unclassified");
                             continue;
                         }
-#endif
-                        reason("linker-dependency-path-encoding-unclassified");
-                        continue;
                     }
                     if (std::ranges::any_of(config_.derivedObjects,
                                             [&](const auto& derived) { return samePath(file, derived); }))
@@ -1125,6 +1131,8 @@ namespace wio::codegen
             if (!line.starts_with("  "))
                 return false;
             const bool continuation = line.ends_with(" \\");
+            if (line.size() <= 2 + (continuation ? 2u : 0u))
+                return false;
             auto path = line.substr(2, line.size() - 2 - (continuation ? 2 : 0));
             if (path.empty() || inputs.size() >= InputLimit)
                 return false;

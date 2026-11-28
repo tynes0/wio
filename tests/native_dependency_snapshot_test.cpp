@@ -128,6 +128,16 @@ int main()
         require(unknown.toJson().find("unclassified-compile-option") != std::string::npos, "unknown input reason");
         config.compileArguments.pop_back();
         config.enableCache = true;
+        bool guardedDateExpansion = false;
+        Snapshot guarded(config,
+                         [&](const std::vector<std::string>& args)
+                         {
+                             if (std::ranges::find(args, "-E") != args.end())
+                                 guardedDateExpansion = std::ranges::find(args, "-Werror=date-time") != args.end();
+                             return runner(args);
+                         });
+        guarded.captureBeforeBuild();
+        require(guardedDateExpansion, "volatile date expansion must not authorize reuse");
         for (const auto* argument :
              {"-DONLY_LINK=1", "-Wl,@hidden.rsp", "-Wl,-T,hidden.ld", "-fplugin=hidden.so", "@hidden.rsp"})
         {

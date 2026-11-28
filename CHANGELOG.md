@@ -2,6 +2,23 @@
 
 All notable user-facing changes to Wio are recorded here.
 
+## [0.20.5] - 2026-11-28
+
+### Added
+
+- Verified project VM executable native-adapter reuse after fresh native
+  requirement, preprocessing, toolchain and linker-resolution observations.
+- Owned, digest-checked single-entry cache; `--rebuild` forces recompilation.
+- Per-request producer/bytecode cohorts and receipts for CLI packaging, plus
+  OS-backed build/cache locks and conservative bypass for unclassified contexts.
+- Separate GNU ld dependency parsing for raw filenames, including Windows ANSI
+  paths already present in the observed native inputs.
+
+Ordinary Wio bodies still compile to fresh bytecode. Native execution remains
+the default; shared/static wrapper separation remains a later 0.20.x patch.
+Module ABI descriptor 11 and bytecode format 1.1 are unchanged. See
+[scope and limits](docs/WIO_0_20_5_RELEASE_NOTES.md).
+
 ## [0.20.4] - 2026-11-28
 
 ### Added

@@ -31,6 +31,11 @@ class NativeFixture:
         self.root.mkdir()
         (self.root / "cohorts").mkdir()
         self.environment = os.environ.copy()
+        # Test a classified baseline rather than inheriting CI's Python loader
+        # overrides. Their conservative production bypass is tested separately.
+        for name in ("LD_PRELOAD", "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES", "DYLD_LIBRARY_PATH",
+                     "CCC_OVERRIDE_OPTIONS", "RC_DEBUG_OPTIONS"):
+            self.environment.pop(name, None)
         if OPTIONS.wio_root:
             self.environment["WIO_ROOT"] = str(OPTIONS.wio_root.resolve())
             bundled = OPTIONS.wio_root.resolve() / "toolchains/windows-x64-mingw/bin"
@@ -172,6 +177,14 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
         self.assertEqual((self.root / "cache/hand-written.txt").read_text(), "preserve this")
         self.run_cohort(cohort)
 
+    def test_explicit_library_in_unicode_project(self):
+        self.write("native/fixture.cpp", '#include "fixture.h"\nint External();\nint Answer(int value) { return value + External(); }\n')
+        self.archive("native/low", 1)
+        self.warm("--link-lib", "native/low/libshadow.a")
+        _, report, cohort = self.compile("--link-lib", "native/low/libshadow.a")
+        self.assertEqual(report["cacheStatus"], "hit", report["incompleteReasons"])
+        self.run_cohort(cohort)
+
     @unittest.skipIf(os.name != "nt" and os.uname().sysname == "Darwin", "GNU assembler fixture")
     def test_external_assembler_input_bypasses_reuse(self):
         (self.root / "native/payload.bin").write_bytes(b"\x90")
@@ -212,6 +225,25 @@ int Answer(int value) { return value + 1; }
         self.warm()
         _, report, cohort = self.compile("--backend-arg=-fno-omit-frame-pointer")
         self.assertEqual(report["cacheStatus"], "bypass")
+        self.run_cohort(cohort)
+
+    def test_volatile_time_macros_keep_one_shot_builds_working(self):
+        self.write("native/fixture.cpp", '''#include "fixture.h"
+const char* BuildTimestamp() { return __TIME__; }
+int Answer(int value) { return value + ANSWER_OFFSET; }
+''')
+        _, report, cohort = self.compile()
+        self.assertEqual(report["cacheStatus"], "bypass")
+        self.assertTrue(any("preprocessor-dependency-capture-failed" in reason
+                            for reason in report["incompleteReasons"]))
+        self.assertFalse((self.root / "cache/entry-v1").exists())
+        self.run_cohort(cohort)
+
+    def test_loader_environment_conservatively_bypasses_reuse(self):
+        self.environment["LD_LIBRARY_PATH"] = str(self.root / "native")
+        _, report, cohort = self.compile()
+        self.assertEqual(report["cacheStatus"], "bypass")
+        self.assertIn("tool-loader-environment-unclassified: LD_LIBRARY_PATH", report["incompleteReasons"])
         self.run_cohort(cohort)
 
     def test_link_only_compile_flag_preserves_one_shot_semantics(self):
@@ -297,8 +329,8 @@ enabled = false
         return json.loads(self.report_path.read_text(encoding="utf-8"))
 
     def assert_cohorts_cleaned(self):
-        receipts = list(self.root.glob(".wio-build/**/.vnc/*/cohort/receipt-v1"))
-        self.assertEqual(receipts, [], "project packaging must release its private cohort")
+        for staging in self.root.rglob(".vnc"):
+            self.assertEqual(list(staging.iterdir()), [], "project packaging must release its private cohort")
 
     def test_project_run_repackages_fresh_bytecode_on_native_hit(self):
         self.execute("project", "run", "--backend", "vm")

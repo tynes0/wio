@@ -1164,7 +1164,22 @@ namespace wio
                    libraryValue.ends_with(".dylib") || libraryValue.ends_with(".o") || libraryValue.ends_with(".obj");
         }
 
-        std::vector<std::string> normalizeDirectoryArguments(const std::vector<std::string>& rawValues)
+        std::filesystem::path normalizeLinkerPath(const std::filesystem::path& path)
+        {
+            const auto absolute = std::filesystem::absolute(path).make_preferred();
+#ifdef _WIN32
+            // Some GNU linkers still consume ANSI argv even when the C++
+            // compiler accepts Unicode. A cwd-relative spelling removes the
+            // project prefix without relocating inputs or changing search order.
+            const auto relative = absolute.lexically_relative(std::filesystem::current_path());
+            if (!relative.empty())
+                return relative;
+#endif
+            return absolute;
+        }
+
+        std::vector<std::string> normalizeDirectoryArguments(const std::vector<std::string>& rawValues,
+                                                             bool linker = false)
         {
             std::vector<std::string> normalizedValues;
             normalizedValues.reserve(rawValues.size());
@@ -1174,8 +1189,9 @@ namespace wio
                 if (rawValue.empty())
                     continue;
 
-                normalizedValues.push_back(
-                    filesystem::toUtf8(std::filesystem::absolute(filesystem::fromUtf8(rawValue)).make_preferred()));
+                const auto path = filesystem::fromUtf8(rawValue);
+                normalizedValues.push_back(filesystem::toUtf8(
+                    linker ? normalizeLinkerPath(path) : std::filesystem::absolute(path).make_preferred()));
             }
 
             return normalizedValues;
@@ -1217,8 +1233,7 @@ namespace wio
                     continue;
                 }
 
-                normalizedValues.push_back(
-                    filesystem::toUtf8(std::filesystem::absolute(filesystem::fromUtf8(rawValue)).make_preferred()));
+                normalizedValues.push_back(filesystem::toUtf8(normalizeLinkerPath(filesystem::fromUtf8(rawValue))));
             }
 
             return normalizedValues;
@@ -3386,7 +3401,7 @@ namespace wio
             rawIncludeDirs = gAppData.argParser.GetValuesOf<std::string>("INCLUDE-DIR");
 
             includeDirs = normalizeDirectoryArguments(rawIncludeDirs);
-            linkDirs = normalizeDirectoryArguments(rawLinkDirs);
+            linkDirs = normalizeDirectoryArguments(rawLinkDirs, true);
             linkLibraries = normalizeLinkLibraries(rawLinkLibraries);
             backendArgs = normalizeBackendArguments(rawBackendArgs);
 

@@ -35,9 +35,9 @@ The effective compiler driver plan is fingerprinted with temporary output names
 normalized. Newly present `__has_include` inputs and higher-priority libraries
 are reconsidered on every build, not inferred from old timestamps.
 
-Unsupported compiler extensions, response files, external assembler inputs and
-host-dependent CPU flags conservatively bypass reuse. Fresh probes still cost
-time. This is not a hermetic filesystem snapshot and does not defend against
+Unsupported compiler extensions, response files, external assembler inputs,
+expanded date/time macros and host-dependent CPU flags conservatively bypass
+reuse. Fresh probes still cost time. This is not a hermetic filesystem snapshot and does not defend against
 arbitrary concurrent A→B→A changes by another process. Unclassified driver or
 dependency formats never silently authorize a cache entry.
 
@@ -45,6 +45,10 @@ GNU ld dependency output has its own reader because its raw filename-per-line
 format differs from compiler-generated Make dependencies. On Windows, its ANSI
 path fallback is accepted only for already observed inputs; unknown encodings
 disable reuse instead of crashing or guessing a new dependency.
+Windows linker directory/file arguments use cwd-relative spellings where
+possible, avoiding loss of the Unicode project prefix in ANSI-based GNU linkers.
+This does not add support for every nonrepresentable filename in external
+third-party tools; a relative spelling cannot remove Unicode in the filename itself.
 
 ## Per-build publication
 
