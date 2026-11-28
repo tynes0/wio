@@ -231,6 +231,37 @@ earlier families and fix severe correctness, scaling or performance regressions
 when found rather than waiting for `0.24.x`. Remaining lifecycle/borrow/cleanup
 and compatibility hardening belongs to the existing gates, not new feature scope.
 
+### Website reference and bilingual polish (accepted 2026-11-28)
+
+Complete the learning/reference website alongside the IDE/tooling and product
+closure work, before starting the heavy optimization families. This is part of
+the existing documentation/product gates, not an additional release family.
+
+- Provide exactly two supported site languages initially: English and Turkish.
+  Localization covers navigation, search, controls, examples and explanations,
+  every documentation page, std/builtin references, release content and IDE/tool
+  installation instructions, not only the landing page.
+- Explain the language's supported behavior systematically, including ownership,
+  initialization, conversions, failure, async and native boundaries. The reference
+  must be usable by the language author as well as new users; an index of source
+  signatures is not a substitute for explanations.
+- Document all public std functions/types/enums, attributes and user-facing
+  builtins with purpose, parameters, return values, errors, relevant lifetime or
+  ownership rules, restrictions and runnable examples. Keep internal/compatibility
+  declarations clearly distinct from recommended APIs.
+- Add the shipped IDE/editor tools and their setup paths as those clients reach
+  their release gates. Keep reference coverage and both translations aligned
+  with each documented release; identify missing/stale translations explicitly.
+- Finish the reference-inspired interaction/motion pass, including usable
+  navigation previews and visible scroll transitions, with keyboard, mobile and
+  reduced-motion behavior. The current website is not the final visual gate.
+
+A live compiler/playground remains a proposed website feature. An initial
+release-aligned check/VM-run service needs isolated execution, bounded time,
+memory/output, network restrictions and an agreed hosting budget before public
+execution is enabled. No paid execution service is authorized by this note.
+This website work does not interrupt the active 0.20.5 adapter-cache patch.
+
 ### Historical planning scopes (v0.13-v0.19)
 
 The former release-number assignments below are retained for provenance and
