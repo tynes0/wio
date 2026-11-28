@@ -243,6 +243,83 @@ conformance tests pass; both backends agree on errors and results; measured
 hotspots are addressed and reviewed budgets pass. The final pre-beta heavy
 optimization stage requalifies the combined compiler/runtime/std product.
 
+## 4. Language contract review before optimization
+
+Review notes accepted on **2026-11-28**, routed to the existing `0.21.x`
+language/std closure work. These are pending design and migration tasks, not
+changes to released behavior. Keep them in independently usable patches; this
+section does not freeze an extra patch count or renumber the v1 gates.
+
+1. **Flag tokens instead of empty std components where appropriate.** Audit
+   zero-field std components used solely as marker/presence tokens and prefer
+   the language's `flag` type when it expresses the same contract. Do not
+   mechanically replace every empty component: check nominal identity, generic
+   unit/payload use, construction, reflection and native/SDK representation.
+   Migrate affected consumers together with any public type change.
+
+2. **Separate the fit and cast contracts.** Reconcile the implemented `fit`
+   surface with the planned `cast` operator and define a conversion matrix:
+   numeric widening/narrowing, overflow, char/enum conversions, object/interface
+   conversions, `any`, references and nullable values. For each operator, state
+   which conversions succeed, fail or are rejected, and how failures participate
+   in Result-first calls. Do not assume that `cast` means unchecked pointer
+   reinterpretation or silently change existing `fit` behavior. Freeze the
+   division before migrating consumers and examples.
+
+3. **Explicit reference depth.** Evaluate removing recursive implicit
+   dereferencing in favor of explicit operations. The proposed rule is one
+   `deref` per reference layer: four reference layers require four operations to
+   reach the underlying value. Specify value reads, assignment, member/index
+   access, receivers and argument binding separately; distinguish a Wio `ref` or
+   `view` layer from an object's internal managed handle. Preserve mutability,
+   readonly, nullability and lifetime checks. The removal and any narrowly
+   retained conveniences require a reviewed contract before implementation.
+
+4. **Static member access.** Audit what declaration forms, type-level lookup
+   and member-access spellings actually support. Distinguish namespace/free
+   functions, constructors, enum members, instance/extension methods and native
+   C++ static bindings rather than treating them all as static Wio members.
+   Decide the v1 support boundary; unsupported forms need clear diagnostics and
+   must not be advertised as implemented merely because a draft mentions them.
+
+5. **Empty array literals.** Freeze contextual element-type inference for
+   `[]`, inference without an expected type, dynamic versus fixed/zero-length
+   arrays, and behavior in generic calls and overload resolution. Define where
+   explicit typing is required and what an ambiguous literal reports. Include
+   accepted and rejected examples; an internal unknown element type is not a
+   sufficient public language contract.
+
+6. **Range membership in conditions.** Review the intended `if s in 5...10`
+   style as a membership expression, not a new iteration form. Settle grammar,
+   precedence, supported operand types, inclusive/exclusive endpoints, reversed
+   or empty ranges and evaluation order. The spelling is illustrative until
+   that decision is frozen. Test both endpoints, out-of-range values and
+   single evaluation of operands.
+
+7. **A distinct duration type with contextual numeric sugar.** Duration
+   literals should infer a duration value rather than erase the unit into a
+   bare float. Preserve the requested ergonomic `let a: f32 = 10ms;` through a
+   defined contextual conversion. Freeze the numeric unit (seconds versus
+   milliseconds), precision, rounding, overflow and which conversions are
+   implicit or explicit; the example alone does not select that unit. Use the
+   canonical duration contract consistently in time/async APIs, including
+   sleeps, timeouts and scheduling, rather than unrelated raw-float conventions.
+
+8. **Loop as the canonical loop keyword.** Migrate from `while` to `loop` and
+   retire `while` before v1. First freeze conditional and unconditional syntax
+   and preserve the applicable scope, `break` and `continue` semantics. Update
+   maintained std/CLI code, templates, tests, examples, formatter, editor grammar
+   and documentation before the final parser-removal patch. Historical,
+   version-labelled examples may retain their original spelling; a global
+   textual replacement is not a semantic migration.
+
+Each semantic patch needs a versioned contract, positive/negative conformance
+cases, both-backend parity and migration/diagnostic coverage for affected uses.
+Propagate native/ABI, SDK and IDE consequences to their existing `0.22.x` and
+`0.23.x` gates without postponing the language decision until optimization.
+The full documentation rebuild is governed by the
+[pre-optimization documentation gate](WIO_V1_RELEASE_PLAN.md#documentation-rebuild-before-heavy-optimization).
+
 ## Delivery boundaries
 
 Scheduling decision accepted 2026-11-27: remaining language/std API, attribute

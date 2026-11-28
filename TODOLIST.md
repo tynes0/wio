@@ -51,6 +51,11 @@ found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3
    resolution, type compatibility, ownership/reference rules, evaluation
    order, initialization, destruction, generics, diagnostics, and feature
    status. Version the specification alongside releases.
+   The 2026-11-28 review routes flag/empty-component use, fit/cast, explicit
+   reference depth, static members, empty arrays, range membership, duration
+   typing/sugar and loop/while migration to existing 0.21.x language/std closure.
+   See `docs/WIO_V1_SURFACE_CONSOLIDATION_PLAN.md`, section 4, for pending
+   decisions and acceptance cases; these are notes, not shipped behavior.
 
 3. [~] Complete generic defaults, partial specialization, and specialization
    ordering. Default type parameters, dependent trailing defaults, exact and
@@ -1551,6 +1556,12 @@ Rider, and CLion are defined in
    selection, tutorials, migration guides, release compatibility tables,
    full-text/API search, and package metadata/search without duplicating the
    canonical technical content.
+   Rebuild the complete current reference from stabilized contracts before
+   0.24.x heavy optimization, with full English/Turkish coverage and verified
+   behavior/API examples. Integrate language/std changes in 0.21.x, IDE material
+   in 0.22.x and final SDK/product documentation in 0.23.x. Archive obsolete
+   drafts explicitly; preserve historical specs/releases and measurements.
+   See the documentation rebuild gate in `docs/WIO_V1_RELEASE_PLAN.md`.
 
 5. [ ] Create a real-world validation portfolio.
    Maintain substantial applications covering CLI, native desktop GUI,

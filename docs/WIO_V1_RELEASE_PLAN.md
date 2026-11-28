@@ -271,7 +271,42 @@ A live compiler/playground remains a proposed website feature. An initial
 release-aligned check/VM-run service needs isolated execution, bounded time,
 memory/output, network restrictions and an agreed hosting budget before public
 execution is enabled. No paid execution service is authorized by this note.
-This website work does not interrupt the active 0.20.5 adapter-cache patch.
+This planning work does not reopen the released 0.20.5 patch or interrupt the
+remaining 0.20.x build-path work.
+
+### Language review notes for 0.21.x
+
+The 2026-11-28 draft review adds eight pending contract/migration tasks to the
+existing language/std workstream: flag tokens versus empty components,
+`fit`/`cast`, explicit reference depth, static member support, empty arrays,
+range membership, a distinct duration type with contextual float sugar, and
+`loop` replacing `while` before v1. The
+[consolidation plan](WIO_V1_SURFACE_CONSOLIDATION_PLAN.md#4-language-contract-review-before-optimization)
+records the decision boundaries and acceptance work. These notes do not claim
+that the new behavior is already implemented or start another release family.
+
+### Documentation rebuild before heavy optimization
+
+Rebuild the current language, std, builtin, attribute, CLI, SDK and tooling
+documentation from the stabilized contracts and release conformance evidence,
+not by merely polishing the old draft. Keep descriptions synchronized with
+each 0.21.x migration, integrate IDE/tooling material in 0.22.x and close the
+complete reference in 0.23.x **before 0.24.x optimization begins**.
+
+Cover grammar, typing, inference, evaluation, conversions, references/lifetimes,
+initialization, cleanup, errors and native/async boundaries systematically.
+Explain every public API and user-facing builtin/attribute with behavior,
+restrictions, edge cases and runnable examples, not signatures alone. Verify
+positive examples and expected diagnostics against the documented release.
+Track feature/API coverage so omissions and contradictory claims are visible.
+Provide the whole current reference and learning site in English and Turkish,
+including examples, navigation and IDE setup, as required above.
+
+Keep historical release notes, specifications and measurement evidence as
+clearly version-labelled archives rather than erasing history. Superseded drafts
+must not compete with the current authoritative reference or appear as current
+guidance in navigation/search. After this rebuild, optimization patches update
+affected documentation and measurements without restarting the entire rewrite.
 
 ### Historical planning scopes (v0.13-v0.19)
 

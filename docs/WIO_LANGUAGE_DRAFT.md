@@ -1,5 +1,11 @@
 # Wio Language Reference
 
+**Pre-v1 review pending (2026-11-28):** the
+[language contract review](WIO_V1_SURFACE_CONSOLIDATION_PLAN.md#4-language-contract-review-before-optimization)
+tracks eight semantic/std design notes; it does not change released behavior.
+This broad draft will be replaced by the verified, versioned reference under
+the [pre-optimization documentation rebuild](WIO_V1_RELEASE_PLAN.md#documentation-rebuild-before-heavy-optimization).
+
 The nullability, initialization, lifecycle, panic, and native exception rules
 for Wio 0.8 are normative in
 [`spec/WIO_LANGUAGE_SPEC_0_8.md`](./spec/WIO_LANGUAGE_SPEC_0_8.md). Generic
