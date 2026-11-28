@@ -1479,13 +1479,14 @@ Rider, and CLion are defined in
   only increasing the ceiling is not closure. Function IDs report the exhaustion
   location, not necessarily a defective function. No implementation is claimed.
 
-- [ ] Close bytecode-first VM project builds (v1 blocker accepted 2026-11-26;
+- [~] Close bytecode-first VM project builds (v1 blocker accepted 2026-11-26;
   existing generated-build-cost gate and optimization pass 3). Required build
   architecture belongs to 0.20.x; throughput tuning is 0.26.x. Pure executable
   paths must not generate/compile/link a per-project C++ bridge; use bytecode
-  and prebuilt VM/runtime support. Current project VM commands always prepare
-  a shared native bridge producer and sidecar, even for pure programs. Native
-  projects must reuse adapters when script edits preserve the native dependency
+  and prebuilt VM/runtime support. Since 0.20.2, standard-covered executables
+  use the prebuilt producer; 0.20.5 adds limited classified Windows/Linux native
+  adapter reuse, with an accepted macOS safe bypass. Native projects must reuse
+  adapters when script edits preserve the native dependency
   closure. Validate cache keys against transitive native inputs, ABI/layout/
   concrete instantiations, generator/runtime/toolchain/target/flags; retain
   correct invalidation, ownership/identity and atomic publication. Count actual
@@ -1493,7 +1494,13 @@ Rider, and CLion are defined in
   executable paths and binding-preserving script edits, and test required
   rebuilds. Qualify necessary shared/static host wrappers separately. See
   `docs/WIO_V1_RELEASE_PLAN.md`, section 2.3, and
-  `docs/WIO_BACKEND_OPTIMIZATION_PLAN.md`. No implementation is claimed.
+  `docs/WIO_BACKEND_OPTIMIZATION_PLAN.md`. The full gate remains open.
+  The 2026-11-28 user report of repeated C++ generation/compilation after
+  Wio-only native-header project edits is a priority 0.20.6 followup. Pin the
+  actual toolchain/configuration, distinguish emission/probes from true
+  compile/link invocations, fix unintended cache misses and remove unnecessary
+  adapter emission without weakening invalidation. See the release plan's
+  native VM warm build followup; do not close this from narrow fixture results.
 
 - [ ] After the three passes, rerun the same Mandelbrot case across C++, Wio
   native, Wio VM, C# and Python, with separate compute/format-buffer/full-PPM

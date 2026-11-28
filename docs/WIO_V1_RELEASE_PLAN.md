@@ -197,6 +197,39 @@ backend functionality.
   and private-cohort packaging through an explicit safe bypass. Apple rpath and
   SDK re-export cache closure remains open; do not claim macOS cache parity.
 
+#### Native VM warm build followup
+
+Open user report recorded on **2026-11-28**, prioritized for `0.20.6` planning:
+a project using native headers/libraries still appears to generate and compile
+C++ after changes confined to Wio code. Reproduce with the exact installed
+compiler path/version, manifest, backend/target/options, platform and cache
+record before classifying the cause. The limited 0.20.5 delivery does not close
+this real-project acceptance gate.
+
+- Distinguish frontend checking, bytecode emission, adapter C++ generation,
+  preprocessing/driver queries, object compilation and linking. A generated-C++
+  message alone does not prove that native code was compiled. Record actual
+  compiler/linker arguments and counts, plus cache hit/miss/bypass reasons.
+- With an unchanged native contract and dependency closure, warm Wio-only
+  edits must emit fresh bytecode without native object compilation or linking.
+  Also remove unnecessary adapter C++ regeneration by separating native
+  requirement/dependency validation from code emission; fresh dependency
+  revalidation is still required, even when a previously generated adapter
+  translation unit can be reused.
+- Qualify a real native-library application and a small header-backed project,
+  not only the minimal cache fixture. Cover body/control-flow edits, transitive
+  Wio imports and VM-only helper changes that do not enter the native closure.
+  Require a genuine cold native build, warm zero-compile/link cases and correct
+  rebuilds for changed headers, native sources, ABI/layouts, instantiations or
+  Wio bodies actually retained in C++.
+- Do not force hits by weakening dependency/identity checks or the accepted
+  macOS safe-bypass policy. Explain supported bypasses, fix unintended misses,
+  and preserve current native execution and private-cohort publication.
+
+Keep shared/static host-wrapper separation open as its own bounded build-path
+slice. This followup belongs to `0.20.x` usability/correctness, not a reason to
+wait for `0.26.x` optimization or fold full SDK kit closure into this patch.
+
 The first blocker belongs to VM runtime/CLI correctness and pass 2; the second
 belongs to the existing generated-build-cost gate and pass 3. Under the approved
 2026-11-27 train, execution policy and bytecode-first build architecture are

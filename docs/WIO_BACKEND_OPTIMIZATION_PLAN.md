@@ -138,11 +138,13 @@ and qualifies compiler/build throughput rather than delaying that usability fix.
 
 This remains an open v1 blocker within pass 3. Since 0.20.2, standard-covered
 executable projects emit bytecode and reuse the precompiled std adapter, avoiding
-per-project C++ generation/compilation. Project-specific native producers and
-shared/static wrappers still use their existing path. Separating native adapter
-ABI/dependency caches from ordinary Wio body changes is the next narrow patch;
-do not infer that this full blocker has closed. See
-[implemented scope](WIO_0_20_2_RELEASE_NOTES.md).
+per-project C++ generation/compilation. Version 0.20.5 adds verified native
+adapter reuse for classified Windows/Linux contexts; macOS retains its accepted
+safe bypass. Adapter C++ emission and fresh dependency probes are not the same
+as object compilation/linking. Shared/static wrapper separation and real-project
+warm-path closure remain open. See [the 0.20.5 scope](WIO_0_20_5_RELEASE_NOTES.md)
+and the prioritized [0.20.6 followup](WIO_V1_RELEASE_PLAN.md#native-vm-warm-build-followup)
+for the user-reported native-header rebuild case and its invocation-count gates.
 Required outcomes:
 
 - pure-Wio executable builds use bytecode and prebuilt VM/runtime support,
