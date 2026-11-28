@@ -22,7 +22,7 @@ WIO = OPTIONS.wio.resolve()
 RUNNER = OPTIONS.runner.resolve()
 
 
-class NativeAdapterCache(unittest.TestCase):
+class NativeFixture:
     def setUp(self):
         OPTIONS.scratch.mkdir(parents=True, exist_ok=True)
         self.temporary = tempfile.TemporaryDirectory(prefix="adapter-", dir=OPTIONS.scratch)
@@ -107,6 +107,8 @@ fn Entry() -> i32 { return Answer(41) == 42 ? 0 : 9; }
                                 cwd=self.root, env=self.environment, capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+
+class NativeAdapterCache(NativeFixture, unittest.TestCase):
     def test_vm_body_edit_reuses_native_producer(self):
         before = self.warm()
         self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace(
@@ -212,6 +214,36 @@ int Answer(int value) { return value + 1; }
         self.assertEqual(report["cacheStatus"], "bypass")
         self.run_cohort(cohort)
 
+    def test_link_only_compile_flag_preserves_one_shot_semantics(self):
+        self.warm()
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
+        _, report, cohort = self.compile("--link-lib=-DANSWER_OFFSET=2")
+        self.assertEqual(report["cacheStatus"], "bypass")
+        self.assertTrue(any("unclassified-link-option" in reason for reason in report["incompleteReasons"]))
+        self.run_cohort(cohort)
+
+    def test_host_cpu_flags_bypass_reuse(self):
+        supported = subprocess.run([self.compiler(), "-march=native", "-fsyntax-only", "-x", "c++", "-"],
+                                   input="int fixture;", env=self.environment, capture_output=True, text=True, timeout=30)
+        if supported.returncode:
+            self.skipTest("backend does not support -march=native")
+        self.warm()
+        _, report, cohort = self.compile("--backend-arg=-march=native")
+        self.assertEqual(report["cacheStatus"], "bypass")
+        self.assertTrue(any("host-cpu-option-unclassified" in reason for reason in report["incompleteReasons"]))
+        self.run_cohort(cohort)
+
+    def test_cache_storage_cannot_overwrite_a_native_input(self):
+        self.warm()
+        self.write("cache/producer-v1", "#define ANSWER_OFFSET 1\n")
+        self.write("native/inner.h", '#pragma once\n#include "../cache/producer-v1"\n')
+        before = {name: (self.root / "cache" / name).read_bytes()
+                  for name in ("owner-v1", "entry-v1", "producer-v1")}
+        output = self.compile(success=False)
+        self.assertIn("Native reports/cache must not overwrite", output)
+        for name, content in before.items():
+            self.assertEqual((self.root / "cache" / name).read_bytes(), content)
+
     def test_private_cohorts_survive_later_builds(self):
         _, _, first = self.compile()
         initial = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in first.iterdir()}
@@ -235,6 +267,72 @@ fn Entry() -> i32 { return Answer(0); }
             list(pool.map(launch, range(2)))
         for index, cohort in enumerate(cohorts):
             self.run_cohort(cohort, expected=index + 1)
+
+
+class NativeProjectCache(NativeFixture, unittest.TestCase):
+    def setUp(self):
+        super().setUp()
+        self.write("wio.makewio", '''name = "NativeAdapterCache"
+[wio]
+entry = "main.wio"
+target = "exe"
+includeDirs = ["native"]
+nativeSources = ["native/fixture.cpp"]
+[host]
+enabled = false
+''')
+
+    def execute(self, *arguments, expected=0):
+        result = subprocess.run([str(WIO), *map(str, arguments)], cwd=self.root,
+                                env=self.environment, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=180)
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, expected, output)
+        return output
+
+    def report(self):
+        info = json.loads(self.execute("project", "describe", "--project", self.root))
+        self.cache = Path(info["vm"]["nativeAdapterCache"])
+        self.report_path = Path(info["vm"]["nativeDependencies"])
+        return json.loads(self.report_path.read_text(encoding="utf-8"))
+
+    def assert_cohorts_cleaned(self):
+        receipts = list(self.root.glob(".wio-build/**/.vnc/*/cohort/receipt-v1"))
+        self.assertEqual(receipts, [], "project packaging must release its private cohort")
+
+    def test_project_run_repackages_fresh_bytecode_on_native_hit(self):
+        self.execute("project", "run", "--backend", "vm")
+        before = self.report()
+        self.assertEqual(before["cacheStatus"], "miss", before["incompleteReasons"])
+        self.assertTrue((self.cache / "entry-v1").is_file())
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("? 0 : 9", "? 7 : 9"))
+        output = self.execute("project", "run", "--backend", "vm", expected=7)
+        after = self.report()
+        self.assertIn("cache: hit", output)
+        self.assertEqual(after["cacheStatus"], "hit")
+        self.assertEqual(after["artifactSha256"], before["artifactSha256"])
+        self.assert_cohorts_cleaned()
+
+    def test_project_rebuild_and_failure_preserve_owned_cache(self):
+        self.execute("project", "build", "--backend", "vm")
+        self.report()
+        self.execute("project", "build", "--backend", "vm", "--rebuild")
+        self.assertEqual(self.report()["cacheStatus"], "miss")
+        previous = self.report_path.read_bytes()
+        entry = (self.cache / "entry-v1").read_bytes()
+        self.write("native/inner.h", "#error deliberate native build failure\n")
+        self.execute("project", "build", "--backend", "vm", expected=1)
+        self.assertEqual(self.report_path.read_bytes(), previous)
+        self.assertEqual((self.cache / "entry-v1").read_bytes(), entry)
+        self.assert_cohorts_cleaned()
+
+    def test_project_link_only_compile_option_keeps_one_shot_semantics(self):
+        manifest = (self.root / "wio.makewio").read_text(encoding="utf-8")
+        self.write("wio.makewio", manifest.replace("[host]", 'linkLibraries = ["-DANSWER_OFFSET=2"]\n[host]'))
+        self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
+        self.execute("project", "run", "--backend", "vm")
+        self.assertEqual(self.report()["cacheStatus"], "bypass")
+        self.assert_cohorts_cleaned()
 
 
 if __name__ == "__main__":

@@ -2,6 +2,13 @@
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_vm_native_adapter_cache
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/vm_native_adapter_cache.py"
+            --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"
+            --wio-root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/vm-native-adapter-cache-tests")
+    wio_test_labels(wio_vm_native_adapter_cache cli project vm native cache cohort build)
+    set_tests_properties(wio_vm_native_adapter_cache PROPERTIES TIMEOUT 600)
     add_test(NAME wio_vm_native_dependencies
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/vm_native_dependencies.py"
             --wio "$<TARGET_FILE:wio_app>" --wio-root "${CMAKE_SOURCE_DIR}"

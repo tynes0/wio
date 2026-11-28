@@ -36,6 +36,24 @@ int main()
     try
     {
         using Policy = wio::codegen::NativeCppCachePolicy;
+        const std::vector<std::vector<std::string>> firstPlan = {
+            {"cc1plus", "-O2", "source.cpp", "-o", "/tmp/first.s"},
+            {"as", "-o", "/tmp/first.o", "/tmp/first.s"},
+            {"ld", "-plugin-opt=-fresolution=/tmp/first.res", "/tmp/first.o", "library.a", "-o", "a.out"}};
+        auto secondPlan = firstPlan;
+        secondPlan[0].back() = "/tmp/second.s";
+        secondPlan[1] = {"as", "-o", "/tmp/second.o", "/tmp/second.s"};
+        secondPlan[2][1] = "-plugin-opt=-fresolution=/tmp/second.res";
+        secondPlan[2][2] = "/tmp/second.o";
+        require(Policy::canonicalDriverPlan(firstPlan) == Policy::canonicalDriverPlan(secondPlan),
+                "temporary driver outputs do not invalidate reuse");
+        secondPlan[0][1] = "-O3";
+        require(Policy::canonicalDriverPlan(firstPlan) != Policy::canonicalDriverPlan(secondPlan),
+                "effective code-generation flags are part of the cache identity");
+        secondPlan = firstPlan;
+        secondPlan[2][3] = "other-library.a";
+        require(Policy::canonicalDriverPlan(firstPlan) != Policy::canonicalDriverPlan(secondPlan),
+                "named driver inputs must not be normalized away");
         for (const auto* cpp : {R"cpp(asm(".incbin file"))cpp", R"cpp(asm(".inc" /* gap */ "bin file"))cpp",
                                 R"cpp(asm("\x2e" "incbin file"))cpp", R"cpp(asm("\056include file"))cpp",
                                 R"cpp(asm(R"tag(.macro data)tag"))cpp", R"cpp(asm(".irp item,1,2"))cpp",

@@ -34,9 +34,9 @@ namespace wio::codegen
         std::string target;
     };
 
-    // An observational build record, deliberately not an authorization to reuse
-    // an adapter. Fresh preprocessing/link resolution and cohort publication are
-    // separate requirements of the subsequent cache layer.
+    // Fresh dependency validity record. JSON alone never authorizes reuse: the
+    // cache layer also requires a nonempty key, artifact verification, post-build
+    // context revalidation, and request-private cohort publication.
     class NativeDependencySnapshot final
     {
     public:
@@ -52,6 +52,7 @@ namespace wio::codegen
         [[nodiscard]] std::string toJson() const;
 
         [[nodiscard]] static bool parseMakeDependencies(std::string_view text, std::vector<std::string>& paths);
+        [[nodiscard]] static bool parseGnuLinkDependencies(std::string_view text, std::vector<std::string>& paths);
         [[nodiscard]] static bool parseDarwinDependencies(std::string_view bytes, std::vector<std::string>& paths,
                                                           std::vector<std::string>& missing);
 
@@ -94,6 +95,7 @@ namespace wio::codegen
         std::string probe(const std::string& argument);
         [[nodiscard]] std::filesystem::path resolveTool(const std::string& value) const;
         [[nodiscard]] bool preprocessingArguments(std::vector<std::string>& result);
+        [[nodiscard]] bool linkArgumentsUnderstood();
         void captureLinkContext();
         void captureLinkScript(const std::filesystem::path& path);
         void captureLibraryCandidates(const std::string& library);

@@ -3678,6 +3678,19 @@ namespace wio
                     std::unique_ptr<codegen::NativeAdapterCache> adapterCache;
                     codegen::NativeDependencyConfig dependencyConfig;
                     std::vector<std::filesystem::path> nativeObjects;
+                    const auto overwritesDependencyInput = [&](const codegen::NativeDependencySnapshot& snapshot)
+                    {
+                        if ((!nativeDependenciesOutputPath.empty() &&
+                             snapshot.containsInput(nativeDependenciesOutputPath)) ||
+                            (!nativeRequirementsOutputPath.empty() &&
+                             snapshot.containsInput(nativeRequirementsOutputPath)))
+                            return true;
+                        if (adapterCache)
+                            for (const auto* name : {"owner-v1", "entry-v1", "producer-v1"})
+                                if (snapshot.containsInput(adapterCache->directory() / name))
+                                    return true;
+                        return false;
+                    };
                     const auto cacheDirectory = gAppData.argParser.GetValuesOf<std::string>("NATIVE-ADAPTER-CACHE");
                     if (!cacheDirectory.empty())
                     {
@@ -3768,11 +3781,9 @@ namespace wio
                                 return codegen::NativeProbeResult{result.exitCode, result.output};
                             });
                         dependencies->captureBeforeBuild();
-                        if (dependencies->containsInput(nativeDependenciesOutputPath) ||
-                            (!nativeRequirementsOutputPath.empty() &&
-                             dependencies->containsInput(nativeRequirementsOutputPath)))
+                        if (overwritesDependencyInput(*dependencies))
                         {
-                            WIO_LOG_FATAL("Native reports must not overwrite native source, header, library or "
+                            WIO_LOG_FATAL("Native reports/cache must not overwrite native source, header, library or "
                                           "toolchain inputs.");
                             return EXIT_FAILURE;
                         }
@@ -3881,11 +3892,9 @@ namespace wio
                     if (dependencies)
                     {
                         dependencies->captureAfterBuild(nativeArtifact, cacheHit);
-                        if (dependencies->containsInput(nativeDependenciesOutputPath) ||
-                            (!nativeRequirementsOutputPath.empty() &&
-                             dependencies->containsInput(nativeRequirementsOutputPath)))
+                        if (overwritesDependencyInput(*dependencies))
                         {
-                            WIO_LOG_FATAL("Native reports must not overwrite linker inputs.");
+                            WIO_LOG_FATAL("Native reports/cache must not overwrite linker inputs.");
                             return EXIT_FAILURE;
                         }
                         if (adapterCache && !adapterKey.empty())

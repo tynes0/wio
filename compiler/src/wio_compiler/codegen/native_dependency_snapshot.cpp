@@ -30,6 +30,14 @@ namespace wio::codegen
         constexpr std::size_t DependencyLimit = 4 * 1024 * 1024;
         constexpr std::size_t InputLimit = 16384;
 
+        bool preprocessingOptionTakesValue(std::string_view argument)
+        {
+            return argument == "-I" || argument == "-D" || argument == "-U" || argument == "-isystem" ||
+                   argument == "-iquote" || argument == "-include" || argument == "-imacros" ||
+                   argument == "-isysroot" || argument == "--sysroot" || argument == "-target" ||
+                   argument == "--target";
+        }
+
         std::pair<bool, std::string> environmentValue(const char* name)
         {
 #ifdef _WIN32
@@ -208,9 +216,7 @@ namespace wio::codegen
         for (std::size_t i = 0; i < arguments.size(); ++i)
         {
             const auto& arg = arguments[i];
-            if (arg == "-I" || arg == "-D" || arg == "-U" || arg == "-isystem" || arg == "-iquote" ||
-                arg == "-include" || arg == "-imacros" || arg == "-isysroot" || arg == "--sysroot" ||
-                arg == "-target" || arg == "--target")
+            if (preprocessingOptionTakesValue(arg))
             {
                 if (++i == arguments.size())
                 {
@@ -223,6 +229,13 @@ namespace wio::codegen
             else if (arg == "-shared" || arg == "-static" || arg == "-Wa,-mbig-obj")
             {
                 // Recorded in the ordered invocation, not a preprocessor option.
+            }
+            else if (arg == "-march=native" || arg == "-mtune=native" || arg == "-mcpu=native")
+            {
+                // The same flag spelling can expand differently on another CPU.
+                // Until that expansion is fingerprinted, retain one-shot builds.
+                safe = false;
+                reason("host-cpu-option-unclassified: " + arg);
             }
             else if (arg == "-pthread" || arg == "-fPIC" || arg == "-fpic" || arg == "-fPIE" ||
                      arg == "-fno-exceptions" || arg == "-fno-rtti" || arg == "-fexceptions" || arg == "-frtti" ||
@@ -245,6 +258,75 @@ namespace wio::codegen
             }
         }
         return safe;
+    }
+
+    bool NativeDependencySnapshot::linkArgumentsUnderstood()
+    {
+        const auto& arguments = config_.linkArguments;
+        for (std::size_t i = 0; i < arguments.size(); ++i)
+        {
+            const auto& arg = arguments[i];
+#ifdef __APPLE__
+            if (i + 3 < arguments.size() && arg == "-Xlinker" && arguments[i + 1] == "-install_name" &&
+                arguments[i + 2] == "-Xlinker" && arguments[i + 3].starts_with("@rpath/") &&
+                arguments[i + 3].find_first_of(",\r\n") == std::string::npos)
+            {
+                i += 3;
+                continue;
+            }
+#endif
+            if (arg == "-L" || arg == "-l")
+            {
+                if (++i < arguments.size() && !arguments[i].empty() && !arguments[i].starts_with('-'))
+                    continue;
+                reason("missing-link-option-value: " + arg);
+                return false;
+            }
+            if ((arg.starts_with("-L") || arg.starts_with("-l")) && arg.size() > 2)
+                continue;
+            if (!arg.starts_with('-') && !arg.starts_with('@'))
+            {
+                const auto file = common::filesystem::fromUtf8(arg);
+                if (std::ranges::any_of(config_.sources, [&](const auto& source) { return samePath(file, source); }))
+                    continue;
+                const auto extension = common::filesystem::toUtf8(file.extension());
+                if (extension == ".a" || extension == ".lib" || extension == ".so" || extension == ".dylib" ||
+                    extension == ".dll" || extension == ".o" || extension == ".obj")
+                {
+                    addInput(file, "explicit-link-input");
+                    captureLinkScript(file);
+                    continue;
+                }
+            }
+            // Driver compile options are repeated on the final link invocation.
+            // Accept only complete options already used to compile every object;
+            // a macro/plugin/response file supplied through linkLibraries must
+            // never silently change semantics in the separate-object cache path.
+            bool repeated = false;
+            if (arg.starts_with('-'))
+            {
+                for (std::size_t j = 0; j < config_.compileArguments.size(); ++j)
+                {
+                    if (config_.compileArguments[j] != arg)
+                        continue;
+                    if (preprocessingOptionTakesValue(arg))
+                    {
+                        if (i + 1 >= arguments.size() || j + 1 >= config_.compileArguments.size() ||
+                            arguments[i + 1] != config_.compileArguments[j + 1])
+                            continue;
+                        ++i;
+                    }
+                    repeated = true;
+                    break;
+                }
+            }
+            if (!repeated)
+            {
+                reason("unclassified-link-option: " + arg);
+                return false;
+            }
+        }
+        return true;
     }
 
     void NativeDependencySnapshot::captureBeforeBuild()
@@ -275,7 +357,11 @@ namespace wio::codegen
                                 "LD_PRELOAD",
                                 "LD_LIBRARY_PATH",
                                 "DYLD_INSERT_LIBRARIES",
-                                "DYLD_LIBRARY_PATH"})
+                                "DYLD_LIBRARY_PATH",
+                                "CCC_OVERRIDE_OPTIONS",
+                                "RC_DEBUG_OPTIONS",
+                                "CLANG_CONFIG_FILE_USER_DIR",
+                                "CLANG_CONFIG_FILE_SYSTEM_DIR"})
         {
             const auto [present, value] = environmentValue(key);
             environment_[key] = present ? runtime::std_hash::Sha256(std::string("set:") + value) : "unset";
@@ -304,8 +390,10 @@ namespace wio::codegen
         }
 
         std::vector<std::string> arguments;
-        optionsUnderstood_ = preprocessingArguments(arguments);
-        if (!optionsUnderstood_)
+        const bool compileOptionsUnderstood = preprocessingArguments(arguments);
+        const bool linkOptionsUnderstood = linkArgumentsUnderstood();
+        optionsUnderstood_ = compileOptionsUnderstood && linkOptionsUnderstood;
+        if (!compileOptionsUnderstood)
             return;
         auto sources = config_.sources;
         sources.insert(sources.begin(), config_.generatedSource);
@@ -340,7 +428,7 @@ namespace wio::codegen
             else
                 reason("preprocessed-output-unreadable-or-oversized: " + pathText(sources[i]));
         }
-        if (config_.enableCache)
+        if (config_.enableCache && optionsUnderstood_)
             captureLinkContext();
     }
 
@@ -419,14 +507,43 @@ namespace wio::codegen
             std::string bytes;
             std::vector<std::string> paths;
             const bool read = readBounded(linkerDependencies_, bytes, DependencyLimit);
-            const bool parsed = read && (linkerFormat_ == "gnu-make" ? parseMakeDependencies(bytes, paths)
+            const bool parsed = read && (linkerFormat_ == "gnu-make" ? parseGnuLinkDependencies(bytes, paths)
                                                                      : parseDarwinDependencies(bytes, paths, missing_));
             if (!parsed)
                 reason("linker-dependency-capture-malformed");
             else
                 for (const auto& path : paths)
                 {
-                    const auto file = common::filesystem::fromUtf8(path);
+                    std::filesystem::path file;
+                    try
+                    {
+                        file = common::filesystem::fromUtf8(path);
+                    }
+                    catch (const std::filesystem::filesystem_error&)
+                    {
+#ifdef _WIN32
+                        // MinGW ld can write its dependency file through the
+                        // Windows ANSI API, unlike the compiler's UTF-8 output.
+                        // Only accept that fallback for an already observed
+                        // input; an undecodable new input must disable reuse.
+                        const auto size = MultiByteToWideChar(CP_ACP, MB_ERR_INVALID_CHARS, path.data(),
+                                                              static_cast<int>(path.size()), nullptr, 0);
+                        if (size > 0)
+                        {
+                            std::wstring decoded(size, L'\0');
+                            if (MultiByteToWideChar(CP_ACP, MB_ERR_INVALID_CHARS, path.data(),
+                                                    static_cast<int>(path.size()), decoded.data(), size) == size)
+                                file = std::filesystem::path(decoded);
+                        }
+                        if (!file.empty() && inputs_.contains(pathText(file)))
+                        {
+                            addInput(file, "linker-input");
+                            continue;
+                        }
+#endif
+                        reason("linker-dependency-path-encoding-unclassified");
+                        continue;
+                    }
                     if (std::ranges::any_of(config_.derivedObjects,
                                             [&](const auto& derived) { return samePath(file, derived); }))
                         continue;
@@ -611,7 +728,8 @@ namespace wio::codegen
         for (const auto& arg : config_.compileArguments)
             if (arg.starts_with("-std=") && arg != "-std=c++20" && arg != "-std=gnu++20")
                 reason("cache-language-mode-unclassified: " + arg);
-        for (const auto* name : {"LD_PRELOAD", "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES", "DYLD_LIBRARY_PATH"})
+        for (const auto* name : {"LD_PRELOAD", "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES", "DYLD_LIBRARY_PATH",
+                                 "CCC_OVERRIDE_OPTIONS", "RC_DEBUG_OPTIONS"})
         {
             const auto [present, value] = environmentValue(name);
             if (present && !value.empty())
@@ -667,6 +785,7 @@ namespace wio::codegen
         std::set<std::string> libraries;
         std::set<std::filesystem::path> directories;
         std::set<std::filesystem::path> tools;
+        std::vector<std::vector<std::string>> phases;
         std::string sysroot;
         std::string dllPrefix = "cyg";
         bool foundLinker = false;
@@ -691,9 +810,17 @@ namespace wio::codegen
             const bool link = name == "ld" || name == "ld.exe" || name.starts_with("ld.") || name == "collect2" ||
                               name == "collect2.exe";
             foundLinker |= link;
+            std::error_code programError;
+            if (program.is_absolute() && std::filesystem::is_regular_file(program, programError))
+                phases.push_back(args);
             for (std::size_t i = 0; i < args.size(); ++i)
             {
                 const auto& arg = args[i];
+                if (!link && (arg.starts_with("-fplugin") || arg.starts_with("-fpass-plugin") ||
+                              arg.starts_with("-fprofile") || arg.starts_with("-fauto-profile") || arg == "-load" ||
+                              arg == "-mllvm" || arg.starts_with("-ivfsoverlay") || arg.starts_with("-fmodule-file") ||
+                              arg.starts_with("-fprebuilt-module-path")))
+                    reason("effective-compiler-extension-inputs-unclassified: " + arg);
                 if (arg == "-o")
                 {
                     ++i;
@@ -731,11 +858,15 @@ namespace wio::codegen
                     reason("framework-link-search-unclassified");
             }
         }
-        if (!foundLinker || libraries.empty())
+        if (!foundLinker || libraries.empty() || phases.empty())
         {
             reason("driver-link-plan-unrecognized");
             return;
         }
+        // Configuration/spec files can change effective code-generation flags
+        // without changing preprocessing. Retain the actual driver phases,
+        // normalizing only named temporary outputs rather than user inputs.
+        probes_["effective-driver-plan"] = runtime::std_hash::Sha256(NativeCppCachePolicy::canonicalDriverPlan(phases));
         const auto linker = resolveTool(probe("-print-prog-name=ld"));
         if (linker.empty())
         {
@@ -958,6 +1089,52 @@ namespace wio::codegen
                    ", \"bytes\": " + std::to_string(input.bytes) + ", \"sha256\": " + JsonQuote(input.sha256) + '}';
         }
         return out + "\n  ]\n}\n";
+    }
+
+    bool NativeDependencySnapshot::parseGnuLinkDependencies(std::string_view text, std::vector<std::string>& paths)
+    {
+        paths.clear();
+        if (text.size() > DependencyLimit || text.find('\0') != std::string_view::npos)
+            return false;
+        // GNU ld emits one raw filename per line, not Make-escaped words.
+        // Splitting this as compiler -MD output corrupts spaces and backslashes.
+        std::istringstream lines{std::string(text)};
+        std::string line;
+        const auto next = [&]
+        {
+            if (!std::getline(lines, line))
+                return false;
+            if (line.ends_with('\r'))
+                line.pop_back();
+            return true;
+        };
+        if (!next() || !line.ends_with(": \\"))
+            return false;
+        std::set<std::string> inputs;
+        bool complete = false;
+        while (next())
+        {
+            if (complete)
+            {
+                if (line.empty())
+                    continue;
+                if (!line.ends_with(':') || !inputs.contains(line.substr(0, line.size() - 1)))
+                    return false;
+                continue;
+            }
+            if (!line.starts_with("  "))
+                return false;
+            const bool continuation = line.ends_with(" \\");
+            auto path = line.substr(2, line.size() - 2 - (continuation ? 2 : 0));
+            if (path.empty() || inputs.size() >= InputLimit)
+                return false;
+            inputs.insert(std::move(path));
+            complete = !continuation;
+        }
+        if (!complete || inputs.empty())
+            return false;
+        paths.assign(inputs.begin(), inputs.end());
+        return true;
     }
 
     bool NativeDependencySnapshot::parseMakeDependencies(std::string_view text, std::vector<std::string>& paths)

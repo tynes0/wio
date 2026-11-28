@@ -185,6 +185,13 @@ backend functionality.
   Fresh preprocessing and link resolution are required for future cache validity.
   The next slice remains 0.20.5 safe adapter cache integration, not SDK closure.
   See [dependency scope](WIO_0_20_4_RELEASE_NOTES.md).
+  **0.20.5 implementation:** project VM executables can reuse a verified native
+  adapter after fresh dependency/toolchain/link-resolution probes; ordinary Wio
+  bodies still produce fresh bytecode. Private per-request cohorts connect the
+  compiler output to CLI packaging. Unknown contexts bypass reuse. This does
+  not close shared/static wrapper separation or SDK feature parity. See
+  [cache scope](WIO_0_20_5_RELEASE_NOTES.md); release qualification is required
+  before treating the implementation as shipped.
 
 The first blocker belongs to VM runtime/CLI correctness and pass 2; the second
 belongs to the existing generated-build-cost gate and pass 3. Under the approved

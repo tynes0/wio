@@ -1,10 +1,46 @@
 #include "wio/codegen/native_cpp_cache_policy.h"
 
 #include <cctype>
+#include <map>
 #include <string>
 
 namespace wio::codegen
 {
+    std::string NativeCppCachePolicy::canonicalDriverPlan(const std::vector<std::vector<std::string>>& phases)
+    {
+        constexpr std::string_view resolution = "-plugin-opt=-fresolution=";
+        std::map<std::string, std::string> outputs;
+        const auto remember = [&](const std::string& path)
+        {
+            if (!outputs.contains(path))
+                outputs.emplace(path, "<driver-output-" + std::to_string(outputs.size()) + ">");
+        };
+        for (const auto& phase : phases)
+            for (std::size_t i = 0; i < phase.size(); ++i)
+            {
+                if ((phase[i] == "-o" || phase[i] == "-object_path_lto" || phase[i] == "-dependency-file") &&
+                    i + 1 < phase.size())
+                    remember(phase[++i]);
+                else if (phase[i].starts_with(resolution))
+                    remember(phase[i].substr(resolution.size()));
+            }
+        std::string result;
+        for (const auto& phase : phases)
+        {
+            result += std::to_string(phase.size()) + ':';
+            for (const auto& argument : phase)
+            {
+                std::string value = argument;
+                if (const auto output = outputs.find(argument); output != outputs.end())
+                    value = output->second;
+                else if (argument.starts_with(resolution))
+                    value = std::string(resolution) + outputs.at(argument.substr(resolution.size()));
+                result += std::to_string(value.size()) + ':' + value;
+            }
+        }
+        return result;
+    }
+
     bool NativeCppCachePolicy::hasExternalAssemblerInputs(std::string_view cpp)
     {
         // Decode C++20 literals rather than searching their spelling: asm may
