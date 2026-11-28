@@ -1,8 +1,8 @@
 # Wio VM warm build status
 
-The `0.20.6` work removes unnecessary adapter generation and false native cache
-misses after Wio-only edits. It is not yet a qualified release or a completed
-fast-build performance pass. The native bridge still spends seconds validating
+The `0.20.6` patch removes unnecessary adapter generation and false native cache
+misses after Wio-only edits. It does not complete the fast-build performance
+pass. The native bridge still spends seconds validating
 dependencies even when no C++ compilation or linking is necessary.
 
 ## Build paths
@@ -42,14 +42,19 @@ queries are dependency checks, not object compilation; they still add latency.
   post-build observations instead of reading and hashing the same inputs a
   third time. Unshared inputs still receive a direct read, and content or
   resolved-path changes still reject reuse. A snapshot cannot validate itself.
+- Hash complete SHA-256 blocks directly with a fixed 128-byte padding tail,
+  rather than allocating and copying an input-sized padded vector. Digests
+  and the public hash API are unchanged.
 
 The macOS native artifact cache retains its documented safe bypass. Source
 reuse does not imply that macOS native compilation can be skipped.
 
-## Local measurements on 2026 11 28
+## Local measurements
 
 Windows Release compiler, MinGW C++ toolchain, repository Pacman starter with
-raylib and `-O2`. Direct Pacman timing invokes the compiler with the native
+raylib and `-O2`. Initial measurements were taken on 2026-11-28; the final
+0.20.6 series below was taken on 2026-11-29. Direct Pacman timing invokes the
+compiler with the native
 bridge, bytecode sidecar, dependency reports and a private cohort; it excludes
 the CLI launcher and game startup. The end-to-end series instead measures
 `wio project run --backend vm -- --check`, including the CLI, executable
@@ -60,11 +65,14 @@ packaging and scene check. Neither path opens a graphical window.
 | Pure VM compilation of a small arithmetic program | 42, 44 and 53 ms wall time |
 | Pacman warm compiler time before batching input guards | 9.446 s, one sample |
 | Pacman warm wall median after batching input guards | 5.208 s, three samples |
-| Pacman direct warm wall time after sharing fresh observations | 3.425, 3.631 and 3.652 s |
-| Pacman direct warm wall median after sharing fresh observations | 3.631 s |
-| Pacman end-to-end warm wall time | 4.095, 4.446 and 4.250 s |
-| Pacman end-to-end warm wall median | 4.250 s |
-| Final file comparison and artifact hashing in latest direct samples | 9.8–10.4 ms total per build |
+| Pacman direct warm wall median after sharing fresh observations | 3.631 s, three samples |
+| Final Pacman direct warm wall time | 3.054, 3.176 and 3.218 s |
+| Final Pacman direct warm wall median | 3.176 s |
+| Final Pacman end-to-end warm wall time | 3.958, 3.941 and 3.970 s |
+| Final Pacman end-to-end warm wall median | 3.958 s |
+| Final file comparison and artifact hashing | 9.1–9.6 ms total per build |
+| 8 MiB SHA-256 largest measured heap allocation before/after | 16,777,216 / 32 bytes |
+| 8 MiB SHA-256 diagnostic median before/after | 32.982 / 30.969 ms, seven samples each |
 
 These are small diagnostic samples, not controlled cross-language benchmarks
 or universal latency guarantees. Every emitted cohort passed the scene check.
@@ -74,6 +82,9 @@ queries per build, down from 28 queries. Source and artifact cache status were
 both `hit`. The Pacman snapshot contains about 113.5 MiB across 368 inputs;
 sharing fresh observations avoids one additional full content-read/hash pass
 over the already revalidated inputs, without relying on timestamps alone.
+The SHA-256 allocation measurement excludes the caller's existing input and
+does not represent process peak RAM; the implementation also uses fixed-size
+stack storage for padding, state and round words.
 
 The remaining warm time is dominated by native dependency preparation and
 revalidation, not the Wio lexer/parser/analyzer/WIR pipeline. A cache hit still
@@ -81,11 +92,14 @@ taking several seconds does not close the fast warm-build acceptance gate.
 
 ## Local validation
 
-All eight affected Windows CTest gates passed: native adapter cache, native
+All nine affected Windows CTest gates passed: native adapter cache, native
 dependency observations, bytecode-first builds, native requirements, cache
 unit tests, snapshot unit tests, requirements unit tests and SDK version
-contract. This is scoped validation, not a full suite or cross-platform release
-qualification. The cache integration group includes VM helper insertion with
+contract, plus bounded SHA-256 workspace. The existing Wio std hash/random/time
+test also passed. This is scoped validation, not a full suite. Cross-platform
+and packaged-release evidence is recorded in the
+[release qualification](WIO_0_20_6_RELEASE_NOTES.md#release-qualification).
+The cache integration group includes VM helper insertion with
 native `any` and coroutine values, corrupt cached source recovery, input/output
 alias protection, explicit rebuild and fresh private-cohort execution.
 Snapshot tests also cover independent toolchain queries, retrying failed
@@ -101,13 +115,10 @@ direct and end-to-end timings with more samples under controlled load before
 closing the latency gate; retain both real native-library and small
 header-backed acceptance cases.
 
-The [SHA-256 implementation](../runtime/src/std_hash.cpp) still copies each
-entire input into a padded vector. A bounded followup can remove that temporary
-full-input allocation while preserving every digest and all cache validity
-checks. Toolchain content hashing and preprocessing remain separate costs to
+The padding copy is removed, but file observation still reads full inputs into
+memory. Toolchain content hashing and preprocessing remain separate costs to
 measure, rather than reasons to trust old dependency metadata blindly.
 
-Qualify the affected cache, requirements, dependency and bytecode-first gates
-on supported platforms before publishing `0.20.6`. Shared/static host-wrapper
-separation remains a distinct subsequent build-path slice, as recorded in the
+Shared/static host-wrapper separation remains a distinct subsequent build-path
+slice, as recorded in the
 [release plan](WIO_V1_RELEASE_PLAN.md#native-vm-warm-build-followup).

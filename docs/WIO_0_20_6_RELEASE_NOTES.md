@@ -58,3 +58,32 @@ compiler, CLI, standard library, VS Code metadata and web documentation advance
 together to 0.20.6. This patch does not freeze the remaining warm-latency gate
 or claim subsecond native-backed VM builds. See
 [the measurements and remaining work](WIO_VM_WARM_BUILD_STATUS.md).
+
+## Release qualification
+
+Qualification follows the approved affected-area policy, not a new full suite.
+The implementation at `b706591` passed eight of nine scoped gates on each of
+Windows, Ubuntu and macOS in the
+[base run](https://github.com/tynes0/wio/actions/runs/46189969016).
+That run is red: its only failing gate on all three platforms was the new
+snapshot test constructing a broken relative symlink, not a compiler/runtime
+failure. Commit `9001f14` changes only that test fixture and its scoped CI mode.
+The corrected snapshot gate passed on all three platforms in the
+[unit-only followup](https://github.com/tynes0/wio/actions/runs/46190756077).
+The eight unchanged gates were retained rather than rerun. Together the two
+runs cover all nine affected gates per platform; neither the failed base run
+nor macOS cache reuse is represented as green.
+
+The final Windows distribution also passed five native/cache project smoke
+scenarios, a pure-bytecode incremental scenario and a Wio VM SHA-256 smoke
+using the prebuilt standard adapter. Its ZIP metadata, CRC and shipped binary
+identities were verified. A host compiled with the bundled toolchain and
+packaged SDK reported version 0.20.6 and module ABI descriptor 11. Local
+validation passed all nine gates and the existing Wio std hash/random/time
+test. Boundary/binary SHA-256 vectors and the bounded-allocation test passed.
+
+The VS Code metadata-only companion passed 33 Node tests and 21 JavaScript/
+manifest checks; nine optional editor integration fixtures were skipped.
+Web release alignment passed 27 Node tests and its production build, with
+64 version-pinned documentation entries. No editor or website redesign is
+part of this patch.
