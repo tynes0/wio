@@ -122,9 +122,14 @@ int main()
         require(changed.containsAnyInput(unrelatedTargets), "do not cache stale file identities across guards");
         const auto symbolicLink = fixtures.file("header-symbolic-link");
         std::error_code linkError;
-        std::filesystem::create_symlink(header, symbolicLink, linkError);
+        std::filesystem::create_symlink(std::filesystem::absolute(header), symbolicLink, linkError);
         if (!linkError)
+        {
             require(changed.containsInput(symbolicLink), "follow symbolic-link aliases when supported");
+            const auto relativeLink = fixtures.file("header-relative-symbolic-link");
+            std::filesystem::create_symlink(header.filename(), relativeLink);
+            require(changed.containsInput(relativeLink), "follow valid relative symbolic-link aliases");
+        }
         require(!changed.containsAnyInput({}), "empty output batch is safe");
         write(header, "after");
         changed.captureAfterBuild(artifact);
@@ -169,7 +174,7 @@ int main()
             Snapshot aliasBefore(aliasConfig, runner);
             aliasBefore.captureBeforeBuild();
             std::filesystem::remove(symbolicLink);
-            std::filesystem::create_symlink(replacement, symbolicLink);
+            std::filesystem::create_symlink(std::filesystem::absolute(replacement), symbolicLink);
             Snapshot aliasFresh(aliasConfig, runner);
             aliasFresh.captureBeforeBuild();
             aliasBefore.captureAfterBuild(artifact, true, aliasFresh);
