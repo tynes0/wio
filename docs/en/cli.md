@@ -3,6 +3,8 @@
 Run `wio` or `wio --help` for the command overview. `wio help COMMAND SUBCOMMAND`
 and `--help` on a command show its accepted options. The CLI distinguishes source
 analysis, compiler development, project builds and distribution packaging.
+The [complete option tables](cli-options.md) list every captured command form
+and direct compiler switch with its current description.
 
 ## Files
 

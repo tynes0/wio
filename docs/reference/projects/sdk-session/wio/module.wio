@@ -1,0 +1,44 @@
+mut counter: i32 = 0;
+
+[ModuleApiVersion]
+fn ApiVersion() -> u32 {
+    return 1;
+}
+
+[ModuleLoad]
+fn Load() -> i32 {
+    counter = 10;
+    return 0;
+}
+
+[ModuleUpdate]
+fn Update(delta: f32) {
+    counter += 1;
+}
+
+[ModuleUnload]
+fn Unload() {
+    counter = -1;
+}
+
+[ModuleSaveState]
+fn Save() -> i32 {
+    return counter;
+}
+
+[ModuleRestoreState]
+fn Restore(value: i32) -> i32 {
+    counter = value;
+    return 0;
+}
+
+[Export]
+fn Read() -> i32 {
+    return counter;
+}
+
+[Export]
+fn Bump() -> i32 {
+    counter += 1;
+    return counter;
+}

@@ -55,3 +55,21 @@ identity when wrapping an OS failure; a translated human message is not the
 stable machine key. Native exceptions must be contained by the documented bridge
 boundary. A panic, a completed task failure and a pending task are different
 states; "not ready" is not automatically an error.
+
+## Choose recovery at the right boundary
+
+| Situation | Control flow |
+| --- | --- |
+| User entered an invalid value | Inspect ResultError and request corrected input |
+| Missing file is expected policy | Handle that domain/code, not every OS error as missing |
+| Helper cannot recover | Propagate from a compatible Result-returning caller |
+| An invariant truly must hold | Explicit unwrap/panic with useful diagnostic context |
+| Optional payload without failure | User-level Option, not a fabricated error |
+| Task is pending | Await/poll; no invented success value or failure |
+
+Use domain plus code as machine identity and nativeCode for the original OS
+detail. Do not branch on translated message text. Preserve the original failure
+when adding context. Success without payload is OkUnit, not a null object or
+an empty error record. Native exception containment reports a supported boundary
+failure; it does not roll back earlier writes. Cleanup obligations survive
+propagation/cancellation; see [ownership](memory.md).

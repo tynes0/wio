@@ -121,3 +121,30 @@ native component specialization does not invent a second incompatible C++
 alias-template layout. Wio has no general static object/component method call
 surface: use an instance or free function rather than guessing
 `ArgumentConverter<T>::Convert(...)` from C++ syntax.
+
+## Work through a specialization
+
+The primary `ArgumentConverter<T>` owns its ordinary fields/constructor/methods.
+Declare `[Specialize(i32)] object ArgumentConverter` in the same merged scope
+after that primary to replace the i32 instantiation's implementation. Construct
+`ArgumentConverter<i32>(value)` and call its instance method. The specialization
+does not need to repeat a now-fixed T, and may have a different declared field
+layout. Other concrete T values still use the primary. An undeclared primary,
+duplicate exact specialization or incomparable partial matches is an error.
+
+| Generic feature | Rule to check at the call site |
+| --- | --- |
+| Expected-type construction | Missing arguments must be deducible from an actual expected concrete type |
+| Default type parameter | Applied after explicit arguments and supported deduction, in declaration order |
+| Const parameter | Value is part of identity, not a runtime field silently stored in every instance |
+| String/text const | Distinct kinds; runtime conversion cannot equate their identities |
+| Type pack | One trailing pack; use compile-time size/index or trailing expansion |
+| User trait | Explicit nominal assertion/implementation, not shape guessing |
+| Apply rows | Each row is conjunctive; multiple candidate rows are alternatives |
+| where A + B | Both predicates are required, not an overload preference |
+| Native/export instantiation | Concrete ABI generation; not open-ended dynamic template execution |
+
+See the worked [trait/reflection usage](reflection.md) and the source-aligned
+meta/traits/tuple API entries for parameters and results. A generic diagnostic
+should identify the concrete specialization and failed constraint; do not fix
+it by casting an unrelated runtime value to the desired source name.

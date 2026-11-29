@@ -123,6 +123,19 @@ class InventoryTests(unittest.TestCase):
         items = MODULE.inventory(source, 'comments')
         self.assertEqual([item['name'] for item in items], ['Actual', 'Mark', 'Read'])
 
+    def test_cli_option_snapshot_has_reviewed_translations_and_compiler_boundary(self):
+        from build_cli_reference import options
+        from cli_translations import TURKISH
+        data = json.loads((ROOT / 'docs/reference/cli.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['baseline'], '0.20.8')
+        self.assertEqual(len({row['name'] for row in data['commands']}), len(data['commands']))
+        rows = [row for command in data['commands'] for row in command['options']] + data['compilerOptions']
+        for row in rows:
+            self.assertTrue(TURKISH[row['description']])
+        self.assertTrue(any('--target' in row['spelling'] for row in data['compilerOptions']))
+        parsed = options('  -o <value>, --output <value>    Output path.\n      [Multi-value]\n')
+        self.assertEqual(parsed, [{'spelling': '-o <value>, --output <value>', 'description': 'Output path.', 'repeatable': True}])
+
     def test_overload_identity_and_multiline(self):
         source = '''realm std {
           fn Read(value: i32) -> i32;

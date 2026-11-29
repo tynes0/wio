@@ -48,3 +48,29 @@ Focused patches test affected/transitive contracts; broader patches use a bounde
 relevant regression set. Minor transitions run the maintained full suite under
 the accepted policy. Report executed and omitted scope explicitly. Splitting
 commits does not make a broad semantic migration narrow.
+
+## Run a repeatable comparison
+
+Prepare equivalent runtime inputs and an independently expected checksum first.
+Create/validate a benchmark manifest using the [wio-bench protocol](../../tools/wio-bench/README.md),
+then use new output directories:
+
+```sh
+wio-bench validate compute.bench.json
+wio-bench run compute.bench.json --output results-before
+wio-bench run compute.bench.json --output results-after
+wio-bench compare results-before/results.json results-after/results.json
+wio-bench report results-after/results.json
+```
+
+The second run belongs after the intended source change and rebuild; it is not
+a fabricated improvement from selecting a faster sample. Keep raw samples,
+warmups, source/runtime/toolchain hashes and all failures. A correct but noisy
+timing can be unqualified; missing counters are unavailable, not zero.
+Separate native timing, VM timing, compiler time and process-memory metrics.
+
+For a bug report, attach one minimal Wio source, the manifest/native fixture if
+required, exact commands, expected result and both observed backend results.
+For host bugs include ABI/capability and module generation, not private binaries
+or credentials. The [native project](native-project.md) and [session project](sdk-hosting.md)
+are reproducible integration starting points rather than benchmark baselines.

@@ -2,7 +2,7 @@
 
 Reviewed: 2026-11-29. Implementation baseline: unchanged 0.20.8.
 
-## Conclusion
+## Initial review before the publication pass
 
 **The reference is not exhaustive.** The initial consolidation to 38 topic pairs
 preserved a useful navigation skeleton but compressed several independent rules
@@ -13,6 +13,11 @@ This follow-up adds seven focused topic pairs: lexical/literals, numbers,
 nullable flow, closures, pattern matching, async recipes and SDK ownership.
 The catalog now has 45 topics, with 90 English/Turkish pages. This is a content
 expansion, not a declaration that documentation closure has been achieved.
+
+Those counts describe the first follow-up. The final publication pass below
+expands this baseline to **49 topics / 98 EN/TR pages**. The initial gap table
+is preserved as review history, not as an instruction to keep the publication
+blocked after the follow-up material has been added.
 
 ## Three separate kinds of coverage
 
@@ -28,7 +33,7 @@ expansion, not a declaration that documentation closure has been achieved.
    tests and platform coverage are distinct. No total API-conformance percentage
    can honestly be inferred from passing documentation programs.
 
-## Area-by-area review
+## Initial area-by-area gap review
 
 “Expanded” describes this pass, not completeness. Retained engineering documents
 remain valid evidence within their stated scope; they are not a substitute for
@@ -60,7 +65,7 @@ a readable bilingual user guide.
 | Editors, diagnostics, troubleshooting | [editors](../en/editors.md), [diagnostics](../en/diagnostics.md), [troubleshooting](../en/troubleshooting.md) | Workflow and current code inventory | IDE-specific task/debug tutorials and reproducible problem-resolution recipes |
 | Testing/performance | [testing](../en/testing.md), [performance](../en/performance.md) | Measurement cautions and preserved historical evidence | End-to-end benchmark tutorial and fresh qualified result pages; no invented ratios |
 
-## Verification of this follow-up
+## Verification of the first follow-up
 
 - Paired headings, identical Wio code and local links: 90 pages / 89 complete
   programs (including the existing 60 std samples), structurally checked.
@@ -81,11 +86,39 @@ and unknown causes labelled as unknown.
 
 ## Publication gate
 
-Do not label this reference “everything documented” or deploy it as a completed
-rewrite solely because all navigation links resolve. Keep the website PR open
-while the remaining high-priority tutorials and behavior matrices are written.
-Before closure, map the remaining legacy Language Draft, SDK, native, async,
-CLI/project and std behavioral sections to a concrete new explanation, or record
-why a stale/removed contract was intentionally not migrated. All supported public
-rules need an English/Turkish explanation, examples and explicit current/v1 status.
-Historical sources remain recoverable at the immutable v0.20.8 Git tag.
+The publication pass supplies the missing practical guides and deepens existing
+chapters. It is ready to publish as the current target-v1 documentation baseline,
+not as a claim that every language combination or platform has passed runtime
+conformance. Unimplemented/unfrozen v1 contracts keep their development markers.
+
+| Initial gap family | Published explanation |
+| --- | --- |
+| Lexical/reserved words and literal rules | literals now lists keyword groups, contextual names, escapes, numeric suffixes and duration status |
+| Initialization, constructors and access | variables has a per-family table/global boundary; objects covers constructors, access, inheritance/super and destruction |
+| Borrow escape and reference depth | references has a legal/illegal matrix and current auto-read versus target depth distinction; nullable-flow records exact defects |
+| Generic inference, packs, traits, specialization | generics has default/order/constraint/pack rules and a call-site matrix; reflection explains user traits and descriptors |
+| Result, enums, containers, text | errors adds recovery boundaries; types defines raw enum values/validity; containers separates ordering/mutation/failure and current extent spelling; builtins enumerates concrete members and Unicode units |
+| Attribute execution and composition | attribute-recipes adds complete metadata, Around/Pre/Post and checked-derive programs, validator and native-liveness boundaries |
+| Async/concurrency/application | async-patterns covers ownership, deadlines/cancellation; concurrency adds joined atomic work and channel/promise shutdown; application adds a system-owned example and fixed-step/resource rules |
+| Native integration | native-project provides a complete C++ POD/ref extension → Wio → canonical SDK host project, compiler/link/VM/deployment boundaries |
+| SDK contracts | sdk includes legacy typed-wrapper migration; sdk-values documents owning wires; sdk-hosting adds a tested shared/static session project, lifecycle, tasks, reflection and reload |
+| CLI and project option detail | cli-options contains 28 current command forms plus direct compiler switches, 103 reviewed EN/TR descriptions; projects retains manifest/default/discovery/packaging rules |
+| std behavior and examples | 60 reviewed module guides, 3,858 source-aligned declarations, 60 complete std examples and 164 built-in rows; stdlib explains visibility, return/failure, units, mutation and cost interpretation |
+| IDE/debugging/testing/performance | editors adds a concrete mismatch-diagnosis workflow; testing adds reproducible benchmark/report steps; performance retains qualified scope rather than invented new ratios |
+
+Publication checks cover 98 paired pages and 95 complete language-identical
+programs structurally. Across the two content passes, **16 new Wio programs pass
+native execution; 12 pass VM**. The four non-parity examples carry exact warnings
+(KI-026, KI-027, KI-029, KI-030). KI-025/KI-028 remain separate rejected-source
+reproducers. No compiler fix was hidden in the documentation work.
+
+The new native C++ → Wio → SDK host runs with output 42. The new installed-runtime
+shared/static VM session host passes its isolated CTest, including state isolation
+and save/restore. Fourteen inventory/CLI tests, bilingual/link/redirect checks and
+deterministic regeneration form the focused publication gate. Runtime project
+qualification here is Windows, not a newly claimed full Linux/macOS suite.
+
+Historical sources remain recoverable at immutable v0.20.8. Obsolete syntax or
+release-delta prose is not restored as a second current specification. Future
+semantic decisions, SDK/IDE features and the std migration update the matching
+topic/API record and remove `*` only when the corresponding implementation lands.

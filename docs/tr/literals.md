@@ -100,3 +100,23 @@ duration türü ve açık bağlamsal sayısal dönüşüm tanımlar. Bu geçiş 
 Bugünkü unsigned-milisaniye Sleep API'sine `500ms` verip 500 anlamına geldiğini
 varsaymayın; duration sözleşmesi tamamlanana kadar gerçek API birimini kullanın.
 Adanmış byte-literal yazımı kesinleşmiş değildir; türlü byte/u8 sayı kullanın.
+
+## Anahtar sözcükler ve bağlamsal adlar
+
+| Grup | Yazımlar |
+| --- | --- |
+| Bildirimler | fn, let, mut, const, type, component, object, interface, extension, enum, flag, flagset, attribute |
+| Primitive türler | i8/i16/i32/i64, u8/u16/u32/u64, isize/usize, f32/f64, byte, bit, bool, char, uchar, string, text, any, opaque, void |
+| Değerler ve borrow | true, false, null, ref, view, deref, fit, is, self, super |
+| Kontrol akışı | if, else, match, for, foreach, in, step, while, break, continue, return, when, where, assumed |
+| Mantık | and, or, not |
+| Modül/erişim | use, using, with, as, realm, public, private, protected |
+| Async/application | async, await, spawn, detach, coroutine, system, application |
+| Ayrılmış/uyumluluk yüzeyi | every, after, during, wait, yield, thread, loop, program |
+
+Bir sözcüğün lexer'da tanınması, onunla ilişkili her gramerin uygulanmış olması
+değildir. Ayrılmış token'dan tahmin yerine belgelenen mevcut loop/application/
+async biçimlerini kullanın. Entry, OnConstruct ve OnDestruct bağlamsal özel
+isimlerdir. Native/CppName attribute kimliğidir; bütün isimleri harf duyarsız
+yapmaz. Dict, Tree, Result, Option ve Task tür/kütüphane yüzeyidir; birbirinin
+yerine geçen primitive anahtar sözcükler değildir.

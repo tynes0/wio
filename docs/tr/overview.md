@@ -42,6 +42,10 @@ ters yönü sağlar: ana uygulama bir Wio modülünü yükler veya bağlar. Nati
 C++ kütüphanesi kendiliğinden Wio SDK modülü değildir. İki ABI sözleşmesini ayırın.
 [SDK sahiplik bölümü](sdk-values.md), değer hücrelerini, session'ları ve kod
 yaşam süresini Wio kaynak düzeyindeki object sahipliğinden ayrı açıklar.
+Tam [C++ → Wio → SDK projesini](native-project.md), sonra [shared/static session
+host'unu](sdk-hosting.md) izleyin. Attribute davranışı için [işlemci ve birleşim
+tariflerini](attribute-recipes.md) kullanın. [Seçenek tabloları](cli-options.md)
+komuta özel anahtarları iş akışı açıklamalarından ayrı sunar.
 
 ## API bulmak
 

@@ -43,3 +43,52 @@ before releasing native dependencies. A task retaining an object after a DLL is
 unloaded is unsafe even if its reference count is nonzero. Full stress/race/
 unload acceptance remains `*`; the language does not promise deterministic
 interleaving of unsynchronized writes.
+
+## A joined atomic counter
+
+```wio
+use std::concurrency as threads;
+
+fn Entry() -> i32 {
+    let total = threads::AtomicI64(0i64);
+    let first = threads::Thread(() => {
+        mut index = 0;
+        while (index < 100) {
+            total.Add(1i64);
+            index += 1;
+        }
+    });
+    let second = threads::Thread(() => {
+        mut index = 0;
+        while (index < 100) {
+            total.Add(1i64);
+            index += 1;
+        }
+    });
+    first.Join();
+    second.Join();
+    return total.Load() == 200i64 ? 0 : 1;
+}
+```
+
+Both closures retain the same thread-safe atomic object, not a copied primitive
+counter. Join establishes that both workers finished before the final read.
+Replacing the atomic with an ordinary object field does not preserve safety.
+Use the current [std signatures](stdlib.md) for atomic return/compare-exchange
+semantics rather than assuming a C++ memory-order argument exists.
+
+## Channels, futures and shutdown
+
+Channel<T> is nonblocking queue-style coordination; BlockingChannel<T> can wait
+for data. Close ends acceptance, while already queued values can still be
+drained under that type's contract. A successful receive and a drained closed
+channel are distinct. Current TryReceive/Receive compatibility outcomes may
+be Option; do not apply Result call modifiers to them before migration.
+
+Promise<T> publishes one completion to its Future<T>. A second Complete is not
+a second result. AwaitFor timeout does not imply the producer stopped; join or
+cancel the producer according to its own contract. For mutex/condition code,
+protect the predicate, wait in a predicate-rechecking loop, and release locks
+before joining a worker that needs those locks. Notify is not stored application
+state. Stop producers, close channels, join workers, then release shared native
+dependencies. These rules apply even if an earlier operation failed.

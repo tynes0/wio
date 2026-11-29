@@ -48,3 +48,29 @@ Dar patch etkilenen/geçişli sözleşmeleri; geniş patch sınırlı ilgili reg
 kümesini test eder. Minor geçiş kabul edilen politikayla tam suite çalıştırır.
 Çalıştırılan ve atlanan kapsamı açık raporlayın. Commit bölmek geniş anlamsal
 geçişi dar hâle getirmez.
+
+## Tekrarlanabilir karşılaştırma çalıştırmak
+
+Önce eşdeğer runtime girdisi ve bağımsız beklenen checksum hazırlayın.
+[wio-bench protokolüyle](../../tools/wio-bench/README.md) benchmark manifesti
+oluşturup doğrulayın; ardından yeni çıktı dizinleri kullanın:
+
+```sh
+wio-bench validate compute.bench.json
+wio-bench run compute.bench.json --output results-before
+wio-bench run compute.bench.json --output results-after
+wio-bench compare results-before/results.json results-after/results.json
+wio-bench report results-after/results.json
+```
+
+İkinci çalıştırma amaçlanan kaynak değişimi ve derlemeden sonra yapılır; hızlı
+örnek seçilerek uydurulmuş kazanım değildir. Ham örnekleri, warmup'ı, kaynak/
+runtime/araç zinciri hash'lerini ve bütün hataları koruyun. Doğru ama gürültülü
+ölçüm doğrulanmamış olabilir; eksik sayaç sıfır değil kullanılamazdır. Native,
+VM, derleyici zamanı ve process bellek metriklerini ayırın.
+
+Hata raporuna en küçük Wio kaynağı, gerekiyorsa manifest/native fixture, tam
+komutlar, beklenen ve iki backend'in gözlenen sonucunu ekleyin. Host hatasında
+özel binary veya kimlik bilgisi değil ABI/yetenek ve modül neslini belirtin.
+[Native proje](native-project.md) ve [session projesi](sdk-hosting.md) benchmark
+baseline'ı değil tekrarlanabilir entegrasyon başlangıçlarıdır.

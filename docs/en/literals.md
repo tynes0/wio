@@ -104,3 +104,23 @@ conversion. That migration is unfinished. Do not pass `500ms` to today's
 unsigned-millisecond Sleep API and assume it means 500: use the actual API's
 declared unit until the duration contract lands. There is no finalized dedicated
 byte-literal syntax; use a typed byte/u8 numeric literal.
+
+## Keywords and contextual names
+
+| Group | Spellings |
+| --- | --- |
+| Declarations | fn, let, mut, const, type, component, object, interface, extension, enum, flag, flagset, attribute |
+| Primitive types | i8/i16/i32/i64, u8/u16/u32/u64, isize/usize, f32/f64, byte, bit, bool, char, uchar, string, text, any, opaque, void |
+| Values and borrowing | true, false, null, ref, view, deref, fit, is, self, super |
+| Control flow | if, else, match, for, foreach, in, step, while, break, continue, return, when, where, assumed |
+| Logic | and, or, not |
+| Modules/access | use, using, with, as, realm, public, private, protected |
+| Async/application | async, await, spawn, detach, coroutine, system, application |
+| Reserved/compatibility surface | every, after, during, wait, yield, thread, loop, program |
+
+Lexically recognizing a word does not implement every grammar associated with
+it. Use the documented current loop/application/async forms, not guesses based
+on reserved tokens. Entry, OnConstruct and OnDestruct are contextual special
+names. Native/CppName are attribute identities, not a rule making all identifiers
+case-insensitive. Dict, Tree, Result, Option and Task are type/library surfaces,
+not interchangeable primitive keywords.

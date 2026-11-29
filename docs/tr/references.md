@@ -54,3 +54,27 @@ coroutine, borrow'u hedefinin geçerli yaşam süresinin dışına taşıyamaz. 
 ile askıya almak, object'i retain etmekle aynı değildir. Özellikler arası tam
 borrow doğrulaması `*` olarak sürer; desteklenmeyen kaçış sessizce sahip kopyaya
 dönüşmek yerine reddedilmelidir.
+
+## Geçerli ve geçersiz borrow örüntüleri
+
+| Örüntü | Sözleşme |
+| --- | --- |
+| Yerel değerin ref'ini senkron çağrıya vermek | Hedef çağrı boyunca canlıdır; çağrılan onu saklamamalıdır |
+| Çağırana ait argümanın içinden referans döndürmek | Çağıranın arka deposu geçerliyken kullanılabilir |
+| Yerel component/diziye ref döndürmek | Reddedilir: return o yerelin saklama alanını devretmez |
+| Yeniden boyutlanan diziye view saklamak | Sabit adres garantisi yoktur; geçersiz borrow'u kullanmayın |
+| ref gereken yere view vermek | Reddedilir: salt okunur erişim yükseltilemez |
+| Stack ref yakalayan işi detach etmek | Hedefi aşamaz; detach stack saklamasını retain etmez |
+| Object handle hücresini borrow etmek | Hücrenin o anda tuttuğu object'i retain etmekten farklıdır |
+
+Mevcut değer bağlamları okunabilir referansı otomatik okuyabilir. Bu, türü
+çıkarılmış yerelin kesin alias olduğu anlamına gelmez. Alias için açık ref/view
+türü, okumayı anlatırken açık deref kullanın. Yukarıdaki v1 derinlik kararı atama,
+indeks, üye çağrısı ve return'e tutarlı uygulanmalıdır; belge değişince kendiliğinden
+uygulanmış olmaz.
+
+Native borrow saklamadan önce saklama alanının sahibini, onu geçersizleştiren
+işlemi, sahibin taşınıp taşınamayacağını ve son kullanım sınırını belirleyin.
+Null olmayan adres bu soruların hiçbirini yanıtlamaz. Async/native sınırda stack
+adresini opaque üzerinden kaçırmak yerine desteklenen sahip veya pin'li aktarımı
+kullanın. [SDK değerlerine](sdk-values.md) bakın.

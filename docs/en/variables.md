@@ -53,3 +53,23 @@ nullability contract; strings/components are not interchangeable with null.
 Before accessing a nullable object, establish that it has a live value.
 The remaining cross-feature initialization/lifetime conformance audit is `*`;
 it must not silently replace a constructor or waive a borrow restriction.
+
+## Practical initialization table
+
+| Type family | Default/use guidance |
+| --- | --- |
+| Integer/float/bool | Typed declarations initialize to zero/false, not indeterminate C++ bits |
+| string/text | Empty content is a value; it is not null |
+| Dynamic array | Empty collection; element type must still be known |
+| Component | Field defaults/value initialization and its declared constructor contract apply |
+| Object/interface | Prefer explicit construction/conversion; non-null contracts require a valid instance |
+| Nullable handle/callable/borrow | Write null explicitly when absence is intended |
+| Non-null ref/view | Needs live addressable storage; no borrow of nonexistent default memory |
+| const | Must have a valid constant initializer |
+
+Initializers evaluate at their runtime declaration point unless they are compile-
+time constants. Do not rely on an unspecified cross-module global order for
+native side effects. Move native startup into an explicit lifecycle function;
+in particular Windows DLL loader-time globals must not start and join threads.
+The remaining global initialization/lifetime matrix is `*`, not a portable
+dependency scheduler inferred from import order.

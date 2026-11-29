@@ -40,3 +40,23 @@ backend'in sessizce değişeceği vaadi yoktur.
 Formatter anlam değiştirmeden kabul edilen dil/std stilini izler. Tanılar sabit
 kod, kaynak aralığı, not ve yararlı düzeltme ister. Tam ortak tanı kataloğu/logger
 geçişi mevcut [hata kodları](diagnostics.md) referansının varlığından çıkarılamaz.
+
+## Editör ile terminal farkını teşhis etmek
+
+Önce terminalde `wio --version` ve `wio project check --project PATH` çalıştırın.
+İstemciyi aynı executable'a yönlendirin; VS Code ayarı wio.executable'dır.
+Yalnızca kopuk kaynak dosyası yerine manifesti içeren klasörü açın. Analiz,
+native derleme ve başlatma hatalarını ayırmak için Wio: Check Current File,
+Build Project, Run Project, Show Backend Information ve Show Output kullanın.
+
+Terminal başarılı, editör hatalıysa executable sürümünü, proje yolunu, CWD'yi,
+importları, native include ayarlarını ve argümanları karşılaştırın. Yanlış proje
+keşfini aşmak için manifest include yollarını her dosyaya kopyalamayın. Kaydetme
+tanısı native kod derlememeli; açık build hâlâ derleyebilir. Editörün yanlış
+çağrısını susturmak için sahte Entry eklemek yerine kütüphane dosyasını kendi
+kütüphane/proje hedef bağlamında tutun.
+
+Rider/CLion/Visual Studio istemcileri ve tam Wio-aware debugging gerçekten
+yayımlanana kadar `*` durumundadır. Native Debug/Release ile native/VM backend
+bağımsızdır; native frame incelerken Debug'ı açık seçin. Üretilen C++ backend
+teşhisine yararlıdır; Wio kaynak düzeyinde stepping'in yerine geçmez.

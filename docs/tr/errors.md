@@ -52,3 +52,20 @@ Result döndürecek diye mevcut Option işlemine `!` uygulamayın.
 sarmalarken yapısal kimliği koruyun; çevrilmiş insan mesajı sabit makine anahtarı
 değildir. Native exception belgelenmiş köprü sınırında tutulmalıdır. Panic,
 tamamlanmış task hatası ve bekleyen task ayrı durumlardır; "hazır değil" kendiliğinden hata değildir.
+
+## Kurtarmayı doğru sınırda seçmek
+
+| Durum | Kontrol akışı |
+| --- | --- |
+| Kullanıcı geçersiz değer girdi | ResultError'ı inceleyip düzeltilmiş girdi istemek |
+| Eksik dosya beklenen politika | Her OS hatasını eksik saymak yerine o domain/code'u ele almak |
+| Yardımcı kurtaramıyor | Uyumlu Result döndüren çağırandan aktarmak |
+| Invariant kesinlikle geçerli olmalı | Yararlı tanı bağlamıyla açık unwrap/panic |
+| Hatasız isteğe bağlı içerik | Uydurma hata değil kullanıcı düzeyi Option |
+| Task pending | Await/poll; uydurma başarı değeri veya hata yok |
+
+Makine kimliği olarak domain ve code'u, özgün OS ayrıntısı için nativeCode'u
+kullanın. Çevrilmiş mesaj metnine göre dallanmayın. Bağlam eklerken özgün hatayı
+koruyun. İçeriksiz başarı OkUnit'tir; null object veya boş hata kaydı değildir.
+Native exception containment desteklenen sınır hatasını bildirir; önceki yazmaları
+geri almaz. Aktarma/iptal temizlik yükümlülüklerini kaldırmaz; [sahipliğe](memory.md) bakın.

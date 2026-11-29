@@ -19,6 +19,11 @@ Boyutu çıkarılan bildirimlerde derleyici N'yi geçerli başlangıç değerind
 desteklenen bağlamlarda çıkarılabilen boyutu her kullanımda elle tekrarlamak
 gerekmez. Farklı uzunluklu iç diziler kendiliğinden düzgün sabit matrise dönüşmez.
 
+Mevcut çıkarım placeholder'ı uygun dizi initializer'ıyla `[i32; _]` yazımıdır;
+`[i32;]` reddedilir. Bu dizi boyut yazımıdır; match fallback'i değildir.
+Zorunlu placeholder'ı kaldırma sadeleştirmesi `*` durumundadır; boş boyutun her
+bağlamda şimdiden kabul edildiği söylenemez.
+
 Boş dizi çıkarımı v1 incelemesi olarak sürer `*`: açık eleman türü, bağlamsal
 beklenen tür, sıfır uzunluklu sabit dizi ve tür kanıtı olmayan `[]` ayrılmalıdır.
 Çıkarılacak bilgi yoksa eleman türü uydurulmaz. İndisleme geçerli indis ister;
@@ -45,3 +50,27 @@ V1 denetimli erişimi Result-first hatalarda birleştirir. Bugünkü `Get`, `At`
 `First`, `TryGet` veya Option biçimleri aynı sözleşmeye sahip sayılmaz. Temizlik
 uygulanana kadar somut bildirimi okuyun. Koleksiyona referans almak, değişiklik
 sonrası eski indisi kullanma veya view'u depolamadan uzun yaşatma izni değildir.
+
+## Sıra, değişim ve hataya göre seçmek
+
+| İhtiyaç | Yüzey ve sınırı |
+| --- | --- |
+| Aynı türden indeksli veri | T[] veya [T; N]; değişimden sonra eski indeks/view tutmayın |
+| Sıralı dolaşım gerekmeyen anahtarlı arama | Dict<K, V>; anahtar/değer türü kimliğe katılır |
+| Sıralı anahtarlı dolaşım | Tree<K, V>; geçerli comparator/tür sözleşmesi ister |
+| Tekillik | Ordered/unordered set; üyelik eşitliğiyle dolaşım sırası ayrıdır |
+| FIFO iş | Queue; boş Peek/Dequeue sonucunu inceleyin |
+| Farklı türde sabit konumlar | Tuple; konum türü somuttur, any değildir |
+| Sınırlı ödünç bölge | Span aralığı ve geçerli arka depo |
+| Binary çıktı/yeniden kullanım | Her byte'ı string yapmak yerine byte buffer/pool |
+
+Boş dictionary literali beklenen anahtar/değer türü ister; farklı türden öğeler
+kendiliğinden generic union koleksiyonu yaratmaz. Iterator sözleşmesi izin
+vermedikçe dolaşırken yapısal değişim yapmayın. Sıralama tutarlı düzen ister;
+çelişkili cevaplı comparator anlamlı kararlı sıra üretmez. StableSort eşdeğer
+elemanların sırasını korur; sıradan sort kararlılık sözü değildir.
+
+İmzalar değişen receiver ile dönen kopyayı ayırır. Clear/Clone/Sorted/With gibi
+isimleri imzayla birlikte okuyun; isim benzerliği yetmez. Eksik arama, açıkça
+saklanmış null, boş koleksiyon ve sınır dışı erişim farklıdır. Mevcut tuple,
+resource ve array Get VM kısıtları kendi API'lerinde ve [bilinen hatalarda](../WIO_KNOWN_ISSUES.md) bulunur.

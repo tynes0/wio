@@ -53,3 +53,26 @@ wrappers. Resolve dependencies relative to the deployed image, not accidental
 current-working-directory state. Use the supplied CMake integration and deploy
 the exact native generation. Windows `.lib` and GNU `.a` artifacts/toolchains
 are not blindly interchangeable.
+
+## Legacy typed wrapper and migration
+
+Existing hosts may use `wio::sdk::Module` from wio_sdk.h. It is move-only;
+open loads without starting, load opens and starts, and start/update/unload/close
+drive its legacy lifecycle. inspect/has_capability describe its actual API.
+load_export<Signature>, load_command and load_event_hook select typed functions;
+load_object/load_component return exported type wrappers. Their create, field/
+get/set and method operations validate signatures, access and stale generations.
+
+WioArray/WioStaticArray/WioDict/WioTree/WioFunction, WioEnum/WioFlagset and
+WioDynamicValue are legacy typed/dynamic adapters, not aliases for NativeValue
+wire tags. Use explicit ABI integer markers when the C++ alias alone cannot
+express the intended Wio type. Do not memcpy these C++ wrapper layouts across
+the canonical boundary. An exported component is a value wrapper; an object
+retains identity. A field being listed does not make it writable.
+
+HotReloadModule manages legacy generation-aware bindings; stale objects, methods
+and field accessors must not be used after their generation is replaced. Legacy
+save_state/restore_state's typed contract is not NativeModule's owning snapshot
+wire. Migrate a complete host boundary at a time: module descriptor, values,
+functions, tasks, reflection and reload ownership must agree. For new canonical
+examples use [SDK values](sdk-values.md) and [shared/static hosting](sdk-hosting.md).

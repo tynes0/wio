@@ -1,0 +1,26 @@
+using cpp::header("lab.h");
+
+[Native, CppName(lab::Reading)]
+component Reading {
+    public value: i32;
+}
+
+extension ReadingOperations for Reading {
+    [Native, CppName(lab::Add)]
+    public ref fn Add(amount: i32);
+
+    [Native, CppName(lab::Read)]
+    public view fn Read() -> i32;
+}
+
+[Export]
+fn Compute(input: i32) -> i32 {
+    mut reading = Reading(input);
+    reading.Add(2);
+    return reading.Read();
+}
+
+[Export]
+fn Greeting() -> string {
+    return "C++ -> Wio -> SDK -> C++";
+}

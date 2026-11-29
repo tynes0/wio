@@ -32,7 +32,7 @@ wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 ## Reference-program findings
 
 Documentation renewal on **2026-11-29**, using the unchanged 0.20.8 compiler
-and VM, adds KI-021 through KI-029. It checks only new reference programs, not a
+and VM, adds KI-021 through KI-030. It checks only new reference programs, not a
 full compiler suite. Older issue evidence retains its original scope.
 
 ### KI-021 — tuple Make concrete pack return mismatch (open)
@@ -134,6 +134,17 @@ execution raises **WVM1054: Array index is invalid or outside the array bounds**
 The exact failing input/lowering cause is not yet isolated. This is not evidence
 that every array match fails. The recipe is marked VM-unqualified. Closure needs
 all those lengths and guard paths to match native without eager out-of-bounds reads.
+
+### KI-030 — combined behavioral pipeline is skipped in VM (open)
+
+The second complete program in `docs/en/attribute-recipes.md` combines Around,
+Pre and Post processors around a unit-returning Work function. On Windows 0.20.8
+native prints **around>pre>body>post>exit** and exits 0. The isolated VM recipe
+prints only **body>** and exits 1. Root cause and independently attached phase
+coverage are not established. The metadata-composition and typed checked-derive
+recipes in the same chapter pass both backends; do not generalize this failure
+to all attributes. Closure requires direct/composed phase ordering, successful
+and failed exits, and synchronous/async supported pipelines on both backends.
 
 ## How to read this register
 

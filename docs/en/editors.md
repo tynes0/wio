@@ -43,3 +43,23 @@ The formatter follows the agreed language/std style rather than changing meaning
 Diagnostics need stable codes, source spans, notes and useful fixes. The full
 uniform diagnostic catalog/logger migration is not implied by the currently
 available [code reference](diagnostics.md).
+
+## Diagnose an editor versus terminal mismatch
+
+First run `wio --version` and `wio project check --project PATH` in a terminal.
+Point the client at that same executable; the VS Code setting is wio.executable.
+Open the folder containing the manifest rather than only a detached source file.
+Use Wio: Check Current File, Build Project, Run Project, Show Backend Information
+and Show Output to distinguish analysis, native build and launch failures.
+
+If terminal succeeds but the editor fails, compare executable version, project
+path, CWD, imported files, native include settings and arguments. Do not duplicate
+manifest include paths in every file to work around wrong project discovery.
+A diagnostics-on-save check should not compile native code; explicitly building
+still can. Keep a library file in its library/project target context rather than
+adding a fake Entry merely to silence an editor's wrong invocation.
+
+Rider/CLion/Visual Studio clients and full Wio-aware debugging remain `*` until
+actually shipped. Native Debug/Release is independent of native/VM backend;
+build Debug explicitly when inspecting native frames. Generated C++ is useful
+for backend diagnosis, but it is not a replacement for source-level Wio stepping.

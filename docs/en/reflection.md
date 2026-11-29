@@ -52,3 +52,29 @@ Stable cross-module descriptor identity, complete SDK accessors and all nested
 generic/export/reflection combinations remain part of SDK/product closure.
 Feature negotiation must reject unsupported metadata access rather than guessing
 from product version or reusing a stale descriptor after module unload/reload.
+
+## Inspect a descriptor without bypassing access
+
+```wio
+let info = std::reflect::Describe<Position>();
+let fields = info.fields;
+for (field in fields) {
+    // field.name, field.typeName and field.access describe the declaration.
+}
+```
+
+This fragment follows the Position declaration above. Describe returns a TypeInfo
+with name/kind/size/alignment, generic parameter/argument names, fields, methods
+and bases. These are descriptions, not mutable pointers into a particular
+instance. Method signatures and behavioralPipeline records identify selected
+hooks; runtime code does not re-run a compile-time validator merely by reading
+them. TypeAttributes gives display strings; TypeAttributeInfo preserves typed
+argument names, defaults, retention and composition origin. See the complete
+[composition example](attribute-recipes.md).
+
+For a user trait, declare an empty generic interface such as Serializable<T>,
+declare a concrete object relationship `[From(Serializable<Profile>)]`, and put
+`[Apply(Serializable<T>)]` on the consuming generic. This is a compile-time
+constraint, not an extra runtime field. Compiler-known category queries remain
+compiler facts. For host invocation, use [SDK descriptor operations](sdk-hosting.md)
+instead of treating this source reflection data as a C++ vtable.

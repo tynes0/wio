@@ -2997,5 +2997,9 @@
       "sourcePath": "docs/reference/examples/attribute.wio",
       "code": "use std::attribute;\nuse std::reflect as reflect;\n\nattribute Label(name: string) for component retain runtime;\n\n[Label(\"position\")]\ncomponent Position {\n    public x: f64;\n}\n\nfn Entry() -> i32 {\n    return reflect::FieldCount<Position>() == 1usize ? 0 : 1;\n}\n"
     }
-  ]
+  ],
+  "development": {
+    "en": "* The combined Around/Pre/Post handbook recipe currently executes only its body in VM (KI-030). Metadata composition and checked derive recipes pass both backends; this is not a claim that all attributes are unavailable.",
+    "tr": "* Birleşik Around/Pre/Post rehber örneği mevcut VM'de yalnızca gövdeyi çalıştırır (KI-030). Metadata birleşimi ve checked derive örnekleri iki backend'de geçer; bütün attribute'ların kullanılamadığı iddia edilmez."
+  }
 }
