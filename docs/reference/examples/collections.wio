@@ -1,0 +1,6 @@
+use std::collections as collections;
+
+fn Entry() -> i32 {
+    let values: collections::Array<i32> = [10, 20, 30];
+    return collections::Count(values) == 3usize ? 0 : 1;
+}

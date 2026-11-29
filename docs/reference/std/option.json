@@ -1,0 +1,1416 @@
+{
+  "name": "option",
+  "baseline": "0.20.8",
+  "sourcePath": "std/option.wio",
+  "sourceSha256": "e3fd106f7062eb260a707289ad02743c71af5e2fe527d074ca06d30d400172ea",
+  "overview": {
+    "en": "Explicit user-selected optional values with map/bind/filter/zip and Result conversions.",
+    "tr": "Map/bind/filter/zip ve Result dönüşümleriyle kullanıcının seçtiği isteğe bağlı değer."
+  },
+  "notes": {
+    "en": "None is absence, not an error domain. Value/Unwrap require Some; ValueOr supplies a fallback. This type remains available after standard checked operations migrate to Result.",
+    "tr": "None hata domain'i değil yokluktur. Value/Unwrap Some ister; ValueOr yedek sağlar. Denetimli std işlemleri Result'a geçse de bu tür kullanılabilir kalır."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "afef363164ac79e8",
+      "module": "option",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "9a51c83809f4d37a",
+      "module": "option",
+      "kind": "component",
+      "name": "OptionPair",
+      "owner": "std",
+      "qualified": "std::OptionPair",
+      "signature": "component OptionPair<A, B>",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "A",
+        "B"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::OptionPair"
+    },
+    {
+      "id": "88b7b60396e842d1",
+      "module": "option",
+      "kind": "field",
+      "name": "first",
+      "owner": "std::OptionPair",
+      "qualified": "std::OptionPair::first",
+      "signature": "first: A",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.first"
+    },
+    {
+      "id": "67f5d23182ac49be",
+      "module": "option",
+      "kind": "field",
+      "name": "second",
+      "owner": "std::OptionPair",
+      "qualified": "std::OptionPair::second",
+      "signature": "second: B",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.second"
+    },
+    {
+      "id": "4c8a7db752101f0a",
+      "module": "option",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::OptionPair",
+      "qualified": "std::OptionPair::OnConstruct",
+      "signature": "OnConstruct(first: A, second: B)",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "first",
+          "type": "A",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The first input, with the exact declared A type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen A türünde first girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "second",
+          "type": "B",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The second input, with the exact declared B type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen B türünde second girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(first: A, second: B) {\n            self.first = first;\n            self.second = second;\n        \n}",
+      "usage": "std::OptionPair<A, B>(first, second)"
+    },
+    {
+      "id": "82489f91731511bd",
+      "module": "option",
+      "kind": "object",
+      "name": "Option",
+      "owner": "std",
+      "qualified": "std::Option",
+      "signature": "object Option<T>",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::Option"
+    },
+    {
+      "id": "f141c720bb45c14d",
+      "module": "option",
+      "kind": "field",
+      "name": "present",
+      "owner": "std::Option",
+      "qualified": "std::Option::present",
+      "signature": "present: bool",
+      "visibility": "private",
+      "line": 15,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.present"
+    },
+    {
+      "id": "e98a574f996c1aea",
+      "module": "option",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::Option",
+      "qualified": "std::Option::value",
+      "signature": "value: T",
+      "visibility": "private",
+      "line": 16,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "895c8d0d4a274e97",
+      "module": "option",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::Option",
+      "qualified": "std::Option::OnConstruct",
+      "signature": "OnConstruct(value: T)",
+      "visibility": "private",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(value: T) {\n            self.present = true;\n            self.value = value;\n        \n}",
+      "usage": "std::Option<T>(value)"
+    },
+    {
+      "id": "d54425a07902b919",
+      "module": "option",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::Option",
+      "qualified": "std::Option::OnConstruct",
+      "signature": "OnConstruct()",
+      "visibility": "private",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct() {\n            self.present = false;\n        \n}",
+      "usage": "std::Option<T>()"
+    },
+    {
+      "id": "a6a27eb08fc45675",
+      "module": "option",
+      "kind": "method",
+      "name": "IsSome",
+      "owner": "std::Option",
+      "qualified": "std::Option::IsSome",
+      "signature": "fn IsSome() -> bool",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test for an explicitly present Option payload.",
+        "tr": "Açıkça var Option payload'ını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsSome() -> bool {\n return self.present; \n}",
+      "usage": "receiver.IsSome()"
+    },
+    {
+      "id": "fa6b49659af26dfc",
+      "module": "option",
+      "kind": "method",
+      "name": "IsNone",
+      "owner": "std::Option",
+      "qualified": "std::Option::IsNone",
+      "signature": "fn IsNone() -> bool",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test for an absent Option payload.",
+        "tr": "Yok Option payload'ını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsNone() -> bool {\n return not self.present; \n}",
+      "usage": "receiver.IsNone()"
+    },
+    {
+      "id": "284ee9befe5e4ab4",
+      "module": "option",
+      "kind": "method",
+      "name": "Value",
+      "owner": "std::Option",
+      "qualified": "std::Option::Value",
+      "signature": "fn Value() -> T",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
+        "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Value() -> T {\n            if (self.present) { return self.value; }\n            std::Panic(\"Option<T> does not contain a value.\");\n            return self.value;\n        \n}",
+      "usage": "receiver.Value()"
+    },
+    {
+      "id": "d00462dd5ba4d222",
+      "module": "option",
+      "kind": "method",
+      "name": "Unwrap",
+      "owner": "std::Option",
+      "qualified": "std::Option::Unwrap",
+      "signature": "fn Unwrap() -> T",
+      "visibility": "public",
+      "line": 36,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Require and return the successful/present payload; otherwise follow the failure path.",
+        "tr": "Başarılı/var payload ister ve döndürür; yoksa hata yolunu izler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Unwrap() -> T {\n return self.Value(); \n}",
+      "usage": "receiver.Unwrap()"
+    },
+    {
+      "id": "ab185ae8ee485173",
+      "module": "option",
+      "kind": "method",
+      "name": "ValueOr",
+      "owner": "std::Option",
+      "qualified": "std::Option::ValueOr",
+      "signature": "fn ValueOr(fallback: T) -> T",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve a present/successful payload or return the supplied fallback.",
+        "tr": "Var/başarılı payload'ı veya verilen yedeği alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ValueOr(fallback: T) -> T {\n            if (self.present) { return self.value; }\n            return fallback;\n        \n}",
+      "usage": "receiver.ValueOr(fallback)"
+    },
+    {
+      "id": "aee8720df1383ba2",
+      "module": "option",
+      "kind": "method",
+      "name": "Map",
+      "owner": "std::Option",
+      "qualified": "std::Option::Map",
+      "signature": "fn Map<U>(transform: fn(T) -> U) -> Option<U>",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Transform only a present Option payload, retaining None otherwise.",
+        "tr": "Yalnızca var Option payload'ını dönüştürür; diğer durumda None korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "transform",
+          "type": "fn(T) -> U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Option<U>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Map<U>(transform: fn(T) -> U) -> Option<U> {\n            if (self.present) { return std::Some<U>(transform(self.value)); }\n            return std::None<U>();\n        \n}",
+      "usage": "receiver.Map<U>(transform)"
+    },
+    {
+      "id": "a8bbabe32a1cb397",
+      "module": "option",
+      "kind": "method",
+      "name": "AndThen",
+      "owner": "std::Option",
+      "qualified": "std::Option::AndThen",
+      "signature": "fn AndThen<U>(transform: fn(T) -> Option<U>) -> Option<U>",
+      "visibility": "public",
+      "line": 48,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Chain a payload-dependent operation while preserving absence/error propagation.",
+        "tr": "Yokluk/hata aktarımını koruyarak payload'a bağlı işlemi zincirler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "transform",
+          "type": "fn(T) -> Option<U>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Option<U>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn AndThen<U>(transform: fn(T) -> Option<U>) -> Option<U> {\n            if (self.present) { return transform(self.value); }\n            return std::None<U>();\n        \n}",
+      "usage": "receiver.AndThen<U>(transform)"
+    },
+    {
+      "id": "4152086cd22709f1",
+      "module": "option",
+      "kind": "method",
+      "name": "Filter",
+      "owner": "std::Option",
+      "qualified": "std::Option::Filter",
+      "signature": "fn Filter(predicate: fn(T) -> bool) -> Option<T>",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Keep values satisfying the predicate.",
+        "tr": "Koşulu sağlayan değerleri tutar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Filter(predicate: fn(T) -> bool) -> Option<T> {\n            if (self.present and predicate(self.value)) { return std::Some<T>(self.value); }\n            return std::None<T>();\n        \n}",
+      "usage": "receiver.Filter(predicate)"
+    },
+    {
+      "id": "4b3e2b16997f1780",
+      "module": "option",
+      "kind": "method",
+      "name": "OrElse",
+      "owner": "std::Option",
+      "qualified": "std::Option::OrElse",
+      "signature": "fn OrElse(fallback: fn() -> Option<T>) -> Option<T>",
+      "visibility": "public",
+      "line": 58,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Recover through the supplied callback when the source is absent/failed.",
+        "tr": "Kaynak yok/hatalıysa verilen callback ile kurtarır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "fn() -> Option<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn OrElse(fallback: fn() -> Option<T>) -> Option<T> {\n            if (self.present) { return std::Some<T>(self.value); }\n            return fallback();\n        \n}",
+      "usage": "receiver.OrElse(fallback)"
+    },
+    {
+      "id": "5545583f68855fea",
+      "module": "option",
+      "kind": "method",
+      "name": "ToResult",
+      "owner": "std::Option",
+      "qualified": "std::Option::ToResult",
+      "signature": "fn ToResult(error: ResultError) -> Result<T>",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert optional presence/absence using the supplied Result error.",
+        "tr": "Verilen Result hatasıyla var/yok durumunu dönüştürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "ResultError",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared ResultError type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultError türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ToResult(error: ResultError) -> Result<T> {\n            if (self.present) { return std::Ok<T>(self.value); }\n            return std::Err<T>(error);\n        \n}",
+      "usage": "receiver.ToResult(error)"
+    },
+    {
+      "id": "b42ba284a641800a",
+      "module": "option",
+      "kind": "method",
+      "name": "Inspect",
+      "owner": "std::Option",
+      "qualified": "std::Option::Inspect",
+      "signature": "fn Inspect(action: fn(T)) -> Option<T>",
+      "visibility": "public",
+      "line": 68,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Observe a successful/present payload without replacing its declared container contract.",
+        "tr": "Kap sözleşmesini değiştirmeden başarılı/var payload'ı gözler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "action",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Inspect(action: fn(T)) -> Option<T> {\n            if (self.present) {\n                action(self.value);\n                return std::Some<T>(self.value);\n            }\n            return std::None<T>();\n        \n}",
+      "usage": "receiver.Inspect(action)"
+    },
+    {
+      "id": "889a661073d93c9b",
+      "module": "option",
+      "kind": "method",
+      "name": "ForEach",
+      "owner": "std::Option",
+      "qualified": "std::Option::ForEach",
+      "signature": "fn ForEach(action: fn(T))",
+      "visibility": "public",
+      "line": 76,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Invoke the callback for each supported element in traversal order.",
+        "tr": "Desteklenen her eleman için dolaşım sırasında callback çağırır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "action",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ForEach(action: fn(T)) {\n            if (self.present) { action(self.value); }\n        \n}",
+      "usage": "receiver.ForEach(action)"
+    },
+    {
+      "id": "36ea6f4bc454d5da",
+      "module": "option",
+      "kind": "method",
+      "name": "ToArray",
+      "owner": "std::Option",
+      "qualified": "std::Option::ToArray",
+      "signature": "fn ToArray() -> T[]",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray() -> T[] {\n            if (self.present) { return [self.value]; }\n            return [];\n        \n}",
+      "usage": "receiver.ToArray()"
+    },
+    {
+      "id": "4e38dc7f6c0c8968",
+      "module": "option",
+      "kind": "method",
+      "name": "Zip",
+      "owner": "std::Option",
+      "qualified": "std::Option::Zip",
+      "signature": "fn Zip<U>(other: Option<U>) -> Option<OptionPair<T, U> >",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Combine present optional payloads under the declared tuple/pair contract.",
+        "tr": "Var optional payload'ları tuple/pair sözleşmesiyle birleştirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "other",
+          "type": "Option<U>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The other input, with the exact declared Option<U> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Option<U> türünde other girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Option<OptionPair<T, U> >",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Zip<U>(other: Option<U>) -> Option<OptionPair<T, U> > {\n            if (self.present and other.IsSome()) {\n                let pair: OptionPair<T, U> = OptionPair<T, U>(self.value, other.Value());\n                return std::Some(pair);\n            }\n            return Option<OptionPair<T, U> >();\n        \n}",
+      "usage": "receiver.Zip<U>(other)"
+    },
+    {
+      "id": "ce92d6abeb17ec1c",
+      "module": "option",
+      "kind": "function",
+      "name": "Some",
+      "owner": "std",
+      "qualified": "std::Some",
+      "signature": "fn Some<T>(value: T) -> Option<T>",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a present optional value.",
+        "tr": "Var isteğe bağlı değer oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Some<T>(value: T) -> Option<T> {\n return Option<T>(value); \n}",
+      "usage": "std::Some<T>(value)"
+    },
+    {
+      "id": "f326808aa2505f09",
+      "module": "option",
+      "kind": "function",
+      "name": "None",
+      "owner": "std",
+      "qualified": "std::None",
+      "signature": "fn None<T>() -> Option<T>",
+      "visibility": "public",
+      "line": 96,
+      "modifiers": [],
+      "description": {
+        "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
+        "tr": "Bildirilen sahibine göre yokluk oluşturur veya hiçbir öğenin koşulu sağlamadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn None<T>() -> Option<T> {\n return Option<T>(); \n}",
+      "usage": "std::None<T>()"
+    },
+    {
+      "id": "ccc8b10586c13ef0",
+      "module": "option",
+      "kind": "function",
+      "name": "ResultToOption",
+      "owner": "std",
+      "qualified": "std::ResultToOption",
+      "signature": "fn ResultToOption<T>(resultValue: Result<T>) -> Option<T>",
+      "visibility": "public",
+      "line": 98,
+      "modifiers": [],
+      "description": {
+        "en": "Convert Result to explicit optional data, discarding the error as declared.",
+        "tr": "Bildirildiği gibi hatayı atarak Result'ı isteğe bağlı veriye çevirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "resultValue",
+          "type": "Result<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The resultValue input, with the exact declared Result<T> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Result<T> türünde resultValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn ResultToOption<T>(resultValue: Result<T>) -> Option<T> {\n        if (resultValue.IsOk()) { return Some<T>(resultValue.Value()); }\n        return None<T>();\n    \n}",
+      "usage": "std::ResultToOption<T>(resultValue)"
+    },
+    {
+      "id": "428d51633014b31d",
+      "module": "option",
+      "kind": "function",
+      "name": "TransposeOptionResult",
+      "owner": "std",
+      "qualified": "std::TransposeOptionResult",
+      "signature": "fn TransposeOptionResult<T>(optionValue: Option<Result<T> >) -> Result<Option<T> >",
+      "visibility": "public",
+      "line": 103,
+      "modifiers": [],
+      "description": {
+        "en": "Exchange Option/Result nesting under the explicit conversion contract.",
+        "tr": "Açık dönüşüm sözleşmesiyle Option/Result sırasını değiştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "optionValue",
+          "type": "Option<Result<T> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The optionValue input, with the exact declared Option<Result<T> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Option<Result<T> > türünde optionValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<Option<T> >",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn TransposeOptionResult<T>(optionValue: Option<Result<T> >) -> Result<Option<T> > {\n        if (optionValue.IsNone()) { return std::Ok(std::None<T>()); }\n        let resultValue = optionValue.Value();\n        if (resultValue.IsError()) {\n            return std::ErrLike(resultValue.ErrorValue(), std::None<T>());\n        }\n        return std::Ok(std::Some<T>(resultValue.Value()));\n    \n}",
+      "usage": "std::TransposeOptionResult<T>(optionValue)"
+    },
+    {
+      "id": "559924b3187f7772",
+      "module": "option",
+      "kind": "realm",
+      "name": "option",
+      "owner": "std",
+      "qualified": "std::option",
+      "signature": "realm option",
+      "visibility": "public",
+      "line": 112,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::option"
+    },
+    {
+      "id": "ffcbabbf8608aca0",
+      "module": "option",
+      "kind": "type",
+      "name": "Option",
+      "owner": "std::option",
+      "qualified": "std::option::Option",
+      "signature": "type Option<T> = std::Option<T>",
+      "visibility": "public",
+      "line": 113,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::option::Option"
+    },
+    {
+      "id": "4c5465f5f7aee488",
+      "module": "option",
+      "kind": "type",
+      "name": "Pair",
+      "owner": "std::option",
+      "qualified": "std::option::Pair",
+      "signature": "type Pair<A, B> = std::OptionPair<A, B>",
+      "visibility": "public",
+      "line": 114,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "A",
+        "B"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::option::Pair"
+    },
+    {
+      "id": "ef72b6bef6aa6b6c",
+      "module": "option",
+      "kind": "function",
+      "name": "Some",
+      "owner": "std::option",
+      "qualified": "std::option::Some",
+      "signature": "fn Some<T>(value: T) -> Option<T>",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a present optional value.",
+        "tr": "Var isteğe bağlı değer oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Some<T>(value: T) -> Option<T> {\n return std::Some<T>(value); \n}",
+      "usage": "std::option::Some<T>(value)"
+    },
+    {
+      "id": "a2c6b32a86ad4338",
+      "module": "option",
+      "kind": "function",
+      "name": "None",
+      "owner": "std::option",
+      "qualified": "std::option::None",
+      "signature": "fn None<T>() -> Option<T>",
+      "visibility": "public",
+      "line": 116,
+      "modifiers": [],
+      "description": {
+        "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
+        "tr": "Bildirilen sahibine göre yokluk oluşturur veya hiçbir öğenin koşulu sağlamadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn None<T>() -> Option<T> {\n return std::None<T>(); \n}",
+      "usage": "std::option::None<T>()"
+    },
+    {
+      "id": "957fd5bd9e3db758",
+      "module": "option",
+      "kind": "function",
+      "name": "FromResult",
+      "owner": "std::option",
+      "qualified": "std::option::FromResult",
+      "signature": "fn FromResult<T>(resultValue: std::Result<T>) -> Option<T>",
+      "visibility": "public",
+      "line": 117,
+      "modifiers": [],
+      "description": {
+        "en": "Construct optional data from the declared Result source.",
+        "tr": "Bildirilen Result kaynağından isteğe bağlı veri oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "resultValue",
+          "type": "std::Result<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The resultValue input, with the exact declared std::Result<T> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen std::Result<T> türünde resultValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn FromResult<T>(resultValue: std::Result<T>) -> Option<T> {\n            return std::ResultToOption<T>(resultValue);\n        \n}",
+      "usage": "std::option::FromResult<T>(resultValue)"
+    },
+    {
+      "id": "d611755cec65f081",
+      "module": "option",
+      "kind": "function",
+      "name": "Transpose",
+      "owner": "std::option",
+      "qualified": "std::option::Transpose",
+      "signature": "fn Transpose<T>(optionValue: Option<std::Result<T> >) -> std::Result<Option<T> >",
+      "visibility": "public",
+      "line": 120,
+      "modifiers": [],
+      "description": {
+        "en": "Exchange the declared Option/Result nesting while preserving each case.",
+        "tr": "Her durumu koruyarak Option/Result iç içe sırasını değiştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "optionValue",
+          "type": "Option<std::Result<T> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The optionValue input, with the exact declared Option<std::Result<T> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Option<std::Result<T> > türünde optionValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Option<T> >",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Transpose<T>(optionValue: Option<std::Result<T> >) -> std::Result<Option<T> > {\n            return std::TransposeOptionResult<T>(optionValue);\n        \n}",
+      "usage": "std::option::Transpose<T>(optionValue)"
+    },
+    {
+      "id": "e5f28fadb9f2ce2f",
+      "module": "option",
+      "kind": "realm",
+      "name": "result",
+      "owner": "std",
+      "qualified": "std::result",
+      "signature": "realm result",
+      "visibility": "public",
+      "line": 125,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::result"
+    },
+    {
+      "id": "ad4cc4c4ff14108b",
+      "module": "option",
+      "kind": "function",
+      "name": "ToOption",
+      "owner": "std::result",
+      "qualified": "std::result::ToOption",
+      "signature": "fn ToOption<T>(resultValue: std::Result<T>) -> std::Option<T>",
+      "visibility": "public",
+      "line": 126,
+      "modifiers": [],
+      "description": {
+        "en": "Convert using the explicitly chosen loss/preservation-of-error contract.",
+        "tr": "Açıkça seçilen hata kaybı/koruma sözleşmesiyle Option'a çevirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "resultValue",
+          "type": "std::Result<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The resultValue input, with the exact declared std::Result<T> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen std::Result<T> türünde resultValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn ToOption<T>(resultValue: std::Result<T>) -> std::Option<T> {\n            return std::ResultToOption<T>(resultValue);\n        \n}",
+      "usage": "std::result::ToOption<T>(resultValue)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/option.wio",
+      "code": "use std::option;\n\nfn Entry() -> i32 {\n    let present = std::Some<i32>(42);\n    let absent = std::None<i32>();\n    return present.Value() == 42 and absent.ValueOr(7) == 7 ? 0 : 1;\n}\n"
+    }
+  ]
+}

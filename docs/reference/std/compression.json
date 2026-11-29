@@ -1,0 +1,170 @@
+{
+  "name": "compression",
+  "baseline": "0.20.8",
+  "sourcePath": "std/compression.wio",
+  "sourceSha256": "8eee09a17b284b96ac64e4ec571261fc87722b5946a77b4af885b29f069a39de",
+  "overview": {
+    "en": "Run-length encoding and decoding of byte payloads.",
+    "tr": "Byte payload için run-length kodlama ve çözme."
+  },
+  "notes": {
+    "en": "RLE is effective for repeated runs, not a universal compression win. Decoding must validate encoded lengths; compressed data is not trusted merely because it is binary.",
+    "tr": "RLE tekrar eden dizilerde faydalıdır; her veride küçülme garantisi değildir. Decode uzunlukları doğrulamalıdır; binary olması güvenilir girdi yapmaz."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "021efe1d1d1334f6",
+      "module": "compression",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "49694757f5251efc",
+      "module": "compression",
+      "kind": "realm",
+      "name": "compression",
+      "owner": "std",
+      "qualified": "std::compression",
+      "signature": "realm compression",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::compression"
+    },
+    {
+      "id": "43feb82d0bb0788a",
+      "module": "compression",
+      "kind": "function",
+      "name": "RleEncode",
+      "owner": "std::compression",
+      "qualified": "std::compression::RleEncode",
+      "signature": "fn RleEncode(value: byte[]) -> byte[]",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Encode repeated byte runs in the module's RLE format.",
+        "tr": "Tekrarlanan byte dizilerini modülün RLE biçimine kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "byte[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RleEncode(value: byte[]) -> byte[] {\n            mut output: byte[] = [];\n            mut index = 0usize;\n            while (index < value.Count()) {\n                let current = value[index];\n                mut count = 1usize;\n                while (index + count < value.Count() and value[index + count] == current and count < 255usize) {\n                    count += 1usize;\n                }\n                output.Push(count fit byte);\n                output.Push(current);\n                index += count;\n            }\n            return output;\n        \n}",
+      "usage": "std::compression::RleEncode(value)"
+    },
+    {
+      "id": "4c1f330a937f2bfe",
+      "module": "compression",
+      "kind": "function",
+      "name": "RleDecode",
+      "owner": "std::compression",
+      "qualified": "std::compression::RleDecode",
+      "signature": "fn RleDecode(value: byte[], maximumOutput: usize) -> std::Result<byte[]>",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode the module's RLE representation.",
+        "tr": "Modülün RLE gösterimini doğrular ve çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumOutput",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumOutput input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumOutput girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<byte[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn RleDecode(value: byte[], maximumOutput: usize) -> std::Result<byte[]> {\n            if ((value.Count() % 2usize) != 0usize) {\n                return std::Err<byte[]>(std::MakeResultError(\n                    std::ResultDomain::custom, 1, \"Malformed RLE payload.\"));\n            }\n            mut output: byte[] = [];\n            mut index = 0usize;\n            while (index < value.Count()) {\n                let count = value[index] fit usize;\n                if (count == 0usize or output.Count() + count > maximumOutput) {\n                    return std::Err<byte[]>(std::MakeResultError(\n                        std::ResultDomain::custom, 2, \"RLE output limit exceeded.\"));\n                }\n                mut written = 0usize;\n                while (written < count) { output.Push(value[index + 1usize]); written += 1usize; }\n                index += 2usize;\n            }\n            return std::Ok(output);\n        \n}",
+      "usage": "std::compression::RleDecode(value, maximumOutput)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/compression.wio",
+      "code": "use std::compression as compression;\n\nfn Entry() -> i32 {\n    let input: byte[] = [7u8, 7u8, 7u8, 7u8];\n    let encoded = compression::RleEncode(input);\n    let decoded = compression::RleDecode(encoded, 32usize);\n    if (decoded.IsError()) {\n        return 1;\n    }\n\n    return decoded.Value().Count() == input.Count() ? 0 : 1;\n}\n"
+    }
+  ]
+}

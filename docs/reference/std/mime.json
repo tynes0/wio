@@ -1,0 +1,159 @@
+{
+  "name": "mime",
+  "baseline": "0.20.8",
+  "sourcePath": "std/mime.wio",
+  "sourceSha256": "09c493fc48cc88a7afdbe1bdc474a4f9d421d677b2c8eebf32d8d7cb0d16aff1",
+  "overview": {
+    "en": "MIME-type lookup from file extensions and text-type classification.",
+    "tr": "Dosya uzantısından MIME türü arama ve metin türü sınıflandırma."
+  },
+  "notes": {
+    "en": "An extension-based guess is not file-content validation or a security boundary. Keep caller policy for unknown extensions and untrusted uploads.",
+    "tr": "Uzantı tahmini dosya içeriği doğrulaması veya güvenlik sınırı değildir. Bilinmeyen uzantı ve güvenilmeyen yüklemede çağıranın politikası gerekir."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "06f7d533f9767e60",
+      "module": "mime",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "e14914ed2f965e5b",
+      "module": "mime",
+      "kind": "realm",
+      "name": "mime",
+      "owner": "std",
+      "qualified": "std::mime",
+      "signature": "realm mime",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::mime"
+    },
+    {
+      "id": "176e06eac1f16fcc",
+      "module": "mime",
+      "kind": "function",
+      "name": "FromExtension",
+      "owner": "std::mime",
+      "qualified": "std::mime::FromExtension",
+      "signature": "fn FromExtension(extension: string) -> string",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Map a filename extension to the declared MIME fallback/type.",
+        "tr": "Dosya uzantısını MIME yedek/türüne eşler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "extension",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The extension input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde extension girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromExtension(extension: string) -> string {\n            mut value = extension.ToLower();\n            if (value.StartsWith(\".\")) { value = value.Skip(1usize); }\n            return match (value) {\n                \"txt\": \"text/plain; charset=utf-8\";\n                \"html\", \"htm\": \"text/html; charset=utf-8\";\n                \"css\": \"text/css; charset=utf-8\";\n                \"js\", \"mjs\": \"text/javascript; charset=utf-8\";\n                \"json\": \"application/json\";\n                \"xml\": \"application/xml\";\n                \"csv\": \"text/csv; charset=utf-8\";\n                \"png\": \"image/png\";\n                \"jpg\", \"jpeg\": \"image/jpeg\";\n                \"gif\": \"image/gif\";\n                \"svg\": \"image/svg+xml\";\n                \"pdf\": \"application/pdf\";\n                \"zip\": \"application/zip\";\n                \"wasm\": \"application/wasm\";\n                assumed: \"application/octet-stream\";\n            };\n        \n}",
+      "usage": "std::mime::FromExtension(extension)"
+    },
+    {
+      "id": "fd3f700093f41828",
+      "module": "mime",
+      "kind": "function",
+      "name": "IsText",
+      "owner": "std::mime",
+      "qualified": "std::mime::IsText",
+      "signature": "fn IsText(value: string) -> bool",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Classify the MIME value as textual under the lookup table.",
+        "tr": "MIME değerini tabloya göre metinsel sınıflandırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsText(value: string) -> bool {\n            return value.StartsWith(\"text/\") or value.Contains(\"json\") or\n                value.Contains(\"xml\") or value.Contains(\"javascript\");\n        \n}",
+      "usage": "std::mime::IsText(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/mime.wio",
+      "code": "use std::mime as mime;\n\nfn Entry() -> i32 {\n    return mime::FromExtension(\".json\") == \"application/json\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

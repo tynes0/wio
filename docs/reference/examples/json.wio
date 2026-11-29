@@ -1,0 +1,11 @@
+use std::json as json;
+
+fn Entry() -> i32 {
+    let document = json::Parse!("{\"name\":\"Wio\"}");
+    let name = document.Get("name");
+    if (name.IsNone()) {
+        return 1;
+    }
+
+    return name.Value().StringOr("") == "Wio" ? 0 : 1;
+}

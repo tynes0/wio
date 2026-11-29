@@ -1,0 +1,6 @@
+use std::math as math;
+
+fn Entry() -> i32 {
+    let length = math::Sqrt(3.0 * 3.0 + 4.0 * 4.0);
+    return length == 5.0 ? 0 : 1;
+}

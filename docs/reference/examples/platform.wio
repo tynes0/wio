@@ -1,0 +1,8 @@
+use std::platform as platform;
+use std::console as console;
+
+fn Entry() -> i32 {
+    console::PrintLine!(platform::PointerBits());
+    console::PrintLine!(platform::IsLittleEndian());
+    return 0;
+}

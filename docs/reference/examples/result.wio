@@ -1,0 +1,14 @@
+use std::result;
+
+fn Answer() -> std::Result<i32> {
+    return std::Ok<i32>(42);
+}
+
+fn Entry() -> i32 {
+    let result = Answer();
+    if (result.IsError()) {
+        return 1;
+    }
+
+    return result.Value() == 42 ? 0 : 1;
+}

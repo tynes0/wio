@@ -1,0 +1,7 @@
+use std::hash as hash;
+
+fn Entry() -> i32 {
+    let lookup = hash::Fnv1a64("Wio");
+    let digest = hash::Sha256("Wio");
+    return digest.Count() == 64usize and lookup != 0u64 ? 0 : 1;
+}

@@ -36,7 +36,7 @@ invoking application entry/global code or native thunks. Unknown specializations
 and project-specific native code retain their adapter path. The runner/runtime
 link graph remains independent of the compiler; producing the std adapter from
 Wio sources is a toolchain build step. See
-[bytecode-first build selection](WIO_0_20_2_RELEASE_NOTES.md).
+[bytecode-first build selection](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_2_RELEASE_NOTES.md).
 
 ## Instruction execution policy
 
@@ -54,7 +54,7 @@ Executable packages preserve this setting through deployment, and `--no-build`
 checks that the requested policy matches the image. WVM1008 includes the limit;
 owned values unwind on exhaustion. Cancellation, debugger abort and other VM
 resource guards are independent of the instruction limit. See
-[execution policy examples](WIO_0_20_1_RELEASE_NOTES.md).
+[execution policy examples](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_1_RELEASE_NOTES.md).
 
 ## Module initialization and native declaration entries
 

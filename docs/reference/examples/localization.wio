@@ -1,0 +1,7 @@
+use std::localization as localization;
+
+fn Entry() -> i32 {
+    let catalog = localization::Catalog("missing");
+    catalog.Set("hello", "Merhaba");
+    return catalog.Translate("hello") == "Merhaba" ? 0 : 1;
+}

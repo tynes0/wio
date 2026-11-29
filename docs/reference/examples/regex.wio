@@ -1,0 +1,10 @@
+use std::regex as regex;
+
+fn Entry() -> i32 {
+    let matched = regex::IsMatch("Wio", "^Wio$");
+    if (matched.IsError()) {
+        return 1;
+    }
+
+    return matched.Value() ? 0 : 1;
+}

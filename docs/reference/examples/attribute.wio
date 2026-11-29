@@ -1,0 +1,13 @@
+use std::attribute;
+use std::reflect as reflect;
+
+attribute Label(name: string) for component retain runtime;
+
+[Label("position")]
+component Position {
+    public x: f64;
+}
+
+fn Entry() -> i32 {
+    return reflect::FieldCount<Position>() == 1usize ? 0 : 1;
+}

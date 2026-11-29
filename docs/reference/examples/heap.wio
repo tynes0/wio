@@ -1,0 +1,10 @@
+use std::heap;
+
+fn Entry() -> i32 {
+    let first = std::Box<i32>(7);
+    let shared = first;
+    shared.Set(9);
+    let copied = first.Clone();
+    copied.Set(11);
+    return first.Get() == 9 and copied.Get() == 11 ? 0 : 1;
+}

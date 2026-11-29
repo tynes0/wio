@@ -1,0 +1,7 @@
+use std::concurrency as threads;
+
+fn Entry() -> i32 {
+    let counter = threads::AtomicI64(4i64);
+    counter.Add(3i64);
+    return counter.Load() == 7i64 ? 0 : 1;
+}

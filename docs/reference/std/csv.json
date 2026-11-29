@@ -1,0 +1,203 @@
+{
+  "name": "csv",
+  "baseline": "0.20.8",
+  "sourcePath": "std/csv.wio",
+  "sourceSha256": "9dea1e25dbba0048cf4d8357cbfe9d69e5a0f3c4109a7b58e1aebc6a40279952",
+  "overview": {
+    "en": "CSV field quoting, record parsing and writing.",
+    "tr": "CSV alan tırnaklama, kayıt ayrıştırma ve yazma."
+  },
+  "notes": {
+    "en": "Separators and quoted embedded newlines are format data, not safe split points. Parse preserves its declared error contract; do not substitute a naive Split for quoted CSV.",
+    "tr": "Ayırıcı ve tırnak içi satır sonu biçimin parçasıdır; güvenli bölme noktası değildir. Parse hata sözleşmesini korur; tırnaklı CSV yerine basit Split kullanmayın."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "6c0e2cc791e8227d",
+      "module": "csv",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "8960f098c6f0b0e2",
+      "module": "csv",
+      "kind": "realm",
+      "name": "csv",
+      "owner": "std",
+      "qualified": "std::csv",
+      "signature": "realm csv",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::csv"
+    },
+    {
+      "id": "f1538285d9d246b6",
+      "module": "csv",
+      "kind": "function",
+      "name": "Parse",
+      "owner": "std::csv",
+      "qualified": "std::csv::Parse",
+      "signature": "fn Parse(value: string) -> std::Result<string[][]>",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and parse external text into the declared structured value.",
+        "tr": "Dış metni doğrular ve bildirilen yapısal değere ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[][]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Parse(value: string) -> std::Result<string[][]> {\n            mut rows: string[][] = [];\n            mut row: string[] = [];\n            let field = builders::StringBuilder();\n            mut quoted = false;\n            mut index = 0usize;\n            while (index < value.Count()) {\n                let current = value[index];\n                if (quoted) {\n                    if (current == '\"') {\n                        if (index + 1usize < value.Count() and value[index + 1usize] == '\"') {\n                            field.AppendChar('\"');\n                            index += 1usize;\n                        } else {\n                            quoted = false;\n                        }\n                    } else {\n                        field.AppendChar(current);\n                    }\n                } else if (current == '\"' and field.Empty()) {\n                    quoted = true;\n                } else if (current == ',') {\n                    row.Push(field.ToString());\n                    field.Clear();\n                } else if (current == '\\n') {\n                    row.Push(field.ToString());\n                    field.Clear();\n                    rows.Push(row);\n                    row = [];\n                } else if (current != '\\r') {\n                    field.AppendChar(current);\n                }\n                index += 1usize;\n            }\n            if (quoted) {\n                return std::Err<string[][]>(std::MakeResultError(\n                    std::ResultDomain::custom, 1, \"CSV contains an unterminated quoted field.\"));\n            }\n            if (not field.Empty() or not row.Empty() or value.EndsWith(\",\")) {\n                row.Push(field.ToString());\n                rows.Push(row);\n            }\n            return std::Ok(rows);\n        \n}",
+      "usage": "std::csv::Parse(value)"
+    },
+    {
+      "id": "1b5fc6b528649c28",
+      "module": "csv",
+      "kind": "function",
+      "name": "EncodeField",
+      "owner": "std::csv",
+      "qualified": "std::csv::EncodeField",
+      "signature": "fn EncodeField(value: string) -> string",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Quote/escape a CSV field according to CSV delimiter rules.",
+        "tr": "CSV ayırıcı kurallarıyla alanı tırnaklar/escape eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EncodeField(value: string) -> string {\n            if (value.Contains(\",\") or value.Contains(\"\\\"\") or value.Contains(\"\\n\") or value.Contains(\"\\r\")) {\n                return \"\\\"\" + value.Replace(\"\\\"\", \"\\\"\\\"\") + \"\\\"\";\n            }\n            return value;\n        \n}",
+      "usage": "std::csv::EncodeField(value)"
+    },
+    {
+      "id": "8dc3a1130a444013",
+      "module": "csv",
+      "kind": "function",
+      "name": "Write",
+      "owner": "std::csv",
+      "qualified": "std::csv::Write",
+      "signature": "fn Write(rows: string[][]) -> string",
+      "visibility": "public",
+      "line": 58,
+      "modifiers": [],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "rows",
+          "type": "string[][]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The rows input, with the exact declared string[][] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[][] türünde rows girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Write(rows: string[][]) -> string {\n            mut encodedRows: string[] = [];\n            for (row in rows) {\n                mut fields: string[] = [];\n                for (field in row) { fields.Push(EncodeField(field)); }\n                encodedRows.Push(fields.Join(\",\"));\n            }\n            return encodedRows.Join(\"\\n\");\n        \n}",
+      "usage": "std::csv::Write(rows)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/csv.wio",
+      "code": "use std::csv as csv;\n\nfn Entry() -> i32 {\n    let rows = csv::Parse!(\"name,note\\nWio,\\\"native, fast\\\"\\n\");\n    return rows[1][1] == \"native, fast\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

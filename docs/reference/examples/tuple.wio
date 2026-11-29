@@ -1,0 +1,6 @@
+use std::tuple as tuples;
+
+fn Entry() -> i32 {
+    let item = tuples::Tuple<i32, string>(42, "Wio");
+    return item.First() == 42 and item.Second() == "Wio" ? 0 : 1;
+}

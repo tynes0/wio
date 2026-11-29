@@ -1,0 +1,3001 @@
+{
+  "name": "attribute",
+  "baseline": "0.20.8",
+  "sourcePath": "std/attribute.wio",
+  "sourceSha256": "aeda5a35840f1bfff88eee9f9371053765afc09b78d5cda88c2dccb77dbb0183",
+  "overview": {
+    "en": "Public compile-time declarations for attribute targets, retention, policy, composition, validation, derivation and behavioral phases.",
+    "tr": "Attribute hedefi, retention, politika, birleştirme, doğrulama, türetme ve davranış aşamaları için genel compile-time bildirimler."
+  },
+  "notes": {
+    "en": "These declarations describe compiler-owned contracts, not runtime implementations. Respect target/conflict/order constraints. Around is synchronous and proceed cannot escape; async around is rejected.",
+    "tr": "Bildirimler runtime uygulaması değil compiler sözleşmesidir. Hedef/çakışma/sıra kısıtlarına uyun. Around senkrondur ve proceed kaçamaz; async around reddedilir."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "804d916899a8f00a",
+      "module": "attribute",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "fd30414522b8343b",
+      "module": "attribute",
+      "kind": "realm",
+      "name": "attribute",
+      "owner": "std",
+      "qualified": "std::attribute",
+      "signature": "realm attribute",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute"
+    },
+    {
+      "id": "e3413eee7e4afef9",
+      "module": "attribute",
+      "kind": "enum",
+      "name": "Target",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Target",
+      "signature": "enum Target",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target"
+    },
+    {
+      "id": "3c5f8c90eed14af4",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "module",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::module",
+      "signature": "module",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::module"
+    },
+    {
+      "id": "be1eb0c45e7a91f6",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "import_scope",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::import_scope",
+      "signature": "import_scope",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::import_scope"
+    },
+    {
+      "id": "eb77b0d5a79f0dc8",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "type",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::type",
+      "signature": "type",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::type"
+    },
+    {
+      "id": "ff5c287078b4b9de",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "function",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::function",
+      "signature": "function",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::function"
+    },
+    {
+      "id": "32732b6d315b579c",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "method",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::method",
+      "signature": "method",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::method"
+    },
+    {
+      "id": "18f1aed917496583",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "constructor",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::constructor",
+      "signature": "constructor",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::constructor"
+    },
+    {
+      "id": "c533c0a997490e2a",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "component",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::component",
+      "signature": "component",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::component"
+    },
+    {
+      "id": "bb314a1f83ec53dd",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "object",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::object",
+      "signature": "object",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::object"
+    },
+    {
+      "id": "e20cb7360201e1bf",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "interface",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::interface",
+      "signature": "interface",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::interface"
+    },
+    {
+      "id": "b10091788006f7ce",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "extension",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::extension",
+      "signature": "extension",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::extension"
+    },
+    {
+      "id": "194f019f236cd305",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "field",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::field",
+      "signature": "field",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::field"
+    },
+    {
+      "id": "f54569b282722fb6",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "variable",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::variable",
+      "signature": "variable",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::variable"
+    },
+    {
+      "id": "4c0fa31d143ca404",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "parameter",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::parameter",
+      "signature": "parameter",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::parameter"
+    },
+    {
+      "id": "796c86f105f26e1f",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "generic_parameter",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::generic_parameter",
+      "signature": "generic_parameter",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::generic_parameter"
+    },
+    {
+      "id": "3b39ec21b12ff195",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "enum_type",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::enum_type",
+      "signature": "enum_type",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::enum_type"
+    },
+    {
+      "id": "1f8111b37db160ae",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "enum_case",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::enum_case",
+      "signature": "enum_case",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::enum_case"
+    },
+    {
+      "id": "cb3cae30acdd628e",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "flagset",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::flagset",
+      "signature": "flagset",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::flagset"
+    },
+    {
+      "id": "c0594e8e45bcf585",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "flag",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::flag",
+      "signature": "flag",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::flag"
+    },
+    {
+      "id": "14757aaedcce7dbc",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "realm",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::realm",
+      "signature": "realm",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::realm"
+    },
+    {
+      "id": "c6db320e7c0776a8",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "application",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::application",
+      "signature": "application",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::application"
+    },
+    {
+      "id": "ca86c1acd6d5da94",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "system",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::system",
+      "signature": "system",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::system"
+    },
+    {
+      "id": "21960b568761552d",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "handler",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::handler",
+      "signature": "handler",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::handler"
+    },
+    {
+      "id": "528a3f5fdd89ad64",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "generated",
+      "owner": "std::attribute::Target",
+      "qualified": "std::attribute::Target::generated",
+      "signature": "generated",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Target::generated"
+    },
+    {
+      "id": "caa473b448a4d734",
+      "module": "attribute",
+      "kind": "enum",
+      "name": "Retention",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Retention",
+      "signature": "enum Retention",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Retention"
+    },
+    {
+      "id": "483e0799ad0306cc",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "source",
+      "owner": "std::attribute::Retention",
+      "qualified": "std::attribute::Retention::source",
+      "signature": "source",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Retention::source"
+    },
+    {
+      "id": "29979325ed2e7d31",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "compile",
+      "owner": "std::attribute::Retention",
+      "qualified": "std::attribute::Retention::compile",
+      "signature": "compile",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Retention::compile"
+    },
+    {
+      "id": "f8135e428f883a1e",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "runtime",
+      "owner": "std::attribute::Retention",
+      "qualified": "std::attribute::Retention::runtime",
+      "signature": "runtime",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Retention::runtime"
+    },
+    {
+      "id": "70e8913f3ac8918c",
+      "module": "attribute",
+      "kind": "enum",
+      "name": "Purpose",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Purpose",
+      "signature": "enum Purpose",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Purpose"
+    },
+    {
+      "id": "072022363844a6ca",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "metadata",
+      "owner": "std::attribute::Purpose",
+      "qualified": "std::attribute::Purpose::metadata",
+      "signature": "metadata",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Purpose::metadata"
+    },
+    {
+      "id": "de1f4ed56322e16f",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "validation",
+      "owner": "std::attribute::Purpose",
+      "qualified": "std::attribute::Purpose::validation",
+      "signature": "validation",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Purpose::validation"
+    },
+    {
+      "id": "00204342f4b6b0d0",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "derive",
+      "owner": "std::attribute::Purpose",
+      "qualified": "std::attribute::Purpose::derive",
+      "signature": "derive",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Purpose::derive"
+    },
+    {
+      "id": "1d3ad72133179a60",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "behavior",
+      "owner": "std::attribute::Purpose",
+      "qualified": "std::attribute::Purpose::behavior",
+      "signature": "behavior",
+      "visibility": "public",
+      "line": 42,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Purpose::behavior"
+    },
+    {
+      "id": "d2990c298056e4c0",
+      "module": "attribute",
+      "kind": "enum",
+      "name": "Phase",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Phase",
+      "signature": "enum Phase",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Phase"
+    },
+    {
+      "id": "f118adc40404fd75",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "pre",
+      "owner": "std::attribute::Phase",
+      "qualified": "std::attribute::Phase::pre",
+      "signature": "pre",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Phase::pre"
+    },
+    {
+      "id": "3ca1f53207793988",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "post",
+      "owner": "std::attribute::Phase",
+      "qualified": "std::attribute::Phase::post",
+      "signature": "post",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Phase::post"
+    },
+    {
+      "id": "377ff0f4c41fe2c7",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "finally",
+      "owner": "std::attribute::Phase",
+      "qualified": "std::attribute::Phase::finally",
+      "signature": "finally",
+      "visibility": "public",
+      "line": 48,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Phase::finally"
+    },
+    {
+      "id": "a6e407c1f0556a45",
+      "module": "attribute",
+      "kind": "enum_case",
+      "name": "around",
+      "owner": "std::attribute::Phase",
+      "qualified": "std::attribute::Phase::around",
+      "signature": "around",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Phase::around"
+    },
+    {
+      "id": "bf617119986bd6a8",
+      "module": "attribute",
+      "kind": "interface",
+      "name": "Validator",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Validator",
+      "signature": "interface Validator<TTarget>",
+      "visibility": "public",
+      "line": 68,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "TTarget"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::Validator"
+    },
+    {
+      "id": "dc86a67f37939b37",
+      "module": "attribute",
+      "kind": "interface",
+      "name": "DeriveProcessor",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::DeriveProcessor",
+      "signature": "interface DeriveProcessor<TTarget>",
+      "visibility": "public",
+      "line": 69,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "TTarget"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::DeriveProcessor"
+    },
+    {
+      "id": "1f46627cb0a7e4d4",
+      "module": "attribute",
+      "kind": "interface",
+      "name": "PreProcessor",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::PreProcessor",
+      "signature": "interface PreProcessor",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::PreProcessor"
+    },
+    {
+      "id": "c8e203e2fac5a4ec",
+      "module": "attribute",
+      "kind": "interface",
+      "name": "PostProcessor",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::PostProcessor",
+      "signature": "interface PostProcessor",
+      "visibility": "public",
+      "line": 71,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::PostProcessor"
+    },
+    {
+      "id": "dc9048e97cad4f4a",
+      "module": "attribute",
+      "kind": "interface",
+      "name": "FinallyProcessor",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::FinallyProcessor",
+      "signature": "interface FinallyProcessor",
+      "visibility": "public",
+      "line": 72,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::FinallyProcessor"
+    },
+    {
+      "id": "eae529b636440a21",
+      "module": "attribute",
+      "kind": "interface",
+      "name": "AroundProcessor",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::AroundProcessor",
+      "signature": "interface AroundProcessor",
+      "visibility": "public",
+      "line": 73,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::attribute::AroundProcessor"
+    },
+    {
+      "id": "99f5eb55634de3ba",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Targets",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Targets",
+      "signature": "attribute Targets(values: string[]) for attribute retain compile",
+      "visibility": "public",
+      "line": 76,
+      "modifiers": [],
+      "description": {
+        "en": "Restrict legal declaration targets.",
+        "tr": "Geçerli bildirim hedeflerini sınırlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Targets(values: string[]) for attribute retain compile;",
+      "usage": "[Targets(values)]"
+    },
+    {
+      "id": "9e887019da2ed7c7",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Source",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Source",
+      "signature": "attribute Source() for attribute retain compile",
+      "visibility": "public",
+      "line": 77,
+      "modifiers": [],
+      "description": {
+        "en": "Retain metadata in source only.",
+        "tr": "Metadata yalnız kaynakta kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Source() for attribute retain compile;",
+      "usage": "[Source]"
+    },
+    {
+      "id": "edaf43fa975d67ca",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Compile",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Compile",
+      "signature": "attribute Compile() for attribute retain compile",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Retain metadata for compilation, not runtime reflection.",
+        "tr": "Metadata derlemede kalır; runtime reflection'a taşınmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Compile() for attribute retain compile;",
+      "usage": "[Compile]"
+    },
+    {
+      "id": "480004b40b6d0b60",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Runtime",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Runtime",
+      "signature": "attribute Runtime() for attribute retain compile",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Retain supported metadata for runtime reflection.",
+        "tr": "Desteklenen metadata runtime reflection için saklanır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Runtime() for attribute retain compile;",
+      "usage": "[Runtime]"
+    },
+    {
+      "id": "2fb85bde3c9fa3ab",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Repeatable",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Repeatable",
+      "signature": "attribute Repeatable() for attribute retain compile",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Allow repeated applications subject to cardinality/conflicts.",
+        "tr": "Tekrar uygulamayı cardinality ve çakışma kurallarıyla açar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Repeatable() for attribute retain compile;",
+      "usage": "[Repeatable]"
+    },
+    {
+      "id": "a1896453e9460915",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Inherited",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Inherited",
+      "signature": "attribute Inherited() for attribute retain compile",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [],
+      "description": {
+        "en": "Apply the supported attribute inheritance policy.",
+        "tr": "Desteklenen attribute kalıtım politikasını uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Inherited() for attribute retain compile;",
+      "usage": "[Inherited]"
+    },
+    {
+      "id": "7a10bb70aea1331a",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Scoped",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Scoped",
+      "signature": "attribute Scoped() for attribute retain compile",
+      "visibility": "public",
+      "line": 82,
+      "modifiers": [],
+      "description": {
+        "en": "Allow lexical activation through using.",
+        "tr": "Using üzerinden sözcüksel etkinleştirmeye izin verir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Scoped() for attribute retain compile;",
+      "usage": "[Scoped]"
+    },
+    {
+      "id": "8ca87c2e71427e40",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Requires",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Requires",
+      "signature": "attribute Requires(values: string[]) for attribute retain compile",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Require every named companion in the effective attribute set.",
+        "tr": "Etkin kümede her adlı eşlikçiyi zorunlu kılar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Requires(values: string[]) for attribute retain compile;",
+      "usage": "[Requires(values)]"
+    },
+    {
+      "id": "db99fe187d71e184",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "RequiresAny",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::RequiresAny",
+      "signature": "attribute RequiresAny(values: string[]) for attribute retain compile",
+      "visibility": "public",
+      "line": 84,
+      "modifiers": [],
+      "description": {
+        "en": "Require at least one named companion.",
+        "tr": "En az bir adlı eşlikçiyi zorunlu kılar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute RequiresAny(values: string[]) for attribute retain compile;",
+      "usage": "[RequiresAny(values)]"
+    },
+    {
+      "id": "05d0167c2ed4949c",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Conflicts",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Conflicts",
+      "signature": "attribute Conflicts(values: string[]) for attribute retain compile",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [],
+      "description": {
+        "en": "Reject coexistence with named attributes.",
+        "tr": "Adlı attribute'larla birlikte kullanımı reddeder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Conflicts(values: string[]) for attribute retain compile;",
+      "usage": "[Conflicts(values)]"
+    },
+    {
+      "id": "9c9686b9700db7fb",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "OnlyWith",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::OnlyWith",
+      "signature": "attribute OnlyWith(values: string[]) for attribute retain compile",
+      "visibility": "public",
+      "line": 86,
+      "modifiers": [],
+      "description": {
+        "en": "Restrict compatible companions to this allow-list.",
+        "tr": "Uyumlu eşlikçileri bu izin listesiyle sınırlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute OnlyWith(values: string[]) for attribute retain compile;",
+      "usage": "[OnlyWith(values)]"
+    },
+    {
+      "id": "4fa3c001f36c6679",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Exclusive",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Exclusive",
+      "signature": "attribute Exclusive(group: string) for attribute retain compile repeatable",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Join an exclusive group; competing attributes cannot coexist.",
+        "tr": "Dışlayıcı gruba katılır; rakip attribute'lar birlikte bulunamaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "group",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The group input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde group girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Exclusive(group: string) for attribute retain compile repeatable;",
+      "usage": "[Exclusive(group)]"
+    },
+    {
+      "id": "fa7a921fe5611d45",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Cardinality",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Cardinality",
+      "signature": "attribute Cardinality(min: usize = 0usize, max: usize = 1usize) for attribute retain compile",
+      "visibility": "public",
+      "line": 88,
+      "modifiers": [],
+      "description": {
+        "en": "Bound the effective application count by min and max.",
+        "tr": "Etkin uygulama sayısını min ve max ile sınırlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "min",
+          "type": "usize",
+          "mode": "value",
+          "default": "0usize",
+          "attributes": [],
+          "description": {
+            "en": "The min input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde min girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "max",
+          "type": "usize",
+          "mode": "value",
+          "default": "1usize",
+          "attributes": [],
+          "description": {
+            "en": "The max input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde max girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Cardinality(min: usize = 0usize, max: usize = 1usize) for attribute retain compile;",
+      "usage": "[Cardinality(min, max)]"
+    },
+    {
+      "id": "8082ae9cd9a7acba",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Before",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Before",
+      "signature": "attribute Before(values: string[]) for attribute retain compile",
+      "visibility": "public",
+      "line": 89,
+      "modifiers": [],
+      "description": {
+        "en": "Order a processor before named processors; cycles reject.",
+        "tr": "İşlemciyi adlı işlemcilerden önce sıralar; döngü reddedilir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Before(values: string[]) for attribute retain compile;",
+      "usage": "[Before(values)]"
+    },
+    {
+      "id": "f75c87e8a981dbe1",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "After",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::After",
+      "signature": "attribute After(values: any[]) for attribute | handler retain compile",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [],
+      "description": {
+        "en": "Order processors or application stages after declared dependencies.",
+        "tr": "İşlemci veya application aşamasını bildirilen bağımlılıklardan sonra sıralar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "any[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared any[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen any[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute After(values: any[]) for attribute | handler retain compile;",
+      "usage": "[After(values)]"
+    },
+    {
+      "id": "1f571b19ccbc210e",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Implies",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Implies",
+      "signature": "attribute Implies(values: string[]) for attribute retain compile",
+      "visibility": "public",
+      "line": 94,
+      "modifiers": [],
+      "description": {
+        "en": "Expand implied attributes before validation; cycles reject.",
+        "tr": "Doğrulamadan önce ima edilen attribute'ları genişletir; döngü reddedilir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Implies(values: string[]) for attribute retain compile;",
+      "usage": "[Implies(values)]"
+    },
+    {
+      "id": "1a7c7bd64499fef4",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Processor",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Processor",
+      "signature": "attribute Processor(processorType: string) for attribute retain compile repeatable",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [],
+      "description": {
+        "en": "Bind a processor implementing a checked capability interface.",
+        "tr": "Denetimli capability interface uygulayan işlemciyi bağlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "processorType",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The processorType input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde processorType girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Processor(processorType: string) for attribute retain compile repeatable;",
+      "usage": "[Processor(processorType)]"
+    },
+    {
+      "id": "cb255d9dfb59a9a1",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "DeriveMember",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::DeriveMember",
+      "signature": "attribute DeriveMember(name: string = \"\") for method retain compile",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [],
+      "description": {
+        "en": "Expose a checked generated method, hiding its first target receiver; layout is unchanged.",
+        "tr": "İlk hedef alıcıyı gizleyerek denetimli metot açar; yerleşim değişmez."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": "\"\"",
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute DeriveMember(name: string = \"\") for method retain compile;",
+      "usage": "[DeriveMember(name)]"
+    },
+    {
+      "id": "84b35548e691ef0c",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "ReadOnly",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::ReadOnly",
+      "signature": "attribute ReadOnly()",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Restrict external member writes, not all reachable object mutation.",
+        "tr": "Dış üye yazmasını sınırlar; erişilen tüm nesnelerde değişmezlik değildir."
+      },
+      "attributes": "[Targets(\"field\", \"variable\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute ReadOnly();",
+      "usage": "[ReadOnly]"
+    },
+    {
+      "id": "92c5fc0cba8ae96c",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Default",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Default",
+      "signature": "attribute Default()",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [],
+      "description": {
+        "en": "Select declaration-local default access under compiler structural rules.",
+        "tr": "Derleyicinin yapısal kurallarıyla bildirime özel varsayılan erişimi seçer."
+      },
+      "attributes": "[Targets(\"method\", \"constructor\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Default();",
+      "usage": "[Default]"
+    },
+    {
+      "id": "9e4db9af04a44f3e",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "NoDefaultCtor",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::NoDefaultCtor",
+      "signature": "attribute NoDefaultCtor()",
+      "visibility": "public",
+      "line": 112,
+      "modifiers": [],
+      "description": {
+        "en": "Suppress implicit default constructor generation.",
+        "tr": "Örtük varsayılan constructor üretimini kapatır."
+      },
+      "attributes": "[Targets(\"component\", \"object\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute NoDefaultCtor();",
+      "usage": "[NoDefaultCtor]"
+    },
+    {
+      "id": "2906c3215d9a807d",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "GenerateCtors",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::GenerateCtors",
+      "signature": "attribute GenerateCtors()",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [],
+      "description": {
+        "en": "Generate missing supported standard constructor forms.",
+        "tr": "Eksik desteklenen standart constructor biçimlerini üretir."
+      },
+      "attributes": "[Targets(\"component\", \"object\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute GenerateCtors();",
+      "usage": "[GenerateCtors]"
+    },
+    {
+      "id": "5c53915276fd8720",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "From",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::From",
+      "signature": "attribute From(sourceType: string)",
+      "visibility": "public",
+      "line": 118,
+      "modifiers": [],
+      "description": {
+        "en": "Declare checked object/interface base relationships.",
+        "tr": "Denetimli object/interface taban ilişkilerini bildirir."
+      },
+      "attributes": "[Targets(\"method\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "sourceType",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The sourceType input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde sourceType girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute From(sourceType: string);",
+      "usage": "[From(sourceType)]"
+    },
+    {
+      "id": "5877e3c350cb2241",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Trust",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Trust",
+      "signature": "attribute Trust()",
+      "visibility": "public",
+      "line": 121,
+      "modifiers": [],
+      "description": {
+        "en": "Grant explicitly declared trusted type access, not arbitrary memory reinterpretation.",
+        "tr": "Açık güvenilen tür erişimi verir; keyfi bellek yorumlama değildir."
+      },
+      "attributes": "[Targets(\"fn\", \"method\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Trust();",
+      "usage": "[Trust]"
+    },
+    {
+      "id": "1873fd45bc8e89f7",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Final",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Final",
+      "signature": "attribute Final()",
+      "visibility": "public",
+      "line": 124,
+      "modifiers": [],
+      "description": {
+        "en": "Prevent the supported inheritance or override operation.",
+        "tr": "Desteklenen kalıtım veya override işlemini engeller."
+      },
+      "attributes": "[Targets(\"object\", \"component\", \"interface\", \"method\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Final();",
+      "usage": "[Final]"
+    },
+    {
+      "id": "c0374bc66c7166b3",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Type",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Type",
+      "signature": "attribute Type(underlyingType: string)",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [],
+      "description": {
+        "en": "Choose enum/flagset underlying integer representation.",
+        "tr": "Enum/flagset alt tamsayı gösterimini seçer."
+      },
+      "attributes": "[Targets(\"enum\", \"flagset\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "underlyingType",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The underlyingType input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde underlyingType girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Type(underlyingType: string);",
+      "usage": "[Type(underlyingType)]"
+    },
+    {
+      "id": "3e059fd7bb32138c",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Native",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Native",
+      "signature": "attribute Native()",
+      "visibility": "public",
+      "line": 131,
+      "modifiers": [],
+      "description": {
+        "en": "Bind a foreign implementation; conflicts with Export.",
+        "tr": "Yabancı uygulamayı bağlar; Export ile çakışır."
+      },
+      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\", \"interface\", \"enum\", \"flagset\")]\n        [Conflicts(\"Export\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Native();",
+      "usage": "[Native]"
+    },
+    {
+      "id": "fae80b49eb9e8c82",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "CppHeader",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::CppHeader",
+      "signature": "attribute CppHeader(path: string)",
+      "visibility": "public",
+      "line": 134,
+      "modifiers": [],
+      "description": {
+        "en": "Add the C/C++ header to native compilation context.",
+        "tr": "C/C++ header'ını native derleme bağlamına ekler."
+      },
+      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\", \"interface\", \"enum\", \"flagset\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute CppHeader(path: string);",
+      "usage": "[CppHeader(path)]"
+    },
+    {
+      "id": "eb5d7ad3535e4a3b",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "CppName",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::CppName",
+      "signature": "attribute CppName(name: string)",
+      "visibility": "public",
+      "line": 138,
+      "modifiers": [],
+      "description": {
+        "en": "Map to the exact foreign/export symbol under the declared policy.",
+        "tr": "Bildirilen politikayla tam yabancı/export sembol adına eşler."
+      },
+      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\", \"interface\", \"enum\", \"flagset\")]\n        [RequiresAny(\"Native\", \"Export\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute CppName(name: string);",
+      "usage": "[CppName(name)]"
+    },
+    {
+      "id": "218c86e282f9e300",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "NativeCallback",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::NativeCallback",
+      "signature": "attribute NativeCallback(lifetime: string = \"call\", thread: string = \"caller\")",
+      "visibility": "public",
+      "line": 144,
+      "modifiers": [],
+      "description": {
+        "en": "Declare call/retained lifetime and caller/any thread affinity.",
+        "tr": "Call/retained ömrünü ve caller/any thread bağlılığını bildirir."
+      },
+      "attributes": "[Targets(\"parameter\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "lifetime",
+          "type": "string",
+          "mode": "value",
+          "default": "\"call\"",
+          "attributes": [],
+          "description": {
+            "en": "The lifetime input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde lifetime girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "thread",
+          "type": "string",
+          "mode": "value",
+          "default": "\"caller\"",
+          "attributes": [],
+          "description": {
+            "en": "The thread input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde thread girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute NativeCallback(lifetime: string = \"call\", thread: string = \"caller\");",
+      "usage": "[NativeCallback(lifetime, thread)]"
+    },
+    {
+      "id": "77bfa65703c41f6c",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "NativeConsume",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::NativeConsume",
+      "signature": "attribute NativeConsume()",
+      "visibility": "public",
+      "line": 150,
+      "modifiers": [],
+      "description": {
+        "en": "Transfer one owning invocation claim; raw opaque, callback and ref/view are excluded.",
+        "tr": "Bir çağrı sahiplik hakkını aktarır; ham opaque, callback ve ref/view hariçtir."
+      },
+      "attributes": "[Targets(\"parameter\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute NativeConsume();",
+      "usage": "[NativeConsume]"
+    },
+    {
+      "id": "0616d9a9167144b5",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Instantiate",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Instantiate",
+      "signature": "attribute Instantiate(typeArguments: string[])",
+      "visibility": "public",
+      "line": 153,
+      "modifiers": [],
+      "description": {
+        "en": "Enumerate concrete bindings for finite native/export ABI generation.",
+        "tr": "Sonlu native/export ABI üretimi için somut bağlamaları listeler."
+      },
+      "attributes": "[Targets(\"object\", \"component\", \"fn\", \"method\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "typeArguments",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The typeArguments input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde typeArguments girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Instantiate(typeArguments: string[]);",
+      "usage": "[Instantiate(typeArguments)]"
+    },
+    {
+      "id": "39b9d92ae765ef22",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Specialize",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Specialize",
+      "signature": "attribute Specialize(typeArguments: string[])",
+      "visibility": "public",
+      "line": 156,
+      "modifiers": [],
+      "description": {
+        "en": "Select an exact or partial generic object/component pattern.",
+        "tr": "Tam veya kısmi generic object/component örüntüsü seçer."
+      },
+      "attributes": "[Targets(\"object\", \"component\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "typeArguments",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The typeArguments input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde typeArguments girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Specialize(typeArguments: string[]);",
+      "usage": "[Specialize(typeArguments)]"
+    },
+    {
+      "id": "cea13e3595350a98",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Apply",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Apply",
+      "signature": "attribute Apply(constraints: string[])",
+      "visibility": "public",
+      "line": 159,
+      "modifiers": [],
+      "description": {
+        "en": "Constrain generic bindings using checked constraint rows.",
+        "tr": "Generic bağlamaları denetimli kısıt satırlarıyla sınırlar."
+      },
+      "attributes": "[Targets(\"object\", \"component\", \"fn\", \"method\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "constraints",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The constraints input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde constraints girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Apply(constraints: string[]);",
+      "usage": "[Apply(constraints)]"
+    },
+    {
+      "id": "ee710b5db2c23682",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Export",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Export",
+      "signature": "attribute Export()",
+      "visibility": "public",
+      "line": 163,
+      "modifiers": [],
+      "description": {
+        "en": "Expose supported Wio declarations to a host; conflicts with Native.",
+        "tr": "Desteklenen Wio bildirimlerini host'a açar; Native ile çakışır."
+      },
+      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\")]\n        [Conflicts(\"Native\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Export();",
+      "usage": "[Export]"
+    },
+    {
+      "id": "3e5b293526d5e4a4",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Command",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Command",
+      "signature": "attribute Command(name: string)",
+      "visibility": "public",
+      "line": 168,
+      "modifiers": [],
+      "description": {
+        "en": "Register a command; requires Export and conflicts with Event.",
+        "tr": "Command kaydeder; Export ister ve Event ile çakışır."
+      },
+      "attributes": "[Targets(\"fn\")]\n        [Requires(\"Export\")]\n        [Conflicts(\"Event\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Command(name: string);",
+      "usage": "[Command(name)]"
+    },
+    {
+      "id": "165c93f55315ebd6",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Event",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Event",
+      "signature": "attribute Event(name: string)",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [],
+      "description": {
+        "en": "Register an event; requires Export and conflicts with Command.",
+        "tr": "Event kaydeder; Export ister ve Command ile çakışır."
+      },
+      "attributes": "[Targets(\"fn\")]\n        [Requires(\"Export\")]\n        [Conflicts(\"Command\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Event(name: string);",
+      "usage": "[Event(name)]"
+    },
+    {
+      "id": "b9cfbba219f14489",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "ModuleApiVersion",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::ModuleApiVersion",
+      "signature": "attribute ModuleApiVersion()",
+      "visibility": "public",
+      "line": 176,
+      "modifiers": [],
+      "description": {
+        "en": "Bind the checked module API version hook.",
+        "tr": "Denetimli modül API sürüm hook'unu bağlar."
+      },
+      "attributes": "[Targets(\"fn\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute ModuleApiVersion();",
+      "usage": "[ModuleApiVersion]"
+    },
+    {
+      "id": "67207a830e554ac2",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "ModuleLoad",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::ModuleLoad",
+      "signature": "attribute ModuleLoad()",
+      "visibility": "public",
+      "line": 179,
+      "modifiers": [],
+      "description": {
+        "en": "Bind post-load startup; do not wait for threads under DLL loader lock.",
+        "tr": "Yükleme sonrası başlangıcı bağlar; DLL loader lock altında thread beklemeyin."
+      },
+      "attributes": "[Targets(\"fn\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute ModuleLoad();",
+      "usage": "[ModuleLoad]"
+    },
+    {
+      "id": "2f8a9f33f624f641",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "ModuleUpdate",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::ModuleUpdate",
+      "signature": "attribute ModuleUpdate()",
+      "visibility": "public",
+      "line": 182,
+      "modifiers": [],
+      "description": {
+        "en": "Bind the module update hook with its checked signature.",
+        "tr": "Denetimli imzayla modül update hook'unu bağlar."
+      },
+      "attributes": "[Targets(\"fn\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute ModuleUpdate();",
+      "usage": "[ModuleUpdate]"
+    },
+    {
+      "id": "a8af3949003444bd",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "ModuleUnload",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::ModuleUnload",
+      "signature": "attribute ModuleUnload()",
+      "visibility": "public",
+      "line": 185,
+      "modifiers": [],
+      "description": {
+        "en": "Bind module shutdown; live leases still govern code lifetime.",
+        "tr": "Modül kapanışını bağlar; kod ömrünü canlı lease'ler belirler."
+      },
+      "attributes": "[Targets(\"fn\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute ModuleUnload();",
+      "usage": "[ModuleUnload]"
+    },
+    {
+      "id": "2f6fd36bdf9a244f",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "ModuleSaveState",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::ModuleSaveState",
+      "signature": "attribute ModuleSaveState()",
+      "visibility": "public",
+      "line": 188,
+      "modifiers": [],
+      "description": {
+        "en": "Bind explicit reload-state serialization.",
+        "tr": "Açık reload-durum serileştirmeyi bağlar."
+      },
+      "attributes": "[Targets(\"fn\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute ModuleSaveState();",
+      "usage": "[ModuleSaveState]"
+    },
+    {
+      "id": "cf72b3e9c389f9f0",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "ModuleRestoreState",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::ModuleRestoreState",
+      "signature": "attribute ModuleRestoreState()",
+      "visibility": "public",
+      "line": 191,
+      "modifiers": [],
+      "description": {
+        "en": "Bind explicit state restoration, not arbitrary heap copying.",
+        "tr": "Açık durum geri yüklemeyi bağlar; keyfi heap kopyası değildir."
+      },
+      "attributes": "[Targets(\"fn\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute ModuleRestoreState();",
+      "usage": "[ModuleRestoreState]"
+    },
+    {
+      "id": "e95d3b9e8dfbf127",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Start",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Start",
+      "signature": "attribute Start()",
+      "visibility": "public",
+      "line": 199,
+      "modifiers": [],
+      "description": {
+        "en": "Bind a synchronous unit startup handler.",
+        "tr": "Senkron unit başlangıç handler'ını bağlar."
+      },
+      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Update\", \"Close\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Start();",
+      "usage": "[Start]"
+    },
+    {
+      "id": "f89f2fbb19d0cf0f",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Update",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Update",
+      "signature": "attribute Update()",
+      "visibility": "public",
+      "line": 203,
+      "modifiers": [],
+      "description": {
+        "en": "Bind a synchronous unit update handler with optional f64 delta.",
+        "tr": "İsteğe bağlı f64 delta alan senkron unit update handler'ını bağlar."
+      },
+      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Start\", \"Close\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Update();",
+      "usage": "[Update]"
+    },
+    {
+      "id": "a37f8fe731b340e3",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Close",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Close",
+      "signature": "attribute Close()",
+      "visibility": "public",
+      "line": 207,
+      "modifiers": [],
+      "description": {
+        "en": "Bind a synchronous unit shutdown handler.",
+        "tr": "Senkron unit kapanış handler'ını bağlar."
+      },
+      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Start\", \"Update\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Close();",
+      "usage": "[Close]"
+    },
+    {
+      "id": "398df870a4152ff9",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Fixed",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Fixed",
+      "signature": "attribute Fixed(hz: f64)",
+      "visibility": "public",
+      "line": 210,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate delta and execute fixed 1/hz steps; hz must be positive.",
+        "tr": "Delta biriktirip sabit 1/hz adımı yürütür; hz pozitif olmalıdır."
+      },
+      "attributes": "[Targets(\"handler\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "hz",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The hz input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde hz girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Fixed(hz: f64);",
+      "usage": "[Fixed(hz)]"
+    },
+    {
+      "id": "d53c56507b68023b",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Main",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Main",
+      "signature": "attribute Main()",
+      "visibility": "public",
+      "line": 214,
+      "modifiers": [],
+      "description": {
+        "en": "Require main-thread-affine handler execution.",
+        "tr": "Handler'ın main thread üzerinde çalışmasını zorunlu kılar."
+      },
+      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Worker\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Main();",
+      "usage": "[Main]"
+    },
+    {
+      "id": "62e22d38b306167d",
+      "module": "attribute",
+      "kind": "attribute",
+      "name": "Worker",
+      "owner": "std::attribute",
+      "qualified": "std::attribute::Worker",
+      "signature": "attribute Worker()",
+      "visibility": "public",
+      "line": 218,
+      "modifiers": [],
+      "description": {
+        "en": "Reserved; current use rejects until cross-thread borrow scheduling exists.",
+        "tr": "Ayrılmıştır; thread arası borrow zamanlama uygulanana kadar kullanım reddedilir."
+      },
+      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Main\")]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* Reserved application worker scheduling; currently rejected.",
+        "tr": "* Ayrılmış application worker zamanlaması; şu an reddedilir."
+      },
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "attribute Worker();",
+      "usage": "[Worker]"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/attribute.wio",
+      "code": "use std::attribute;\nuse std::reflect as reflect;\n\nattribute Label(name: string) for component retain runtime;\n\n[Label(\"position\")]\ncomponent Position {\n    public x: f64;\n}\n\nfn Entry() -> i32 {\n    return reflect::FieldCount<Position>() == 1usize ? 0 : 1;\n}\n"
+    }
+  ]
+}

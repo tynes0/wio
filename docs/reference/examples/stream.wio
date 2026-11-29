@@ -1,0 +1,7 @@
+use std::stream as stream;
+
+fn Entry() -> i32 {
+    let reader = stream::StringReader("first\nsecond");
+    let line = reader.ReadLine();
+    return line.IsSome() and line.Value() == "first" ? 0 : 1;
+}

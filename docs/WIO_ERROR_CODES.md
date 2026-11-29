@@ -2991,7 +2991,7 @@ embedding remains bounded by default. Set `--instruction-limit` on the raw
 runner or `--vm-instruction-limit` on a VM project, or configure
 `[vm] instructionLimit`. Zero disables the budget. The function ID identifies
 the exhaustion point, not necessarily an invalid function. See
-[VM execution policy](WIO_0_20_1_RELEASE_NOTES.md).
+[VM execution policy](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_1_RELEASE_NOTES.md).
 
 Definitions: [vm/src/machine.cpp:3944](../vm/src/machine.cpp#L3944).
 

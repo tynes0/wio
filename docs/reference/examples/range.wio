@@ -1,0 +1,6 @@
+use std::range as ranges;
+
+fn Entry() -> i32 {
+    let indices = ranges::Make(0isize, 10isize);
+    return ranges::Contains(indices, 5isize) ? 0 : 1;
+}

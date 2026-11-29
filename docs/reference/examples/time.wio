@@ -1,0 +1,5 @@
+use std::time as time;
+
+fn Entry() -> i32 {
+    return time::IsLeapYear(2024) and time::DaysInMonth(2024, 2) == 29 ? 0 : 1;
+}

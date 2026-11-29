@@ -125,7 +125,7 @@ a multi-frame application that exceeds the former total limit. Increasing the
 constant alone is not closure. The correctness policy is implemented in 0.20.1:
 normal applications select unlimited execution, embedding keeps finite defaults,
 and explicit budgets survive packaging/deployment with no-build verification.
-See [scope and semantics](WIO_0_20_1_RELEASE_NOTES.md). The later VM pass still
+See [scope and semantics](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_1_RELEASE_NOTES.md). The later VM pass still
 owns performance qualification; this policy fix does not claim a VM speedup.
 
 ## 3. Compilation and preparation time
@@ -142,7 +142,7 @@ per-project C++ generation/compilation. Version 0.20.5 adds verified native
 adapter reuse for classified Windows/Linux contexts; macOS retains its accepted
 safe bypass. Adapter C++ emission and fresh dependency probes are not the same
 as object compilation/linking. Shared/static wrapper separation and real-project
-warm-path closure remain open. See [the 0.20.5 scope](WIO_0_20_5_RELEASE_NOTES.md)
+warm-path closure remain open. See [the 0.20.5 scope](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_5_RELEASE_NOTES.md)
 and the prioritized [0.20.6 followup](WIO_V1_RELEASE_PLAN.md#native-vm-warm-build-followup)
 for the user-reported native-header rebuild case and its invocation-count gates.
 Required outcomes:

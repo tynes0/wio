@@ -1,0 +1,2260 @@
+{
+  "name": "builders",
+  "baseline": "0.20.8",
+  "sourcePath": "std/builders.wio",
+  "sourceSha256": "ccd8b540c8d0cfc17c94d8e184bb44218092e9870a7800ae77048bbac499cf01",
+  "overview": {
+    "en": "String assembly and binary reader/writer helpers with explicit endian, variable-integer and length-prefixed data operations.",
+    "tr": "String oluşturma ve açık endian, değişken tamsayı, uzunluk önekli veri işlemleriyle binary reader/writer yardımcıları."
+  },
+  "notes": {
+    "en": "Use reserve/append to reuse storage when assembling many pieces. Reader position advances only according to the operation contract; truncated input must not be treated as a valid zero value. String and byte construction are different workloads.",
+    "tr": "Çok parça oluştururken reserve/append ile depolamayı kullanın. Reader konumu işlem sözleşmesine göre ilerler; kesik girdi geçerli sıfır sayı sayılmaz. String ve byte oluşturma farklı iş yüküdür."
+  },
+  "nativeHeaders": [
+    "std_builders.h"
+  ],
+  "entries": [
+    {
+      "id": "458b9c6989ef6e58",
+      "module": "builders",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "1d590935d1cfdeb3",
+      "module": "builders",
+      "kind": "realm",
+      "name": "builders",
+      "owner": "std",
+      "qualified": "std::builders",
+      "signature": "realm builders",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders"
+    },
+    {
+      "id": "a6508782c38047eb",
+      "module": "builders",
+      "kind": "function",
+      "name": "ReserveStringNative",
+      "owner": "std::builders",
+      "qualified": "std::builders::ReserveStringNative",
+      "signature": "fn ReserveStringNative(value: ref string, capacity: usize)",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Reserve string capacity through the native builder helper.",
+        "tr": "Native builder yardımcısıyla string kapasitesi ayırır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_builders::ReserveString)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_builders::ReserveString",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "capacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested reserved capacity; it is distinct from logical element count.",
+            "tr": "İstenen ayrılmış kapasite; mantıksal eleman sayısından farklıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ReserveStringNative(value: ref string, capacity: usize);",
+      "usage": "std::builders::ReserveStringNative(value, capacity)"
+    },
+    {
+      "id": "ea7c1234f8f6172d",
+      "module": "builders",
+      "kind": "function",
+      "name": "AppendBytesNative",
+      "owner": "std::builders",
+      "qualified": "std::builders::AppendBytesNative",
+      "signature": "fn AppendBytesNative(value: ref u8[], source: view string)",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Append supplied bytes under the builder's storage contract.",
+        "tr": "Builder depolama sözleşmesiyle verilen byte'ları ekler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_builders::AppendBytes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_builders::AppendBytes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref u8[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "source",
+          "type": "view string",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn AppendBytesNative(value: ref u8[], source: view string);",
+      "usage": "std::builders::AppendBytesNative(value, source)"
+    },
+    {
+      "id": "1895f7f482a5cf19",
+      "module": "builders",
+      "kind": "function",
+      "name": "ReadBytesNative",
+      "owner": "std::builders",
+      "qualified": "std::builders::ReadBytesNative",
+      "signature": "fn ReadBytesNative(value: view u8[], start: usize, count: usize) -> string",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Read a declared byte count using the source's EOF/error contract.",
+        "tr": "Kaynağın EOF/hata sözleşmesiyle belirtilen byte sayısını okur."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_builders::ReadBytes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_builders::ReadBytes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "view u8[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ReadBytesNative(value: view u8[], start: usize, count: usize) -> string;",
+      "usage": "std::builders::ReadBytesNative(value, start, count)"
+    },
+    {
+      "id": "9053d50604d6c659",
+      "module": "builders",
+      "kind": "enum",
+      "name": "ReadErrorCode",
+      "owner": "std::builders",
+      "qualified": "std::builders::ReadErrorCode",
+      "signature": "enum ReadErrorCode",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Type(i32)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders::ReadErrorCode"
+    },
+    {
+      "id": "d762e0cf7fdcf953",
+      "module": "builders",
+      "kind": "enum_case",
+      "name": "unexpectedEnd",
+      "owner": "std::builders::ReadErrorCode",
+      "qualified": "std::builders::ReadErrorCode::unexpectedEnd",
+      "signature": "unexpectedEnd = 1101",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders::ReadErrorCode::unexpectedEnd"
+    },
+    {
+      "id": "942ac039c28268de",
+      "module": "builders",
+      "kind": "enum_case",
+      "name": "invalidVarUInt",
+      "owner": "std::builders::ReadErrorCode",
+      "qualified": "std::builders::ReadErrorCode::invalidVarUInt",
+      "signature": "invalidVarUInt = 1102",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders::ReadErrorCode::invalidVarUInt"
+    },
+    {
+      "id": "88f3107198b2d745",
+      "module": "builders",
+      "kind": "enum_case",
+      "name": "invalidUtf8",
+      "owner": "std::builders::ReadErrorCode",
+      "qualified": "std::builders::ReadErrorCode::invalidUtf8",
+      "signature": "invalidUtf8 = 1103",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders::ReadErrorCode::invalidUtf8"
+    },
+    {
+      "id": "8b044fdded091d86",
+      "module": "builders",
+      "kind": "function",
+      "name": "ReadFailure",
+      "owner": "std::builders",
+      "qualified": "std::builders::ReadFailure",
+      "signature": "fn ReadFailure(code: ReadErrorCode, message: string) -> std::ResultError",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/report the reader's structured failure.",
+        "tr": "Reader'ın yapısal hatasını üretir/bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "ReadErrorCode",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared ReadErrorCode type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ReadErrorCode türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns std::ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan std::ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ReadFailure(code: ReadErrorCode, message: string) -> std::ResultError {\n            return std::MakeResultError(std::ResultDomain::io, code.Value(), message);\n        \n}",
+      "usage": "std::builders::ReadFailure(code, message)"
+    },
+    {
+      "id": "95fdf3bc8f906e5e",
+      "module": "builders",
+      "kind": "function",
+      "name": "EndOfInput",
+      "owner": "std::builders",
+      "qualified": "std::builders::EndOfInput",
+      "signature": "fn EndOfInput<T>() -> std::Result<T>",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Report exhausted input under the reader's failure contract.",
+        "tr": "Reader hata sözleşmesiyle tükenmiş girdiyi bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn EndOfInput<T>() -> std::Result<T> {\n            return std::Err<T>(ReadFailure(ReadErrorCode::unexpectedEnd, \"ByteReader reached the end of the input.\"));\n        \n}",
+      "usage": "std::builders::EndOfInput<T>()"
+    },
+    {
+      "id": "e2fec6b8f0d85b8a",
+      "module": "builders",
+      "kind": "object",
+      "name": "StringBuilder",
+      "owner": "std::builders",
+      "qualified": "std::builders::StringBuilder",
+      "signature": "object StringBuilder",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders::StringBuilder"
+    },
+    {
+      "id": "c55e8d5dc6ae1870",
+      "module": "builders",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::value",
+      "signature": "value: string",
+      "visibility": "private",
+      "line": 39,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "238e7a71a897bd66",
+      "module": "builders",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n                self.value = \"\";\n            \n}",
+      "usage": "std::builders::StringBuilder()"
+    },
+    {
+      "id": "28088ea954942ebf",
+      "module": "builders",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::OnConstruct",
+      "signature": "fn OnConstruct(initial: string)",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "initial",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The initial input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde initial girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(initial: string) {\n                self.value = initial;\n            \n}",
+      "usage": "std::builders::StringBuilder(initial)"
+    },
+    {
+      "id": "743ae23b22caa25f",
+      "module": "builders",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::OnConstruct",
+      "signature": "fn OnConstruct(capacity: usize)",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "capacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested reserved capacity; it is distinct from logical element count.",
+            "tr": "İstenen ayrılmış kapasite; mantıksal eleman sayısından farklıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(capacity: usize) {\n                self.value = \"\";\n                ReserveStringNative(ref self.value, capacity);\n            \n}",
+      "usage": "std::builders::StringBuilder(capacity)"
+    },
+    {
+      "id": "fbb60c64b29aecaf",
+      "module": "builders",
+      "kind": "method",
+      "name": "Reserve",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::Reserve",
+      "signature": "fn Reserve(capacity: usize)",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Request capacity without adding logical elements.",
+        "tr": "Mantıksal eleman eklemeden kapasite ister."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "capacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested reserved capacity; it is distinct from logical element count.",
+            "tr": "İstenen ayrılmış kapasite; mantıksal eleman sayısından farklıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reserve(capacity: usize) {\n                ReserveStringNative(ref self.value, capacity);\n            \n}",
+      "usage": "receiver.Reserve(capacity)"
+    },
+    {
+      "id": "50b6745a5c0cc6e2",
+      "module": "builders",
+      "kind": "method",
+      "name": "Length",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::Length",
+      "signature": "fn Length() -> usize",
+      "visibility": "public",
+      "line": 62,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Compute sequence length or vector magnitude according to the owner.",
+        "tr": "Sahibine göre dizi uzunluğu veya vector büyüklüğü hesaplar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Length() -> usize {\n                return self.value.Count();\n            \n}",
+      "usage": "receiver.Length()"
+    },
+    {
+      "id": "433d1e1d0f1f5300",
+      "module": "builders",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n                return self.value.Empty();\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "bae63f90880c8985",
+      "module": "builders",
+      "kind": "method",
+      "name": "Clear",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::Clear",
+      "signature": "fn Clear()",
+      "visibility": "public",
+      "line": 72,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Clear() {\n                self.value.Clear();\n            \n}",
+      "usage": "receiver.Clear()"
+    },
+    {
+      "id": "e197a099d9ae58af",
+      "module": "builders",
+      "kind": "method",
+      "name": "Append",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::Append",
+      "signature": "fn Append(value: string)",
+      "visibility": "public",
+      "line": 77,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Append the supplied content using the owner's storage contract.",
+        "tr": "Verilen içeriği sahibin depolama sözleşmesiyle sona ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Append(value: string) {\n                self.value.Append(value);\n            \n}",
+      "usage": "receiver.Append(value)"
+    },
+    {
+      "id": "6e1e9779363b43e5",
+      "module": "builders",
+      "kind": "method",
+      "name": "Append",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::Append",
+      "signature": "fn Append<T>(value: T)",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Append the supplied content using the owner's storage contract.",
+        "tr": "Verilen içeriği sahibin depolama sözleşmesiyle sona ekler."
+      },
+      "attributes": "[apply(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, byte, f32, f64, bool)]\n            public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Append<T>(value: T) {\n                self.value.Append($\"${value}\");\n            \n}",
+      "usage": "receiver.Append<T>(value)"
+    },
+    {
+      "id": "5b383b962970c108",
+      "module": "builders",
+      "kind": "method",
+      "name": "AppendChar",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::AppendChar",
+      "signature": "fn AppendChar(value: char)",
+      "visibility": "public",
+      "line": 88,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Append one byte character.",
+        "tr": "Bir byte karakteri ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn AppendChar(value: char) {\n                self.value.Push(value);\n            \n}",
+      "usage": "receiver.AppendChar(value)"
+    },
+    {
+      "id": "3b599980d0f70df9",
+      "module": "builders",
+      "kind": "method",
+      "name": "AppendLine",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::AppendLine",
+      "signature": "fn AppendLine(value: string)",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Append text followed by the declared line ending.",
+        "tr": "Metni belirtilen satır sonuyla ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn AppendLine(value: string) {\n                self.value.Append(value);\n                self.value.Push('\\n');\n            \n}",
+      "usage": "receiver.AppendLine(value)"
+    },
+    {
+      "id": "20052d537d456c1f",
+      "module": "builders",
+      "kind": "method",
+      "name": "AppendLine",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::AppendLine",
+      "signature": "fn AppendLine<T>(value: T)",
+      "visibility": "public",
+      "line": 100,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Append text followed by the declared line ending.",
+        "tr": "Metni belirtilen satır sonuyla ekler."
+      },
+      "attributes": "[apply(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, byte, f32, f64, bool)]\n            public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn AppendLine<T>(value: T) {\n                self.Append(value);\n                self.value.Push('\\n');\n            \n}",
+      "usage": "receiver.AppendLine<T>(value)"
+    },
+    {
+      "id": "f04bee2ad30858f5",
+      "module": "builders",
+      "kind": "method",
+      "name": "AppendCodePoint",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::AppendCodePoint",
+      "signature": "fn AppendCodePoint(value: u32) -> std::UnitResult",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Validate and append one Unicode scalar value.",
+        "tr": "Unicode skaler değerini doğrulayıp ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn AppendCodePoint(value: u32) -> std::UnitResult {\n                return unicode::AppendCodePoint(ref self.value, value);\n            \n}",
+      "usage": "receiver.AppendCodePoint(value)"
+    },
+    {
+      "id": "ef66503622c47efe",
+      "module": "builders",
+      "kind": "method",
+      "name": "ToString",
+      "owner": "std::builders::StringBuilder",
+      "qualified": "std::builders::StringBuilder::ToString",
+      "signature": "fn ToString() -> string",
+      "visibility": "public",
+      "line": 111,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared textual representation.",
+        "tr": "Bildirilen metinsel gösterimi üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToString() -> string {\n                return self.value;\n            \n}",
+      "usage": "receiver.ToString()"
+    },
+    {
+      "id": "77d1f449f6435d39",
+      "module": "builders",
+      "kind": "object",
+      "name": "ByteWriter",
+      "owner": "std::builders",
+      "qualified": "std::builders::ByteWriter",
+      "signature": "object ByteWriter",
+      "visibility": "public",
+      "line": 118,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders::ByteWriter"
+    },
+    {
+      "id": "29bd3f506ffb245d",
+      "module": "builders",
+      "kind": "field",
+      "name": "bytes",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::bytes",
+      "signature": "bytes: u8[]",
+      "visibility": "private",
+      "line": 120,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.bytes"
+    },
+    {
+      "id": "421a318e4218679f",
+      "module": "builders",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 122,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n                self.bytes = [];\n            \n}",
+      "usage": "std::builders::ByteWriter()"
+    },
+    {
+      "id": "21f25ff9890309a5",
+      "module": "builders",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::OnConstruct",
+      "signature": "fn OnConstruct(capacity: usize)",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "capacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested reserved capacity; it is distinct from logical element count.",
+            "tr": "İstenen ayrılmış kapasite; mantıksal eleman sayısından farklıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(capacity: usize) {\n                self.bytes = [];\n                self.bytes.Reserve(capacity);\n            \n}",
+      "usage": "std::builders::ByteWriter(capacity)"
+    },
+    {
+      "id": "4c1bd25c44d90b3f",
+      "module": "builders",
+      "kind": "method",
+      "name": "Length",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::Length",
+      "signature": "fn Length() -> usize",
+      "visibility": "public",
+      "line": 133,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Compute sequence length or vector magnitude according to the owner.",
+        "tr": "Sahibine göre dizi uzunluğu veya vector büyüklüğü hesaplar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Length() -> usize {\n                return self.bytes.Count();\n            \n}",
+      "usage": "receiver.Length()"
+    },
+    {
+      "id": "b9e7256e5c1d150a",
+      "module": "builders",
+      "kind": "method",
+      "name": "Clear",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::Clear",
+      "signature": "fn Clear()",
+      "visibility": "public",
+      "line": 138,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Clear() {\n                self.bytes.Clear();\n            \n}",
+      "usage": "receiver.Clear()"
+    },
+    {
+      "id": "3e4e53d3879ccffe",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteU8",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteU8",
+      "signature": "fn WriteU8(value: u8)",
+      "visibility": "public",
+      "line": 143,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 8-bit value using single-byte representation.",
+        "tr": "İşaretsiz 8 bit değeri single-byte gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU8(value: u8) {\n                self.bytes.Push(value);\n            \n}",
+      "usage": "receiver.WriteU8(value)"
+    },
+    {
+      "id": "95859359754f9057",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteU16LE",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteU16LE",
+      "signature": "fn WriteU16LE(value: u16)",
+      "visibility": "public",
+      "line": 148,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 16-bit value using little-endian representation.",
+        "tr": "İşaretsiz 16 bit değeri little-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU16LE(value: u16) {\n                self.bytes.Push((value & 0xffu16) fit u8);\n                self.bytes.Push(((value >> 8u16) & 0xffu16) fit u8);\n            \n}",
+      "usage": "receiver.WriteU16LE(value)"
+    },
+    {
+      "id": "6b1210ce8837e79f",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteU32LE",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteU32LE",
+      "signature": "fn WriteU32LE(value: u32)",
+      "visibility": "public",
+      "line": 154,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 32-bit value using little-endian representation.",
+        "tr": "İşaretsiz 32 bit değeri little-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU32LE(value: u32) {\n                self.bytes.Push((value & 0xffu32) fit u8);\n                self.bytes.Push(((value >> 8u32) & 0xffu32) fit u8);\n                self.bytes.Push(((value >> 16u32) & 0xffu32) fit u8);\n                self.bytes.Push(((value >> 24u32) & 0xffu32) fit u8);\n            \n}",
+      "usage": "receiver.WriteU32LE(value)"
+    },
+    {
+      "id": "f508573831015888",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteU64LE",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteU64LE",
+      "signature": "fn WriteU64LE(value: u64)",
+      "visibility": "public",
+      "line": 162,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 64-bit value using little-endian representation.",
+        "tr": "İşaretsiz 64 bit değeri little-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU64LE(value: u64) {\n                mut shift = 0u64;\n                while (shift < 64u64)\n                {\n                    self.bytes.Push(((value >> shift) & 0xffu64) fit u8);\n                    shift += 8u64;\n                }\n\n            \n}",
+      "usage": "receiver.WriteU64LE(value)"
+    },
+    {
+      "id": "a24a82a136537d00",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteU16BE",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteU16BE",
+      "signature": "fn WriteU16BE(value: u16)",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 16-bit value using big-endian representation.",
+        "tr": "İşaretsiz 16 bit değeri big-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU16BE(value: u16) {\n                self.bytes.Push(((value >> 8u16) & 0xffu16) fit u8);\n                self.bytes.Push((value & 0xffu16) fit u8);\n            \n}",
+      "usage": "receiver.WriteU16BE(value)"
+    },
+    {
+      "id": "2c2393b987048e0f",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteU32BE",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteU32BE",
+      "signature": "fn WriteU32BE(value: u32)",
+      "visibility": "public",
+      "line": 179,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 32-bit value using big-endian representation.",
+        "tr": "İşaretsiz 32 bit değeri big-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU32BE(value: u32) {\n                self.bytes.Push(((value >> 24u32) & 0xffu32) fit u8);\n                self.bytes.Push(((value >> 16u32) & 0xffu32) fit u8);\n                self.bytes.Push(((value >> 8u32) & 0xffu32) fit u8);\n                self.bytes.Push((value & 0xffu32) fit u8);\n            \n}",
+      "usage": "receiver.WriteU32BE(value)"
+    },
+    {
+      "id": "072ee6eeaac7a3b2",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteVarUInt",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteVarUInt",
+      "signature": "fn WriteVarUInt(value: u64)",
+      "visibility": "public",
+      "line": 187,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Encode an unsigned integer in the declared variable-length format.",
+        "tr": "İşaretsiz tamsayıyı değişken uzunluk biçiminde kodlar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteVarUInt(value: u64) {\n                mut remaining = value;\n                while (remaining >= 0x80u64)\n                {\n                    self.bytes.Push(((remaining & 0x7fu64) | 0x80u64) fit u8);\n                    remaining >>= 7u64;\n                }\n\n                self.bytes.Push(remaining fit u8);\n            \n}",
+      "usage": "receiver.WriteVarUInt(value)"
+    },
+    {
+      "id": "e330266a3c08ae7b",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteString",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteString",
+      "signature": "fn WriteString(value: string)",
+      "visibility": "public",
+      "line": 199,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write text using the declared length/encoding format.",
+        "tr": "Bildirilen uzunluk/kodlama biçimiyle metin yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteString(value: string) {\n                self.WriteVarUInt(value.Count() fit u64);\n                AppendBytesNative(ref self.bytes, ref value);\n            \n}",
+      "usage": "receiver.WriteString(value)"
+    },
+    {
+      "id": "566a2b8104722f82",
+      "module": "builders",
+      "kind": "method",
+      "name": "WriteBytes",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::WriteBytes",
+      "signature": "fn WriteBytes(value: u8[])",
+      "visibility": "public",
+      "line": 205,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write a byte sequence without numeric-to-text formatting.",
+        "tr": "Sayıyı metne biçimlendirmeden byte dizisi yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u8[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u8[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteBytes(value: u8[]) {\n                self.bytes.Extend(value);\n            \n}",
+      "usage": "receiver.WriteBytes(value)"
+    },
+    {
+      "id": "3795c2c78c1232fe",
+      "module": "builders",
+      "kind": "method",
+      "name": "ToArray",
+      "owner": "std::builders::ByteWriter",
+      "qualified": "std::builders::ByteWriter::ToArray",
+      "signature": "fn ToArray() -> u8[]",
+      "visibility": "public",
+      "line": 210,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u8[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u8[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u8[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray() -> u8[] {\n                return self.bytes;\n            \n}",
+      "usage": "receiver.ToArray()"
+    },
+    {
+      "id": "4e4133d0e902d7f3",
+      "module": "builders",
+      "kind": "object",
+      "name": "ByteReader",
+      "owner": "std::builders",
+      "qualified": "std::builders::ByteReader",
+      "signature": "object ByteReader",
+      "visibility": "public",
+      "line": 217,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::builders::ByteReader"
+    },
+    {
+      "id": "56b1141338efcff6",
+      "module": "builders",
+      "kind": "field",
+      "name": "bytes",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::bytes",
+      "signature": "bytes: u8[]",
+      "visibility": "private",
+      "line": 219,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.bytes"
+    },
+    {
+      "id": "651934a94c91e2d8",
+      "module": "builders",
+      "kind": "field",
+      "name": "position",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::position",
+      "signature": "position: usize",
+      "visibility": "private",
+      "line": 221,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.position"
+    },
+    {
+      "id": "7d445ee8cae72da2",
+      "module": "builders",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::OnConstruct",
+      "signature": "fn OnConstruct(value: u8[])",
+      "visibility": "public",
+      "line": 223,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u8[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u8[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(value: u8[]) {\n                self.bytes = value;\n                self.position = 0usize;\n            \n}",
+      "usage": "std::builders::ByteReader(value)"
+    },
+    {
+      "id": "af86c0382755ddef",
+      "module": "builders",
+      "kind": "method",
+      "name": "Position",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::Position",
+      "signature": "fn Position() -> usize",
+      "visibility": "public",
+      "line": 229,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the current reader/writer cursor.",
+        "tr": "Mevcut reader/writer konumunu bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Position() -> usize {\n                return self.position;\n            \n}",
+      "usage": "receiver.Position()"
+    },
+    {
+      "id": "5b332b5f290dd613",
+      "module": "builders",
+      "kind": "method",
+      "name": "Remaining",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::Remaining",
+      "signature": "fn Remaining() -> usize",
+      "visibility": "public",
+      "line": 234,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the available contents after the current cursor.",
+        "tr": "Mevcut cursor sonrasındaki kullanılabilir içeriği bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Remaining() -> usize {\n                return self.bytes.Count() - self.position;\n            \n}",
+      "usage": "receiver.Remaining()"
+    },
+    {
+      "id": "44a33dc78da01ef7",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadU8",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadU8",
+      "signature": "fn ReadU8() -> std::Result<u8>",
+      "visibility": "public",
+      "line": 239,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read an unsigned 8-bit value using single-byte representation.",
+        "tr": "İşaretsiz 8 bit değeri single-byte gösterimle okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<u8>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadU8() -> std::Result<u8> {\n                if (self.position >= self.bytes.Count()) return EndOfInput<u8>();\n                let value = self.bytes[self.position];\n                self.position += 1usize;\n                return std::Ok(value);\n            \n}",
+      "usage": "receiver.ReadU8()"
+    },
+    {
+      "id": "8a46e78b251c2269",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadU16LE",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadU16LE",
+      "signature": "fn ReadU16LE() -> std::Result<u16>",
+      "visibility": "public",
+      "line": 247,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read an unsigned 16-bit value using little-endian representation.",
+        "tr": "İşaretsiz 16 bit değeri little-endian gösterimle okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<u16>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadU16LE() -> std::Result<u16> {\n                if (self.Remaining() < 2usize) return EndOfInput<u16>();\n                let first = self.bytes[self.position] fit u16;\n                let second = self.bytes[self.position + 1usize] fit u16;\n                self.position += 2usize;\n                return std::Ok<u16>((first | (second << 8u16)) fit u16);\n            \n}",
+      "usage": "receiver.ReadU16LE()"
+    },
+    {
+      "id": "9bd2c733bcadc3c4",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadU32LE",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadU32LE",
+      "signature": "fn ReadU32LE() -> std::Result<u32>",
+      "visibility": "public",
+      "line": 256,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read an unsigned 32-bit value using little-endian representation.",
+        "tr": "İşaretsiz 32 bit değeri little-endian gösterimle okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<u32>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadU32LE() -> std::Result<u32> {\n                if (self.Remaining() < 4usize) return EndOfInput<u32>();\n                mut value = 0u32;\n                mut index = 0usize;\n                while (index < 4usize)\n                {\n                    value |= (self.bytes[self.position + index] fit u32) << ((index fit u32) * 8u32);\n                    index += 1usize;\n                }\n\n                self.position += 4usize;\n                return std::Ok(value);\n            \n}",
+      "usage": "receiver.ReadU32LE()"
+    },
+    {
+      "id": "4219364d2b07350a",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadU64LE",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadU64LE",
+      "signature": "fn ReadU64LE() -> std::Result<u64>",
+      "visibility": "public",
+      "line": 271,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read an unsigned 64-bit value using little-endian representation.",
+        "tr": "İşaretsiz 64 bit değeri little-endian gösterimle okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<u64>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadU64LE() -> std::Result<u64> {\n                if (self.Remaining() < 8usize) return EndOfInput<u64>();\n                mut value = 0u64;\n                mut index = 0usize;\n                while (index < 8usize)\n                {\n                    value |= (self.bytes[self.position + index] fit u64) << ((index fit u64) * 8u64);\n                    index += 1usize;\n                }\n\n                self.position += 8usize;\n                return std::Ok(value);\n            \n}",
+      "usage": "receiver.ReadU64LE()"
+    },
+    {
+      "id": "1b438e35371e8824",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadU16BE",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadU16BE",
+      "signature": "fn ReadU16BE() -> std::Result<u16>",
+      "visibility": "public",
+      "line": 286,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read an unsigned 16-bit value using big-endian representation.",
+        "tr": "İşaretsiz 16 bit değeri big-endian gösterimle okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<u16>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadU16BE() -> std::Result<u16> {\n                if (self.Remaining() < 2usize) return EndOfInput<u16>();\n                let value = ((self.bytes[self.position] fit u16) << 8u16) |\n                    (self.bytes[self.position + 1usize] fit u16);\n                self.position += 2usize;\n                return std::Ok(value);\n            \n}",
+      "usage": "receiver.ReadU16BE()"
+    },
+    {
+      "id": "ba5d993fabe2056d",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadU32BE",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadU32BE",
+      "signature": "fn ReadU32BE() -> std::Result<u32>",
+      "visibility": "public",
+      "line": 295,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read an unsigned 32-bit value using big-endian representation.",
+        "tr": "İşaretsiz 32 bit değeri big-endian gösterimle okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<u32>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadU32BE() -> std::Result<u32> {\n                if (self.Remaining() < 4usize) return EndOfInput<u32>();\n                mut value = 0u32;\n                mut index = 0usize;\n                while (index < 4usize)\n                {\n                    value = (value << 8u32) | (self.bytes[self.position + index] fit u32);\n                    index += 1usize;\n                }\n\n                self.position += 4usize;\n                return std::Ok(value);\n            \n}",
+      "usage": "receiver.ReadU32BE()"
+    },
+    {
+      "id": "b4dbca6d83408f06",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadVarUInt",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadVarUInt",
+      "signature": "fn ReadVarUInt() -> std::Result<u64>",
+      "visibility": "public",
+      "line": 310,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Decode a variable-length unsigned integer and validate input bounds.",
+        "tr": "Değişken uzunluklu işaretsiz tamsayı çözer ve girdi sınırlarını doğrular."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<u64>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadVarUInt() -> std::Result<u64> {\n                mut value = 0u64;\n                mut shift = 0u64;\n                mut cursor = self.position;\n                while (cursor < self.bytes.Count() and shift <= 63u64)\n                {\n                    let byte = self.bytes[cursor];\n                    if (shift == 63u64 and (byte & 0xfeu8) != 0u8)\n                    {\n                        return std::Err<u64>(ReadFailure(ReadErrorCode::invalidVarUInt, \"VarUInt exceeds 64 bits.\"));\n                    }\n\n                    value |= ((byte & 0x7fu8) fit u64) << shift;\n                    cursor += 1usize;\n                    if ((byte & 0x80u8) == 0u8)\n                    {\n                        self.position = cursor;\n                        return std::Ok(value);\n                    }\n\n                    shift += 7u64;\n                }\n\n                return EndOfInput<u64>();\n            \n}",
+      "usage": "receiver.ReadVarUInt()"
+    },
+    {
+      "id": "b3dbf1ca326d6dd1",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadBytes",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadBytes",
+      "signature": "fn ReadBytes(count: usize) -> std::Result<u8[]>",
+      "visibility": "public",
+      "line": 337,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read a declared byte count using the source's EOF/error contract.",
+        "tr": "Kaynağın EOF/hata sözleşmesiyle belirtilen byte sayısını okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<u8[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadBytes(count: usize) -> std::Result<u8[]> {\n                if (count > self.Remaining()) return EndOfInput<u8[]>();\n                let value = self.bytes.Slice(self.position, count);\n                self.position += count;\n                return std::Ok(value);\n            \n}",
+      "usage": "receiver.ReadBytes(count)"
+    },
+    {
+      "id": "f842931a1048b18c",
+      "module": "builders",
+      "kind": "method",
+      "name": "ReadString",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::ReadString",
+      "signature": "fn ReadString() -> std::Result<string>",
+      "visibility": "public",
+      "line": 345,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read the string using the declared length/encoding format.",
+        "tr": "Bildirilen uzunluk/kodlama biçimiyle string okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReadString() -> std::Result<string> {\n                let original = self.position;\n                let length = self.ReadVarUInt();\n                if (length.IsError())\n                {\n                    return std::Err<string>(length.ErrorValue());\n                }\n\n                if (length.Value() > (self.Remaining() fit u64))\n                {\n                    self.position = original;\n                    return std::Err<string>(ReadFailure(\n                        ReadErrorCode::unexpectedEnd, \"String length exceeds the remaining input.\"));\n                }\n\n                let count = length.Value() fit usize;\n                let value = ReadBytesNative(ref self.bytes, self.position, count);\n                if (not unicode::IsValidUtf8(value))\n                {\n                    self.position = original;\n                    return std::Err<string>(ReadFailure(ReadErrorCode::invalidUtf8, \"String contains invalid UTF-8.\"));\n                }\n\n                self.position += count;\n                return std::Ok(value);\n            \n}",
+      "usage": "receiver.ReadString()"
+    },
+    {
+      "id": "602d31755796dccf",
+      "module": "builders",
+      "kind": "method",
+      "name": "Reset",
+      "owner": "std::builders::ByteReader",
+      "qualified": "std::builders::ByteReader::Reset",
+      "signature": "fn Reset()",
+      "visibility": "public",
+      "line": 373,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Restore the owner's declared initial state/cursor.",
+        "tr": "Sahibin belirtilen başlangıç durumunu/cursor'ını kurar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reset() {\n                self.position = 0usize;\n            \n}",
+      "usage": "receiver.Reset()"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/builders.wio",
+      "code": "use std::builders as builders;\n\nfn Entry() -> i32 {\n    let output = builders::StringBuilder();\n    output.Append(\"Hello\");\n    output.Append(\", Wio\");\n    return output.ToString() == \"Hello, Wio\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

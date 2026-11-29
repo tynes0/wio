@@ -1,0 +1,38 @@
+name: bilingual reference
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'docs/en/**'
+      - 'docs/tr/**'
+      - 'docs/reference/**'
+      - 'tools/docs/**'
+      - 'tests/tools/test_std_reference.py'
+      - 'std/**'
+      - '.github/workflows/reference.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source-aligned API inventory and reviewed contracts
+        run: python -m unittest discover -s tests/tools -p test_std_reference.py -v
+      - name: Check paired chapters, links and retirement targets
+        run: python tools/docs/check_reference.py
+      - name: Regenerate functional reference data
+        run: |
+          python tools/docs/build_builtin_reference.py
+          python tools/docs/build_std_reference.py
+          git diff --exit-code -- docs/en/builtins.md docs/tr/builtins.md docs/reference/std

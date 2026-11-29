@@ -1,0 +1,8 @@
+use std::random as random;
+
+fn Entry() -> i32 {
+    let left = random::Mt19937(123u64);
+    let right = random::Mt19937(123u64);
+    // A seeded PRNG is reproducible, not a secret-token generator.
+    return left.NextU32() == right.NextU32() ? 0 : 1;
+}

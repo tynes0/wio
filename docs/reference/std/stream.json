@@ -1,0 +1,785 @@
+{
+  "name": "stream",
+  "baseline": "0.20.8",
+  "sourcePath": "std/stream.wio",
+  "sourceSha256": "919e55d08dbf45b7c3094580441fa806decdbf66d6549824e6d57cd32ac42144",
+  "overview": {
+    "en": "In-memory string reader/writer operations with explicit cursor and end-of-input state.",
+    "tr": "Açık cursor ve girdi-sonu durumuyla bellek içi string reader/writer işlemleri."
+  },
+  "notes": {
+    "en": "This module is not a native OS stream abstraction or proof of C++ iostream use. Read advances its string cursor; ToString materializes/returns its declared textual value. Binary workloads belong to byte I/O/buffers.",
+    "tr": "Bu modül native OS stream soyutlaması veya C++ iostream kullanımı kanıtı değildir. Read string cursor'ını ilerletir; ToString bildirilen metin değerini verir. Binary iş byte G/Ç/buffer'a aittir."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "4bb0e6fa9210a6b9",
+      "module": "stream",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "16f6369cf0cae8bb",
+      "module": "stream",
+      "kind": "realm",
+      "name": "stream",
+      "owner": "std",
+      "qualified": "std::stream",
+      "signature": "realm stream",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::stream"
+    },
+    {
+      "id": "ffa4a17a84f81f5c",
+      "module": "stream",
+      "kind": "object",
+      "name": "StringWriter",
+      "owner": "std::stream",
+      "qualified": "std::stream::StringWriter",
+      "signature": "object StringWriter",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::stream::StringWriter"
+    },
+    {
+      "id": "a4869136d5c0b69a",
+      "module": "stream",
+      "kind": "field",
+      "name": "buffer",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::buffer",
+      "signature": "buffer: string",
+      "visibility": "private",
+      "line": 6,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.buffer"
+    },
+    {
+      "id": "d49b918da4fc64f6",
+      "module": "stream",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::OnConstruct",
+      "signature": "OnConstruct()",
+      "visibility": "private",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct() {\n self.buffer = \"\"; \n}",
+      "usage": "std::stream::StringWriter()"
+    },
+    {
+      "id": "4c011d5675d105ea",
+      "module": "stream",
+      "kind": "method",
+      "name": "Write",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::Write",
+      "signature": "fn Write(value: string)",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Write(value: string) {\n self.buffer += value; \n}",
+      "usage": "receiver.Write(value)"
+    },
+    {
+      "id": "7364c154f5296609",
+      "module": "stream",
+      "kind": "method",
+      "name": "WriteLine",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::WriteLine",
+      "signature": "fn WriteLine(value: string)",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write a value followed by the configured line ending.",
+        "tr": "Değeri ayarlı satır sonuyla yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteLine(value: string) {\n self.buffer += value + \"\\n\"; \n}",
+      "usage": "receiver.WriteLine(value)"
+    },
+    {
+      "id": "6ac1ce073afb6465",
+      "module": "stream",
+      "kind": "method",
+      "name": "WriteLine",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::WriteLine",
+      "signature": "fn WriteLine()",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write a value followed by the configured line ending.",
+        "tr": "Değeri ayarlı satır sonuyla yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteLine() {\n self.buffer += \"\\n\"; \n}",
+      "usage": "receiver.WriteLine()"
+    },
+    {
+      "id": "ce73dc79d252d181",
+      "module": "stream",
+      "kind": "method",
+      "name": "Clear",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::Clear",
+      "signature": "fn Clear()",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Clear() {\n self.buffer = \"\"; \n}",
+      "usage": "receiver.Clear()"
+    },
+    {
+      "id": "0127518af921ba72",
+      "module": "stream",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n return self.buffer.Count(); \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "e1a797af6880bfe4",
+      "module": "stream",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n return self.buffer.Empty(); \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "9053a2a010250efa",
+      "module": "stream",
+      "kind": "method",
+      "name": "ToString",
+      "owner": "std::stream::StringWriter",
+      "qualified": "std::stream::StringWriter::ToString",
+      "signature": "fn ToString() -> string",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared textual representation.",
+        "tr": "Bildirilen metinsel gösterimi üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToString() -> string {\n return self.buffer; \n}",
+      "usage": "receiver.ToString()"
+    },
+    {
+      "id": "63eb96965f395c20",
+      "module": "stream",
+      "kind": "object",
+      "name": "StringReader",
+      "owner": "std::stream",
+      "qualified": "std::stream::StringReader",
+      "signature": "object StringReader",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::stream::StringReader"
+    },
+    {
+      "id": "b2f04f2e775c5507",
+      "module": "stream",
+      "kind": "field",
+      "name": "source",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::source",
+      "signature": "source: string",
+      "visibility": "private",
+      "line": 20,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.source"
+    },
+    {
+      "id": "e7749331be825d93",
+      "module": "stream",
+      "kind": "field",
+      "name": "position",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::position",
+      "signature": "position: usize",
+      "visibility": "private",
+      "line": 21,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.position"
+    },
+    {
+      "id": "5ea5772ddd5f99e0",
+      "module": "stream",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::OnConstruct",
+      "signature": "OnConstruct(source: string)",
+      "visibility": "private",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(source: string) {\n                self.source = source;\n                self.position = 0usize;\n            \n}",
+      "usage": "std::stream::StringReader(source)"
+    },
+    {
+      "id": "6181e49bcd9ce3ea",
+      "module": "stream",
+      "kind": "method",
+      "name": "Position",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::Position",
+      "signature": "fn Position() -> usize",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the current reader/writer cursor.",
+        "tr": "Mevcut reader/writer konumunu bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Position() -> usize {\n return self.position; \n}",
+      "usage": "receiver.Position()"
+    },
+    {
+      "id": "afc5b2dcc4c78872",
+      "module": "stream",
+      "kind": "method",
+      "name": "End",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::End",
+      "signature": "fn End() -> bool",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the owner's end position/state as its return type specifies.",
+        "tr": "Dönüş türüne göre sahibin bitiş konumunu/durumunu bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn End() -> bool {\n return self.position >= self.source.Count(); \n}",
+      "usage": "receiver.End()"
+    },
+    {
+      "id": "93dc8fe598869fe1",
+      "module": "stream",
+      "kind": "method",
+      "name": "Remaining",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::Remaining",
+      "signature": "fn Remaining() -> usize",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the available contents after the current cursor.",
+        "tr": "Mevcut cursor sonrasındaki kullanılabilir içeriği bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Remaining() -> usize {\n                if (self.End()) { return 0usize; }\n                return self.source.Count() - self.position;\n            \n}",
+      "usage": "receiver.Remaining()"
+    },
+    {
+      "id": "a1a6bfb5695317af",
+      "module": "stream",
+      "kind": "method",
+      "name": "ReadChar",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::ReadChar",
+      "signature": "fn ReadChar() -> std::Option<char>",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read the next byte character under the EOF contract.",
+        "tr": "EOF sözleşmesiyle sonraki byte karakterini okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<char>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn ReadChar() -> std::Option<char> {\n                if (self.End()) { return std::None<char>(); }\n                let value = self.source[self.position];\n                self.position += 1usize;\n                return std::Some<char>(value);\n            \n}",
+      "usage": "receiver.ReadChar()"
+    },
+    {
+      "id": "47bcda72e260f925",
+      "module": "stream",
+      "kind": "method",
+      "name": "Read",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::Read",
+      "signature": "fn Read(count: usize) -> string",
+      "visibility": "public",
+      "line": 42,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read the declared unit/count from the source.",
+        "tr": "Kaynaktan bildirilen birim/sayıyı okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Read(count: usize) -> string {\n                if (self.End()) { return \"\"; }\n                let available = self.source.Count() - self.position;\n                let actual = match (count < available) {\n                    true: count;\n                    assumed: available;\n                };\n                let value = self.source.Slice(self.position, actual);\n                self.position += actual;\n                return value;\n            \n}",
+      "usage": "receiver.Read(count)"
+    },
+    {
+      "id": "57e415a81b02347f",
+      "module": "stream",
+      "kind": "method",
+      "name": "ReadLine",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::ReadLine",
+      "signature": "fn ReadLine() -> std::Option<string>",
+      "visibility": "public",
+      "line": 54,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read through the line boundary under the declared EOF policy.",
+        "tr": "Bildirilen EOF politikasıyla satır sınırına kadar okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn ReadLine() -> std::Option<string> {\n                if (self.End()) { return std::None<string>(); }\n                let start = self.position;\n                while (self.position < self.source.Count() and self.source[self.position] != '\\n') {\n                    self.position += 1usize;\n                }\n                let value = self.source.Slice(start, self.position - start);\n                if (self.position < self.source.Count()) { self.position += 1usize; }\n                if (value.EndsWith(\"\\r\")) { return std::Some<string>(value.Take(value.Count() - 1usize)); }\n                return std::Some<string>(value);\n            \n}",
+      "usage": "receiver.ReadLine()"
+    },
+    {
+      "id": "26952c8fa70e2134",
+      "module": "stream",
+      "kind": "method",
+      "name": "Reset",
+      "owner": "std::stream::StringReader",
+      "qualified": "std::stream::StringReader::Reset",
+      "signature": "fn Reset()",
+      "visibility": "public",
+      "line": 66,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Restore the owner's declared initial state/cursor.",
+        "tr": "Sahibin belirtilen başlangıç durumunu/cursor'ını kurar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reset() {\n self.position = 0usize; \n}",
+      "usage": "receiver.Reset()"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/stream.wio",
+      "code": "use std::stream as stream;\n\nfn Entry() -> i32 {\n    let reader = stream::StringReader(\"first\\nsecond\");\n    let line = reader.ReadLine();\n    return line.IsSome() and line.Value() == \"first\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

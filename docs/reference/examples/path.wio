@@ -1,0 +1,6 @@
+use std::path as path;
+
+fn Entry() -> i32 {
+    let image = path::Join("assets", "image.png");
+    return path::FileName(image) == "image.png" ? 0 : 1;
+}

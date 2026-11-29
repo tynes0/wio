@@ -1,0 +1,10 @@
+use std::convert as convert;
+
+fn Entry() -> i32 {
+    let parsed = convert::ParseI32("42");
+    if (parsed.IsError()) {
+        return 1;
+    }
+
+    return parsed.Value() == 42 ? 0 : 1;
+}

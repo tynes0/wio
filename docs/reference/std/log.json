@@ -1,0 +1,1659 @@
+{
+  "name": "log",
+  "baseline": "0.20.8",
+  "sourcePath": "std/log.wio",
+  "sourceSha256": "cb3204ca90ea3a118e73d32f394aa332470cbe27973e797b7e22a67df853f614",
+  "overview": {
+    "en": "Structured log fields, levels, filtering, formatting and console/result-based emission.",
+    "tr": "Yapısal log alanı, seviye, filtre, biçimlendirme ve konsol/Result tabanlı yazma."
+  },
+  "notes": {
+    "en": "Logging can fail when its output fails; use WriteResult when the caller needs that error. Do not use timestamps/log prefixes for normal CLI help text merely because a logger exists.",
+    "tr": "Çıktı hatasında log da başarısız olabilir; hata gerekliyse WriteResult kullanın. Logger var diye normal CLI yardımına timestamp/log prefix eklemeyin."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "f2f8eefc9e5beb73",
+      "module": "log",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "5da30dac7de17f84",
+      "module": "log",
+      "kind": "realm",
+      "name": "log",
+      "owner": "std",
+      "qualified": "std::log",
+      "signature": "realm log",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log"
+    },
+    {
+      "id": "73aa6d1545e3ce70",
+      "module": "log",
+      "kind": "component",
+      "name": "Field",
+      "owner": "std::log",
+      "qualified": "std::log::Field",
+      "signature": "component Field",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Field"
+    },
+    {
+      "id": "cce4396519c25824",
+      "module": "log",
+      "kind": "field",
+      "name": "name",
+      "owner": "std::log::Field",
+      "qualified": "std::log::Field::name",
+      "signature": "name: string",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "9e3cf300f8de9afd",
+      "module": "log",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::log::Field",
+      "qualified": "std::log::Field::value",
+      "signature": "value: string",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "419ecc9075f3c288",
+      "module": "log",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::log::Field",
+      "qualified": "std::log::Field::OnConstruct",
+      "signature": "OnConstruct(name: string, value: string)",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(name: string, value: string) {\n                self.name = name;\n                self.value = value;\n            \n}",
+      "usage": "std::log::Field(name, value)"
+    },
+    {
+      "id": "db656c3e2634715e",
+      "module": "log",
+      "kind": "function",
+      "name": "TextField",
+      "owner": "std::log",
+      "qualified": "std::log::TextField",
+      "signature": "fn TextField(name: string, value: string) -> Field",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a structured text-valued log field.",
+        "tr": "Yapısal metin log alanı oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Field",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Field directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Field döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TextField(name: string, value: string) -> Field {\n return Field(name, json::String(value)); \n}",
+      "usage": "std::log::TextField(name, value)"
+    },
+    {
+      "id": "951db09316f8578d",
+      "module": "log",
+      "kind": "function",
+      "name": "NumberField",
+      "owner": "std::log",
+      "qualified": "std::log::NumberField",
+      "signature": "fn NumberField(name: string, value: i64) -> Field",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a structured numeric log field.",
+        "tr": "Yapısal sayısal log alanı oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Field",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Field directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Field döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NumberField(name: string, value: i64) -> Field {\n return Field(name, json::Number(value)); \n}",
+      "usage": "std::log::NumberField(name, value)"
+    },
+    {
+      "id": "c64df205e8935e8c",
+      "module": "log",
+      "kind": "function",
+      "name": "BoolField",
+      "owner": "std::log",
+      "qualified": "std::log::BoolField",
+      "signature": "fn BoolField(name: string, value: bool) -> Field",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a structured boolean log field.",
+        "tr": "Yapısal boolean log alanı oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Field",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Field directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Field döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BoolField(name: string, value: bool) -> Field {\n return Field(name, json::Bool(value)); \n}",
+      "usage": "std::log::BoolField(name, value)"
+    },
+    {
+      "id": "405287218ba15147",
+      "module": "log",
+      "kind": "enum",
+      "name": "Level",
+      "owner": "std::log",
+      "qualified": "std::log::Level",
+      "signature": "enum Level",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Type(i32)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level"
+    },
+    {
+      "id": "e04f7a76714ddc4b",
+      "module": "log",
+      "kind": "enum_case",
+      "name": "trace",
+      "owner": "std::log::Level",
+      "qualified": "std::log::Level::trace",
+      "signature": "trace = 0",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level::trace"
+    },
+    {
+      "id": "50b87813915c2a9e",
+      "module": "log",
+      "kind": "enum_case",
+      "name": "debug",
+      "owner": "std::log::Level",
+      "qualified": "std::log::Level::debug",
+      "signature": "debug = 1",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level::debug"
+    },
+    {
+      "id": "7774754ff83fa497",
+      "module": "log",
+      "kind": "enum_case",
+      "name": "info",
+      "owner": "std::log::Level",
+      "qualified": "std::log::Level::info",
+      "signature": "info = 2",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level::info"
+    },
+    {
+      "id": "43f66f190b92278f",
+      "module": "log",
+      "kind": "enum_case",
+      "name": "warning",
+      "owner": "std::log::Level",
+      "qualified": "std::log::Level::warning",
+      "signature": "warning = 3",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level::warning"
+    },
+    {
+      "id": "6c23bd6890685218",
+      "module": "log",
+      "kind": "enum_case",
+      "name": "error",
+      "owner": "std::log::Level",
+      "qualified": "std::log::Level::error",
+      "signature": "error = 4",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level::error"
+    },
+    {
+      "id": "9bce56377276ca9b",
+      "module": "log",
+      "kind": "enum_case",
+      "name": "critical",
+      "owner": "std::log::Level",
+      "qualified": "std::log::Level::critical",
+      "signature": "critical = 5",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level::critical"
+    },
+    {
+      "id": "cdf779fb0d9fb4a8",
+      "module": "log",
+      "kind": "enum_case",
+      "name": "off",
+      "owner": "std::log::Level",
+      "qualified": "std::log::Level::off",
+      "signature": "off = 6",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Level::off"
+    },
+    {
+      "id": "760c2da48051f19c",
+      "module": "log",
+      "kind": "function",
+      "name": "LevelName",
+      "owner": "std::log",
+      "qualified": "std::log::LevelName",
+      "signature": "fn LevelName(level: Level) -> string",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Return the readable log-level name.",
+        "tr": "Okunabilir log seviye adını döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LevelName(level: Level) -> string {\n            return match (level) {\n                Level::trace: \"TRACE\";\n                Level::debug: \"DEBUG\";\n                Level::info: \"INFO\";\n                Level::warning: \"WARN\";\n                Level::error: \"ERROR\";\n                Level::critical: \"CRITICAL\";\n                assumed: \"OFF\";\n            };\n        \n}",
+      "usage": "std::log::LevelName(level)"
+    },
+    {
+      "id": "bd65af5603556ade",
+      "module": "log",
+      "kind": "function",
+      "name": "LevelRank",
+      "owner": "std::log",
+      "qualified": "std::log::LevelRank",
+      "signature": "fn LevelRank(level: Level) -> i32",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [],
+      "description": {
+        "en": "Return the log-level filtering rank.",
+        "tr": "Log seviye filtre sırasını döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LevelRank(level: Level) -> i32 {\n            return match (level) {\n                Level::trace: 0;\n                Level::debug: 1;\n                Level::info: 2;\n                Level::warning: 3;\n                Level::error: 4;\n                Level::critical: 5;\n                assumed: 6;\n            };\n        \n}",
+      "usage": "std::log::LevelRank(level)"
+    },
+    {
+      "id": "e03f4b4350d0b042",
+      "module": "log",
+      "kind": "object",
+      "name": "Logger",
+      "owner": "std::log",
+      "qualified": "std::log::Logger",
+      "signature": "object Logger",
+      "visibility": "public",
+      "line": 56,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::log::Logger"
+    },
+    {
+      "id": "6d948055f2a79687",
+      "module": "log",
+      "kind": "field",
+      "name": "name",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::name",
+      "signature": "name: string",
+      "visibility": "private",
+      "line": 57,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "54d4849fcea21fc0",
+      "module": "log",
+      "kind": "field",
+      "name": "minimum",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::minimum",
+      "signature": "minimum: Level",
+      "visibility": "private",
+      "line": 58,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.minimum"
+    },
+    {
+      "id": "304470d707ffabcb",
+      "module": "log",
+      "kind": "field",
+      "name": "structured",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::structured",
+      "signature": "structured: bool",
+      "visibility": "private",
+      "line": 59,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.structured"
+    },
+    {
+      "id": "51485db09efff217",
+      "module": "log",
+      "kind": "field",
+      "name": "filePath",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::filePath",
+      "signature": "filePath: string",
+      "visibility": "private",
+      "line": 60,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.filePath"
+    },
+    {
+      "id": "760aefa950158eca",
+      "module": "log",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::OnConstruct",
+      "signature": "OnConstruct(name: string, minimum: Level, structured: bool)",
+      "visibility": "private",
+      "line": 62,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minimum",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minimum input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde minimum girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "structured",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The structured input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde structured girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(name: string, minimum: Level, structured: bool) {\n                self.name = name;\n                self.minimum = minimum;\n                self.structured = structured;\n                self.filePath = \"\";\n            \n}",
+      "usage": "std::log::Logger(name, minimum, structured)"
+    },
+    {
+      "id": "eccd4691fff8e428",
+      "module": "log",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::OnConstruct",
+      "signature": "OnConstruct(name: string, minimum: Level, structured: bool, filePath: string)",
+      "visibility": "private",
+      "line": 69,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minimum",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minimum input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde minimum girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "structured",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The structured input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde structured girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(name: string, minimum: Level, structured: bool, filePath: string) {\n                self.name = name;\n                self.minimum = minimum;\n                self.structured = structured;\n                self.filePath = filePath;\n            \n}",
+      "usage": "std::log::Logger(name, minimum, structured, filePath)"
+    },
+    {
+      "id": "ca97c708b9e5e623",
+      "module": "log",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::OnConstruct",
+      "signature": "OnConstruct(name: string)",
+      "visibility": "private",
+      "line": 76,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(name: string) {\n                self.name = name;\n                self.minimum = Level::info;\n                self.structured = false;\n                self.filePath = \"\";\n            \n}",
+      "usage": "std::log::Logger(name)"
+    },
+    {
+      "id": "6e9f7c39cbc1a047",
+      "module": "log",
+      "kind": "method",
+      "name": "Enabled",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Enabled",
+      "signature": "fn Enabled(level: Level) -> bool",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the logger permits the supplied level.",
+        "tr": "Logger'ın verilen seviyeye izin vermesini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Enabled(level: Level) -> bool {\n                return LevelRank(level) >= LevelRank(self.minimum) and self.minimum != Level::off;\n            \n}",
+      "usage": "receiver.Enabled(level)"
+    },
+    {
+      "id": "df99f4ca009e81bd",
+      "module": "log",
+      "kind": "method",
+      "name": "Format",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Format",
+      "signature": "fn Format(level: Level, message: string) -> string",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Format the declared values/template into the returned representation.",
+        "tr": "Değer/şablonu dönen gösterime biçimlendirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Format(level: Level, message: string) -> string {\n                return self.Format(level, message, []);\n            \n}",
+      "usage": "receiver.Format(level, message)"
+    },
+    {
+      "id": "7361c8be304429ed",
+      "module": "log",
+      "kind": "method",
+      "name": "Format",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Format",
+      "signature": "fn Format(level: Level, message: string, values: Field[]) -> string",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Format the declared values/template into the returned representation.",
+        "tr": "Değer/şablonu dönen gösterime biçimlendirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "values",
+          "type": "Field[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Field[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Field[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Format(level: Level, message: string, values: Field[]) -> string {\n                if (self.structured) {\n                    mut fields: string[] = [\n                        json::Field(\"timestamp\", std::ToString<i64>(time::UnixMilliseconds())),\n                        json::Field(\"level\", json::String(LevelName(level))),\n                        json::Field(\"logger\", json::String(self.name)),\n                        json::Field(\"message\", json::String(message))\n                    ];\n                    for (field in values) {\n                        fields.Push(json::Field(field.name, field.value));\n                    }\n                    return json::Object(fields);\n                }\n                mut output = $\"[${LevelName(level)}] [${self.name}] ${message}\";\n                for (field in values) { output += $\" ${field.name}=${field.value}\"; }\n                return output;\n            \n}",
+      "usage": "receiver.Format(level, message, values)"
+    },
+    {
+      "id": "081d329f3f748679",
+      "module": "log",
+      "kind": "method",
+      "name": "WriteResult",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::WriteResult",
+      "signature": "fn WriteResult(level: Level, message: string, values: Field[]) -> std::UnitResult",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "values",
+          "type": "Field[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Field[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Field[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn WriteResult(level: Level, message: string, values: Field[]) -> std::UnitResult {\n                if (not self.Enabled(level)) { return std::OkUnit(); }\n                let formatted = self.Format(level, message, values);\n                if (not self.filePath.Empty()) {\n                    return fs::AppendText(self.filePath, formatted + \"\\n\");\n                }\n                if (LevelRank(level) >= LevelRank(Level::error)) {\n                    console::WriteErrorLine(formatted);\n                } else {\n                    console::Print(formatted);\n                }\n                return std::OkUnit();\n            \n}",
+      "usage": "receiver.WriteResult(level, message, values)"
+    },
+    {
+      "id": "76597ceafb05c736",
+      "module": "log",
+      "kind": "method",
+      "name": "WriteResult",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::WriteResult",
+      "signature": "fn WriteResult(level: Level, message: string) -> std::UnitResult",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn WriteResult(level: Level, message: string) -> std::UnitResult {\n                return self.WriteResult(level, message, []);\n            \n}",
+      "usage": "receiver.WriteResult(level, message)"
+    },
+    {
+      "id": "ecf27c8eeddaafb5",
+      "module": "log",
+      "kind": "method",
+      "name": "Write",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Write",
+      "signature": "fn Write(level: Level, message: string)",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Write(level: Level, message: string) {\n                self.WriteResult(level, message);\n            \n}",
+      "usage": "receiver.Write(level, message)"
+    },
+    {
+      "id": "eef65025de923d7e",
+      "module": "log",
+      "kind": "method",
+      "name": "Write",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Write",
+      "signature": "fn Write(level: Level, message: string, values: Field[])",
+      "visibility": "public",
+      "line": 131,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "Level",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The level input, with the exact declared Level type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Level türünde level girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "values",
+          "type": "Field[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Field[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Field[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Write(level: Level, message: string, values: Field[]) {\n                self.WriteResult(level, message, values);\n            \n}",
+      "usage": "receiver.Write(level, message, values)"
+    },
+    {
+      "id": "cfb48740090c649f",
+      "module": "log",
+      "kind": "method",
+      "name": "Trace",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Trace",
+      "signature": "fn Trace(message: string)",
+      "visibility": "public",
+      "line": 135,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Emit a trace-level log record.",
+        "tr": "Trace seviyesinde log kaydı yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Trace(message: string) {\n self.Write(Level::trace, message); \n}",
+      "usage": "receiver.Trace(message)"
+    },
+    {
+      "id": "d8bf93f9650f5cec",
+      "module": "log",
+      "kind": "method",
+      "name": "Debug",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Debug",
+      "signature": "fn Debug(message: string)",
+      "visibility": "public",
+      "line": 136,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Emit a debug-level log record.",
+        "tr": "Debug seviyesinde log kaydı yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Debug(message: string) {\n self.Write(Level::debug, message); \n}",
+      "usage": "receiver.Debug(message)"
+    },
+    {
+      "id": "a545d535a4c63cc0",
+      "module": "log",
+      "kind": "method",
+      "name": "Info",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Info",
+      "signature": "fn Info(message: string)",
+      "visibility": "public",
+      "line": 137,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Emit an info-level log record.",
+        "tr": "Info seviyesinde log kaydı yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Info(message: string) {\n self.Write(Level::info, message); \n}",
+      "usage": "receiver.Info(message)"
+    },
+    {
+      "id": "34cff0cd62722a77",
+      "module": "log",
+      "kind": "method",
+      "name": "Warn",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Warn",
+      "signature": "fn Warn(message: string)",
+      "visibility": "public",
+      "line": 138,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Emit a warning-level log record.",
+        "tr": "Warning seviyesinde log kaydı yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Warn(message: string) {\n self.Write(Level::warning, message); \n}",
+      "usage": "receiver.Warn(message)"
+    },
+    {
+      "id": "3b07c55f712ac074",
+      "module": "log",
+      "kind": "method",
+      "name": "Error",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Error",
+      "signature": "fn Error(message: string)",
+      "visibility": "public",
+      "line": 139,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Emit an error-level log record.",
+        "tr": "Error seviyesinde log kaydı yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Error(message: string) {\n self.Write(Level::error, message); \n}",
+      "usage": "receiver.Error(message)"
+    },
+    {
+      "id": "7fc49f0adc132f26",
+      "module": "log",
+      "kind": "method",
+      "name": "Critical",
+      "owner": "std::log::Logger",
+      "qualified": "std::log::Logger::Critical",
+      "signature": "fn Critical(message: string)",
+      "visibility": "public",
+      "line": 140,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Emit a critical-level log record.",
+        "tr": "Critical seviyesinde log kaydı yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Critical(message: string) {\n self.Write(Level::critical, message); \n}",
+      "usage": "receiver.Critical(message)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/log.wio",
+      "code": "use std::log as log;\n\nfn Entry() -> i32 {\n    let logger = log::Logger(\"example\");\n    logger.Info(\"Application started\");\n    return 0;\n}\n"
+    }
+  ]
+}

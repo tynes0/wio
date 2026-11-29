@@ -1,0 +1,7 @@
+use std::event as events;
+
+fn Entry() -> i32 {
+    let event = events::Event("selection", 42);
+    event.Handle();
+    return event.handled and event.HasPayload() ? 0 : 1;
+}

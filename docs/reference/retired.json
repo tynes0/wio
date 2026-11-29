@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "baseline": "0.20.8",
+  "policy": "Public reference is topic-based and bilingual. Internal plans, engineering contracts and performance evidence are preserved. Historical release facts remain in immutable Git history; no pre-v1 snapshot is a competing current specification.",
+  "retired": [
+    {
+      "path": "docs/WIO_0_13_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_13_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_14_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_14_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_15_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_15_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_16_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_16_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_17_APPLICATION_MODEL.md",
+      "replacement": [
+        "docs/en/application.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_17_APPLICATION_MODEL.md"
+    },
+    {
+      "path": "docs/WIO_0_17_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_17_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_18_1_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_18_1_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_18_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_18_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_19_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_19_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_1_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_1_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_2_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_2_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_3_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_3_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_4_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_4_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_5_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_5_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_6_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_6_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_7_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_7_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_8_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_8_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_0_20_RELEASE_NOTES.md",
+      "replacement": [
+        "docs/en/changes.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_RELEASE_NOTES.md"
+    },
+    {
+      "path": "docs/WIO_ASYNC_MODEL.md",
+      "replacement": [
+        "docs/en/async.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_ASYNC_MODEL.md"
+    },
+    {
+      "path": "docs/WIO_BUILTIN_METHODS.md",
+      "replacement": [
+        "docs/en/builtins.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_BUILTIN_METHODS.md"
+    },
+    {
+      "path": "docs/WIO_CLI_REFERENCE.md",
+      "replacement": [
+        "docs/en/cli.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_CLI_REFERENCE.md"
+    },
+    {
+      "path": "docs/WIO_EXAMPLES.md",
+      "replacement": [
+        "docs/en/overview.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_EXAMPLES.md"
+    },
+    {
+      "path": "docs/WIO_FAQ.md",
+      "replacement": [
+        "docs/en/troubleshooting.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_FAQ.md"
+    },
+    {
+      "path": "docs/WIO_GETTING_STARTED.md",
+      "replacement": [
+        "docs/en/getting-started.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_GETTING_STARTED.md"
+    },
+    {
+      "path": "docs/WIO_INTEROP_GUIDE.md",
+      "replacement": [
+        "docs/en/native.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_INTEROP_GUIDE.md"
+    },
+    {
+      "path": "docs/WIO_LANGUAGE_DRAFT.md",
+      "replacement": [
+        "docs/en/syntax.md",
+        "docs/en/types.md",
+        "docs/en/variables.md",
+        "docs/en/operators.md",
+        "docs/en/control-flow.md",
+        "docs/en/functions.md",
+        "docs/en/generics.md",
+        "docs/en/references.md",
+        "docs/en/objects.md",
+        "docs/en/attributes.md",
+        "docs/en/modules.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_LANGUAGE_DRAFT.md"
+    },
+    {
+      "path": "docs/WIO_PROJECT_SYSTEM.md",
+      "replacement": [
+        "docs/en/projects.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_PROJECT_SYSTEM.md"
+    },
+    {
+      "path": "docs/WIO_SDK.md",
+      "replacement": [
+        "docs/en/sdk.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_SDK.md"
+    },
+    {
+      "path": "docs/WIO_STD.md",
+      "replacement": [
+        "docs/en/stdlib.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_STD.md"
+    },
+    {
+      "path": "docs/WIO_TROUBLESHOOTING.md",
+      "replacement": [
+        "docs/en/troubleshooting.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_TROUBLESHOOTING.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_10.md",
+      "replacement": [
+        "docs/en/generics.md",
+        "docs/en/native.md",
+        "docs/en/extensions.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_10.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_11.md",
+      "replacement": [
+        "docs/en/errors.md",
+        "docs/en/attributes.md",
+        "docs/en/operators.md",
+        "docs/en/control-flow.md",
+        "docs/en/functions.md",
+        "docs/en/async.md",
+        "docs/en/application.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_11.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_13.md",
+      "replacement": [
+        "docs/en/text.md",
+        "docs/en/variables.md",
+        "docs/en/generics.md",
+        "docs/en/containers.md",
+        "docs/en/attributes.md",
+        "docs/en/control-flow.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_13.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_15.md",
+      "replacement": [
+        "docs/en/attributes.md",
+        "docs/en/reflection.md",
+        "docs/en/sdk.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_15.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_16.md",
+      "replacement": [
+        "docs/en/references.md",
+        "docs/en/memory.md",
+        "docs/en/native.md",
+        "docs/en/async.md",
+        "docs/en/application.md",
+        "docs/en/sdk.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_16.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_17.md",
+      "replacement": [
+        "docs/en/application.md",
+        "docs/en/attributes.md",
+        "docs/en/sdk.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_17.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_8.md",
+      "replacement": [
+        "docs/en/types.md",
+        "docs/en/references.md",
+        "docs/en/memory.md",
+        "docs/en/errors.md",
+        "docs/en/native.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_8.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_0_9.md",
+      "replacement": [
+        "docs/en/generics.md",
+        "docs/en/reflection.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_9.md"
+    },
+    {
+      "path": "docs/spec/WIO_LANGUAGE_SPEC_V1_COHERENCE.md",
+      "replacement": [
+        "docs/en/status.md",
+        "docs/en/types.md",
+        "docs/en/generics.md",
+        "docs/en/text.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_V1_COHERENCE.md"
+    },
+    {
+      "path": "docs/spec/WIO_STD_SPEC_0_11.md",
+      "replacement": [
+        "docs/en/stdlib.md",
+        "docs/en/text.md",
+        "docs/en/concurrency.md"
+      ],
+      "history": "https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_STD_SPEC_0_11.md"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+// KI-023: native exits 0; current VM fails with WVM1161.
+use std::option;
+
+fn Entry() -> i32 {
+    let values: i32[] = [1, 2];
+    let first = values.Get(0usize);
+    return first.Value() == 1 ? 0 : 1;
+}

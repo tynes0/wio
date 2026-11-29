@@ -1,0 +1,1244 @@
+{
+  "name": "semver",
+  "baseline": "0.20.8",
+  "sourcePath": "std/semver.wio",
+  "sourceSha256": "2fc49f9ad6a4db6819514454c6e771730e513e9696d9875ef7ceda65916bab5b",
+  "overview": {
+    "en": "Packed u64 semantic-version components, comparison, parsing and detailed semantic-version text.",
+    "tr": "u64 içine paketlenen semantic version bileşenleri, karşılaştırma, parse ve ayrıntılı sürüm metni."
+  },
+  "notes": {
+    "en": "Packed Version and detailed SemanticVersion have different payloads. Preserve bounds on major/minor/patch packing and prerelease/build semantics when comparing detailed versions. Do not order versions as plain strings.",
+    "tr": "Paketlenmiş Version ve ayrıntılı SemanticVersion farklı payload taşır. Major/minor/patch paketleme sınırı ile prerelease/build kurallarını koruyun. Sürümleri düz string sırasıyla karşılaştırmayın."
+  },
+  "nativeHeaders": [
+    "std_utility.h"
+  ],
+  "entries": [
+    {
+      "id": "2bb9fb5c531fd2fc",
+      "module": "semver",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "04fefa0090efd10a",
+      "module": "semver",
+      "kind": "realm",
+      "name": "semver",
+      "owner": "std",
+      "qualified": "std::semver",
+      "signature": "realm semver",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::semver"
+    },
+    {
+      "id": "89fc0b7b6fc3e670",
+      "module": "semver",
+      "kind": "const",
+      "name": "PartMask",
+      "owner": "std::semver",
+      "qualified": "std::semver::PartMask",
+      "signature": "const PartMask: u64 = 2097151u64",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Constant declaration; its exact type/value expression is part of the source contract.",
+        "tr": "Sabit bildirim; tam tür/değer ifadesi kaynak sözleşmesidir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::semver::PartMask"
+    },
+    {
+      "id": "ff22ea7282efed93",
+      "module": "semver",
+      "kind": "component",
+      "name": "Version",
+      "owner": "std::semver",
+      "qualified": "std::semver::Version",
+      "signature": "component Version",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::semver::Version"
+    },
+    {
+      "id": "e6defccfc8bdbcb6",
+      "module": "semver",
+      "kind": "field",
+      "name": "packed",
+      "owner": "std::semver::Version",
+      "qualified": "std::semver::Version::packed",
+      "signature": "packed: u64",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.packed"
+    },
+    {
+      "id": "e9a0672ed254772c",
+      "module": "semver",
+      "kind": "method",
+      "name": "operator",
+      "owner": "std::semver::Version",
+      "qualified": "std::semver::Version::operator",
+      "signature": "fn operator==(right: Version) -> bool",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Apply the typed operator overload shown in this signature.",
+        "tr": "İmzada gösterilen tür denetimli operatör overload'ını uygular."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "right",
+          "type": "Version",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared Version type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Version türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn operator==(right: Version) -> bool {\n return self.packed == right.packed; \n}",
+      "usage": "// Use the operator shown in the signature with operands of its declared types."
+    },
+    {
+      "id": "8d56a8d8a96ed53d",
+      "module": "semver",
+      "kind": "method",
+      "name": "operator",
+      "owner": "std::semver::Version",
+      "qualified": "std::semver::Version::operator",
+      "signature": "fn operator!=(right: Version) -> bool",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Apply the typed operator overload shown in this signature.",
+        "tr": "İmzada gösterilen tür denetimli operatör overload'ını uygular."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "right",
+          "type": "Version",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared Version type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Version türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn operator!=(right: Version) -> bool {\n return self.packed != right.packed; \n}",
+      "usage": "// Use the operator shown in the signature with operands of its declared types."
+    },
+    {
+      "id": "f03b0129a69037d3",
+      "module": "semver",
+      "kind": "component",
+      "name": "SemanticVersion",
+      "owner": "std::semver",
+      "qualified": "std::semver::SemanticVersion",
+      "signature": "component SemanticVersion",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::semver::SemanticVersion"
+    },
+    {
+      "id": "6b373b74315b4fb0",
+      "module": "semver",
+      "kind": "field",
+      "name": "core",
+      "owner": "std::semver::SemanticVersion",
+      "qualified": "std::semver::SemanticVersion::core",
+      "signature": "core: Version",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.core"
+    },
+    {
+      "id": "1a44d73fba5045a9",
+      "module": "semver",
+      "kind": "field",
+      "name": "prerelease",
+      "owner": "std::semver::SemanticVersion",
+      "qualified": "std::semver::SemanticVersion::prerelease",
+      "signature": "prerelease: string",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.prerelease"
+    },
+    {
+      "id": "09d08cf4e040e02e",
+      "module": "semver",
+      "kind": "field",
+      "name": "build",
+      "owner": "std::semver::SemanticVersion",
+      "qualified": "std::semver::SemanticVersion::build",
+      "signature": "build: string",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.build"
+    },
+    {
+      "id": "aa98b01516452bb7",
+      "module": "semver",
+      "kind": "function",
+      "name": "Make",
+      "owner": "std::semver",
+      "qualified": "std::semver::Make",
+      "signature": "fn Make(major: u64, minor: u64, patch: u64) -> Version",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a value after applying the helper's validation/default policy.",
+        "tr": "Yardımcının doğrulama/varsayılan politikasıyla değer oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "major",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The major input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde major girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minor",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minor input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde minor girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "patch",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The patch input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde patch girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Version",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Version directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Version döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Make(major: u64, minor: u64, patch: u64) -> Version {\n            mut result = Version();\n            result.packed =\n                ((major & PartMask) << 42u64) |\n                ((minor & PartMask) << 21u64) |\n                (patch & PartMask);\n            return result;\n        \n}",
+      "usage": "std::semver::Make(major, minor, patch)"
+    },
+    {
+      "id": "c54ac6b5b124937c",
+      "module": "semver",
+      "kind": "function",
+      "name": "TryMake",
+      "owner": "std::semver",
+      "qualified": "std::semver::TryMake",
+      "signature": "fn TryMake(major: u64, minor: u64, patch: u64) -> std::Option<Version>",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Construct a value after applying the helper's validation/default policy. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Yardımcının doğrulama/varsayılan politikasıyla değer oluşturur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "major",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The major input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde major girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minor",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minor input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde minor girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "patch",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The patch input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde patch girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<Version>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryMake(major: u64, minor: u64, patch: u64) -> std::Option<Version> {\n            if (major > PartMask or minor > PartMask or patch > PartMask) {\n                return std::None<Version>();\n            }\n            return std::Some<Version>(Make(major, minor, patch));\n        \n}",
+      "usage": "std::semver::TryMake(major, minor, patch)"
+    },
+    {
+      "id": "5a052845310cbb23",
+      "module": "semver",
+      "kind": "function",
+      "name": "ParsePacked",
+      "owner": "std::semver",
+      "qualified": "std::semver::ParsePacked",
+      "signature": "fn ParsePacked(value: string, packed: ref u64) -> bool",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Parse text into the packed version representation.",
+        "tr": "Metni paketlenmiş sürüm gösterimine ayrıştırır."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_semver::ParsePacked)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_semver::ParsePacked",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "packed",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParsePacked(value: string, packed: ref u64) -> bool;",
+      "usage": "std::semver::ParsePacked(value, packed)"
+    },
+    {
+      "id": "1f8a3d964c4af370",
+      "module": "semver",
+      "kind": "function",
+      "name": "ParseDetailedNative",
+      "owner": "std::semver",
+      "qualified": "std::semver::ParseDetailedNative",
+      "signature": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string) -> bool",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Parse full semantic-version components including prerelease/build data.",
+        "tr": "Prerelease/build dahil tam semantic-version ayrıştırır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_semver::ParseDetailed)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_semver::ParseDetailed",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "major",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "minor",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "patch",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "prerelease",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "build",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string) -> bool;",
+      "usage": "std::semver::ParseDetailedNative(value, major, minor, patch, prerelease, build)"
+    },
+    {
+      "id": "683a9fc4b2c9f451",
+      "module": "semver",
+      "kind": "function",
+      "name": "CompareText",
+      "owner": "std::semver",
+      "qualified": "std::semver::CompareText",
+      "signature": "fn CompareText(left: string, right: string) -> i32",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [],
+      "description": {
+        "en": "Compare semantic-version text through semantic parsing, not lexical order.",
+        "tr": "Sürüm metnini sözcüksel değil semantic parse ile karşılaştırır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_semver::Compare)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_semver::Compare",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CompareText(left: string, right: string) -> i32;",
+      "usage": "std::semver::CompareText(left, right)"
+    },
+    {
+      "id": "54913be0dbdebeed",
+      "module": "semver",
+      "kind": "function",
+      "name": "Parse",
+      "owner": "std::semver",
+      "qualified": "std::semver::Parse",
+      "signature": "fn Parse(value: string) -> std::Option<Version>",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and parse external text into the declared structured value.",
+        "tr": "Dış metni doğrular ve bildirilen yapısal değere ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<Version>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Parse(value: string) -> std::Option<Version> {\n            mut packed = 0u64;\n            if (not ParsePacked(value, ref packed)) { return std::None<Version>(); }\n            mut result = Version();\n            result.packed = packed;\n            return std::Some<Version>(result);\n        \n}",
+      "usage": "std::semver::Parse(value)"
+    },
+    {
+      "id": "edca28f392556ba9",
+      "module": "semver",
+      "kind": "function",
+      "name": "ParseSemantic",
+      "owner": "std::semver",
+      "qualified": "std::semver::ParseSemantic",
+      "signature": "fn ParseSemantic(value: string) -> std::Option<SemanticVersion>",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [],
+      "description": {
+        "en": "Parse the detailed semantic-version value.",
+        "tr": "Ayrıntılı semantic-version değerini ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<SemanticVersion>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn ParseSemantic(value: string) -> std::Option<SemanticVersion> {\n            mut major = 0u64;\n            mut minor = 0u64;\n            mut patch = 0u64;\n            mut prerelease = \"\";\n            mut build = \"\";\n            if (not ParseDetailedNative(\n                    value, ref major, ref minor, ref patch, ref prerelease, ref build)) {\n                return std::None<SemanticVersion>();\n            }\n            let core = TryMake(major, minor, patch);\n            if (core.IsNone()) { return std::None<SemanticVersion>(); }\n            mut result = SemanticVersion();\n            result.core = core.Value();\n            result.prerelease = prerelease;\n            result.build = build;\n            return std::Some(result);\n        \n}",
+      "usage": "std::semver::ParseSemantic(value)"
+    },
+    {
+      "id": "b22dd025284e0e27",
+      "module": "semver",
+      "kind": "function",
+      "name": "ToString",
+      "owner": "std::semver",
+      "qualified": "std::semver::ToString",
+      "signature": "fn ToString(value: SemanticVersion) -> string",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the declared textual representation.",
+        "tr": "Bildirilen metinsel gösterimi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "SemanticVersion",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared SemanticVersion type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen SemanticVersion türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToString(value: SemanticVersion) -> string {\n            mut output = value.core.ToString();\n            if (not value.prerelease.Empty()) { output += \"-\" + value.prerelease; }\n            if (not value.build.Empty()) { output += \"+\" + value.build; }\n            return output;\n        \n}",
+      "usage": "std::semver::ToString(value)"
+    },
+    {
+      "id": "c61944042ea4d3b6",
+      "module": "semver",
+      "kind": "function",
+      "name": "Compare",
+      "owner": "std::semver",
+      "qualified": "std::semver::Compare",
+      "signature": "fn Compare(left: SemanticVersion, right: SemanticVersion) -> i32",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Compare values using the module's declared ordering result.",
+        "tr": "Modülün sıralama sonucuyla değerleri karşılaştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "SemanticVersion",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared SemanticVersion type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen SemanticVersion türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "SemanticVersion",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared SemanticVersion type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen SemanticVersion türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Compare(left: SemanticVersion, right: SemanticVersion) -> i32 {\n            return CompareText(ToString(left), ToString(right));\n        \n}",
+      "usage": "std::semver::Compare(left, right)"
+    },
+    {
+      "id": "1abb35a22b1695ea",
+      "module": "semver",
+      "kind": "extension",
+      "name": "VersionMethods",
+      "owner": "std::semver",
+      "qualified": "std::semver::VersionMethods",
+      "signature": "extension VersionMethods for Version",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [],
+      "description": {
+        "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
+        "tr": "Bildirilen alıcıya haricî üye benzeri işlemler; ek object kimliği oluşmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::semver::VersionMethods"
+    },
+    {
+      "id": "2effbf2a02e92b24",
+      "module": "semver",
+      "kind": "method",
+      "name": "Major",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::Major",
+      "signature": "view fn Major() -> u64",
+      "visibility": "public",
+      "line": 92,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Extract the major version component.",
+        "tr": "Major sürüm bileşenini alır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Major() -> u64 {\n return (self.packed >> 42u64) & PartMask; \n}",
+      "usage": "receiver.Major()"
+    },
+    {
+      "id": "db7999dca2cdbef5",
+      "module": "semver",
+      "kind": "method",
+      "name": "Minor",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::Minor",
+      "signature": "view fn Minor() -> u64",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Extract the minor version component.",
+        "tr": "Minor sürüm bileşenini alır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Minor() -> u64 {\n return (self.packed >> 21u64) & PartMask; \n}",
+      "usage": "receiver.Minor()"
+    },
+    {
+      "id": "7623734c6b6e46e9",
+      "module": "semver",
+      "kind": "method",
+      "name": "Patch",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::Patch",
+      "signature": "view fn Patch() -> u64",
+      "visibility": "public",
+      "line": 94,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Extract the patch version component.",
+        "tr": "Patch sürüm bileşenini alır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Patch() -> u64 {\n return self.packed & PartMask; \n}",
+      "usage": "receiver.Patch()"
+    },
+    {
+      "id": "2fb288317a410f86",
+      "module": "semver",
+      "kind": "method",
+      "name": "Packed",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::Packed",
+      "signature": "view fn Packed() -> u64",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Expose the packed u64 version representation.",
+        "tr": "Paketlenmiş u64 sürüm gösterimini sunar."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Packed() -> u64 {\n return self.packed; \n}",
+      "usage": "receiver.Packed()"
+    },
+    {
+      "id": "96a0ed404b4daea6",
+      "module": "semver",
+      "kind": "method",
+      "name": "Compare",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::Compare",
+      "signature": "view fn Compare(other: Version) -> i32",
+      "visibility": "public",
+      "line": 96,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Compare values using the module's declared ordering result.",
+        "tr": "Modülün sıralama sonucuyla değerleri karşılaştırır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "other",
+          "type": "Version",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The other input, with the exact declared Version type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Version türünde other girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Compare(other: Version) -> i32 {\n                if (self.packed < other.packed) { return -1; }\n                if (self.packed > other.packed) { return 1; }\n                return 0;\n            \n}",
+      "usage": "receiver.Compare(other)"
+    },
+    {
+      "id": "d58961b454c0f4dc",
+      "module": "semver",
+      "kind": "method",
+      "name": "ToString",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::ToString",
+      "signature": "view fn ToString() -> string",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Produce the declared textual representation.",
+        "tr": "Bildirilen metinsel gösterimi üretir."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn ToString() -> string {\n                return $\"${self.Major()}.${self.Minor()}.${self.Patch()}\";\n            \n}",
+      "usage": "receiver.ToString()"
+    },
+    {
+      "id": "8ea0e5ad36524981",
+      "module": "semver",
+      "kind": "method",
+      "name": "SetMajor",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::SetMajor",
+      "signature": "ref fn SetMajor(value: u64)",
+      "visibility": "public",
+      "line": 104,
+      "modifiers": [
+        "public",
+        "ref"
+      ],
+      "description": {
+        "en": "Replace the major component under packing bounds.",
+        "tr": "Paketleme sınırlarıyla major bileşeni değiştirir."
+      },
+      "attributes": "public ref",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "ref fn SetMajor(value: u64) {\n                self.packed = ((value & PartMask) << 42u64) | (self.packed & 4398046511103u64);\n            \n}",
+      "usage": "receiver.SetMajor(value)"
+    },
+    {
+      "id": "a647a67c689b0762",
+      "module": "semver",
+      "kind": "method",
+      "name": "SetMinor",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::SetMinor",
+      "signature": "ref fn SetMinor(value: u64)",
+      "visibility": "public",
+      "line": 107,
+      "modifiers": [
+        "public",
+        "ref"
+      ],
+      "description": {
+        "en": "Replace the minor component under packing bounds.",
+        "tr": "Paketleme sınırlarıyla minor bileşeni değiştirir."
+      },
+      "attributes": "public ref",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "ref fn SetMinor(value: u64) {\n                self.packed = (self.packed & ~(PartMask << 21u64)) | ((value & PartMask) << 21u64);\n            \n}",
+      "usage": "receiver.SetMinor(value)"
+    },
+    {
+      "id": "2d2945b2e4ceb6a0",
+      "module": "semver",
+      "kind": "method",
+      "name": "SetPatch",
+      "owner": "std::semver::VersionMethods",
+      "qualified": "std::semver::VersionMethods::SetPatch",
+      "signature": "ref fn SetPatch(value: u64)",
+      "visibility": "public",
+      "line": 110,
+      "modifiers": [
+        "public",
+        "ref"
+      ],
+      "description": {
+        "en": "Replace the patch component under packing bounds.",
+        "tr": "Paketleme sınırlarıyla patch bileşeni değiştirir."
+      },
+      "attributes": "public ref",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "ref fn SetPatch(value: u64) {\n                self.packed = (self.packed & ~PartMask) | (value & PartMask);\n            \n}",
+      "usage": "receiver.SetPatch(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/semver.wio",
+      "code": "use std::semver as semver;\n\nfn Entry() -> i32 {\n    let version = semver::Parse(\"1.2.3\");\n    if (version.IsNone()) {\n        return 1;\n    }\n\n    return version.Value().Major() == 1u64 ? 0 : 1;\n}\n"
+    }
+  ]
+}

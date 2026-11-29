@@ -1,0 +1,6 @@
+use std::config as config;
+
+fn Entry() -> i32 {
+    let settings = config::ParseIni!("[app]\nname=Wio\n");
+    return settings.Get("app.name", "unknown") == "Wio" ? 0 : 1;
+}

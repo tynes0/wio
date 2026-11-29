@@ -1,0 +1,8 @@
+use std::sets;
+
+fn Entry() -> i32 {
+    let unique = std::Set<i32>();
+    unique.Add(7);
+    unique.Add(7);
+    return unique.Count() == 1usize and unique.Contains(7) ? 0 : 1;
+}

@@ -1,0 +1,11 @@
+use std::async as tasks;
+
+async fn ValueLater() -> i32 {
+    await tasks::Sleep(2u64);
+    return 42;
+}
+
+async fn Entry() -> i32 {
+    let work = ValueLater();
+    return (await work) == 42 ? 0 : 1;
+}

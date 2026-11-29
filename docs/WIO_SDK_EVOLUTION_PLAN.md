@@ -1,7 +1,7 @@
 # Wio SDK Evolution Plan
 
 Status: pre-v1 parity plan for Wio `v0.14.0` and later. The current stable SDK contract
-remains in [`WIO_SDK.md`](./WIO_SDK.md); this document tracks the work required
+remains in [`WIO_SDK.md`](en/sdk.md); this document tracks the work required
 before Wio `1.0.0`.
 
 ## 1. Product and version rule

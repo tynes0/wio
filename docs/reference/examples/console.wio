@@ -1,0 +1,6 @@
+use std::console as console;
+
+fn Entry() -> i32 {
+    console::PrintLine!("Hello from Wio.");
+    return 0;
+}

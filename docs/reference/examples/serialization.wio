@@ -1,0 +1,6 @@
+use std::serialization as serialization;
+
+fn Entry() -> i32 {
+    let quoted = serialization::QuoteJson("hello");
+    return quoted == "\"hello\"" ? 0 : 1;
+}

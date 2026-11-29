@@ -1,0 +1,6 @@
+use std::algorithms as algorithms;
+
+fn Entry() -> i32 {
+    let total = algorithms::Sum([2, 4, 6]);
+    return total == 12 ? 0 : 1;
+}

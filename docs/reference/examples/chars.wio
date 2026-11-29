@@ -1,0 +1,5 @@
+use std::chars as chars;
+
+fn Entry() -> i32 {
+    return chars::IsDigit('7') and chars::ToUpper('a') == 'A' ? 0 : 1;
+}

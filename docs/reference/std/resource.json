@@ -1,0 +1,777 @@
+{
+  "name": "resource",
+  "baseline": "0.20.8",
+  "sourcePath": "std/resource.wio",
+  "sourceSha256": "ac07da269778f89328c1585e2331a2b0f128f18137902dff7039c44dc6dbb1ba",
+  "overview": {
+    "en": "Explicit owned/borrowed native-resource wrappers and disposal/borrowing operations.",
+    "tr": "Açık sahip/ödünç native kaynak sarmalları ve dispose/borrow işlemleri."
+  },
+  "notes": {
+    "en": "Owned releases once; Borrowed does not acquire release authority. Dispose/Release semantics differ from copying a raw pointer. Never use a disposed resource merely because its wrapper still exists.",
+    "tr": "Owned bir kez bırakır; Borrowed bırakma yetkisi almaz. Dispose/Release ham pointer kopyasından farklıdır. Wrapper duruyor diye dispose edilmiş kaynağı kullanmayın."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "6a97c8c488255eb8",
+      "module": "resource",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "89324013f905e4d2",
+      "module": "resource",
+      "kind": "realm",
+      "name": "resource",
+      "owner": "std",
+      "qualified": "std::resource",
+      "signature": "realm resource",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::resource"
+    },
+    {
+      "id": "781b7bbfea53da1d",
+      "module": "resource",
+      "kind": "variable",
+      "name": "liveResourceCount",
+      "owner": "std::resource",
+      "qualified": "std::resource::liveResourceCount",
+      "signature": "mut liveResourceCount: usize = 0usize",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Stored binding under the declared let/mut initialization and visibility contract; do not confuse module state with a constant.",
+        "tr": "Let/mut başlatma ve görünürlük sözleşmeli saklı bağlama; modül durumu sabit değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "usage": "std::resource::liveResourceCount"
+    },
+    {
+      "id": "fa61f065f92bfcd1",
+      "module": "resource",
+      "kind": "object",
+      "name": "Borrowed",
+      "owner": "std::resource",
+      "qualified": "std::resource::Borrowed",
+      "signature": "object Borrowed<T>",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::resource::Borrowed"
+    },
+    {
+      "id": "b34d2a10bd66073c",
+      "module": "resource",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::resource::Borrowed",
+      "qualified": "std::resource::Borrowed::value",
+      "signature": "value: T",
+      "visibility": "private",
+      "line": 6,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "83050d5854b6745e",
+      "module": "resource",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::resource::Borrowed",
+      "qualified": "std::resource::Borrowed::OnConstruct",
+      "signature": "OnConstruct(value: T)",
+      "visibility": "private",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(value: T) {\n                self.value = value;\n            \n}",
+      "usage": "std::resource::Borrowed<T>(value)"
+    },
+    {
+      "id": "6bdfb0b96884df33",
+      "module": "resource",
+      "kind": "method",
+      "name": "Value",
+      "owner": "std::resource::Borrowed",
+      "qualified": "std::resource::Borrowed::Value",
+      "signature": "fn Value() -> T",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
+        "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Value() -> T {\n                return self.value;\n            \n}",
+      "usage": "receiver.Value()"
+    },
+    {
+      "id": "99c5756022f04b82",
+      "module": "resource",
+      "kind": "object",
+      "name": "Owned",
+      "owner": "std::resource",
+      "qualified": "std::resource::Owned",
+      "signature": "object Owned<T>",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "usage": "std::resource::Owned"
+    },
+    {
+      "id": "6733932b9166e7dc",
+      "module": "resource",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::value",
+      "signature": "value: T",
+      "visibility": "private",
+      "line": 18,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "usage": "receiver.value"
+    },
+    {
+      "id": "5b402d104395a94e",
+      "module": "resource",
+      "kind": "field",
+      "name": "closer",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::closer",
+      "signature": "closer: fn(T)",
+      "visibility": "private",
+      "line": 19,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "usage": "receiver.closer"
+    },
+    {
+      "id": "9ad3caf6e2860209",
+      "module": "resource",
+      "kind": "field",
+      "name": "disposed",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::disposed",
+      "signature": "disposed: bool",
+      "visibility": "private",
+      "line": 20,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "usage": "receiver.disposed"
+    },
+    {
+      "id": "7e04611a39075d79",
+      "module": "resource",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::OnConstruct",
+      "signature": "OnConstruct(value: T, closer: fn(T))",
+      "visibility": "private",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "closer",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(value: T, closer: fn(T)) {\n                self.value = value;\n                self.closer = closer;\n                self.disposed = false;\n                liveResourceCount += 1usize;\n            \n}",
+      "usage": "std::resource::Owned<T>(value, closer)"
+    },
+    {
+      "id": "eca169fa0e2ad949",
+      "module": "resource",
+      "kind": "destructor",
+      "name": "OnDestruct",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::OnDestruct",
+      "signature": "OnDestruct()",
+      "visibility": "private",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Release the enclosing type's lifecycle-owned state when destruction runs.",
+        "tr": "Yok etme çalışırken türün sahip olduğu yaşam döngüsü durumunu bırakır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnDestruct() {\n                if (not self.disposed) {\n                    self.disposed = true;\n                    liveResourceCount -= 1usize;\n                    self.closer(self.value);\n                }\n            \n}",
+      "usage": "// Runs through lifecycle cleanup; do not manually double-release."
+    },
+    {
+      "id": "b395b2391c469ed9",
+      "module": "resource",
+      "kind": "method",
+      "name": "IsDisposed",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::IsDisposed",
+      "signature": "fn IsDisposed() -> bool",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the resource has already been disposed.",
+        "tr": "Kaynağın önceden dispose edildiğini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsDisposed() -> bool {\n                return self.disposed;\n            \n}",
+      "usage": "receiver.IsDisposed()"
+    },
+    {
+      "id": "d82021d4a75c7ed0",
+      "module": "resource",
+      "kind": "method",
+      "name": "Dispose",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::Dispose",
+      "signature": "fn Dispose() -> bool",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "End use of the owned native resource once.",
+        "tr": "Sahip native kaynak kullanımını bir kez bitirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Dispose() -> bool {\n                if (self.disposed) {\n                    return false;\n                }\n\n                self.disposed = true;\n                liveResourceCount -= 1usize;\n                self.closer(self.value);\n                return true;\n            \n}",
+      "usage": "receiver.Dispose()"
+    },
+    {
+      "id": "42d52d9cdd6c52e4",
+      "module": "resource",
+      "kind": "method",
+      "name": "Value",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::Value",
+      "signature": "fn Value() -> T",
+      "visibility": "public",
+      "line": 52,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
+        "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Value() -> T {\n                if (self.disposed) {\n                    std::Panic(\"resource::Owned<T>.Value cannot access a disposed resource.\");\n                }\n\n                return self.value;\n            \n}",
+      "usage": "receiver.Value()"
+    },
+    {
+      "id": "a22eb95c13a7bfbe",
+      "module": "resource",
+      "kind": "method",
+      "name": "Release",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::Release",
+      "signature": "fn Release() -> T",
+      "visibility": "public",
+      "line": 60,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Release/transfer the stored resource claim according to its owner type.",
+        "tr": "Sahip türüne göre saklı kaynak yetkisini bırakır/devreder."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Release() -> T {\n                if (self.disposed) {\n                    std::Panic(\"resource::Owned<T>.Release cannot release a disposed resource.\");\n                }\n\n                self.disposed = true;\n                liveResourceCount -= 1usize;\n                return self.value;\n            \n}",
+      "usage": "receiver.Release()"
+    },
+    {
+      "id": "3e400b3cc41aceaa",
+      "module": "resource",
+      "kind": "method",
+      "name": "Borrow",
+      "owner": "std::resource::Owned",
+      "qualified": "std::resource::Owned::Borrow",
+      "signature": "fn Borrow() -> Borrowed<T>",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Create supported non-owning access to the live resource.",
+        "tr": "Canlı kaynağa desteklenen sahip olmayan erişimi oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [],
+      "returnType": "Borrowed<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Borrowed<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Borrowed<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Borrow() -> Borrowed<T> {\n                if (self.disposed) {\n                    std::Panic(\"resource::Owned<T>.Borrow cannot borrow a disposed resource.\");\n                }\n\n                return Borrowed<T>(self.value);\n            \n}",
+      "usage": "receiver.Borrow()"
+    },
+    {
+      "id": "bd47ef0fd5616d31",
+      "module": "resource",
+      "kind": "function",
+      "name": "MakeOwned",
+      "owner": "std::resource",
+      "qualified": "std::resource::MakeOwned",
+      "signature": "fn MakeOwned<T>(value: T, closer: fn(T)) -> Owned<T>",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a wrapper with explicit release authority.",
+        "tr": "Açık bırakma yetkili sarmal oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "development": {
+        "en": "* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.",
+        "tr": "* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın."
+      },
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "closer",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Owned<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Owned<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Owned<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeOwned<T>(value: T, closer: fn(T)) -> Owned<T> {\n            return Owned<T>(value, closer);\n        \n}",
+      "usage": "std::resource::MakeOwned<T>(value, closer)"
+    },
+    {
+      "id": "54ac5ddb18734587",
+      "module": "resource",
+      "kind": "function",
+      "name": "MakeBorrowed",
+      "owner": "std::resource",
+      "qualified": "std::resource::MakeBorrowed",
+      "signature": "fn MakeBorrowed<T>(value: T) -> Borrowed<T>",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a non-owning resource wrapper.",
+        "tr": "Sahip olmayan kaynak sarmalı oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Borrowed<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Borrowed<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Borrowed<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeBorrowed<T>(value: T) -> Borrowed<T> {\n            return Borrowed<T>(value);\n        \n}",
+      "usage": "std::resource::MakeBorrowed<T>(value)"
+    },
+    {
+      "id": "ee5ed1f25f125de7",
+      "module": "resource",
+      "kind": "function",
+      "name": "LiveResourceCount",
+      "owner": "std::resource",
+      "qualified": "std::resource::LiveResourceCount",
+      "signature": "fn LiveResourceCount() -> usize",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Report the runtime's live tracked native-resource count.",
+        "tr": "Runtime'ın izlediği canlı native-kaynak sayısını bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LiveResourceCount() -> usize {\n            return liveResourceCount;\n        \n}",
+      "usage": "std::resource::LiveResourceCount()"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/resource.wio",
+      "code": "use std::resource as resource;\n\nmut released: i32 = 0;\n\nfn Close(value: i32) {\n    released = value;\n}\n\nfn Entry() -> i32 {\n    let owned = resource::MakeOwned<i32>(42, Close);\n    owned.Dispose();\n    let secondDispose = owned.Dispose();\n    return released == 42 and not secondDispose ? 0 : 1;\n}\n"
+    }
+  ],
+  "development": {
+    "en": "* This example passes native execution but currently fails on VM with WVM1042. The source API is documented, not claimed backend-parity complete (KI-022).",
+    "tr": "* Bu örnek native çalışır; mevcut VM'de WVM1042 verir. Kaynak API belgelenir, backend eşitliği tamamlanmış sayılmaz (KI-022)."
+  }
+}

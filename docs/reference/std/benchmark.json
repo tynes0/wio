@@ -1,0 +1,2924 @@
+{
+  "name": "benchmark",
+  "baseline": "0.20.8",
+  "sourcePath": "std/benchmark.wio",
+  "sourceSha256": "7c15522d769224a8f747f524e678047e4b55ea85a3c6919fc32a02d9a2e31d3d",
+  "overview": {
+    "en": "Monotonic timing, observable input/output sinks, calibration, statistics, process-memory observations and benchmark report construction.",
+    "tr": "Monoton zamanlama, gözlemlenebilir girdi/çıktı, kalibrasyon, istatistik, process bellek gözlemi ve benchmark raporu üretimi."
+  },
+  "notes": {
+    "en": "Distinguish process RSS from live allocations and CPU time from wall time. Missing counters are unavailable, not zero. Calibrated/statistical output still needs correctness and environment qualification.",
+    "tr": "Process RSS ile canlı allocation, CPU ile duvar saatini ayırın. Eksik sayaç sıfır değil kullanılamazdır. Kalibrasyon/istatistik çıktısı yine doğruluk ve ortam doğrulaması ister."
+  },
+  "nativeHeaders": [
+    "std_benchmark.h"
+  ],
+  "entries": [
+    {
+      "id": "18accb2130ed5d0d",
+      "module": "benchmark",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "dd9608b889bc4f6b",
+      "module": "benchmark",
+      "kind": "realm",
+      "name": "benchmark",
+      "owner": "std",
+      "qualified": "std::benchmark",
+      "signature": "realm benchmark",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::benchmark"
+    },
+    {
+      "id": "685bc3ef1faeb5aa",
+      "module": "benchmark",
+      "kind": "component",
+      "name": "MemorySnapshot",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::MemorySnapshot",
+      "signature": "component MemorySnapshot",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::MemorySnapshot)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::MemorySnapshot",
+      "compatibility": false,
+      "usage": "std::benchmark::MemorySnapshot"
+    },
+    {
+      "id": "862731ef0fdcec21",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "residentBytes",
+      "owner": "std::benchmark::MemorySnapshot",
+      "qualified": "std::benchmark::MemorySnapshot::residentBytes",
+      "signature": "residentBytes: u64",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.residentBytes"
+    },
+    {
+      "id": "53753d9cda453de5",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "peakResidentBytes",
+      "owner": "std::benchmark::MemorySnapshot",
+      "qualified": "std::benchmark::MemorySnapshot::peakResidentBytes",
+      "signature": "peakResidentBytes: u64",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.peakResidentBytes"
+    },
+    {
+      "id": "619299479d687086",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "privateBytes",
+      "owner": "std::benchmark::MemorySnapshot",
+      "qualified": "std::benchmark::MemorySnapshot::privateBytes",
+      "signature": "privateBytes: u64",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.privateBytes"
+    },
+    {
+      "id": "ae5037d568584159",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "residentAvailable",
+      "owner": "std::benchmark::MemorySnapshot",
+      "qualified": "std::benchmark::MemorySnapshot::residentAvailable",
+      "signature": "residentAvailable: bool",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.residentAvailable"
+    },
+    {
+      "id": "523c93af9c679453",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "peakAvailable",
+      "owner": "std::benchmark::MemorySnapshot",
+      "qualified": "std::benchmark::MemorySnapshot::peakAvailable",
+      "signature": "peakAvailable: bool",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.peakAvailable"
+    },
+    {
+      "id": "9f011dbf6e342ca4",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "privateAvailable",
+      "owner": "std::benchmark::MemorySnapshot",
+      "qualified": "std::benchmark::MemorySnapshot::privateAvailable",
+      "signature": "privateAvailable: bool",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.privateAvailable"
+    },
+    {
+      "id": "ee303c587a71de50",
+      "module": "benchmark",
+      "kind": "component",
+      "name": "AllocationSnapshot",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::AllocationSnapshot",
+      "signature": "component AllocationSnapshot",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::AllocationSnapshot)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::AllocationSnapshot",
+      "compatibility": false,
+      "usage": "std::benchmark::AllocationSnapshot"
+    },
+    {
+      "id": "8f0db5502788d943",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "allocations",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::allocations",
+      "signature": "allocations: u64",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.allocations"
+    },
+    {
+      "id": "f9f01b1c41ec3c9d",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "frees",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::frees",
+      "signature": "frees: u64",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.frees"
+    },
+    {
+      "id": "a7921843d59adef8",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "requestedBytes",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::requestedBytes",
+      "signature": "requestedBytes: u64",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.requestedBytes"
+    },
+    {
+      "id": "073bd5f62d41f591",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "freedBytes",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::freedBytes",
+      "signature": "freedBytes: u64",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.freedBytes"
+    },
+    {
+      "id": "acaadedd5c57ce9c",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "liveBytes",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::liveBytes",
+      "signature": "liveBytes: u64",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.liveBytes"
+    },
+    {
+      "id": "c77bf98ae3a25ee0",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "peakBytes",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::peakBytes",
+      "signature": "peakBytes: u64",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.peakBytes"
+    },
+    {
+      "id": "d967b91c14878fe8",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "liveBlocks",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::liveBlocks",
+      "signature": "liveBlocks: u64",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.liveBlocks"
+    },
+    {
+      "id": "b71474ece0e25d56",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "peakBlocks",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::peakBlocks",
+      "signature": "peakBlocks: u64",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.peakBlocks"
+    },
+    {
+      "id": "1ce6c082d0047349",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "failures",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::failures",
+      "signature": "failures: u64",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.failures"
+    },
+    {
+      "id": "3aecbeb67e0ff51c",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "available",
+      "owner": "std::benchmark::AllocationSnapshot",
+      "qualified": "std::benchmark::AllocationSnapshot::available",
+      "signature": "available: bool",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.available"
+    },
+    {
+      "id": "89848412727ebaff",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Now",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Now",
+      "signature": "fn Now() -> i64",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Read the module's current monotonic/time instant in its declared representation.",
+        "tr": "Modülün mevcut monoton/zaman anını bildirilen gösterimde okur."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::Now)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::Now",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Now() -> i64;",
+      "usage": "std::benchmark::Now()"
+    },
+    {
+      "id": "49020f5cdc34efde",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Consume",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Consume",
+      "signature": "fn Consume(value: u64)",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Consume the declared input or publish a benchmark sink according to the owner.",
+        "tr": "Sahibine göre bildirilen girdiyi tüketir veya benchmark sink yayımlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::Consume)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::Consume",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Consume(value: u64);",
+      "usage": "std::benchmark::Consume(value)"
+    },
+    {
+      "id": "c63b0ef1a02b3fae",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Input",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Input",
+      "signature": "fn Input(value: u64) -> u64",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [],
+      "description": {
+        "en": "Supply the declared runtime input/read operation according to the module.",
+        "tr": "Modüle göre bildirilen runtime girdi/okuma işlemini sağlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::InputU64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::InputU64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Input(value: u64) -> u64;",
+      "usage": "std::benchmark::Input(value)"
+    },
+    {
+      "id": "943d95b22425e476",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Input",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Input",
+      "signature": "fn Input(value: i64) -> i64",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Supply the declared runtime input/read operation according to the module.",
+        "tr": "Modüle göre bildirilen runtime girdi/okuma işlemini sağlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::InputI64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::InputI64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Input(value: i64) -> i64;",
+      "usage": "std::benchmark::Input(value)"
+    },
+    {
+      "id": "6f3986e5d8e5059f",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Input",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Input",
+      "signature": "fn Input(value: f64) -> f64",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [],
+      "description": {
+        "en": "Supply the declared runtime input/read operation according to the module.",
+        "tr": "Modüle göre bildirilen runtime girdi/okuma işlemini sağlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::InputF64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::InputF64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Input(value: f64) -> f64;",
+      "usage": "std::benchmark::Input(value)"
+    },
+    {
+      "id": "a78794edb9b373ec",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Memory",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Memory",
+      "signature": "fn Memory() -> MemorySnapshot",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Observe process memory counters where the platform supports them.",
+        "tr": "Platform destekliyorsa process bellek sayaçlarını gözler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::Memory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::Memory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "MemorySnapshot",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns MemorySnapshot directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan MemorySnapshot döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Memory() -> MemorySnapshot;",
+      "usage": "std::benchmark::Memory()"
+    },
+    {
+      "id": "b60e46033274fd0f",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "AllocationAvailable",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::AllocationAvailable",
+      "signature": "fn AllocationAvailable() -> bool",
+      "visibility": "public",
+      "line": 56,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether allocation diagnostics are available for this build.",
+        "tr": "Bu build'de allocation tanılamasının bulunmasını denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::AllocationAvailable)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::AllocationAvailable",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AllocationAvailable() -> bool;",
+      "usage": "std::benchmark::AllocationAvailable()"
+    },
+    {
+      "id": "e8dded7191190b37",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "BeginAllocationsNative",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::BeginAllocationsNative",
+      "signature": "fn BeginAllocationsNative() -> bool",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Begin an explicitly instrumented allocation observation window.",
+        "tr": "Açık ölçümlenmiş allocation gözlem penceresini başlatır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::BeginAllocations)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::BeginAllocations",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BeginAllocationsNative() -> bool;",
+      "usage": "std::benchmark::BeginAllocationsNative()"
+    },
+    {
+      "id": "21eed7e15bb67f0b",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Allocations",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Allocations",
+      "signature": "fn Allocations() -> AllocationSnapshot",
+      "visibility": "public",
+      "line": 62,
+      "modifiers": [],
+      "description": {
+        "en": "Read the allocation diagnostic snapshot.",
+        "tr": "Allocation tanı snapshot'ını okur."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::Allocations)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::Allocations",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "AllocationSnapshot",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns AllocationSnapshot directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan AllocationSnapshot döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Allocations() -> AllocationSnapshot;",
+      "usage": "std::benchmark::Allocations()"
+    },
+    {
+      "id": "2fa752d202568a37",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "EndAllocations",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::EndAllocations",
+      "signature": "fn EndAllocations() -> AllocationSnapshot",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "End the allocation diagnostic window.",
+        "tr": "Allocation tanı penceresini bitirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::EndAllocations)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::EndAllocations",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "AllocationSnapshot",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns AllocationSnapshot directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan AllocationSnapshot döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EndAllocations() -> AllocationSnapshot;",
+      "usage": "std::benchmark::EndAllocations()"
+    },
+    {
+      "id": "a5c4b686d2d86f11",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "ExecuteNative",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::ExecuteNative",
+      "signature": "fn ExecuteNative(program: string, args: string[], cwd: string, timeoutMs: i64, outputLimit: usize, cpu: i32) -> string",
+      "visibility": "public",
+      "line": 68,
+      "modifiers": [],
+      "description": {
+        "en": "Execute the benchmark callback under the declared measurement contract.",
+        "tr": "Benchmark callback'ini ölçüm sözleşmesiyle yürütür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::Execute)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::Execute",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "program",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The program input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde program girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "args",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The cwd input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde cwd girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "timeoutMs",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The timeoutMs input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde timeoutMs girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "outputLimit",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The outputLimit input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde outputLimit girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "cpu",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The cpu input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde cpu girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ExecuteNative(program: string, args: string[], cwd: string, timeoutMs: i64, outputLimit: usize, cpu: i32) -> string;",
+      "usage": "std::benchmark::ExecuteNative(program, args, cwd, timeoutMs, outputLimit, cpu)"
+    },
+    {
+      "id": "8a5c4e0bc81aafd8",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "FingerprintNative",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::FingerprintNative",
+      "signature": "fn FingerprintNative(path: string) -> string",
+      "visibility": "public",
+      "line": 72,
+      "modifiers": [],
+      "description": {
+        "en": "Hash/identify the declared source/artifact inputs.",
+        "tr": "Bildirilen kaynak/çıktı girdilerini hash'ler/kimliklendirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::Fingerprint)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::Fingerprint",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FingerprintNative(path: string) -> string;",
+      "usage": "std::benchmark::FingerprintNative(path)"
+    },
+    {
+      "id": "f29595680514bd13",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "SelfFingerprintNative",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::SelfFingerprintNative",
+      "signature": "fn SelfFingerprintNative() -> string",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [],
+      "description": {
+        "en": "Identify the running benchmark artifact.",
+        "tr": "Çalışan benchmark çıktısını kimliklendirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::SelfFingerprint)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::SelfFingerprint",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SelfFingerprintNative() -> string;",
+      "usage": "std::benchmark::SelfFingerprintNative()"
+    },
+    {
+      "id": "e662285f14915389",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "EnvironmentNative",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::EnvironmentNative",
+      "signature": "fn EnvironmentNative() -> string",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Capture the declared benchmark environment metadata.",
+        "tr": "Benchmark ortam metadata'sını alır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::benchmark::Environment)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::benchmark::Environment",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EnvironmentNative() -> string;",
+      "usage": "std::benchmark::EnvironmentNative()"
+    },
+    {
+      "id": "156dcbe20450779c",
+      "module": "benchmark",
+      "kind": "component",
+      "name": "Statistics",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Statistics",
+      "signature": "component Statistics",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::benchmark::Statistics"
+    },
+    {
+      "id": "0ba1a57f915e61c7",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "count",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::count",
+      "signature": "count: usize",
+      "visibility": "public",
+      "line": 82,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.count"
+    },
+    {
+      "id": "1c4711a8af9415a0",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "minimum",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::minimum",
+      "signature": "minimum: f64",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.minimum"
+    },
+    {
+      "id": "b04926386923be83",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "maximum",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::maximum",
+      "signature": "maximum: f64",
+      "visibility": "public",
+      "line": 84,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maximum"
+    },
+    {
+      "id": "518cc284f2d819aa",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "mean",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::mean",
+      "signature": "mean: f64",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.mean"
+    },
+    {
+      "id": "6d90ec52ad468f0d",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "median",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::median",
+      "signature": "median: f64",
+      "visibility": "public",
+      "line": 86,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.median"
+    },
+    {
+      "id": "2c0abdae9447f44b",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "p90",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::p90",
+      "signature": "p90: f64",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.p90"
+    },
+    {
+      "id": "e82264fe8ba8c674",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "p95",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::p95",
+      "signature": "p95: f64",
+      "visibility": "public",
+      "line": 88,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.p95"
+    },
+    {
+      "id": "0ddf45eeb9487abd",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "p99",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::p99",
+      "signature": "p99: f64",
+      "visibility": "public",
+      "line": 89,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.p99"
+    },
+    {
+      "id": "edd17ff179db756d",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "standardDeviation",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::standardDeviation",
+      "signature": "standardDeviation: f64",
+      "visibility": "public",
+      "line": 90,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.standardDeviation"
+    },
+    {
+      "id": "c696731d641eaf9f",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "medianAbsoluteDeviation",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::medianAbsoluteDeviation",
+      "signature": "medianAbsoluteDeviation: f64",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.medianAbsoluteDeviation"
+    },
+    {
+      "id": "672641ea89669710",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "standardError",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::standardError",
+      "signature": "standardError: f64",
+      "visibility": "public",
+      "line": 92,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.standardError"
+    },
+    {
+      "id": "14825ccaac1d94c4",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "mean95Low",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::mean95Low",
+      "signature": "mean95Low: f64",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.mean95Low"
+    },
+    {
+      "id": "b3b1e34dbc5f6052",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "mean95High",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::mean95High",
+      "signature": "mean95High: f64",
+      "visibility": "public",
+      "line": 94,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.mean95High"
+    },
+    {
+      "id": "a9a6c5024812e6b9",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "relativeRange",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::relativeRange",
+      "signature": "relativeRange: f64",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.relativeRange"
+    },
+    {
+      "id": "eab99fa5a0db8d5d",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "relativeDrift",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::relativeDrift",
+      "signature": "relativeDrift: f64",
+      "visibility": "public",
+      "line": 96,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.relativeDrift"
+    },
+    {
+      "id": "2d82f60c2314762d",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "stable",
+      "owner": "std::benchmark::Statistics",
+      "qualified": "std::benchmark::Statistics::stable",
+      "signature": "stable: bool",
+      "visibility": "public",
+      "line": 97,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.stable"
+    },
+    {
+      "id": "1e9ce3ba2edd61e1",
+      "module": "benchmark",
+      "kind": "object",
+      "name": "Report",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Report",
+      "signature": "object Report",
+      "visibility": "public",
+      "line": 100,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::benchmark::Report"
+    },
+    {
+      "id": "d9ad69f8b39a41f2",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "label",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::label",
+      "signature": "label: string",
+      "visibility": "private",
+      "line": 102,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.label"
+    },
+    {
+      "id": "e2312b5411c37fa8",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "samples",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::samples",
+      "signature": "samples: f64[]",
+      "visibility": "private",
+      "line": 103,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.samples"
+    },
+    {
+      "id": "7d96f65a2478a92e",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "statistics",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::statistics",
+      "signature": "statistics: Statistics",
+      "visibility": "private",
+      "line": 104,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.statistics"
+    },
+    {
+      "id": "be24232153a55c25",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "iterations",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::iterations",
+      "signature": "iterations: usize",
+      "visibility": "private",
+      "line": 105,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.iterations"
+    },
+    {
+      "id": "31a3cbb244dc5b9c",
+      "module": "benchmark",
+      "kind": "field",
+      "name": "checksum",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::checksum",
+      "signature": "checksum: u64",
+      "visibility": "private",
+      "line": 106,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.checksum"
+    },
+    {
+      "id": "802aa3d2aea528d6",
+      "module": "benchmark",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::OnConstruct",
+      "signature": "fn OnConstruct(label: string, samples: f64[], statistics: Statistics, iterations: usize, checksum: u64)",
+      "visibility": "public",
+      "line": 108,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The label input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde label girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "samples",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The samples input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde samples girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "statistics",
+          "type": "Statistics",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The statistics input, with the exact declared Statistics type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Statistics türünde statistics girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "iterations",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The iterations input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde iterations girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "checksum",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The checksum input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde checksum girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(label: string, samples: f64[], statistics: Statistics, iterations: usize, checksum: u64) {\n                self.label = label;\n                self.samples = samples;\n                self.statistics = statistics;\n                self.iterations = iterations;\n                self.checksum = checksum;\n            \n}",
+      "usage": "std::benchmark::Report(label, samples, statistics, iterations, checksum)"
+    },
+    {
+      "id": "e9c0ada39a9fd336",
+      "module": "benchmark",
+      "kind": "method",
+      "name": "Name",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::Name",
+      "signature": "fn Name() -> string",
+      "visibility": "public",
+      "line": 118,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return the declared stored/reflected name.",
+        "tr": "Bildirilen saklı/reflected adı döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Name() -> string {\n                return self.label;\n            \n}",
+      "usage": "receiver.Name()"
+    },
+    {
+      "id": "fd290728944e6026",
+      "module": "benchmark",
+      "kind": "method",
+      "name": "Samples",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::Samples",
+      "signature": "fn Samples() -> f64[]",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return the report's recorded measurement samples.",
+        "tr": "Raporun ölçüm örneklerini döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "f64[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Samples() -> f64[] {\n                return self.samples;\n            \n}",
+      "usage": "receiver.Samples()"
+    },
+    {
+      "id": "e4d654633aa7ddbd",
+      "module": "benchmark",
+      "kind": "method",
+      "name": "Summary",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::Summary",
+      "signature": "fn Summary() -> Statistics",
+      "visibility": "public",
+      "line": 128,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return the report's computed statistics.",
+        "tr": "Raporun hesaplanan istatistiğini döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Statistics",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Statistics directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Statistics döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Summary() -> Statistics {\n                return self.statistics;\n            \n}",
+      "usage": "receiver.Summary()"
+    },
+    {
+      "id": "45756b79edc248d1",
+      "module": "benchmark",
+      "kind": "method",
+      "name": "NanosecondsPerOperation",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::NanosecondsPerOperation",
+      "signature": "fn NanosecondsPerOperation() -> f64",
+      "visibility": "public",
+      "line": 133,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return normalized nanoseconds per declared operation.",
+        "tr": "Bildirilen işlem başına normalize nanosaniyeyi döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NanosecondsPerOperation() -> f64 {\n                return self.statistics.median / (self.iterations fit f64);\n            \n}",
+      "usage": "receiver.NanosecondsPerOperation()"
+    },
+    {
+      "id": "623702f550222411",
+      "module": "benchmark",
+      "kind": "method",
+      "name": "Checksum",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::Checksum",
+      "signature": "fn Checksum() -> u64",
+      "visibility": "public",
+      "line": 138,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return the benchmark's correctness/observable checksum.",
+        "tr": "Benchmark doğruluk/gözlemlenebilir checksum'ını döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Checksum() -> u64 {\n                return self.checksum;\n            \n}",
+      "usage": "receiver.Checksum()"
+    },
+    {
+      "id": "1ba4eb338db83341",
+      "module": "benchmark",
+      "kind": "method",
+      "name": "Operations",
+      "owner": "std::benchmark::Report",
+      "qualified": "std::benchmark::Report::Operations",
+      "signature": "fn Operations() -> usize",
+      "visibility": "public",
+      "line": 143,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the executed operation count.",
+        "tr": "Yürütülen işlem sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Operations() -> usize {\n                return self.iterations;\n            \n}",
+      "usage": "receiver.Operations()"
+    },
+    {
+      "id": "f1c7ee5a3fd03987",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Failure",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Failure",
+      "signature": "fn Failure<T>(message: string) -> std::Result<T>",
+      "visibility": "public",
+      "line": 149,
+      "modifiers": [],
+      "description": {
+        "en": "Return the declared failure payload/context.",
+        "tr": "Bildirilen hata payload/bağlamını döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Failure<T>(message: string) -> std::Result<T> {\n            return std::Err<T>(std::MakeResultError(std::ResultDomain::runtime, 1, message));\n        \n}",
+      "usage": "std::benchmark::Failure<T>(message)"
+    },
+    {
+      "id": "d952e9aeb50c0fbe",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "BeginAllocations",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::BeginAllocations",
+      "signature": "fn BeginAllocations() -> std::UnitResult",
+      "visibility": "public",
+      "line": 154,
+      "modifiers": [],
+      "description": {
+        "en": "Begin an explicitly instrumented allocation observation window.",
+        "tr": "Açık ölçümlenmiş allocation gözlem penceresini başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn BeginAllocations() -> std::UnitResult {\n            // Prepare success transport BEFORE opening the diagnostic window.\n            // Returning this handle must not count the Result allocation itself.\n            let success = std::OkUnit();\n            if (not AllocationAvailable())\n            {\n                return Failure<std::ResultUnit>(\"Allocation diagnostics are not enabled in this executable.\");\n            }\n\n            if (not BeginAllocationsNative())\n            {\n                return Failure<std::ResultUnit>(\"Allocation window is active or still owns live allocations.\");\n            }\n\n            return success;\n        \n}",
+      "usage": "std::benchmark::BeginAllocations()"
+    },
+    {
+      "id": "1b38d8d668264da9",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Execute",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Execute",
+      "signature": "fn Execute(program: string, args: string[], cwd: string, timeoutMs: i64, outputLimit: usize, cpu: i32) -> std::Result<json::Value>",
+      "visibility": "public",
+      "line": 172,
+      "modifiers": [],
+      "description": {
+        "en": "Execute the benchmark callback under the declared measurement contract.",
+        "tr": "Benchmark callback'ini ölçüm sözleşmesiyle yürütür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "program",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The program input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde program girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "args",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The cwd input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde cwd girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "timeoutMs",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The timeoutMs input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde timeoutMs girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "outputLimit",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The outputLimit input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde outputLimit girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "cpu",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The cpu input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde cpu girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<json::Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Execute(program: string, args: string[], cwd: string, timeoutMs: i64, outputLimit: usize, cpu: i32) -> std::Result<json::Value> {\n            return json::Parse(ExecuteNative(program, args, cwd, timeoutMs, outputLimit, cpu));\n        \n}",
+      "usage": "std::benchmark::Execute(program, args, cwd, timeoutMs, outputLimit, cpu)"
+    },
+    {
+      "id": "4e7553eb84c6b202",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Fingerprint",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Fingerprint",
+      "signature": "fn Fingerprint(path: string) -> std::Result<json::Value>",
+      "visibility": "public",
+      "line": 178,
+      "modifiers": [],
+      "description": {
+        "en": "Hash/identify the declared source/artifact inputs.",
+        "tr": "Bildirilen kaynak/çıktı girdilerini hash'ler/kimliklendirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "std::Result<json::Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Fingerprint(path: string) -> std::Result<json::Value> {\n            let parsed = json::Parse(FingerprintNative(path));\n            if (parsed.IsError()) return parsed;\n            let value = parsed.Value();\n            if (not value.objectValue.GetOr(\"ok\", json::BoolValue(false)).BoolOr(false))\n            {\n                return Failure<json::Value>(\"Cannot hash artifact: \" + path);\n            }\n\n            return parsed;\n        \n}",
+      "usage": "std::benchmark::Fingerprint(path)"
+    },
+    {
+      "id": "7fce904044d225a2",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Environment",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Environment",
+      "signature": "fn Environment() -> std::Result<json::Value>",
+      "visibility": "public",
+      "line": 191,
+      "modifiers": [],
+      "description": {
+        "en": "Capture the declared benchmark environment metadata.",
+        "tr": "Benchmark ortam metadata'sını alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<json::Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Environment() -> std::Result<json::Value> {\n            return json::Parse(EnvironmentNative());\n        \n}",
+      "usage": "std::benchmark::Environment()"
+    },
+    {
+      "id": "0313d299961f0a5b",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Sorted",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Sorted",
+      "signature": "fn Sorted(values: f64[]) -> f64[]",
+      "visibility": "public",
+      "line": 197,
+      "modifiers": [],
+      "description": {
+        "en": "Produce an ordered copy of the declared values.",
+        "tr": "Bildirilen değerlerin sıralı kopyasını üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sorted(values: f64[]) -> f64[] {\n            mut result: f64[] = [];\n            for (value in values)\n            {\n                result.Push(value);\n            }\n\n            result.Sort();\n            return result;\n        \n}",
+      "usage": "std::benchmark::Sorted(values)"
+    },
+    {
+      "id": "b18a656fcea11f1b",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Percentile",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Percentile",
+      "signature": "fn Percentile(values: f64[], fraction: f64) -> std::Result<f64>",
+      "visibility": "public",
+      "line": 209,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the declared sample percentile.",
+        "tr": "Bildirilen örnek percentile değerini hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fraction",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fraction input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde fraction girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<f64>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Percentile(values: f64[], fraction: f64) -> std::Result<f64> {\n            if (values.Count() == 0usize or values.Count() > 10000usize\n                or not math::IsFinite(fraction) or fraction < 0.0 or fraction > 1.0)\n            {\n                return Failure<f64>(\"Require 1..10000 samples and a finite quantile in [0,1].\");\n            }\n\n            for (value in values)\n            {\n                if (not math::IsFinite(value) or value <= 0.0) return Failure<f64>(\"Invalid sample.\");\n            }\n\n            return std::Ok(QuantileSorted(Sorted(values), fraction));\n        \n}",
+      "usage": "std::benchmark::Percentile(values, fraction)"
+    },
+    {
+      "id": "57d42950ad54f828",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "QuantileSorted",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::QuantileSorted",
+      "signature": "fn QuantileSorted(values: f64[], fraction: f64) -> f64",
+      "visibility": "public",
+      "line": 225,
+      "modifiers": [],
+      "description": {
+        "en": "Compute a quantile from already ordered observations.",
+        "tr": "Önceden sıralı gözlemlerden quantile hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fraction",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fraction input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde fraction girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn QuantileSorted(values: f64[], fraction: f64) -> f64 {\n            let position = ((values.Count() - 1usize) fit f64) * fraction;\n            let left = position fit usize;\n            let right = left + 1usize;\n            if (right >= values.Count()) return values[left];\n            return values[left] + (values[right] - values[left]) * (position - (left fit f64));\n        \n}",
+      "usage": "std::benchmark::QuantileSorted(values, fraction)"
+    },
+    {
+      "id": "7c1558b2bfcc2851",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "AnalyzeWithLimits",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::AnalyzeWithLimits",
+      "signature": "fn AnalyzeWithLimits(values: f64[], maximumRange: f64, maximumDrift: f64) -> std::Result<Statistics>",
+      "visibility": "public",
+      "line": 234,
+      "modifiers": [],
+      "description": {
+        "en": "Compute statistics and apply the explicit qualification limits.",
+        "tr": "İstatistik hesaplar ve açık uygunluk limitlerini uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumRange",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumRange input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde maximumRange girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumDrift",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumDrift input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde maximumDrift girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Statistics>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn AnalyzeWithLimits(values: f64[], maximumRange: f64, maximumDrift: f64) -> std::Result<Statistics> {\n            if (values.Count() < 3usize or values.Count() > 10000usize)\n            {\n                return Failure<Statistics>(\"Require 3..10000 samples.\");\n            }\n\n            if (not math::IsFinite(maximumRange) or not math::IsFinite(maximumDrift)\n                or maximumRange <= 0.0 or maximumDrift <= 0.0)\n            {\n                return Failure<Statistics>(\"Stability limits must be finite and positive.\");\n            }\n\n            mut summary = Statistics();\n            summary.count = values.Count();\n            mut mean = 0.0;\n            mut m2 = 0.0;\n            mut count = 0.0;\n            for (value in values)\n            {\n                if (not math::IsFinite(value) or value <= 0.0)\n                {\n                    return Failure<Statistics>(\"Samples must be finite positive nanosecond durations.\");\n                }\n\n                count += 1.0;\n                let delta = value - mean;\n                mean += delta / count;\n                m2 += delta * (value - mean);\n            }\n\n            let sorted = Sorted(values);\n            summary.minimum = sorted[0usize];\n            summary.maximum = sorted[sorted.Count() - 1usize];\n            summary.mean = mean;\n            summary.median = QuantileSorted(sorted, 0.5);\n            summary.p90 = QuantileSorted(sorted, 0.90);\n            summary.p95 = QuantileSorted(sorted, 0.95);\n            summary.p99 = QuantileSorted(sorted, 0.99);\n            summary.standardDeviation = math::Sqrt(m2 / (count - 1.0));\n            summary.standardError = summary.standardDeviation / math::Sqrt(count);\n            summary.mean95Low = mean - 1.96 * summary.standardError;\n            summary.mean95High = mean + 1.96 * summary.standardError;\n            summary.relativeRange = (summary.maximum - summary.minimum) / summary.median;\n            mut deviations: f64[] = [];\n            mut early: f64[] = [];\n            mut late: f64[] = [];\n            let half = values.Count() / 2usize;\n            for (index in 0usize..<values.Count())\n            {\n                deviations.Push(math::Abs(values[index] - summary.median));\n                if (index < half)\n                {\n                    early.Push(values[index]);\n                }\n\n                if (index >= values.Count() - half)\n                {\n                    late.Push(values[index]);\n                }\n            }\n\n            summary.medianAbsoluteDeviation = QuantileSorted(Sorted(deviations), 0.5);\n            summary.relativeDrift = math::Abs(QuantileSorted(Sorted(early), 0.5)\n                - QuantileSorted(Sorted(late), 0.5)) / summary.median;\n            summary.stable = summary.relativeRange <= maximumRange and summary.relativeDrift <= maximumDrift;\n            if (not math::IsFinite(summary.standardDeviation) or not math::IsFinite(summary.mean95High))\n            {\n                return Failure<Statistics>(\"Sample magnitude overflows statistics.\");\n            }\n\n            return std::Ok(summary);\n        \n}",
+      "usage": "std::benchmark::AnalyzeWithLimits(values, maximumRange, maximumDrift)"
+    },
+    {
+      "id": "2f39d8336f51eda9",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Analyze",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Analyze",
+      "signature": "fn Analyze(values: f64[]) -> std::Result<Statistics>",
+      "visibility": "public",
+      "line": 308,
+      "modifiers": [],
+      "description": {
+        "en": "Compute descriptive benchmark statistics.",
+        "tr": "Benchmark özet istatistiğini hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Statistics>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Analyze(values: f64[]) -> std::Result<Statistics> {\n            return AnalyzeWithLimits(values, 0.15, 0.10);\n        \n}",
+      "usage": "std::benchmark::Analyze(values)"
+    },
+    {
+      "id": "6720c8e08a5e8a5f",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Run",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Run",
+      "signature": "fn Run(name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64) -> std::Result<Report>",
+      "visibility": "public",
+      "line": 313,
+      "modifiers": [],
+      "description": {
+        "en": "Execute the declared callback/process/work contract.",
+        "tr": "Bildirilen callback/process/iş sözleşmesini yürütür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "iterations",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The iterations input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde iterations girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "warmups",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The warmups input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde warmups girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "repetitions",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The repetitions input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde repetitions girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "action",
+          "type": "fn(usize) -> u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        },
+        {
+          "name": "expected",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The expected input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde expected girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Report>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Run(name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64) -> std::Result<Report> {\n            if (iterations == 0usize or warmups > 10000usize or repetitions < 3usize or repetitions > 10000usize)\n            {\n                return Failure<Report>(\"Invalid benchmark iterations/warmups/repetitions.\");\n            }\n\n            mut samples: f64[] = [];\n            for (round in 0usize..<warmups + repetitions)\n            {\n                let start = Now();\n                let actual = action(Input(iterations fit u64) fit usize);\n                Consume(actual);\n                let elapsed = Now() - start;\n                if (actual != expected) return Failure<Report>(\"Benchmark checksum mismatch: \" + name);\n                if (elapsed <= 0) return Failure<Report>(\"Workload is below clock resolution; increase iterations.\");\n                if (round >= warmups)\n                {\n                    samples.Push(elapsed fit f64);\n                }\n            }\n\n            let summary = Analyze(samples);\n            if (summary.IsError()) return std::Err<Report>(summary.ErrorValue());\n            return std::Ok(Report(name, samples, summary.Value(), iterations, expected));\n        \n}",
+      "usage": "std::benchmark::Run(name, iterations, warmups, repetitions, action, expected)"
+    },
+    {
+      "id": "dd77be7142d8e3c1",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Calibrate",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Calibrate",
+      "signature": "fn Calibrate(action: fn(usize) -> u64, targetNanoseconds: i64, maximumIterations: usize) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 341,
+      "modifiers": [],
+      "description": {
+        "en": "Select a workload repetition count under the target measurement duration.",
+        "tr": "Hedef ölçüm süresine göre iş tekrar sayısı seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "action",
+          "type": "fn(usize) -> u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        },
+        {
+          "name": "targetNanoseconds",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The targetNanoseconds input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde targetNanoseconds girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumIterations",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumIterations input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumIterations girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Calibrate(action: fn(usize) -> u64, targetNanoseconds: i64, maximumIterations: usize) -> std::Result<usize> {\n            if (targetNanoseconds < 1 or maximumIterations < 1usize)\n            {\n                return Failure<usize>(\"Calibration target and maximum iterations must be positive.\");\n            }\n\n            mut iterations = 1usize;\n            while (true)\n            {\n                let start = Now();\n                let checksum = action(Input(iterations fit u64) fit usize);\n                Consume(checksum);\n                let elapsed = Now() - start;\n                if (elapsed >= targetNanoseconds) return std::Ok(iterations);\n                if (iterations >= maximumIterations)\n                {\n                    return Failure<usize>(\"Calibration hit maximum iterations before target duration.\");\n                }\n\n                iterations = iterations > maximumIterations / 2usize ? maximumIterations : iterations * 2usize;\n            }\n\n            return Failure<usize>(\"Calibration did not complete.\");\n        \n}",
+      "usage": "std::benchmark::Calibrate(action, targetNanoseconds, maximumIterations)"
+    },
+    {
+      "id": "dbf14eaf9e7d08bb",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "SummaryJson",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::SummaryJson",
+      "signature": "fn SummaryJson(summary: Statistics) -> json::Value",
+      "visibility": "public",
+      "line": 368,
+      "modifiers": [],
+      "description": {
+        "en": "Serialize the declared benchmark observation/report as JSON.",
+        "tr": "Benchmark gözlem/raporunu JSON olarak yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "summary",
+          "type": "Statistics",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The summary input, with the exact declared Statistics type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Statistics türünde summary girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "json::Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns json::Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan json::Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SummaryJson(summary: Statistics) -> json::Value {\n            mut values: Dict<string, json::Value> = {};\n            values.Set(\"count\", json::IntegerValue(summary.count fit u64));\n            values.Set(\"minimum\", json::NumberValue(summary.minimum));\n            values.Set(\"maximum\", json::NumberValue(summary.maximum));\n            values.Set(\"mean\", json::NumberValue(summary.mean));\n            values.Set(\"median\", json::NumberValue(summary.median));\n            values.Set(\"p90\", json::NumberValue(summary.p90));\n            values.Set(\"p95\", json::NumberValue(summary.p95));\n            values.Set(\"p99\", json::NumberValue(summary.p99));\n            values.Set(\"standardDeviation\", json::NumberValue(summary.standardDeviation));\n            values.Set(\"standardError\", json::NumberValue(summary.standardError));\n            values.Set(\"medianAbsoluteDeviation\", json::NumberValue(summary.medianAbsoluteDeviation));\n            values.Set(\"mean95LowApproximate\", json::NumberValue(summary.mean95Low));\n            values.Set(\"mean95HighApproximate\", json::NumberValue(summary.mean95High));\n            values.Set(\"relativeRange\", json::NumberValue(summary.relativeRange));\n            values.Set(\"relativeDrift\", json::NumberValue(summary.relativeDrift));\n            values.Set(\"stable\", json::BoolValue(summary.stable));\n            return json::ObjectValue(values);\n        \n}",
+      "usage": "std::benchmark::SummaryJson(summary)"
+    },
+    {
+      "id": "8888d7b5fd4a7e80",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "Protocol",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::Protocol",
+      "signature": "fn Protocol(elapsedNanoseconds: i64, operations: u64, checksum: u64) -> string",
+      "visibility": "public",
+      "line": 390,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the declared machine-readable benchmark protocol record.",
+        "tr": "Makinece okunabilir benchmark protokol kaydı oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "elapsedNanoseconds",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The elapsedNanoseconds input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde elapsedNanoseconds girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "operations",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The operations input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde operations girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "checksum",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The checksum input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde checksum girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Protocol(elapsedNanoseconds: i64, operations: u64, checksum: u64) -> string {\n            mut values: Dict<string, json::Value> = {};\n            values.Set(\"schemaVersion\", json::IntegerValue(1));\n            values.Set(\"elapsedNanoseconds\", json::IntegerValue(elapsedNanoseconds));\n            values.Set(\"operations\", json::IntegerValue(operations));\n            values.Set(\"checksum\", json::StringValue(std::ToString<u64>(checksum)));\n            return json::Write(json::ObjectValue(values));\n        \n}",
+      "usage": "std::benchmark::Protocol(elapsedNanoseconds, operations, checksum)"
+    },
+    {
+      "id": "12a6c43bb20a4b0d",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "ReportJson",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::ReportJson",
+      "signature": "fn ReportJson(report: Report) -> json::Value",
+      "visibility": "public",
+      "line": 400,
+      "modifiers": [],
+      "description": {
+        "en": "Serialize the declared benchmark observation/report as JSON.",
+        "tr": "Benchmark gözlem/raporunu JSON olarak yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "report",
+          "type": "Report",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The report input, with the exact declared Report type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Report türünde report girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "json::Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns json::Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan json::Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ReportJson(report: Report) -> json::Value {\n            mut samples: json::Value[] = [];\n            for (sample in report.Samples())\n            {\n                samples.Push(json::NumberValue(sample));\n            }\n\n            mut values: Dict<string, json::Value> = {};\n            values.Set(\"name\", json::StringValue(report.Name()));\n            values.Set(\"unit\", json::StringValue(\"nanoseconds\"));\n            values.Set(\"samples\", json::ArrayValue(samples));\n            values.Set(\"statistics\", SummaryJson(report.Summary()));\n            values.Set(\"operations\", json::IntegerValue(report.Operations() fit u64));\n            values.Set(\"checksum\", json::StringValue(std::ToString<u64>(report.Checksum())));\n            return json::ObjectValue(values);\n        \n}",
+      "usage": "std::benchmark::ReportJson(report)"
+    },
+    {
+      "id": "c92290757cbac5ac",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "MemoryJson",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::MemoryJson",
+      "signature": "fn MemoryJson(snapshot: MemorySnapshot) -> json::Value",
+      "visibility": "public",
+      "line": 418,
+      "modifiers": [],
+      "description": {
+        "en": "Serialize the declared benchmark observation/report as JSON.",
+        "tr": "Benchmark gözlem/raporunu JSON olarak yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "snapshot",
+          "type": "MemorySnapshot",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The snapshot input, with the exact declared MemorySnapshot type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen MemorySnapshot türünde snapshot girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "json::Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns json::Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan json::Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MemoryJson(snapshot: MemorySnapshot) -> json::Value {\n            mut values: Dict<string, json::Value> = {};\n            values.Set(\"scope\", json::StringValue(\"self-process; lifetime peak; OS accounting\"));\n            values.Set(\"residentBytes\", snapshot.residentAvailable ? json::IntegerValue(snapshot.residentBytes) : json::NullValue());\n            values.Set(\"peakResidentBytes\", snapshot.peakAvailable ? json::IntegerValue(snapshot.peakResidentBytes) : json::NullValue());\n            values.Set(\"privateBytes\", snapshot.privateAvailable ? json::IntegerValue(snapshot.privateBytes) : json::NullValue());\n            return json::ObjectValue(values);\n        \n}",
+      "usage": "std::benchmark::MemoryJson(snapshot)"
+    },
+    {
+      "id": "0a32ff0d799cffc8",
+      "module": "benchmark",
+      "kind": "function",
+      "name": "AllocationJson",
+      "owner": "std::benchmark",
+      "qualified": "std::benchmark::AllocationJson",
+      "signature": "fn AllocationJson(snapshot: AllocationSnapshot) -> json::Value",
+      "visibility": "public",
+      "line": 428,
+      "modifiers": [],
+      "description": {
+        "en": "Serialize the declared benchmark observation/report as JSON.",
+        "tr": "Benchmark gözlem/raporunu JSON olarak yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "snapshot",
+          "type": "AllocationSnapshot",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The snapshot input, with the exact declared AllocationSnapshot type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen AllocationSnapshot türünde snapshot girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "json::Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns json::Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan json::Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AllocationJson(snapshot: AllocationSnapshot) -> json::Value {\n            mut values: Dict<string, json::Value> = {};\n            values.Set(\"available\", json::BoolValue(snapshot.available));\n            values.Set(\"scope\", json::StringValue(\"diagnostic C++ global new/delete window; not RSS or malloc traffic\"));\n            if (snapshot.available)\n            {\n                values.Set(\"allocations\", json::IntegerValue(snapshot.allocations));\n                values.Set(\"frees\", json::IntegerValue(snapshot.frees));\n                values.Set(\"requestedBytes\", json::IntegerValue(snapshot.requestedBytes));\n                values.Set(\"freedBytes\", json::IntegerValue(snapshot.freedBytes));\n                values.Set(\"liveBytes\", json::IntegerValue(snapshot.liveBytes));\n                values.Set(\"peakBytes\", json::IntegerValue(snapshot.peakBytes));\n                values.Set(\"liveBlocks\", json::IntegerValue(snapshot.liveBlocks));\n                values.Set(\"peakBlocks\", json::IntegerValue(snapshot.peakBlocks));\n                values.Set(\"failures\", json::IntegerValue(snapshot.failures));\n            }\n\n            return json::ObjectValue(values);\n        \n}",
+      "usage": "std::benchmark::AllocationJson(snapshot)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/benchmark.wio",
+      "code": "use std::benchmark as bench;\n\nfn Entry() -> i32 {\n    let result = bench::Analyze([10.0, 20.0, 30.0]);\n    if (result.IsError()) {\n        return 1;\n    }\n\n    let summary = result.Value();\n    return summary.median == 20.0 ? 0 : 1;\n}\n"
+    }
+  ]
+}

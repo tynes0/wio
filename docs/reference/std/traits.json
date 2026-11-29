@@ -1,0 +1,998 @@
+{
+  "name": "traits",
+  "baseline": "0.20.8",
+  "sourcePath": "std/traits.wio",
+  "sourceSha256": "486adad7bb797a3e259da73b183cf8d52c2ae597e1b116faa2d38151f0a38b5f",
+  "overview": {
+    "en": "Compiler-known category facts and the declaration model for user-defined generic traits/constraints.",
+    "tr": "Derleyicinin tür kategori bilgileri ve kullanıcı generic trait/constraint bildirim modeli."
+  },
+  "notes": {
+    "en": "A user trait does not redefine primitive representation or make arbitrary native memory transfer-safe. Empty generic interfaces are current constraint declarations, not unfinished runtime objects.",
+    "tr": "Kullanıcı trait primitive gösterimini değiştirmez veya keyfi native belleği aktarım güvenli yapmaz. Boş generic interface mevcut constraint bildirimidir; eksik runtime object değildir."
+  },
+  "nativeHeaders": [
+    "std_type_traits.h"
+  ],
+  "entries": [
+    {
+      "id": "b5439a4f0a7bec2f",
+      "module": "traits",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "ce79cd3d6bb44ff3",
+      "module": "traits",
+      "kind": "realm",
+      "name": "traits",
+      "owner": "std",
+      "qualified": "std::traits",
+      "signature": "realm traits",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits"
+    },
+    {
+      "id": "571abf92e7c87d4c",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsInteger",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsInteger",
+      "signature": "interface IsInteger<T>",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsInteger"
+    },
+    {
+      "id": "c1b6e82842e223c4",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsNumeric",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsNumeric",
+      "signature": "interface IsNumeric<T>",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsNumeric"
+    },
+    {
+      "id": "fcb5b12d3b9fd375",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsFloating",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsFloating",
+      "signature": "interface IsFloating<T>",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsFloating"
+    },
+    {
+      "id": "dc3a912cc0e6055a",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsSigned",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsSigned",
+      "signature": "interface IsSigned<T>",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsSigned"
+    },
+    {
+      "id": "1bb08399224375a8",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsUnsigned",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsUnsigned",
+      "signature": "interface IsUnsigned<T>",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsUnsigned"
+    },
+    {
+      "id": "7c445a88355aee3b",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsEnum",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsEnum",
+      "signature": "interface IsEnum<T>",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsEnum"
+    },
+    {
+      "id": "e6f04f8c1324e5f8",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsFlagset",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsFlagset",
+      "signature": "interface IsFlagset<T>",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsFlagset"
+    },
+    {
+      "id": "50c31064b01656e8",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsObject",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsObject",
+      "signature": "interface IsObject<T>",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsObject"
+    },
+    {
+      "id": "6c2ecd2c74db6619",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsComponent",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsComponent",
+      "signature": "interface IsComponent<T>",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsComponent"
+    },
+    {
+      "id": "ee3d87a3befecc08",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsInterface",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsInterface",
+      "signature": "interface IsInterface<T>",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsInterface"
+    },
+    {
+      "id": "16a4f16b5b874be7",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsArray",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsArray",
+      "signature": "interface IsArray<T>",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsArray"
+    },
+    {
+      "id": "2fe58c15512ccfc3",
+      "module": "traits",
+      "kind": "interface",
+      "name": "IsReference",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsReference",
+      "signature": "interface IsReference<T>",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
+        "tr": "Açık ilişkili türün uyguladığı davranış/kısıt sözleşmesi."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::traits::IsReference"
+    },
+    {
+      "id": "b37759dc183eeeff",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsIntegerType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsIntegerType",
+      "signature": "fn IsIntegerType<T>() -> bool",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Integer type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Integer tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsIntegerValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsIntegerValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsIntegerType<T>() -> bool;",
+      "usage": "std::traits::IsIntegerType<T>()"
+    },
+    {
+      "id": "2a6189a226460bbd",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsNumericType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsNumericType",
+      "signature": "fn IsNumericType<T>() -> bool",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Numeric type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Numeric tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsNumericValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsNumericValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsNumericType<T>() -> bool;",
+      "usage": "std::traits::IsNumericType<T>()"
+    },
+    {
+      "id": "1dc0b7de0390e8a1",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsFloatingType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsFloatingType",
+      "signature": "fn IsFloatingType<T>() -> bool",
+      "visibility": "public",
+      "line": 54,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Floating type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Floating tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsFloatingValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsFloatingValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsFloatingType<T>() -> bool;",
+      "usage": "std::traits::IsFloatingType<T>()"
+    },
+    {
+      "id": "381e91cba81eddf6",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsSignedType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsSignedType",
+      "signature": "fn IsSignedType<T>() -> bool",
+      "visibility": "public",
+      "line": 58,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Signed type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Signed tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsSignedValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsSignedValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsSignedType<T>() -> bool;",
+      "usage": "std::traits::IsSignedType<T>()"
+    },
+    {
+      "id": "ae2c862b8be202c0",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsUnsignedType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsUnsignedType",
+      "signature": "fn IsUnsignedType<T>() -> bool",
+      "visibility": "public",
+      "line": 62,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Unsigned type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Unsigned tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsUnsignedValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsUnsignedValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsUnsignedType<T>() -> bool;",
+      "usage": "std::traits::IsUnsignedType<T>()"
+    },
+    {
+      "id": "69d76f60d9172fcd",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsArrayType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsArrayType",
+      "signature": "fn IsArrayType<T>() -> bool",
+      "visibility": "public",
+      "line": 66,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Array type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Array tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsArrayValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsArrayValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsArrayType<T>() -> bool;",
+      "usage": "std::traits::IsArrayType<T>()"
+    },
+    {
+      "id": "60a4eccb84cd0c0e",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsPrimitiveType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsPrimitiveType",
+      "signature": "fn IsPrimitiveType<T>() -> bool",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Primitive type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Primitive tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsPrimitiveValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsPrimitiveValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsPrimitiveType<T>() -> bool;",
+      "usage": "std::traits::IsPrimitiveType<T>()"
+    },
+    {
+      "id": "8b0152e2c3ae178d",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsStringType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsStringType",
+      "signature": "fn IsStringType<T>() -> bool",
+      "visibility": "public",
+      "line": 74,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported String type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği String tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsStringValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsStringValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsStringType<T>() -> bool;",
+      "usage": "std::traits::IsStringType<T>()"
+    },
+    {
+      "id": "e5566c40542e154a",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsTextType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsTextType",
+      "signature": "fn IsTextType<T>() -> bool",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Text type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Text tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsTextValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsTextValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsTextType<T>() -> bool;",
+      "usage": "std::traits::IsTextType<T>()"
+    },
+    {
+      "id": "80fa2867d74aaa17",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsDictionaryType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsDictionaryType",
+      "signature": "fn IsDictionaryType<T>() -> bool",
+      "visibility": "public",
+      "line": 82,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Dictionary type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Dictionary tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsDictionaryValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsDictionaryValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsDictionaryType<T>() -> bool;",
+      "usage": "std::traits::IsDictionaryType<T>()"
+    },
+    {
+      "id": "0b99ee1218e79802",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsEnumType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsEnumType",
+      "signature": "fn IsEnumType<T>() -> bool",
+      "visibility": "public",
+      "line": 86,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Enum type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Enum tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsEnumValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsEnumValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsEnumType<T>() -> bool;",
+      "usage": "std::traits::IsEnumType<T>()"
+    },
+    {
+      "id": "b3ef925ba84e4f6d",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsFlagsetType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsFlagsetType",
+      "signature": "fn IsFlagsetType<T>() -> bool",
+      "visibility": "public",
+      "line": 90,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Flagset type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Flagset tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsFlagsetValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsFlagsetValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsFlagsetType<T>() -> bool;",
+      "usage": "std::traits::IsFlagsetType<T>()"
+    },
+    {
+      "id": "a2ff04c146dbb9bb",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsObjectType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsObjectType",
+      "signature": "fn IsObjectType<T>() -> bool",
+      "visibility": "public",
+      "line": 94,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Object type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Object tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsObjectValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsObjectValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsObjectType<T>() -> bool;",
+      "usage": "std::traits::IsObjectType<T>()"
+    },
+    {
+      "id": "363cfdeda09bb917",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsComponentType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsComponentType",
+      "signature": "fn IsComponentType<T>() -> bool",
+      "visibility": "public",
+      "line": 98,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Component type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Component tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsComponentValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsComponentValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsComponentType<T>() -> bool;",
+      "usage": "std::traits::IsComponentType<T>()"
+    },
+    {
+      "id": "8ad814c64cd4b7c7",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsInterfaceType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsInterfaceType",
+      "signature": "fn IsInterfaceType<T>() -> bool",
+      "visibility": "public",
+      "line": 102,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Interface type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Interface tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsInterfaceValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsInterfaceValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsInterfaceType<T>() -> bool;",
+      "usage": "std::traits::IsInterfaceType<T>()"
+    },
+    {
+      "id": "2b0876af3f4f3112",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsSameType",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsSameType",
+      "signature": "fn IsSameType<Left, Right>() -> bool",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported Same type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği Same tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsSameValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Left",
+        "Right"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsSameValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsSameType<Left, Right>() -> bool;",
+      "usage": "std::traits::IsSameType<Left, Right>()"
+    },
+    {
+      "id": "c72b6f0fd32b2cc6",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsDefaultConstructible",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsDefaultConstructible",
+      "signature": "fn IsDefaultConstructible<T>() -> bool",
+      "visibility": "public",
+      "line": 110,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported DefaultConstructible type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği DefaultConstructible tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsDefaultConstructibleValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsDefaultConstructibleValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsDefaultConstructible<T>() -> bool;",
+      "usage": "std::traits::IsDefaultConstructible<T>()"
+    },
+    {
+      "id": "54d3e121819350c4",
+      "module": "traits",
+      "kind": "function",
+      "name": "IsCopyConstructible",
+      "owner": "std::traits",
+      "qualified": "std::traits::IsCopyConstructible",
+      "signature": "fn IsCopyConstructible<T>() -> bool",
+      "visibility": "public",
+      "line": 114,
+      "modifiers": [],
+      "description": {
+        "en": "Query the compiler-supported CopyConstructible type fact for the generic argument.",
+        "tr": "Generic argüman için derleyicinin desteklediği CopyConstructible tür bilgisini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsCopyConstructibleValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::traits::IsCopyConstructibleValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsCopyConstructible<T>() -> bool;",
+      "usage": "std::traits::IsCopyConstructible<T>()"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/traits.wio",
+      "code": "use std::traits as traits;\n\nfn Entry() -> i32 {\n    return traits::IsIntegerType<i32>() and not traits::IsIntegerType<string>() ? 0 : 1;\n}\n"
+    }
+  ]
+}

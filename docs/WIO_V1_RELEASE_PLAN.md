@@ -150,7 +150,7 @@ backend functionality.
   identifies where the budget ran out, not proof that that function is broken.
   The 0.20.1 policy selects unlimited normal application execution while keeping
   bounded embedding defaults, explicit CLI/manifest budgets and packaged policy
-  verification. See [policy and scope](WIO_0_20_1_RELEASE_NOTES.md). This closes
+  verification. See [policy and scope](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_1_RELEASE_NOTES.md). This closes
   the policy change, not the later non-JIT VM performance qualification.
 - **Bytecode-first VM builds:** pure-Wio executable compilation/execution must
   not require per-project C++ generation/compilation/linking; use bytecode and
@@ -174,25 +174,25 @@ backend functionality.
   Explicit native inputs and unsupported specializations keep the project bridge.
   Native-project ABI/dependency-closure cache separation remains open for the next
   narrow patch; do not mark this entire blocker closed. See
-  [implemented scope](WIO_0_20_2_RELEASE_NOTES.md).
+  [implemented scope](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_2_RELEASE_NOTES.md).
   **0.20.3 preparation:** native bridge requirement identities separate ABI,
   layouts, instantiations, dynamic Any codecs and retained C++ bodies from
   ordinary VM bodies. Reports do not enable reuse or include native file
   dependency validity. The next slices are 0.20.4 dependency tracking and
   0.20.5 safe adapter cache integration. See
-  [identity scope](WIO_0_20_3_RELEASE_NOTES.md).
+  [identity scope](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_3_RELEASE_NOTES.md).
   **0.20.4 preparation:** native bridge builds record transitive preprocessing
   dependencies, linker inputs, toolchain/options/environment and artifact hashes.
   Incomplete observations remain explicit; reports do not authorize reuse.
   Fresh preprocessing and link resolution are required for future cache validity.
   The next slice remains 0.20.5 safe adapter cache integration, not SDK closure.
-  See [dependency scope](WIO_0_20_4_RELEASE_NOTES.md).
+  See [dependency scope](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_4_RELEASE_NOTES.md).
   **0.20.5 implementation:** project VM executables can reuse a verified native
   adapter after fresh dependency/toolchain/link-resolution probes; ordinary Wio
   bodies still produce fresh bytecode. Private per-request cohorts connect the
   compiler output to CLI packaging. Unknown contexts bypass reuse. This does
   not close shared/static wrapper separation or SDK feature parity. See
-  [cache scope](WIO_0_20_5_RELEASE_NOTES.md); release qualification is required
+  [cache scope](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_5_RELEASE_NOTES.md); release qualification is required
   before treating the implementation as shipped.
   **Accepted 0.20.5 platform boundary (2026-11-28):** qualify native adapter reuse
   for classified Windows/Linux GNU toolchains. macOS keeps native compilation
@@ -275,7 +275,7 @@ accepted result. Focused passes do not establish universal parity.
 rounding defects (KI-018/KI-019/KI-020) are fixed. The focused 21-gate selection
 passes on Windows, Linux and macOS, including exact native/VM movement and value
 comparisons. Headless Pacman traces match without rewriting user logic. See
-[release qualification](WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
+[release qualification](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
 Resume custom-native library cache work next. The continuing parity contract
 remains a v1 gate; this correctness patch is not the later heavy VM optimization
 pass or a full-suite claim. Preserve impact-based test/release qualification.

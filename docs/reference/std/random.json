@@ -1,0 +1,2237 @@
+{
+  "name": "random",
+  "baseline": "0.20.8",
+  "sourcePath": "std/random.wio",
+  "sourceSha256": "a6f085b491730ad7eeed4f3d3429b280f3a42e0661f5f0419c1900b751038900",
+  "overview": {
+    "en": "Seeded MT19937, xoroshiro128+, LXM and Wichmann-Hill generators plus secure OS random bytes.",
+    "tr": "Başlangıç değerli MT19937, xoroshiro128+, LXM, Wichmann-Hill ve güvenli OS rastgele byte kaynağı."
+  },
+  "notes": {
+    "en": "The default alias is MT19937. Seeded PRNG output is for reproducibility/simulation, not secrets. SecureBytes is a separate OS facility. Preserve the exact bound/integer interval of each overload.",
+    "tr": "Varsayılan takma ad MT19937'dir. Seeded PRNG tekrarlanabilirlik/simülasyon içindir; secret için değil. SecureBytes ayrı OS aracıdır. Her overload'ın tam sınır/tamsayı aralığını koruyun."
+  },
+  "nativeHeaders": [
+    "std_random.h"
+  ],
+  "entries": [
+    {
+      "id": "8144d14a55b7cd5e",
+      "module": "random",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "331310475814bf1a",
+      "module": "random",
+      "kind": "realm",
+      "name": "random",
+      "owner": "std",
+      "qualified": "std::random",
+      "signature": "realm random",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::random"
+    },
+    {
+      "id": "ad7b7f79843a0a0d",
+      "module": "random",
+      "kind": "function",
+      "name": "SystemSeed",
+      "owner": "std::random",
+      "qualified": "std::random::SystemSeed",
+      "signature": "fn SystemSeed() -> u64",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Acquire an operating-system-derived PRNG seed.",
+        "tr": "İşletim sistemi kaynaklı PRNG seed alır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::SystemSeed)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::SystemSeed",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SystemSeed() -> u64;",
+      "usage": "std::random::SystemSeed()"
+    },
+    {
+      "id": "a3842b1d61ee3871",
+      "module": "random",
+      "kind": "function",
+      "name": "SecureBytes",
+      "owner": "std::random",
+      "qualified": "std::random::SecureBytes",
+      "signature": "fn SecureBytes(count: usize) -> byte[]",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Acquire random bytes from the declared secure OS source.",
+        "tr": "Güvenli OS kaynağından rastgele byte edinir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_random::SecureBytes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::SecureBytes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "byte[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SecureBytes(count: usize) -> byte[];",
+      "usage": "std::random::SecureBytes(count)"
+    },
+    {
+      "id": "721cae5498a163f0",
+      "module": "random",
+      "kind": "function",
+      "name": "MtSeed",
+      "owner": "std::random",
+      "qualified": "std::random::MtSeed",
+      "signature": "fn MtSeed(seed: u64, state: ref u32[], index: ref usize)",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Mt: Initialize/reseed the selected pseudorandom generator.",
+        "tr": "Mt: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937Seed)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Mt19937Seed",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "state",
+          "type": "ref u32[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "index",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn MtSeed(seed: u64, state: ref u32[], index: ref usize);",
+      "usage": "std::random::MtSeed(seed, state, index)"
+    },
+    {
+      "id": "8d813edd7fefaefa",
+      "module": "random",
+      "kind": "function",
+      "name": "MtNext",
+      "owner": "std::random",
+      "qualified": "std::random::MtNext",
+      "signature": "fn MtNext(state: ref u32[], index: ref usize) -> u32",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Mt: Advance the selected pseudorandom generator.",
+        "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937Next)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Mt19937Next",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "state",
+          "type": "ref u32[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "index",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MtNext(state: ref u32[], index: ref usize) -> u32;",
+      "usage": "std::random::MtNext(state, index)"
+    },
+    {
+      "id": "6e267bc6d65e2ed5",
+      "module": "random",
+      "kind": "function",
+      "name": "MtNextF64",
+      "owner": "std::random",
+      "qualified": "std::random::MtNextF64",
+      "signature": "fn MtNextF64(state: ref u32[], index: ref usize) -> f64",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Mt: Advance the selected pseudorandom generator.",
+        "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937NextF64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Mt19937NextF64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "state",
+          "type": "ref u32[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "index",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MtNextF64(state: ref u32[], index: ref usize) -> f64;",
+      "usage": "std::random::MtNextF64(state, index)"
+    },
+    {
+      "id": "34987695d3fc7329",
+      "module": "random",
+      "kind": "function",
+      "name": "MtNextBounded",
+      "owner": "std::random",
+      "qualified": "std::random::MtNextBounded",
+      "signature": "fn MtNextBounded(state: ref u32[], index: ref usize, maxExclusive: u32) -> u32",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Mt: Advance the selected pseudorandom generator.",
+        "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937NextBounded)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Mt19937NextBounded",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "state",
+          "type": "ref u32[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "index",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "maxExclusive",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxExclusive input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde maxExclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MtNextBounded(state: ref u32[], index: ref usize, maxExclusive: u32) -> u32;",
+      "usage": "std::random::MtNextBounded(state, index, maxExclusive)"
+    },
+    {
+      "id": "0abf40c59638bf3e",
+      "module": "random",
+      "kind": "function",
+      "name": "MtNextI32",
+      "owner": "std::random",
+      "qualified": "std::random::MtNextI32",
+      "signature": "fn MtNextI32( state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [],
+      "description": {
+        "en": "Mt: Advance the selected pseudorandom generator.",
+        "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937NextI32)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Mt19937NextI32",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "state",
+          "type": "ref u32[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "index",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "minInclusive",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minInclusive input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde minInclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxExclusive",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxExclusive input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde maxExclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MtNextI32( state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32;",
+      "usage": "std::random::MtNextI32(state, index, minInclusive, maxExclusive)"
+    },
+    {
+      "id": "36267c2331919c29",
+      "module": "random",
+      "kind": "object",
+      "name": "Mt19937",
+      "owner": "std::random",
+      "qualified": "std::random::Mt19937",
+      "signature": "object Mt19937",
+      "visibility": "public",
+      "line": 36,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::random::Mt19937"
+    },
+    {
+      "id": "ad5f51705a194b91",
+      "module": "random",
+      "kind": "field",
+      "name": "state",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::state",
+      "signature": "state: u32[]",
+      "visibility": "private",
+      "line": 37,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.state"
+    },
+    {
+      "id": "1f56241fc32a24c9",
+      "module": "random",
+      "kind": "field",
+      "name": "index",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::index",
+      "signature": "index: usize",
+      "visibility": "private",
+      "line": 38,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.index"
+    },
+    {
+      "id": "3abbd3aaaab0035e",
+      "module": "random",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::OnConstruct",
+      "signature": "fn OnConstruct(seed: u64)",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(seed: u64) {\n                self.state = [];\n                MtSeed(seed, ref self.state, ref self.index);\n            \n}",
+      "usage": "std::random::Mt19937(seed)"
+    },
+    {
+      "id": "46c6e4c14b490725",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU32",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::NextU32",
+      "signature": "fn NextU32() -> u32",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u32 output.",
+        "tr": "Üreteci ilerletip u32 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU32() -> u32 {\n                return MtNext(ref self.state, ref self.index);\n            \n}",
+      "usage": "receiver.NextU32()"
+    },
+    {
+      "id": "ce93e8dc43fdfa62",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU64",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::NextU64",
+      "signature": "fn NextU64() -> u64",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u64 output.",
+        "tr": "Üreteci ilerletip u64 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU64() -> u64 {\n                return ((self.NextU32() fit u64) << 32u64) | (self.NextU32() fit u64);\n            \n}",
+      "usage": "receiver.NextU64()"
+    },
+    {
+      "id": "bef75e259154462a",
+      "module": "random",
+      "kind": "method",
+      "name": "NextF64",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::NextF64",
+      "signature": "fn NextF64() -> f64",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its declared f64 sample.",
+        "tr": "Üreteci ilerletip f64 örneğini üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextF64() -> f64 {\n                return MtNextF64(ref self.state, ref self.index);\n            \n}",
+      "usage": "receiver.NextF64()"
+    },
+    {
+      "id": "367ac00f3034c64b",
+      "module": "random",
+      "kind": "method",
+      "name": "NextBool",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::NextBool",
+      "signature": "fn NextBool() -> bool",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce a boolean sample.",
+        "tr": "Üreteci ilerletip boolean örnek üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextBool() -> bool {\n                return (self.NextU32() & 1u32) == 1u32;\n            \n}",
+      "usage": "receiver.NextBool()"
+    },
+    {
+      "id": "d3eb0b9c0612c3a8",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU32",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::NextU32",
+      "signature": "fn NextU32(maxExclusive: u32) -> u32",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u32 output.",
+        "tr": "Üreteci ilerletip u32 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "maxExclusive",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxExclusive input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde maxExclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU32(maxExclusive: u32) -> u32 {\n                if (maxExclusive == 0u32) {\n                    return 0u32;\n                }\n                return MtNextBounded(ref self.state, ref self.index, maxExclusive);\n            \n}",
+      "usage": "receiver.NextU32(maxExclusive)"
+    },
+    {
+      "id": "bbcc448397c7bdf5",
+      "module": "random",
+      "kind": "method",
+      "name": "NextI32",
+      "owner": "std::random::Mt19937",
+      "qualified": "std::random::Mt19937::NextI32",
+      "signature": "fn NextI32(minInclusive: i32, maxExclusive: i32) -> i32",
+      "visibility": "public",
+      "line": 68,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator using the declared integer-bound contract.",
+        "tr": "Tamsayı sınır sözleşmesiyle üreteci ilerletir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "minInclusive",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minInclusive input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde minInclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxExclusive",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxExclusive input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde maxExclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextI32(minInclusive: i32, maxExclusive: i32) -> i32 {\n                return MtNextI32(ref self.state, ref self.index, minInclusive, maxExclusive);\n            \n}",
+      "usage": "receiver.NextI32(minInclusive, maxExclusive)"
+    },
+    {
+      "id": "39cbb9ed612a6170",
+      "module": "random",
+      "kind": "function",
+      "name": "XoroshiroSeed",
+      "owner": "std::random",
+      "qualified": "std::random::XoroshiroSeed",
+      "signature": "fn XoroshiroSeed(seed: u64, state0: ref u64, state1: ref u64)",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [],
+      "description": {
+        "en": "Xoroshiro: Initialize/reseed the selected pseudorandom generator.",
+        "tr": "Xoroshiro: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Xoroshiro128PlusSeed)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Xoroshiro128PlusSeed",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "state0",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state1",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn XoroshiroSeed(seed: u64, state0: ref u64, state1: ref u64);",
+      "usage": "std::random::XoroshiroSeed(seed, state0, state1)"
+    },
+    {
+      "id": "3458fcdf60cf69d1",
+      "module": "random",
+      "kind": "function",
+      "name": "XoroshiroNext",
+      "owner": "std::random",
+      "qualified": "std::random::XoroshiroNext",
+      "signature": "fn XoroshiroNext(state0: ref u64, state1: ref u64) -> u64",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Xoroshiro: Advance the selected pseudorandom generator.",
+        "tr": "Xoroshiro: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Xoroshiro128PlusNext)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Xoroshiro128PlusNext",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "state0",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state1",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn XoroshiroNext(state0: ref u64, state1: ref u64) -> u64;",
+      "usage": "std::random::XoroshiroNext(state0, state1)"
+    },
+    {
+      "id": "c400b869d7f8c486",
+      "module": "random",
+      "kind": "function",
+      "name": "XoroshiroNextF64",
+      "owner": "std::random",
+      "qualified": "std::random::XoroshiroNextF64",
+      "signature": "fn XoroshiroNextF64(state0: ref u64, state1: ref u64) -> f64",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Xoroshiro: Advance the selected pseudorandom generator.",
+        "tr": "Xoroshiro: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Xoroshiro128PlusNextF64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::Xoroshiro128PlusNextF64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "state0",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state1",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn XoroshiroNextF64(state0: ref u64, state1: ref u64) -> f64;",
+      "usage": "std::random::XoroshiroNextF64(state0, state1)"
+    },
+    {
+      "id": "1a52dcc5a8884e0e",
+      "module": "random",
+      "kind": "object",
+      "name": "Xoroshiro128Plus",
+      "owner": "std::random",
+      "qualified": "std::random::Xoroshiro128Plus",
+      "signature": "object Xoroshiro128Plus",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::random::Xoroshiro128Plus"
+    },
+    {
+      "id": "aa324048fdf19dbe",
+      "module": "random",
+      "kind": "field",
+      "name": "state0",
+      "owner": "std::random::Xoroshiro128Plus",
+      "qualified": "std::random::Xoroshiro128Plus::state0",
+      "signature": "state0: u64",
+      "visibility": "private",
+      "line": 86,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.state0"
+    },
+    {
+      "id": "36e8b4550f71ff88",
+      "module": "random",
+      "kind": "field",
+      "name": "state1",
+      "owner": "std::random::Xoroshiro128Plus",
+      "qualified": "std::random::Xoroshiro128Plus::state1",
+      "signature": "state1: u64",
+      "visibility": "private",
+      "line": 87,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.state1"
+    },
+    {
+      "id": "4b03267321f818e2",
+      "module": "random",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::random::Xoroshiro128Plus",
+      "qualified": "std::random::Xoroshiro128Plus::OnConstruct",
+      "signature": "fn OnConstruct(seed: u64)",
+      "visibility": "public",
+      "line": 89,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(seed: u64) {\n                XoroshiroSeed(seed, ref self.state0, ref self.state1);\n            \n}",
+      "usage": "std::random::Xoroshiro128Plus(seed)"
+    },
+    {
+      "id": "4a7061d57175af88",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU64",
+      "owner": "std::random::Xoroshiro128Plus",
+      "qualified": "std::random::Xoroshiro128Plus::NextU64",
+      "signature": "fn NextU64() -> u64",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u64 output.",
+        "tr": "Üreteci ilerletip u64 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU64() -> u64 {\n                return XoroshiroNext(ref self.state0, ref self.state1);\n            \n}",
+      "usage": "receiver.NextU64()"
+    },
+    {
+      "id": "2438b1dbc6dd5f5f",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU32",
+      "owner": "std::random::Xoroshiro128Plus",
+      "qualified": "std::random::Xoroshiro128Plus::NextU32",
+      "signature": "fn NextU32() -> u32",
+      "visibility": "public",
+      "line": 97,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u32 output.",
+        "tr": "Üreteci ilerletip u32 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU32() -> u32 {\n                return (self.NextU64() & 0xFFFFFFFFu64) fit u32;\n            \n}",
+      "usage": "receiver.NextU32()"
+    },
+    {
+      "id": "d1ea5d62cde6f31c",
+      "module": "random",
+      "kind": "method",
+      "name": "NextF64",
+      "owner": "std::random::Xoroshiro128Plus",
+      "qualified": "std::random::Xoroshiro128Plus::NextF64",
+      "signature": "fn NextF64() -> f64",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its declared f64 sample.",
+        "tr": "Üreteci ilerletip f64 örneğini üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextF64() -> f64 {\n                return XoroshiroNextF64(ref self.state0, ref self.state1);\n            \n}",
+      "usage": "receiver.NextF64()"
+    },
+    {
+      "id": "05faf300248e1dad",
+      "module": "random",
+      "kind": "function",
+      "name": "LxmSeedNative",
+      "owner": "std::random",
+      "qualified": "std::random::LxmSeedNative",
+      "signature": "fn LxmSeedNative(seed: u64, lcg: ref u64, state0: ref u64, state1: ref u64)",
+      "visibility": "public",
+      "line": 108,
+      "modifiers": [],
+      "description": {
+        "en": "Lxm: Initialize/reseed the selected pseudorandom generator.",
+        "tr": "Lxm: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::LxmSeed)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::LxmSeed",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "lcg",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state0",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state1",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn LxmSeedNative(seed: u64, lcg: ref u64, state0: ref u64, state1: ref u64);",
+      "usage": "std::random::LxmSeedNative(seed, lcg, state0, state1)"
+    },
+    {
+      "id": "81b5fbdd9d83818c",
+      "module": "random",
+      "kind": "function",
+      "name": "LxmNextNative",
+      "owner": "std::random",
+      "qualified": "std::random::LxmNextNative",
+      "signature": "fn LxmNextNative(lcg: ref u64, state0: ref u64, state1: ref u64) -> u64",
+      "visibility": "public",
+      "line": 112,
+      "modifiers": [],
+      "description": {
+        "en": "Lxm: Advance the selected pseudorandom generator.",
+        "tr": "Lxm: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::LxmNext)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::LxmNext",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "lcg",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state0",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state1",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LxmNextNative(lcg: ref u64, state0: ref u64, state1: ref u64) -> u64;",
+      "usage": "std::random::LxmNextNative(lcg, state0, state1)"
+    },
+    {
+      "id": "cf60fe82a244c9b4",
+      "module": "random",
+      "kind": "function",
+      "name": "LxmNextF64Native",
+      "owner": "std::random",
+      "qualified": "std::random::LxmNextF64Native",
+      "signature": "fn LxmNextF64Native(lcg: ref u64, state0: ref u64, state1: ref u64) -> f64",
+      "visibility": "public",
+      "line": 116,
+      "modifiers": [],
+      "description": {
+        "en": "Lxm: Advance the selected pseudorandom generator.",
+        "tr": "Lxm: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::LxmNextF64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::LxmNextF64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "lcg",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state0",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "state1",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LxmNextF64Native(lcg: ref u64, state0: ref u64, state1: ref u64) -> f64;",
+      "usage": "std::random::LxmNextF64Native(lcg, state0, state1)"
+    },
+    {
+      "id": "28cab1c1e7518106",
+      "module": "random",
+      "kind": "object",
+      "name": "Lxm",
+      "owner": "std::random",
+      "qualified": "std::random::Lxm",
+      "signature": "object Lxm",
+      "visibility": "public",
+      "line": 118,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::random::Lxm"
+    },
+    {
+      "id": "c3614e18207bf663",
+      "module": "random",
+      "kind": "field",
+      "name": "lcg",
+      "owner": "std::random::Lxm",
+      "qualified": "std::random::Lxm::lcg",
+      "signature": "lcg: u64",
+      "visibility": "private",
+      "line": 119,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.lcg"
+    },
+    {
+      "id": "e866a10e6c3f66a9",
+      "module": "random",
+      "kind": "field",
+      "name": "state0",
+      "owner": "std::random::Lxm",
+      "qualified": "std::random::Lxm::state0",
+      "signature": "state0: u64",
+      "visibility": "private",
+      "line": 120,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.state0"
+    },
+    {
+      "id": "8f675518b58aaf38",
+      "module": "random",
+      "kind": "field",
+      "name": "state1",
+      "owner": "std::random::Lxm",
+      "qualified": "std::random::Lxm::state1",
+      "signature": "state1: u64",
+      "visibility": "private",
+      "line": 121,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.state1"
+    },
+    {
+      "id": "ec1717e28d08ef52",
+      "module": "random",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::random::Lxm",
+      "qualified": "std::random::Lxm::OnConstruct",
+      "signature": "fn OnConstruct(seed: u64)",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(seed: u64) {\n                LxmSeedNative(seed, ref self.lcg, ref self.state0, ref self.state1);\n            \n}",
+      "usage": "std::random::Lxm(seed)"
+    },
+    {
+      "id": "12385cb62200e1ad",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU64",
+      "owner": "std::random::Lxm",
+      "qualified": "std::random::Lxm::NextU64",
+      "signature": "fn NextU64() -> u64",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u64 output.",
+        "tr": "Üreteci ilerletip u64 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU64() -> u64 {\n                return LxmNextNative(ref self.lcg, ref self.state0, ref self.state1);\n            \n}",
+      "usage": "receiver.NextU64()"
+    },
+    {
+      "id": "d66f4032d98c8c8d",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU32",
+      "owner": "std::random::Lxm",
+      "qualified": "std::random::Lxm::NextU32",
+      "signature": "fn NextU32() -> u32",
+      "visibility": "public",
+      "line": 131,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u32 output.",
+        "tr": "Üreteci ilerletip u32 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU32() -> u32 {\n                return (self.NextU64() & 0xFFFFFFFFu64) fit u32;\n            \n}",
+      "usage": "receiver.NextU32()"
+    },
+    {
+      "id": "07bb96fbe6e10070",
+      "module": "random",
+      "kind": "method",
+      "name": "NextF64",
+      "owner": "std::random::Lxm",
+      "qualified": "std::random::Lxm::NextF64",
+      "signature": "fn NextF64() -> f64",
+      "visibility": "public",
+      "line": 135,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its declared f64 sample.",
+        "tr": "Üreteci ilerletip f64 örneğini üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextF64() -> f64 {\n                return LxmNextF64Native(ref self.lcg, ref self.state0, ref self.state1);\n            \n}",
+      "usage": "receiver.NextF64()"
+    },
+    {
+      "id": "c85369bdfe46a3fa",
+      "module": "random",
+      "kind": "function",
+      "name": "WichmannHillSeedNative",
+      "owner": "std::random",
+      "qualified": "std::random::WichmannHillSeedNative",
+      "signature": "fn WichmannHillSeedNative(seed: u64, x: ref u32, y: ref u32, z: ref u32)",
+      "visibility": "public",
+      "line": 142,
+      "modifiers": [],
+      "description": {
+        "en": "WichmannHill: Initialize/reseed the selected pseudorandom generator.",
+        "tr": "WichmannHill: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::WichmannHillSeed)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::WichmannHillSeed",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "x",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "y",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "z",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WichmannHillSeedNative(seed: u64, x: ref u32, y: ref u32, z: ref u32);",
+      "usage": "std::random::WichmannHillSeedNative(seed, x, y, z)"
+    },
+    {
+      "id": "37a8ead3012ff9c7",
+      "module": "random",
+      "kind": "function",
+      "name": "WichmannHillNextNative",
+      "owner": "std::random",
+      "qualified": "std::random::WichmannHillNextNative",
+      "signature": "fn WichmannHillNextNative(x: ref u32, y: ref u32, z: ref u32) -> u32",
+      "visibility": "public",
+      "line": 146,
+      "modifiers": [],
+      "description": {
+        "en": "WichmannHill: Advance the selected pseudorandom generator.",
+        "tr": "WichmannHill: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::WichmannHillNext)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::WichmannHillNext",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "x",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "y",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "z",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn WichmannHillNextNative(x: ref u32, y: ref u32, z: ref u32) -> u32;",
+      "usage": "std::random::WichmannHillNextNative(x, y, z)"
+    },
+    {
+      "id": "a1271b1498657aae",
+      "module": "random",
+      "kind": "function",
+      "name": "WichmannHillNextF64Native",
+      "owner": "std::random",
+      "qualified": "std::random::WichmannHillNextF64Native",
+      "signature": "fn WichmannHillNextF64Native(x: ref u32, y: ref u32, z: ref u32) -> f64",
+      "visibility": "public",
+      "line": 150,
+      "modifiers": [],
+      "description": {
+        "en": "WichmannHill: Advance the selected pseudorandom generator.",
+        "tr": "WichmannHill: Seçilen sözde rastgele üreteci ilerletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::WichmannHillNextF64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_random::WichmannHillNextF64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "x",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "y",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "z",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn WichmannHillNextF64Native(x: ref u32, y: ref u32, z: ref u32) -> f64;",
+      "usage": "std::random::WichmannHillNextF64Native(x, y, z)"
+    },
+    {
+      "id": "577ae611e7309f68",
+      "module": "random",
+      "kind": "object",
+      "name": "WichmannHill",
+      "owner": "std::random",
+      "qualified": "std::random::WichmannHill",
+      "signature": "object WichmannHill",
+      "visibility": "public",
+      "line": 152,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::random::WichmannHill"
+    },
+    {
+      "id": "03e55b238c9bcb5f",
+      "module": "random",
+      "kind": "field",
+      "name": "x",
+      "owner": "std::random::WichmannHill",
+      "qualified": "std::random::WichmannHill::x",
+      "signature": "x: u32",
+      "visibility": "private",
+      "line": 153,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.x"
+    },
+    {
+      "id": "ae0894a1f2a9e329",
+      "module": "random",
+      "kind": "field",
+      "name": "y",
+      "owner": "std::random::WichmannHill",
+      "qualified": "std::random::WichmannHill::y",
+      "signature": "y: u32",
+      "visibility": "private",
+      "line": 154,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.y"
+    },
+    {
+      "id": "eceddf204cde1b12",
+      "module": "random",
+      "kind": "field",
+      "name": "z",
+      "owner": "std::random::WichmannHill",
+      "qualified": "std::random::WichmannHill::z",
+      "signature": "z: u32",
+      "visibility": "private",
+      "line": 155,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.z"
+    },
+    {
+      "id": "dab78c92164e8fc0",
+      "module": "random",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::random::WichmannHill",
+      "qualified": "std::random::WichmannHill::OnConstruct",
+      "signature": "fn OnConstruct(seed: u64)",
+      "visibility": "public",
+      "line": 157,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(seed: u64) {\n                WichmannHillSeedNative(seed, ref self.x, ref self.y, ref self.z);\n            \n}",
+      "usage": "std::random::WichmannHill(seed)"
+    },
+    {
+      "id": "566f77e060cb3909",
+      "module": "random",
+      "kind": "method",
+      "name": "NextU32",
+      "owner": "std::random::WichmannHill",
+      "qualified": "std::random::WichmannHill::NextU32",
+      "signature": "fn NextU32() -> u32",
+      "visibility": "public",
+      "line": 161,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its u32 output.",
+        "tr": "Üreteci ilerletip u32 çıktısını üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextU32() -> u32 {\n                return WichmannHillNextNative(ref self.x, ref self.y, ref self.z);\n            \n}",
+      "usage": "receiver.NextU32()"
+    },
+    {
+      "id": "5015c9aa11bc9850",
+      "module": "random",
+      "kind": "method",
+      "name": "NextF64",
+      "owner": "std::random::WichmannHill",
+      "qualified": "std::random::WichmannHill::NextF64",
+      "signature": "fn NextF64() -> f64",
+      "visibility": "public",
+      "line": 165,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Advance the generator and produce its declared f64 sample.",
+        "tr": "Üreteci ilerletip f64 örneğini üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextF64() -> f64 {\n                return WichmannHillNextF64Native(ref self.x, ref self.y, ref self.z);\n            \n}",
+      "usage": "receiver.NextF64()"
+    },
+    {
+      "id": "b11918cf133e7f55",
+      "module": "random",
+      "kind": "type",
+      "name": "Random",
+      "owner": "std::random",
+      "qualified": "std::random::Random",
+      "signature": "type Random = Mt19937",
+      "visibility": "public",
+      "line": 170,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::random::Random"
+    },
+    {
+      "id": "f409adcabba2ffae",
+      "module": "random",
+      "kind": "type",
+      "name": "Default",
+      "owner": "std::random",
+      "qualified": "std::random::Default",
+      "signature": "type Default = Mt19937",
+      "visibility": "public",
+      "line": 171,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::random::Default"
+    },
+    {
+      "id": "dbc0a615d8683a54",
+      "module": "random",
+      "kind": "function",
+      "name": "Create",
+      "owner": "std::random",
+      "qualified": "std::random::Create",
+      "signature": "fn Create() -> Random",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [],
+      "description": {
+        "en": "Create the module's configured value/resource.",
+        "tr": "Modülün ayarlı değer/kaynağını oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Random",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Random directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Random döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Create() -> Random {\n            return Random(SystemSeed());\n        \n}",
+      "usage": "std::random::Create()"
+    },
+    {
+      "id": "0dba152bc8065712",
+      "module": "random",
+      "kind": "function",
+      "name": "Create",
+      "owner": "std::random",
+      "qualified": "std::random::Create",
+      "signature": "fn Create(seed: u64) -> Random",
+      "visibility": "public",
+      "line": 177,
+      "modifiers": [],
+      "description": {
+        "en": "Create the module's configured value/resource.",
+        "tr": "Modülün ayarlı değer/kaynağını oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Random",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Random directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Random döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Create(seed: u64) -> Random {\n            return Random(seed);\n        \n}",
+      "usage": "std::random::Create(seed)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/random.wio",
+      "code": "use std::random as random;\n\nfn Entry() -> i32 {\n    let left = random::Mt19937(123u64);\n    let right = random::Mt19937(123u64);\n    // A seeded PRNG is reproducible, not a secret-token generator.\n    return left.NextU32() == right.NextU32() ? 0 : 1;\n}\n"
+    }
+  ]
+}

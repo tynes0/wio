@@ -1,0 +1,1320 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "Count() -> usize",
+      "description": "Number of bytes.",
+      "requirement": "",
+      "descriptionTr": "Byte sayısı."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "Empty() -> bool",
+      "description": "Whether the string is empty.",
+      "requirement": "",
+      "descriptionTr": "String'in boş olup olmadığı."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "Contains(value: string) -> bool",
+      "description": "Whether a substring exists.",
+      "requirement": "",
+      "descriptionTr": "Alt string bulunup bulunmadığı."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "Contains(value: char) -> bool",
+      "description": "Whether a byte/char exists.",
+      "requirement": "",
+      "descriptionTr": "Byte/char bulunup bulunmadığı."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "ContainsChar(value: char) -> bool",
+      "description": "Explicitly named char search.",
+      "requirement": "",
+      "descriptionTr": "Açık adlandırılmış char araması."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "StartsWith(prefix: string) -> bool",
+      "description": "Prefix check.",
+      "requirement": "",
+      "descriptionTr": "Önek denetimi."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "EndsWith(suffix: string) -> bool",
+      "description": "Suffix check.",
+      "requirement": "",
+      "descriptionTr": "Sonek denetimi."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "IndexOf(value: string) -> isize",
+      "description": "Byte index of the first match, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "İlk eşleşmenin byte indisi; yoksa `-1`."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "IndexOf(value: char) -> isize",
+      "description": "Index of the first char match, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "İlk char eşleşmesinin indisi; yoksa `-1`."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "LastIndexOf(value: string) -> isize",
+      "description": "Byte index of the last match, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "Son eşleşmenin byte indisi; yoksa `-1`."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "LastIndexOf(value: char) -> isize",
+      "description": "Index of the last char match, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "Son char eşleşmesinin indisi; yoksa `-1`."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "IndexOfChar(value: char) -> isize",
+      "description": "First char index, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "İlk char indisi; yoksa `-1`."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "LastIndexOfChar(value: char) -> isize",
+      "description": "Last char index, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "Son char indisi; yoksa `-1`."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "First() -> char",
+      "description": "First byte; an empty string is an error.",
+      "requirement": "",
+      "descriptionTr": "İlk byte; boş string hatadır."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "Last() -> char",
+      "description": "Last byte; an empty string is an error.",
+      "requirement": "",
+      "descriptionTr": "Son byte; boş string hatadır."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "Get(index: usize) -> std::Option<char>",
+      "description": "`Some` for a valid index, otherwise `None`.",
+      "requirement": "",
+      "descriptionTr": "Geçerli indiste `Some`; aksi durumda `None`."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "At(index: usize) -> char",
+      "description": "Direct byte access; an invalid index is an error.",
+      "requirement": "",
+      "descriptionTr": "Doğrudan byte erişimi; geçersiz indis hatadır."
+    },
+    {
+      "section": "string",
+      "group": "Reading and searching — no mutable receiver required",
+      "signature": "GetOr(index: usize, fallback: char) -> char",
+      "description": "Fallback char for an invalid index.",
+      "requirement": "",
+      "descriptionTr": "Geçersiz indiste kullanılan yedek char."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Slice(start: usize) -> string",
+      "description": "From the starting index to the end.",
+      "requirement": "",
+      "descriptionTr": "Başlangıç indisinden sona kadar."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Slice(start: usize, count: usize) -> string",
+      "description": "At most `count` bytes; the second argument is not an end index.",
+      "requirement": "",
+      "descriptionTr": "En çok `count` byte; ikinci argüman bitiş indisi değildir."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "SliceFrom(start: usize) -> string",
+      "description": "From the starting index to the end.",
+      "requirement": "",
+      "descriptionTr": "Başlangıç indisinden sona kadar."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Take(count: usize) -> string",
+      "description": "At most `count` bytes from the beginning.",
+      "requirement": "",
+      "descriptionTr": "Baştan en çok `count` byte."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Skip(count: usize) -> string",
+      "description": "Skips bytes at the beginning.",
+      "requirement": "",
+      "descriptionTr": "Baştaki byte'ları atlar."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Left(count: usize) -> string",
+      "description": "At most `count` bytes from the left.",
+      "requirement": "",
+      "descriptionTr": "Soldan en çok `count` byte."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Right(count: usize) -> string",
+      "description": "At most `count` bytes from the right.",
+      "requirement": "",
+      "descriptionTr": "Sağdan en çok `count` byte."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Trim() -> string",
+      "description": "Removes whitespace at both ends.",
+      "requirement": "",
+      "descriptionTr": "İki uçtaki boşluk karakterlerini kaldırır."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "TrimStart() -> string",
+      "description": "Removes leading whitespace.",
+      "requirement": "",
+      "descriptionTr": "Baştaki boşluk karakterlerini kaldırır."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "TrimEnd() -> string",
+      "description": "Removes trailing whitespace.",
+      "requirement": "",
+      "descriptionTr": "Sondaki boşluk karakterlerini kaldırır."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "ToLower() -> string",
+      "description": "Byte-based lowercase conversion, not full Unicode case folding.",
+      "requirement": "",
+      "descriptionTr": "Byte temelli küçük harf dönüşümü; tam Unicode case folding değildir."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "ToUpper() -> string",
+      "description": "Byte-based uppercase conversion.",
+      "requirement": "",
+      "descriptionTr": "Byte temelli büyük harf dönüşümü."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Replace(oldValue: string, newValue: string) -> string",
+      "description": "Replaces matching substrings.",
+      "requirement": "",
+      "descriptionTr": "Eşleşen alt string'leri değiştirir."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "ReplaceFirst(oldValue: string, newValue: string) -> string",
+      "description": "Replaces the first match.",
+      "requirement": "",
+      "descriptionTr": "İlk eşleşmeyi değiştirir."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Repeat(count: usize) -> string",
+      "description": "Repeated string.",
+      "requirement": "",
+      "descriptionTr": "Tekrarlanmış string."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Split(separator: string) -> string[]",
+      "description": "Splits on the separator.",
+      "requirement": "",
+      "descriptionTr": "Ayırıcıya göre böler."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Lines() -> string[]",
+      "description": "Splits into lines.",
+      "requirement": "",
+      "descriptionTr": "Satırlara böler."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "PadLeft(width: usize) -> string",
+      "description": "Pads with spaces on the left to at least the requested byte width.",
+      "requirement": "",
+      "descriptionTr": "İstenen byte genişliğine ulaşana kadar sola boşluk ekler."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "PadLeft(width: usize, fill: char) -> string",
+      "description": "Pads on the left with the supplied char.",
+      "requirement": "",
+      "descriptionTr": "Verilen char ile sola dolgu ekler."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "PadRight(width: usize) -> string",
+      "description": "Pads with spaces on the right.",
+      "requirement": "",
+      "descriptionTr": "Sağa boşluk ekler."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "PadRight(width: usize, fill: char) -> string",
+      "description": "Pads on the right with the supplied char.",
+      "requirement": "",
+      "descriptionTr": "Verilen char ile sağa dolgu ekler."
+    },
+    {
+      "section": "string",
+      "group": "Operations producing new values — no mutable receiver required",
+      "signature": "Reversed() -> string",
+      "description": "New string with its byte order reversed.",
+      "requirement": "",
+      "descriptionTr": "Byte sırası ters yeni string."
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToI8() -> i8",
+      "description": "`ToI8(base: i32) -> i8`",
+      "requirement": "",
+      "descriptionTr": "`ToI8(base: i32) -> i8`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToI16() -> i16",
+      "description": "`ToI16(base: i32) -> i16`",
+      "requirement": "",
+      "descriptionTr": "`ToI16(base: i32) -> i16`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToI32() -> i32",
+      "description": "`ToI32(base: i32) -> i32`",
+      "requirement": "",
+      "descriptionTr": "`ToI32(base: i32) -> i32`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToI64() -> i64",
+      "description": "`ToI64(base: i32) -> i64`",
+      "requirement": "",
+      "descriptionTr": "`ToI64(base: i32) -> i64`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToU8() -> u8",
+      "description": "`ToU8(base: i32) -> u8`",
+      "requirement": "",
+      "descriptionTr": "`ToU8(base: i32) -> u8`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToU16() -> u16",
+      "description": "`ToU16(base: i32) -> u16`",
+      "requirement": "",
+      "descriptionTr": "`ToU16(base: i32) -> u16`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToU32() -> u32",
+      "description": "`ToU32(base: i32) -> u32`",
+      "requirement": "",
+      "descriptionTr": "`ToU32(base: i32) -> u32`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToU64() -> u64",
+      "description": "`ToU64(base: i32) -> u64`",
+      "requirement": "",
+      "descriptionTr": "`ToU64(base: i32) -> u64`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToISize() -> isize",
+      "description": "`ToISize(base: i32) -> isize`",
+      "requirement": "",
+      "descriptionTr": "`ToISize(base: i32) -> isize`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToUSize() -> usize",
+      "description": "`ToUSize(base: i32) -> usize`",
+      "requirement": "",
+      "descriptionTr": "`ToUSize(base: i32) -> usize`"
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToF32() -> f32",
+      "description": "Floating-point parsing.",
+      "requirement": "",
+      "descriptionTr": "Kayan noktalı sayı ayrıştırma."
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToF64() -> f64",
+      "description": "Floating-point parsing.",
+      "requirement": "",
+      "descriptionTr": "Kayan noktalı sayı ayrıştırma."
+    },
+    {
+      "section": "string",
+      "group": "Type conversions — no mutable receiver required",
+      "signature": "ToBool() -> bool",
+      "description": "Boolean parsing.",
+      "requirement": "",
+      "descriptionTr": "Boolean ayrıştırma."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "Append(value: string) -> void",
+      "description": "Appends a string.",
+      "requirement": "",
+      "descriptionTr": "String ekler."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "Push(value: char) -> void",
+      "description": "Appends one byte.",
+      "requirement": "",
+      "descriptionTr": "Bir byte ekler."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "Insert(index: usize, value: string) -> void",
+      "description": "Inserts at the supplied position.",
+      "requirement": "",
+      "descriptionTr": "Verilen konuma ekler."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "Erase(start: usize, count: usize) -> void",
+      "description": "Removes the supplied range.",
+      "requirement": "",
+      "descriptionTr": "Verilen aralığı kaldırır."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "Clear() -> void",
+      "description": "Empties the string.",
+      "requirement": "",
+      "descriptionTr": "String'i boşaltır."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "Reverse() -> void",
+      "description": "Reverses byte order in place.",
+      "requirement": "",
+      "descriptionTr": "Byte sırasını yerinde ters çevirir."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "ReplaceInPlace(oldValue: string, newValue: string) -> void",
+      "description": "Replaces matches in place.",
+      "requirement": "",
+      "descriptionTr": "Eşleşmeleri yerinde değiştirir."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "TrimInPlace() -> void",
+      "description": "Removes whitespace at both ends in place.",
+      "requirement": "",
+      "descriptionTr": "İki uçtaki boşlukları yerinde kaldırır."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "ToLowerInPlace() -> void",
+      "description": "Lowercase conversion in place.",
+      "requirement": "",
+      "descriptionTr": "Yerinde küçük harf dönüşümü."
+    },
+    {
+      "section": "string",
+      "group": "In-place mutation — mutable receiver required",
+      "signature": "ToUpperInPlace() -> void",
+      "description": "Uppercase conversion in place.",
+      "requirement": "",
+      "descriptionTr": "Yerinde büyük harf dönüşümü."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "Count() -> usize",
+      "description": "Number of Unicode code points.",
+      "requirement": "",
+      "descriptionTr": "Unicode code-point sayısı."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "ByteCount() -> usize",
+      "description": "UTF-8 storage size.",
+      "requirement": "",
+      "descriptionTr": "UTF-8 depolama boyutu."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "Empty() -> bool",
+      "description": "Whether the text is empty.",
+      "requirement": "",
+      "descriptionTr": "Text'in boş olup olmadığı."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "Slice(start: usize) -> text",
+      "description": "From the code-point index to the end.",
+      "requirement": "",
+      "descriptionTr": "Code-point indisinden sona kadar."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "Slice(start: usize, count: usize) -> text",
+      "description": "Slice by code-point index and count.",
+      "requirement": "",
+      "descriptionTr": "Code-point indisi ve sayısıyla dilim."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "ToString() -> string",
+      "description": "Produces a UTF-8 byte string.",
+      "requirement": "",
+      "descriptionTr": "UTF-8 byte string üretir."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "Utf8() -> string",
+      "description": "Same built-in conversion as `ToString`.",
+      "requirement": "",
+      "descriptionTr": "`ToString` ile aynı yerleşik dönüşüm."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "Contains(value: text) -> bool",
+      "description": "Subtext search.",
+      "requirement": "",
+      "descriptionTr": "Alt text araması."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "StartsWith(prefix: text) -> bool",
+      "description": "Prefix check.",
+      "requirement": "",
+      "descriptionTr": "Önek denetimi."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "EndsWith(suffix: text) -> bool",
+      "description": "Suffix check.",
+      "requirement": "",
+      "descriptionTr": "Sonek denetimi."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "GraphemeCount() -> usize",
+      "description": "Number of grapheme clusters.",
+      "requirement": "",
+      "descriptionTr": "Grapheme kümesi sayısı."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "SliceGraphemes(start: usize, count: usize) -> text",
+      "description": "Slice by grapheme index and count.",
+      "requirement": "",
+      "descriptionTr": "Grapheme indisi ve sayısıyla dilim."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "DisplayWidth() -> usize",
+      "description": "Display-column calculation using Unicode width rules, not font pixel width.",
+      "requirement": "",
+      "descriptionTr": "Unicode genişlik kurallarıyla görüntü sütunu hesabı; font piksel genişliği değildir."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "CaseFold() -> text",
+      "description": "Unicode case folding.",
+      "requirement": "",
+      "descriptionTr": "Unicode case folding."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "CodePoints() -> u32[]",
+      "description": "Numeric code-point values.",
+      "requirement": "",
+      "descriptionTr": "Sayısal code-point değerleri."
+    },
+    {
+      "section": "text",
+      "group": "",
+      "signature": "Graphemes() -> text[]",
+      "description": "Grapheme fragments.",
+      "requirement": "",
+      "descriptionTr": "Grapheme parçaları."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Count() -> usize",
+      "description": "Number of elements.",
+      "requirement": "",
+      "descriptionTr": "Eleman sayısı."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Empty() -> bool",
+      "description": "Whether the array is empty.",
+      "requirement": "",
+      "descriptionTr": "Dizinin boş olup olmadığı."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Capacity() -> usize",
+      "description": "Dynamic capacity; `N` for a fixed-size array.",
+      "requirement": "",
+      "descriptionTr": "Dinamik kapasite; sabit dizide `N`."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Contains(value: T) -> bool",
+      "description": "Requires intrinsic equality support for `T`.",
+      "requirement": "",
+      "descriptionTr": "`T` için yerleşik eşitlik desteği ister."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "IndexOf(value: T) -> isize",
+      "description": "Requires equality support; first index, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "Eşitlik desteği ister; ilk indis veya `-1`."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "LastIndexOf(value: T) -> isize",
+      "description": "Requires equality support; last index, or `-1`.",
+      "requirement": "",
+      "descriptionTr": "Eşitlik desteği ister; son indis veya `-1`."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "First() -> T",
+      "description": "First element; an empty array is an error.",
+      "requirement": "",
+      "descriptionTr": "İlk eleman; boş dizi hatadır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Last() -> T",
+      "description": "Last element; an empty array is an error.",
+      "requirement": "",
+      "descriptionTr": "Son eleman; boş dizi hatadır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Get(index: usize) -> std::Option<T>",
+      "description": "`Some` for a valid index, otherwise `None`. * The current VM array-Get/Option.Value example fails with WVM1161 (KI-023); native succeeds. Use At only when the index is known valid; it is not the same absence contract.",
+      "requirement": "",
+      "descriptionTr": "Geçerli indiste `Some`; aksi durumda `None`. * Mevcut VM array-Get/Option.Value örneği WVM1161 verir (KI-023); native çalışır. At yalnız indis geçerliyken kullanılabilir; aynı yokluk sözleşmesi değildir."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "At(index: usize) -> T",
+      "description": "An invalid index is an error.",
+      "requirement": "",
+      "descriptionTr": "Geçersiz indis hatadır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "GetOr(index: usize, fallback: T) -> T",
+      "description": "Fallback value for an invalid index.",
+      "requirement": "",
+      "descriptionTr": "Geçersiz indiste kullanılan yedek değer."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Clone() -> A",
+      "description": "Copies the array value; does not automatically deep-clone elements.",
+      "requirement": "",
+      "descriptionTr": "Dizi değerini kopyalar; elemanları otomatik derin kopyalamaz."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Slice(start: usize) -> T[]",
+      "description": "Dynamic array from the starting index to the end.",
+      "requirement": "",
+      "descriptionTr": "Başlangıç indisinden sona dinamik dizi."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Slice(start: usize, count: usize) -> T[]",
+      "description": "At most `count` elements.",
+      "requirement": "",
+      "descriptionTr": "En çok `count` eleman."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Take(count: usize) -> T[]",
+      "description": "Elements from the beginning.",
+      "requirement": "",
+      "descriptionTr": "Baştaki elemanlar."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Skip(count: usize) -> T[]",
+      "description": "Skips elements at the beginning.",
+      "requirement": "",
+      "descriptionTr": "Baştaki elemanları atlar."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Concat(other: A) -> T[]",
+      "description": "Concatenated dynamic array.",
+      "requirement": "",
+      "descriptionTr": "Birleştirilmiş dinamik dizi."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Reversed() -> A",
+      "description": "New array with reversed order.",
+      "requirement": "",
+      "descriptionTr": "Sırası ters yeni dizi."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Join(separator: string) -> string",
+      "description": "Only for `T = string`.",
+      "requirement": "",
+      "descriptionTr": "Yalnızca `T = string` için."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — no mutable receiver required",
+      "signature": "Sorted() -> A",
+      "description": "Requires intrinsic ordering support; sorted copy.",
+      "requirement": "",
+      "descriptionTr": "Yerleşik sıralama desteği ister; sıralanmış kopya."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — mutable receiver required",
+      "signature": "Fill(value: T) -> void",
+      "description": "Changes the values of existing elements.",
+      "requirement": "",
+      "descriptionTr": "Mevcut elemanların değerlerini değiştirir."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — mutable receiver required",
+      "signature": "Reverse() -> void",
+      "description": "Reverses in place.",
+      "requirement": "",
+      "descriptionTr": "Yerinde ters çevirir."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Shared by both array types — mutable receiver required",
+      "signature": "Sort() -> void",
+      "description": "Requires intrinsic ordering support; sorts in place.",
+      "requirement": "",
+      "descriptionTr": "Yerleşik sıralama desteği ister; yerinde sıralar."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "Push(value: T) -> void",
+      "description": "Appends an element.",
+      "requirement": "",
+      "descriptionTr": "Sona eleman ekler."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "PushFront(value: T) -> void",
+      "description": "Prepends an element.",
+      "requirement": "",
+      "descriptionTr": "Başa eleman ekler."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "Pop() -> T",
+      "description": "Removes and returns the last element; an empty array is an error.",
+      "requirement": "",
+      "descriptionTr": "Son elemanı kaldırıp döndürür; boş dizi hatadır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "PopFront() -> T",
+      "description": "Removes and returns the first element; an empty array is an error.",
+      "requirement": "",
+      "descriptionTr": "İlk elemanı kaldırıp döndürür; boş dizi hatadır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "Insert(index: usize, value: T) -> void",
+      "description": "Inserts an element at a position.",
+      "requirement": "",
+      "descriptionTr": "Konuma eleman ekler."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "RemoveAt(index: usize) -> void",
+      "description": "Removes the element at a position.",
+      "requirement": "",
+      "descriptionTr": "Konumdaki elemanı kaldırır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "Remove(value: T) -> bool",
+      "description": "Requires equality support; removes the first match and reports whether removal occurred.",
+      "requirement": "",
+      "descriptionTr": "Eşitlik desteği ister; ilk eşleşmeyi kaldırır ve kaldırma olup olmadığını bildirir."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "Clear() -> void",
+      "description": "Empties the array.",
+      "requirement": "",
+      "descriptionTr": "Diziyi boşaltır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "Extend(other: T[]) -> void",
+      "description": "Appends the other array's elements.",
+      "requirement": "",
+      "descriptionTr": "Diğer dizinin elemanlarını sona ekler."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "Reserve(capacity: usize) -> void",
+      "description": "Reserves capacity without changing the element count.",
+      "requirement": "",
+      "descriptionTr": "Eleman sayısını değiştirmeden kapasite ayırır."
+    },
+    {
+      "section": "Arrays: T[] and [T; N]",
+      "group": "Dynamic T[] only — mutable receiver required",
+      "signature": "ShrinkToFit() -> void",
+      "description": "Requests a reduction of excess capacity.",
+      "requirement": "",
+      "descriptionTr": "Fazla kapasitenin azaltılmasını ister."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "Count() -> usize",
+      "description": "Number of entries.",
+      "requirement": "",
+      "descriptionTr": "Kayıt sayısı."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "Empty() -> bool",
+      "description": "Whether the dictionary is empty.",
+      "requirement": "",
+      "descriptionTr": "Sözlüğün boş olup olmadığı."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "ContainsKey(key: K) -> bool",
+      "description": "Whether the key exists.",
+      "requirement": "",
+      "descriptionTr": "Anahtarın var olup olmadığı."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "ContainsValue(value: V) -> bool",
+      "description": "Requires intrinsic equality support for `V`.",
+      "requirement": "",
+      "descriptionTr": "`V` için yerleşik eşitlik desteği ister."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "Get(key: K) -> std::Option<V>",
+      "description": "`Some` if the key exists, otherwise `None`.",
+      "requirement": "",
+      "descriptionTr": "Anahtar varsa `Some`; aksi durumda `None`."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "At(key: K) -> V",
+      "description": "A missing key is an error.",
+      "requirement": "",
+      "descriptionTr": "Eksik anahtar hatadır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "GetOr(key: K, fallback: V) -> V",
+      "description": "Fallback value for a missing key.",
+      "requirement": "",
+      "descriptionTr": "Eksik anahtarda kullanılan yedek değer."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "TryGet(key: K, outValue: ref V) -> bool",
+      "description": "Writes to the output and returns `true` if found; otherwise leaves the output unchanged.",
+      "requirement": "",
+      "descriptionTr": "Bulunursa çıktı parametresine yazar ve `true` döndürür; yoksa çıktıyı değiştirmez."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "Keys() -> K[]",
+      "description": "Dynamic array of keys.",
+      "requirement": "",
+      "descriptionTr": "Anahtarların dinamik dizisi."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "Values() -> V[]",
+      "description": "Dynamic array of values.",
+      "requirement": "",
+      "descriptionTr": "Değerlerin dinamik dizisi."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "Clone() -> D",
+      "description": "Dictionary copy; does not deep-clone object handles stored as values.",
+      "requirement": "",
+      "descriptionTr": "Sözlük kopyası; değer olarak saklanan object handle'ları derin kopyalamaz."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — no mutable receiver required",
+      "signature": "Merge(other: D) -> D",
+      "description": "Merged copy; `other` wins on duplicate keys.",
+      "requirement": "",
+      "descriptionTr": "Birleşmiş kopya; aynı anahtarda `other` kazanır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — mutable receiver required",
+      "signature": "Set(key: K, value: V) -> void",
+      "description": "Inserts or replaces a value.",
+      "requirement": "",
+      "descriptionTr": "Değer ekler veya değiştirir."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — mutable receiver required",
+      "signature": "GetOrAdd(key: K, fallback: V) -> V",
+      "description": "Returns an existing value, or inserts and returns the fallback.",
+      "requirement": "",
+      "descriptionTr": "Mevcut değeri döndürür; yoksa yedeği ekleyip döndürür."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — mutable receiver required",
+      "signature": "Extend(other: D) -> void",
+      "description": "Merges in place; the other value wins on duplicate keys.",
+      "requirement": "",
+      "descriptionTr": "Yerinde birleştirir; aynı anahtarda diğer değer kazanır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — mutable receiver required",
+      "signature": "Clear() -> void",
+      "description": "Removes all entries.",
+      "requirement": "",
+      "descriptionTr": "Tüm kayıtları kaldırır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Shared — mutable receiver required",
+      "signature": "Remove(key: K) -> bool",
+      "description": "Removes the key and reports whether removal occurred.",
+      "requirement": "",
+      "descriptionTr": "Anahtarı kaldırır ve kaldırma olup olmadığını bildirir."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Tree<K, V> only — no mutable receiver required",
+      "signature": "FirstKey() -> K",
+      "description": "Smallest key; an empty Tree is an error.",
+      "requirement": "",
+      "descriptionTr": "En küçük anahtar; boş Tree hatadır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Tree<K, V> only — no mutable receiver required",
+      "signature": "FirstValue() -> V",
+      "description": "Value of the smallest key; an empty Tree is an error.",
+      "requirement": "",
+      "descriptionTr": "En küçük anahtarın değeri; boş Tree hatadır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Tree<K, V> only — no mutable receiver required",
+      "signature": "LastKey() -> K",
+      "description": "Largest key; an empty Tree is an error.",
+      "requirement": "",
+      "descriptionTr": "En büyük anahtar; boş Tree hatadır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Tree<K, V> only — no mutable receiver required",
+      "signature": "LastValue() -> V",
+      "description": "Value of the largest key; an empty Tree is an error.",
+      "requirement": "",
+      "descriptionTr": "En büyük anahtarın değeri; boş Tree hatadır."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Tree<K, V> only — no mutable receiver required",
+      "signature": "FloorKeyOr(key: K, fallback: K) -> K",
+      "description": "Largest key less than or equal to the supplied key, or the fallback.",
+      "requirement": "",
+      "descriptionTr": "Verilen anahtara eşit/küçük en büyük anahtar; yoksa yedek."
+    },
+    {
+      "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
+      "group": "Tree<K, V> only — no mutable receiver required",
+      "signature": "CeilKeyOr(key: K, fallback: K) -> K",
+      "description": "Smallest key greater than or equal to the supplied key, or the fallback.",
+      "requirement": "",
+      "descriptionTr": "Verilen anahtara eşit/büyük en küçük anahtar; yoksa yedek."
+    },
+    {
+      "section": "enum",
+      "group": "",
+      "signature": "Name() -> string",
+      "description": "Name of the enum value.",
+      "requirement": "",
+      "descriptionTr": "Enum değerinin adı."
+    },
+    {
+      "section": "enum",
+      "group": "",
+      "signature": "Value() -> U",
+      "description": "Value in the enum's underlying integer type.",
+      "requirement": "",
+      "descriptionTr": "Enum'un alttaki tamsayı türünde değeri."
+    },
+    {
+      "section": "enum",
+      "group": "",
+      "signature": "IsValid() -> bool",
+      "description": "Whether this is one of the declared enum values.",
+      "requirement": "",
+      "descriptionTr": "Bildirilen enum değerlerinden biri olup olmadığı."
+    },
+    {
+      "section": "flagset",
+      "group": "",
+      "signature": "Name() -> string",
+      "description": "Name representation of the flagset.",
+      "requirement": "",
+      "descriptionTr": "Flagset'in ad gösterimi."
+    },
+    {
+      "section": "flagset",
+      "group": "",
+      "signature": "Has(flags: F) -> bool",
+      "description": "Whether all supplied bits are present.",
+      "requirement": "",
+      "descriptionTr": "Verilen bitlerin tümünün bulunup bulunmadığı."
+    },
+    {
+      "section": "flagset",
+      "group": "",
+      "signature": "HasAny(flags: F) -> bool",
+      "description": "Whether at least one supplied bit is present.",
+      "requirement": "",
+      "descriptionTr": "Verilen bitlerden en az birinin bulunup bulunmadığı."
+    },
+    {
+      "section": "flagset",
+      "group": "",
+      "signature": "With(flags: F) -> F",
+      "description": "New value with the bits added.",
+      "requirement": "",
+      "descriptionTr": "Bitler eklenmiş yeni değer."
+    },
+    {
+      "section": "flagset",
+      "group": "",
+      "signature": "Without(flags: F) -> F",
+      "description": "New value with the bits removed.",
+      "requirement": "",
+      "descriptionTr": "Bitler kaldırılmış yeni değer."
+    },
+    {
+      "section": "flagset",
+      "group": "",
+      "signature": "Toggle(flags: F) -> F",
+      "description": "New value with the supplied bits toggled.",
+      "requirement": "",
+      "descriptionTr": "Verilen bitler terslenmiş yeni değer."
+    },
+    {
+      "section": "flagset",
+      "group": "",
+      "signature": "Clear() -> F",
+      "description": "New value with all bits cleared.",
+      "requirement": "",
+      "descriptionTr": "Tüm bitler temizlenmiş yeni değer."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Start() -> coroutine<T>",
+      "description": "Starts the task and returns the task handle.",
+      "requirement": "",
+      "descriptionTr": "Task'ı başlatır ve task handle döndürür."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Cancel() -> void",
+      "description": "Requests cancellation; does not forcibly terminate a thread.",
+      "requirement": "",
+      "descriptionTr": "İptal ister; thread'i zorla sonlandırmaz."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "IsReady() -> bool",
+      "description": "Whether the task has completed.",
+      "requirement": "",
+      "descriptionTr": "Task'ın tamamlanıp tamamlanmadığı."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "IsCancelled() -> bool",
+      "description": "Cancellation state.",
+      "requirement": "",
+      "descriptionTr": "İptal durumu."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "IsFaulted() -> bool",
+      "description": "Whether the task completed with a failure.",
+      "requirement": "",
+      "descriptionTr": "Task'ın hatayla tamamlanıp tamamlanmadığı."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "WaitFor(milliseconds: u64) -> bool",
+      "description": "Timed wait on the calling thread; `true` if ready.",
+      "requirement": "",
+      "descriptionTr": "Çağıran thread'de süreli bekler; hazırsa `true`."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Block() -> T",
+      "description": "Blocks the calling thread until the result is available.",
+      "requirement": "",
+      "descriptionTr": "Sonuç gelene kadar çağıran thread'i bloklar."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Poll() -> std::async::TaskPoll<T>",
+      "description": "Retrieves status, optional result and failure information without waiting.",
+      "requirement": "",
+      "descriptionTr": "Beklemeden durum, isteğe bağlı sonuç ve hata bilgisini alır."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Within(milliseconds: u64) -> coroutine<std::Option<T>>",
+      "description": "Async operation producing `Some` on success or `None` on timeout.",
+      "requirement": "",
+      "descriptionTr": "Başarıda `Some`, timeout'ta `None` üreten async işlem."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "CancelAfter(milliseconds: u64) -> coroutine<void>",
+      "description": "Async operation requesting cancellation after the delay if the task is still incomplete.",
+      "requirement": "",
+      "descriptionTr": "Task hâlâ tamamlanmadıysa süre sonunda iptal isteyen async işlem."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Detach() -> void",
+      "description": "Leaves the task running detached.",
+      "requirement": "",
+      "descriptionTr": "Task'ı detached olarak çalışır bırakır."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Start() -> coroutine<void>",
+      "description": "Starts the void task.",
+      "requirement": "",
+      "descriptionTr": "Void task'ı başlatır."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Block() -> void",
+      "description": "Blocks until completion without producing a value.",
+      "requirement": "",
+      "descriptionTr": "Değer üretmeden tamamlanana kadar bloklar."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Poll() -> std::async::VoidTaskPoll",
+      "description": "Status and failure information without a result value.",
+      "requirement": "",
+      "descriptionTr": "Sonuç değeri olmadan durum ve hata bilgisi."
+    },
+    {
+      "section": "Async: coroutine<T> and coroutine<void>",
+      "group": "",
+      "signature": "Within(milliseconds: u64) -> coroutine<bool>",
+      "description": "`true` if completed within the timeout, otherwise `false`.",
+      "requirement": "",
+      "descriptionTr": "Süre içinde tamamlanırsa `true`; aksi durumda `false`."
+    },
+    {
+      "section": "Generic/value pack members",
+      "group": "",
+      "signature": "size",
+      "description": "No arguments; `usize`.",
+      "requirement": "Generic/value/type packs and pack storage.",
+      "descriptionTr": "Argüman yok; `usize`.",
+      "requirementTr": "Generic/value/type pack ve pack depolaması."
+    },
+    {
+      "section": "Generic/value pack members",
+      "group": "",
+      "signature": "array",
+      "description": "No arguments; a value-pack view or type-pack view.",
+      "requirement": "Value view for value packs, type view for type packs.",
+      "descriptionTr": "Argüman yok; value-pack veya type-pack görünümü.",
+      "requirementTr": "Value pack için değer görünümü, type pack için tür görünümü."
+    },
+    {
+      "section": "Generic/value pack members",
+      "group": "",
+      "signature": "ToStaticArray<T>() -> [T; N]",
+      "description": "One explicit generic element type; no runtime arguments.",
+      "requirement": "Value packs/views/storage; `N` is the pack element count.",
+      "descriptionTr": "Bir açık generic eleman türü; runtime argümanı yok.",
+      "requirementTr": "Value pack/görünüm/depolama; `N` pack eleman sayısıdır."
+    }
+  ]
+}

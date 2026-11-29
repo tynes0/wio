@@ -27,7 +27,7 @@ and `spawn blocking expression`. It retains ordinary lexical scope ownership,
 returns the same `Task<T>`, and applies the existing `Send` capture check at the
 source boundary.
 
-The 0.11 contract remains in [`WIO_ASYNC_MODEL.md`](./WIO_ASYNC_MODEL.md). This
+The 0.11 contract remains in [`WIO_ASYNC_MODEL.md`](en/async.md). This
 document records what comes next without reopening that frozen foundation.
 
 ## 1. Product rule

@@ -98,7 +98,7 @@ unit tests, snapshot unit tests, requirements unit tests and SDK version
 contract, plus bounded SHA-256 workspace. The existing Wio std hash/random/time
 test also passed. This is scoped validation, not a full suite. Cross-platform
 and packaged-release evidence is recorded in the
-[release qualification](WIO_0_20_6_RELEASE_NOTES.md#release-qualification).
+[release qualification](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_6_RELEASE_NOTES.md#release-qualification).
 The cache integration group includes VM helper insertion with
 native `any` and coroutine values, corrupt cached source recovery, input/output
 alias protection, explicit rebuild and fresh private-cohort execution.

@@ -1,0 +1,8 @@
+use std::vector;
+
+fn Entry() -> i32 {
+    let position = std::Vector2(3.0, 4.0);
+    mut copy = position;
+    copy.x = 9.0;
+    return position.Length() == 5.0 and position.x == 3.0 ? 0 : 1;
+}

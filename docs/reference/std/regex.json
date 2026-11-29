@@ -1,0 +1,3035 @@
+{
+  "name": "regex",
+  "baseline": "0.20.8",
+  "sourcePath": "std/regex.wio",
+  "sourceSha256": "55d7aef54fe2606b0dd9527b0ce772a9a8d6b8ed51c92c8ed9aa910a22c455cb",
+  "overview": {
+    "en": "Regular-expression matching/search/replacement/splitting, detailed captures and bounded-safety helpers.",
+    "tr": "Regex eşleme/arama/değiştirme/bölme, ayrıntılı capture ve sınırlı güvenlik yardımcıları."
+  },
+  "notes": {
+    "en": "A malformed pattern is not the same as no match. PatternLooksSafe is a heuristic, not a proof arbitrary patterns cannot consume excessive resources. Use limits and input policy; preserve capture offset/count units.",
+    "tr": "Bozuk desen eşleşme bulunamaması değildir. PatternLooksSafe sezgiseldir; keyfi desenin fazla kaynak tüketmeyeceğini kanıtlamaz. Limit ve girdi politikası kullanın; capture offset/count birimini koruyun."
+  },
+  "nativeHeaders": [
+    "std_regex.h"
+  ],
+  "entries": [
+    {
+      "id": "01bfe11ff5da6839",
+      "module": "regex",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "7a5ab85dbfad32ab",
+      "module": "regex",
+      "kind": "realm",
+      "name": "regex",
+      "owner": "std",
+      "qualified": "std::regex",
+      "signature": "realm regex",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex"
+    },
+    {
+      "id": "8ab3187eb485bcab",
+      "module": "regex",
+      "kind": "enum",
+      "name": "Error",
+      "owner": "std::regex",
+      "qualified": "std::regex::Error",
+      "signature": "enum Error",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Native]\n        [Type(u8)]\n        [CppName(wio::runtime::std_regex::RegexError)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::RegexError",
+      "compatibility": false,
+      "usage": "std::regex::Error"
+    },
+    {
+      "id": "4808a1fcbdb4e5e6",
+      "module": "regex",
+      "kind": "enum_case",
+      "name": "none",
+      "owner": "std::regex::Error",
+      "qualified": "std::regex::Error::none",
+      "signature": "none = 0u8",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Error::none"
+    },
+    {
+      "id": "7f94c5259e3e2321",
+      "module": "regex",
+      "kind": "enum_case",
+      "name": "invalid_pattern",
+      "owner": "std::regex::Error",
+      "qualified": "std::regex::Error::invalid_pattern",
+      "signature": "invalid_pattern = 1u8",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Error::invalid_pattern"
+    },
+    {
+      "id": "f2e5f1e23581b121",
+      "module": "regex",
+      "kind": "enum_case",
+      "name": "runtime_error",
+      "owner": "std::regex::Error",
+      "qualified": "std::regex::Error::runtime_error",
+      "signature": "runtime_error = 2u8",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Error::runtime_error"
+    },
+    {
+      "id": "4d028b6ceb9dab83",
+      "module": "regex",
+      "kind": "enum_case",
+      "name": "limit_exceeded",
+      "owner": "std::regex::Error",
+      "qualified": "std::regex::Error::limit_exceeded",
+      "signature": "limit_exceeded = 3u8",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Error::limit_exceeded"
+    },
+    {
+      "id": "13c94453a157a500",
+      "module": "regex",
+      "kind": "component",
+      "name": "Capture",
+      "owner": "std::regex",
+      "qualified": "std::regex::Capture",
+      "signature": "component Capture",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Capture"
+    },
+    {
+      "id": "7a257d0036618269",
+      "module": "regex",
+      "kind": "field",
+      "name": "matched",
+      "owner": "std::regex::Capture",
+      "qualified": "std::regex::Capture::matched",
+      "signature": "matched: bool",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.matched"
+    },
+    {
+      "id": "00bfd42101a68ad8",
+      "module": "regex",
+      "kind": "field",
+      "name": "byteIndex",
+      "owner": "std::regex::Capture",
+      "qualified": "std::regex::Capture::byteIndex",
+      "signature": "byteIndex: usize",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.byteIndex"
+    },
+    {
+      "id": "97bacc3746b692d1",
+      "module": "regex",
+      "kind": "field",
+      "name": "byteLength",
+      "owner": "std::regex::Capture",
+      "qualified": "std::regex::Capture::byteLength",
+      "signature": "byteLength: usize",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.byteLength"
+    },
+    {
+      "id": "450632c118589c3c",
+      "module": "regex",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::regex::Capture",
+      "qualified": "std::regex::Capture::value",
+      "signature": "value: string",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "59b59304d6701725",
+      "module": "regex",
+      "kind": "component",
+      "name": "Match",
+      "owner": "std::regex",
+      "qualified": "std::regex::Match",
+      "signature": "component Match",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Match"
+    },
+    {
+      "id": "b0d1f3f4dd393ae8",
+      "module": "regex",
+      "kind": "field",
+      "name": "found",
+      "owner": "std::regex::Match",
+      "qualified": "std::regex::Match::found",
+      "signature": "found: bool",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.found"
+    },
+    {
+      "id": "7ab8bd1ca8c7e5b3",
+      "module": "regex",
+      "kind": "field",
+      "name": "index",
+      "owner": "std::regex::Match",
+      "qualified": "std::regex::Match::index",
+      "signature": "index: usize",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.index"
+    },
+    {
+      "id": "b6796c98b702c114",
+      "module": "regex",
+      "kind": "field",
+      "name": "length",
+      "owner": "std::regex::Match",
+      "qualified": "std::regex::Match::length",
+      "signature": "length: usize",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.length"
+    },
+    {
+      "id": "39330deb05e90037",
+      "module": "regex",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::regex::Match",
+      "qualified": "std::regex::Match::value",
+      "signature": "value: string",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "6e621dea10e9d115",
+      "module": "regex",
+      "kind": "field",
+      "name": "groups",
+      "owner": "std::regex::Match",
+      "qualified": "std::regex::Match::groups",
+      "signature": "groups: string[]",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.groups"
+    },
+    {
+      "id": "38ec62a16b900d8f",
+      "module": "regex",
+      "kind": "field",
+      "name": "captures",
+      "owner": "std::regex::Match",
+      "qualified": "std::regex::Match::captures",
+      "signature": "captures: Capture[]",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.captures"
+    },
+    {
+      "id": "42361b4cb233ef12",
+      "module": "regex",
+      "kind": "function",
+      "name": "ErrorName",
+      "owner": "std::regex",
+      "qualified": "std::regex::ErrorName",
+      "signature": "fn ErrorName(error: Error) -> string",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Map the module's error discriminator to a readable name.",
+        "tr": "Modülün hata ayırıcısını okunabilir ada eşler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::ToString)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::ToString",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "Error",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared Error type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Error türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ErrorName(error: Error) -> string;",
+      "usage": "std::regex::ErrorName(error)"
+    },
+    {
+      "id": "cd2425bd435e6f66",
+      "module": "regex",
+      "kind": "function",
+      "name": "ErrorCode",
+      "owner": "std::regex",
+      "qualified": "std::regex::ErrorCode",
+      "signature": "fn ErrorCode(error: Error) -> i32",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Expose the module's stable numeric error code.",
+        "tr": "Modülün sabit sayısal hata kodunu sunar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::ErrorValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::ErrorValue",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "Error",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared Error type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Error türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ErrorCode(error: Error) -> i32;",
+      "usage": "std::regex::ErrorCode(error)"
+    },
+    {
+      "id": "50dd7a9cd6198de5",
+      "module": "regex",
+      "kind": "function",
+      "name": "TryIsMatchNative",
+      "owner": "std::regex",
+      "qualified": "std::regex::TryIsMatchNative",
+      "signature": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Test regex matching while preserving invalid-pattern errors. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Geçersiz desen hatasını koruyarak regex eşleşmesini denetler. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryIsMatch)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::TryIsMatch",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "matched",
+          "type": "ref bool",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref Error",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string) -> bool;",
+      "usage": "std::regex::TryIsMatchNative(input, pattern, ignoreCase, matched, error, message)"
+    },
+    {
+      "id": "359bcf3852fe0fe5",
+      "module": "regex",
+      "kind": "function",
+      "name": "TryFindNative",
+      "owner": "std::regex",
+      "qualified": "std::regex::TryFindNative",
+      "signature": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Search for a matching value using this overload's absence contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryFind)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::TryFind",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "found",
+          "type": "ref bool",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "index",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "length",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "groups",
+          "type": "ref string[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref Error",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string) -> bool;",
+      "usage": "std::regex::TryFindNative(input, pattern, ignoreCase, found, index, length, value, groups, error, message)"
+    },
+    {
+      "id": "2198a7778ea94cb2",
+      "module": "regex",
+      "kind": "function",
+      "name": "TryFindAllNative",
+      "owner": "std::regex",
+      "qualified": "std::regex::TryFindAllNative",
+      "signature": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Find matches according to the declared result/capture contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Sonuç/capture sözleşmesiyle eşleşmeleri bulur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryFindAll)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::TryFindAll",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "matches",
+          "type": "ref string[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref Error",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string) -> bool;",
+      "usage": "std::regex::TryFindAllNative(input, pattern, ignoreCase, matches, error, message)"
+    },
+    {
+      "id": "9a950993ff0b5191",
+      "module": "regex",
+      "kind": "function",
+      "name": "TryFindAllDetailedNative",
+      "owner": "std::regex",
+      "qualified": "std::regex::TryFindAllDetailedNative",
+      "signature": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Return detailed regex matches and captures. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Ayrıntılı regex eşleşme ve capture döndürür. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_regex::TryFindAllDetailed)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::TryFindAllDetailed",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxMatches",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxMatches input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maxMatches girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxCaptureGroups",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxCaptureGroups input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maxCaptureGroups girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "values",
+          "type": "ref string[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "indices",
+          "type": "ref usize[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "lengths",
+          "type": "ref usize[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "captureValues",
+          "type": "ref string[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "captureIndices",
+          "type": "ref usize[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "captureLengths",
+          "type": "ref usize[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "captureMatched",
+          "type": "ref u8[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "captureCounts",
+          "type": "ref usize[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref Error",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string) -> bool;",
+      "usage": "std::regex::TryFindAllDetailedNative(input, pattern, ignoreCase, maxMatches, maxCaptureGroups, values, indices, lengths, captureValues, captureIndices, captureLengths, captureMatched, captureCounts, error, message)"
+    },
+    {
+      "id": "8cda7135723d4f6a",
+      "module": "regex",
+      "kind": "function",
+      "name": "TryReplaceNative",
+      "owner": "std::regex",
+      "qualified": "std::regex::TryReplaceNative",
+      "signature": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Produce or apply the replacement according to this overload's receiver/result contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Bu overload'ın alıcı/sonuç sözleşmesine göre değiştirmeyi üretir veya uygular. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryReplace)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::TryReplace",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The replacement input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde replacement girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref Error",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string) -> bool;",
+      "usage": "std::regex::TryReplaceNative(input, pattern, replacement, ignoreCase, output, error, message)"
+    },
+    {
+      "id": "16f6ae8b731f5f11",
+      "module": "regex",
+      "kind": "function",
+      "name": "TrySplitNative",
+      "owner": "std::regex",
+      "qualified": "std::regex::TrySplitNative",
+      "signature": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Split contents according to the declared delimiter/pattern contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Bildirilen ayırıcı/desen sözleşmesiyle içeriği böler. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TrySplit)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::TrySplit",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref string[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref Error",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string) -> bool;",
+      "usage": "std::regex::TrySplitNative(input, pattern, ignoreCase, output, error, message)"
+    },
+    {
+      "id": "e48d1e45845599e4",
+      "module": "regex",
+      "kind": "function",
+      "name": "Escape",
+      "owner": "std::regex",
+      "qualified": "std::regex::Escape",
+      "signature": "fn Escape(value: string) -> string",
+      "visibility": "public",
+      "line": 116,
+      "modifiers": [],
+      "description": {
+        "en": "Escape text for the module's regex/JSON syntax.",
+        "tr": "Metni modülün regex/JSON sözdizimi için escape eder."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::Escape)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::Escape",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Escape(value: string) -> string;",
+      "usage": "std::regex::Escape(value)"
+    },
+    {
+      "id": "c78f1784c76baf40",
+      "module": "regex",
+      "kind": "function",
+      "name": "PatternLooksSafe",
+      "owner": "std::regex",
+      "qualified": "std::regex::PatternLooksSafe",
+      "signature": "fn PatternLooksSafe(pattern: string) -> bool",
+      "visibility": "public",
+      "line": 118,
+      "modifiers": [],
+      "description": {
+        "en": "Apply a heuristic regex-pattern safety check, not a proof of bounded execution.",
+        "tr": "Sınırlı yürütme kanıtı değil sezgisel regex güvenliği denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_regex::PatternLooksSafe)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_regex::PatternLooksSafe",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PatternLooksSafe(pattern: string) -> bool;",
+      "usage": "std::regex::PatternLooksSafe(pattern)"
+    },
+    {
+      "id": "8adb31b37d016642",
+      "module": "regex",
+      "kind": "component",
+      "name": "Limits",
+      "owner": "std::regex",
+      "qualified": "std::regex::Limits",
+      "signature": "component Limits",
+      "visibility": "public",
+      "line": 121,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Limits"
+    },
+    {
+      "id": "8d7c001b696130b6",
+      "module": "regex",
+      "kind": "field",
+      "name": "maxInputBytes",
+      "owner": "std::regex::Limits",
+      "qualified": "std::regex::Limits::maxInputBytes",
+      "signature": "maxInputBytes: usize",
+      "visibility": "public",
+      "line": 122,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maxInputBytes"
+    },
+    {
+      "id": "98c7c4458281c094",
+      "module": "regex",
+      "kind": "field",
+      "name": "maxPatternBytes",
+      "owner": "std::regex::Limits",
+      "qualified": "std::regex::Limits::maxPatternBytes",
+      "signature": "maxPatternBytes: usize",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maxPatternBytes"
+    },
+    {
+      "id": "03418fa3e0f1577d",
+      "module": "regex",
+      "kind": "field",
+      "name": "maxMatches",
+      "owner": "std::regex::Limits",
+      "qualified": "std::regex::Limits::maxMatches",
+      "signature": "maxMatches: usize",
+      "visibility": "public",
+      "line": 124,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maxMatches"
+    },
+    {
+      "id": "262f4dbad9f72dc0",
+      "module": "regex",
+      "kind": "field",
+      "name": "maxCaptureGroups",
+      "owner": "std::regex::Limits",
+      "qualified": "std::regex::Limits::maxCaptureGroups",
+      "signature": "maxCaptureGroups: usize",
+      "visibility": "public",
+      "line": 125,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maxCaptureGroups"
+    },
+    {
+      "id": "6d7ca69f9aa8c359",
+      "module": "regex",
+      "kind": "function",
+      "name": "DefaultLimits",
+      "owner": "std::regex",
+      "qualified": "std::regex::DefaultLimits",
+      "signature": "fn DefaultLimits() -> Limits",
+      "visibility": "public",
+      "line": 128,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the module's default operation limits.",
+        "tr": "Modülün varsayılan işlem limitlerini oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Limits",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Limits directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Limits döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DefaultLimits() -> Limits {\n            mut limits = Limits();\n            limits.maxInputBytes = 1048576usize;\n            limits.maxPatternBytes = 4096usize;\n            limits.maxMatches = 10000usize;\n            limits.maxCaptureGroups = 64usize;\n            return limits;\n        \n}",
+      "usage": "std::regex::DefaultLimits()"
+    },
+    {
+      "id": "610daecebec7a941",
+      "module": "regex",
+      "kind": "function",
+      "name": "CheckSafety",
+      "owner": "std::regex",
+      "qualified": "std::regex::CheckSafety",
+      "signature": "fn CheckSafety(input: string, pattern: string, limits: Limits) -> std::UnitResult",
+      "visibility": "public",
+      "line": 137,
+      "modifiers": [],
+      "description": {
+        "en": "Validate a pattern/input against the declared limits.",
+        "tr": "Desen/girdiyi belirtilen limitlere göre doğrular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "limits",
+          "type": "Limits",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The limits input, with the exact declared Limits type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Limits türünde limits girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn CheckSafety(input: string, pattern: string, limits: Limits) -> std::UnitResult {\n            if (input.Count() > limits.maxInputBytes or pattern.Count() > limits.maxPatternBytes) {\n                return std::ErrUnit(std::MakeResultError(\n                    std::ResultDomain::runtime, 3, \"Regular-expression input limit exceeded.\"));\n            }\n            if (not PatternLooksSafe(pattern)) {\n                return std::ErrUnit(std::MakeResultError(\n                    std::ResultDomain::runtime, 4, \"Potentially unsafe regular-expression pattern rejected.\"));\n            }\n            return std::OkUnit();\n        \n}",
+      "usage": "std::regex::CheckSafety(input, pattern, limits)"
+    },
+    {
+      "id": "85201d134b1725a0",
+      "module": "regex",
+      "kind": "function",
+      "name": "IsMatchSafe",
+      "owner": "std::regex",
+      "qualified": "std::regex::IsMatchSafe",
+      "signature": "fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> std::Result<bool>",
+      "visibility": "public",
+      "line": 149,
+      "modifiers": [],
+      "description": {
+        "en": "Apply declared regex safety limits before matching.",
+        "tr": "Eşleşme öncesi regex güvenlik limitini uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "limits",
+          "type": "Limits",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The limits input, with the exact declared Limits type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Limits türünde limits girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<bool>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> std::Result<bool> {\n            let safety = CheckSafety(input, pattern, limits);\n            if (safety.IsError()) { return std::Err<bool>(safety.ErrorValue()); }\n            return IsMatch(input, pattern);\n        \n}",
+      "usage": "std::regex::IsMatchSafe(input, pattern, limits)"
+    },
+    {
+      "id": "801c630371541355",
+      "module": "regex",
+      "kind": "function",
+      "name": "MakeError",
+      "owner": "std::regex",
+      "qualified": "std::regex::MakeError",
+      "signature": "fn MakeError(error: Error, message: string) -> std::ResultError",
+      "visibility": "public",
+      "line": 155,
+      "modifiers": [],
+      "description": {
+        "en": "Construct this module's structured error value.",
+        "tr": "Modülün yapısal hata değerini oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "Error",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared Error type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Error türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns std::ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan std::ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeError(error: Error, message: string) -> std::ResultError {\n            mut finalMessage = message;\n            if (finalMessage == \"\") {\n                finalMessage = \"regex error \" + ErrorName(error);\n            }\n            return std::MakeResultError(std::ResultDomain::runtime, ErrorCode(error), finalMessage);\n        \n}",
+      "usage": "std::regex::MakeError(error, message)"
+    },
+    {
+      "id": "d263c5968a5a9c27",
+      "module": "regex",
+      "kind": "function",
+      "name": "IsMatch",
+      "owner": "std::regex",
+      "qualified": "std::regex::IsMatch",
+      "signature": "fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> std::Result<bool>",
+      "visibility": "public",
+      "line": 163,
+      "modifiers": [],
+      "description": {
+        "en": "Test regex matching while preserving invalid-pattern errors.",
+        "tr": "Geçersiz desen hatasını koruyarak regex eşleşmesini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<bool>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> std::Result<bool> {\n            mut matched = false;\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryIsMatchNative(input, pattern, ignoreCase, ref matched, ref error, ref message)) {\n                return std::Ok<bool>(matched);\n            }\n            return std::Err<bool>(MakeError(error, message));\n        \n}",
+      "usage": "std::regex::IsMatch(input, pattern, ignoreCase)"
+    },
+    {
+      "id": "07737969550eaba1",
+      "module": "regex",
+      "kind": "function",
+      "name": "IsMatch",
+      "owner": "std::regex",
+      "qualified": "std::regex::IsMatch",
+      "signature": "fn IsMatch(input: string, pattern: string) -> std::Result<bool>",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [],
+      "description": {
+        "en": "Test regex matching while preserving invalid-pattern errors.",
+        "tr": "Geçersiz desen hatasını koruyarak regex eşleşmesini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "std::Result<bool>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn IsMatch(input: string, pattern: string) -> std::Result<bool> {\n            return IsMatch(input, pattern, false);\n        \n}",
+      "usage": "std::regex::IsMatch(input, pattern)"
+    },
+    {
+      "id": "9f440b4ba67d3b8d",
+      "module": "regex",
+      "kind": "function",
+      "name": "Find",
+      "owner": "std::regex",
+      "qualified": "std::regex::Find",
+      "signature": "fn Find(input: string, pattern: string, ignoreCase: bool) -> std::Result<Match>",
+      "visibility": "public",
+      "line": 177,
+      "modifiers": [],
+      "description": {
+        "en": "Search for a matching value using this overload's absence contract.",
+        "tr": "Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Match>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Find(input: string, pattern: string, ignoreCase: bool) -> std::Result<Match> {\n            mut result = Match();\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryFindNative(\n                    input,\n                    pattern,\n                    ignoreCase,\n                    ref result.found,\n                    ref result.index,\n                    ref result.length,\n                    ref result.value,\n                    ref result.groups,\n                    ref error,\n                    ref message)) {\n                return std::Ok<Match>(result);\n            }\n            return std::Err<Match>(MakeError(error, message));\n        \n}",
+      "usage": "std::regex::Find(input, pattern, ignoreCase)"
+    },
+    {
+      "id": "660e13348a57b325",
+      "module": "regex",
+      "kind": "function",
+      "name": "Find",
+      "owner": "std::regex",
+      "qualified": "std::regex::Find",
+      "signature": "fn Find(input: string, pattern: string) -> std::Result<Match>",
+      "visibility": "public",
+      "line": 197,
+      "modifiers": [],
+      "description": {
+        "en": "Search for a matching value using this overload's absence contract.",
+        "tr": "Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "std::Result<Match>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Find(input: string, pattern: string) -> std::Result<Match> {\n            return Find(input, pattern, false);\n        \n}",
+      "usage": "std::regex::Find(input, pattern)"
+    },
+    {
+      "id": "6ce0acccf227c707",
+      "module": "regex",
+      "kind": "function",
+      "name": "FindAll",
+      "owner": "std::regex",
+      "qualified": "std::regex::FindAll",
+      "signature": "fn FindAll(input: string, pattern: string, ignoreCase: bool) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 201,
+      "modifiers": [],
+      "description": {
+        "en": "Find matches according to the declared result/capture contract.",
+        "tr": "Sonuç/capture sözleşmesiyle eşleşmeleri bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FindAll(input: string, pattern: string, ignoreCase: bool) -> std::Result<string[]> {\n            mut matches: string[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryFindAllNative(input, pattern, ignoreCase, ref matches, ref error, ref message)) {\n                return std::Ok<string[]>(matches);\n            }\n            return std::Err<string[]>(MakeError(error, message));\n        \n}",
+      "usage": "std::regex::FindAll(input, pattern, ignoreCase)"
+    },
+    {
+      "id": "b376924115c1ab77",
+      "module": "regex",
+      "kind": "function",
+      "name": "FindAll",
+      "owner": "std::regex",
+      "qualified": "std::regex::FindAll",
+      "signature": "fn FindAll(input: string, pattern: string) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 211,
+      "modifiers": [],
+      "description": {
+        "en": "Find matches according to the declared result/capture contract.",
+        "tr": "Sonuç/capture sözleşmesiyle eşleşmeleri bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FindAll(input: string, pattern: string) -> std::Result<string[]> {\n            return FindAll(input, pattern, false);\n        \n}",
+      "usage": "std::regex::FindAll(input, pattern)"
+    },
+    {
+      "id": "8a1c961ab4967922",
+      "module": "regex",
+      "kind": "function",
+      "name": "FindAllMatchesSafe",
+      "owner": "std::regex",
+      "qualified": "std::regex::FindAllMatchesSafe",
+      "signature": "fn FindAllMatchesSafe( input: string, pattern: string, ignoreCase: bool, limits: Limits ) -> std::Result<Match[]>",
+      "visibility": "public",
+      "line": 215,
+      "modifiers": [],
+      "description": {
+        "en": "Return detailed matches after declared safety checks.",
+        "tr": "Güvenlik kontrollerinden sonra ayrıntılı eşleşme döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "limits",
+          "type": "Limits",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The limits input, with the exact declared Limits type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Limits türünde limits girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Match[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FindAllMatchesSafe( input: string, pattern: string, ignoreCase: bool, limits: Limits ) -> std::Result<Match[]> {\n            let safety = CheckSafety(input, pattern, limits);\n            if (safety.IsError()) { return std::Err<Match[]>(safety.ErrorValue()); }\n\n            mut values: string[] = [];\n            mut indices: usize[] = [];\n            mut lengths: usize[] = [];\n            mut captureValues: string[] = [];\n            mut captureIndices: usize[] = [];\n            mut captureLengths: usize[] = [];\n            mut captureMatched: u8[] = [];\n            mut captureCounts: usize[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (not TryFindAllDetailedNative(\n                    input,\n                    pattern,\n                    ignoreCase,\n                    limits.maxMatches,\n                    limits.maxCaptureGroups,\n                    ref values,\n                    ref indices,\n                    ref lengths,\n                    ref captureValues,\n                    ref captureIndices,\n                    ref captureLengths,\n                    ref captureMatched,\n                    ref captureCounts,\n                    ref error,\n                    ref message)) {\n                return std::Err<Match[]>(MakeError(error, message));\n            }\n\n            mut matches: Match[] = [];\n            mut captureOffset = 0usize;\n            mut matchIndex = 0usize;\n            while (matchIndex < values.Count()) {\n                mut found = Match();\n                found.found = true;\n                found.index = indices[matchIndex];\n                found.length = lengths[matchIndex];\n                found.value = values[matchIndex];\n                found.groups = [];\n                found.captures = [];\n                mut groupIndex = 0usize;\n                while (groupIndex < captureCounts[matchIndex]) {\n                    let flatIndex = captureOffset + groupIndex;\n                    mut capture = Capture();\n                    capture.matched = captureMatched[flatIndex] != 0u8;\n                    capture.byteIndex = captureIndices[flatIndex];\n                    capture.byteLength = captureLengths[flatIndex];\n                    capture.value = captureValues[flatIndex];\n                    found.groups.Push(capture.value);\n                    found.captures.Push(capture);\n                    groupIndex += 1usize;\n                }\n                captureOffset += captureCounts[matchIndex];\n                matches.Push(found);\n                matchIndex += 1usize;\n            }\n            return std::Ok(matches);\n        \n}",
+      "usage": "std::regex::FindAllMatchesSafe(input, pattern, ignoreCase, limits)"
+    },
+    {
+      "id": "dd75b9c91ccfe15b",
+      "module": "regex",
+      "kind": "function",
+      "name": "FindAllMatches",
+      "owner": "std::regex",
+      "qualified": "std::regex::FindAllMatches",
+      "signature": "fn FindAllMatches(input: string, pattern: string, ignoreCase: bool) -> std::Result<Match[]>",
+      "visibility": "public",
+      "line": 283,
+      "modifiers": [],
+      "description": {
+        "en": "Return detailed regex matches and captures.",
+        "tr": "Ayrıntılı regex eşleşme ve capture döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Match[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FindAllMatches(input: string, pattern: string, ignoreCase: bool) -> std::Result<Match[]> {\n            return FindAllMatchesSafe(input, pattern, ignoreCase, DefaultLimits());\n        \n}",
+      "usage": "std::regex::FindAllMatches(input, pattern, ignoreCase)"
+    },
+    {
+      "id": "07077d5c571f1029",
+      "module": "regex",
+      "kind": "function",
+      "name": "FindAllMatches",
+      "owner": "std::regex",
+      "qualified": "std::regex::FindAllMatches",
+      "signature": "fn FindAllMatches(input: string, pattern: string) -> std::Result<Match[]>",
+      "visibility": "public",
+      "line": 287,
+      "modifiers": [],
+      "description": {
+        "en": "Return detailed regex matches and captures.",
+        "tr": "Ayrıntılı regex eşleşme ve capture döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "std::Result<Match[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FindAllMatches(input: string, pattern: string) -> std::Result<Match[]> {\n            return FindAllMatches(input, pattern, false);\n        \n}",
+      "usage": "std::regex::FindAllMatches(input, pattern)"
+    },
+    {
+      "id": "00b92b097eb1db70",
+      "module": "regex",
+      "kind": "function",
+      "name": "Replace",
+      "owner": "std::regex",
+      "qualified": "std::regex::Replace",
+      "signature": "fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> std::Result<string>",
+      "visibility": "public",
+      "line": 291,
+      "modifiers": [],
+      "description": {
+        "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
+        "tr": "Bu overload'ın alıcı/sonuç sözleşmesine göre değiştirmeyi üretir veya uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The replacement input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde replacement girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> std::Result<string> {\n            mut output = \"\";\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryReplaceNative(input, pattern, replacement, ignoreCase, ref output, ref error, ref message)) {\n                return std::Ok<string>(output);\n            }\n            return std::Err<string>(MakeError(error, message));\n        \n}",
+      "usage": "std::regex::Replace(input, pattern, replacement, ignoreCase)"
+    },
+    {
+      "id": "f22840e74532bec4",
+      "module": "regex",
+      "kind": "function",
+      "name": "Replace",
+      "owner": "std::regex",
+      "qualified": "std::regex::Replace",
+      "signature": "fn Replace(input: string, pattern: string, replacement: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 301,
+      "modifiers": [],
+      "description": {
+        "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
+        "tr": "Bu overload'ın alıcı/sonuç sözleşmesine göre değiştirmeyi üretir veya uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The replacement input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde replacement girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Replace(input: string, pattern: string, replacement: string) -> std::Result<string> {\n            return Replace(input, pattern, replacement, false);\n        \n}",
+      "usage": "std::regex::Replace(input, pattern, replacement)"
+    },
+    {
+      "id": "ee5785567afbf900",
+      "module": "regex",
+      "kind": "function",
+      "name": "Split",
+      "owner": "std::regex",
+      "qualified": "std::regex::Split",
+      "signature": "fn Split(input: string, pattern: string, ignoreCase: bool) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 305,
+      "modifiers": [],
+      "description": {
+        "en": "Split contents according to the declared delimiter/pattern contract.",
+        "tr": "Bildirilen ayırıcı/desen sözleşmesiyle içeriği böler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Split(input: string, pattern: string, ignoreCase: bool) -> std::Result<string[]> {\n            mut output: string[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (TrySplitNative(input, pattern, ignoreCase, ref output, ref error, ref message)) {\n                return std::Ok<string[]>(output);\n            }\n            return std::Err<string[]>(MakeError(error, message));\n        \n}",
+      "usage": "std::regex::Split(input, pattern, ignoreCase)"
+    },
+    {
+      "id": "febe2d7ba68dcb4f",
+      "module": "regex",
+      "kind": "function",
+      "name": "Split",
+      "owner": "std::regex",
+      "qualified": "std::regex::Split",
+      "signature": "fn Split(input: string, pattern: string) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 315,
+      "modifiers": [],
+      "description": {
+        "en": "Split contents according to the declared delimiter/pattern contract.",
+        "tr": "Bildirilen ayırıcı/desen sözleşmesiyle içeriği böler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Split(input: string, pattern: string) -> std::Result<string[]> {\n            return Split(input, pattern, false);\n        \n}",
+      "usage": "std::regex::Split(input, pattern)"
+    },
+    {
+      "id": "594958eccff933e3",
+      "module": "regex",
+      "kind": "object",
+      "name": "Regex",
+      "owner": "std::regex",
+      "qualified": "std::regex::Regex",
+      "signature": "object Regex",
+      "visibility": "public",
+      "line": 319,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::regex::Regex"
+    },
+    {
+      "id": "283c576fc2f483fb",
+      "module": "regex",
+      "kind": "field",
+      "name": "pattern",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::pattern",
+      "signature": "pattern: string",
+      "visibility": "private",
+      "line": 320,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.pattern"
+    },
+    {
+      "id": "8a64c9694269b371",
+      "module": "regex",
+      "kind": "field",
+      "name": "ignoreCase",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::ignoreCase",
+      "signature": "ignoreCase: bool",
+      "visibility": "private",
+      "line": 321,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.ignoreCase"
+    },
+    {
+      "id": "9e7ff37fcf4400f9",
+      "module": "regex",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::OnConstruct",
+      "signature": "fn OnConstruct(pattern: string)",
+      "visibility": "public",
+      "line": 323,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(pattern: string) {\n                self.pattern = pattern;\n                self.ignoreCase = false;\n            \n}",
+      "usage": "std::regex::Regex(pattern)"
+    },
+    {
+      "id": "90b886914b636880",
+      "module": "regex",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::OnConstruct",
+      "signature": "fn OnConstruct(pattern: string, ignoreCase: bool)",
+      "visibility": "public",
+      "line": 328,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        },
+        {
+          "name": "ignoreCase",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The ignoreCase input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde ignoreCase girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(pattern: string, ignoreCase: bool) {\n                self.pattern = pattern;\n                self.ignoreCase = ignoreCase;\n            \n}",
+      "usage": "std::regex::Regex(pattern, ignoreCase)"
+    },
+    {
+      "id": "7d37b847446565a3",
+      "module": "regex",
+      "kind": "method",
+      "name": "IsMatch",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::IsMatch",
+      "signature": "fn IsMatch(input: string) -> std::Result<bool>",
+      "visibility": "public",
+      "line": 333,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test regex matching while preserving invalid-pattern errors.",
+        "tr": "Geçersiz desen hatasını koruyarak regex eşleşmesini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<bool>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn IsMatch(input: string) -> std::Result<bool> {\n                return regex::IsMatch(input, self.pattern, self.ignoreCase);\n            \n}",
+      "usage": "receiver.IsMatch(input)"
+    },
+    {
+      "id": "555b4fc76a228bdc",
+      "module": "regex",
+      "kind": "method",
+      "name": "Find",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::Find",
+      "signature": "fn Find(input: string) -> std::Result<Match>",
+      "visibility": "public",
+      "line": 337,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Search for a matching value using this overload's absence contract.",
+        "tr": "Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Match>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Find(input: string) -> std::Result<Match> {\n                return regex::Find(input, self.pattern, self.ignoreCase);\n            \n}",
+      "usage": "receiver.Find(input)"
+    },
+    {
+      "id": "6b773cf1cfc6b0aa",
+      "module": "regex",
+      "kind": "method",
+      "name": "FindAll",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::FindAll",
+      "signature": "fn FindAll(input: string) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 341,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Find matches according to the declared result/capture contract.",
+        "tr": "Sonuç/capture sözleşmesiyle eşleşmeleri bulur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FindAll(input: string) -> std::Result<string[]> {\n                return regex::FindAll(input, self.pattern, self.ignoreCase);\n            \n}",
+      "usage": "receiver.FindAll(input)"
+    },
+    {
+      "id": "cabf1449a3f5ac39",
+      "module": "regex",
+      "kind": "method",
+      "name": "FindAllMatches",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::FindAllMatches",
+      "signature": "fn FindAllMatches(input: string) -> std::Result<Match[]>",
+      "visibility": "public",
+      "line": 345,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return detailed regex matches and captures.",
+        "tr": "Ayrıntılı regex eşleşme ve capture döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Match[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FindAllMatches(input: string) -> std::Result<Match[]> {\n                return regex::FindAllMatches(input, self.pattern, self.ignoreCase);\n            \n}",
+      "usage": "receiver.FindAllMatches(input)"
+    },
+    {
+      "id": "2bef51353696ba92",
+      "module": "regex",
+      "kind": "method",
+      "name": "Replace",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::Replace",
+      "signature": "fn Replace(input: string, replacement: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 349,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
+        "tr": "Bu overload'ın alıcı/sonuç sözleşmesine göre değiştirmeyi üretir veya uygular."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The replacement input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde replacement girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Replace(input: string, replacement: string) -> std::Result<string> {\n                return regex::Replace(input, self.pattern, replacement, self.ignoreCase);\n            \n}",
+      "usage": "receiver.Replace(input, replacement)"
+    },
+    {
+      "id": "bf1f1a7da8ed8c12",
+      "module": "regex",
+      "kind": "method",
+      "name": "Split",
+      "owner": "std::regex::Regex",
+      "qualified": "std::regex::Regex::Split",
+      "signature": "fn Split(input: string) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 353,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Split contents according to the declared delimiter/pattern contract.",
+        "tr": "Bildirilen ayırıcı/desen sözleşmesiyle içeriği böler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The input input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde input girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Split(input: string) -> std::Result<string[]> {\n                return regex::Split(input, self.pattern, self.ignoreCase);\n            \n}",
+      "usage": "receiver.Split(input)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/regex.wio",
+      "code": "use std::regex as regex;\n\nfn Entry() -> i32 {\n    let matched = regex::IsMatch(\"Wio\", \"^Wio$\");\n    if (matched.IsError()) {\n        return 1;\n    }\n\n    return matched.Value() ? 0 : 1;\n}\n"
+    }
+  ]
+}

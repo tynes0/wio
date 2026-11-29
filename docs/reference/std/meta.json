@@ -1,0 +1,1421 @@
+{
+  "name": "meta",
+  "baseline": "0.20.8",
+  "sourcePath": "std/meta.wio",
+  "sourceSha256": "76ed0ea3fc89f7f3d83f53c515ff3225b291671cc89b49b1975e53cd0aa051bc",
+  "overview": {
+    "en": "Compile-time type/value pack queries and typed pack-storage access.",
+    "tr": "Derleme zamanı tür/değer pack sorguları ve tür denetimli pack depolama erişimi."
+  },
+  "notes": {
+    "en": "A pack is not automatically a homogeneous runtime array. Empty/positional access needs its declared constraint. Const-generic values and ordinary runtime parameters are different.",
+    "tr": "Pack otomatik olarak tek türde runtime dizi değildir. Boş/konumsal erişim kendi kısıtını ister. Const-generic değer ile runtime parametresi farklıdır."
+  },
+  "nativeHeaders": [
+    "meta.h"
+  ],
+  "entries": [
+    {
+      "id": "99377697c14d27f2",
+      "module": "meta",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "1422b3f136c8c56c",
+      "module": "meta",
+      "kind": "realm",
+      "name": "meta",
+      "owner": "std",
+      "qualified": "std::meta",
+      "signature": "realm meta",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta"
+    },
+    {
+      "id": "324b9b17e881eb86",
+      "module": "meta",
+      "kind": "const",
+      "name": "SecondIndex",
+      "owner": "std::meta",
+      "qualified": "std::meta::SecondIndex",
+      "signature": "const SecondIndex: usize = 1usize",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Constant declaration; its exact type/value expression is part of the source contract.",
+        "tr": "Sabit bildirim; tam tür/değer ifadesi kaynak sözleşmesidir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::SecondIndex"
+    },
+    {
+      "id": "ff0b4d477bec79dd",
+      "module": "meta",
+      "kind": "const",
+      "name": "PenultimateDistance",
+      "owner": "std::meta",
+      "qualified": "std::meta::PenultimateDistance",
+      "signature": "const PenultimateDistance: usize = 2usize",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Constant declaration; its exact type/value expression is part of the source contract.",
+        "tr": "Sabit bildirim; tam tür/değer ifadesi kaynak sözleşmesidir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::PenultimateDistance"
+    },
+    {
+      "id": "ec2266892a7c7079",
+      "module": "meta",
+      "kind": "type",
+      "name": "Head",
+      "owner": "std::meta",
+      "qualified": "std::meta::Head",
+      "signature": "type Head<T, Tail...> = T",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "Tail..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::Head"
+    },
+    {
+      "id": "0f964c0b24d8ff8e",
+      "module": "meta",
+      "kind": "type",
+      "name": "First",
+      "owner": "std::meta",
+      "qualified": "std::meta::First",
+      "signature": "type First<Ts...> = Ts[0usize]",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::First"
+    },
+    {
+      "id": "d8c52d76b10bf8fa",
+      "module": "meta",
+      "kind": "type",
+      "name": "Second",
+      "owner": "std::meta",
+      "qualified": "std::meta::Second",
+      "signature": "type Second<Ts...> = Ts[SecondIndex]",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::Second"
+    },
+    {
+      "id": "3af6673ae94ecd63",
+      "module": "meta",
+      "kind": "type",
+      "name": "Last",
+      "owner": "std::meta",
+      "qualified": "std::meta::Last",
+      "signature": "type Last<Ts...> = Ts[Ts.size - 1usize]",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::Last"
+    },
+    {
+      "id": "ca50be68e4353609",
+      "module": "meta",
+      "kind": "type",
+      "name": "Penultimate",
+      "owner": "std::meta",
+      "qualified": "std::meta::Penultimate",
+      "signature": "type Penultimate<Ts...> = Ts[Ts.size - PenultimateDistance]",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::Penultimate"
+    },
+    {
+      "id": "81f2925646206a69",
+      "module": "meta",
+      "kind": "function",
+      "name": "TypeCount",
+      "owner": "std::meta",
+      "qualified": "std::meta::TypeCount",
+      "signature": "fn TypeCount<Ts...>() -> usize",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Count the declared generic type pack.",
+        "tr": "Bildirilen generic tür pack'ini sayar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::meta::CountTypesValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": true,
+      "nativeSymbol": "wio::meta::CountTypesValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeCount<Ts...>() -> usize;",
+      "usage": "std::meta::TypeCount<Ts...>()"
+    },
+    {
+      "id": "a4f18335958ab869",
+      "module": "meta",
+      "kind": "function",
+      "name": "ContainsType",
+      "owner": "std::meta",
+      "qualified": "std::meta::ContainsType",
+      "signature": "fn ContainsType<T, Ts...>() -> bool",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership in the declared type pack.",
+        "tr": "Tür pack üyeliğini denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::meta::ContainsTypeValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "Ts..."
+      ],
+      "native": true,
+      "nativeSymbol": "wio::meta::ContainsTypeValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ContainsType<T, Ts...>() -> bool;",
+      "usage": "std::meta::ContainsType<T, Ts...>()"
+    },
+    {
+      "id": "452c394f0bdb7a12",
+      "module": "meta",
+      "kind": "function",
+      "name": "AllSame",
+      "owner": "std::meta",
+      "qualified": "std::meta::AllSame",
+      "signature": "fn AllSame<Ts...>() -> bool",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the declared pack types are all identical.",
+        "tr": "Pack türlerinin tümünün aynı olduğunu denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::meta::AllSameTypeValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": true,
+      "nativeSymbol": "wio::meta::AllSameTypeValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AllSame<Ts...>() -> bool;",
+      "usage": "std::meta::AllSame<Ts...>()"
+    },
+    {
+      "id": "ff82aaeb372cd4b9",
+      "module": "meta",
+      "kind": "function",
+      "name": "IndexOf",
+      "owner": "std::meta",
+      "qualified": "std::meta::IndexOf",
+      "signature": "fn IndexOf<T, Ts...>() -> isize",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Find the first matching position under this sequence's index contract.",
+        "tr": "Dizinin indis sözleşmesine göre ilk eşleşme konumunu bulur."
+      },
+      "attributes": "[Native]\n        [CppName(wio::meta::IndexOfTypeValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "Ts..."
+      ],
+      "native": true,
+      "nativeSymbol": "wio::meta::IndexOfTypeValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "isize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IndexOf<T, Ts...>() -> isize;",
+      "usage": "std::meta::IndexOf<T, Ts...>()"
+    },
+    {
+      "id": "3eb5c4c4c840c8b2",
+      "module": "meta",
+      "kind": "function",
+      "name": "UniqueCount",
+      "owner": "std::meta",
+      "qualified": "std::meta::UniqueCount",
+      "signature": "fn UniqueCount<Ts...>() -> usize",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Count distinct declared pack types/values under the operation contract.",
+        "tr": "Sözleşmeye göre farklı pack tür/değerlerini sayar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::meta::UniqueTypeCountValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": true,
+      "nativeSymbol": "wio::meta::UniqueTypeCountValue",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UniqueCount<Ts...>() -> usize;",
+      "usage": "std::meta::UniqueCount<Ts...>()"
+    },
+    {
+      "id": "3bc55dfaee9de7a6",
+      "module": "meta",
+      "kind": "function",
+      "name": "CountValues",
+      "owner": "std::meta",
+      "qualified": "std::meta::CountValues",
+      "signature": "fn CountValues<Args...>(args: Args...) -> usize",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [],
+      "description": {
+        "en": "Count the supplied value-pack items.",
+        "tr": "Value-pack öğelerini sayar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Args..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Args...",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared Args... type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args... türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CountValues<Args...>(args: Args...) -> usize {\n            return args.size;\n        \n}",
+      "usage": "std::meta::CountValues<Args...>(args)"
+    },
+    {
+      "id": "338d3a67348f046a",
+      "module": "meta",
+      "kind": "function",
+      "name": "FirstValue",
+      "owner": "std::meta",
+      "qualified": "std::meta::FirstValue",
+      "signature": "fn FirstValue<Args...>(args: Args...) -> Args[0usize]",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Return the first value in the compile-time-shaped argument pack; that index must exist.",
+        "tr": "Derleme zamanı şekilli argüman pack'inin ilk değerini döndürür; bu indeks var olmalıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Args..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Args...",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared Args... type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args... türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Args[0usize]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[0usize] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[0usize] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FirstValue<Args...>(args: Args...) -> Args[0usize] {\n            return args[0usize];\n        \n}",
+      "usage": "std::meta::FirstValue<Args...>(args)"
+    },
+    {
+      "id": "758f510964ae289c",
+      "module": "meta",
+      "kind": "function",
+      "name": "SecondValue",
+      "owner": "std::meta",
+      "qualified": "std::meta::SecondValue",
+      "signature": "fn SecondValue<Args...>(args: Args...) -> Args[SecondIndex]",
+      "visibility": "public",
+      "line": 42,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the second const/value-pack item.",
+        "tr": "İkinci const/value-pack öğesini alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Args..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Args...",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared Args... type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args... türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Args[SecondIndex]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[SecondIndex] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[SecondIndex] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SecondValue<Args...>(args: Args...) -> Args[SecondIndex] {\n            return args[SecondIndex];\n        \n}",
+      "usage": "std::meta::SecondValue<Args...>(args)"
+    },
+    {
+      "id": "75294f2424da5c61",
+      "module": "meta",
+      "kind": "function",
+      "name": "LastValue",
+      "owner": "std::meta",
+      "qualified": "std::meta::LastValue",
+      "signature": "fn LastValue<Args...>(args: Args...) -> Args[Args.size - 1usize]",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the value belonging to the largest key.",
+        "tr": "En büyük anahtarın değerini alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Args..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Args...",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared Args... type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args... türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Args[Args.size - 1usize]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[Args.size - 1usize] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[Args.size - 1usize] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastValue<Args...>(args: Args...) -> Args[Args.size - 1usize] {\n            return args[args.size - 1usize];\n        \n}",
+      "usage": "std::meta::LastValue<Args...>(args)"
+    },
+    {
+      "id": "487c6f00236fe152",
+      "module": "meta",
+      "kind": "function",
+      "name": "PenultimateValue",
+      "owner": "std::meta",
+      "qualified": "std::meta::PenultimateValue",
+      "signature": "fn PenultimateValue<Args...>(args: Args...) -> Args[Args.size - PenultimateDistance]",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the value-pack item before the last.",
+        "tr": "Sondan bir önceki value-pack öğesini alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Args..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Args...",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared Args... type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args... türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Args[Args.size - PenultimateDistance]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[Args.size - PenultimateDistance] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[Args.size - PenultimateDistance] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PenultimateValue<Args...>(args: Args...) -> Args[Args.size - PenultimateDistance] {\n            return args[Args.size - PenultimateDistance];\n        \n}",
+      "usage": "std::meta::PenultimateValue<Args...>(args)"
+    },
+    {
+      "id": "4041472e62cbb969",
+      "module": "meta",
+      "kind": "object",
+      "name": "Types",
+      "owner": "std::meta",
+      "qualified": "std::meta::Types",
+      "signature": "object Types<Ts...>",
+      "visibility": "public",
+      "line": 54,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Ts..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::Types"
+    },
+    {
+      "id": "838dcec3be94581b",
+      "module": "meta",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::meta::Types",
+      "qualified": "std::meta::Types::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n                return Ts.size;\n            \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "46ba9d10e5d8100b",
+      "module": "meta",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::meta::Types",
+      "qualified": "std::meta::Types::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n                return Ts.size == 0usize;\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "ea3c6658244d541b",
+      "module": "meta",
+      "kind": "method",
+      "name": "Contains",
+      "owner": "std::meta::Types",
+      "qualified": "std::meta::Types::Contains",
+      "signature": "fn Contains<T>() -> bool",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains<T>() -> bool {\n                return ContainsType<T, Ts...>();\n            \n}",
+      "usage": "receiver.Contains<T>()"
+    },
+    {
+      "id": "e9c66acb836e8433",
+      "module": "meta",
+      "kind": "method",
+      "name": "AllSame",
+      "owner": "std::meta::Types",
+      "qualified": "std::meta::Types::AllSame",
+      "signature": "fn AllSame() -> bool",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the declared pack types are all identical.",
+        "tr": "Pack türlerinin tümünün aynı olduğunu denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AllSame() -> bool {\n                return std::meta::AllSame<Ts...>();\n            \n}",
+      "usage": "receiver.AllSame()"
+    },
+    {
+      "id": "968f72a05077004a",
+      "module": "meta",
+      "kind": "method",
+      "name": "IndexOf",
+      "owner": "std::meta::Types",
+      "qualified": "std::meta::Types::IndexOf",
+      "signature": "fn IndexOf<T>() -> isize",
+      "visibility": "public",
+      "line": 71,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Find the first matching position under this sequence's index contract.",
+        "tr": "Dizinin indis sözleşmesine göre ilk eşleşme konumunu bulur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "isize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IndexOf<T>() -> isize {\n                return std::meta::IndexOf<T, Ts...>();\n            \n}",
+      "usage": "receiver.IndexOf<T>()"
+    },
+    {
+      "id": "86995a19140ecf4c",
+      "module": "meta",
+      "kind": "method",
+      "name": "UniqueCount",
+      "owner": "std::meta::Types",
+      "qualified": "std::meta::Types::UniqueCount",
+      "signature": "fn UniqueCount() -> usize",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Count distinct declared pack types/values under the operation contract.",
+        "tr": "Sözleşmeye göre farklı pack tür/değerlerini sayar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UniqueCount() -> usize {\n                return std::meta::UniqueCount<Ts...>();\n            \n}",
+      "usage": "receiver.UniqueCount()"
+    },
+    {
+      "id": "3515925e695fc162",
+      "module": "meta",
+      "kind": "object",
+      "name": "Values",
+      "owner": "std::meta",
+      "qualified": "std::meta::Values",
+      "signature": "object Values<Args...>",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Args..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::meta::Values"
+    },
+    {
+      "id": "9a313a25849b3943",
+      "module": "meta",
+      "kind": "field",
+      "name": "data",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::data",
+      "signature": "pack data: Args...",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [
+        "public",
+        "pack"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.data"
+    },
+    {
+      "id": "71bf0e1812984b32",
+      "module": "meta",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::OnConstruct",
+      "signature": "fn OnConstruct(args: Args...)",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Args...",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared Args... type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args... türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(args: Args...) {\n                self.data = args.array;\n            \n}",
+      "usage": "std::meta::Values<Args...>(args)"
+    },
+    {
+      "id": "d5e3eda55cf76798",
+      "module": "meta",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n                return self.data.size;\n            \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "a4da840596f053c7",
+      "module": "meta",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n                return self.data.size == 0usize;\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "b6f29610b4d6987c",
+      "module": "meta",
+      "kind": "method",
+      "name": "First",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::First",
+      "signature": "fn First() -> Args[0usize]",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Args[0usize]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[0usize] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[0usize] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn First() -> Args[0usize] {\n                return self.data[0usize];\n            \n}",
+      "usage": "receiver.First()"
+    },
+    {
+      "id": "8b4b3f32b6cd4a8e",
+      "module": "meta",
+      "kind": "method",
+      "name": "Second",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::Second",
+      "signature": "fn Second() -> Args[SecondIndex]",
+      "visibility": "public",
+      "line": 99,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the second typed position under the arity contract.",
+        "tr": "Arity sözleşmesiyle ikinci türlü konumu alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Args[SecondIndex]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[SecondIndex] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[SecondIndex] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Second() -> Args[SecondIndex] {\n                return self.data[SecondIndex];\n            \n}",
+      "usage": "receiver.Second()"
+    },
+    {
+      "id": "046960fc4af31aec",
+      "module": "meta",
+      "kind": "method",
+      "name": "Last",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::Last",
+      "signature": "fn Last() -> Args[Args.size - 1usize]",
+      "visibility": "public",
+      "line": 103,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Args[Args.size - 1usize]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[Args.size - 1usize] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[Args.size - 1usize] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Last() -> Args[Args.size - 1usize] {\n                return self.data[self.data.size - 1usize];\n            \n}",
+      "usage": "receiver.Last()"
+    },
+    {
+      "id": "06efd94460347129",
+      "module": "meta",
+      "kind": "method",
+      "name": "Penultimate",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::Penultimate",
+      "signature": "fn Penultimate() -> Args[Args.size - PenultimateDistance]",
+      "visibility": "public",
+      "line": 107,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the position immediately before the last.",
+        "tr": "Sondan bir önceki konumu alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Args[Args.size - PenultimateDistance]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Args[Args.size - PenultimateDistance] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Args[Args.size - PenultimateDistance] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Penultimate() -> Args[Args.size - PenultimateDistance] {\n                return self.data[self.data.size - PenultimateDistance];\n            \n}",
+      "usage": "receiver.Penultimate()"
+    },
+    {
+      "id": "6ee50c346c3d825d",
+      "module": "meta",
+      "kind": "method",
+      "name": "Set",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::Set",
+      "signature": "fn Set(args: Args...)",
+      "visibility": "public",
+      "line": 111,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Store the supplied value at the declared position/key.",
+        "tr": "Verilen değeri belirtilen konum/anahtara yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Args...",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The args input, with the exact declared Args... type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args... türünde args girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Set(args: Args...) {\n                self.data = args.array;\n            \n}",
+      "usage": "receiver.Set(args)"
+    },
+    {
+      "id": "c15a0f9564f4ec16",
+      "module": "meta",
+      "kind": "method",
+      "name": "ReplaceFirst",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::ReplaceFirst",
+      "signature": "fn ReplaceFirst(value: Args[0usize])",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Replace the first matching substring.",
+        "tr": "İlk eşleşen alt string'i değiştirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Args[0usize]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Args[0usize] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args[0usize] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ReplaceFirst(value: Args[0usize]) {\n                self.data[0usize] = value;\n            \n}",
+      "usage": "receiver.ReplaceFirst(value)"
+    },
+    {
+      "id": "d41807a9f29766ed",
+      "module": "meta",
+      "kind": "method",
+      "name": "ReplaceSecond",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::ReplaceSecond",
+      "signature": "fn ReplaceSecond(value: Args[SecondIndex])",
+      "visibility": "public",
+      "line": 119,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared value with its second position replaced.",
+        "tr": "İkinci konumu değiştirilmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Args[SecondIndex]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Args[SecondIndex] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args[SecondIndex] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ReplaceSecond(value: Args[SecondIndex]) {\n                self.data[SecondIndex] = value;\n            \n}",
+      "usage": "receiver.ReplaceSecond(value)"
+    },
+    {
+      "id": "450fd347b78fc140",
+      "module": "meta",
+      "kind": "method",
+      "name": "ReplaceLast",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::ReplaceLast",
+      "signature": "fn ReplaceLast(value: Args[Args.size - 1usize])",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared value with its last position replaced.",
+        "tr": "Son konumu değiştirilmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Args[Args.size - 1usize]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Args[Args.size - 1usize] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args[Args.size - 1usize] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ReplaceLast(value: Args[Args.size - 1usize]) {\n                self.data[self.data.size - 1usize] = value;\n            \n}",
+      "usage": "receiver.ReplaceLast(value)"
+    },
+    {
+      "id": "076ea2c99e1be96d",
+      "module": "meta",
+      "kind": "method",
+      "name": "ReplacePenultimate",
+      "owner": "std::meta::Values",
+      "qualified": "std::meta::Values::ReplacePenultimate",
+      "signature": "fn ReplacePenultimate(value: Args[Args.size - PenultimateDistance])",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the value with its penultimate position replaced.",
+        "tr": "Sondan bir önceki konumu değiştirilmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Args[Args.size - PenultimateDistance]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Args[Args.size - PenultimateDistance] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Args[Args.size - PenultimateDistance] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ReplacePenultimate(value: Args[Args.size - PenultimateDistance]) {\n                self.data[self.data.size - PenultimateDistance] = value;\n            \n}",
+      "usage": "receiver.ReplacePenultimate(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/meta.wio",
+      "code": "use std::meta as meta;\n\nfn Entry() -> i32 {\n    let count = meta::TypeCount<i32, string>();\n    return count == 2usize ? 0 : 1;\n}\n"
+    }
+  ]
+}

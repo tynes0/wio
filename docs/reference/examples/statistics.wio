@@ -1,0 +1,6 @@
+use std::statistics as statistics;
+
+fn Entry() -> i32 {
+    let samples: f64[] = [10.0, 20.0, 30.0];
+    return statistics::Mean(samples) == 20.0 ? 0 : 1;
+}

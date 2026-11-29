@@ -1,0 +1,6 @@
+use std::unicode as unicode;
+
+fn Entry() -> i32 {
+    let label: text = u"A🌍";
+    return label.Count() == 2usize and unicode::IsValidUtf8(label.ToString()) ? 0 : 1;
+}
