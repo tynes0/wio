@@ -2,6 +2,16 @@
 
 All notable user-facing changes to Wio are recorded here.
 
+## [0.20.8] - 2026-11-29
+
+- Supply real monotonic elapsed time to the VM application entry instead of `Update(0.0)`.
+- Make owned component loads independent snapshots while preserving borrowed aliases and object handle identity.
+- Round VM f32 constants and arithmetic at their declared width before later use/promotion.
+- Add native/VM differential fixtures with exact output and movement bit-pattern checks; preserve current ownership verification in updated hand-written fixtures.
+- Rebuild existing VM applications to replace previously generated zero-delta entry bytecode.
+
+See [release notes](docs/WIO_0_20_8_RELEASE_NOTES.md) for qualification and limits.
+
 ## [0.20.7] - 2026-11-29
 
 - Emit library bytecode directly for standard-covered VM shared/static projects and reuse the precompiled std producer.
