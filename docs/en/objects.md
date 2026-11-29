@@ -58,3 +58,60 @@ Declared base/interface relationships control dynamic dispatch and `is`/`fit`.
 The same object viewed through an interface retains identity. Creating a
 similarly shaped component does not create a base-class relationship. See
 [interfaces](interfaces.md) and [ownership](memory.md) for dispatch and cleanup.
+
+## Construction and access matrix
+
+| Declaration | Meaning |
+| --- | --- |
+| OnConstruct(parameters) | Initialize this instance; arguments/defaults select an accessible constructor |
+| OnDestruct() | Unit-returning cleanup with no parameters; not an ordinary manually repeated close call |
+| public member | Accessible through the public receiver contract |
+| protected member | Accessible to the declaring/derived implementation, not arbitrary callers |
+| private member | Implementation detail of the declaring type |
+| const member | Compile-time value, not a general static mutable field or static method |
+
+Field defaults establish initial state before the constructor body uses self.
+Default initialization does not invent arguments for a required constructor.
+An inaccessible constructor remains inaccessible even if a public field could
+be filled afterward. GenerateCtors/NoDefaultCtor control supported generated
+constructors; neither is permission to bypass resource invariants.
+
+```wio
+object Base {
+    protected score: i32 = 10;
+    private secret: i32 = 2;
+
+    public fn Secret() -> i32 {
+        return self.secret;
+    }
+}
+
+[From(Base)]
+object Player {
+    public fn Score() -> i32 {
+        return self.score + super.Secret();
+    }
+}
+
+fn Entry() -> i32 {
+    let player = Player();
+    return player.Score() == 12 ? 0 : 1;
+}
+```
+
+The program exits 0. Accessing player.score/secret from Entry is not permitted.
+super selects inherited implementation context; it is not a second independent
+object. One object base and declared interfaces form the nominal relationship;
+multiple object bases, component inheritance and inheritance from Final reject.
+Final method restrictions also apply to overrides. Full construction-order and
+failure-path conformance remains `*`; no C++ initializer-list syntax is implied.
+
+## Deterministic destruction
+
+Leaving an inner scope drops only that scope's owning handle. If an outer handle
+still owns the object, OnDestruct has not run. After the final owning claim ends,
+cleanup runs once; copying a component with its own lifecycle creates independent
+component lifetimes instead. Destructors cannot take arguments, return a payload
+or suspend. Keep cleanup non-throwing; use an explicit Result-returning Close for
+recoverable release errors before the lifetime ends. Do not call a destructor
+manually and later allow normal ownership cleanup to release the same resource.

@@ -1,0 +1,1150 @@
+{
+  "schemaVersion": 1,
+  "baseline": "0.20.8",
+  "commands": [
+    {
+      "name": "project new",
+      "options": [
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--force",
+          "description": "Generate into an existing directory.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--template <value>",
+          "description": "Project template.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--output-dir <value>",
+          "description": "Generated project parent directory.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "project describe",
+      "options": [
+        {
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "Optional project build directory override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Optional project build configuration override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "project check",
+      "options": [
+        {
+          "spelling": "--backend <value>",
+          "description": "Select project execution backend: native or vm.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "Optional project build directory override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
+        },
+        {
+          "spelling": "--no-builtin, -B",
+          "description": "Do not merge built-in Wio modules during analysis.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Optional project build configuration override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "project build",
+      "options": [
+        {
+          "spelling": "--bytecode-output <value>",
+          "description": "Override the emitted .wiob output path.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--ir-output <value>",
+          "description": "Override the emitted WIR output path.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--emit-bytecode",
+          "description": "Emit a verified portable .wiob module.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--no-builtin, -B",
+          "description": "Do not merge built-in Wio modules into the inspected program.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--emit-typed-wir",
+          "description": "Emit analyzed Typed WIR and stop before lowering.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
+        },
+        {
+          "spelling": "--vm-instruction-limit <value>",
+          "description": "VM executable instruction budget per invocation; 0 = unlimited (default).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--emit-lowered-wir",
+          "description": "Emit canonical Lowered WIR and stop before backend code generation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--emit-cpp",
+          "description": "Keep generated C++ and stop before backend compilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--rebuild, --configure",
+          "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Optional project build configuration override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "Optional project build directory override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend <value>",
+          "description": "Select project execution backend: native or vm.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "project run",
+      "options": [
+        {
+          "spelling": "--arg <value>",
+          "description": "Append one application argument.",
+          "repeatable": true
+        },
+        {
+          "spelling": "--no-manifest-args",
+          "description": "Do not prepend manifest arguments.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
+        },
+        {
+          "spelling": "--vm-instruction-limit <value>",
+          "description": "VM executable instruction budget per invocation; 0 = unlimited (default).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--print-command",
+          "description": "Print the resolved invocation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--rebuild, --configure",
+          "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Optional project build configuration override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "Optional project build directory override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend <value>",
+          "description": "Select project execution backend: native or vm.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--cwd, --working-directory <value>",
+          "description": "Override the run working directory.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--no-build",
+          "description": "Run existing project outputs.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "project test",
+      "options": [
+        {
+          "spelling": "--no-build",
+          "description": "Run existing test executables.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--filter <value>",
+          "description": "Regex matched against project-relative test paths.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--rebuild, --configure",
+          "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "Optional project build directory override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Optional project build configuration override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--list",
+          "description": "List matching tests without running them.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "project package",
+      "options": [
+        {
+          "spelling": "--no-build",
+          "description": "Package existing project outputs.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
+        },
+        {
+          "spelling": "--vm-instruction-limit <value>",
+          "description": "VM executable instruction budget per invocation; 0 = unlimited (default).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "repeatable": false
+        },
+        {
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--rebuild, --configure",
+          "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Optional project build configuration override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "Optional project build directory override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--output-dir <value>",
+          "description": "Package parent directory.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend <value>",
+          "description": "Select project execution backend: native or vm.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--clean",
+          "description": "Replace an existing package directory.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "options": [
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--test",
+          "description": "Run ctest after a successful build.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--configure",
+          "description": "Run CMake configure first.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Build or test configuration.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "CMake build directory for the Wio repository.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "options": [
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--list",
+          "description": "List matching tests without executing them.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--filter <value>",
+          "description": "Regex filter passed to ctest -R.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--configure",
+          "description": "Run CMake configure first.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Build or test configuration.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "CMake build directory for the Wio repository.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "bind new",
+      "options": [
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--output <value>",
+          "description": "Optional output .wio file override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--manifest <value>",
+          "description": "Path to the JSON binding manifest.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "bind import",
+      "options": [
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--prefer-flagset",
+          "description": "Treat imported enums as flagsets when possible.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--header-include <value>",
+          "description": "Header path string to place inside using cpp::header(...). Defaults to the header file name.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--output <value>",
+          "description": "Optional output .wio file override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--realm <value>",
+          "description": "Target Wio realm name for the generated bindings.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--header <value>",
+          "description": "Path to the C/C++ header to import.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "env print",
+      "options": [
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--add-path",
+          "description": "Include the Wio bin directory in PATH.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--shell <value>",
+          "description": "Shell syntax to emit: powershell, cmd, or sh.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--wio-root <value>",
+          "description": "Optional explicit Wio toolchain root.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "env setup",
+      "options": [
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--no-prompt",
+          "description": "Do not ask interactive questions.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--set-user",
+          "description": "Persist the environment change for the current user.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--add-path",
+          "description": "Include the Wio bin directory in PATH.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--wio-root <value>",
+          "description": "Optional explicit Wio toolchain root.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "env status",
+      "options": [
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--wio-root <value>",
+          "description": "Optional explicit Wio toolchain root.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "env remove",
+      "options": [
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--remove-path",
+          "description": "Also remove the Wio bin directory from PATH.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--no-prompt",
+          "description": "Do not ask interactive questions.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--set-user",
+          "description": "Persist the environment change for the current user.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--shell <value>",
+          "description": "Shell syntax to emit for preview mode: powershell, cmd, or sh.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--wio-root <value>",
+          "description": "Optional explicit Wio toolchain root.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "env doctor",
+      "options": [
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-smoke",
+          "description": "Compile and run a tiny Wio backend probe.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--wio-root <value>",
+          "description": "Optional explicit Wio toolchain root.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "package",
+      "options": [
+        {
+          "spelling": "-v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--generator <value>",
+          "description": "Optional CMake generator override.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--visual-installer",
+          "description": "Build the Windows visual installer .exe when supported.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--clean",
+          "description": "Replace previous package outputs.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--inno-compiler <value>",
+          "description": "Optional path to ISCC.exe used for the Windows visual installer.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--no-visual-installer",
+          "description": "Skip building the Windows visual installer .exe.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--no-zip",
+          "description": "Skip creating the .zip archive.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--build-dir <value>",
+          "description": "Repo build directory used to configure and stage the package.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--config <value>",
+          "description": "Build configuration used for the package.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--output-dir <value>",
+          "description": "Directory where the versioned package folder will be written.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "-h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--version-suffix <value>",
+          "description": "Optional suffix appended to the package name.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--version",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "perf smoke",
+      "options": [
+        {
+          "spelling": "--version, -v",
+          "description": "Show the Wio version.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--help, -h",
+          "description": "Show this help menu.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--keep-scratch",
+          "description": "Keep the scratch directory after success.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--scratch-dir <value>",
+          "description": "Scratch directory for generated performance inputs.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--iterations <value>",
+          "description": "How many times each scenario should be measured.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "migrate attributes",
+      "options": [
+        {
+          "spelling": "--check",
+          "description": "Report legacy syntax without modifying source.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--write",
+          "description": "Rewrite supported legacy syntax in place; review the diff.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "migrate applications",
+      "options": [
+        {
+          "spelling": "--check",
+          "description": "Report legacy syntax without modifying source.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--write",
+          "description": "Rewrite supported legacy syntax in place; review the diff.",
+          "repeatable": false
+        }
+      ]
+    },
+    {
+      "name": "file run",
+      "options": []
+    },
+    {
+      "name": "file check",
+      "options": []
+    },
+    {
+      "name": "file tokens",
+      "options": []
+    },
+    {
+      "name": "file ast",
+      "options": []
+    },
+    {
+      "name": "file typed-wir",
+      "options": []
+    },
+    {
+      "name": "file lowered-wir",
+      "options": []
+    },
+    {
+      "name": "file bytecode",
+      "options": []
+    },
+    {
+      "name": "file disassemble",
+      "options": []
+    }
+  ],
+  "compilerOptions": [
+    {
+      "spelling": "--backend-arg <value>",
+      "description": "Passes an extra raw argument to the backend C++ compiler.",
+      "repeatable": true
+    },
+    {
+      "spelling": "--bytecode-output <value>",
+      "description": "Overrides the .wiob output path used by --emit-bytecode.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--bytecode-sidecar <value>",
+      "description": "Emits a verified .wiob module beside a native thunk library from the same Lowered WIR.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--bytecode-sidecar-kind <value>",
+      "description": "Selects the paired bytecode contract: program (default) or library.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--cpp-backend <value>",
+      "description": "Selects C++ generation input: wir (default) or legacy (compatibility).",
+      "repeatable": false
+    },
+    {
+      "spelling": "--disassemble-bytecode",
+      "description": "Validates and prints a portable .wiob module instead of compiling source.",
+      "repeatable": false
+    },
+    {
+      "spelling": "-d, --dry-run",
+      "description": "Builds the AST but does not execute the program.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--emit-bytecode",
+      "description": "Generates a verified portable .wiob module and stops before native compilation.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--emit-cpp",
+      "description": "Generates <file>.wio.cpp, keeps it on disk, and stops before native backend compilation.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--emit-lowered-wir",
+      "description": "Generates canonical Lowered WIR and stops before backend code generation.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--emit-typed-wir",
+      "description": "Generates analyzed Typed WIR and stops before backend lowering.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--help, -h",
+      "description": "Show this help menu.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--include-dir <value>",
+      "description": "Adds an extra include directory for the backend C++ compiler.",
+      "repeatable": true
+    },
+    {
+      "spelling": "--intermediate-dir <value>",
+      "description": "Overrides the directory used for non-emitted generated backend intermediates.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--ir-output <value>",
+      "description": "Overrides the output path used by --emit-typed-wir or --emit-lowered-wir.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--link-dir <value>",
+      "description": "Adds an extra library search directory for the backend C++ compiler.",
+      "repeatable": true
+    },
+    {
+      "spelling": "--link-lib <value>",
+      "description": "Adds an extra library or library file for the backend C++ linker.",
+      "repeatable": true
+    },
+    {
+      "spelling": "--module-dir <value>",
+      "description": "Adds an extra Wio module search directory for user imports.",
+      "repeatable": true
+    },
+    {
+      "spelling": "--native-adapter-cache <value>",
+      "description": "Enables validated project-local native adapter reuse with a private build cohort.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--native-adapter-rebuild",
+      "description": "Bypasses native adapter lookup and refreshes a valid cache entry after rebuilding.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--native-bridge-only",
+      "description": "Emits only native bridge dependencies; requires --bytecode-sidecar.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--native-cohort-output <value>",
+      "description": "Fresh private directory for the paired producer/bytecode and request receipt.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--native-dependencies-output <value>",
+      "description": "Records native bridge file/toolchain dependencies without enabling cache reuse.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--native-requirements-output <value>",
+      "description": "Writes a native bridge requirements identity report; this does not enable cache reuse.",
+      "repeatable": false
+    },
+    {
+      "spelling": "-B, --no-builtin",
+      "description": "Wio built-in library imports are ignored.",
+      "repeatable": false
+    },
+    {
+      "spelling": "-o <value>, --output <value>",
+      "description": "Overrides the backend output path.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--profile-compiler <value>",
+      "description": "Writes a Chrome/Perfetto compiler phase trace to the selected JSON file.",
+      "repeatable": false
+    },
+    {
+      "spelling": "-r, --run",
+      "description": "Compiles and then runs the output executable.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--run-arg <value>",
+      "description": "Adds a runtime argument when --run launches the output executable.",
+      "repeatable": true
+    },
+    {
+      "spelling": "-a, --show-ast",
+      "description": "Shows AST.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--show-backend-info",
+      "description": "Prints the resolved backend toolchain, paths, and normalized inputs.",
+      "repeatable": false
+    },
+    {
+      "spelling": "-t, --show-tokens",
+      "description": "Shows tokens.",
+      "repeatable": false
+    },
+    {
+      "spelling": "-S, --single-file",
+      "description": "Imports are ignored (Built-in imports are not). It is treated as a single file.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--target <value>",
+      "description": "Selects backend output kind: exe, static, or shared.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--version, -v",
+      "description": "Show version.",
+      "repeatable": false
+    },
+    {
+      "spelling": "-w, --warn-as-error",
+      "description": "Treat all warnings as errors.",
+      "repeatable": false
+    }
+  ]
+}

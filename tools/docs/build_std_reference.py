@@ -279,6 +279,10 @@ def build(output):
             document['development'] = dict(
                 en='* Direct Tuple construction/access works natively, but this example currently fails in VM with WVM1036 IntrinsicCall (KI-024). The separate Make generic mismatch is KI-021.',
                 tr='* Doğrudan Tuple oluşturma/erişim native çalışır; bu örnek mevcut VM\'de WVM1036 IntrinsicCall verir (KI-024). Ayrı Make generic uyuşmazlığı KI-021 kaydıdır.')
+        if module == 'attribute':
+            document['development'] = dict(
+                en='* The combined Around/Pre/Post handbook recipe currently executes only its body in VM (KI-030). Metadata composition and checked derive recipes pass both backends; this is not a claim that all attributes are unavailable.',
+                tr='* Birleşik Around/Pre/Post rehber örneği mevcut VM\'de yalnızca gövdeyi çalıştırır (KI-030). Metadata birleşimi ve checked derive örnekleri iki backend\'de geçer; bütün attribute\'ların kullanılamadığı iddia edilmez.')
         for entry in entries:
             kind = entry['kind']
             prose = describe(module, entry['name'], entry['signature']) if kind in {'function', 'method'} else KIND_TEXT.get(kind)

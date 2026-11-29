@@ -35,7 +35,8 @@ numeric type when inference needs it. An expected type can constrain a literal;
 a suffix is not a requirement to repeat an already known type at every use.
 `'\0'` denotes the NUL character, not an empty string.
 
-Use `//` for a line comment and `/* ... */` for a block comment. Escape quotes
+Use `//` or `#` for a line comment and `#* ... *#` for a block comment. Blocks
+do not nest; C/C++ `/* ... */` is not Wio comment syntax. Escape quotes
 inside quoted strings. Interpolated strings evaluate embedded expressions;
 see [text](text.md) for nested expressions and representation boundaries.
 

@@ -119,3 +119,30 @@ belirsizlik hatasıdır. Ana bildirim aynı birleşik kapsamda önceden görünm
 için uyumsuz yeni C++ alias-template yerleşimi üretmez. Wio'da genel static
 object/component metot çağrı yüzeyi yoktur: C++'tan
 `ArgumentConverter<T>::Convert(...)` kopyalamak yerine örnek veya serbest fonksiyon kullanın.
+
+## Özelleştirmeyi adım adım okumak
+
+Ana `ArgumentConverter<T>` normal alan/constructor/method'larına sahiptir.
+Aynı birleşik kapsamda ana bildirimden sonra `[Specialize(i32)] object
+ArgumentConverter` yazarak i32 örneklemesinin uygulamasını değiştirin.
+`ArgumentConverter<i32>(value)` oluşturup instance method'unu çağırın.
+Özelleştirme sabitlenmiş T'yi tekrar bildirmez; farklı bildirilen alan yerleşimi
+olabilir. Diğer T değerleri ana bildirimi kullanır. Bildirilmeyen ana tür,
+tekrarlı tam özelleştirme veya karşılaştırılamayan kısmi eşleşmeler hatadır.
+
+| Generic özellik | Çağrı yerinde denetlenecek kural |
+| --- | --- |
+| Beklenen türle kurulum | Eksik argüman gerçek beklenen somut türden çıkarılabilmeli |
+| Varsayılan tür parametresi | Açık argüman ve desteklenen çıkarımdan sonra bildirim sırasıyla uygulanır |
+| Const parametre | Kimliğe katılır; her instance'a sessizce saklanan runtime alan değildir |
+| String/text const | Ayrı türlerdir; runtime dönüşümü kimliklerini birleştirmez |
+| Type pack | Sonda bir pack; derleme zamanı size/index veya sonda expansion kullanılır |
+| Kullanıcı trait'i | Açık nominal iddia/uygulama; şekil tahmini değil |
+| Apply satırları | Bir satırın koşulları birlikte; birden çok satır alternatif |
+| where A + B | İki koşul da gerekir; overload tercihi değildir |
+| Native/export instantiate | Somut ABI üretimi; sınırsız dynamic template çalıştırma değildir |
+
+Parametre ve dönüşler için [trait/reflection kullanımına](reflection.md) ve
+kaynakla eşleşen meta/traits/tuple API kayıtlarına bakın. Generic tanısı somut
+özelleştirme ve başarısız koşulu göstermelidir; ilgisiz runtime değeri istenen
+kaynak adına cast ederek düzeltmeye çalışmayın.

@@ -41,3 +41,52 @@ edin ve gereken temizliği drain edin. DLL unload edildikten sonra nesneyi tutan
 task, referans sayısı sıfırdan büyük olsa da güvenli değildir. Tam stres/race/
 unload kabulü `*` olarak sürer; dil eşzamanlanmamış yazmaların belirli sırada
 çalışmasını vaat etmez.
+
+## Join edilen atomik sayaç
+
+```wio
+use std::concurrency as threads;
+
+fn Entry() -> i32 {
+    let total = threads::AtomicI64(0i64);
+    let first = threads::Thread(() => {
+        mut index = 0;
+        while (index < 100) {
+            total.Add(1i64);
+            index += 1;
+        }
+    });
+    let second = threads::Thread(() => {
+        mut index = 0;
+        while (index < 100) {
+            total.Add(1i64);
+            index += 1;
+        }
+    });
+    first.Join();
+    second.Join();
+    return total.Load() == 200i64 ? 0 : 1;
+}
+```
+
+İki closure, kopya primitive sayaç değil aynı thread-safe atomik object'i tutar.
+Join son okumadan önce iki worker'ın da bittiğini belirler. Atomiği sıradan
+object alanıyla değiştirmek güvenliği korumaz. Atomik dönüş/compare-exchange
+semantiği için C++ memory-order argümanı varsaymak yerine mevcut [std
+imzalarına](stdlib.md) bakın.
+
+## Kanal, future ve kapanış
+
+Channel<T> bloklamayan kuyruk tarzı koordinasyondur; BlockingChannel<T> veri
+bekleyebilir. Close kabulü bitirir; zaten kuyrukta olan değerler o türün
+sözleşmesiyle tüketilebilir. Başarılı receive ile boşaltılmış kapalı kanal
+farklıdır. Mevcut TryReceive/Receive uyumluluk sonuçları Option olabilir;
+geçişten önce Result çağrı operatörleri uygulamayın.
+
+Promise<T>, Future<T>'ye bir tamamlanma yayımlar. İkinci Complete ikinci sonuç
+değildir. AwaitFor timeout üreticinin durduğu anlamına gelmez; üreticiyi kendi
+sözleşmesiyle join veya iptal edin. Mutex/condition kodunda koşulu koruyun,
+yeniden denetleyen döngüde bekleyin; kilide ihtiyaç duyan worker'ı join etmeden
+kilidi bırakın. Notify saklanan uygulama durumu değildir. Üreticileri durdurun,
+kanalları kapatın, worker'ları join edin, sonra ortak native bağımlılıkları bırakın.
+Önceki işlem hata verse de bu kurallar geçerlidir.

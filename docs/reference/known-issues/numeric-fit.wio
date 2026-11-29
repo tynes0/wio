@@ -1,0 +1,12 @@
+use std::console as console;
+
+fn Entry() -> i32 {
+    let large: i64 = 500;
+    let saturated: i8 = large fit i8;
+    let negative: i32 = -5;
+    let nonnegative: u32 = negative fit u32;
+    let fraction: f64 = 3.75;
+    let whole: i32 = fraction fit i32;
+    console::PrintLine!($"saturated=${saturated}; nonnegative=${nonnegative}; whole=${whole}");
+    return 0;
+}

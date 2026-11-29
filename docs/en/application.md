@@ -74,3 +74,47 @@ Complete application hosting, resource/schedule reflection and SDK cross-backend
 acceptance are still under qualification. A C++ host that owns the loop must
 explicitly drive the exported lifecycle; it must not also start a second hidden
 Wio application loop.
+
+## Own a reusable system
+
+```wio
+system CounterSystem {
+    ticks: i32;
+
+    fn Update(delta: f64) {
+        self.ticks += 1;
+    }
+}
+
+application ThreeFrames {
+    counter: CounterSystem;
+    frames: i32;
+
+    fn Update(delta: f64) {
+        self.frames += 1;
+        if (self.frames == 3) {
+            self.Exit(self.counter.ticks == 3 ? 0 : 1);
+        }
+    }
+}
+```
+
+The owned system participates in lifecycle and automatic updates; it is not an
+unrelated object requiring a handwritten second loop. This exits after three
+frames without assuming a frame rate. An application and explicit Entry cannot
+both define executable entry ownership. Multiple root applications reject.
+
+## Ordering, fixed steps and resources
+
+Use a separate handler with Fixed(frequency) for fixed simulation work and
+After/Before dependencies for stages; Main records affinity. Fixed frequency
+must be positive/finite. A rendered frame can have no fixed step or several;
+do not count fixed calls as rendered frames. Equal-ready stages keep declaration
+order; dependency cycles and unknown targets reject.
+
+A typed resource parameter is not automatically injected by matching a field
+name. Canonical attribute-only typed injection and Worker execution remain `*`.
+Legacy explicit schedule/resource syntax is compatibility, not a second recommended
+application model. Custom hosts must call lifecycle/update and pump async main;
+they must not also run the generated application loop. The [SDK session example](sdk-hosting.md)
+shows host-driven state without a hidden loop.

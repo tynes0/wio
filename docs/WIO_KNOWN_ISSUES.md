@@ -32,7 +32,7 @@ wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 ## Reference-program findings
 
 Documentation renewal on **2026-11-29**, using the unchanged 0.20.8 compiler
-and VM, adds KI-021 through KI-024. It checks only new reference programs, not a
+and VM, adds KI-021 through KI-030. It checks only new reference programs, not a
 full compiler suite. Older issue evidence retains its original scope.
 
 ### KI-021 — tuple Make concrete pack return mismatch (open)
@@ -79,6 +79,72 @@ Root-cause implementation work is outside this documentation change. The module
 example is marked `*`; frontend acceptance is not claimed runtime parity.
 Closure needs concrete heterogeneous pack construction, access and cleanup
 tests through both backends.
+
+### KI-025 — guarded nullable callable body is rejected (open)
+
+`docs/reference/known-issues/nullable-compound-callable.wio` checks a nullable
+object and nullable callable with `if (first != null and transform != null)`
+then invokes the callable in the body. Standalone `wio file check` on Windows
+0.20.8 rejects line 17 with **Called expression is not a function or struct**.
+This is a frontend failure before backend execution, not a native/VM runtime
+divergence. The same shape first failed in the new documentation batch.
+The exact narrowing cause and other nullable-callable shapes are not established.
+The handbook keeps the callable invocation on the right side of its own null
+check instead. Closure requires direct and compound nullable-callable flow
+regressions, including reassignment and both backend executions.
+
+### KI-026 — integer fit wraps in VM instead of native saturation (open)
+
+The new numbers chapter exits 0 natively and 1 in VM on Windows 0.20.8.
+`docs/reference/known-issues/numeric-fit.wio` prints an isolated diagnostic:
+native produces **saturated=127; nonnegative=0; whole=3**; VM produces
+**saturated=-12; nonnegative=4294967291; whole=3**. Inputs are i64 500 fitted
+to i8, i32 -5 fitted to u32, and f64 3.75 fitted to i32. Both diagnostic runners
+exit 0 deliberately to expose all three values; that exit status is not a
+parity assertion. No root cause or other numeric conversion matrix is claimed.
+Closure needs boundary/signedness fit regressions on both backends, not changing
+the documented saturation contract to bless wrapping.
+
+### KI-027 — recoverable cancellation recipe fails in VM (open)
+
+The second complete program in `docs/en/async-patterns.md` uses a pre-cancelled
+CancellationSource, TryWithCancellation and Block. Native exits 0; an isolated
+VM-only run fails with **WVM1036: unsupported IntrinsicCall** on Windows 0.20.8.
+This records the whole recipe, not proof that the source of the failure is
+cancellation rather than a helper/result/status intrinsic. Root cause is unknown.
+The example carries a VM development marker. Closure needs the isolated recipe,
+pending/ready/cancel races and cleanup qualification without weakening cancellation.
+
+### KI-028 — narrowed nullable direct field access fails WIR (open)
+
+`docs/reference/known-issues/nullable-field.wio` returns early on null, then
+reads a public i32 field of the remaining object. Direct compilation on Windows
+0.20.8 fails at line 14 with **WIR1430: Typed WIR place initialization requires
+a reference place and a matching value** before a native executable is built.
+The handbook's object-method form passes native and VM. This does not establish
+that all nullable field access is broken or identify the exact lowering cause.
+Closure requires guarded read/write field and method cases through both backends.
+
+### KI-029 — array pattern recipe raises VM bounds failure (open)
+
+The second complete program in `docs/en/patterns.md` matches `[left, right]`
+with a guard, `[only]`, and a fallback, then tests two-element, single-element,
+empty and guard-failing inputs. Native exits 0; isolated Windows 0.20.8 VM
+execution raises **WVM1054: Array index is invalid or outside the array bounds**.
+The exact failing input/lowering cause is not yet isolated. This is not evidence
+that every array match fails. The recipe is marked VM-unqualified. Closure needs
+all those lengths and guard paths to match native without eager out-of-bounds reads.
+
+### KI-030 — combined behavioral pipeline is skipped in VM (open)
+
+The second complete program in `docs/en/attribute-recipes.md` combines Around,
+Pre and Post processors around a unit-returning Work function. On Windows 0.20.8
+native prints **around>pre>body>post>exit** and exits 0. The isolated VM recipe
+prints only **body>** and exits 1. Root cause and independently attached phase
+coverage are not established. The metadata-composition and typed checked-derive
+recipes in the same chapter pass both backends; do not generalize this failure
+to all attributes. Closure requires direct/composed phase ordering, successful
+and failed exits, and synchronous/async supported pipelines on both backends.
 
 ## How to read this register
 

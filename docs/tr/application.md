@@ -72,3 +72,47 @@ beklemeyin; yükleme sonrasında açık başlatma kullanın.
 Tam application hosting, kaynak/zamanlama reflection'ı ve SDK backend eşitliği
 doğrulanmaktadır. Döngüyü sahiplenen C++ host export edilen yaşam döngüsünü
 açıkça sürmelidir; ikinci gizli Wio uygulama döngüsü de başlatmamalıdır.
+
+## Yeniden kullanılabilir system sahiplenmek
+
+```wio
+system CounterSystem {
+    ticks: i32;
+
+    fn Update(delta: f64) {
+        self.ticks += 1;
+    }
+}
+
+application ThreeFrames {
+    counter: CounterSystem;
+    frames: i32;
+
+    fn Update(delta: f64) {
+        self.frames += 1;
+        if (self.frames == 3) {
+            self.Exit(self.counter.ticks == 3 ? 0 : 1);
+        }
+    }
+}
+```
+
+Sahip olunan system yaşam döngüsüne ve otomatik update'e katılır; ikinci elle
+yazılmış döngü isteyen ilgisiz object değildir. Kare hızı varsaymadan üç kare
+sonra çıkar. Application ile açık Entry aynı executable'ın girişini birlikte
+sahiplenemez. Birden çok kök application reddedilir.
+
+## Sıra, sabit adım ve kaynaklar
+
+Sabit simülasyon için Fixed(frequency) taşıyan ayrı handler; aşamalar için
+After/Before bağımlılıkları kullanın. Main affinity belirtir. Sabit frekans
+pozitif/sonlu olmalıdır. Render karesinde sıfır veya birden çok sabit adım olabilir;
+sabit çağrıları render karesi saymayın. Eşit hazır aşamalar bildirim sırasını
+korur; bağımlılık döngüleri ve bilinmeyen hedefler reddedilir.
+
+Türlü kaynak parametresi alan adı eşleşince kendiliğinden inject edilmez.
+Canonical attribute-only türlü injection ve Worker çalıştırma `*` durumundadır.
+Eski açık schedule/resource sözdizimi uyumluluktur; ikinci önerilen application
+modeli değildir. Özel host lifecycle/update çağırmalı ve async main'i pompalamalı;
+üretilen application döngüsünü de ayrıca çalıştırmamalıdır. [SDK session örneği](sdk-hosting.md)
+gizli döngü olmadan host'un yönettiği durumu gösterir.

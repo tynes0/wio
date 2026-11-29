@@ -14,6 +14,9 @@ instead records the current library, including compatibility APIs awaiting clean
 
 Begin with [installation](getting-started.md), then [syntax](syntax.md),
 [variables](variables.md), [types](types.md) and [functions](functions.md).
+The detailed references cover [literal spelling](literals.md), [numeric
+promotion/conversion](numbers.md), [nullable flow](nullable-flow.md),
+[lambda capture](closures.md) and [pattern matching](patterns.md).
 Learn [components](components.md) before [objects](objects.md): copying a value
 and sharing an object are intentionally different operations.
 
@@ -28,12 +31,19 @@ Use [projects](projects.md) for imports, native dependencies and deployment.
 [Applications and systems](application.md) explain lifecycle and scheduling.
 [Async](async.md) and [threads](concurrency.md) distinguish suspended work from
 parallel execution. [Backends](backends.md) explain which build steps each target needs.
+Use [async recipes](async-patterns.md) for scopes, cancellation and deadlines.
 
 ## Integrate existing code
 
 [Native bindings](native.md) import C/C++ declarations. The [SDK](sdk.md) is the
 opposite direction: a host loads or links a Wio module. A native C++ library is
 not automatically a Wio SDK module. Keep the two ABI contracts distinct.
+The [SDK ownership chapter](sdk-values.md) explains value cells, sessions and
+code lifetime separately from Wio source-level object ownership.
+Follow the complete [C++ → Wio → SDK project](native-project.md), then
+[shared/static session hosting](sdk-hosting.md). For attribute behavior, use
+[processor and composition recipes](attribute-recipes.md). The [option tables](cli-options.md)
+cover command-specific switches separately from workflow explanations.
 
 ## Find an API
 

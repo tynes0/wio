@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--runner', type=Path, required=True)
     parser.add_argument('--scratch', type=Path, required=True)
     parser.add_argument('--only', default='')
+    parser.add_argument('--source', type=Path, action='append', default=[],
+                        help='Run only explicit reference/reproducer files instead of collecting the handbook')
     parser.add_argument('--vm-only', action='store_true', help='Skip native execution already qualified in a prior run')
     args = parser.parse_args()
     environment = os.environ.copy()
@@ -32,6 +34,8 @@ def main():
                 cases[f'{path.stem}_{index}'] = code
     for path in sorted((ROOT / 'docs/reference/examples').glob('*.wio')):
         cases['std_' + path.stem] = path.read_text(encoding='utf-8')
+    if args.source:
+        cases = {path.stem: path.read_text(encoding='utf-8') for path in args.source}
     if args.only:
         cases = {name: code for name, code in cases.items() if re.search(args.only, name)}
     if not cases:

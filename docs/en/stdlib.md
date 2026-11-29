@@ -54,3 +54,40 @@ module consolidation and uniform source style are planned migrations. The
 reference must be regenerated and reviewed when they land. Do not rename today's
 API to its desired future name in a source-aligned entry. Public API removal
 needs consumer migration, not just deleting a documentation row.
+
+## Read a complete API entry
+
+Choose a module, then a type. Fields, constructors, methods, enum/flagset cases
+and extension operations stay inside their owner; searching a member keeps that
+owner visible. Private declarations are implementation details, not recommended
+public dependencies. Use the visibility filter when browsing only public APIs.
+
+Each callable entry carries the real signature, generic slots, parameter types/
+defaults, receiver mutation, return contract, native identity, usage pattern
+and source. The module has a complete source example and its family-level
+behavior/failure boundary. Open overloads separately: a similarly named function
+with different parameters/return types is not the same operation. Attribute
+entries include target/retention/policy declarations; enum values stay under
+their enum rather than becoming unrelated global API cards.
+
+## Failure, units and cost checklist
+
+Result-returning operations preserve structured failures. Option means absence;
+strict/direct APIs can fail instead of returning either container. Raw/Try/Or
+compatibility names are not interchangeable. A fallback can conceal missing
+data; use it only when that is application policy. Check milliseconds versus
+seconds, bytes versus text scalars, positions versus counts, and borrowed views
+versus returned owning copies.
+
+Reserve/append can reuse capacity but does not promise zero allocations. Map/
+filter/Sorted operations that return containers may allocate/copy. Hash traversal
+is not stable ordering; SHA-256 is not the default lookup hash. Regex runtime
+and recursion limits are not arbitrary-input complexity guarantees. Inspect
+native operations' OS error and shutdown contracts. Numerical/case-folding/
+normalization helpers have accuracy/encoding domains, not universal synonyms.
+No unmeasured complexity or speed ratio is promised by a method name.
+
+For ordinary language behavior start with [built-in members](builtins.md);
+for a foreign library start with [the native project](native-project.md). The
+current std examples and source are preserved until the actual standardization
+pass, so the documentation does not teach nonexistent future API names.

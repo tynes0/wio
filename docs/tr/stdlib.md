@@ -50,3 +50,37 @@ birleştirme ve ortak kaynak stili planlıdır. Uygulandığında referans yenid
 üretilip gözden geçirilmelidir. Kaynakla eşleşen kayıtta bugünkü adı gelecekte
 istenen adla değiştirmeyin. Genel API kaldırmak doküman satırını silmek değil,
 tüketiciyi birlikte geçirmek ister.
+
+## Tam API kaydını okumak
+
+Modül, ardından tür seçin. Alan, constructor, method, enum/flagset üyesi ve
+extension işlemleri sahibinin içinde kalır; üye araması sahibi görünür tutar.
+Private bildirimler uygulama ayrıntısıdır; önerilen public bağımlılık değildir.
+Yalnızca public API için görünürlük filtresini kullanın.
+
+Her callable gerçek imza, generic slot, parametre türü/varsayılanı, receiver
+değişimi, dönüş sözleşmesi, native kimlik, kullanım örüntüsü ve kaynak taşır.
+Modülde tam kaynak örneği ile aile düzeyinde davranış/hata sınırı vardır.
+Overload'ları ayrı açın: farklı parametre/dönüşlü benzer isim aynı işlem değildir.
+Attribute kayıtları hedef/retention/politika bildirimlerini içerir; enum değerleri
+ilgisiz global API kartı olmak yerine enum'un altında durur.
+
+## Hata, birim ve maliyet kontrol listesi
+
+Result döndüren işlem yapısal hatayı korur. Option yokluğu anlatır; strict/doğrudan
+API iki koleksiyonu da döndürmeden hata verebilir. Raw/Try/Or uyumluluk adları
+eşdeğer değildir. Fallback eksik veriyi gizleyebilir; yalnızca uygulama politikasıysa
+kullanın. Milisaniye/saniye, bayt/text skaler, konum/sayı ve ödünç view/sahip
+kopya ayrımını denetleyin.
+
+Reserve/append kapasiteyi kullanabilir; sıfır allocation sözü değildir. Koleksiyon
+döndüren Map/filter/Sorted tahsis/kopya yapabilir. Hash dolaşımı kararlı sıra
+değildir; SHA-256 varsayılan arama hash'i değildir. Regex runtime/recursion
+sınırları keyfî girdi için karmaşıklık garantisi değildir. Native işlemlerin OS
+hata ve kapanış sözleşmesini inceleyin. Sayısal/case-folding/normalizasyon
+yardımcılarının hassasiyet/kodlama alanı vardır; genel eşanlamlı değillerdir.
+Method adı ölçülmemiş karmaşıklık veya hız oranı vaat etmez.
+
+Sıradan dil davranışında [yerleşik üyelerden](builtins.md), yabancı kütüphanede
+[native projeden](native-project.md) başlayın. Gerçek standartlaşma geçişine kadar
+mevcut std örneği ve kaynağı korunur; belge olmayan gelecek API adları öğretmez.

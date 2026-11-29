@@ -1,5 +1,8 @@
 # Komut satırı referansı
 
+[Tam seçenek tabloları](cli-options.md), komut biçimlerini ve doğrudan derleyici
+anahtarlarını güncel açıklamalarıyla ayrı listeler.
+
 Genel görünüm için `wio` veya `wio --help` çalıştırın. `wio help KOMUT ALTKOMUT`
 ve komutun `--help` seçeneği kabul edilen ayarları gösterir. CLI kaynak analizi,
 derleyici geliştirme, proje build'i ve dağıtım paketlemesini ayırır.

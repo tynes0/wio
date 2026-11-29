@@ -1,0 +1,36 @@
+schemaVersion = 1
+name = "InteropLab"
+template = "hybrid-module"
+
+[wio]
+entry = "wio/module.wio"
+target = "shared"
+sourceRoots = ["wio"]
+includeDirs = ["native/include"]
+nativeSources = ["native/src/lab.cpp"]
+linkDirs = []
+linkLibraries = []
+backendArgs = []
+
+[host]
+enabled = true
+compiler = "g++"
+sources = ["host/main.cpp"]
+includeDirs = []
+linkDirs = []
+linkLibraries = []
+compilerArgs = []
+
+[build]
+buildDir = ".wio-build"
+config = "Release"
+
+[outputs]
+directory = ".wio-build/interop"
+baseName = "interop_lab"
+hostName = "interop_host"
+
+[run]
+passLibraryPath = true
+args = []
+workingDirectory = "."

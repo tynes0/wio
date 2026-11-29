@@ -12,14 +12,14 @@ import json
 from pathlib import Path
 import re
 
-TOKEN = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_][\w]*|\d+(?:\.\d+)?|::|->|[^\s]', re.UNICODE)
+TOKEN = re.compile(r'//[^\n]*|#\*[\s\S]*?\*#|#(?!\*)[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_][\w]*|\d+(?:\.\d+)?|::|->|[^\s]', re.UNICODE)
 CONTAINERS = {'realm', 'object', 'component', 'interface', 'extension', 'enum', 'flagset', 'attribute', 'application', 'system'}
 LEAVES = {'fn', 'flag', 'opaque', 'alias', 'type', 'const', 'let', 'mut'}
 
 
 def inventory(source: str, module: str) -> list[dict]:
     tokens = [(m.group(), m.start(), m.end()) for m in TOKEN.finditer(source)
-              if not m.group().startswith(('//', '/*'))]
+              if not m.group().startswith(('//', '#'))]
     output = []
 
     def text(a, b):

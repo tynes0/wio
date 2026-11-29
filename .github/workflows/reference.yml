@@ -35,4 +35,5 @@ jobs:
         run: |
           python tools/docs/build_builtin_reference.py
           python tools/docs/build_std_reference.py
-          git diff --exit-code -- docs/en/builtins.md docs/tr/builtins.md docs/reference/std
+          python tools/docs/build_cli_reference.py
+          git diff --exit-code -- docs/en/builtins.md docs/tr/builtins.md docs/reference/std docs/en/cli-options.md docs/tr/cli-options.md

@@ -55,3 +55,27 @@ native callback or coroutine must not carry a borrow beyond the referent's valid
 lifetime. Suspending with a borrow is not equivalent to retaining an object.
 Complete cross-feature borrow qualification remains `*`; unsupported escapes
 must reject rather than silently become owning copies.
+
+## Legal and illegal borrowing patterns
+
+| Pattern | Contract |
+| --- | --- |
+| Pass ref local to a synchronous call | Referent stays alive through the call; callee must not retain it |
+| Return a reference into a caller-owned argument | Valid only while the caller's backing storage stays valid |
+| Return ref to a local component/array | Rejected: returning does not transfer that local's storage |
+| Store a view into a resized array | Not a stable-address guarantee; do not use the invalidated borrow |
+| Pass view where ref is required | Rejected: read-only access cannot be upgraded |
+| Detach work capturing stack ref | Cannot outlive the referent; detachment does not retain stack storage |
+| Borrow an object handle cell | Distinct from retaining the object that the cell currently contains |
+
+Current value contexts can auto-read readable references. That does not make an
+inferred local a guaranteed alias. Use an explicit ref/view annotation when an
+alias is intended and explicit deref when documenting a read. The target-v1
+depth decision above must be applied consistently to assignment, indexing,
+member calls and returns; it is not already implemented by changing the docs.
+
+Before retaining a native borrow, answer who owns its storage, which operation
+invalidates it, whether the owner can move, and how the last use is bounded.
+A non-null address answers none of those questions. For asynchronous/native
+boundaries use the supported owning or pinned transport rather than smuggling
+a stack address through opaque. See [SDK values](sdk-values.md).
