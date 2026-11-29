@@ -19,11 +19,16 @@ Bu başvuru v1 hedefini anlatır; v1'in yayımlandığı duyurusu değildir.
 | [Reading the v1 reference](en/status.md) | [V1 referansını okumak](tr/status.md) |
 | [Installation and first program](en/getting-started.md) | [Kurulum ve ilk program](tr/getting-started.md) |
 | [Source files and syntax](en/syntax.md) | [Kaynak dosyaları ve sözdizimi](tr/syntax.md) |
+| [Lexical rules and literals](en/literals.md) | [Sözcüksel kurallar ve literaller](tr/literals.md) |
+| [Numeric types, promotion and conversion](en/numbers.md) | [Sayısal türler, yükseltme ve dönüşüm](tr/numbers.md) |
 | [Variables and initialization](en/variables.md) | [Değişkenler ve başlangıç değerleri](tr/variables.md) |
 | [Types and nullability](en/types.md) | [Türler ve null değerler](tr/types.md) |
+| [Nullable flow and safe access](en/nullable-flow.md) | [Nullable akış ve güvenli erişim](tr/nullable-flow.md) |
 | [Operators and conversions](en/operators.md) | [Operatörler ve dönüşümler](tr/operators.md) |
 | [Conditions and iteration](en/control-flow.md) | [Koşullar ve yineleme](tr/control-flow.md) |
 | [Functions and callables](en/functions.md) | [Fonksiyonlar ve çağrılabilir değerler](tr/functions.md) |
+| [Function values and capture semantics](en/closures.md) | [Fonksiyon değerleri ve capture semantiği](tr/closures.md) |
+| [Pattern matching in detail](en/patterns.md) | [Ayrıntılı pattern matching](tr/patterns.md) |
 | [Generics and specialization](en/generics.md) | [Generic türler ve özelleştirme](tr/generics.md) |
 | [Components and value semantics](en/components.md) | [Component ve değer semantiği](tr/components.md) |
 | [Objects and lifecycle](en/objects.md) | [Object ve yaşam döngüsü](tr/objects.md) |
@@ -38,11 +43,13 @@ Bu başvuru v1 hedefini anlatır; v1'in yayımlandığı duyurusu değildir.
 | [Attributes and processors](en/attributes.md) | [Attribute ve işlemciler](tr/attributes.md) |
 | [Reflection and type traits](en/reflection.md) | [Reflection ve tür özellikleri](tr/reflection.md) |
 | [Async and coroutines](en/async.md) | [Asenkron işlemler ve coroutine](tr/async.md) |
+| [Async scopes, cancellation and deadlines](en/async-patterns.md) | [Async scope, iptal ve deadline](tr/async-patterns.md) |
 | [Threads and synchronization](en/concurrency.md) | [Thread ve eşzamanlama](tr/concurrency.md) |
 | [Applications and systems](en/application.md) | [Application ve system yapıları](tr/application.md) |
 | [Native and VM backends](en/backends.md) | [Native ve VM backend](tr/backends.md) |
 | [C and C++ integration](en/native.md) | [C ve C++ entegrasyonu](tr/native.md) |
 | [Embedding with the SDK](en/sdk.md) | [SDK ile uygulamaya gömmek](tr/sdk.md) |
+| [SDK values, ownership and sessions](en/sdk-values.md) | [SDK değerleri, sahiplik ve session](tr/sdk-values.md) |
 | [Command line reference](en/cli.md) | [Komut satırı referansı](tr/cli.md) |
 | [Projects and deployment](en/projects.md) | [Projeler ve dağıtım](tr/projects.md) |
 | [Editors and debugging](en/editors.md) | [Editörler ve hata ayıklama](tr/editors.md) |
@@ -77,6 +84,7 @@ contracts, diagnostic inventories and performance measurements remain engineerin
 material with their original qualification scope.
 
 - [Release plan](WIO_V1_RELEASE_PLAN.md)
+- [Documentation coverage review](reference/COVERAGE_REVIEW.md)
 - [Known issues](WIO_KNOWN_ISSUES.md)
 - [Diagnostic source inventory](WIO_ERROR_CODES.md)
 - [Native ABI](WIO_NATIVE_ABI.md)

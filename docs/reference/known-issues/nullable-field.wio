@@ -1,0 +1,19 @@
+object Score {
+    public points: i32;
+
+    OnConstruct(points: i32) {
+        self.points = points;
+    }
+}
+
+fn Read(value: Score?) -> i32 {
+    if (value == null) {
+        return -1;
+    }
+
+    return value.points;
+}
+
+fn Entry() -> i32 {
+    return Read(Score(42)) == 42 ? 0 : 1;
+}

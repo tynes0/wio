@@ -1,0 +1,21 @@
+object Score {
+    public points: i32;
+
+    OnConstruct(points: i32) {
+        self.points = points;
+    }
+}
+
+fn Double(value: i32) -> i32 {
+    return value * 2;
+}
+
+fn Entry() -> i32 {
+    let first: Score? = Score(21);
+    let transform: (fn(i32) -> i32)? = Double;
+    if (first != null and transform != null) {
+        return transform(first.points) == 42 ? 0 : 1;
+    }
+
+    return 2;
+}

@@ -17,6 +17,10 @@ ise temizlenmesi planlanan uyumluluk API'leri dahil bugünkü kütüphaneyi gös
 konularına geçin. [Object](objects.md) konusundan önce [component](components.md)
 konusunu öğrenin: değer kopyalamak ile bir nesneyi paylaşmak farklı işlemlerdir.
 
+Ayrıntılı başvurular [literal yazımını](literals.md), [sayısal yükseltme ve
+dönüşümü](numbers.md), [nullable akışı](nullable-flow.md), [lambda capture'ını](closures.md)
+ve [pattern matching'i](patterns.md) ayrıca açıklar.
+
 [Referanslar](references.md), [sahiplik](memory.md), [Result tabanlı hatalar](errors.md),
 [generic yapılar](generics.md) ve [attribute](attributes.md) ile devam edin.
 Sitenin dilini değiştirmek açıklamaları değiştirir; Wio kodundaki tanımlayıcıları
@@ -29,12 +33,15 @@ Import, native bağımlılıklar ve dağıtım için [projeler](projects.md) bö
 [Asenkron işlemler](async.md) ile [thread](concurrency.md) bölümleri, askıya alınan
 iş ile paralel yürütmenin farkını anlatır. [Backend](backends.md) sayfası her hedefin
 hangi derleme adımlarına ihtiyaç duyduğunu açıklar.
+Scope, iptal ve deadline için [async tariflerini](async-patterns.md) kullanın.
 
 ## Var olan kodu kullanmak
 
 [Native bağlamalar](native.md) C/C++ bildirimlerini içe aktarır. [SDK](sdk.md)
 ters yönü sağlar: ana uygulama bir Wio modülünü yükler veya bağlar. Native bir
 C++ kütüphanesi kendiliğinden Wio SDK modülü değildir. İki ABI sözleşmesini ayırın.
+[SDK sahiplik bölümü](sdk-values.md), değer hücrelerini, session'ları ve kod
+yaşam süresini Wio kaynak düzeyindeki object sahipliğinden ayrı açıklar.
 
 ## API bulmak
 

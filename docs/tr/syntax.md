@@ -37,7 +37,8 @@ gerektiğinde sayısal türü seçer. Beklenen tür bir literali sınırlandıra
 bilinen türü her kullanımda suffix ile tekrarlamak gerekmez. `'\0'` boş string
 değil, NUL karakteridir.
 
-Satır yorumu için `//`, blok yorumu için `/* ... */` kullanın. String içindeki
+Satır yorumu için `//` veya `#`, blok yorumu için `#* ... *#` kullanın. Bloklar
+iç içe değildir; C/C++ `/* ... */` biçimi Wio yorumu değildir. String içindeki
 tırnakları escape edin. Interpolated string gömülü ifadeleri değerlendirir;
 iç içe ifadeler ve gösterim sınırları için [metin](text.md) bölümüne bakın.
 

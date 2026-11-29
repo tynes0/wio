@@ -106,11 +106,22 @@ class InventoryTests(unittest.TestCase):
           [Native, CppName("fn Nope() { }")]
           fn Read(value: fn(i32) -> i32) -> i32;
           fn Real() -> string { let local = "{ fn NotADeclaration(); }";
-            /* } fn Other(); */ return local; }
+            #* } fn Other(); *# return local; }
+          # fn Hidden();
         }'''
         items = MODULE.inventory(source, 'comments')
         self.assertEqual([x['name'] for x in items], ['std', 'Read', 'Real'])
         self.assertIn('CppName', items[1]['attributes'])
+
+    def test_wio_comments_do_not_invent_members_or_end_quoted_literals(self):
+        source = '''#* realm Wrong { fn Fake(); } *#
+        realm Actual {
+            const Mark: string = "#* not a comment *# // neither";
+            # fn Hidden();
+            fn Read() -> string { return "#"; }
+        }'''
+        items = MODULE.inventory(source, 'comments')
+        self.assertEqual([item['name'] for item in items], ['Actual', 'Mark', 'Read'])
 
     def test_overload_identity_and_multiline(self):
         source = '''realm std {
