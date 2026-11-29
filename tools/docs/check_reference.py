@@ -30,6 +30,11 @@ def main():
     parser.add_argument('--allow-incomplete', action='store_true')
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'docs/reference/catalog.json').read_text(encoding='utf-8'))
+    redirects = json.loads((ROOT / 'docs/reference/redirects.json').read_text(encoding='utf-8'))
+    document_ids = {row[0] for row in catalog['documents']}
+    for mapping in ('aliases', 'paths'):
+        for key, target in redirects[mapping].items():
+            assert target in document_ids, f'Unknown {mapping} target: {key} -> {target}'
     count = 0
     examples = {}
     missing = []
