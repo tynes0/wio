@@ -42,6 +42,15 @@ accepted patch/minor test policy. N01-N14 and existing measured gains are not
 reset; continue baseline/regression checks and fix serious regressions when
 found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3.
 
+### Immediate native and VM parity followup
+
+- [ ] Maintain native/VM observable behavior parity for the full supported Wio
+  contract. Identical controlled inputs must produce identical results; no
+  performance-based exceptions or backend-specific numeric tolerances. Control
+  clock/RNG/I/O/scheduling inputs in differential tests. This is a continuing v1
+  correctness gate, not closed merely by fixing the three 0.20.8 defects. See
+  `docs/WIO_V1_RELEASE_PLAN.md`, section 2.4.
+
 ## P1 - Language Semantics and Type System
 
 1. [~] Turn the draft into a versioned normative language specification.

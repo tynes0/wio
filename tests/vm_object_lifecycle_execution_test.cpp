@@ -21,6 +21,7 @@ namespace
     constexpr std::uint32_t RefEnemy = 7;
     constexpr std::uint32_t I32Array = 8;
     constexpr std::uint32_t RefI32Array = 9;
+    constexpr std::uint32_t String = 10;
 
     bool expect(const bool condition, const std::string_view message)
     {
@@ -120,8 +121,11 @@ namespace
             bytecode::Type{.kind = 5},
             bytecode::Type{.kind = 12},
             bytecode::Type{.kind = 29, .arguments = {I32}, .flags = 0x01u},
-            bytecode::Type{
-                .kind = 28, .nominalKind = 1, .ownership = 1, .fields = {bytecode::Type::Field{.type = I32}}},
+            bytecode::Type{.kind = 28,
+                           .nominalKind = 1,
+                           .ownership = 1,
+                           .cleanup = 1,
+                           .fields = {bytecode::Type::Field{.type = I32}, bytecode::Type::Field{.type = String}}},
             bytecode::Type{.kind = 29, .arguments = {Stats}, .flags = 0x01u},
             bytecode::Type{
                 .kind = 28,
@@ -137,6 +141,7 @@ namespace
             bytecode::Type{.kind = 29, .arguments = {Enemy}, .flags = 0x01u},
             bytecode::Type{.kind = 31, .arguments = {I32}},
             bytecode::Type{.kind = 29, .arguments = {I32Array}, .flags = 0x01u},
+            bytecode::Type{.kind = 17, .ownership = 1, .cleanup = 1},
         };
         module.globals = {bytecode::Global{.id = 0, .type = I32, .flags = 0x01u}};
 
@@ -182,6 +187,7 @@ namespace
         retain.result = 2;
         retain.resultType = Enemy;
         retain.operands = {1};
+        retain.resultOwnership = 2;
         bytecode::Instruction getter = instruction(bytecode::Opcode::VirtualCall);
         getter.result = 3;
         getter.resultType = I32;
@@ -217,6 +223,7 @@ namespace
         copy.result = 2;
         copy.resultType = Stats;
         copy.operands = {1};
+        copy.resultOwnership = 2;
         module.functions.push_back(function(5, I32, {},
                                             {constant(0, I32, 1), constructValue, copy, constant(3, I32, 3),
                                              fieldPlace(4, RefI32, 1, Stats, 0), store(4, 3),
@@ -247,6 +254,23 @@ namespace
                                                  return get;
                                              }(),
                                              returnValue(7)}));
+
+        // A value load must snapshot component storage without requiring an
+        // explicit CopyValue opcode; borrowed loads must remain live aliases.
+        for (const std::uint8_t ownership : {std::uint8_t{2}, std::uint8_t{1}})
+        {
+            bytecode::Instruction place = instruction(bytecode::Opcode::LocalPlace);
+            place.result = 2;
+            place.resultType = RefStats;
+            bytecode::Instruction init = instruction(bytecode::Opcode::PlaceInit);
+            init.operands = {2, 1};
+            auto snapshot = load(3, Stats, 2);
+            snapshot.resultOwnership = ownership;
+            module.functions.push_back(function(static_cast<std::uint32_t>(module.functions.size()), I32, {},
+                                                {constant(0, I32, 1), constructValue, place, init, snapshot,
+                                                 fieldPlace(4, RefI32, 3, Stats, 0), constant(5, I32, 3), store(4, 5),
+                                                 fieldPlace(6, RefI32, 2, Stats, 0), load(7, I32, 6), returnValue(7)}));
+        }
         return module;
     }
 } // namespace
@@ -261,6 +285,8 @@ int main()
 
     vm::Machine machine{decoded.module};
     const vm::ExecutionResult first = machine.invoke(4);
+    if (!first.succeeded())
+        std::cerr << first.error().code << ": " << first.error().message << '\n';
     const vm::ExecutionResult second = machine.invoke(4);
     ok &= expect(first.succeeded() && first.value().asSignedInteger() == 8,
                  "Constructors, nested field places, virtual calls, and first destructor must execute");
@@ -274,5 +300,11 @@ int main()
     const vm::ExecutionResult arrayPlace = machine.invoke(6);
     ok &= expect(arrayPlace.succeeded() && arrayPlace.value().asSignedInteger() == 9,
                  "ArrayPlace must alias the selected element and preserve the mutation through its parent place");
+    const auto ownedLoad = machine.invoke(7);
+    ok &= expect(ownedLoad.succeeded() && ownedLoad.value().asSignedInteger() == 7,
+                 "Owned component Load must be an independent value snapshot");
+    const auto borrowedLoad = machine.invoke(8);
+    ok &= expect(borrowedLoad.succeeded() && borrowedLoad.value().asSignedInteger() == 9,
+                 "Borrowed component Load must preserve intentional mutation aliases");
     return ok ? 0 : 1;
 }

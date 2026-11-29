@@ -85,14 +85,14 @@ int main()
     Parser parser(lexer.lex());
     const Ref<Program> program = parser.parseProgram();
     // The focused unit builder does not run Compiler::parseAndMerge, which is
-    // responsible for std::async. Remove that synthetic import and keep the
+    // responsible for std::async/std::time. Remove those synthetic imports and keep the
     // parser-produced application metadata while replacing the generated host
     // loop with a self-contained entry.
     std::erase_if(program->statements,
                   [](const NodePtr<Statement>& statement)
                   {
                       const auto* use = statement ? statement->as<UseStatement>() : nullptr;
-                      return use && use->isStdLib && use->modulePath == "async";
+                      return use && use->isStdLib && (use->modulePath == "async" || use->modulePath == "time");
                   });
     if (FunctionDeclaration* entry = findApplicationEntry(program))
     {

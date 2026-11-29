@@ -2,6 +2,15 @@
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
+    foreach(parity_fixture IN ITEMS component_values application_delta movement)
+        add_test(NAME wio_vm_parity_${parity_fixture}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/backend_parity.py"
+                --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"
+                --root "${CMAKE_SOURCE_DIR}" --scratch "${CMAKE_BINARY_DIR}/parity"
+                --fixture "${parity_fixture}")
+        wio_test_labels(wio_vm_parity_${parity_fixture} cli vm native parity correctness)
+        set_tests_properties(wio_vm_parity_${parity_fixture} PROPERTIES TIMEOUT 480)
+    endforeach()
     set(WIO_LIBRARY_TEST_MINGW "")
     if(MINGW)
         set(WIO_LIBRARY_TEST_MINGW "true")

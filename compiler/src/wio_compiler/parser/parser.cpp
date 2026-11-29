@@ -158,6 +158,18 @@ namespace wio
             }
         }
 
+        if (requiresApplicationClock_ &&
+            !std::ranges::any_of(statements,
+                                 [](const NodePtr<Statement>& statement)
+                                 {
+                                     const auto* use = statement ? statement->as<UseStatement>() : nullptr;
+                                     return use && use->isStdLib && use->modulePath == "time";
+                                 }))
+        {
+            statements.insert(statements.begin(),
+                              makeNodePtr<UseStatement>("time", "time", "", true, false, false, Location::invalid()));
+        }
+
         return makeNodePtr<Program>(std::move(statements));
     }
 
@@ -2067,6 +2079,7 @@ namespace wio
     {
         const Token startToken = consume(TokenType::kwApplication);
         requiresAsyncModule_ = true;
+        requiresApplicationClock_ = true;
         auto applicationName = makeNodePtr<Identifier>(consumeIdentifier());
         const Token applicationNameToken = applicationName->token;
 
@@ -2936,15 +2949,48 @@ namespace wio
             std::move(constructorCall), false, startToken.loc));
         entryStatements.push_back(makeNodePtr<ExpressionStatement>(makeAppCall("Start"), startToken.loc));
         entryStatements.push_back(makeNodePtr<ExpressionStatement>(makeAsyncRuntimeCall("DrainMain"), startToken.loc));
+        auto makeClockCall = [&]()
+        {
+            auto timeNamespace = makeNodePtr<MemberAccessExpression>(makeIdentifier("std"), makeIdentifier("time"),
+                                                                     TokenType::opScope, startToken.loc);
+            auto function = makeNodePtr<MemberAccessExpression>(
+                std::move(timeNamespace), makeIdentifier("MonotonicNanoseconds"), TokenType::opScope, startToken.loc);
+            return makeNodePtr<FunctionCallExpression>(std::move(function), std::vector<NodePtr<TypeSpecifier>>{},
+                                                       std::vector<NodePtr<Expression>>{}, false, false,
+                                                       startToken.loc);
+        };
+        entryStatements.push_back(makeNodePtr<VariableDeclaration>(
+            std::vector<NodePtr<AttributeStatement>>{}, Mutability::Mutable,
+            makeIdentifier("__previousFrameNanoseconds"), nullptr, makeClockCall(), false, startToken.loc));
         auto condition =
             makeNodePtr<UnaryExpression>(Token{.type = TokenType::opLogicalNot, .value = "!", .loc = startToken.loc},
                                          makeMember(makeAppIdentifier(), "__exitRequested"),
                                          UnaryExpression::UnaryOperatorType::Prefix, startToken.loc);
         std::vector<NodePtr<Statement>> updateStatements;
+        updateStatements.push_back(makeNodePtr<VariableDeclaration>(
+            std::vector<NodePtr<AttributeStatement>>{}, Mutability::Immutable,
+            makeIdentifier("__currentFrameNanoseconds"), nullptr, makeClockCall(), false, startToken.loc));
+        auto elapsed =
+            makeNodePtr<BinaryExpression>(makeIdentifier("__currentFrameNanoseconds"),
+                                          Token{.type = TokenType::opMinus, .value = "-", .loc = startToken.loc},
+                                          makeIdentifier("__previousFrameNanoseconds"), startToken.loc);
+        auto seconds = makeNodePtr<BinaryExpression>(
+            makeNodePtr<FitExpression>(std::move(elapsed), makeType(TokenType::kwF64, "f64"), startToken.loc),
+            Token{.type = TokenType::opSlash, .value = "/", .loc = startToken.loc},
+            makeNodePtr<FloatLiteral>(
+                Token{.type = TokenType::floatLiteral, .value = "1000000000.0", .loc = startToken.loc}),
+            startToken.loc);
+        updateStatements.push_back(makeNodePtr<VariableDeclaration>(
+            std::vector<NodePtr<AttributeStatement>>{}, Mutability::Immutable, makeIdentifier("__frameDeltaSeconds"),
+            nullptr, std::move(seconds), false, startToken.loc));
+        updateStatements.push_back(makeNodePtr<ExpressionStatement>(
+            makeNodePtr<AssignmentExpression>(makeIdentifier("__previousFrameNanoseconds"),
+                                              Token{.type = TokenType::opAssign, .value = "=", .loc = startToken.loc},
+                                              makeIdentifier("__currentFrameNanoseconds"), startToken.loc),
+            startToken.loc));
         updateStatements.push_back(makeNodePtr<ExpressionStatement>(makeAsyncRuntimeCall("DrainMain"), startToken.loc));
         std::vector<NodePtr<Expression>> entryUpdateArguments;
-        entryUpdateArguments.push_back(
-            makeNodePtr<FloatLiteral>(Token{.type = TokenType::floatLiteral, .value = "0.0", .loc = startToken.loc}));
+        entryUpdateArguments.push_back(makeIdentifier("__frameDeltaSeconds"));
         updateStatements.push_back(
             makeNodePtr<ExpressionStatement>(makeAppCall("Update", std::move(entryUpdateArguments)), startToken.loc));
         updateStatements.push_back(makeNodePtr<ExpressionStatement>(makeAsyncRuntimeCall("DrainMain"), startToken.loc));

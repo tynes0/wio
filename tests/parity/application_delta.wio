@@ -1,0 +1,36 @@
+use std::console as console;
+use std::time as time;
+
+application DeltaParity
+{
+    resource frames: i32;
+    resource positive: i32;
+    resource total: f64;
+
+    fn Start()
+    {
+        self.frames = 0;
+        self.positive = 0;
+        self.total = 0.0;
+    }
+
+    fn Update(delta: f64)
+    {
+        if (delta < 0.0 or delta > 30.0) std::Panic("invalid application delta");
+        if (delta > 0.0) self.positive += 1;
+        self.total += delta;
+        self.frames += 1;
+        time::SleepMilliseconds(2u64);
+        if (self.frames == 5) self.Exit(0);
+    }
+
+    fn Close()
+    {
+        if (self.frames != 5 or self.positive == 0 or self.total <= 0.0)
+        {
+            std::Panic("application delta never advanced");
+        }
+
+        console::PrintLine!("application-time-ok");
+    }
+}

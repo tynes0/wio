@@ -3,6 +3,10 @@ name: release validation
 on:
   workflow_dispatch:
     inputs:
+      vm_parity_only:
+        description: "Scoped 0.20.8 application delta, value copies and floating-point parity"
+        type: boolean
+        default: false
       vm_library_build_only:
         description: "Scoped VM library bytecode-first, wrapper and executable regressions"
         type: boolean
@@ -60,7 +64,7 @@ concurrency:
 
 jobs:
   vm-project-release:
-    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.vm_library_build_only || inputs.native_snapshot_only || inputs.vm_budget_only || inputs.vm_bytecode_first_only || inputs.vm_native_requirements_only || inputs.vm_native_dependencies_only || inputs.vm_native_adapter_cache_only) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.vm_parity_only || inputs.vm_library_build_only || inputs.native_snapshot_only || inputs.vm_budget_only || inputs.vm_bytecode_first_only || inputs.vm_native_requirements_only || inputs.vm_native_dependencies_only || inputs.vm_native_adapter_cache_only) }}
     strategy:
       fail-fast: false
       matrix:
@@ -87,7 +91,7 @@ jobs:
       - name: Configure release
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build affected VM, CLI, artifact and version gates
-        if: ${{ !inputs.vm_library_build_only && !inputs.vm_native_adapter_cache_only && !inputs.native_snapshot_only }}
+        if: ${{ !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.vm_native_adapter_cache_only && !inputs.native_snapshot_only }}
         run: >
           cmake --build build --parallel 2 --target wio_selfhost_cli
           wio_vm_scalar_execution_test wio_vm_coroutine_execution_test
@@ -97,10 +101,27 @@ jobs:
           wio_wir_native_requirements_test wio_wir_native_bridge_plan_test
           wio_native_dependency_snapshot_test
       - name: Qualify execution policy and affected regressions
-        if: ${{ !inputs.vm_library_build_only && !inputs.vm_native_adapter_cache_only && !inputs.native_snapshot_only }}
+        if: ${{ !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.vm_native_adapter_cache_only && !inputs.native_snapshot_only }}
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
           -R "^(wio_vm_(native_dependencies|native_requirements|bytecode_first|native_preflight|execution_budget|scalar_execution|coroutine_execution|exceptional_cleanup|artifact_codec|artifact_cohort|artifact_generation|executable_artifact|project_artifact|executable_cohort|native_bridge_project|native_project_cli)|wio_wir_native_(requirements|bridge_plan)|wio_native_dependency_snapshot|wio_project_analysis_check|wio_sdk_version_contract)$"
+      - name: Build VM parity gates
+        if: inputs.vm_parity_only
+        run: >
+          cmake --build build --parallel 2 --target wio_selfhost_cli
+          wio_vm_object_lifecycle_execution_test wio_vm_scalar_execution_test
+          wio_vm_coroutine_execution_test wio_vm_exceptional_cleanup_test
+          wio_vm_native_pod_alias_test wio_vm_native_pod_layout_test
+          wio_vm_value_model_execution_test wio_vm_callable_execution_test
+          wio_vm_dictionary_execution_test wio_vm_array_intrinsic_execution_test
+          wio_vm_dynamic_dispatch_execution_test
+          wio_typed_wir_application_metadata_test wio_typed_wir_ownership_cleanup_test
+          wio_wir_cpp_backend_test wio_sdk_version_contract_test
+      - name: Qualify native and VM parity and affected contracts
+        if: inputs.vm_parity_only
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          -R "^(wio_vm_(parity_.*|object_lifecycle_execution|scalar_execution|coroutine_execution|exceptional_cleanup|native_pod_alias|native_pod_layout|value_model_execution|callable_execution|dictionary_execution|array_intrinsic_execution|dynamic_dispatch_execution|bytecode_first|library_bytecode_first)|wio_typed_wir_(application_metadata|ownership_cleanup)|wio_wir_cpp_application|wio_sdk_version_contract|wio_project_analysis_check)$"
       - name: Build VM library build-path gates
         if: inputs.vm_library_build_only
         run: cmake --build build --parallel 2 --target wio_selfhost_cli
@@ -195,7 +216,7 @@ jobs:
     uses: ./.github/workflows/release-layout-validation.yml
 
   validate:
-    if: ${{ !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
+    if: ${{ !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
     strategy:
       fail-fast: false
       matrix:
@@ -271,7 +292,7 @@ jobs:
           -R "^(wio_vm_(artifact_codec|artifact_generation|artifact_cohort|executable_cohort|executable_artifact|project_artifact|sdk_module_adapter|sdk_module_artifacts|sdk_session_lifecycle|sdk_session_artifacts|task_source_shutdown|task_source_import|sdk_async_artifacts|sdk_task_inputs_artifacts|module_native_paths|sdk_native_dependencies|native_bundle_policy|sdk_native_install|project_library_cli|project_record_policy)|wio_process_utf8_project)$"
 
   sanitizers:
-    if: ${{ !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
+    if: ${{ !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
     runs-on: ubuntu-latest
 
     steps:

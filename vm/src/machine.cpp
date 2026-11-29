@@ -405,7 +405,10 @@ namespace wio::vm
             case bytecode::ConstantKind::UnsignedInteger:
                 return Value::unsignedInteger(constant.bits);
             case bytecode::ConstantKind::Float64:
-                return Value::floating(std::bit_cast<double>(constant.bits));
+            {
+                const double value = std::bit_cast<double>(constant.bits);
+                return Value::floating(resultType == TypeF32 ? static_cast<double>(static_cast<float>(value)) : value);
+            }
             case bytecode::ConstantKind::String:
                 if (resultType == TypeText)
                 {
@@ -4168,6 +4171,8 @@ namespace wio::vm
                     result = Value::unsignedInteger(~operand->asUnsignedInteger());
                 else
                     return fail("WVM1012", "Unary operator is invalid for the runtime value kind");
+                if (result.kind() == Value::Kind::Float64 && module.types[instruction.resultType].kind == TypeF32)
+                    result = Value::floating(static_cast<float>(result.asFloat64()));
                 write(instruction.result, std::move(result));
                 ++frame.instruction;
                 continue;
@@ -4326,6 +4331,8 @@ namespace wio::vm
                 }
                 else
                     return fail("WVM1021", "Binary operator is invalid for the runtime value kind");
+                if (result.kind() == Value::Kind::Float64 && module.types[instruction.resultType].kind == TypeF32)
+                    result = Value::floating(static_cast<float>(result.asFloat64()));
                 write(instruction.result, std::move(result));
                 ++frame.instruction;
                 continue;
@@ -5738,6 +5745,15 @@ namespace wio::vm
                 if (!place || !place->initialized)
                     return fail("WVM1043", "Load requires an initialized place");
                 const auto& loaded = place->storedValue();
+                if (loaded.kind() == Value::Kind::Component && instruction.resultOwnership != 1)
+                {
+                    // An owned value load is a snapshot, not another claim on
+                    // mutable component storage. Borrowed loads retain aliasing;
+                    // cloneOwned recursively copies values but retains object handles.
+                    write(instruction.result, loaded.cloneOwned());
+                    ++frame.instruction;
+                    continue;
+                }
                 if (instruction.resultOwnership == 1 && instruction.resultType < module.types.size() &&
                     (loaded.kind() == Value::Kind::ForeignObject ||
                      module.types[instruction.resultType].kind == TypeAny ||

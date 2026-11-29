@@ -1,0 +1,97 @@
+use std::console as console;
+use std::math as math;
+
+using cpp::header("parity_native_pod.h");
+
+[native, cpp::name(ParityDoubleBits)]
+fn DoubleBits(value: f64) -> u64;
+
+[native, cpp::name(ParityFloatReference)]
+fn FloatReference(left: f32, right: f32, operation: i32) -> f64;
+
+fn FloatOperation(left: f32, right: f32, operation: i32) -> f32
+{
+    return match (operation)
+    {
+        0: left + right;
+        1: left - right;
+        2: left * right;
+        assumed: left / right;
+    };
+}
+
+component Point
+{
+    x: f64;
+    y: f64;
+}
+
+// Reduced Pacman corridor step: copied target coordinates must not mutate the
+// actor before the distance is calculated. The real game files stay untouched.
+fn Move(position: ref Point, speed: f32, delta: f32)
+{
+    mut remaining = speed * delta;
+    while (remaining > 0.0f32)
+    {
+        let center = (position.x + 0.5) fit i32;
+        let atCenter = math::Abs(position.x - center) < 1.0e-9;
+        if (atCenter and center >= 21) break;
+        mut target = deref position;
+        target.x = (((position.x fit i32) + 1) fit f32);
+        let distance = math::Abs(target.x - position.x);
+        if (remaining >= distance)
+        {
+            position.x = target.x;
+            remaining -= distance fit f32;
+        }
+        else
+        {
+            position.x += remaining;
+            remaining = 0.0f32;
+        }
+    }
+}
+
+fn Trace(frames: i32, delta: f32) -> f64
+{
+    mut position = Point(13.5, 23.0);
+    for (frame in 0..<frames)
+    {
+        Move(ref position, 5.0f32, delta);
+    }
+
+    return position.x;
+}
+
+fn Add(a: f32, b: f32) -> f32
+{
+    return a + b;
+}
+
+fn Entry() -> i32
+{
+    let left: f32[] = [100000000.0f32, 0.1f32, -10.0f32, 1.0e-38f32, 3.4028234e30f32];
+    let right: f32[] = [1.0f32, 0.03f32, 3.0f32, 0.5f32, 2.0f32];
+    for (index in 0usize..<left.Count())
+    {
+        for (operation in 0..<4)
+        {
+            let actual = FloatOperation(left[index], right[index], operation) fit f64;
+            let expected = FloatReference(left[index], right[index], operation);
+            if (DoubleBits(actual) != DoubleBits(expected)) std::Panic("f32 operation bit pattern differs");
+        }
+    }
+
+    if (DoubleBits(0.1f32 fit f64) != DoubleBits(FloatReference(0.1f32, 0.0f32, 0)))
+    {
+        std::Panic("f32 constant retained double precision");
+    }
+
+    // Wio f32 arithmetic must round at its declared width before promotion.
+    let rounded = Add(100000000.0f32, 1.0f32) fit f64;
+    if (rounded != 100000000.0) std::Panic("f32 operation retained double precision");
+    let single = Trace(1, 0.04f32);
+    if (single != 13.699999988079071) std::Panic("single movement step differs");
+    console::PrintLine!($"movement-parity-ok ${DoubleBits(Trace(500, 0.002f32))} ${DoubleBits(Trace(25, 0.04f32))} ${DoubleBits(single)}");
+    return 0;
+}

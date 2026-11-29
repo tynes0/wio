@@ -29,6 +29,7 @@ namespace wio
         size_t asyncScopeCounter_ = 0;
         std::vector<std::string> asyncScopeNames_;
         bool requiresAsyncModule_ = false;
+        bool requiresApplicationClock_ = false;
         std::unordered_set<std::string> declaredSystemTypeNames_;
         struct ParserAttributeComposition
         {
