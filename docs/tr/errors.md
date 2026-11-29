@@ -1,0 +1,54 @@
+# Result ve hata yönetimi
+
+`std::Result<T>`, başarılı T veya `ResultError` taşır. Normal çağrı Result'ı
+korur; kurtarma yöntemini çağıran seçer. `Option<T>` hata sözleşmesi olmadan
+var/yok durumu taşır. V1 standart hata modeli değil, açıkça seçilen yardımcı türdür.
+
+```wio
+use std::result;
+
+fn DoubleNonnegative(value: i32) -> std::Result<i32> {
+    if (value < 0) {
+        return std::Err<i32>(std::MakeResultError(
+            std::ResultDomain::custom, 1, 0i64, "Expected a nonnegative value"));
+    }
+
+    return std::Ok<i32>(value * 2);
+}
+
+fn Entry() -> i32 {
+    let checked = DoubleNonnegative(21);
+    if (checked.IsError()) {
+        return 1;
+    }
+
+    return checked.Value() == 42 ? 0 : 1;
+}
+```
+
+## Açık unwrap ve hata aktarımı
+
+`Function!(argümanlar)` başarıyı açar, hatada panic üretir. Kurtarma kodundan
+kaçınmak için değil, hata o yolu gerçekten sonlandırmalıysa kullanın.
+`Function?(argümanlar)` başarıyı açar veya uyumlu Result döndüren çağırandan
+hatayı aktarır. Kapsamdan çıkan yerellerin temizliği yine yapılır. İki belirteç
+de hatasız fonksiyonu Result fonksiyonuna çevirmez.
+
+`std::UnitResult`, payload olmadan başarı için `Result<ResultUnit>` takma adıdır.
+İç içe türü tekrarlamak yerine bunu kullanın. Mevcut std uyumluluk takma adları
+da içerir; temizlik geçişi gereksiz genel yazımları kaldırır `*`.
+
+## Result-first standart işlemler *
+
+V1 denetimli erişim, ayrıştırma ve diğer hata üretebilen std işlemleri tutarlı
+indis/anahtar/değer hatalarıyla Result kullanır. Hedefte `items.Get(index)` Result
+döndürür, `items.Get!(index)` açar, `items.Get?(index)` aktarır. Geçiş tamamlanmadı:
+bugünkü std tarayıcısı gerçek Option/Try/Raw imzalarını gösterir. Hedef API ileride
+Result döndürecek diye mevcut Option işlemine `!` uygulamayın.
+
+## Hata kimliği
+
+`ResultError`; domain, code, native code ve message taşır. İşletim sistemi hatasını
+sarmalarken yapısal kimliği koruyun; çevrilmiş insan mesajı sabit makine anahtarı
+değildir. Native exception belgelenmiş köprü sınırında tutulmalıdır. Panic,
+tamamlanmış task hatası ve bekleyen task ayrı durumlardır; "hazır değil" kendiliğinden hata değildir.

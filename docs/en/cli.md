@@ -1,0 +1,75 @@
+# Command line reference
+
+Run `wio` or `wio --help` for the command overview. `wio help COMMAND SUBCOMMAND`
+and `--help` on a command show its accepted options. The CLI distinguishes source
+analysis, compiler development, project builds and distribution packaging.
+
+## Files
+
+| Command | Purpose |
+| --- | --- |
+| `wio file check FILE` | Analyze a source without executing it |
+| `wio file run FILE -- ARGS` | Build/run a file and pass application arguments |
+| `wio file tokens FILE` | Inspect lexical tokens |
+| `wio file ast FILE` | Inspect parsed syntax |
+| `wio file typed-wir FILE` | Emit/inspect Typed WIR |
+| `wio file lowered-wir FILE` | Emit/inspect Lowered WIR |
+| `wio file bytecode FILE` | Emit bytecode |
+| `wio file disassemble FILE` | Inspect a bytecode artifact |
+
+A library file need not define Entry. Select a library target/context when
+checking it; do not assume every `.wio` file is an executable. Project checks
+are preferable when imports/native include paths come from a manifest.
+
+## Projects
+
+| Command | Purpose |
+| --- | --- |
+| `wio project new NAME` | Create a selected template |
+| `wio project describe` | Inspect resolved project settings and reports |
+| `wio project check` | Manifest-aware frontend analysis only |
+| `wio project build` | Explicit WIR/backend/native/host build as required |
+| `wio project run` | Build and run the executable or configured host |
+| `wio project test` | Run the project's configured tests |
+| `wio project package` | Stage deployable project outputs |
+
+Commands discover `wio.makewio` in the current directory or ancestors. Use
+`--project PATH` for an explicit directory/manifest. `--backend native|vm` chooses
+execution; `--config Debug|Release` chooses configuration. `--no-build` requires
+existing runnable artifacts; it does not prove they match edited source inputs.
+`--rebuild` bypasses relevant build reuse. Check does not accept build/run-only
+options or create/alter build artifacts.
+
+```sh
+wio project check --project ./app
+wio project run --project ./app --backend vm -- --verbose
+wio project build --config Release --emit-cpp
+```
+
+## Toolchain and contributor commands
+
+| Family | Purpose |
+| --- | --- |
+| `wio build` | Configure/build the Wio toolchain source checkout |
+| `wio test` | Run/list/filter the toolchain's tests |
+| `wio bind new` | Create a binding manifest/output |
+| `wio bind import` | Import supported declarations from a header |
+| `wio env print` | Print shell-specific environment commands |
+| `wio env setup` / `remove` | Apply/remove requested environment setup |
+| `wio env status` / `doctor` | Diagnose toolchain discovery and setup |
+| `wio package` | Package the toolchain distribution, not an arbitrary app |
+| `wio perf smoke` | Run a development performance smoke workload |
+| `wio migrate attributes` | Check/write supported attribute migration |
+| `wio migrate applications` | Check/write supported application migration |
+
+Keep `wio build` (compiler repository) distinct from `wio project build` (your
+application). The first `--` separates program arguments. Quotes belong to your
+shell; use argument lists rather than string-concatenated shell commands when
+launching Wio from an editor or build system.
+
+## Diagnostics and exit status
+
+Nonzero exit means the requested operation failed. Preserve compiler/backend
+stderr and source spans in tools. Analysis-only success does not verify C++
+templates or linker inputs. Use `project describe` and [troubleshooting](troubleshooting.md)
+to distinguish frontend errors, native build failures and VM runtime failures.
