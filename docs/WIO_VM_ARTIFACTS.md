@@ -702,7 +702,7 @@ or `"static"`. The CLI emits bytecode and selects a qualified native registry, t
 drives the installed runtime's CMake project; it does not duplicate the VM ABI
 or fall back to compiling Wio function bodies as C++.
 
-In the development branch after 0.20.6, standard-covered shared/static projects
+Since 0.20.7, standard-covered shared/static projects
 emit library bytecode directly and reuse the precompiled std producer. They do
 not emit or compile a project native adapter. The CMake embedding wrapper and
 an enabled C++ host still need a compatible compiler and installed VM runtime.
@@ -723,8 +723,10 @@ scenarios in 102.86 seconds on 2026-11-29. It covers real std native calls,
 shared/static hosts and bare libraries, custom-header fallback, missing-runner
 fallback, failed-build preservation and relocated packages. Actual compiler
 launcher counts for each wrapper were 1/0/1 on cold/unchanged/Wio-edited builds;
-link operations are not included in those counts. Cross-platform qualification
-is pending. The existing executable `wio_vm_bytecode_first` regression gate also
+link operations are not included in those counts. All three affected gates
+passed on Windows, Ubuntu and macOS in the
+[release qualification](WIO_0_20_7_RELEASE_NOTES.md#release-qualification).
+The existing executable `wio_vm_bytecode_first` regression gate also
 passed all 19 scenarios in 71.41 seconds. The older Unicode library gate is
 blocked locally by the existing
 GNU Windows wrapper issue [KI-017](WIO_KNOWN_ISSUES.md#ki-017--vm-library-cmake-output-paths-with-mingw-on-windows-open),

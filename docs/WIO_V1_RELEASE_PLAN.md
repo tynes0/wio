@@ -230,8 +230,8 @@ this real-project acceptance gate.
   macOS safe-bypass policy. Explain supported bypasses, fix unintended misses,
   and preserve current native execution and private-cohort publication.
 
-The next shared/static build-path slice is implemented on the development branch
-after 0.20.6: standard-covered libraries emit library bytecode, reuse the std
+The 0.20.7 shared/static build-path slice is qualified on Windows, Ubuntu and
+macOS: standard-covered libraries emit library bytecode, reuse the std
 producer and build only the required embedding wrapper/host. Unchanged bytecode
 preserves the wrapper's incremental build. Custom-native library adapter caching
 and private-cohort extension remain open; this does not close SDK kit parity.

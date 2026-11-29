@@ -119,7 +119,7 @@ The padding copy is removed, but file observation still reads full inputs into
 memory. Toolchain content hashing and preprocessing remain separate costs to
 measure, rather than reasons to trust old dependency metadata blindly.
 
-The development branch after 0.20.6 extends standard-producer reuse to
+Version 0.20.7 extends standard-producer reuse to
 shared/static libraries. It skips project adapter C++ generation/compilation,
 while retaining necessary bytecode embedding-wrapper and C++ host builds.
 Unchanged bytecode preserves the wrapper's incremental build. Custom-native
