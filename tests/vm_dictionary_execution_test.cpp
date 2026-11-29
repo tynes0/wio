@@ -177,8 +177,8 @@ namespace
             bytecode::Type{.kind = 2},
             bytecode::Type{.kind = 5},
             bytecode::Type{.kind = 12},
-            bytecode::Type{.kind = 32, .name = Unordered, .arguments = {I32, I32}},
-            bytecode::Type{.kind = 32, .name = Ordered, .arguments = {I32, I32}},
+            bytecode::Type{.kind = 32, .name = Unordered, .arguments = {I32, I32}, .ownership = 1, .cleanup = 1},
+            bytecode::Type{.kind = 32, .name = Ordered, .arguments = {I32, I32}, .ownership = 1, .cleanup = 1},
             bytecode::Type{.kind = 29, .arguments = {Dict}, .flags = 0x01u},
             bytecode::Type{.kind = 29, .arguments = {I32}, .flags = 0x01u},
             bytecode::Type{.kind = 31, .arguments = {I32}},
@@ -220,6 +220,7 @@ namespace
         copy.result = 4;
         copy.resultType = Dict;
         copy.operands = {2};
+        copy.resultOwnership = 2;
         bytecode::Instruction copiedPlace = instruction(bytecode::Opcode::DictionaryPlace);
         copiedPlace.result = 6;
         copiedPlace.resultType = RefI32;
@@ -262,6 +263,8 @@ int main()
 
     vm::Machine machine{decoded.module};
     const vm::ExecutionResult literal = machine.invoke(0);
+    if (!literal.succeeded())
+        std::cerr << literal.error().code << ": " << literal.error().message << '\n';
     ok &= expect(literal.succeeded() && literal.value().asSignedInteger() == 10,
                  "Dictionary literals must keep the first duplicate key");
 

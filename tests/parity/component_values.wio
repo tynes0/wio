@@ -1,0 +1,84 @@
+use std::console as console;
+
+using cpp::header("parity_native_pod.h");
+
+[native, cpp::name(ParityPoint)]
+component NativePoint
+{
+    x: f64;
+    y: f64;
+}
+
+component Point
+{
+    x: f64;
+    y: f64;
+}
+
+object Identity
+{
+    public value: i32;
+}
+
+component Nested
+{
+    point: Point;
+    handle: Identity;
+    points: Point[];
+}
+
+fn Require(value: bool)
+{
+    if (not value) std::Panic("component value parity failed");
+}
+
+fn Inspect(value: view Point) -> f64
+{
+    return value.x;
+}
+
+fn ThroughRef(value: ref Point)
+{
+    mut copy = deref value;
+    copy.x = 100.0;
+    Require(value.x == 13.5);
+    value.x = 15.0;
+}
+
+fn ThroughValue(value: Point) -> Point
+{
+    mut changed = value;
+    changed.x = 33.0;
+    return changed;
+}
+
+fn Entry() -> i32
+{
+    mut original = Point(13.5, 23.0);
+    mut copy = original;
+    copy.x = 14.0;
+    Require(original.x == 13.5 and copy.x == 14.0);
+    Require(Inspect(ref original) == 13.5);
+    ThroughRef(ref original);
+    Require(original.x == 15.0);
+    let returned = ThroughValue(original);
+    Require(original.x == 15.0 and returned.x == 33.0);
+
+    let identity = Identity();
+    identity.value = 7;
+    mut outer = Nested(Point(13.5, 23.0), identity, [Point(1.0, 2.0)]);
+    mut other = outer;
+    other.point.x = 90.0;
+    other.handle.value = 8;
+    other.points[0].x = 44.0;
+    Require(outer.point.x == 13.5);
+    Require(outer.handle == other.handle and identity.value == 8);
+    Require(outer.points[0].x == 1.0 and other.points[0].x == 44.0);
+
+    mut native = NativePoint(13.5, 23.0);
+    mut nativeCopy = native;
+    nativeCopy.x = 14.0;
+    Require(native.x == 13.5 and nativeCopy.x == 14.0);
+    console::PrintLine!("component-parity-ok");
+    return 0;
+}

@@ -493,6 +493,48 @@ paths under the affected GNU Windows toolchains, including failed-build
 preservation, incremental rebuilds and relocated package execution. Do not
 silently rename or lossy-convert the user's destination.
 
+### KI-018 — VM application entry passes zero delta (open)
+
+**Priority/scope:** P1 correctness defect, reproduced with installed 0.20.7 on
+2026-11-29. A three-frame headless application prints nonzero elapsed deltas
+with the native backend and three zeros with VM. The synthesized application
+entry calls `Update(0.0)`; native ApplicationHost supplies real steady-clock
+deltas through a separate entry path. Pacman's `speed * delta` therefore
+produces no movement in VM. This is independent of its lower render FPS.
+
+**Planned fix:** 0.20.8, before additional adapter-cache work. Qualify consistent
+clock/delta policy, frame progression, fixed schedules and lifecycle cleanup.
+Passing counts-only application tests does not close this timing defect.
+
+### KI-019 — VM component value copies alias source storage (open)
+
+**Priority/scope:** P1 correctness defect, reproduced with installed 0.20.7 on
+2026-11-29. Copying `std::Vector2(13.5, 23.0)` into a mutable local and setting
+the copy's x to 14 leaves the source at 13.5 natively but changes it to 14 in VM.
+The same failure reproduces when copying an Actor field through a ref argument.
+Pacman's temporary target thus mutates the source position before computing
+distance: speed 5 and delta 0.04 advance x from 13.5 to 13.7 natively but to 21
+in VM. Equivalent one-second 500-frame and 25-frame traces both end at native
+x=18.5 versus VM x=21. Scalar arithmetic and Abs probes agree separately.
+
+**Planned fix:** 0.20.8. Owned component loads/copies must preserve independent
+value storage, including nested components, while object fields retain shared
+handle identity and deliberate ref/view borrows continue to alias. Require
+native/VM mutation, ownership and cleanup regressions rather than a Pacman-only
+workaround. This scope does not claim all container/native-POD copies qualified.
+
+### KI-020 — VM f32 results retain double precision (open)
+
+**Priority/scope:** P1 parity defect, isolated during 0.20.8 movement qualification
+on 2026-11-29. An f32 function adding 100000000 and 1 returns a result that widens
+to 100000001 in VM, versus 100000000 natively. Float constants and arithmetic
+were stored as double without rounding at the declared f32 boundary.
+
+**Planned fix:** 0.20.8 alongside the related movement fixes. Round f32 constants
+and arithmetic results before later promotion, field storage or calls. Require
+bit-pattern comparisons against native float operations, including small values,
+signed operands and large finite values; do not substitute an epsilon comparison.
+
 ## 2. Native, VM, ownership and SDK limitations
 
 | ID | Priority / state | Current boundary and closure requirement |

@@ -48,6 +48,8 @@ The following are mandatory before `v1.0.0`:
 
 - one coherent, versioned language specification matching shipped behavior;
 - a stable language/runtime/std surface with no known contradictory contracts;
+- identical native/VM observable semantics for identical programs and controlled
+  inputs; backend selection must not change program results, even slightly;
 - full host SDK parity for every host-observable stable v1 feature, or a
   compile-time diagnostic for a value that deliberately cannot cross the ABI;
 - frozen ownership, callback, async, application, reflection, reload, and ABI
@@ -249,6 +251,34 @@ Required behavior must close before beta even if a narrow performance result
 has already passed.
 See [the optimization plan](WIO_BACKEND_OPTIMIZATION_PLAN.md) and the matching
 open entries in [the active backlog](../TODOLIST.md).
+
+### 2.4 Native and VM behavior parity
+
+Accepted 2026-11-29: native and VM are two implementations of the same Wio
+language, not separate semantic modes. The same program/version, target
+contract and external inputs must produce the same observable output and state.
+This includes numeric width/rounding/conversions, value copies versus aliases,
+object identity, failure contracts, evaluation order, callbacks and exactly-once
+cleanup. Performance differences do not justify behavioral differences. Do not
+hide a mismatch behind a backend-specific floating-point tolerance or change
+the application to accommodate a broken backend.
+
+Differential tests control or replay time/delta, RNG inputs, I/O events and
+thread scheduling. Different real clock readings are different inputs, not
+permission for different clock semantics. Documented nondeterministic behavior
+must have the same contract in both backends. Required native work and internal
+representations may differ only while preserving language and ABI observations.
+Unsupported behavior must reject explicitly, never silently produce another
+accepted result. Focused passes do not establish universal parity.
+
+**0.20.8 priority:** fix the confirmed application-delta and component-copy
+defects (KI-018/KI-019), plus the related f32 rounding defect (KI-020), before
+returning to custom-native library cache work.
+Require native/VM regressions for real application timing, fixed delta/input
+movement, independent local/nested component copies, retained object identities
+and intentional ref/view aliases. Validate Pacman without rewriting user logic
+to mask the differences. These are correctness fixes, not the later heavy VM
+optimization pass. Preserve the accepted impact-based test/release policy.
 
 ## 3. Planned Release Train
 

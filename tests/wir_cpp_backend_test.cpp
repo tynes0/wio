@@ -284,7 +284,7 @@ fn Entry() -> i32 {
             // a primitive and does not need the parser's convenience import.
             std::erase_if(program->statements, [](const auto& statement) {
                 const auto* use = statement ? statement->template as<UseStatement>() : nullptr;
-                return use && use->isStdLib && use->modulePath == "async";
+                return use && use->isStdLib && (use->modulePath == "async" || use->modulePath == "time");
             });
         }
         sema::SemanticAnalyzer analyzer;
