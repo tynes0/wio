@@ -58,5 +58,22 @@ documented Windows workarounds. This patch does not claim a new FPS benchmark.
 
 The selected scope is the three new differential gates and affected VM value,
 ownership, POD, coroutine, application, compiler metadata, CLI and SDK-version
-regressions. Final platform, package and companion evidence is recorded before
-publication; this is not a full-suite claim.
+regressions. This is not a full-suite claim.
+
+- Product revision `8e6a68a1b822b5970d247e908147e3a655130802` passes
+  **21/21 selected CTest gates on each of Windows, Linux and macOS (63/63)**.
+  [Scoped CI run](https://github.com/tynes0/wio/actions/runs/46222308647).
+  Subsequent release-evidence changes are documentation only.
+- The same 21 gates pass locally with the Release MinGW build. Three existing
+  delta-context, schedule and attribute/fixed-stage application fixtures also
+  produce matching native/VM success markers on Windows.
+- A standard-adapter VM application runs without generating project C++.
+  Existing headless Pacman movement bytecode, with its existing producer DLL,
+  gives native-equivalent fixed-input traces on the updated VM runner.
+- VS Code 0.20.8 packaging passes 21 source/manifest checks and 33 Node tests;
+  nine optional integrations are skipped. The web catalog passes 27 tests and
+  covers 66 documentation entries. Companion changes only align release data.
+
+The Windows distribution is additionally checked using its own bundled native
+toolchain, runtime, std and SDK, including all three new differential fixtures.
+Archive integrity and release asset checksums are verified before publication.

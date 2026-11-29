@@ -271,14 +271,14 @@ representations may differ only while preserving language and ABI observations.
 Unsupported behavior must reject explicitly, never silently produce another
 accepted result. Focused passes do not establish universal parity.
 
-**0.20.8 priority:** fix the confirmed application-delta and component-copy
-defects (KI-018/KI-019), plus the related f32 rounding defect (KI-020), before
-returning to custom-native library cache work.
-Require native/VM regressions for real application timing, fixed delta/input
-movement, independent local/nested component copies, retained object identities
-and intentional ref/view aliases. Validate Pacman without rewriting user logic
-to mask the differences. These are correctness fixes, not the later heavy VM
-optimization pass. Preserve the accepted impact-based test/release policy.
+**0.20.8 checkpoint:** the confirmed application-delta, component-copy and f32
+rounding defects (KI-018/KI-019/KI-020) are fixed. The focused 21-gate selection
+passes on Windows, Linux and macOS, including exact native/VM movement and value
+comparisons. Headless Pacman traces match without rewriting user logic. See
+[release qualification](WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
+Resume custom-native library cache work next. The continuing parity contract
+remains a v1 gate; this correctness patch is not the later heavy VM optimization
+pass or a full-suite claim. Preserve impact-based test/release qualification.
 
 ## 3. Planned Release Train
 

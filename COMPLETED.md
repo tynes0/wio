@@ -10,6 +10,18 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Native/VM parity corrections — 0.20.8, 2026-11-29
+
+- [x] Replace synthesized application Update(0.0) with monotonic elapsed time.
+- [x] Snapshot owned component values while retaining explicit borrow aliases
+  and object identity, including nested component/array and native-POD cases.
+- [x] Round VM f32 constants/arithmetic at the f32 boundary; compare exact
+  promoted bits against native float operations rather than an epsilon.
+- [x] Qualify 21 affected gates on each of Windows, Linux and macOS (63/63),
+  plus 21/21 locally and three existing application scheduling fixtures.
+  Recheck unchanged headless Pacman movement traces. No rendering-FPS or
+  universal-parity claim. See [release evidence](docs/WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
+
 ## Analysis-only project checks — 2026-11-27 (unreleased)
 
 - [x] Add `wio project check`, using manifest entry/import/include settings and
