@@ -1,13 +1,13 @@
 #ifndef AppVersion
-  #define AppVersion "0.20.6"
+  #define AppVersion "0.20.7"
 #endif
 
 #ifndef AppVersionInfo
-  #define AppVersionInfo "0.20.6.0"
+  #define AppVersionInfo "0.20.7.0"
 #endif
 
 #ifndef PackageRoot
-  #define PackageRoot "..\artifacts\packages-release\wio-0.20.6-windows-x64-release"
+  #define PackageRoot "..\artifacts\packages-release\wio-0.20.7-windows-x64-release"
 #endif
 
 #ifndef OutputDir

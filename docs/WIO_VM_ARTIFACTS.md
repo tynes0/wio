@@ -3,10 +3,10 @@
 Since 0.20.2, standard-covered VM executable projects emit bytecode and reuse the
 toolchain's precompiled standard-native producer, without project C++ generation
 or compilation. The producer is copied into the self-contained bundle; its ABI
-catalog is only a build-time input. Native-backed projects and shared/static
-wrappers keep their established build paths. Native-only dependency-closure
-caching remains a follow-up, not a completed part of this patch. See
-[build selection and limitations](WIO_0_20_2_RELEASE_NOTES.md).
+catalog is only a build-time input. Native-backed executable projects gained
+bounded adapter caching in 0.20.5 and source-cache fixes in 0.20.6. See
+[build selection and limitations](WIO_0_20_2_RELEASE_NOTES.md) and
+[warm build status](WIO_VM_WARM_BUILD_STATUS.md).
 
 Since 0.20.1, executable applications default to unlimited instructions. Pass
 `--instruction-limit N` to the raw packager, or set a VM project's
@@ -698,12 +698,43 @@ qualified by this Windows gate.
 ## Project CLI shared/static modules and hosts
 
 `wio project build/run/package --backend vm` also accepts `wio.target = "shared"`
-or `"static"`. The CLI emits bytecode and its qualified native registry, then
+or `"static"`. The CLI emits bytecode and selects a qualified native registry, then
 drives the installed runtime's CMake project; it does not duplicate the VM ABI
 or fall back to compiling Wio function bodies as C++.
-Internally, `--bytecode-sidecar-kind library` preserves the library contract
-instead of the executable sidecar's default `program` contract. Invalid values
-or use without `--bytecode-sidecar` reject before generation.
+
+Since 0.20.7, standard-covered shared/static projects
+emit library bytecode directly and reuse the precompiled std producer. They do
+not emit or compile a project native adapter. The CMake embedding wrapper and
+an enabled C++ host still need a compatible compiler and installed VM runtime.
+An unchanged build preserves the published bytecode timestamp, allowing CMake
+to reuse the compiled wrapper; changed bytecode rebuilds the wrapper. A static
+host can also need relinking when its module archive changes.
+
+Explicit native sources, link libraries, backend arguments, extra producers or
+a native contract outside the std producer keep the project-specific adapter
+path. Library builds also retain that path when the standalone runner or std
+producer/catalog is absent. The std preflight validates requirements without
+executing Wio application code; errors other than an unsupported contract do
+not silently select another path. Custom-native library adapter caching and
+private-cohort extension remain open work.
+
+The focused Windows Release gate `wio_vm_library_bytecode_first` passed all six
+scenarios in 102.86 seconds on 2026-11-29. It covers real std native calls,
+shared/static hosts and bare libraries, custom-header fallback, missing-runner
+fallback, failed-build preservation and relocated packages. Actual compiler
+launcher counts for each wrapper were 1/0/1 on cold/unchanged/Wio-edited builds;
+link operations are not included in those counts. All three affected gates
+passed on Windows, Ubuntu and macOS in the
+[release qualification](WIO_0_20_7_RELEASE_NOTES.md#release-qualification).
+The existing executable `wio_vm_bytecode_first` regression gate also
+passed all 19 scenarios in 71.41 seconds. The older Unicode library gate is
+blocked locally by the existing
+GNU Windows wrapper issue [KI-017](WIO_KNOWN_ISSUES.md#ki-017--vm-library-cmake-output-paths-with-mingw-on-windows-open),
+reproduced with the published 0.20.6 toolchain as well.
+
+The fallback uses `--bytecode-sidecar-kind library` to preserve the library
+contract instead of the executable sidecar's default `program` contract.
+Invalid values or use without `--bytecode-sidecar` reject before generation.
 
 ```ini
 [wio]
@@ -808,6 +839,7 @@ The shared low-level ABI, native bridge and declared runtime safety rules still
 belong to backend closure. See the
 [SDK scope decision](WIO_SDK_EVOLUTION_PLAN.md#11-sdk-kit-versus-backend-milestone-2026-10-15).
 
-Project builds still produce `.wiob` plus a paired native producer as build
-intermediates, then package the executable. Existing C++ backend executable/
-shared/static targets remain unchanged.
+VM project builds produce `.wiob` and either reuse the standard native producer
+or build a project-specific producer, then package the executable or drive the
+library wrapper build. Existing C++ backend executable/shared/static targets
+remain unchanged.

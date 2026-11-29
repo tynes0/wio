@@ -2,6 +2,16 @@
 
 All notable user-facing changes to Wio are recorded here.
 
+## [0.20.7] - 2026-11-29
+
+- Emit library bytecode directly for standard-covered VM shared/static projects and reuse the precompiled std producer.
+- Skip per-project native adapter generation/compilation on that path; preserve incremental CMake embedding wrappers and hosts.
+- Retain custom-native and missing-standard-tool fallback builds, failed-output preservation and relocatable packages.
+- Add six library build regressions with actual wrapper compile counts; qualify the affected library/executable gates on Windows, Linux and macOS.
+- Align SDK/editor/web versions; document the existing GNU Windows Unicode wrapper-output limitation as KI-017.
+
+See [release notes](docs/WIO_0_20_7_RELEASE_NOTES.md) for scope and limitations.
+
 ## [0.20.6] - 2026-11-29
 
 - Reuse validated native adapter C++ after Wio-only edits, including unrelated VM helper insertion.

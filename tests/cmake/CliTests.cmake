@@ -2,6 +2,18 @@
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
+    set(WIO_LIBRARY_TEST_MINGW "")
+    if(MINGW)
+        set(WIO_LIBRARY_TEST_MINGW "true")
+    endif()
+    add_test(NAME wio_vm_library_bytecode_first
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/vm_library_bytecode_first.py"
+            --wio "$<TARGET_FILE:wio_app>" --wio-root "${CMAKE_SOURCE_DIR}"
+            --build "${CMAKE_BINARY_DIR}" --scratch "${CMAKE_BINARY_DIR}/vm-lib-first"
+            --cxx "${CMAKE_CXX_COMPILER}" --generator "${CMAKE_GENERATOR}"
+            --platform "${CMAKE_GENERATOR_PLATFORM}" --config "$<CONFIG>" --mingw "${WIO_LIBRARY_TEST_MINGW}")
+    wio_test_labels(wio_vm_library_bytecode_first cli project vm shared static bytecode build)
+    set_tests_properties(wio_vm_library_bytecode_first PROPERTIES TIMEOUT 600)
     add_test(NAME wio_vm_native_adapter_cache
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/vm_native_adapter_cache.py"
             --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"
