@@ -5,7 +5,7 @@ toolchain's precompiled standard-native producer, without project C++ generation
 or compilation. The producer is copied into the self-contained bundle; its ABI
 catalog is only a build-time input. Native-backed executable projects gained
 bounded adapter caching in 0.20.5 and source-cache fixes in 0.20.6. See
-[build selection and limitations](WIO_0_20_2_RELEASE_NOTES.md) and
+[build selection and limitations](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_2_RELEASE_NOTES.md) and
 [warm build status](WIO_VM_WARM_BUILD_STATUS.md).
 
 Since 0.20.1, executable applications default to unlimited instructions. Pass
@@ -15,7 +15,7 @@ budget. Zero means unlimited. `--deploy` preserves the policy and
 `--verify APP --expect-instruction-limit N` checks it. Application arguments
 are never interpreted as runtime policy overrides. Finite policies use envelope
 version 3; its dependency layout remains version 1 or 2. Bytecode and module ABI
-are unchanged. See [execution policy](WIO_0_20_1_RELEASE_NOTES.md) for host
+are unchanged. See [execution policy](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_1_RELEASE_NOTES.md) for host
 defaults, counter scope, compatibility and limitations.
 
 Status: executable/project-command slices and bounded VM-backed shared/static
@@ -163,7 +163,7 @@ wio project package --backend vm --output-dir dist
 Build/run/package keep manifest resolution in the Wio CLI. The default deployed
 executable is `<outputDirectory>/vm/<wioName>.exe` (no suffix on Unix); override
 it with `vm.executableOutput`. The C++ backend's normal executable is untouched.
-See [project configuration](WIO_PROJECT_SYSTEM.md#49-output-paths) for details.
+See [project configuration](en/projects.md) for details.
 
 The CLI packages with `--replace --version-libraries`. The latter inserts a
 content identity before each native library extension, for example
@@ -725,7 +725,7 @@ fallback, failed-build preservation and relocated packages. Actual compiler
 launcher counts for each wrapper were 1/0/1 on cold/unchanged/Wio-edited builds;
 link operations are not included in those counts. All three affected gates
 passed on Windows, Ubuntu and macOS in the
-[release qualification](WIO_0_20_7_RELEASE_NOTES.md#release-qualification).
+[release qualification](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_7_RELEASE_NOTES.md#release-qualification).
 The existing executable `wio_vm_bytecode_first` regression gate also
 passed all 19 scenarios in 71.41 seconds. The older Unicode library gate is
 blocked locally by the existing

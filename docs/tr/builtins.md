@@ -127,7 +127,7 @@ A tam alıcı türüdür: Clone/Sorted/Reversed sabit boyutu korur; Slice/Take/S
 | `LastIndexOf(value: T) -> isize` | Eşitlik desteği ister; son indis veya `-1`.  |
 | `First() -> T` | İlk eleman; boş dizi hatadır.  |
 | `Last() -> T` | Son eleman; boş dizi hatadır.  |
-| `Get(index: usize) -> std::Option<T>` | Geçerli indiste `Some`; aksi durumda `None`.  |
+| `Get(index: usize) -> std::Option<T>` | Geçerli indiste `Some`; aksi durumda `None`. * Mevcut VM array-Get/Option.Value örneği WVM1161 verir (KI-023); native çalışır. At yalnız indis geçerliyken kullanılabilir; aynı yokluk sözleşmesi değildir.  |
 | `At(index: usize) -> T` | Geçersiz indis hatadır.  |
 | `GetOr(index: usize, fallback: T) -> T` | Geçersiz indiste kullanılan yedek değer.  |
 | `Clone() -> A` | Dizi değerini kopyalar; elemanları otomatik derin kopyalamaz.  |
@@ -261,16 +261,14 @@ args.size ve args.array özellik olarak kullanılır; çağrı değildir. Farkl�
 ## Örnek
 
 ```wio
-use std::option;
-
 fn Entry() -> i32 {
     mut values: i32[] = [3, 1, 2];
     values.Sort();
-    let first = values.Get(0usize);
+    let first = values.At(0usize);
     mut title = "  Wio  ";
     title.TrimInPlace();
     let unicode: text = u"Merhaba 🌍";
-    return first.Value() == 1 and title == "Wio" and unicode.Count() == 9usize ? 0 : 1;
+    return first == 1 and title == "Wio" and unicode.Count() == 9usize ? 0 : 1;
 }
 ```
 

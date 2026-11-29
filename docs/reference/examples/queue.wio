@@ -1,0 +1,9 @@
+use std::queue;
+
+fn Entry() -> i32 {
+    let pending = std::Queue<i32>();
+    pending.Enqueue(10);
+    pending.Enqueue(20);
+    let first = pending.Dequeue();
+    return first == 10 and pending.Count() == 1usize ? 0 : 1;
+}

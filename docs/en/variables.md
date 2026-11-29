@@ -28,6 +28,10 @@ narrow to i8 just because the receiving binding is i8.
 
 ## Constants
 
+Constant evaluation is bounded: the current implementation limits dependency/
+expression depth to 128, visited nodes to 16,384 and folded text to 1 MiB.
+A cycle or exhausted budget is a semantic error, not a generated-C++ surprise.
+
 Constants support scalar values, enum/flagset values, `string` and Unicode `text`
 within the compiler's bounded constant-expression rules:
 

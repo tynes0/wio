@@ -1,0 +1,729 @@
+{
+  "name": "event",
+  "baseline": "0.20.8",
+  "sourcePath": "std/event.wio",
+  "sourceSha256": "c62279a3a66327a440bcead654aaf674681122163908b9c351c470541b54756e",
+  "overview": {
+    "en": "Event data with handled/reset state and optional typed-erased payload/context.",
+    "tr": "Handled/reset durumu ve isteğe bağlı tür silmeli payload/context taşıyan olay verisi."
+  },
+  "notes": {
+    "en": "HasPayload/HasContext describe presence, not an arbitrary successful type cast. Clearing payload/context releases their stored values according to normal ownership.",
+    "tr": "HasPayload/HasContext varlığı belirtir; keyfi tür dönüşümünün başarısını değil. Payload/context temizlemek saklı değeri normal sahiplik kurallarıyla bırakır."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "39664b13b3e0b720",
+      "module": "event",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "80b13f3c418d82b7",
+      "module": "event",
+      "kind": "realm",
+      "name": "event",
+      "owner": "std",
+      "qualified": "std::event",
+      "signature": "realm event",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::event"
+    },
+    {
+      "id": "f18132b77d453900",
+      "module": "event",
+      "kind": "object",
+      "name": "Event",
+      "owner": "std::event",
+      "qualified": "std::event::Event",
+      "signature": "object Event",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::event::Event"
+    },
+    {
+      "id": "343c3b903164ebd2",
+      "module": "event",
+      "kind": "field",
+      "name": "name",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::name",
+      "signature": "name: string",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "76109972fef93f30",
+      "module": "event",
+      "kind": "field",
+      "name": "payload",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::payload",
+      "signature": "payload: any",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.payload"
+    },
+    {
+      "id": "e700716c388811a8",
+      "module": "event",
+      "kind": "field",
+      "name": "context",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::context",
+      "signature": "context: any",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.context"
+    },
+    {
+      "id": "85922f14badbcbf4",
+      "module": "event",
+      "kind": "field",
+      "name": "handled",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::handled",
+      "signature": "handled: bool",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.handled"
+    },
+    {
+      "id": "c12cf6b98f2b0530",
+      "module": "event",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::OnConstruct",
+      "signature": "OnConstruct(name: string)",
+      "visibility": "private",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(name: string) {\n                self.name = name;\n                self.payload = null;\n                self.context = null;\n                self.handled = false;\n            \n}",
+      "usage": "std::event::Event(name)"
+    },
+    {
+      "id": "ddc6b29af3676ae8",
+      "module": "event",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::OnConstruct",
+      "signature": "OnConstruct(name: string, payload: any)",
+      "visibility": "private",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "payload",
+          "type": "any",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared any type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen any türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(name: string, payload: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = null;\n                self.handled = false;\n            \n}",
+      "usage": "std::event::Event(name, payload)"
+    },
+    {
+      "id": "21e115797550370f",
+      "module": "event",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::OnConstruct",
+      "signature": "OnConstruct(name: string, payload: any, context: any)",
+      "visibility": "private",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "payload",
+          "type": "any",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared any type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen any türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "context",
+          "type": "any",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The context input, with the exact declared any type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen any türünde context girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(name: string, payload: any, context: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = context;\n                self.handled = false;\n            \n}",
+      "usage": "std::event::Event(name, payload, context)"
+    },
+    {
+      "id": "4295a64869d08357",
+      "module": "event",
+      "kind": "method",
+      "name": "Handle",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::Handle",
+      "signature": "fn Handle()",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Mark the event as handled under the event contract.",
+        "tr": "Olayı sözleşmesine göre işlenmiş işaretler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Handle() {\n                self.handled = true;\n            \n}",
+      "usage": "receiver.Handle()"
+    },
+    {
+      "id": "5d69ff5cb66fbf74",
+      "module": "event",
+      "kind": "method",
+      "name": "Reset",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::Reset",
+      "signature": "fn Reset(name: string)",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Restore the owner's declared initial state/cursor.",
+        "tr": "Sahibin belirtilen başlangıç durumunu/cursor'ını kurar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reset(name: string) {\n                self.name = name;\n                self.payload = null;\n                self.context = null;\n                self.handled = false;\n            \n}",
+      "usage": "receiver.Reset(name)"
+    },
+    {
+      "id": "2b3e9a51771d3dee",
+      "module": "event",
+      "kind": "method",
+      "name": "Reset",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::Reset",
+      "signature": "fn Reset(name: string, payload: any)",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Restore the owner's declared initial state/cursor.",
+        "tr": "Sahibin belirtilen başlangıç durumunu/cursor'ını kurar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "payload",
+          "type": "any",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared any type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen any türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reset(name: string, payload: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = null;\n                self.handled = false;\n            \n}",
+      "usage": "receiver.Reset(name, payload)"
+    },
+    {
+      "id": "93c90e6aa89ae859",
+      "module": "event",
+      "kind": "method",
+      "name": "Reset",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::Reset",
+      "signature": "fn Reset(name: string, payload: any, context: any)",
+      "visibility": "public",
+      "line": 48,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Restore the owner's declared initial state/cursor.",
+        "tr": "Sahibin belirtilen başlangıç durumunu/cursor'ını kurar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "payload",
+          "type": "any",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared any type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen any türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "context",
+          "type": "any",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The context input, with the exact declared any type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen any türünde context girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reset(name: string, payload: any, context: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = context;\n                self.handled = false;\n            \n}",
+      "usage": "receiver.Reset(name, payload, context)"
+    },
+    {
+      "id": "2c88e71edee3c989",
+      "module": "event",
+      "kind": "method",
+      "name": "ClearPayload",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::ClearPayload",
+      "signature": "fn ClearPayload()",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear/release the event's stored payload.",
+        "tr": "Olayın saklı payload'ını temizler/bırakır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ClearPayload() {\n                self.payload = null;\n            \n}",
+      "usage": "receiver.ClearPayload()"
+    },
+    {
+      "id": "907fbf4cbfa1906e",
+      "module": "event",
+      "kind": "method",
+      "name": "ClearContext",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::ClearContext",
+      "signature": "fn ClearContext()",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear/release the event's stored context.",
+        "tr": "Olayın saklı bağlamını temizler/bırakır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ClearContext() {\n                self.context = null;\n            \n}",
+      "usage": "receiver.ClearContext()"
+    },
+    {
+      "id": "1f6d2175c4222ac1",
+      "module": "event",
+      "kind": "method",
+      "name": "HasPayload",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::HasPayload",
+      "signature": "fn HasPayload() -> bool",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether event payload data is present.",
+        "tr": "Olay payload verisinin varlığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasPayload() -> bool {\n                return self.payload != null;\n            \n}",
+      "usage": "receiver.HasPayload()"
+    },
+    {
+      "id": "104ba3d186a2cc19",
+      "module": "event",
+      "kind": "method",
+      "name": "HasContext",
+      "owner": "std::event::Event",
+      "qualified": "std::event::Event::HasContext",
+      "signature": "fn HasContext() -> bool",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether event context data is present.",
+        "tr": "Olay bağlam verisinin varlığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasContext() -> bool {\n                return self.context != null;\n            \n}",
+      "usage": "receiver.HasContext()"
+    },
+    {
+      "id": "5dc2c8583007fe79",
+      "module": "event",
+      "kind": "type",
+      "name": "Event",
+      "owner": "std",
+      "qualified": "std::Event",
+      "signature": "type Event = event::Event",
+      "visibility": "public",
+      "line": 73,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::Event"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/event.wio",
+      "code": "use std::event as events;\n\nfn Entry() -> i32 {\n    let event = events::Event(\"selection\", 42);\n    event.Handle();\n    return event.handled and event.HasPayload() ? 0 : 1;\n}\n"
+    }
+  ]
+}

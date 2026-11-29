@@ -36,6 +36,17 @@ döndürmektir.
 
 ## Lambda ve capture
 
+```wio
+let add = (left: i32, right: i32) -> i32 => left + right;
+let twice: fn(i32) -> i32 = (value) => value * 2;
+```
+
+Beklenen fonksiyon türü lambda parametre türünü sağlayabilir; yoksa açık yazın.
+Capture varsayılanı oluşturma anındaki değerlerdir: primitive/component anlık
+kopyası, paylaşılan object handle ve sahip olmayan ref/view borrow. Capture
+kopyaları lambda içinde değişebilir. Self kullanan metot lambda'sı object'i
+tutar; yanında yakalanan keyfi stack borrow'larını sahiplenmez.
+
 Lambda/fonksiyon değerleri çağrı imzası taşır. Object'e sahip capture kimliği
 korur; ödünç capture hedefinden uzun yaşayamaz. Kaçan callback açık sahiplik ve
 lifetime sözleşmesi ister. Stack referansı yakalayıp callback'i native kodda
@@ -56,3 +67,40 @@ ve [SDK](sdk.md) bölümlerinde açıklanır. Kitin tam kapsamı `*` olarak sür
 belirteçleridir. `async fn` asenkron iş üretir; sonucunu tüketmek ile başlatmak
 ayrı işlemlerdir. Her çağrının blokladığını veya payload'ı otomatik açtığını
 varsaymak yerine [hatalar](errors.md) ve [asenkron](async.md) bölümlerini okuyun.
+
+## Entry ve dönüş kapsamı
+
+Executable, Wio gövdeli tek bir üst düzey `Entry` kullanır. Dönüş `i32` veya
+atlanmış/void olabilir; isteğe bağlı tek parametre `args: string[]` biçimindedir.
+Entry varsayılan parametre alamaz. Async Entry kaynakta aynı dönüş sözleşmesini
+korur; executable sınırı tamamlanmayı bekler. Library hedefi Entry istemez.
+Void olmayan fonksiyon her erişilebilir yolda uyumlu değer döndürmelidir.
+
+```wio
+fn Entry(args: string[]) -> i32 {
+    return args.Count() >= 0usize ? 0 : 1;
+}
+```
+
+## Varsayılanlar ve guard
+
+Varsayılanlar sabit parametre listesinin sonundadır. Wio gövdeleri, constructor
+ve native bildirimler destekler; sabit önekten sonra pack gelebilir fakat pack
+varsayılan alamaz. Varsayılanlar belirsiz overload argüman sayısı üretemez.
+Seçim tam primitive eşleşmesi, uyumlu sayısal dönüşüm ve güvenli referans
+uyumluluğunu ayırır.
+
+```wio
+fn BoundedAdd(left: i32, right: i32 = 1) -> i32
+    when (left < 100) else 100 {
+    return left + right;
+}
+```
+
+Guard gövdeden önce çalışır; başarısızsa fallback döner. Void olmayan guard'lı
+fonksiyon uyumlu `else` ifadesi ister. Void fonksiyon fallback olmadan erken
+dönebilir. Generic pack fonksiyonları bu guard'ları reddeder.
+
+Desteklenen operator overload'ları metinsel dönüşüm değil türlü bildirimdir.
+Dönüş/değişiklik kurallarını sağlamalıdır. Conversion operator, constructor ve
+normal metot farklıdır; C++ örtük dönüşümlerini varsaymayın.

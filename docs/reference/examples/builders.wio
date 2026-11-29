@@ -1,0 +1,8 @@
+use std::builders as builders;
+
+fn Entry() -> i32 {
+    let output = builders::StringBuilder();
+    output.Append("Hello");
+    output.Append(", Wio");
+    return output.ToString() == "Hello, Wio" ? 0 : 1;
+}

@@ -38,6 +38,19 @@ static invocation surface.
 
 ## Constraints and traits
 
+```wio
+fn TwiceInteger<T>(value: T) -> T where T: std::traits::IsInteger {
+    return value + value;
+}
+```
+
+`where T: TraitA + TraitB` requires both predicates for T. A constraint row in
+`[Apply(...)]` is conjunctive across fixed slots; multiple Apply rows are
+alternatives. Defaults/deduction complete the candidate before constraint
+checking. Rejected candidates do not participate in overload ranking. Unknown
+or repeated generic parameter names reject. Generic arguments are invariant:
+`Container<Derived>` is not `Container<Base>` merely because Derived has Base.
+
 Constraints describe which operations/type relationships a generic requires.
 User-defined trait specializations are distinct from compiler-owned facts such
 as the width of i32. [Reflection and traits](reflection.md) explains their
@@ -50,3 +63,61 @@ an open template is not a universal runtime ABI. Each exported/bridged concrete
 instantiation needs compatible metadata and adapters. Unsupported shapes reject
 explicitly. Complete generic SDK export coverage and compatibility qualification
 remain `*`; generic Wio support does not imply every C++ template can cross a DLL.
+
+## Defaults, const parameters and packs
+
+Fixed type parameters can have defaults such as `<T = i32, U = T>`. A default
+may refer to an earlier parameter, not a later one. Explicit arguments bind
+from the left, signature-driven deduction fills inferable slots, then defaults
+fill the rest. After the first defaulted fixed parameter, subsequent fixed
+parameters also need defaults. A trailing pack has no default.
+
+```wio
+component FixedBuffer<T, const N: usize = 4> {
+    public values: [T; N];
+}
+
+fn Label<const Value: string = "unnamed">() -> string {
+    return Value;
+}
+
+fn Count<Args...>(args: Args...) -> usize {
+    return args.size;
+}
+
+type First<Ts...> = Ts[0usize];
+
+component Values<Args...> {
+    public pack data: Args...;
+}
+```
+
+Integer, string and text const parameters take compatible compile-time values.
+They participate in identity, substitution, defaults and specialization. Only
+integers can be array extents. String/text const identity is invariant; runtime
+text conversion does not merge instantiations. Native string/text const-template
+transport is rejected until a portable ABI is specified.
+
+A declaration has at most one trailing type pack. A function's value pack is
+also trailing. `callee(args...)` expands it in trailing argument position.
+Compile-time indexing, `.array`, `.size` and `ToStaticArray<T>()` have the
+contracts in [built-in members](builtins.md). Stored pack fields allow supported
+indexed writes; raw value packs are read-only, not arrays with `Push`.
+Out-of-bounds constant indexing is a compile error. Pack functions do not accept
+`when`/`else` guards. Richer compile-time pack transformations remain future work.
+
+Use `[Apply(...)]` for supported constraints on the primary generic. Native and
+exported pack functions use concrete `[Instantiate(...)]` rows for finite ABI
+generation; an exported pack needs at least one row. Generic object methods are
+supported; a generic interface does not imply generic interface-method support.
+
+## Specialization ordering
+
+An exact specialization outranks a partial one. A structurally more-specific
+partial pattern wins; equally specific or incomparable matching patterns are
+ambiguous, not source-order wins. The primary must already be visible in the
+same merged scope. A specialization may define its own fields/constructors;
+native component specialization does not invent a second incompatible C++
+alias-template layout. Wio has no general static object/component method call
+surface: use an instance or free function rather than guessing
+`ArgumentConverter<T>::Convert(...)` from C++ syntax.

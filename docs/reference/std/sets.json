@@ -1,0 +1,1597 @@
+{
+  "name": "sets",
+  "baseline": "0.20.8",
+  "sourcePath": "std/sets.wio",
+  "sourceSha256": "443dfebe0f08ee7e9bcf73b322a5174908542d2e6d828cd291463987c48e598d",
+  "overview": {
+    "en": "Ordered and unordered unique-value containers with insertion, membership, removal and value extraction.",
+    "tr": "Ekleme, üyelik, kaldırma ve değer alma sağlayan sıralı/sırasız tekil-değer koleksiyonları."
+  },
+  "notes": {
+    "en": "Uniqueness depends on the supported equality/order contract. Unordered values have no portable traversal order. First/Last and optional variants retain current empty-container behavior; Add/Insert return types must be read exactly.",
+    "tr": "Tekillik desteklenen eşitlik/sıra sözleşmesine bağlıdır. Unordered değer dolaşımı taşınabilir sıraya sahip değildir. First/Last/Option boş davranışını korur; Add/Insert dönüşünü somut okuyun."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "416e6b6bd1363ac6",
+      "module": "sets",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "b7db120d335a9ec9",
+      "module": "sets",
+      "kind": "realm",
+      "name": "collections",
+      "owner": "std",
+      "qualified": "std::collections",
+      "signature": "realm collections",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections"
+    },
+    {
+      "id": "c98085cf0fd654dc",
+      "module": "sets",
+      "kind": "object",
+      "name": "UnorderedSet",
+      "owner": "std::collections",
+      "qualified": "std::collections::UnorderedSet",
+      "signature": "object UnorderedSet<T>",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections::UnorderedSet"
+    },
+    {
+      "id": "567b7244e9336605",
+      "module": "sets",
+      "kind": "field",
+      "name": "values",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::values",
+      "signature": "values: Dict<T, bool>",
+      "visibility": "private",
+      "line": 6,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.values"
+    },
+    {
+      "id": "8327b2fd0850158d",
+      "module": "sets",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n                self.values = {};\n            \n}",
+      "usage": "std::collections::UnorderedSet<T>()"
+    },
+    {
+      "id": "fddb4abe33079ba9",
+      "module": "sets",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n                return self.values.Count();\n            \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "f51a937311e37284",
+      "module": "sets",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n                return self.values.Empty();\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "0ca4275f263844da",
+      "module": "sets",
+      "kind": "method",
+      "name": "Add",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Add",
+      "signature": "fn Add(value: T) -> bool",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Add the operands or insert the declared item according to its owner.",
+        "tr": "Sahibine göre operandları toplar veya öğeyi ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Add(value: T) -> bool {\n                if (self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Set(value, true);\n                return true;\n            \n}",
+      "usage": "receiver.Add(value)"
+    },
+    {
+      "id": "9f02c820a461e53c",
+      "module": "sets",
+      "kind": "method",
+      "name": "Insert",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Insert",
+      "signature": "fn Insert(value: T) -> bool",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Insert an item/value at the supplied position or into a set.",
+        "tr": "Verilen konuma veya set içine öğe/değer ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Insert(value: T) -> bool {\n                return self.Add(value);\n            \n}",
+      "usage": "receiver.Insert(value)"
+    },
+    {
+      "id": "aafb329419d8a7ab",
+      "module": "sets",
+      "kind": "method",
+      "name": "Contains",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Contains",
+      "signature": "fn Contains(value: T) -> bool",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(value: T) -> bool {\n                return self.values.ContainsKey(value);\n            \n}",
+      "usage": "receiver.Contains(value)"
+    },
+    {
+      "id": "734a72b8c05b5f19",
+      "module": "sets",
+      "kind": "method",
+      "name": "Find",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Find",
+      "signature": "fn Find(value: T) -> std::Option<T>",
+      "visibility": "public",
+      "line": 36,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Search for a matching value using this overload's absence contract.",
+        "tr": "Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Find(value: T) -> std::Option<T> {\n                if (self.Contains(value)) { return std::Some<T>(value); }\n                return std::None<T>();\n            \n}",
+      "usage": "receiver.Find(value)"
+    },
+    {
+      "id": "93339f5d88417787",
+      "module": "sets",
+      "kind": "method",
+      "name": "Remove",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Remove",
+      "signature": "fn Remove(value: T) -> bool",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Remove the selected item/key according to the returned removal-status contract.",
+        "tr": "Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Remove(value: T) -> bool {\n                if (not self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Remove(value);\n                return true;\n            \n}",
+      "usage": "receiver.Remove(value)"
+    },
+    {
+      "id": "a742a0971c6e0d0c",
+      "module": "sets",
+      "kind": "method",
+      "name": "Clear",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Clear",
+      "signature": "fn Clear()",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Clear() {\n                self.values.Clear();\n            \n}",
+      "usage": "receiver.Clear()"
+    },
+    {
+      "id": "083d21975aa3220c",
+      "module": "sets",
+      "kind": "method",
+      "name": "Values",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Values",
+      "signature": "fn Values() -> T[]",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return the stored values under the owner's traversal contract.",
+        "tr": "Saklanan değerleri sahibin dolaşım sözleşmesiyle döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Values() -> T[] {\n                return self.values.Keys();\n            \n}",
+      "usage": "receiver.Values()"
+    },
+    {
+      "id": "11123c003d194e6d",
+      "module": "sets",
+      "kind": "method",
+      "name": "ToArray",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::ToArray",
+      "signature": "fn ToArray() -> T[]",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray() -> T[] {\n                return self.Values();\n            \n}",
+      "usage": "receiver.ToArray()"
+    },
+    {
+      "id": "59c15a338f1e4b66",
+      "module": "sets",
+      "kind": "method",
+      "name": "Clone",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::Clone",
+      "signature": "fn Clone() -> UnorderedSet<T>",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
+        "tr": "Bildirilen kopyayı üretir; saklı object handle normal kimlik sözleşmesini korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "UnorderedSet<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns UnorderedSet<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan UnorderedSet<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Clone() -> UnorderedSet<T> {\n                mut copy = UnorderedSet<T>();\n                for (value in self.Values()) {\n                    copy.Add(value);\n                }\n                return copy;\n            \n}",
+      "usage": "receiver.Clone()"
+    },
+    {
+      "id": "0655edbf8cdbf8de",
+      "module": "sets",
+      "kind": "method",
+      "name": "SetEquals",
+      "owner": "std::collections::UnorderedSet",
+      "qualified": "std::collections::UnorderedSet::SetEquals",
+      "signature": "fn SetEquals(other: UnorderedSet<T>) -> bool",
+      "visibility": "public",
+      "line": 69,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Compare set membership rather than traversal order.",
+        "tr": "Dolaşım sırası değil set üyeliğini karşılaştırır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "other",
+          "type": "UnorderedSet<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The other input, with the exact declared UnorderedSet<T> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen UnorderedSet<T> türünde other girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SetEquals(other: UnorderedSet<T>) -> bool {\n                if (self.Count() != other.Count()) { return false; }\n                for (value in self.Values()) {\n                    if (not other.Contains(value)) { return false; }\n                }\n                return true;\n            \n}",
+      "usage": "receiver.SetEquals(other)"
+    },
+    {
+      "id": "83392b1b3b90b79a",
+      "module": "sets",
+      "kind": "object",
+      "name": "OrderedSet",
+      "owner": "std::collections",
+      "qualified": "std::collections::OrderedSet",
+      "signature": "object OrderedSet<T>",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections::OrderedSet"
+    },
+    {
+      "id": "4160a9d5c561211b",
+      "module": "sets",
+      "kind": "field",
+      "name": "values",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::values",
+      "signature": "values: Tree<T, bool>",
+      "visibility": "private",
+      "line": 79,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.values"
+    },
+    {
+      "id": "24133976da0c5e28",
+      "module": "sets",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n                self.values = {< >};\n            \n}",
+      "usage": "std::collections::OrderedSet<T>()"
+    },
+    {
+      "id": "09d050e0f608f695",
+      "module": "sets",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n                return self.values.Count();\n            \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "040a37db8829dd5d",
+      "module": "sets",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 89,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n                return self.values.Empty();\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "ccceabd447f6c8f5",
+      "module": "sets",
+      "kind": "method",
+      "name": "Add",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Add",
+      "signature": "fn Add(value: T) -> bool",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Add the operands or insert the declared item according to its owner.",
+        "tr": "Sahibine göre operandları toplar veya öğeyi ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Add(value: T) -> bool {\n                if (self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Set(value, true);\n                return true;\n            \n}",
+      "usage": "receiver.Add(value)"
+    },
+    {
+      "id": "ac0161c9529f7763",
+      "module": "sets",
+      "kind": "method",
+      "name": "Insert",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Insert",
+      "signature": "fn Insert(value: T) -> bool",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Insert an item/value at the supplied position or into a set.",
+        "tr": "Verilen konuma veya set içine öğe/değer ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Insert(value: T) -> bool {\n                return self.Add(value);\n            \n}",
+      "usage": "receiver.Insert(value)"
+    },
+    {
+      "id": "f0900bf46dd0bdd0",
+      "module": "sets",
+      "kind": "method",
+      "name": "Contains",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Contains",
+      "signature": "fn Contains(value: T) -> bool",
+      "visibility": "public",
+      "line": 105,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(value: T) -> bool {\n                return self.values.ContainsKey(value);\n            \n}",
+      "usage": "receiver.Contains(value)"
+    },
+    {
+      "id": "93c3310bd1e153b0",
+      "module": "sets",
+      "kind": "method",
+      "name": "Find",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Find",
+      "signature": "fn Find(value: T) -> std::Option<T>",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Search for a matching value using this overload's absence contract.",
+        "tr": "Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Find(value: T) -> std::Option<T> {\n                if (self.Contains(value)) { return std::Some<T>(value); }\n                return std::None<T>();\n            \n}",
+      "usage": "receiver.Find(value)"
+    },
+    {
+      "id": "bf4af97565462def",
+      "module": "sets",
+      "kind": "method",
+      "name": "Remove",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Remove",
+      "signature": "fn Remove(value: T) -> bool",
+      "visibility": "public",
+      "line": 114,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Remove the selected item/key according to the returned removal-status contract.",
+        "tr": "Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Remove(value: T) -> bool {\n                if (not self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Remove(value);\n                return true;\n            \n}",
+      "usage": "receiver.Remove(value)"
+    },
+    {
+      "id": "d50d111a1d50ae2e",
+      "module": "sets",
+      "kind": "method",
+      "name": "Clear",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Clear",
+      "signature": "fn Clear()",
+      "visibility": "public",
+      "line": 122,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Clear() {\n                self.values.Clear();\n            \n}",
+      "usage": "receiver.Clear()"
+    },
+    {
+      "id": "85344e30370ff7aa",
+      "module": "sets",
+      "kind": "method",
+      "name": "Values",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Values",
+      "signature": "fn Values() -> T[]",
+      "visibility": "public",
+      "line": 126,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return the stored values under the owner's traversal contract.",
+        "tr": "Saklanan değerleri sahibin dolaşım sözleşmesiyle döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Values() -> T[] {\n                return self.values.Keys();\n            \n}",
+      "usage": "receiver.Values()"
+    },
+    {
+      "id": "d38ae6aec1f73aa5",
+      "module": "sets",
+      "kind": "method",
+      "name": "ToArray",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::ToArray",
+      "signature": "fn ToArray() -> T[]",
+      "visibility": "public",
+      "line": 130,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray() -> T[] {\n                return self.Values();\n            \n}",
+      "usage": "receiver.ToArray()"
+    },
+    {
+      "id": "34914843ad906c50",
+      "module": "sets",
+      "kind": "method",
+      "name": "Clone",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Clone",
+      "signature": "fn Clone() -> OrderedSet<T>",
+      "visibility": "public",
+      "line": 134,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
+        "tr": "Bildirilen kopyayı üretir; saklı object handle normal kimlik sözleşmesini korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "OrderedSet<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns OrderedSet<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan OrderedSet<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Clone() -> OrderedSet<T> {\n                mut copy = OrderedSet<T>();\n                for (value in self.Values()) {\n                    copy.Add(value);\n                }\n                return copy;\n            \n}",
+      "usage": "receiver.Clone()"
+    },
+    {
+      "id": "11753b7e46a2af03",
+      "module": "sets",
+      "kind": "method",
+      "name": "SetEquals",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::SetEquals",
+      "signature": "fn SetEquals(other: OrderedSet<T>) -> bool",
+      "visibility": "public",
+      "line": 142,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Compare set membership rather than traversal order.",
+        "tr": "Dolaşım sırası değil set üyeliğini karşılaştırır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "other",
+          "type": "OrderedSet<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The other input, with the exact declared OrderedSet<T> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen OrderedSet<T> türünde other girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SetEquals(other: OrderedSet<T>) -> bool {\n                if (self.Count() != other.Count()) { return false; }\n                for (value in self.Values()) {\n                    if (not other.Contains(value)) { return false; }\n                }\n                return true;\n            \n}",
+      "usage": "receiver.SetEquals(other)"
+    },
+    {
+      "id": "a6ba6f184e5eccf8",
+      "module": "sets",
+      "kind": "method",
+      "name": "First",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::First",
+      "signature": "fn First() -> T",
+      "visibility": "public",
+      "line": 150,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn First() -> T {\n                return self.values.FirstKey();\n            \n}",
+      "usage": "receiver.First()"
+    },
+    {
+      "id": "33ecabbe5bbb5b51",
+      "module": "sets",
+      "kind": "method",
+      "name": "FirstOption",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::FirstOption",
+      "signature": "fn FirstOption() -> std::Option<T>",
+      "visibility": "public",
+      "line": 154,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract. Preserve the explicit optional outcome.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır. Açık isteğe bağlı sonucu korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn FirstOption() -> std::Option<T> {\n                if (self.Empty()) { return std::None<T>(); }\n                return std::Some<T>(self.First());\n            \n}",
+      "usage": "receiver.FirstOption()"
+    },
+    {
+      "id": "d2cf754975602476",
+      "module": "sets",
+      "kind": "method",
+      "name": "Last",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::Last",
+      "signature": "fn Last() -> T",
+      "visibility": "public",
+      "line": 159,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Last() -> T {\n                return self.values.LastKey();\n            \n}",
+      "usage": "receiver.Last()"
+    },
+    {
+      "id": "a49b0f2d2a2ce994",
+      "module": "sets",
+      "kind": "method",
+      "name": "LastOption",
+      "owner": "std::collections::OrderedSet",
+      "qualified": "std::collections::OrderedSet::LastOption",
+      "signature": "fn LastOption() -> std::Option<T>",
+      "visibility": "public",
+      "line": 163,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract. Preserve the explicit optional outcome.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır. Açık isteğe bağlı sonucu korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn LastOption() -> std::Option<T> {\n                if (self.Empty()) { return std::None<T>(); }\n                return std::Some<T>(self.Last());\n            \n}",
+      "usage": "receiver.LastOption()"
+    },
+    {
+      "id": "f52fa43fbb7428f5",
+      "module": "sets",
+      "kind": "type",
+      "name": "Set",
+      "owner": "std::collections",
+      "qualified": "std::collections::Set",
+      "signature": "type Set<T> = UnorderedSet<T>",
+      "visibility": "public",
+      "line": 169,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections::Set"
+    },
+    {
+      "id": "e678497a04684440",
+      "module": "sets",
+      "kind": "type",
+      "name": "HashSet",
+      "owner": "std::collections",
+      "qualified": "std::collections::HashSet",
+      "signature": "type HashSet<T> = UnorderedSet<T>",
+      "visibility": "public",
+      "line": 170,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections::HashSet"
+    },
+    {
+      "id": "6ec8a5720d574fde",
+      "module": "sets",
+      "kind": "type",
+      "name": "TreeSet",
+      "owner": "std::collections",
+      "qualified": "std::collections::TreeSet",
+      "signature": "type TreeSet<T> = OrderedSet<T>",
+      "visibility": "public",
+      "line": 171,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections::TreeSet"
+    },
+    {
+      "id": "8ce579f1f1ef30c1",
+      "module": "sets",
+      "kind": "realm",
+      "name": "sets",
+      "owner": "std",
+      "qualified": "std::sets",
+      "signature": "realm sets",
+      "visibility": "public",
+      "line": 174,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::sets"
+    },
+    {
+      "id": "9b39df67dbf10a90",
+      "module": "sets",
+      "kind": "type",
+      "name": "Set",
+      "owner": "std::sets",
+      "qualified": "std::sets::Set",
+      "signature": "type Set<T> = collections::UnorderedSet<T>",
+      "visibility": "public",
+      "line": 175,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::sets::Set"
+    },
+    {
+      "id": "f65ecd2215eed507",
+      "module": "sets",
+      "kind": "type",
+      "name": "UnorderedSet",
+      "owner": "std::sets",
+      "qualified": "std::sets::UnorderedSet",
+      "signature": "type UnorderedSet<T> = collections::UnorderedSet<T>",
+      "visibility": "public",
+      "line": 176,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::sets::UnorderedSet"
+    },
+    {
+      "id": "0ede0143537e76fb",
+      "module": "sets",
+      "kind": "type",
+      "name": "OrderedSet",
+      "owner": "std::sets",
+      "qualified": "std::sets::OrderedSet",
+      "signature": "type OrderedSet<T> = collections::OrderedSet<T>",
+      "visibility": "public",
+      "line": 177,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::sets::OrderedSet"
+    },
+    {
+      "id": "f46f2853cdbbea85",
+      "module": "sets",
+      "kind": "type",
+      "name": "Set",
+      "owner": "std",
+      "qualified": "std::Set",
+      "signature": "type Set<T> = collections::UnorderedSet<T>",
+      "visibility": "public",
+      "line": 180,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::Set"
+    },
+    {
+      "id": "fb854a00c84ea89d",
+      "module": "sets",
+      "kind": "type",
+      "name": "UnorderedSet",
+      "owner": "std",
+      "qualified": "std::UnorderedSet",
+      "signature": "type UnorderedSet<T> = collections::UnorderedSet<T>",
+      "visibility": "public",
+      "line": 181,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::UnorderedSet"
+    },
+    {
+      "id": "abf287a33ce81064",
+      "module": "sets",
+      "kind": "type",
+      "name": "OrderedSet",
+      "owner": "std",
+      "qualified": "std::OrderedSet",
+      "signature": "type OrderedSet<T> = collections::OrderedSet<T>",
+      "visibility": "public",
+      "line": 182,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::OrderedSet"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/sets.wio",
+      "code": "use std::sets;\n\nfn Entry() -> i32 {\n    let unique = std::Set<i32>();\n    unique.Add(7);\n    unique.Add(7);\n    return unique.Count() == 1usize and unique.Contains(7) ? 0 : 1;\n}\n"
+    }
+  ]
+}

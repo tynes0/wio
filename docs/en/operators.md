@@ -52,3 +52,20 @@ assignment evaluates its target as a place; it must not duplicate an indexed
 receiver's side effects. Logical conditions use `and`, `or` and `not`. See
 [functions](functions.md) for operator overloads and [errors](errors.md) for
 the distinct call modifiers `!` and `?`.
+
+## Binding order and pipelines
+
+Current groups from tighter to looser are: `fit`; access/call/index; prefix
+(`ref`, `deref`, `await`, `spawn`, `detach`, `not`, `!`, `~`, increment/decrement);
+multiplication/division/remainder; addition/subtraction; shifts; range;
+relational; equality/`is`; bitwise `&`, then `^`, then `|`; logical and, then or;
+pipeline; assignment. Assignment is right-associative. Parsing is not proof of
+semantic support, including general `in` membership. Parenthesize mixed
+conversions and conditional expressions instead of assuming C++ precedence.
+
+`value |> F` and `F <| value` call `F(value)`. With existing arguments,
+`value |> F(a, b)` inserts value first; `F(a, b) <| value` appends it last.
+The value is evaluated once. `|>` associates left-to-right, `<|` right-to-left.
+Overload and generic checking are ordinary call checking, not shell piping.
+`condition ? yes : no` evaluates only the selected arm; it is distinct from
+error-propagation call forms.

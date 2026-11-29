@@ -23,6 +23,8 @@ yolları manifest'ten geliyorsa proje kontrolünü tercih edin.
 
 ## Projeler
 
+<a id="project-check"></a>
+
 | Komut | Amaç |
 | --- | --- |
 | `wio project new NAME` | Seçilen şablonu oluşturmak |
@@ -72,3 +74,55 @@ compiler/backend stderr'ini ve kaynak konumlarını koruyun. Analysis-only başa
 C++ template veya link girdisini doğrulamaz. Frontend hatası, native build
 hatası ve VM çalışma zamanı hatasını ayırmak için `project describe` ve
 [sorun giderme](troubleshooting.md) bölümünü kullanın.
+
+## Run argümanları ve çıktı inceleme
+
+`wio run`, `wio project run` kısaltmasıdır. Run argümanları manifest `run.args`,
+tekrarlanan `--arg VALUE`, ardından `--` sonrası argümanlardan oluşturulur.
+`--no-manifest-args` ilk grubu çıkarır; `--cwd DIR` çalışma dizinini değiştirir;
+`--print-command` çözülen başlatmayı gösterir. Program çıkış kodu aynen döner.
+
+`project build --emit-cpp` üretilen C++'ı saklar ve C++/host derlemeden durur.
+`--emit-typed-wir` ve `--emit-lowered-wir` ilgili IR evresinde durur;
+`--ir-output FILE` yol seçer. Tek emission modu seçilir. Bunlar açık build
+tanılarıdır; analysis-only check'in yan etkileri değildir.
+
+`project test --list` testleri listeler; `--filter REGEX` proje-relative test
+yollarını seçer. Her test manifest native/import ayarlarıyla ayrı executable'dır.
+`project package --output-dir DIR` dağıtım hazırlar; `--clean` verilmezse mevcut
+paket korunur. Ayrılmış çıktı dizini kullanın.
+
+## VM politika seçenekleri
+
+Executable projelerde varsayılan sınırsız instruction yürütmedir. `--backend vm`
+ile `--vm-instruction-limit N` veya `[vm] instructionLimit = N` kullanılır. N,
+ondalık unsigned 64-bit değerdir; sıfır kotayı açıkça kapatır. Politika paketlenmiş
+image ile taşınır. `--no-build` politika uyuşmazlığında eski image'i sessizce
+çalıştırmaz, reddeder. Library'de politika host'a aittir. Doğrudan embedding
+`MachineOptions` sınırlı varsayılanını korur.
+
+```sh
+wio project run --backend vm --vm-instruction-limit 50000000
+wio-vm app.wiob --instruction-limit 50000000 -- --application-argument
+```
+
+Kota aynı yürütme durumunda çağrı ve coroutine resume boyunca sürer. WVM1008
+kota tükenmesidir; derleme hatası veya duvar saati/native çağrı timeout'u değildir.
+
+## Ortam ve kaynak geçişleri
+
+`env print --wio-root PATH --shell powershell --add-path` komutları önizler;
+`env setup --set-user --add-path` istenen kullanıcı ayarlarını değiştirir.
+Status/doctor tanısaldır. Kalıcı ortam değişiminden sonra yeni terminal açın.
+`env remove --set-user --remove-path` istenen Wio kaydını kaldırır.
+
+`migrate attributes PATH --check` eski ekleri bildirir, bulursa 1 döner.
+`--write` string ve yorumları koruyarak desteklenen kaynak-duyarlı dönüşümü yapar.
+Diff'i inceleyin: postfix yapılar ve schedule/resource dönüşümleri bağlam isteyebilir.
+`migrate applications` eşdeğer ifade edemediği schedule'ları bilerek bırakır.
+Başarılı geçiş build testi değildir.
+
+Compiler profilleme için doğrudan derlemede `--profile-compiler FILE` vardır.
+Chrome/Perfetto trace biçiminde isteğe bağlı evre süreleri kaydeder; normal build
+profil dosyası oluşturmaz. `--show-backend-info --dry-run` çözülen native toolchain
+girdilerini backend'i çalıştırmadan gösterir.

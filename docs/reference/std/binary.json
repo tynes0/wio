@@ -1,0 +1,483 @@
+{
+  "name": "binary",
+  "baseline": "0.20.8",
+  "sourcePath": "std/binary.wio",
+  "sourceSha256": "05645a9450e7773f330a3bdaa0bfe92a9aaf69e8ff38aad2fac0996ca83eaec0",
+  "overview": {
+    "en": "Framed binary payload encoding and decoding with explicit byte counts and validation.",
+    "tr": "Açık byte sayıları ve doğrulamayla çerçeveli binary payload kodlama/çözme."
+  },
+  "notes": {
+    "en": "A frame is a wire format, not a raw dump of component memory. Decode validates its envelope before returning a payload; preserve its error result.",
+    "tr": "Frame, component belleğinin ham kopyası değil veri biçimidir. Decode payload öncesi zarfı doğrular; hata sonucunu koruyun."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "d977b267a43e46bf",
+      "module": "binary",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "664aa0a200ba26f9",
+      "module": "binary",
+      "kind": "realm",
+      "name": "binary",
+      "owner": "std",
+      "qualified": "std::binary",
+      "signature": "realm binary",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::binary"
+    },
+    {
+      "id": "3b814116994a1d9b",
+      "module": "binary",
+      "kind": "const",
+      "name": "Magic",
+      "owner": "std::binary",
+      "qualified": "std::binary::Magic",
+      "signature": "const Magic: u32 = 0x314f4957u32",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Constant declaration; its exact type/value expression is part of the source contract.",
+        "tr": "Sabit bildirim; tam tür/değer ifadesi kaynak sözleşmesidir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::binary::Magic"
+    },
+    {
+      "id": "c5a4dad9a3995cfa",
+      "module": "binary",
+      "kind": "component",
+      "name": "Frame",
+      "owner": "std::binary",
+      "qualified": "std::binary::Frame",
+      "signature": "component Frame",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::binary::Frame"
+    },
+    {
+      "id": "349fcb233fa68f8f",
+      "module": "binary",
+      "kind": "field",
+      "name": "version",
+      "owner": "std::binary::Frame",
+      "qualified": "std::binary::Frame::version",
+      "signature": "version: u16",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.version"
+    },
+    {
+      "id": "979831ff65ec73cb",
+      "module": "binary",
+      "kind": "field",
+      "name": "flags",
+      "owner": "std::binary::Frame",
+      "qualified": "std::binary::Frame::flags",
+      "signature": "flags: u16",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.flags"
+    },
+    {
+      "id": "731c3ccbed420801",
+      "module": "binary",
+      "kind": "field",
+      "name": "payload",
+      "owner": "std::binary::Frame",
+      "qualified": "std::binary::Frame::payload",
+      "signature": "payload: u8[]",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.payload"
+    },
+    {
+      "id": "2410f04e223a7684",
+      "module": "binary",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::binary::Frame",
+      "qualified": "std::binary::Frame::OnConstruct",
+      "signature": "OnConstruct(version: u16, flags: u16, payload: u8[])",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "version",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The version input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde version girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "flags",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The flags input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde flags girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "payload",
+          "type": "u8[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared u8[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8[] türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(version: u16, flags: u16, payload: u8[]) {\n                self.version = version;\n                self.flags = flags;\n                self.payload = payload;\n            \n}",
+      "usage": "std::binary::Frame(version, flags, payload)"
+    },
+    {
+      "id": "11c1f9173d31d850",
+      "module": "binary",
+      "kind": "function",
+      "name": "EncodeFrame",
+      "owner": "std::binary",
+      "qualified": "std::binary::EncodeFrame",
+      "signature": "fn EncodeFrame(payload: u8[], version: u16, flags: u16) -> u8[]",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the declared binary frame envelope and payload.",
+        "tr": "Binary frame zarfı ve payload'ını kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "u8[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared u8[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8[] türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "version",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The version input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde version girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "flags",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The flags input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde flags girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u8[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u8[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u8[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EncodeFrame(payload: u8[], version: u16, flags: u16) -> u8[] {\n            let writer = builders::ByteWriter(16usize + payload.Count());\n            writer.WriteU32LE(Magic);\n            writer.WriteU16LE(version);\n            writer.WriteU16LE(flags);\n            writer.WriteU64LE(payload.Count() fit u64);\n            writer.WriteBytes(payload);\n            return writer.ToArray();\n        \n}",
+      "usage": "std::binary::EncodeFrame(payload, version, flags)"
+    },
+    {
+      "id": "c9e19486c7eb0554",
+      "module": "binary",
+      "kind": "function",
+      "name": "EncodeFrame",
+      "owner": "std::binary",
+      "qualified": "std::binary::EncodeFrame",
+      "signature": "fn EncodeFrame(payload: u8[], version: u16) -> u8[]",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the declared binary frame envelope and payload.",
+        "tr": "Binary frame zarfı ve payload'ını kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "u8[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared u8[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8[] türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "version",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The version input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde version girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u8[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u8[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u8[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EncodeFrame(payload: u8[], version: u16) -> u8[] {\n            return EncodeFrame(payload, version, 0u16);\n        \n}",
+      "usage": "std::binary::EncodeFrame(payload, version)"
+    },
+    {
+      "id": "0130b302e561d4fa",
+      "module": "binary",
+      "kind": "function",
+      "name": "DecodeFrame",
+      "owner": "std::binary",
+      "qualified": "std::binary::DecodeFrame",
+      "signature": "fn DecodeFrame(bytes: u8[], maximumPayload: usize) -> std::Result<Frame>",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode the binary frame envelope/payload.",
+        "tr": "Binary frame zarfını/payload'ı doğrular ve çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "bytes",
+          "type": "u8[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared u8[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8[] türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumPayload",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumPayload input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumPayload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Frame>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn DecodeFrame(bytes: u8[], maximumPayload: usize) -> std::Result<Frame> {\n            let reader = builders::ByteReader(bytes);\n            let magic = reader.ReadU32LE();\n            let version = reader.ReadU16LE();\n            let flags = reader.ReadU16LE();\n            let length = reader.ReadU64LE();\n            if (magic.IsError() or version.IsError() or flags.IsError() or length.IsError())\n            {\n                return std::Err<Frame>(std::MakeResultError(\n                    std::ResultDomain::custom, 1, \"Binary frame header is truncated.\"));\n            }\n\n            if (magic.Value() != Magic)\n            {\n                return std::Err<Frame>(std::MakeResultError(\n                    std::ResultDomain::custom, 2, \"Binary frame magic is invalid.\"));\n            }\n\n            if (length.Value() > (maximumPayload fit u64) or\n                length.Value() > (reader.Remaining() fit u64))\n            {\n                return std::Err<Frame>(std::MakeResultError(\n                    std::ResultDomain::custom, 3, \"Binary frame payload length is invalid.\"));\n            }\n\n            let payload = reader.ReadBytes((length.Value() fit usize));\n            if (payload.IsError() or reader.Remaining() != 0usize)\n            {\n                return std::Err<Frame>(std::MakeResultError(\n                    std::ResultDomain::custom, 4, \"Binary frame contains malformed trailing data.\"));\n            }\n\n            return std::Ok(Frame(version.Value(), flags.Value(), payload.Value()));\n        \n}",
+      "usage": "std::binary::DecodeFrame(bytes, maximumPayload)"
+    },
+    {
+      "id": "7e0e8d0bea9a4160",
+      "module": "binary",
+      "kind": "function",
+      "name": "DecodeFrame",
+      "owner": "std::binary",
+      "qualified": "std::binary::DecodeFrame",
+      "signature": "fn DecodeFrame(bytes: u8[]) -> std::Result<Frame>",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode the binary frame envelope/payload.",
+        "tr": "Binary frame zarfını/payload'ı doğrular ve çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "bytes",
+          "type": "u8[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared u8[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8[] türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Frame>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn DecodeFrame(bytes: u8[]) -> std::Result<Frame> {\n            return DecodeFrame(bytes, 64usize * 1024usize * 1024usize);\n        \n}",
+      "usage": "std::binary::DecodeFrame(bytes)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/binary.wio",
+      "code": "use std::binary as binary;\n\nfn Entry() -> i32 {\n    let payload: byte[] = [1u8, 2u8, 3u8];\n    let encoded = binary::EncodeFrame(payload, 1u16);\n    let decoded = binary::DecodeFrame(encoded);\n    return decoded.IsOk() ? 0 : 1;\n}\n"
+    }
+  ]
+}

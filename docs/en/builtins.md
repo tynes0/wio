@@ -127,7 +127,7 @@ A is the exact receiver type: Clone/Sorted/Reversed preserve a fixed extent; Sli
 | `LastIndexOf(value: T) -> isize` | Requires equality support; last index, or `-1`.  |
 | `First() -> T` | First element; an empty array is an error.  |
 | `Last() -> T` | Last element; an empty array is an error.  |
-| `Get(index: usize) -> std::Option<T>` | `Some` for a valid index, otherwise `None`.  |
+| `Get(index: usize) -> std::Option<T>` | `Some` for a valid index, otherwise `None`. * The current VM array-Get/Option.Value example fails with WVM1161 (KI-023); native succeeds. Use At only when the index is known valid; it is not the same absence contract.  |
 | `At(index: usize) -> T` | An invalid index is an error.  |
 | `GetOr(index: usize, fallback: T) -> T` | Fallback value for an invalid index.  |
 | `Clone() -> A` | Copies the array value; does not automatically deep-clone elements.  |
@@ -261,16 +261,14 @@ Use args.size and args.array as properties, not calls. A heterogeneous pack view
 ## Example
 
 ```wio
-use std::option;
-
 fn Entry() -> i32 {
     mut values: i32[] = [3, 1, 2];
     values.Sort();
-    let first = values.Get(0usize);
+    let first = values.At(0usize);
     mut title = "  Wio  ";
     title.TrimInPlace();
     let unicode: text = u"Merhaba 🌍";
-    return first.Value() == 1 and title == "Wio" and unicode.Count() == 9usize ? 0 : 1;
+    return first == 1 and title == "Wio" and unicode.Count() == 9usize ? 0 : 1;
 }
 ```
 

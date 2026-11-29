@@ -18,6 +18,10 @@ fn Entry() -> i32 {
 
 ## Literals and interpolation
 
+`u$"Hello ${name}"` produces interpolated Unicode text; `$"Hello ${name}"`
+produces string. Text converts safely to UTF-8 string; arbitrary string bytes
+need fallible Unicode validation before becoming text. Text is not wchar_t.
+
 Unicode literals use `u"..."`. Ordinary/interpolated strings keep their own
 literal form. `${...}` embeds a balanced expression and can contain nested calls
 and quoted strings. The quote inside a call does not close the outer string:

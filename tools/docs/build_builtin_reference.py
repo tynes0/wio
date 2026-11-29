@@ -49,16 +49,14 @@ GROUPS = {
     'Shared — mutable receiver required': 'Ortak — mut alıcı gerekir',
     'Tree<K, V> only — no mutable receiver required': 'Yalnızca Tree<K, V> — mut alıcı gerekmez',
 }
-EXAMPLE = '''use std::option;
-
-fn Entry() -> i32 {
+EXAMPLE = '''fn Entry() -> i32 {
     mut values: i32[] = [3, 1, 2];
     values.Sort();
-    let first = values.Get(0usize);
+    let first = values.At(0usize);
     mut title = "  Wio  ";
     title.TrimInPlace();
     let unicode: text = u"Merhaba 🌍";
-    return first.Value() == 1 and title == "Wio" and unicode.Count() == 9usize ? 0 : 1;
+    return first == 1 and title == "Wio" and unicode.Count() == 9usize ? 0 : 1;
 }'''
 
 

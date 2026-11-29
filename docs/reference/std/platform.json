@@ -1,0 +1,849 @@
+{
+  "name": "platform",
+  "baseline": "0.20.8",
+  "sourcePath": "std/platform.wio",
+  "sourceSha256": "fb85d2e55f0c1ee1f0dd0d5d986a5152ad08dfb3a23464ef239549a654dbb64e",
+  "overview": {
+    "en": "Operating-system/architecture identification, pointer width, byte order, thread capacity and native separators.",
+    "tr": "İşletim sistemi/mimari tanıma, pointer genişliği, byte sırası, thread kapasitesi ve native ayırıcılar."
+  },
+  "notes": {
+    "en": "Reported hardware concurrency is a capacity hint, not a promise all threads are available to the process. Portable file formats must not silently adopt native endian or pointer width.",
+    "tr": "Hardware concurrency kapasite ipucudur; tüm thread'lerin process'e ayrıldığı vaadi değildir. Taşınabilir dosya biçimi native endian/pointer genişliğini sessizce benimsememelidir."
+  },
+  "nativeHeaders": [
+    "std_process.h"
+  ],
+  "entries": [
+    {
+      "id": "be93dc15505d27c5",
+      "module": "platform",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "8891dfad13d7fafc",
+      "module": "platform",
+      "kind": "realm",
+      "name": "platform",
+      "owner": "std",
+      "qualified": "std::platform",
+      "signature": "realm platform",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform"
+    },
+    {
+      "id": "376c5fc1215e7a3e",
+      "module": "platform",
+      "kind": "enum",
+      "name": "OperatingSystem",
+      "owner": "std::platform",
+      "qualified": "std::platform::OperatingSystem",
+      "signature": "enum OperatingSystem",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Native]\n        [Type(u8)]\n        [CppName(wio::runtime::std_platform::OperatingSystem)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::OperatingSystem",
+      "compatibility": false,
+      "usage": "std::platform::OperatingSystem"
+    },
+    {
+      "id": "d59b4b0caa72a1fd",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "unknown",
+      "owner": "std::platform::OperatingSystem",
+      "qualified": "std::platform::OperatingSystem::unknown",
+      "signature": "unknown = 0u8",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::OperatingSystem::unknown"
+    },
+    {
+      "id": "3861e00e33b4d1ac",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "windows",
+      "owner": "std::platform::OperatingSystem",
+      "qualified": "std::platform::OperatingSystem::windows",
+      "signature": "windows = 1u8",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::OperatingSystem::windows"
+    },
+    {
+      "id": "fa778f194c36f55b",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "linux",
+      "owner": "std::platform::OperatingSystem",
+      "qualified": "std::platform::OperatingSystem::linux",
+      "signature": "linux = 2u8",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::OperatingSystem::linux"
+    },
+    {
+      "id": "c3bfe54a7903712c",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "macos",
+      "owner": "std::platform::OperatingSystem",
+      "qualified": "std::platform::OperatingSystem::macos",
+      "signature": "macos = 3u8",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::OperatingSystem::macos"
+    },
+    {
+      "id": "000a5dcb86edd2ad",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "unix_like",
+      "owner": "std::platform::OperatingSystem",
+      "qualified": "std::platform::OperatingSystem::unix_like",
+      "signature": "unix_like = 4u8",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::OperatingSystem::unix_like"
+    },
+    {
+      "id": "22964be8af3d7f7f",
+      "module": "platform",
+      "kind": "enum",
+      "name": "Architecture",
+      "owner": "std::platform",
+      "qualified": "std::platform::Architecture",
+      "signature": "enum Architecture",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Native]\n        [Type(u8)]\n        [CppName(wio::runtime::std_platform::Architecture)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::Architecture",
+      "compatibility": false,
+      "usage": "std::platform::Architecture"
+    },
+    {
+      "id": "32d25509bf7fc336",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "unknown",
+      "owner": "std::platform::Architecture",
+      "qualified": "std::platform::Architecture::unknown",
+      "signature": "unknown = 0u8",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::Architecture::unknown"
+    },
+    {
+      "id": "bb17bd37d34f8587",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "x86",
+      "owner": "std::platform::Architecture",
+      "qualified": "std::platform::Architecture::x86",
+      "signature": "x86 = 1u8",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::Architecture::x86"
+    },
+    {
+      "id": "2da85751dfa1fe3a",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "x64",
+      "owner": "std::platform::Architecture",
+      "qualified": "std::platform::Architecture::x64",
+      "signature": "x64 = 2u8",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::Architecture::x64"
+    },
+    {
+      "id": "3d4f3b9051eae424",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "arm32",
+      "owner": "std::platform::Architecture",
+      "qualified": "std::platform::Architecture::arm32",
+      "signature": "arm32 = 3u8",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::Architecture::arm32"
+    },
+    {
+      "id": "07e92cf7422dbef9",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "arm64",
+      "owner": "std::platform::Architecture",
+      "qualified": "std::platform::Architecture::arm64",
+      "signature": "arm64 = 4u8",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::Architecture::arm64"
+    },
+    {
+      "id": "cb2f5823d2a21c67",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "wasm32",
+      "owner": "std::platform::Architecture",
+      "qualified": "std::platform::Architecture::wasm32",
+      "signature": "wasm32 = 5u8",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::Architecture::wasm32"
+    },
+    {
+      "id": "d68ee7174b2b05bc",
+      "module": "platform",
+      "kind": "enum_case",
+      "name": "wasm64",
+      "owner": "std::platform::Architecture",
+      "qualified": "std::platform::Architecture::wasm64",
+      "signature": "wasm64 = 6u8",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::platform::Architecture::wasm64"
+    },
+    {
+      "id": "ea60e7f0003882fb",
+      "module": "platform",
+      "kind": "function",
+      "name": "CurrentOperatingSystem",
+      "owner": "std::platform",
+      "qualified": "std::platform::CurrentOperatingSystem",
+      "signature": "fn CurrentOperatingSystem() -> OperatingSystem",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Return the compiled/runtime operating-system discriminator.",
+        "tr": "İşletim sistemi ayırıcısını döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::CurrentOperatingSystem)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::CurrentOperatingSystem",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "OperatingSystem",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns OperatingSystem directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan OperatingSystem döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CurrentOperatingSystem() -> OperatingSystem;",
+      "usage": "std::platform::CurrentOperatingSystem()"
+    },
+    {
+      "id": "2b7a70f76ebf4bee",
+      "module": "platform",
+      "kind": "function",
+      "name": "CurrentArchitecture",
+      "owner": "std::platform",
+      "qualified": "std::platform::CurrentArchitecture",
+      "signature": "fn CurrentArchitecture() -> Architecture",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Return the target architecture discriminator.",
+        "tr": "Hedef mimari ayırıcısını döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::CurrentArchitecture)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::CurrentArchitecture",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Architecture",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Architecture directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Architecture döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CurrentArchitecture() -> Architecture;",
+      "usage": "std::platform::CurrentArchitecture()"
+    },
+    {
+      "id": "d68ed0ab182a2c66",
+      "module": "platform",
+      "kind": "function",
+      "name": "OperatingSystemName",
+      "owner": "std::platform",
+      "qualified": "std::platform::OperatingSystemName",
+      "signature": "fn OperatingSystemName(value: OperatingSystem) -> string",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Return the readable operating-system name.",
+        "tr": "Okunabilir işletim sistemi adını döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::OperatingSystemName)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::OperatingSystemName",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "OperatingSystem",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared OperatingSystem type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen OperatingSystem türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn OperatingSystemName(value: OperatingSystem) -> string;",
+      "usage": "std::platform::OperatingSystemName(value)"
+    },
+    {
+      "id": "900a5122a0d9842d",
+      "module": "platform",
+      "kind": "function",
+      "name": "ArchitectureName",
+      "owner": "std::platform",
+      "qualified": "std::platform::ArchitectureName",
+      "signature": "fn ArchitectureName(value: Architecture) -> string",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [],
+      "description": {
+        "en": "Return the readable architecture name.",
+        "tr": "Okunabilir mimari adını döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::ArchitectureName)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::ArchitectureName",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Architecture",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Architecture type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Architecture türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ArchitectureName(value: Architecture) -> string;",
+      "usage": "std::platform::ArchitectureName(value)"
+    },
+    {
+      "id": "5aa1e00804d72106",
+      "module": "platform",
+      "kind": "function",
+      "name": "PointerBits",
+      "owner": "std::platform",
+      "qualified": "std::platform::PointerBits",
+      "signature": "fn PointerBits() -> u32",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Report the target pointer width in bits.",
+        "tr": "Hedef pointer genişliğini bit olarak bildirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::PointerBits)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::PointerBits",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PointerBits() -> u32;",
+      "usage": "std::platform::PointerBits()"
+    },
+    {
+      "id": "aad9903a44831031",
+      "module": "platform",
+      "kind": "function",
+      "name": "IsLittleEndian",
+      "owner": "std::platform",
+      "qualified": "std::platform::IsLittleEndian",
+      "signature": "fn IsLittleEndian() -> bool",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Test native little-endian byte order.",
+        "tr": "Native little-endian byte sırasını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::IsLittleEndian)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::IsLittleEndian",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsLittleEndian() -> bool;",
+      "usage": "std::platform::IsLittleEndian()"
+    },
+    {
+      "id": "79ff2022a034f0e6",
+      "module": "platform",
+      "kind": "function",
+      "name": "HardwareThreadCount",
+      "owner": "std::platform",
+      "qualified": "std::platform::HardwareThreadCount",
+      "signature": "fn HardwareThreadCount() -> u32",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [],
+      "description": {
+        "en": "Report the platform's hardware-concurrency hint.",
+        "tr": "Platform hardware-concurrency ipucunu bildirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::HardwareThreadCount)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::HardwareThreadCount",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HardwareThreadCount() -> u32;",
+      "usage": "std::platform::HardwareThreadCount()"
+    },
+    {
+      "id": "669718f617d1eba8",
+      "module": "platform",
+      "kind": "function",
+      "name": "PathListSeparator",
+      "owner": "std::platform",
+      "qualified": "std::platform::PathListSeparator",
+      "signature": "fn PathListSeparator() -> string",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Return the native PATH-list separator.",
+        "tr": "Native PATH-list ayırıcısını döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::PathListSeparator)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::PathListSeparator",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PathListSeparator() -> string;",
+      "usage": "std::platform::PathListSeparator()"
+    },
+    {
+      "id": "4f411780ec8a93cd",
+      "module": "platform",
+      "kind": "function",
+      "name": "NativeNewLine",
+      "owner": "std::platform",
+      "qualified": "std::platform::NativeNewLine",
+      "signature": "fn NativeNewLine() -> string",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Return the platform's conventional line ending.",
+        "tr": "Platformun geleneksel satır sonunu döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_platform::NativeNewLine)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_platform::NativeNewLine",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NativeNewLine() -> string;",
+      "usage": "std::platform::NativeNewLine()"
+    },
+    {
+      "id": "9ed99235f5aa00f4",
+      "module": "platform",
+      "kind": "function",
+      "name": "IsWindows",
+      "owner": "std::platform",
+      "qualified": "std::platform::IsWindows",
+      "signature": "fn IsWindows() -> bool",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "Test the Windows platform discriminator.",
+        "tr": "Windows platformunu denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsWindows() -> bool {\n            return CurrentOperatingSystem() == OperatingSystem::windows;\n        \n}",
+      "usage": "std::platform::IsWindows()"
+    },
+    {
+      "id": "9dd7b87051e81ded",
+      "module": "platform",
+      "kind": "function",
+      "name": "IsLinux",
+      "owner": "std::platform",
+      "qualified": "std::platform::IsLinux",
+      "signature": "fn IsLinux() -> bool",
+      "visibility": "public",
+      "line": 69,
+      "modifiers": [],
+      "description": {
+        "en": "Test the Linux platform discriminator.",
+        "tr": "Linux platformunu denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsLinux() -> bool {\n            return CurrentOperatingSystem() == OperatingSystem::linux;\n        \n}",
+      "usage": "std::platform::IsLinux()"
+    },
+    {
+      "id": "c6c58d8b2a98e785",
+      "module": "platform",
+      "kind": "function",
+      "name": "IsMacOS",
+      "owner": "std::platform",
+      "qualified": "std::platform::IsMacOS",
+      "signature": "fn IsMacOS() -> bool",
+      "visibility": "public",
+      "line": 73,
+      "modifiers": [],
+      "description": {
+        "en": "Test the macOS platform discriminator.",
+        "tr": "macOS platformunu denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsMacOS() -> bool {\n            return CurrentOperatingSystem() == OperatingSystem::macos;\n        \n}",
+      "usage": "std::platform::IsMacOS()"
+    },
+    {
+      "id": "d72406191354e5db",
+      "module": "platform",
+      "kind": "function",
+      "name": "IsUnixLike",
+      "owner": "std::platform",
+      "qualified": "std::platform::IsUnixLike",
+      "signature": "fn IsUnixLike() -> bool",
+      "visibility": "public",
+      "line": 77,
+      "modifiers": [],
+      "description": {
+        "en": "Test the declared Unix-like platform set.",
+        "tr": "Bildirilen Unix-like platform kümesini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsUnixLike() -> bool {\n            let current = CurrentOperatingSystem();\n            return current == OperatingSystem::linux or\n                current == OperatingSystem::macos or\n                current == OperatingSystem::unix_like;\n        \n}",
+      "usage": "std::platform::IsUnixLike()"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/platform.wio",
+      "code": "use std::platform as platform;\nuse std::console as console;\n\nfn Entry() -> i32 {\n    console::PrintLine!(platform::PointerBits());\n    console::PrintLine!(platform::IsLittleEndian());\n    return 0;\n}\n"
+    }
+  ]
+}

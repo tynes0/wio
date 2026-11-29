@@ -1,0 +1,847 @@
+{
+  "name": "bigint",
+  "baseline": "0.20.8",
+  "sourcePath": "std/bigint.wio",
+  "sourceSha256": "c2d53ded652be30752b80b4930d77a40a8187b2a63b175d585828aea72f286ee",
+  "overview": {
+    "en": "Arbitrary-size signed integer values represented through normalized decimal data, with arithmetic, comparison and text conversion.",
+    "tr": "Normalize ondalık veriyle gösterilen keyfi büyüklükte işaretli tamsayı, aritmetik, karşılaştırma ve metin dönüşümü."
+  },
+  "notes": {
+    "en": "Use the declared parse/divide failure contract instead of fixed-width overflow assumptions. This is an integer facility, not arbitrary-precision floating point.",
+    "tr": "Sabit genişlik taşma varsayımı yerine parse/divide hata sözleşmesini kullanın. Bu tamsayı aracıdır; keyfi hassasiyetli kayan nokta değildir."
+  },
+  "nativeHeaders": [
+    "std_bigint.h"
+  ],
+  "entries": [
+    {
+      "id": "3ba34b64e9a65b85",
+      "module": "bigint",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "4277e6e77db05e31",
+      "module": "bigint",
+      "kind": "realm",
+      "name": "bigint",
+      "owner": "std",
+      "qualified": "std::bigint",
+      "signature": "realm bigint",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::bigint"
+    },
+    {
+      "id": "0fa533eb37188655",
+      "module": "bigint",
+      "kind": "function",
+      "name": "NormalizeNative",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::NormalizeNative",
+      "signature": "fn NormalizeNative(value: string) -> string",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
+        "tr": "Sahibin açık politikasıyla kanonik/normalize gösterim üretir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Normalize)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_bigint::Normalize",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NormalizeNative(value: string) -> string;",
+      "usage": "std::bigint::NormalizeNative(value)"
+    },
+    {
+      "id": "66a8bd1f847db625",
+      "module": "bigint",
+      "kind": "function",
+      "name": "AddNative",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::AddNative",
+      "signature": "fn AddNative(left: string, right: string) -> string",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Add the operands or insert the declared item according to its owner.",
+        "tr": "Sahibine göre operandları toplar veya öğeyi ekler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Add)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_bigint::Add",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AddNative(left: string, right: string) -> string;",
+      "usage": "std::bigint::AddNative(left, right)"
+    },
+    {
+      "id": "5963c41f42780172",
+      "module": "bigint",
+      "kind": "function",
+      "name": "SubtractNative",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::SubtractNative",
+      "signature": "fn SubtractNative(left: string, right: string) -> string",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Subtract the operands.",
+        "tr": "Operandları çıkarır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Subtract)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_bigint::Subtract",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SubtractNative(left: string, right: string) -> string;",
+      "usage": "std::bigint::SubtractNative(left, right)"
+    },
+    {
+      "id": "84b107b65f6f7c21",
+      "module": "bigint",
+      "kind": "function",
+      "name": "MultiplyNative",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::MultiplyNative",
+      "signature": "fn MultiplyNative(left: string, right: string) -> string",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Multiply the operands.",
+        "tr": "Operandları çarpar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Multiply)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_bigint::Multiply",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MultiplyNative(left: string, right: string) -> string;",
+      "usage": "std::bigint::MultiplyNative(left, right)"
+    },
+    {
+      "id": "c97cd9be6ad8c119",
+      "module": "bigint",
+      "kind": "function",
+      "name": "DivideNative",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::DivideNative",
+      "signature": "fn DivideNative(left: string, right: string) -> string",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Divide under the declared zero/domain contract.",
+        "tr": "Bildirilen sıfır/tanım kümesi sözleşmesiyle böler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Divide)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_bigint::Divide",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DivideNative(left: string, right: string) -> string;",
+      "usage": "std::bigint::DivideNative(left, right)"
+    },
+    {
+      "id": "b2bcdd66709fe4d6",
+      "module": "bigint",
+      "kind": "function",
+      "name": "CompareNative",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::CompareNative",
+      "signature": "fn CompareNative(left: string, right: string) -> i32",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Compare values using the module's declared ordering result.",
+        "tr": "Modülün sıralama sonucuyla değerleri karşılaştırır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Compare)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_bigint::Compare",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CompareNative(left: string, right: string) -> i32;",
+      "usage": "std::bigint::CompareNative(left, right)"
+    },
+    {
+      "id": "c2a664f3e42484e4",
+      "module": "bigint",
+      "kind": "component",
+      "name": "BigInteger",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::BigInteger",
+      "signature": "component BigInteger",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::bigint::BigInteger"
+    },
+    {
+      "id": "4f238a1d370a5ab9",
+      "module": "bigint",
+      "kind": "field",
+      "name": "text",
+      "owner": "std::bigint::BigInteger",
+      "qualified": "std::bigint::BigInteger::text",
+      "signature": "text: string",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.text"
+    },
+    {
+      "id": "c2e03f0748fd2d07",
+      "module": "bigint",
+      "kind": "function",
+      "name": "Parse",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::Parse",
+      "signature": "fn Parse(value: string) -> std::Option<BigInteger>",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and parse external text into the declared structured value.",
+        "tr": "Dış metni doğrular ve bildirilen yapısal değere ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<BigInteger>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Parse(value: string) -> std::Option<BigInteger> {\n            let normalized = NormalizeNative(value);\n            if (normalized.Empty()) { return std::None<BigInteger>(); }\n            mut result = BigInteger(); result.text = normalized; return std::Some(result);\n        \n}",
+      "usage": "std::bigint::Parse(value)"
+    },
+    {
+      "id": "19526464501842b7",
+      "module": "bigint",
+      "kind": "function",
+      "name": "FromI64",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::FromI64",
+      "signature": "fn FromI64(value: i64) -> BigInteger",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Construct an arbitrary-size integer from an i64 value.",
+        "tr": "i64 değerden keyfi büyüklükte tamsayı oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "BigInteger",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromI64(value: i64) -> BigInteger {\n return Parse(std::ToString<i64>(value)).Value(); \n}",
+      "usage": "std::bigint::FromI64(value)"
+    },
+    {
+      "id": "eec874608d31b29e",
+      "module": "bigint",
+      "kind": "function",
+      "name": "Add",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::Add",
+      "signature": "fn Add(left: BigInteger, right: BigInteger) -> BigInteger",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Add the operands or insert the declared item according to its owner.",
+        "tr": "Sahibine göre operandları toplar veya öğeyi ekler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "BigInteger",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Add(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger(); result.text = AddNative(left.text, right.text); return result;\n        \n}",
+      "usage": "std::bigint::Add(left, right)"
+    },
+    {
+      "id": "e47dc6812c05042f",
+      "module": "bigint",
+      "kind": "function",
+      "name": "Subtract",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::Subtract",
+      "signature": "fn Subtract(left: BigInteger, right: BigInteger) -> BigInteger",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Subtract the operands.",
+        "tr": "Operandları çıkarır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "BigInteger",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Subtract(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger(); result.text = SubtractNative(left.text, right.text); return result;\n        \n}",
+      "usage": "std::bigint::Subtract(left, right)"
+    },
+    {
+      "id": "7dd4973f1ea73136",
+      "module": "bigint",
+      "kind": "function",
+      "name": "Multiply",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::Multiply",
+      "signature": "fn Multiply(left: BigInteger, right: BigInteger) -> BigInteger",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Multiply the operands.",
+        "tr": "Operandları çarpar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "BigInteger",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Multiply(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger(); result.text = MultiplyNative(left.text, right.text); return result;\n        \n}",
+      "usage": "std::bigint::Multiply(left, right)"
+    },
+    {
+      "id": "aa631169123273d0",
+      "module": "bigint",
+      "kind": "function",
+      "name": "Divide",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::Divide",
+      "signature": "fn Divide(left: BigInteger, right: BigInteger) -> std::Option<BigInteger>",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [],
+      "description": {
+        "en": "Divide under the declared zero/domain contract.",
+        "tr": "Bildirilen sıfır/tanım kümesi sözleşmesiyle böler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<BigInteger>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Divide(left: BigInteger, right: BigInteger) -> std::Option<BigInteger> {\n            let text = DivideNative(left.text, right.text);\n            if (text.Empty()) { return std::None<BigInteger>(); }\n            mut result = BigInteger(); result.text = text; return std::Some(result);\n        \n}",
+      "usage": "std::bigint::Divide(left, right)"
+    },
+    {
+      "id": "b1464618c3b0ca01",
+      "module": "bigint",
+      "kind": "function",
+      "name": "Compare",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::Compare",
+      "signature": "fn Compare(left: BigInteger, right: BigInteger) -> i32",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Compare values using the module's declared ordering result.",
+        "tr": "Modülün sıralama sonucuyla değerleri karşılaştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Compare(left: BigInteger, right: BigInteger) -> i32 {\n return CompareNative(left.text, right.text); \n}",
+      "usage": "std::bigint::Compare(left, right)"
+    },
+    {
+      "id": "26ceb3987124ff6b",
+      "module": "bigint",
+      "kind": "function",
+      "name": "ToString",
+      "owner": "std::bigint",
+      "qualified": "std::bigint::ToString",
+      "signature": "fn ToString(value: BigInteger) -> string",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the declared textual representation.",
+        "tr": "Bildirilen metinsel gösterimi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "BigInteger",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared BigInteger type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen BigInteger türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToString(value: BigInteger) -> string {\n return value.text; \n}",
+      "usage": "std::bigint::ToString(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/bigint.wio",
+      "code": "use std::bigint as integers;\n\nfn Entry() -> i32 {\n    let left = integers::Parse(\"999999999999999999999999\");\n    let right = integers::Parse(\"1\");\n    if (left.IsNone() or right.IsNone()) {\n        return 1;\n    }\n\n    let sum = integers::Add(left.Value(), right.Value());\n    return integers::ToString(sum) == \"1000000000000000000000000\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

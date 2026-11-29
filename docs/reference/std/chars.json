@@ -1,0 +1,832 @@
+{
+  "name": "chars",
+  "baseline": "0.20.8",
+  "sourcePath": "std/chars.wio",
+  "sourceSha256": "7cdfcdf36444511d1d6cff68be749b382507c52d88193279b6c5e2a7a03abb89",
+  "overview": {
+    "en": "Byte/ASCII character classification, case conversion and digit decoding/creation.",
+    "tr": "Byte/ASCII karakter sınıflandırma, harf dönüşümü ve basamak çözme/oluşturma."
+  },
+  "notes": {
+    "en": "A char is not a Unicode grapheme. Use unicode/text for scalar or grapheme-aware operations. Digit/base boundaries follow the declared conversion helper.",
+    "tr": "Char Unicode grapheme değildir. Skaler/grapheme işlemi için unicode/text kullanın. Basamak/taban sınırında somut dönüşüm yardımcısının sözleşmesi geçerlidir."
+  },
+  "nativeHeaders": [
+    "std_text.h"
+  ],
+  "entries": [
+    {
+      "id": "cbe8ba420aef4708",
+      "module": "chars",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "c705154aa889762f",
+      "module": "chars",
+      "kind": "realm",
+      "name": "chars",
+      "owner": "std",
+      "qualified": "std::chars",
+      "signature": "realm chars",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::chars"
+    },
+    {
+      "id": "ab1b97f85fa44576",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsAscii",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsAscii",
+      "signature": "fn IsAscii(value: char) -> bool",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Test the ASCII range of the declared character/text input.",
+        "tr": "Karakter/metin girdisinin ASCII aralığını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsAscii)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsAscii",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsAscii(value: char) -> bool;",
+      "usage": "std::chars::IsAscii(value)"
+    },
+    {
+      "id": "f2cf741f3b674e7c",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsControl",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsControl",
+      "signature": "fn IsControl(value: char) -> bool",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Test ASCII control-character classification.",
+        "tr": "ASCII kontrol karakteri sınıfını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsControl)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsControl",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsControl(value: char) -> bool;",
+      "usage": "std::chars::IsControl(value)"
+    },
+    {
+      "id": "554a24feb9116c57",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsWhitespace",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsWhitespace",
+      "signature": "fn IsWhitespace(value: char) -> bool",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Test the module's byte/Unicode whitespace classification.",
+        "tr": "Modülün byte/Unicode boşluk sınıfını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsWhitespace)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsWhitespace",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsWhitespace(value: char) -> bool;",
+      "usage": "std::chars::IsWhitespace(value)"
+    },
+    {
+      "id": "d26f66563330b874",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsDigit",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsDigit",
+      "signature": "fn IsDigit(value: char) -> bool",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Test the declared digit-character classification.",
+        "tr": "Bildirilen basamak karakteri sınıfını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsDigit)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsDigit",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsDigit(value: char) -> bool;",
+      "usage": "std::chars::IsDigit(value)"
+    },
+    {
+      "id": "23a26a955036f166",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsBinaryDigit",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsBinaryDigit",
+      "signature": "fn IsBinaryDigit(value: char) -> bool",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Test for a binary digit character.",
+        "tr": "İkili basamak karakterini denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsBinaryDigit)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsBinaryDigit",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsBinaryDigit(value: char) -> bool;",
+      "usage": "std::chars::IsBinaryDigit(value)"
+    },
+    {
+      "id": "9744a48e40ca4aca",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsOctalDigit",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsOctalDigit",
+      "signature": "fn IsOctalDigit(value: char) -> bool",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Test for an octal digit character.",
+        "tr": "Sekizli basamak karakterini denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsOctalDigit)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsOctalDigit",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsOctalDigit(value: char) -> bool;",
+      "usage": "std::chars::IsOctalDigit(value)"
+    },
+    {
+      "id": "9fe70f40316dda02",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsHexDigit",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsHexDigit",
+      "signature": "fn IsHexDigit(value: char) -> bool",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Test for a hexadecimal digit character.",
+        "tr": "Onaltılı basamak karakterini denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsHexDigit)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsHexDigit",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsHexDigit(value: char) -> bool;",
+      "usage": "std::chars::IsHexDigit(value)"
+    },
+    {
+      "id": "71012db9b1dcaa01",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsLower",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsLower",
+      "signature": "fn IsLower(value: char) -> bool",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Test lowercase character classification.",
+        "tr": "Küçük harf sınıfını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsLower)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsLower",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsLower(value: char) -> bool;",
+      "usage": "std::chars::IsLower(value)"
+    },
+    {
+      "id": "4f0cf8f48b31e111",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsUpper",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsUpper",
+      "signature": "fn IsUpper(value: char) -> bool",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Test uppercase character classification.",
+        "tr": "Büyük harf sınıfını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsUpper)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsUpper",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsUpper(value: char) -> bool;",
+      "usage": "std::chars::IsUpper(value)"
+    },
+    {
+      "id": "26c70286e45e03de",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsAlpha",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsAlpha",
+      "signature": "fn IsAlpha(value: char) -> bool",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [],
+      "description": {
+        "en": "Test alphabetic byte-character classification.",
+        "tr": "Alfabetik byte karakteri sınıfını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsAlpha)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsAlpha",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsAlpha(value: char) -> bool;",
+      "usage": "std::chars::IsAlpha(value)"
+    },
+    {
+      "id": "b31a9e668891f332",
+      "module": "chars",
+      "kind": "function",
+      "name": "IsAlphaNumeric",
+      "owner": "std::chars",
+      "qualified": "std::chars::IsAlphaNumeric",
+      "signature": "fn IsAlphaNumeric(value: char) -> bool",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Test alphabetic-or-digit byte classification.",
+        "tr": "Alfabetik veya basamak byte sınıfını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::IsAlphaNumeric)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::IsAlphaNumeric",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsAlphaNumeric(value: char) -> bool;",
+      "usage": "std::chars::IsAlphaNumeric(value)"
+    },
+    {
+      "id": "90ed60c7ccbe8aee",
+      "module": "chars",
+      "kind": "function",
+      "name": "ToLower",
+      "owner": "std::chars",
+      "qualified": "std::chars::ToLower",
+      "signature": "fn ToLower(value: char) -> char",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Produce lowercase under the module's byte/Unicode contract.",
+        "tr": "Modülün byte/Unicode sözleşmesiyle küçük harf üretir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::ToLower)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::ToLower",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToLower(value: char) -> char;",
+      "usage": "std::chars::ToLower(value)"
+    },
+    {
+      "id": "ddf9a5b880a1e8a5",
+      "module": "chars",
+      "kind": "function",
+      "name": "ToUpper",
+      "owner": "std::chars",
+      "qualified": "std::chars::ToUpper",
+      "signature": "fn ToUpper(value: char) -> char",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [],
+      "description": {
+        "en": "Produce uppercase under the module's byte/Unicode contract.",
+        "tr": "Modülün byte/Unicode sözleşmesiyle büyük harf üretir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::ToUpper)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::ToUpper",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUpper(value: char) -> char;",
+      "usage": "std::chars::ToUpper(value)"
+    },
+    {
+      "id": "514104785b928657",
+      "module": "chars",
+      "kind": "function",
+      "name": "DigitValue",
+      "owner": "std::chars",
+      "qualified": "std::chars::DigitValue",
+      "signature": "fn DigitValue(value: char) -> i32",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Decode a digit character using the helper's invalid-digit result.",
+        "tr": "Geçersiz-basamak sonucunu koruyarak basamak karakterini çözer."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::DigitValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::DigitValue",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DigitValue(value: char) -> i32;",
+      "usage": "std::chars::DigitValue(value)"
+    },
+    {
+      "id": "6ed2bdc84453b1c0",
+      "module": "chars",
+      "kind": "function",
+      "name": "HexValue",
+      "owner": "std::chars",
+      "qualified": "std::chars::HexValue",
+      "signature": "fn HexValue(value: char) -> i32",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Decode a hexadecimal digit using the invalid-digit result.",
+        "tr": "Geçersiz-basamak sonucuyla onaltılı basamak çözer."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::HexValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::HexValue",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HexValue(value: char) -> i32;",
+      "usage": "std::chars::HexValue(value)"
+    },
+    {
+      "id": "85542cf0493daea1",
+      "module": "chars",
+      "kind": "function",
+      "name": "FromDigit",
+      "owner": "std::chars",
+      "qualified": "std::chars::FromDigit",
+      "signature": "fn FromDigit(value: i32, upper: bool) -> char",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [],
+      "description": {
+        "en": "Create a digit character using the supplied base/case contract.",
+        "tr": "Taban/harf sözleşmesiyle basamak karakteri oluşturur."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::FromDigit)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::FromDigit",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "upper",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The upper input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde upper girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromDigit(value: i32, upper: bool) -> char;",
+      "usage": "std::chars::FromDigit(value, upper)"
+    },
+    {
+      "id": "13d21651a4d2a62a",
+      "module": "chars",
+      "kind": "function",
+      "name": "FromDigit",
+      "owner": "std::chars",
+      "qualified": "std::chars::FromDigit",
+      "signature": "fn FromDigit(value: i32) -> char",
+      "visibility": "public",
+      "line": 69,
+      "modifiers": [],
+      "description": {
+        "en": "Create a digit character using the supplied base/case contract.",
+        "tr": "Taban/harf sözleşmesiyle basamak karakteri oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromDigit(value: i32) -> char {\n            return FromDigit(value, false);\n        \n}",
+      "usage": "std::chars::FromDigit(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/chars.wio",
+      "code": "use std::chars as chars;\n\nfn Entry() -> i32 {\n    return chars::IsDigit('7') and chars::ToUpper('a') == 'A' ? 0 : 1;\n}\n"
+    }
+  ]
+}

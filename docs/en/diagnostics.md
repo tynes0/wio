@@ -3,7 +3,7 @@
 A diagnostic identifies the stage, code, source span and reason for rejection.
 Do not fix a runtime error by suppressing an unrelated frontend warning.
 The complete source-derived code catalog remains available as the
-[engineering code inventory](../WIO_ERROR_CODES.md); codes are not renumbered
+[engineering code inventory](https://github.com/tynes0/wio/blob/main/docs/WIO_ERROR_CODES.md); codes are not renumbered
 by this reference rewrite.
 
 ## Identify the stage

@@ -1,0 +1,1109 @@
+{
+  "name": "span",
+  "baseline": "0.20.8",
+  "sourcePath": "std/span.wio",
+  "sourceSha256": "67f881174efb2ed5b74d3c0c8598e8635f44ac0cd566d21f3eb788395ddff809",
+  "overview": {
+    "en": "Checked start/count tokens used with a separately borrowed array for bounded access and mutation.",
+    "tr": "Sınırlı erişim/değiştirme için ayrıca ödünç geçirilen diziyle kullanılan start/count token."
+  },
+  "notes": {
+    "en": "Span stores no escaping view reference. Pass the source array explicitly. Full/Make/Slice establish a bounded token; At/Get/First/Last use their current direct/Result/Option contracts. It is not raw pointer arithmetic.",
+    "tr": "Span kaçan view referansı saklamaz. Kaynak dizi açık geçirilir. Full/Make/Slice sınırlandırılmış token kurar; At/Get/First/Last bugünkü doğrudan/Result/Option sözleşmesini izler. Ham pointer aritmetiği değildir."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "d2cab28475416d41",
+      "module": "span",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "ceffe96d903c3273",
+      "module": "span",
+      "kind": "realm",
+      "name": "span",
+      "owner": "std",
+      "qualified": "std::span",
+      "signature": "realm span",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::span"
+    },
+    {
+      "id": "0d4186975ab7929d",
+      "module": "span",
+      "kind": "component",
+      "name": "Span",
+      "owner": "std::span",
+      "qualified": "std::span::Span",
+      "signature": "component Span",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::span::Span"
+    },
+    {
+      "id": "09980c436a72155e",
+      "module": "span",
+      "kind": "field",
+      "name": "start",
+      "owner": "std::span::Span",
+      "qualified": "std::span::Span::start",
+      "signature": "start: usize",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.start"
+    },
+    {
+      "id": "bd78367c2d74610f",
+      "module": "span",
+      "kind": "field",
+      "name": "count",
+      "owner": "std::span::Span",
+      "qualified": "std::span::Span::count",
+      "signature": "count: usize",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.count"
+    },
+    {
+      "id": "ac26fc3b65f6d06f",
+      "module": "span",
+      "kind": "function",
+      "name": "End",
+      "owner": "std::span",
+      "qualified": "std::span::End",
+      "signature": "fn End(source: Span) -> usize",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Report the owner's end position/state as its return type specifies.",
+        "tr": "Dönüş türüne göre sahibin bitiş konumunu/durumunu bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn End(source: Span) -> usize {\n            return numeric::SaturatingAdd(source.start, source.count);\n        \n}",
+      "usage": "std::span::End(source)"
+    },
+    {
+      "id": "bd7e590f62eb6be9",
+      "module": "span",
+      "kind": "function",
+      "name": "Empty",
+      "owner": "std::span",
+      "qualified": "std::span::Empty",
+      "signature": "fn Empty(source: Span) -> bool",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty(source: Span) -> bool {\n            return source.count == 0usize;\n        \n}",
+      "usage": "std::span::Empty(source)"
+    },
+    {
+      "id": "49bdf9472c467f21",
+      "module": "span",
+      "kind": "function",
+      "name": "Full",
+      "owner": "std::span",
+      "qualified": "std::span::Full",
+      "signature": "fn Full<T>(values: view T[]) -> Span",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a range token covering the supplied array.",
+        "tr": "Verilen diziyi kapsayan aralık token oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        }
+      ],
+      "returnType": "Span",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Span directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Span döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Full<T>(values: view T[]) -> Span {\n            mut result = Span();\n            result.start = 0usize;\n            result.count = values.Count();\n            return result;\n        \n}",
+      "usage": "std::span::Full<T>(values)"
+    },
+    {
+      "id": "077a54f79b2f422f",
+      "module": "span",
+      "kind": "function",
+      "name": "Make",
+      "owner": "std::span",
+      "qualified": "std::span::Make",
+      "signature": "fn Make<T>(values: view T[], start: usize, count: usize) -> Span",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a value after applying the helper's validation/default policy.",
+        "tr": "Yardımcının doğrulama/varsayılan politikasıyla değer oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "Span",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Span directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Span döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Make<T>(values: view T[], start: usize, count: usize) -> Span {\n            mut result = Span();\n            if (start >= values.Count()) {\n                result.start = values.Count();\n                result.count = 0usize;\n                return result;\n            }\n            result.start = start;\n            let available = values.Count() - start;\n            result.count = count;\n            if (result.count > available) {\n                result.count = available;\n            }\n            return result;\n        \n}",
+      "usage": "std::span::Make<T>(values, start, count)"
+    },
+    {
+      "id": "1fe2b432a0cc9e9e",
+      "module": "span",
+      "kind": "function",
+      "name": "Slice",
+      "owner": "std::span",
+      "qualified": "std::span::Slice",
+      "signature": "fn Slice(source: Span, start: usize, count: usize) -> Span",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "Span",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Span directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Span döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Slice(source: Span, start: usize, count: usize) -> Span {\n            mut result = Span();\n            if (start >= source.count) {\n                result.start = End(source);\n                result.count = 0usize;\n                return result;\n            }\n            result.start = numeric::SaturatingAdd(source.start, start);\n            let available = source.count - start;\n            result.count = count;\n            if (result.count > available) {\n                result.count = available;\n            }\n            return result;\n        \n}",
+      "usage": "std::span::Slice(source, start, count)"
+    },
+    {
+      "id": "d58510651ee45f3c",
+      "module": "span",
+      "kind": "function",
+      "name": "At",
+      "owner": "std::span",
+      "qualified": "std::span::At",
+      "signature": "fn At<T>(values: view T[], source: Span, index: usize) -> T",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At<T>(values: view T[], source: Span, index: usize) -> T {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start) {\n                std::Panic(\"span::At index is out of range.\");\n            }\n            return values[source.start + index];\n        \n}",
+      "usage": "std::span::At<T>(values, source, index)"
+    },
+    {
+      "id": "7954bcb5638e8236",
+      "module": "span",
+      "kind": "function",
+      "name": "TryAt",
+      "owner": "std::span",
+      "qualified": "std::span::TryAt",
+      "signature": "fn TryAt<T>(values: view T[], source: Span, index: usize, value: ref T) -> bool",
+      "visibility": "public",
+      "line": 69,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Retrieve at the specified position; inspect the explicit invalid-position contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryAt<T>(values: view T[], source: Span, index: usize, value: ref T) -> bool {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start) {\n                return false;\n            }\n            value = values[source.start + index];\n            return true;\n        \n}",
+      "usage": "std::span::TryAt<T>(values, source, index, value)"
+    },
+    {
+      "id": "9473d196b12d070e",
+      "module": "span",
+      "kind": "function",
+      "name": "Get",
+      "owner": "std::span",
+      "qualified": "std::span::Get",
+      "signature": "fn Get<T>(values: view T[], source: Span, index: usize) -> std::Option<T>",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get<T>(values: view T[], source: Span, index: usize) -> std::Option<T> {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start) {\n                return std::None<T>();\n            }\n            return std::Some<T>(values[source.start + index]);\n        \n}",
+      "usage": "std::span::Get<T>(values, source, index)"
+    },
+    {
+      "id": "ac748e6406baa413",
+      "module": "span",
+      "kind": "function",
+      "name": "First",
+      "owner": "std::span",
+      "qualified": "std::span::First",
+      "signature": "fn First<T>(values: view T[], source: Span) -> std::Option<T>",
+      "visibility": "public",
+      "line": 86,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn First<T>(values: view T[], source: Span) -> std::Option<T> {\n            return Get<T>(values, source, 0usize);\n        \n}",
+      "usage": "std::span::First<T>(values, source)"
+    },
+    {
+      "id": "fd414bd6615c14f9",
+      "module": "span",
+      "kind": "function",
+      "name": "Last",
+      "owner": "std::span",
+      "qualified": "std::span::Last",
+      "signature": "fn Last<T>(values: view T[], source: Span) -> std::Option<T>",
+      "visibility": "public",
+      "line": 90,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Last<T>(values: view T[], source: Span) -> std::Option<T> {\n            if (source.count == 0usize) { return std::None<T>(); }\n            return Get<T>(values, source, source.count - 1usize);\n        \n}",
+      "usage": "std::span::Last<T>(values, source)"
+    },
+    {
+      "id": "c6315e4f51dc39bd",
+      "module": "span",
+      "kind": "function",
+      "name": "ToArray",
+      "owner": "std::span",
+      "qualified": "std::span::ToArray",
+      "signature": "fn ToArray<T>(values: view T[], source: Span) -> T[]",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray<T>(values: view T[], source: Span) -> T[] {\n            return values.Slice(source.start, source.count);\n        \n}",
+      "usage": "std::span::ToArray<T>(values, source)"
+    },
+    {
+      "id": "a606a2263e7f54f4",
+      "module": "span",
+      "kind": "function",
+      "name": "Contains",
+      "owner": "std::span",
+      "qualified": "std::span::Contains",
+      "signature": "fn Contains<T>(values: view T[], source: Span, target: T) -> bool",
+      "visibility": "public",
+      "line": 99,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view T[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains<T>(values: view T[], source: Span, target: T) -> bool {\n            mut index = 0usize;\n            while (index < source.count and source.start < values.Count() and\n                   index < values.Count() - source.start) {\n                if (values[source.start + index] == target) {\n                    return true;\n                }\n                index += 1usize;\n            }\n            return false;\n        \n}",
+      "usage": "std::span::Contains<T>(values, source, target)"
+    },
+    {
+      "id": "cc7d2c2e46f69b0f",
+      "module": "span",
+      "kind": "function",
+      "name": "Fill",
+      "owner": "std::span",
+      "qualified": "std::span::Fill",
+      "signature": "fn Fill<T>(values: ref T[], source: Span, value: T)",
+      "visibility": "public",
+      "line": 111,
+      "modifiers": [],
+      "description": {
+        "en": "Replace existing elements with the supplied value.",
+        "tr": "Mevcut elemanları verilen değerle doldurur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "ref T[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "source",
+          "type": "Span",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared Span type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Span türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Fill<T>(values: ref T[], source: Span, value: T) {\n            mut index = 0usize;\n            while (index < source.count and source.start < values.Count() and\n                   index < values.Count() - source.start) {\n                values[source.start + index] = value;\n                index += 1usize;\n            }\n        \n}",
+      "usage": "std::span::Fill<T>(values, source, value)"
+    },
+    {
+      "id": "3ccf40773ad7bbfa",
+      "module": "span",
+      "kind": "extension",
+      "name": "SpanMethods",
+      "owner": "std::span",
+      "qualified": "std::span::SpanMethods",
+      "signature": "extension SpanMethods for Span",
+      "visibility": "public",
+      "line": 120,
+      "modifiers": [],
+      "description": {
+        "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
+        "tr": "Bildirilen alıcıya haricî üye benzeri işlemler; ek object kimliği oluşmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::span::SpanMethods"
+    },
+    {
+      "id": "fc376aafb0c9212d",
+      "module": "span",
+      "kind": "method",
+      "name": "End",
+      "owner": "std::span::SpanMethods",
+      "qualified": "std::span::SpanMethods::End",
+      "signature": "view fn End() -> usize",
+      "visibility": "public",
+      "line": 121,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Report the owner's end position/state as its return type specifies.",
+        "tr": "Dönüş türüne göre sahibin bitiş konumunu/durumunu bildirir."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn End() -> usize {\n                return span::End(deref self);\n            \n}",
+      "usage": "receiver.End()"
+    },
+    {
+      "id": "1d2547a812203cfe",
+      "module": "span",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::span::SpanMethods",
+      "qualified": "std::span::SpanMethods::Empty",
+      "signature": "view fn Empty() -> bool",
+      "visibility": "public",
+      "line": 125,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Empty() -> bool {\n                return self.count == 0usize;\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "1c1a08221e42eb1e",
+      "module": "span",
+      "kind": "method",
+      "name": "Slice",
+      "owner": "std::span::SpanMethods",
+      "qualified": "std::span::SpanMethods::Slice",
+      "signature": "view fn Slice(start: usize, count: usize) -> Span",
+      "visibility": "public",
+      "line": 129,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "Span",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Span directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Span döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Slice(start: usize, count: usize) -> Span {\n                return span::Slice(deref self, start, count);\n            \n}",
+      "usage": "receiver.Slice(start, count)"
+    },
+    {
+      "id": "3a45c921b3500f2e",
+      "module": "span",
+      "kind": "type",
+      "name": "Span",
+      "owner": "std",
+      "qualified": "std::Span",
+      "signature": "type Span = span::Span",
+      "visibility": "public",
+      "line": 135,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::Span"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/span.wio",
+      "code": "use std::span as spans;\n\nfn Entry() -> i32 {\n    mut values: i32[] = [10, 20, 30];\n    let window = spans::Make<i32>(ref values, 1usize, 2usize);\n    return spans::At<i32>(ref values, window, 0usize) == 20 ? 0 : 1;\n}\n"
+    }
+  ]
+}

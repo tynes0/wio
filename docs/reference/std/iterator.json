@@ -1,0 +1,426 @@
+{
+  "name": "iterator",
+  "baseline": "0.20.8",
+  "sourcePath": "std/iterator.wio",
+  "sourceSha256": "e4e46d9828441c7344dece07410a10fc167d4ed3d26267fddff4222e9acbb075",
+  "overview": {
+    "en": "Callback-based map/filter/fold/search operations over supported sequences.",
+    "tr": "Desteklenen dizilerde callback tabanlı map/filter/fold/arama işlemleri."
+  },
+  "notes": {
+    "en": "This convenience module is not a promise of lazy allocation-free iteration. Inspect the returned container and callback signature before assuming fusion or short-circuit behavior.",
+    "tr": "Bu modül lazy allocation-free yineleme vaadi değildir. Fusion veya erken kesme varsaymadan dönüş koleksiyonu ve callback imzasına bakın."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "dd1e7c0cf60a453f",
+      "module": "iterator",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "b7946d687f574cbe",
+      "module": "iterator",
+      "kind": "realm",
+      "name": "iterator",
+      "owner": "std",
+      "qualified": "std::iterator",
+      "signature": "realm iterator",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::iterator"
+    },
+    {
+      "id": "4e6ce50151097f48",
+      "module": "iterator",
+      "kind": "function",
+      "name": "Map",
+      "owner": "std::iterator",
+      "qualified": "std::iterator::Map",
+      "signature": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[]",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Transform values through the supplied typed callback.",
+        "tr": "Değerleri verilen tür denetimli callback ile dönüştürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "transform",
+          "type": "fn(T) -> U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "U[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns U[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan U[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[] {\n            mut output: U[] = [];\n            mut index = 0usize;\n            while (index < values.Count()) {\n                output.Push(transform(values[index]));\n                index += 1usize;\n            }\n            return output;\n        \n}",
+      "usage": "std::iterator::Map<T, U>(values, transform)"
+    },
+    {
+      "id": "ce95ed983bee6431",
+      "module": "iterator",
+      "kind": "function",
+      "name": "Filter",
+      "owner": "std::iterator",
+      "qualified": "std::iterator::Filter",
+      "signature": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Keep values satisfying the predicate.",
+        "tr": "Koşulu sağlayan değerleri tutar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut output: T[] = [];\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (predicate(values[index])) { output.Push(values[index]); }\n                index += 1usize;\n            }\n            return output;\n        \n}",
+      "usage": "std::iterator::Filter<T>(values, predicate)"
+    },
+    {
+      "id": "7ef6e60422b9cb0a",
+      "module": "iterator",
+      "kind": "function",
+      "name": "Fold",
+      "owner": "std::iterator",
+      "qualified": "std::iterator::Fold",
+      "signature": "fn Fold<T, U>(values: T[], initial: U, combine: fn(U, T) -> U) -> U",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate a sequence with the declared initial value and callback.",
+        "tr": "Başlangıç değeri ve callback ile diziyi biriktirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "initial",
+          "type": "U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The initial input, with the exact declared U type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen U türünde initial girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "combine",
+          "type": "fn(U, T) -> U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "U",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns U directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan U döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Fold<T, U>(values: T[], initial: U, combine: fn(U, T) -> U) -> U {\n            mut state = initial;\n            mut index = 0usize;\n            while (index < values.Count()) {\n                state = combine(state, values[index]);\n                index += 1usize;\n            }\n            return state;\n        \n}",
+      "usage": "std::iterator::Fold<T, U>(values, initial, combine)"
+    },
+    {
+      "id": "c785c9e04c105433",
+      "module": "iterator",
+      "kind": "function",
+      "name": "Any",
+      "owner": "std::iterator",
+      "qualified": "std::iterator::Any",
+      "signature": "fn Any<T>(values: T[], predicate: fn(T) -> bool) -> bool",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether any predicate/value satisfies the declared condition.",
+        "tr": "En az bir koşul/değerin belirtilen şartı sağlamasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Any<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (predicate(values[index])) { return true; }\n                index += 1usize;\n            }\n            return false;\n        \n}",
+      "usage": "std::iterator::Any<T>(values, predicate)"
+    },
+    {
+      "id": "14eb8448ace0ac89",
+      "module": "iterator",
+      "kind": "function",
+      "name": "All",
+      "owner": "std::iterator",
+      "qualified": "std::iterator::All",
+      "signature": "fn All<T>(values: T[], predicate: fn(T) -> bool) -> bool",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [],
+      "description": {
+        "en": "Test/collect all values according to this overload's sequence/task contract.",
+        "tr": "Bu overload'ın dizi/task sözleşmesine göre tüm değerleri denetler/toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn All<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (not predicate(values[index])) { return false; }\n                index += 1usize;\n            }\n            return true;\n        \n}",
+      "usage": "std::iterator::All<T>(values, predicate)"
+    },
+    {
+      "id": "055f9e119c9c8b16",
+      "module": "iterator",
+      "kind": "function",
+      "name": "Find",
+      "owner": "std::iterator",
+      "qualified": "std::iterator::Find",
+      "signature": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> std::Option<T>",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Search for a matching value using this overload's absence contract.",
+        "tr": "Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> std::Option<T> {\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (predicate(values[index])) { return std::Some<T>(values[index]); }\n                index += 1usize;\n            }\n            return std::None<T>();\n        \n}",
+      "usage": "std::iterator::Find<T>(values, predicate)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/iterator.wio",
+      "code": "use std::iterator as iterator;\n\nfn Entry() -> i32 {\n    let doubled = iterator::Map<i32, i32>([1, 2, 3], (value: i32) => value * 2);\n    return doubled[2] == 6 ? 0 : 1;\n}\n"
+    }
+  ]
+}

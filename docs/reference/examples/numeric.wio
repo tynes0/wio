@@ -1,0 +1,7 @@
+use std::numeric as numeric;
+
+fn Entry() -> i32 {
+    let overflow = numeric::CheckedAdd(127 fit i8, 1 fit i8);
+    let clamped = numeric::SaturatingAdd(127 fit i8, 1 fit i8);
+    return overflow.IsNone() and clamped == (127 fit i8) ? 0 : 1;
+}

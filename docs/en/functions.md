@@ -37,6 +37,17 @@ the value rather than silently leaking a reference.
 
 ## Lambda and capture
 
+```wio
+let add = (left: i32, right: i32) -> i32 => left + right;
+let twice: fn(i32) -> i32 = (value) => value * 2;
+```
+
+An expected function type can supply lambda parameter types; otherwise write
+them. Captures default to values at lambda creation: primitive/component
+snapshots, shared object handles, and non-owning ref/view borrows. Capture copies
+are mutable inside the lambda. A method lambda using self retains its object;
+it does not retain arbitrary stack-backed borrows captured alongside it.
+
 Lambda/function values carry their callable signature. A capture that owns an
 object retains its identity; a borrowed capture cannot outlive its target.
 Escaping callbacks need an explicit ownership/lifetime contract. Capturing a
@@ -57,3 +68,40 @@ the [SDK](sdk.md) describe the two directions. Complete kit coverage remains `*`
 names. `async fn` produces asynchronous work; consuming its result is separate
 from starting it. Read [errors](errors.md) and [async](async.md) rather than
 assuming that every function call blocks or automatically unwraps its payload.
+
+## Entry and return coverage
+
+An executable uses one top-level `Entry` with a Wio body. Its return is `i32`
+or omitted/void; its only optional parameter is `args: string[]`. Entry cannot
+declare default parameters. An async Entry keeps that source return contract;
+the executable boundary waits for completion. Library targets do not need Entry.
+A non-void function must return a compatible value on every reachable path.
+
+```wio
+fn Entry(args: string[]) -> i32 {
+    return args.Count() >= 0usize ? 0 : 1;
+}
+```
+
+## Defaults and guards
+
+Defaults are trailing in the fixed parameter list. Wio bodies, constructors and
+native declarations support them; a trailing pack can follow the fixed prefix
+but has no default. Defaults cannot introduce ambiguous overload arities.
+Overload selection distinguishes exact primitive matches, compatible numeric
+conversions and safe reference compatibility.
+
+```wio
+fn BoundedAdd(left: i32, right: i32 = 1) -> i32
+    when (left < 100) else 100 {
+    return left + right;
+}
+```
+
+The guard runs before the body; failure returns the fallback. A non-void guarded
+function needs a compatible `else` expression. A void function can return early
+without one. Generic pack functions reject these guards.
+
+Supported operator overloads are typed declarations, not textual rewrites.
+They must satisfy result/mutation rules. Conversion operators, constructors and
+ordinary methods have different roles; do not infer C++ implicit conversions.

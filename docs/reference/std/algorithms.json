@@ -1,0 +1,2325 @@
+{
+  "name": "algorithms",
+  "baseline": "0.20.8",
+  "sourcePath": "std/algorithms.wio",
+  "sourceSha256": "74aa3f8326e03498a79926cd4a5c820c2012876dd44d99820d817a0cfc57e09b",
+  "overview": {
+    "en": "Sequence queries and transformations: predicates, search, filtering, mapping, reduction, grouping and numeric accumulation.",
+    "tr": "Dizi sorgu ve dönüşümleri: koşullar, arama, filtreleme, map, reduce, gruplama ve sayısal toplama."
+  },
+  "notes": {
+    "en": "Predicate callbacks receive the declared element type. A transformation returning an array allocates a result rather than mutating the source unless its signature says otherwise. Current Find/First/Last return contracts are preserved; not all are Result APIs.",
+    "tr": "Koşul callback'i bildirilen eleman türünü alır. Dizi döndüren dönüşüm, imza aksini söylemedikçe kaynağı değiştirmek yerine sonuç ayırır. Mevcut Find/First/Last dönüşleri korunur; hepsi Result değildir."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "a4315203a9bb88c4",
+      "module": "algorithms",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "858339ccef4c0d25",
+      "module": "algorithms",
+      "kind": "realm",
+      "name": "algorithms",
+      "owner": "std",
+      "qualified": "std::algorithms",
+      "signature": "realm algorithms",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::algorithms"
+    },
+    {
+      "id": "06505ab6ce4c19eb",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "FirstOr",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::FirstOr",
+      "signature": "fn FirstOr<T>(values: T[], fallback: T) -> T",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element, or the supplied fallback when empty.",
+        "tr": "İlk elemanı, boşsa verilen yedeği alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FirstOr<T>(values: T[], fallback: T) -> T {\n            return values.GetOr(0, fallback);\n        \n}",
+      "usage": "std::algorithms::FirstOr<T>(values, fallback)"
+    },
+    {
+      "id": "8ecd4c0e492a5514",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "LastOr",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::LastOr",
+      "signature": "fn LastOr<T>(values: T[], fallback: T) -> T",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element, or the supplied fallback when empty.",
+        "tr": "Son elemanı, boşsa verilen yedeği alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastOr<T>(values: T[], fallback: T) -> T {\n            if (values.Empty()) {\n                return fallback;\n            }\n            return values.Last();\n        \n}",
+      "usage": "std::algorithms::LastOr<T>(values, fallback)"
+    },
+    {
+      "id": "813e249cbf5f7d7b",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "IsEmpty",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::IsEmpty",
+      "signature": "fn IsEmpty<T>(values: T[]) -> bool",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the value has no available payload/items.",
+        "tr": "Değerin kullanılabilir payload/öğe içerip içermediğini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsEmpty<T>(values: T[]) -> bool {\n            return values.Empty();\n        \n}",
+      "usage": "std::algorithms::IsEmpty<T>(values)"
+    },
+    {
+      "id": "163acc118c7adb0e",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Any",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Any",
+      "signature": "fn Any(values: bool[]) -> bool",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether any predicate/value satisfies the declared condition.",
+        "tr": "En az bir koşul/değerin belirtilen şartı sağlamasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "bool[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared bool[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Any(values: bool[]) -> bool {\n            for value in values {\n                if (value) {\n                    return true;\n                }\n            }\n            return false;\n        \n}",
+      "usage": "std::algorithms::Any(values)"
+    },
+    {
+      "id": "44cecf58933f2992",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "All",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::All",
+      "signature": "fn All(values: bool[]) -> bool",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Test/collect all values according to this overload's sequence/task contract.",
+        "tr": "Bu overload'ın dizi/task sözleşmesine göre tüm değerleri denetler/toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "bool[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared bool[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn All(values: bool[]) -> bool {\n            for value in values {\n                if (not value) {\n                    return false;\n                }\n            }\n            return true;\n        \n}",
+      "usage": "std::algorithms::All(values)"
+    },
+    {
+      "id": "c9421a75ad14c3f2",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "None",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::None",
+      "signature": "fn None(values: bool[]) -> bool",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
+        "tr": "Bildirilen sahibine göre yokluk oluşturur veya hiçbir öğenin koşulu sağlamadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "bool[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared bool[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn None(values: bool[]) -> bool {\n            return not Any(values);\n        \n}",
+      "usage": "std::algorithms::None(values)"
+    },
+    {
+      "id": "4abc55b8ecaf2d89",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Contains",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Contains",
+      "signature": "fn Contains<T>(values: T[], target: T) -> bool",
+      "visibility": "public",
+      "line": 42,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains<T>(values: T[], target: T) -> bool {\n            return values.Contains(target);\n        \n}",
+      "usage": "std::algorithms::Contains<T>(values, target)"
+    },
+    {
+      "id": "64a245c6b1427f13",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "IndexOf",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::IndexOf",
+      "signature": "fn IndexOf<T>(values: T[], target: T) -> i32",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [],
+      "description": {
+        "en": "Find the first matching position under this sequence's index contract.",
+        "tr": "Dizinin indis sözleşmesine göre ilk eşleşme konumunu bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IndexOf<T>(values: T[], target: T) -> i32 {\n            return values.IndexOf(target) fit i32;\n        \n}",
+      "usage": "std::algorithms::IndexOf<T>(values, target)"
+    },
+    {
+      "id": "2e79ac1b0c973f2d",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "SequenceEqual",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::SequenceEqual",
+      "signature": "fn SequenceEqual<T>(left: T[], right: T[]) -> bool",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [],
+      "description": {
+        "en": "Compare sequence lengths and corresponding values.",
+        "tr": "Dizi uzunluğu ve karşılıklı değerleri karşılaştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SequenceEqual<T>(left: T[], right: T[]) -> bool {\n            if (left.Count() != right.Count()) {\n                return false;\n            }\n\n            mut index = 0usize;\n            while (index < left.Count()) {\n                if (left[index] != right[index]) {\n                    return false;\n                }\n                index += 1usize;\n            }\n            return true;\n        \n}",
+      "usage": "std::algorithms::SequenceEqual<T>(left, right)"
+    },
+    {
+      "id": "b8a0e0cdc0a295b4",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "AnyBy",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::AnyBy",
+      "signature": "fn AnyBy<T>(values: T[], predicate: fn(T) -> bool) -> bool",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether any predicate/value satisfies the declared condition.",
+        "tr": "En az bir koşul/değerin belirtilen şartı sağlamasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AnyBy<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            for value in values {\n                if (predicate(value)) {\n                    return true;\n                }\n            }\n            return false;\n        \n}",
+      "usage": "std::algorithms::AnyBy<T>(values, predicate)"
+    },
+    {
+      "id": "fc5c8e6267969ac3",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "AllBy",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::AllBy",
+      "signature": "fn AllBy<T>(values: T[], predicate: fn(T) -> bool) -> bool",
+      "visibility": "public",
+      "line": 74,
+      "modifiers": [],
+      "description": {
+        "en": "Test/collect all values according to this overload's sequence/task contract.",
+        "tr": "Bu overload'ın dizi/task sözleşmesine göre tüm değerleri denetler/toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AllBy<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            for value in values {\n                if (not predicate(value)) {\n                    return false;\n                }\n            }\n            return true;\n        \n}",
+      "usage": "std::algorithms::AllBy<T>(values, predicate)"
+    },
+    {
+      "id": "2cca199864a5cee0",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "NoneBy",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::NoneBy",
+      "signature": "fn NoneBy<T>(values: T[], predicate: fn(T) -> bool) -> bool",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
+        "tr": "Bildirilen sahibine göre yokluk oluşturur veya hiçbir öğenin koşulu sağlamadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NoneBy<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            return not AnyBy(values, predicate);\n        \n}",
+      "usage": "std::algorithms::NoneBy<T>(values, predicate)"
+    },
+    {
+      "id": "678bb4f8368cd537",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "FindOr",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::FindOr",
+      "signature": "fn FindOr<T>(values: T[], predicate: fn(T) -> bool, fallback: T) -> T",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Find a matching value or return the supplied fallback.",
+        "tr": "Eşleşen değeri bulur veya verilen yedeği döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FindOr<T>(values: T[], predicate: fn(T) -> bool, fallback: T) -> T {\n            for value in values {\n                if (predicate(value)) {\n                    return value;\n                }\n            }\n            return fallback;\n        \n}",
+      "usage": "std::algorithms::FindOr<T>(values, predicate, fallback)"
+    },
+    {
+      "id": "e5c560230fa4d97c",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "First",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::First",
+      "signature": "fn First<T>(values: T[]) -> std::Option<T>",
+      "visibility": "public",
+      "line": 96,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn First<T>(values: T[]) -> std::Option<T> {\n            if (values.Empty()) { return std::None<T>(); }\n            return std::Some<T>(values[0usize]);\n        \n}",
+      "usage": "std::algorithms::First<T>(values)"
+    },
+    {
+      "id": "61ce296b71e38ae2",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Last",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Last",
+      "signature": "fn Last<T>(values: T[]) -> std::Option<T>",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Last<T>(values: T[]) -> std::Option<T> {\n            if (values.Empty()) { return std::None<T>(); }\n            return std::Some<T>(values.Last());\n        \n}",
+      "usage": "std::algorithms::Last<T>(values)"
+    },
+    {
+      "id": "2c2a71a4f36f31e3",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Find",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Find",
+      "signature": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> std::Option<T>",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Search for a matching value using this overload's absence contract.",
+        "tr": "Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> std::Option<T> {\n            for value in values {\n                if (predicate(value)) { return std::Some<T>(value); }\n            }\n            return std::None<T>();\n        \n}",
+      "usage": "std::algorithms::Find<T>(values, predicate)"
+    },
+    {
+      "id": "803347f55c14f697",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "FindIndex",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::FindIndex",
+      "signature": "fn FindIndex<T>(values: T[], predicate: fn(T) -> bool) -> std::Option<usize>",
+      "visibility": "public",
+      "line": 113,
+      "modifiers": [],
+      "description": {
+        "en": "Return the matching index using the declared not-found representation.",
+        "tr": "Bildirilen bulunamama gösterimiyle eşleşme indisini döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "std::Option<usize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn FindIndex<T>(values: T[], predicate: fn(T) -> bool) -> std::Option<usize> {\n            mut index = 0usize;\n            for value in values {\n                if (predicate(value)) { return std::Some<usize>(index); }\n                index += 1usize;\n            }\n            return std::None<usize>();\n        \n}",
+      "usage": "std::algorithms::FindIndex<T>(values, predicate)"
+    },
+    {
+      "id": "f79580058654ffbb",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "FindIndexBy",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::FindIndexBy",
+      "signature": "fn FindIndexBy<T>(values: T[], predicate: fn(T) -> bool) -> isize",
+      "visibility": "public",
+      "line": 122,
+      "modifiers": [],
+      "description": {
+        "en": "Return the matching index using the declared not-found representation.",
+        "tr": "Bildirilen bulunamama gösterimiyle eşleşme indisini döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "isize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FindIndexBy<T>(values: T[], predicate: fn(T) -> bool) -> isize {\n            mut index = 0usize;\n            for value in values {\n                if (predicate(value)) {\n                    return index fit isize;\n                }\n                index += 1usize;\n            }\n            return -1isize;\n        \n}",
+      "usage": "std::algorithms::FindIndexBy<T>(values, predicate)"
+    },
+    {
+      "id": "7b461a4141b98d41",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "ForEach",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::ForEach",
+      "signature": "fn ForEach<T>(values: T[], action: fn(T))",
+      "visibility": "public",
+      "line": 133,
+      "modifiers": [],
+      "description": {
+        "en": "Invoke the callback for each supported element in traversal order.",
+        "tr": "Desteklenen her eleman için dolaşım sırasında callback çağırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "action",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ForEach<T>(values: T[], action: fn(T)) {\n            for value in values {\n                action(value);\n            }\n        \n}",
+      "usage": "std::algorithms::ForEach<T>(values, action)"
+    },
+    {
+      "id": "ee7af3e25dd91c87",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "CountBy",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::CountBy",
+      "signature": "fn CountBy<T>(values: T[], predicate: fn(T) -> bool) -> usize",
+      "visibility": "public",
+      "line": 139,
+      "modifiers": [],
+      "description": {
+        "en": "Count values satisfying the predicate.",
+        "tr": "Koşulu sağlayan değerleri sayar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CountBy<T>(values: T[], predicate: fn(T) -> bool) -> usize {\n            mut count: usize = 0usize;\n            for value in values {\n                if (predicate(value)) {\n                count += 1usize;\n                }\n            }\n            return count;\n        \n}",
+      "usage": "std::algorithms::CountBy<T>(values, predicate)"
+    },
+    {
+      "id": "f1fb8402225577f5",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Filter",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Filter",
+      "signature": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
+      "visibility": "public",
+      "line": 149,
+      "modifiers": [],
+      "description": {
+        "en": "Keep values satisfying the predicate.",
+        "tr": "Koşulu sağlayan değerleri tutar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(values.Count());\n\n            for value in values {\n                if (predicate(value)) {\n                    result.Push(value);\n                }\n            }\n\n            return result;\n        \n}",
+      "usage": "std::algorithms::Filter<T>(values, predicate)"
+    },
+    {
+      "id": "f7b6cf9caf0b978c",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Reject",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Reject",
+      "signature": "fn Reject<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
+      "visibility": "public",
+      "line": 162,
+      "modifiers": [],
+      "description": {
+        "en": "Keep values that do not satisfy the predicate.",
+        "tr": "Koşulu sağlamayan değerleri tutar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Reject<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(values.Count());\n            for value in values {\n                if (not predicate(value)) {\n                    result.Push(value);\n                }\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Reject<T>(values, predicate)"
+    },
+    {
+      "id": "85357425ba84281e",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "TakeWhile",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::TakeWhile",
+      "signature": "fn TakeWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [],
+      "description": {
+        "en": "Take the leading values while the predicate remains true.",
+        "tr": "Koşul doğru kaldığı sürece baştaki değerleri alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TakeWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            for value in values {\n                if (not predicate(value)) {\n                    return result;\n                }\n                result.Push(value);\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::TakeWhile<T>(values, predicate)"
+    },
+    {
+      "id": "9e517cd43169750b",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "SkipWhile",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::SkipWhile",
+      "signature": "fn SkipWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
+      "visibility": "public",
+      "line": 184,
+      "modifiers": [],
+      "description": {
+        "en": "Skip leading values while the predicate remains true.",
+        "tr": "Koşul doğru kaldığı sürece baştaki değerleri atlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "predicate",
+          "type": "fn(T) -> bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SkipWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            mut taking = false;\n            for value in values {\n                if (not taking and not predicate(value)) {\n                    taking = true;\n                }\n                if (taking) {\n                    result.Push(value);\n                }\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::SkipWhile<T>(values, predicate)"
+    },
+    {
+      "id": "6fdb374829dabdb9",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Distinct",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Distinct",
+      "signature": "fn Distinct<T>(values: T[]) -> T[]",
+      "visibility": "public",
+      "line": 198,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the sequence without repeated equivalent values.",
+        "tr": "Eşdeğer tekrarları olmayan dizi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Distinct<T>(values: T[]) -> T[] {\n            mut result: T[] = [];\n            for value in values {\n                if (not result.Contains(value)) {\n                    result.Push(value);\n                }\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Distinct<T>(values)"
+    },
+    {
+      "id": "c3d9d0e9c55d9563",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Appended",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Appended",
+      "signature": "fn Appended<T>(values: T[], value: T) -> T[]",
+      "visibility": "public",
+      "line": 208,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value with the supplied content appended.",
+        "tr": "Verilen içerik sona eklenmiş değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Appended<T>(values: T[], value: T) -> T[] {\n            mut result = values.Clone();\n            result.Push(value);\n            return result;\n        \n}",
+      "usage": "std::algorithms::Appended<T>(values, value)"
+    },
+    {
+      "id": "9a656e374cc3c250",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Prepended",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Prepended",
+      "signature": "fn Prepended<T>(values: T[], value: T) -> T[]",
+      "visibility": "public",
+      "line": 214,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value with the supplied content prepended.",
+        "tr": "Verilen içerik başa eklenmiş değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Prepended<T>(values: T[], value: T) -> T[] {\n            mut result = values.Clone();\n            result.PushFront(value);\n            return result;\n        \n}",
+      "usage": "std::algorithms::Prepended<T>(values, value)"
+    },
+    {
+      "id": "d764a7a340aaba01",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Repeat",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Repeat",
+      "signature": "fn Repeat<T>(value: T, count: usize) -> T[]",
+      "visibility": "public",
+      "line": 220,
+      "modifiers": [],
+      "description": {
+        "en": "Repeat the supplied value/content the requested number of times.",
+        "tr": "Verilen değer/içeriği istenen sayıda tekrarlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Repeat<T>(value: T, count: usize) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(count);\n            mut index = 0usize;\n            while (index < count) {\n                result.Push(value);\n                index += 1usize;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Repeat<T>(value, count)"
+    },
+    {
+      "id": "5fbada920208d2b8",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Flatten",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Flatten",
+      "signature": "fn Flatten<T>(values: T[][]) -> T[]",
+      "visibility": "public",
+      "line": 231,
+      "modifiers": [],
+      "description": {
+        "en": "Flatten one supported sequence/result layer as its signature specifies.",
+        "tr": "İmzanın belirttiği desteklenen dizi/Result katmanını düzleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[][]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[][] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[][] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Flatten<T>(values: T[][]) -> T[] {\n            mut result: T[] = [];\n            for current in values {\n                result.Extend(current);\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Flatten<T>(values)"
+    },
+    {
+      "id": "7f059664c13a9afd",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Chunk",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Chunk",
+      "signature": "fn Chunk<T>(values: T[], size: usize) -> T[][]",
+      "visibility": "public",
+      "line": 239,
+      "modifiers": [],
+      "description": {
+        "en": "Partition the sequence into bounded groups of the requested size.",
+        "tr": "Diziyi istenen boyutta sınırlı gruplara böler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "size",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "T[][]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[][] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[][] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Chunk<T>(values: T[], size: usize) -> T[][] {\n            mut result: T[][] = [];\n            if (size == 0usize) {\n                return result;\n            }\n\n            mut index = 0usize;\n            while (index < values.Count()) {\n                result.Push(values.Slice(index, size));\n                index += size;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Chunk<T>(values, size)"
+    },
+    {
+      "id": "cf4e398b927b107d",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Windowed",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Windowed",
+      "signature": "fn Windowed<T>(values: T[], size: usize) -> T[][]",
+      "visibility": "public",
+      "line": 253,
+      "modifiers": [],
+      "description": {
+        "en": "Produce consecutive windows under the declared size/step contract.",
+        "tr": "Bildirilen boyut/adım sözleşmesiyle ardışık pencereler üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "size",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "T[][]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[][] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[][] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Windowed<T>(values: T[], size: usize) -> T[][] {\n            mut result: T[][] = [];\n            if (size == 0usize or size > values.Count()) {\n                return result;\n            }\n\n            mut index = 0usize;\n            while (index + size <= values.Count()) {\n                result.Push(values.Slice(index, size));\n                index += 1usize;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Windowed<T>(values, size)"
+    },
+    {
+      "id": "1c3d8fe1ede37e3e",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Map",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Map",
+      "signature": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[]",
+      "visibility": "public",
+      "line": 267,
+      "modifiers": [],
+      "description": {
+        "en": "Transform values through the supplied typed callback.",
+        "tr": "Değerleri verilen tür denetimli callback ile dönüştürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "transform",
+          "type": "fn(T) -> U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "U[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns U[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan U[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[] {\n            mut result: U[] = [];\n            result.Reserve(values.Count());\n\n            for value in values {\n                result.Push(transform(value));\n            }\n\n            return result;\n        \n}",
+      "usage": "std::algorithms::Map<T, U>(values, transform)"
+    },
+    {
+      "id": "cac2763db3c3e1ca",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Reduce",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Reduce",
+      "signature": "fn Reduce<T, U>(values: T[], seed: U, reducer: fn(U, T) -> U) -> U",
+      "visibility": "public",
+      "line": 278,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate a sequence with the declared reduction callback.",
+        "tr": "Bildirilen reduce callback'i ile diziyi biriktirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "seed",
+          "type": "U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The seed input, with the exact declared U type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen U türünde seed girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "reducer",
+          "type": "fn(U, T) -> U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "U",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns U directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan U döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Reduce<T, U>(values: T[], seed: U, reducer: fn(U, T) -> U) -> U {\n            mut current = seed;\n            for value in values {\n                current = reducer(current, value);\n            }\n            return current;\n        \n}",
+      "usage": "std::algorithms::Reduce<T, U>(values, seed, reducer)"
+    },
+    {
+      "id": "1a599edc2339db1a",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "GroupCountBy",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::GroupCountBy",
+      "signature": "fn GroupCountBy<T, K>(values: T[], keySelector: fn(T) -> K) -> Dict<K, usize>",
+      "visibility": "public",
+      "line": 286,
+      "modifiers": [],
+      "description": {
+        "en": "Count occurrences grouped by the callback's key.",
+        "tr": "Callback anahtarına göre oluşumları gruplandırıp sayar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T",
+        "K"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "keySelector",
+          "type": "fn(T) -> K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Dict<K, usize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<K, usize> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<K, usize> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GroupCountBy<T, K>(values: T[], keySelector: fn(T) -> K) -> Dict<K, usize> {\n            mut counts: Dict<K, usize> = {};\n            for value in values {\n                let key = keySelector(value);\n            let nextCount = counts.GetOr(key, 0usize) + 1usize;\n                counts.Set(key, nextCount);\n            }\n            return counts;\n        \n}",
+      "usage": "std::algorithms::GroupCountBy<T, K>(values, keySelector)"
+    },
+    {
+      "id": "ab60df827b6fef3c",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Range",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Range",
+      "signature": "fn Range(start: i32, endExclusive: i32, stepValue: i32) -> i32[]",
+      "visibility": "public",
+      "line": 296,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the declared numeric sequence.",
+        "tr": "Bildirilen sayısal diziyi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "start",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "endExclusive",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The endExclusive input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde endExclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "stepValue",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The stepValue input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde stepValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Range(start: i32, endExclusive: i32, stepValue: i32) -> i32[] {\n            mut result: i32[] = [];\n            if (stepValue == 0) {\n                return result;\n            }\n\n            mut value = start fit i64;\n            let endValue = endExclusive fit i64;\n            let stepWide = stepValue fit i64;\n            if (stepWide > 0i64) {\n                while (value < endValue) {\n                    result.Push(value fit i32);\n                    value += stepWide;\n                }\n            } else {\n                while (value > endValue) {\n                    result.Push(value fit i32);\n                    value += stepWide;\n                }\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Range(start, endExclusive, stepValue)"
+    },
+    {
+      "id": "84506ba7cf1420cb",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Range",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Range",
+      "signature": "fn Range(start: i32, endExclusive: i32) -> i32[]",
+      "visibility": "public",
+      "line": 319,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the declared numeric sequence.",
+        "tr": "Bildirilen sayısal diziyi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "start",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "endExclusive",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The endExclusive input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde endExclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Range(start: i32, endExclusive: i32) -> i32[] {\n            return Range(start, endExclusive, 1);\n        \n}",
+      "usage": "std::algorithms::Range(start, endExclusive)"
+    },
+    {
+      "id": "d7cf7c7517382149",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Range",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Range",
+      "signature": "fn Range(endExclusive: i32) -> i32[]",
+      "visibility": "public",
+      "line": 323,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the declared numeric sequence.",
+        "tr": "Bildirilen sayısal diziyi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "endExclusive",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The endExclusive input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde endExclusive girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Range(endExclusive: i32) -> i32[] {\n            return Range(0, endExclusive, 1);\n        \n}",
+      "usage": "std::algorithms::Range(endExclusive)"
+    },
+    {
+      "id": "79f0be0fa160d0cf",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "Sum",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::Sum",
+      "signature": "fn Sum(values: i32[]) -> i32",
+      "visibility": "public",
+      "line": 327,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate numeric values using the declared scalar type.",
+        "tr": "Bildirilen skaler türle sayısal değerleri toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "i32[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared i32[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sum(values: i32[]) -> i32 {\n            mut result = 0;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::Sum(values)"
+    },
+    {
+      "id": "697c37a7a464f47e",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "SumI64",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::SumI64",
+      "signature": "fn SumI64(values: i64[]) -> i64",
+      "visibility": "public",
+      "line": 335,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate numeric values using the declared scalar type.",
+        "tr": "Bildirilen skaler türle sayısal değerleri toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "i64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared i64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SumI64(values: i64[]) -> i64 {\n            mut result = 0i64;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::SumI64(values)"
+    },
+    {
+      "id": "6cc4d5b84af9863b",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "SumU64",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::SumU64",
+      "signature": "fn SumU64(values: u64[]) -> u64",
+      "visibility": "public",
+      "line": 343,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate numeric values using the declared scalar type.",
+        "tr": "Bildirilen skaler türle sayısal değerleri toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "u64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared u64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SumU64(values: u64[]) -> u64 {\n            mut result = 0u64;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::SumU64(values)"
+    },
+    {
+      "id": "2ad8b21a728bd395",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "SumF32",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::SumF32",
+      "signature": "fn SumF32(values: f32[]) -> f32",
+      "visibility": "public",
+      "line": 351,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate numeric values using the declared scalar type.",
+        "tr": "Bildirilen skaler türle sayısal değerleri toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f32[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f32[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SumF32(values: f32[]) -> f32 {\n            mut result = 0.0f;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::SumF32(values)"
+    },
+    {
+      "id": "ebea82fcbbb86af9",
+      "module": "algorithms",
+      "kind": "function",
+      "name": "SumF64",
+      "owner": "std::algorithms",
+      "qualified": "std::algorithms::SumF64",
+      "signature": "fn SumF64(values: f64[]) -> f64",
+      "visibility": "public",
+      "line": 359,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate numeric values using the declared scalar type.",
+        "tr": "Bildirilen skaler türle sayısal değerleri toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SumF64(values: f64[]) -> f64 {\n            mut result = 0.0f64;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "usage": "std::algorithms::SumF64(values)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/algorithms.wio",
+      "code": "use std::algorithms as algorithms;\n\nfn Entry() -> i32 {\n    let total = algorithms::Sum([2, 4, 6]);\n    return total == 12 ? 0 : 1;\n}\n"
+    }
+  ]
+}

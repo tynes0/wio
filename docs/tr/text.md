@@ -18,6 +18,10 @@ fn Entry() -> i32 {
 
 ## Literal ve interpolation
 
+`u$"Hello ${name}"` interpolated Unicode text, `$"Hello ${name}"` string
+üretir. Text güvenle UTF-8 string'e dönüşür; keyfi string byte'ları text olmadan
+önce hata döndürebilen Unicode doğrulaması ister. Text wchar_t değildir.
+
 Unicode literal `u"..."` biçimindedir. Normal/interpolated string kendi biçimini
 korur. `${...}` dengeli bir ifade gömer; iç içe çağrı ve tırnaklı string içerebilir.
 Çağrının içindeki tırnak dış string'i kapatmaz:

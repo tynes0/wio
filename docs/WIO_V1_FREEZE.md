@@ -13,10 +13,10 @@ to restate every rule, but to answer four questions quickly:
 
 For full details, see:
 
-- [`WIO_LANGUAGE_DRAFT.md`](./WIO_LANGUAGE_DRAFT.md)
-- [`WIO_STD.md`](./WIO_STD.md)
+- [`WIO_LANGUAGE_DRAFT.md`](en/syntax.md)
+- [`WIO_STD.md`](en/stdlib.md)
 - [`WIO_RUNTIME_TYPE_MODEL.md`](./WIO_RUNTIME_TYPE_MODEL.md)
-- [`WIO_SDK.md`](./WIO_SDK.md)
+- [`WIO_SDK.md`](en/sdk.md)
 - [`WIO_COMPATIBILITY.md`](./WIO_COMPATIBILITY.md)
 - [`WIO_PERFORMANCE.md`](./WIO_PERFORMANCE.md)
 - [`WIO_V1_RELEASE_PLAN.md`](./WIO_V1_RELEASE_PLAN.md)

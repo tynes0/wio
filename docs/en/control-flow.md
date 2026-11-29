@@ -56,3 +56,22 @@ statement match can perform actions. Pattern bindings are scoped to the selected
 arm. Do not assume C/C++ switch fallthrough or reinterpret a flagset as a single
 enum case. Unsupported or incomplete matching must produce a diagnostic, not
 silently pick another case.
+
+```wio
+fn Describe(value: i32) -> string {
+    return match (value) {
+        0: "zero";
+        1 or 2: "small";
+        3...9 if value != 5: "range";
+        assumed: "other";
+    };
+}
+```
+
+`Some(value)`/`None()` and `Ok(value)`/`Err(error)` destructure current Option
+and Result. `[first, second]` matches an exact-length array. Bindings are immutable
+arm-local values available to a boolean guard. Guards do not prove exhaustiveness;
+the input is evaluated once. Enum/Option/Result value matches can omit assumed
+when every case is covered without guards. Duplicate unguarded cases are errors.
+Where used, `assumed` is final and unguarded. Statement matches need not invent
+a result value or an unnecessary assumed arm.

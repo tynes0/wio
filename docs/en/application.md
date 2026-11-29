@@ -7,7 +7,7 @@ lifecycle rather than skipping cleanup.
 
 ```wio
 application CounterApp {
-    resource frames: i32;
+    frames: i32;
 
     fn Start() {
         self.frames = 0;
@@ -46,6 +46,20 @@ fixed-frequency stage; `[Main]` states main affinity. Cycles and incompatible
 resource accesses must diagnose rather than become nondeterministic ordering.
 Conventional Start/Update/Close names and explicit lifecycle attributes feed the
 same model, not separate runtime systems.
+
+Lifecycle handlers are synchronous, non-generic and unit-returning. Start/Close
+take no parameters; Update takes none or one f64 delta. An application has one
+update role; duplicate roles reject. Ordinary fields are mutable by default.
+An owned system field starts in field order and closes in reverse successful-
+start order. Equal-ready stages keep declaration order. Fixed steps accumulate
+delta and may execute zero or multiple times in one rendered frame.
+
+`[Worker]` handler execution remains reserved `*`, not enabled parallel updates.
+The current canonical scheduler is sequential. Typed resource injection in the
+attribute-only surface remains `*`; current explicit resource arguments use
+legacy schedule compatibility syntax. New code should not guess injection by
+parameter name. Locally composed scheduling attributes must be declared earlier
+in the same module; import-aware/forward composition remains `*`.
 
 ## Failure and shutdown
 

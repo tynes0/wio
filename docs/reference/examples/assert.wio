@@ -1,0 +1,6 @@
+use std::assert as check;
+
+fn Entry() -> i32 {
+    check::ExpectEqual(2 + 2, 4, "addition");
+    return 0;
+}

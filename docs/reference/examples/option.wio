@@ -1,0 +1,7 @@
+use std::option;
+
+fn Entry() -> i32 {
+    let present = std::Some<i32>(42);
+    let absent = std::None<i32>();
+    return present.Value() == 42 and absent.ValueOr(7) == 7 ? 0 : 1;
+}

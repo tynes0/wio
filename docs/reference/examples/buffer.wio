@@ -1,0 +1,10 @@
+use std::buffer;
+
+fn Entry() -> i32 {
+    let bytes = std::heap::ByteBuffer();
+    bytes.WriteU16LE(513u16);
+    bytes.Rewind();
+    let first = bytes.Read();
+    let second = bytes.Read();
+    return first == 1u8 and second == 2u8 ? 0 : 1;
+}

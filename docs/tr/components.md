@@ -41,6 +41,10 @@ kullanın. `view` işlem alıcıyı okur; `ref` işlem değiştirebilir. Extensi
 component'e object başlığı, heap kimliği veya sanal tablo eklemez. Açık alıcılı
 haricî çağrılabilir işleve indirgenir.
 
+Operatör/yaşam döngüsü bildirimleri özel üye sözleşmeleridir. Version gibi
+mevcut std değerleri component içinde karşılaştırma operatörü bildirir. Buradan
+her component'e keyfi object metodu veya virtual kimlik eklendiğini çıkarmayın.
+
 ## Native component
 
 `[Native, CppName(...)]` desteklenen C++ POD benzeri yerleşimi bağlayabilir. Boyut,

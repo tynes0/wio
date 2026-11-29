@@ -1,0 +1,1016 @@
+{
+  "name": "geometry",
+  "baseline": "0.20.8",
+  "sourcePath": "std/geometry.wio",
+  "sourceSha256": "61b1e242b46e000fd92b0b54289e7a59c3ec9e1447b3958b82beeb9b2f4748e1",
+  "overview": {
+    "en": "Point, size, rectangle and color values with containment/intersection and RGBA packing helpers.",
+    "tr": "Point, size, rectangle ve color değerleri; içerme/kesişim ve RGBA paketleme yardımcıları."
+  },
+  "notes": {
+    "en": "Geometry values are not native raylib types merely because fields look alike. Check component/native identity, coordinate and channel types before binding another library.",
+    "tr": "Alanları benziyor diye geometry değeri native raylib türü olmaz. Başka kütüphaneye bağlarken component/native kimlik, koordinat ve kanal türünü denetleyin."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "befc2127af83a111",
+      "module": "geometry",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "63a88e897baeac5d",
+      "module": "geometry",
+      "kind": "realm",
+      "name": "geometry",
+      "owner": "std",
+      "qualified": "std::geometry",
+      "signature": "realm geometry",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::geometry"
+    },
+    {
+      "id": "fca6625a8e6150c5",
+      "module": "geometry",
+      "kind": "component",
+      "name": "Point",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Point",
+      "signature": "component Point",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::geometry::Point"
+    },
+    {
+      "id": "19c9036ac6bdb0cc",
+      "module": "geometry",
+      "kind": "field",
+      "name": "x",
+      "owner": "std::geometry::Point",
+      "qualified": "std::geometry::Point::x",
+      "signature": "x: f64",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.x"
+    },
+    {
+      "id": "80d1fa2014f8ebb1",
+      "module": "geometry",
+      "kind": "field",
+      "name": "y",
+      "owner": "std::geometry::Point",
+      "qualified": "std::geometry::Point::y",
+      "signature": "y: f64",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.y"
+    },
+    {
+      "id": "12a8da506b275764",
+      "module": "geometry",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::geometry::Point",
+      "qualified": "std::geometry::Point::OnConstruct",
+      "signature": "OnConstruct(x: f64, y: f64)",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "x",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The x input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde x girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "y",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The y input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde y girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(x: f64, y: f64) {\n self.x = x; self.y = y; \n}",
+      "usage": "std::geometry::Point(x, y)"
+    },
+    {
+      "id": "a7bb0dd37ec146b8",
+      "module": "geometry",
+      "kind": "component",
+      "name": "Size",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Size",
+      "signature": "component Size",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::geometry::Size"
+    },
+    {
+      "id": "677ff7aca6886cdf",
+      "module": "geometry",
+      "kind": "field",
+      "name": "width",
+      "owner": "std::geometry::Size",
+      "qualified": "std::geometry::Size::width",
+      "signature": "width: f64",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.width"
+    },
+    {
+      "id": "ca86aeb152f02827",
+      "module": "geometry",
+      "kind": "field",
+      "name": "height",
+      "owner": "std::geometry::Size",
+      "qualified": "std::geometry::Size::height",
+      "signature": "height: f64",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.height"
+    },
+    {
+      "id": "81837e7d7ebd4993",
+      "module": "geometry",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::geometry::Size",
+      "qualified": "std::geometry::Size::OnConstruct",
+      "signature": "OnConstruct(width: f64, height: f64)",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "width",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The width input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde width girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "height",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The height input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde height girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(width: f64, height: f64) {\n self.width = width; self.height = height; \n}",
+      "usage": "std::geometry::Size(width, height)"
+    },
+    {
+      "id": "3b4072ab86c02fe7",
+      "module": "geometry",
+      "kind": "component",
+      "name": "Rect",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Rect",
+      "signature": "component Rect",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::geometry::Rect"
+    },
+    {
+      "id": "816fe01bc6705d1a",
+      "module": "geometry",
+      "kind": "field",
+      "name": "x",
+      "owner": "std::geometry::Rect",
+      "qualified": "std::geometry::Rect::x",
+      "signature": "x: f64",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.x"
+    },
+    {
+      "id": "888ed1cb6a66f6d0",
+      "module": "geometry",
+      "kind": "field",
+      "name": "y",
+      "owner": "std::geometry::Rect",
+      "qualified": "std::geometry::Rect::y",
+      "signature": "y: f64",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.y"
+    },
+    {
+      "id": "0f8732bbd133e0f4",
+      "module": "geometry",
+      "kind": "field",
+      "name": "width",
+      "owner": "std::geometry::Rect",
+      "qualified": "std::geometry::Rect::width",
+      "signature": "width: f64",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.width"
+    },
+    {
+      "id": "cf6578c8e5a3b6de",
+      "module": "geometry",
+      "kind": "field",
+      "name": "height",
+      "owner": "std::geometry::Rect",
+      "qualified": "std::geometry::Rect::height",
+      "signature": "height: f64",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.height"
+    },
+    {
+      "id": "38c6e91dbc13808f",
+      "module": "geometry",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::geometry::Rect",
+      "qualified": "std::geometry::Rect::OnConstruct",
+      "signature": "OnConstruct(x: f64, y: f64, width: f64, height: f64)",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "x",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The x input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde x girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "y",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The y input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde y girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "width",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The width input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde width girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "height",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The height input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde height girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(x: f64, y: f64, width: f64, height: f64) {\n                self.x = x; self.y = y; self.width = width; self.height = height;\n            \n}",
+      "usage": "std::geometry::Rect(x, y, width, height)"
+    },
+    {
+      "id": "339a6696359a794a",
+      "module": "geometry",
+      "kind": "function",
+      "name": "Contains",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Contains",
+      "signature": "fn Contains(rect: Rect, point: Point) -> bool",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "rect",
+          "type": "Rect",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The rect input, with the exact declared Rect type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Rect türünde rect girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "point",
+          "type": "Point",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The point input, with the exact declared Point type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Point türünde point girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(rect: Rect, point: Point) -> bool {\n            return point.x >= rect.x and point.y >= rect.y and\n                point.x <= rect.x + rect.width and point.y <= rect.y + rect.height;\n        \n}",
+      "usage": "std::geometry::Contains(rect, point)"
+    },
+    {
+      "id": "e9c179655f86ae8e",
+      "module": "geometry",
+      "kind": "function",
+      "name": "Intersects",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Intersects",
+      "signature": "fn Intersects(left: Rect, right: Rect) -> bool",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [],
+      "description": {
+        "en": "Test overlap of the declared geometry values.",
+        "tr": "Bildirilen geometri değerlerinin kesişimini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "Rect",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared Rect type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Rect türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "Rect",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared Rect type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Rect türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Intersects(left: Rect, right: Rect) -> bool {\n            return left.x < right.x + right.width and left.x + left.width > right.x and\n                left.y < right.y + right.height and left.y + left.height > right.y;\n        \n}",
+      "usage": "std::geometry::Intersects(left, right)"
+    },
+    {
+      "id": "5bd6c2e7b90c7a70",
+      "module": "geometry",
+      "kind": "component",
+      "name": "Color",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Color",
+      "signature": "component Color",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::geometry::Color"
+    },
+    {
+      "id": "76fe7e50588c9f98",
+      "module": "geometry",
+      "kind": "field",
+      "name": "r",
+      "owner": "std::geometry::Color",
+      "qualified": "std::geometry::Color::r",
+      "signature": "r: u8",
+      "visibility": "public",
+      "line": 36,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.r"
+    },
+    {
+      "id": "c857304bab965334",
+      "module": "geometry",
+      "kind": "field",
+      "name": "g",
+      "owner": "std::geometry::Color",
+      "qualified": "std::geometry::Color::g",
+      "signature": "g: u8",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.g"
+    },
+    {
+      "id": "ae687e36712717a6",
+      "module": "geometry",
+      "kind": "field",
+      "name": "b",
+      "owner": "std::geometry::Color",
+      "qualified": "std::geometry::Color::b",
+      "signature": "b: u8",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.b"
+    },
+    {
+      "id": "b4a0be3ae1001212",
+      "module": "geometry",
+      "kind": "field",
+      "name": "a",
+      "owner": "std::geometry::Color",
+      "qualified": "std::geometry::Color::a",
+      "signature": "a: u8",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.a"
+    },
+    {
+      "id": "dbbacc300948c416",
+      "module": "geometry",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::geometry::Color",
+      "qualified": "std::geometry::Color::OnConstruct",
+      "signature": "OnConstruct(r: u8, g: u8, b: u8, a: u8)",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "r",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The r input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde r girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "g",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The g input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde g girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "b",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The b input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde b girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "a",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The a input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde a girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(r: u8, g: u8, b: u8, a: u8) {\n                self.r = r; self.g = g; self.b = b; self.a = a;\n            \n}",
+      "usage": "std::geometry::Color(r, g, b, a)"
+    },
+    {
+      "id": "c6bceefa888d157e",
+      "module": "geometry",
+      "kind": "function",
+      "name": "Rgba",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Rgba",
+      "signature": "fn Rgba(r: u8, g: u8, b: u8, a: u8) -> Color",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a color from explicit RGBA channels.",
+        "tr": "Açık RGBA kanallarından renk oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "r",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The r input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde r girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "g",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The g input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde g girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "b",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The b input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde b girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "a",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The a input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde a girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Color",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Color directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Color döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Rgba(r: u8, g: u8, b: u8, a: u8) -> Color {\n return Color(r, g, b, a); \n}",
+      "usage": "std::geometry::Rgba(r, g, b, a)"
+    },
+    {
+      "id": "b7a890c5b955780d",
+      "module": "geometry",
+      "kind": "function",
+      "name": "Rgb",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::Rgb",
+      "signature": "fn Rgb(r: u8, g: u8, b: u8) -> Color",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a color from RGB channels using the declared alpha policy.",
+        "tr": "Alpha politikasıyla RGB kanallarından renk oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "r",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The r input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde r girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "g",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The g input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde g girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "b",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The b input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde b girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Color",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Color directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Color döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Rgb(r: u8, g: u8, b: u8) -> Color {\n return Color(r, g, b, 255u8); \n}",
+      "usage": "std::geometry::Rgb(r, g, b)"
+    },
+    {
+      "id": "525646d4652708b6",
+      "module": "geometry",
+      "kind": "function",
+      "name": "PackRgba",
+      "owner": "std::geometry",
+      "qualified": "std::geometry::PackRgba",
+      "signature": "fn PackRgba(value: Color) -> u32",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Pack channels into the declared integer representation.",
+        "tr": "Kanalları bildirilen tamsayı gösterimine paketler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Color",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Color type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Color türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PackRgba(value: Color) -> u32 {\n            return (value.r fit u32) | ((value.g fit u32) << 8u32) |\n                ((value.b fit u32) << 16u32) | ((value.a fit u32) << 24u32);\n        \n}",
+      "usage": "std::geometry::PackRgba(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/geometry.wio",
+      "code": "use std::geometry as geometry;\n\nfn Entry() -> i32 {\n    let bounds = geometry::Rect(0.0, 0.0, 10.0, 10.0);\n    let point = geometry::Point(3.0, 4.0);\n    return geometry::Contains(bounds, point) ? 0 : 1;\n}\n"
+    }
+  ]
+}

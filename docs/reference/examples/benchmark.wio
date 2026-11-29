@@ -1,0 +1,11 @@
+use std::benchmark as bench;
+
+fn Entry() -> i32 {
+    let result = bench::Analyze([10.0, 20.0, 30.0]);
+    if (result.IsError()) {
+        return 1;
+    }
+
+    let summary = result.Value();
+    return summary.median == 20.0 ? 0 : 1;
+}

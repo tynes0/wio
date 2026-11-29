@@ -51,3 +51,19 @@ konumu olarak değerlendirir; indisli alıcının yan etkilerini tekrarlamamalı
 Mantık koşullarında `and`, `or`, `not` kullanılır. Operatör overload'ları için
 [fonksiyonlar](functions.md), farklı çağrı belirteçleri `!` ve `?` için
 [hatalar](errors.md) bölümüne bakın.
+
+## Bağlanma sırası ve pipeline
+
+Mevcut gruplar güçlüden zayıfa şöyledir: `fit`; erişim/çağrı/indis; prefix
+(`ref`, `deref`, `await`, `spawn`, `detach`, `not`, `!`, `~`, artırma/azaltma);
+çarpma/bölme/kalan; toplama/çıkarma; kaydırma; range; ilişkisel; eşitlik/`is`;
+bitwise `&`, sonra `^`, sonra `|`; mantıksal and, sonra or; pipeline; atama.
+Atama sağdan bağlanır. Ayrıştırma, genel `in` üyeliği dahil anlamsal destek
+kanıtı değildir. Karışık dönüşüm ve koşul ifadelerinde C++ önceliği varsaymak
+yerine parantez kullanın.
+
+`value |> F` ve `F <| value`, `F(value)` çağrısıdır. Mevcut argüman varken
+`value |> F(a, b)` değeri başa, `F(a, b) <| value` sona ekler. Değer bir kez
+değerlendirilir. `|>` soldan, `<|` sağdan bağlanır. Overload/generic denetimi
+normal çağrı denetimidir; shell borusu değildir. `condition ? yes : no`
+yalnız seçilen kolu değerlendirir; hata aktarma çağrı biçiminden ayrıdır.

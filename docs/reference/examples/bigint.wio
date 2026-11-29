@@ -1,0 +1,12 @@
+use std::bigint as integers;
+
+fn Entry() -> i32 {
+    let left = integers::Parse("999999999999999999999999");
+    let right = integers::Parse("1");
+    if (left.IsNone() or right.IsNone()) {
+        return 1;
+    }
+
+    let sum = integers::Add(left.Value(), right.Value());
+    return integers::ToString(sum) == "1000000000000000000000000" ? 0 : 1;
+}

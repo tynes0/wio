@@ -1,0 +1,1011 @@
+{
+  "name": "queue",
+  "baseline": "0.20.8",
+  "sourcePath": "std/queue.wio",
+  "sourceSha256": "8a9a5d2b4f2eac97c3bf3bcb545d8de051c9d4606a8159d3425a0c1666b56f07",
+  "overview": {
+    "en": "Generic FIFO queue storage, enqueue/dequeue, inspection and copy operations.",
+    "tr": "Generic FIFO kuyruk, enqueue/dequeue, inceleme ve kopyalama işlemleri."
+  },
+  "notes": {
+    "en": "Dequeue/Peek on empty follow their declared direct/Option/Try contracts. Capacity reservation does not enqueue elements. Copying a queue does not deep-clone object identities stored inside.",
+    "tr": "Boş kuyrukta Dequeue/Peek doğrudan/Option/Try sözleşmesini izler. Reserve eleman eklemez. Kuyruk kopyası içerideki object kimliklerini derin klonlamaz."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "7f560cf947e80c29",
+      "module": "queue",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "827b69b6c3a1f18b",
+      "module": "queue",
+      "kind": "realm",
+      "name": "collections",
+      "owner": "std",
+      "qualified": "std::collections",
+      "signature": "realm collections",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections"
+    },
+    {
+      "id": "a06651dfd60cc518",
+      "module": "queue",
+      "kind": "object",
+      "name": "Queue",
+      "owner": "std::collections",
+      "qualified": "std::collections::Queue",
+      "signature": "object Queue<T>",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::collections::Queue"
+    },
+    {
+      "id": "a20d1fca07606530",
+      "module": "queue",
+      "kind": "field",
+      "name": "values",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::values",
+      "signature": "values: T[]",
+      "visibility": "private",
+      "line": 7,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.values"
+    },
+    {
+      "id": "17afb8dd9b56b589",
+      "module": "queue",
+      "kind": "field",
+      "name": "head",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::head",
+      "signature": "head: usize",
+      "visibility": "private",
+      "line": 8,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.head"
+    },
+    {
+      "id": "f8d7af243fe3ebda",
+      "module": "queue",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n                self.values = [];\n                self.head = 0usize;\n            \n}",
+      "usage": "std::collections::Queue<T>()"
+    },
+    {
+      "id": "077daf99727a52ea",
+      "module": "queue",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n                return self.values.Count() - self.head;\n            \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "a85f13a343a09f6a",
+      "module": "queue",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n                return self.head >= self.values.Count();\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "f224765b32aea663",
+      "module": "queue",
+      "kind": "method",
+      "name": "Capacity",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Capacity",
+      "signature": "fn Capacity() -> usize",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report reserved storage capacity, distinct from the current count.",
+        "tr": "Mevcut sayıdan farklı olan ayrılmış kapasiteyi bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Capacity() -> usize {\n                return self.values.Capacity();\n            \n}",
+      "usage": "receiver.Capacity()"
+    },
+    {
+      "id": "8e3980db34755aab",
+      "module": "queue",
+      "kind": "method",
+      "name": "Reserve",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Reserve",
+      "signature": "fn Reserve(capacity: usize)",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Request capacity without adding logical elements.",
+        "tr": "Mantıksal eleman eklemeden kapasite ister."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "capacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested reserved capacity; it is distinct from logical element count.",
+            "tr": "İstenen ayrılmış kapasite; mantıksal eleman sayısından farklıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reserve(capacity: usize) {\n                if (self.head > 0usize) {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n                self.values.Reserve(capacity);\n            \n}",
+      "usage": "receiver.Reserve(capacity)"
+    },
+    {
+      "id": "8f11f2c0f0971da0",
+      "module": "queue",
+      "kind": "method",
+      "name": "ShrinkToFit",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::ShrinkToFit",
+      "signature": "fn ShrinkToFit()",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Request release of excess reserved capacity.",
+        "tr": "Fazla ayrılmış kapasitenin bırakılmasını ister."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ShrinkToFit() {\n                if (self.head > 0usize) {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n                self.values.ShrinkToFit();\n            \n}",
+      "usage": "receiver.ShrinkToFit()"
+    },
+    {
+      "id": "0016680f2d32e4bc",
+      "module": "queue",
+      "kind": "method",
+      "name": "Enqueue",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Enqueue",
+      "signature": "fn Enqueue(value: T)",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Append a value to FIFO work storage.",
+        "tr": "FIFO iş deposunun sonuna değer ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Enqueue(value: T) {\n                self.values.Push(value);\n            \n}",
+      "usage": "receiver.Enqueue(value)"
+    },
+    {
+      "id": "9fdc5719813e6273",
+      "module": "queue",
+      "kind": "method",
+      "name": "Push",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Push",
+      "signature": "fn Push(value: T)",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Add an item according to the container's insertion convention.",
+        "tr": "Koleksiyonun ekleme sözleşmesine göre öğe ekler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Push(value: T) {\n                self.Enqueue(value);\n            \n}",
+      "usage": "receiver.Push(value)"
+    },
+    {
+      "id": "e2d368357024e28e",
+      "module": "queue",
+      "kind": "method",
+      "name": "Peek",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Peek",
+      "signature": "fn Peek() -> T",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Observe the next queued value without removing it.",
+        "tr": "Sıradaki kuyruk değerini çıkarmadan gözler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Peek() -> T {\n                if (self.Empty()) {\n                    std::Panic(\"Queue<T>.Peek cannot read an empty queue.\");\n                }\n                return self.values[self.head];\n            \n}",
+      "usage": "receiver.Peek()"
+    },
+    {
+      "id": "6957976120a9e848",
+      "module": "queue",
+      "kind": "method",
+      "name": "PeekOption",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::PeekOption",
+      "signature": "fn PeekOption() -> std::Option<T>",
+      "visibility": "public",
+      "line": 58,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Observe the next queued value without removing it. Preserve the explicit optional outcome.",
+        "tr": "Sıradaki kuyruk değerini çıkarmadan gözler. Açık isteğe bağlı sonucu korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn PeekOption() -> std::Option<T> {\n                if (self.Empty()) { return std::None<T>(); }\n                return std::Some<T>(self.values[self.head]);\n            \n}",
+      "usage": "receiver.PeekOption()"
+    },
+    {
+      "id": "91e926e24417076d",
+      "module": "queue",
+      "kind": "method",
+      "name": "First",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::First",
+      "signature": "fn First() -> std::Option<T>",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn First() -> std::Option<T> {\n                return self.PeekOption();\n            \n}",
+      "usage": "receiver.First()"
+    },
+    {
+      "id": "543a1ba9a83c6d0d",
+      "module": "queue",
+      "kind": "method",
+      "name": "Last",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Last",
+      "signature": "fn Last() -> std::Option<T>",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Last() -> std::Option<T> {\n                if (self.Empty()) { return std::None<T>(); }\n                return std::Some<T>(self.values[self.values.Count() - 1usize]);\n            \n}",
+      "usage": "receiver.Last()"
+    },
+    {
+      "id": "2155adabb5b064b1",
+      "module": "queue",
+      "kind": "method",
+      "name": "Contains",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Contains",
+      "signature": "fn Contains(value: T) -> bool",
+      "visibility": "public",
+      "line": 72,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(value: T) -> bool {\n                mut index = self.head;\n                while (index < self.values.Count()) {\n                    if (self.values[index] == value) { return true; }\n                    index += 1usize;\n                }\n                return false;\n            \n}",
+      "usage": "receiver.Contains(value)"
+    },
+    {
+      "id": "1fcaf9e6fdf869e2",
+      "module": "queue",
+      "kind": "method",
+      "name": "Dequeue",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Dequeue",
+      "signature": "fn Dequeue() -> T",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Remove the next FIFO value under the declared empty-queue contract.",
+        "tr": "Boş-kuyruk sözleşmesiyle sıradaki FIFO değerini çıkarır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Dequeue() -> T {\n                if (self.Empty()) {\n                    std::Panic(\"Queue<T>.Dequeue cannot read an empty queue.\");\n                }\n\n                let value = self.values[self.head];\n                self.head += 1usize;\n                if (self.head >= 32usize and self.head >= self.values.Count() - self.head) {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n                return value;\n            \n}",
+      "usage": "receiver.Dequeue()"
+    },
+    {
+      "id": "9826a89bbc5db166",
+      "module": "queue",
+      "kind": "method",
+      "name": "Pop",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Pop",
+      "signature": "fn Pop() -> T",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Remove and return the selected end item under the empty-container contract.",
+        "tr": "Boş-koleksiyon sözleşmesiyle uç öğeyi kaldırıp döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Pop() -> T {\n                return self.Dequeue();\n            \n}",
+      "usage": "receiver.Pop()"
+    },
+    {
+      "id": "de4921341d1f8546",
+      "module": "queue",
+      "kind": "method",
+      "name": "TryDequeue",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::TryDequeue",
+      "signature": "fn TryDequeue(value: ref T) -> bool",
+      "visibility": "public",
+      "line": 99,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Attempt the operation: Remove the next FIFO value under the declared empty-queue contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Boş-kuyruk sözleşmesiyle sıradaki FIFO değerini çıkarır. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryDequeue(value: ref T) -> bool {\n                if (self.Empty()) {\n                    return false;\n                }\n                value = self.Dequeue();\n                return true;\n            \n}",
+      "usage": "receiver.TryDequeue(value)"
+    },
+    {
+      "id": "34477e4d730c9725",
+      "module": "queue",
+      "kind": "method",
+      "name": "DequeueOption",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::DequeueOption",
+      "signature": "fn DequeueOption() -> std::Option<T>",
+      "visibility": "public",
+      "line": 107,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Remove the next FIFO value under the declared empty-queue contract. Preserve the explicit optional outcome.",
+        "tr": "Boş-kuyruk sözleşmesiyle sıradaki FIFO değerini çıkarır. Açık isteğe bağlı sonucu korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn DequeueOption() -> std::Option<T> {\n                if (self.Empty()) { return std::None<T>(); }\n                return std::Some<T>(self.Dequeue());\n            \n}",
+      "usage": "receiver.DequeueOption()"
+    },
+    {
+      "id": "cccb7c9df94adb31",
+      "module": "queue",
+      "kind": "method",
+      "name": "Clear",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Clear",
+      "signature": "fn Clear()",
+      "visibility": "public",
+      "line": 112,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Clear() {\n                self.values.Clear();\n                self.head = 0usize;\n            \n}",
+      "usage": "receiver.Clear()"
+    },
+    {
+      "id": "c86ed5289dd27306",
+      "module": "queue",
+      "kind": "method",
+      "name": "ToArray",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::ToArray",
+      "signature": "fn ToArray() -> T[]",
+      "visibility": "public",
+      "line": 117,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray() -> T[] {\n                return self.values.Slice(self.head);\n            \n}",
+      "usage": "receiver.ToArray()"
+    },
+    {
+      "id": "c40a811f6ba5c8b5",
+      "module": "queue",
+      "kind": "method",
+      "name": "Clone",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::Clone",
+      "signature": "fn Clone() -> Queue<T>",
+      "visibility": "public",
+      "line": 121,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
+        "tr": "Bildirilen kopyayı üretir; saklı object handle normal kimlik sözleşmesini korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Queue<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Queue<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Queue<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Clone() -> Queue<T> {\n                mut copy = Queue<T>();\n                for (value in self.ToArray()) {\n                    copy.Enqueue(value);\n                }\n                return copy;\n            \n}",
+      "usage": "receiver.Clone()"
+    },
+    {
+      "id": "9ef026876b5da774",
+      "module": "queue",
+      "kind": "method",
+      "name": "SequenceEqual",
+      "owner": "std::collections::Queue",
+      "qualified": "std::collections::Queue::SequenceEqual",
+      "signature": "fn SequenceEqual(other: Queue<T>) -> bool",
+      "visibility": "public",
+      "line": 129,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Compare sequence lengths and corresponding values.",
+        "tr": "Dizi uzunluğu ve karşılıklı değerleri karşılaştırır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "other",
+          "type": "Queue<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The other input, with the exact declared Queue<T> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Queue<T> türünde other girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SequenceEqual(other: Queue<T>) -> bool {\n                if (self.Count() != other.Count()) { return false; }\n                let left = self.ToArray();\n                let right = other.ToArray();\n                mut index = 0usize;\n                while (index < left.Count()) {\n                    if (left[index] != right[index]) { return false; }\n                    index += 1usize;\n                }\n                return true;\n            \n}",
+      "usage": "receiver.SequenceEqual(other)"
+    },
+    {
+      "id": "d97bb630682a508f",
+      "module": "queue",
+      "kind": "realm",
+      "name": "queue",
+      "owner": "std",
+      "qualified": "std::queue",
+      "signature": "realm queue",
+      "visibility": "public",
+      "line": 143,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::queue"
+    },
+    {
+      "id": "f53b563f57129af3",
+      "module": "queue",
+      "kind": "type",
+      "name": "Queue",
+      "owner": "std::queue",
+      "qualified": "std::queue::Queue",
+      "signature": "type Queue<T> = collections::Queue<T>",
+      "visibility": "public",
+      "line": 144,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::queue::Queue"
+    },
+    {
+      "id": "07fd5807d3d532f1",
+      "module": "queue",
+      "kind": "type",
+      "name": "Queue",
+      "owner": "std",
+      "qualified": "std::Queue",
+      "signature": "type Queue<T> = collections::Queue<T>",
+      "visibility": "public",
+      "line": 147,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::Queue"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/queue.wio",
+      "code": "use std::queue;\n\nfn Entry() -> i32 {\n    let pending = std::Queue<i32>();\n    pending.Enqueue(10);\n    pending.Enqueue(20);\n    let first = pending.Dequeue();\n    return first == 10 and pending.Count() == 1usize ? 0 : 1;\n}\n"
+    }
+  ]
+}

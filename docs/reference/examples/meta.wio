@@ -1,0 +1,6 @@
+use std::meta as meta;
+
+fn Entry() -> i32 {
+    let count = meta::TypeCount<i32, string>();
+    return count == 2usize ? 0 : 1;
+}

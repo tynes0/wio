@@ -2,7 +2,7 @@
 
 Tanı; aşama, kod, kaynak aralığı ve red sebebini belirtir. Runtime hatasını
 ilgisiz frontend uyarısını kapatarak düzeltmeyin. Kaynaktan çıkarılmış tam kod
-kataloğu [mühendislik kod envanterinde](../WIO_ERROR_CODES.md) korunur; referans
+kataloğu [İngilizce mühendislik kod envanterinde](https://github.com/tynes0/wio/blob/main/docs/WIO_ERROR_CODES.md) korunur; referans
 yenilenirken kodlar yeniden numaralanmaz.
 
 ## Aşamayı belirlemek

@@ -1,0 +1,507 @@
+{
+  "name": "statistics",
+  "baseline": "0.20.8",
+  "sourcePath": "std/statistics.wio",
+  "sourceSha256": "4922252d373330ed440f59103a12475dfb37e7e17b2765424dfd84d050f1f7e5",
+  "overview": {
+    "en": "Sum, mean, median, population variance and descriptive summaries over numeric observations.",
+    "tr": "Sayısal gözlemlerde toplam, ortalama, medyan, population variance ve özet istatistik."
+  },
+  "notes": {
+    "en": "Population variance is not an unbiased sample-variance estimator. Empty/small sample handling follows each declaration. Do not infer a confidence interval from a median alone.",
+    "tr": "Population variance yansız sample variance tahmini değildir. Boş/küçük örnek her bildirimin sözleşmesini izler. Yalnızca medyandan güven aralığı çıkarılmaz."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "a96d633c9f25a43b",
+      "module": "statistics",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "a5d827e4145d5a54",
+      "module": "statistics",
+      "kind": "realm",
+      "name": "statistics",
+      "owner": "std",
+      "qualified": "std::statistics",
+      "signature": "realm statistics",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::statistics"
+    },
+    {
+      "id": "e902caf8c4d817f6",
+      "module": "statistics",
+      "kind": "component",
+      "name": "Summary",
+      "owner": "std::statistics",
+      "qualified": "std::statistics::Summary",
+      "signature": "component Summary",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::statistics::Summary"
+    },
+    {
+      "id": "186986cd9c8043f0",
+      "module": "statistics",
+      "kind": "field",
+      "name": "count",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::count",
+      "signature": "count: usize",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.count"
+    },
+    {
+      "id": "c671ec16afe7fda9",
+      "module": "statistics",
+      "kind": "field",
+      "name": "sum",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::sum",
+      "signature": "sum: f64",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.sum"
+    },
+    {
+      "id": "3712c1d7f04d5d9e",
+      "module": "statistics",
+      "kind": "field",
+      "name": "mean",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::mean",
+      "signature": "mean: f64",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.mean"
+    },
+    {
+      "id": "2d8ba3095c6d53ea",
+      "module": "statistics",
+      "kind": "field",
+      "name": "median",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::median",
+      "signature": "median: f64",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.median"
+    },
+    {
+      "id": "522f6ff1a24d5c5d",
+      "module": "statistics",
+      "kind": "field",
+      "name": "minimum",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::minimum",
+      "signature": "minimum: f64",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.minimum"
+    },
+    {
+      "id": "26a8d0e8ce1362f4",
+      "module": "statistics",
+      "kind": "field",
+      "name": "maximum",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::maximum",
+      "signature": "maximum: f64",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maximum"
+    },
+    {
+      "id": "0f7409fa05975651",
+      "module": "statistics",
+      "kind": "field",
+      "name": "populationVariance",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::populationVariance",
+      "signature": "populationVariance: f64",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.populationVariance"
+    },
+    {
+      "id": "afb59d28c9dbbb27",
+      "module": "statistics",
+      "kind": "field",
+      "name": "populationStandardDeviation",
+      "owner": "std::statistics::Summary",
+      "qualified": "std::statistics::Summary::populationStandardDeviation",
+      "signature": "populationStandardDeviation: f64",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.populationStandardDeviation"
+    },
+    {
+      "id": "4610aa808e795e4a",
+      "module": "statistics",
+      "kind": "function",
+      "name": "Sum",
+      "owner": "std::statistics",
+      "qualified": "std::statistics::Sum",
+      "signature": "fn Sum(values: f64[]) -> f64",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Accumulate numeric values using the declared scalar type.",
+        "tr": "Bildirilen skaler türle sayısal değerleri toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sum(values: f64[]) -> f64 {\n            mut total = 0.0f64;\n            for value in values {\n                total += value;\n            }\n            return total;\n        \n}",
+      "usage": "std::statistics::Sum(values)"
+    },
+    {
+      "id": "392f70484ea2204e",
+      "module": "statistics",
+      "kind": "function",
+      "name": "Mean",
+      "owner": "std::statistics",
+      "qualified": "std::statistics::Mean",
+      "signature": "fn Mean(values: f64[]) -> f64",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the arithmetic mean with the declared empty-sample policy.",
+        "tr": "Bildirilen boş-örnek politikasıyla aritmetik ortalama hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Mean(values: f64[]) -> f64 {\n            if (values.Empty()) {\n                return 0.0f64;\n            }\n            return Sum(values) / (values.Count() fit f64);\n        \n}",
+      "usage": "std::statistics::Mean(values)"
+    },
+    {
+      "id": "98b777f032b29cea",
+      "module": "statistics",
+      "kind": "function",
+      "name": "Median",
+      "owner": "std::statistics",
+      "qualified": "std::statistics::Median",
+      "signature": "fn Median(values: f64[]) -> f64",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the middle-value statistic under the sample-size contract.",
+        "tr": "Örnek boyutu sözleşmesiyle ortanca istatistiği hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Median(values: f64[]) -> f64 {\n            if (values.Empty()) {\n                return 0.0f64;\n            }\n            let sorted = sort::Sorted(values);\n            let middle = sorted.Count() / 2usize;\n            if (sorted.Count() % 2usize == 0usize) {\n                return (sorted[middle - 1usize] + sorted[middle]) / 2.0f64;\n            }\n            return sorted[middle];\n        \n}",
+      "usage": "std::statistics::Median(values)"
+    },
+    {
+      "id": "04135108dfb1eec4",
+      "module": "statistics",
+      "kind": "function",
+      "name": "PopulationVariance",
+      "owner": "std::statistics",
+      "qualified": "std::statistics::PopulationVariance",
+      "signature": "fn PopulationVariance(values: f64[]) -> f64",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [],
+      "description": {
+        "en": "Compute population variance, not the unbiased sample estimator.",
+        "tr": "Yansız örnek tahmini değil population variance hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PopulationVariance(values: f64[]) -> f64 {\n            if (values.Empty()) {\n                return 0.0f64;\n            }\n            let average = Mean(values);\n            mut squaredDifferenceTotal = 0.0f64;\n            for value in values {\n                let difference = value - average;\n                squaredDifferenceTotal += difference * difference;\n            }\n            return squaredDifferenceTotal / (values.Count() fit f64);\n        \n}",
+      "usage": "std::statistics::PopulationVariance(values)"
+    },
+    {
+      "id": "6bdb9d2a28fb1dec",
+      "module": "statistics",
+      "kind": "function",
+      "name": "Calculate",
+      "owner": "std::statistics",
+      "qualified": "std::statistics::Calculate",
+      "signature": "fn Calculate(values: f64[]) -> Summary",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the module's declared summary of the supplied observations.",
+        "tr": "Verilen gözlemlerin modülde bildirilen özetini hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "f64[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared f64[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Summary",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Summary directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Summary döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Calculate(values: f64[]) -> Summary {\n            mut result = Summary();\n            result.count = values.Count();\n            if (values.Empty()) {\n                return result;\n            }\n\n            result.sum = Sum(values);\n            result.mean = result.sum / (values.Count() fit f64);\n            result.median = Median(values);\n            result.minimum = values.First();\n            result.maximum = values.First();\n            for value in values {\n                result.minimum = math::Min(result.minimum, value);\n                result.maximum = math::Max(result.maximum, value);\n            }\n            result.populationVariance = PopulationVariance(values);\n            result.populationStandardDeviation = math::Sqrt(result.populationVariance);\n            return result;\n        \n}",
+      "usage": "std::statistics::Calculate(values)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/statistics.wio",
+      "code": "use std::statistics as statistics;\n\nfn Entry() -> i32 {\n    let samples: f64[] = [10.0, 20.0, 30.0];\n    return statistics::Mean(samples) == 20.0 ? 0 : 1;\n}\n"
+    }
+  ]
+}

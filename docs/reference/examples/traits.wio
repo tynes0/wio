@@ -1,0 +1,5 @@
+use std::traits as traits;
+
+fn Entry() -> i32 {
+    return traits::IsIntegerType<i32>() and not traits::IsIntegerType<string>() ? 0 : 1;
+}

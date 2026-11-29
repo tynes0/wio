@@ -86,4 +86,4 @@ Successful standalone distributions need neither Wio sources nor external
 bytecode nor original producer build directories.
 
 See [VM artifacts](WIO_VM_ARTIFACTS.md) and
-[project configuration](WIO_PROJECT_SYSTEM.md) for command examples.
+[project configuration](en/projects.md) for command examples.

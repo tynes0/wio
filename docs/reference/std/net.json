@@ -1,0 +1,4566 @@
+{
+  "name": "net",
+  "baseline": "0.20.8",
+  "sourcePath": "std/net.wio",
+  "sourceSha256": "37023e38d7e04d1779f48f78bb40be3820995983a4098863b39565474387dc1d",
+  "overview": {
+    "en": "URI parsing, name resolution, TCP sockets/listeners, UDP datagrams and asynchronous network operations.",
+    "tr": "URI ayrıştırma, ad çözümleme, TCP socket/listener, UDP datagram ve asenkron ağ işlemleri."
+  },
+  "notes": {
+    "en": "Socket resources must close exactly once; short send/receive and empty/closed states require their declared contract. This module does not imply TLS, HTTP or WebSocket support. Async cancellation does not authorize killing an arbitrary foreign thread.",
+    "tr": "Socket tam bir kez kapanır; kısa send/receive ve boş/kapalı durum için somut sözleşmeye bakın. TLS, HTTP veya WebSocket desteği çıkarılamaz. Async iptal keyfi yabancı thread'i öldürme izni değildir."
+  },
+  "nativeHeaders": [
+    "std_async_net.h",
+    "std_net.h"
+  ],
+  "entries": [
+    {
+      "id": "a2fd34373b3a6f5c",
+      "module": "net",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "f31cddae95d7d255",
+      "module": "net",
+      "kind": "realm",
+      "name": "net",
+      "owner": "std",
+      "qualified": "std::net",
+      "signature": "realm net",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::net"
+    },
+    {
+      "id": "cab48252328bd7ec",
+      "module": "net",
+      "kind": "component",
+      "name": "Uri",
+      "owner": "std::net",
+      "qualified": "std::net::Uri",
+      "signature": "component Uri",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::net::Uri"
+    },
+    {
+      "id": "c9b2f349654e3a53",
+      "module": "net",
+      "kind": "field",
+      "name": "valid",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::valid",
+      "signature": "valid: bool",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.valid"
+    },
+    {
+      "id": "d3dddab88e491203",
+      "module": "net",
+      "kind": "field",
+      "name": "scheme",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::scheme",
+      "signature": "scheme: string",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.scheme"
+    },
+    {
+      "id": "1892aca7b1371b96",
+      "module": "net",
+      "kind": "field",
+      "name": "host",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::host",
+      "signature": "host: string",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.host"
+    },
+    {
+      "id": "ee60cd15fd18a949",
+      "module": "net",
+      "kind": "field",
+      "name": "port",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::port",
+      "signature": "port: u16",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.port"
+    },
+    {
+      "id": "db537098095cf61b",
+      "module": "net",
+      "kind": "field",
+      "name": "path",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::path",
+      "signature": "path: string",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.path"
+    },
+    {
+      "id": "262baf96fa87a86f",
+      "module": "net",
+      "kind": "field",
+      "name": "query",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::query",
+      "signature": "query: string",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.query"
+    },
+    {
+      "id": "8332cdf73059cfde",
+      "module": "net",
+      "kind": "field",
+      "name": "fragment",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::fragment",
+      "signature": "fragment: string",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.fragment"
+    },
+    {
+      "id": "05eceb24829eed98",
+      "module": "net",
+      "kind": "field",
+      "name": "secure",
+      "owner": "std::net::Uri",
+      "qualified": "std::net::Uri::secure",
+      "signature": "secure: bool",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.secure"
+    },
+    {
+      "id": "2ad0845bbde1e4a2",
+      "module": "net",
+      "kind": "function",
+      "name": "ParseUri",
+      "owner": "std::net",
+      "qualified": "std::net::ParseUri",
+      "signature": "fn ParseUri(value: string) -> std::Result<Uri>",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Parse URI components without implying a full HTTP client.",
+        "tr": "Tam HTTP client vaadi olmadan URI parçalarını ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Uri>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ParseUri(value: string) -> std::Result<Uri> {\n            mut result = Uri();\n            let schemeEnd = value.IndexOf(\"://\");\n            if (schemeEnd < 0isize) {\n                return std::Err<Uri>(std::MakeResultError(\n                    std::ResultDomain::runtime, 1, \"URI requires a scheme and authority.\"));\n            }\n            result.scheme = value.Take(schemeEnd fit usize).ToLower();\n            result.secure = result.scheme == \"https\" or result.scheme == \"wss\";\n            let remainder = value.Skip((schemeEnd fit usize) + 3usize);\n            let slash = remainder.IndexOf(\"/\");\n            mut authority = remainder;\n            mut tail = \"\";\n            if (slash >= 0isize) {\n                authority = remainder.Take(slash fit usize);\n                tail = remainder.Skip(slash fit usize);\n            }\n            if (authority.Empty()) {\n                return std::Err<Uri>(std::MakeResultError(\n                    std::ResultDomain::runtime, 1, \"URI host cannot be empty.\"));\n            }\n\n            if (authority.StartsWith(\"[\")) {\n                let close = authority.IndexOf(\"]\");\n                if (close < 0isize) {\n                    return std::Err<Uri>(std::MakeResultError(\n                        std::ResultDomain::runtime, 1, \"Invalid bracketed IPv6 authority.\"));\n                }\n                result.host = authority.Slice(1usize, (close fit usize) - 1usize);\n                if ((close fit usize) + 1usize < authority.Count()) {\n                    let portText = authority.Skip((close fit usize) + 2usize);\n                    let parsedPort = convert::ParseU16(portText);\n                    if (parsedPort.IsError()) { return std::Err<Uri>(parsedPort.ErrorValue()); }\n                    result.port = parsedPort.Value();\n                }\n            } else {\n                let colon = authority.LastIndexOf(\":\");\n                if (colon >= 0isize) {\n                    result.host = authority.Take(colon fit usize);\n                    let parsedPort = convert::ParseU16(authority.Skip((colon fit usize) + 1usize));\n                    if (parsedPort.IsError()) { return std::Err<Uri>(parsedPort.ErrorValue()); }\n                    result.port = parsedPort.Value();\n                } else {\n                    result.host = authority;\n                }\n            }\n            if (result.port == 0u16) {\n                result.port = result.secure ? 443u16 : 80u16;\n            }\n\n            let fragmentIndex = tail.IndexOf(\"#\");\n            if (fragmentIndex >= 0isize) {\n                result.fragment = tail.Skip((fragmentIndex fit usize) + 1usize);\n                tail = tail.Take(fragmentIndex fit usize);\n            }\n            let queryIndex = tail.IndexOf(\"?\");\n            if (queryIndex >= 0isize) {\n                result.query = tail.Skip((queryIndex fit usize) + 1usize);\n                result.path = tail.Take(queryIndex fit usize);\n            } else {\n                result.path = tail;\n            }\n            if (result.path.Empty()) { result.path = \"/\"; }\n            result.valid = true;\n            return std::Ok(result);\n        \n}",
+      "usage": "std::net::ParseUri(value)"
+    },
+    {
+      "id": "f1002ac77e90fdcb",
+      "module": "net",
+      "kind": "function",
+      "name": "ResolveNative",
+      "owner": "std::net",
+      "qualified": "std::net::ResolveNative",
+      "signature": "fn ResolveNative(host: string, port: u16, addresses: ref string[], error: ref string) -> bool",
+      "visibility": "public",
+      "line": 89,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve a host/service into the declared network addresses.",
+        "tr": "Host/service'i bildirilen ağ adreslerine çözer."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::Resolve)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::Resolve",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "addresses",
+          "type": "ref string[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ResolveNative(host: string, port: u16, addresses: ref string[], error: ref string) -> bool;",
+      "usage": "std::net::ResolveNative(host, port, addresses, error)"
+    },
+    {
+      "id": "f3d971fc1bb459de",
+      "module": "net",
+      "kind": "function",
+      "name": "ConnectNative",
+      "owner": "std::net",
+      "qualified": "std::net::ConnectNative",
+      "signature": "fn ConnectNative(host: string, port: u16, timeout: u64, handle: ref opaque?, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [],
+      "description": {
+        "en": "Connect the socket under the declared timeout/error policy.",
+        "tr": "Socket'i timeout/hata politikasıyla bağlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::TcpConnect)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::TcpConnect",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "timeout",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The timeout input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde timeout girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "handle",
+          "type": "ref opaque?",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ConnectNative(host: string, port: u16, timeout: u64, handle: ref opaque?, error: ref string) -> bool;",
+      "usage": "std::net::ConnectNative(host, port, timeout, handle, error)"
+    },
+    {
+      "id": "a62e793dacecc967",
+      "module": "net",
+      "kind": "function",
+      "name": "ListenNative",
+      "owner": "std::net",
+      "qualified": "std::net::ListenNative",
+      "signature": "fn ListenNative(address: string, port: u16, backlog: i32, handle: ref opaque?, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [],
+      "description": {
+        "en": "Create a listening socket using the requested address/backlog.",
+        "tr": "İstenen adres/backlog ile dinleyen socket oluşturur."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::TcpListen)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::TcpListen",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "address",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The address input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde address girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "backlog",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The backlog input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde backlog girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "handle",
+          "type": "ref opaque?",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ListenNative(address: string, port: u16, backlog: i32, handle: ref opaque?, error: ref string) -> bool;",
+      "usage": "std::net::ListenNative(address, port, backlog, handle, error)"
+    },
+    {
+      "id": "f44617b68e4fcd17",
+      "module": "net",
+      "kind": "function",
+      "name": "AcceptNative",
+      "owner": "std::net",
+      "qualified": "std::net::AcceptNative",
+      "signature": "fn AcceptNative(listener: opaque, handle: ref opaque?, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [],
+      "description": {
+        "en": "Accept a connection from the listener.",
+        "tr": "Listener'dan bağlantı kabul eder."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::TcpAccept)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::TcpAccept",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "listener",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The listener input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde listener girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "handle",
+          "type": "ref opaque?",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AcceptNative(listener: opaque, handle: ref opaque?, error: ref string) -> bool;",
+      "usage": "std::net::AcceptNative(listener, handle, error)"
+    },
+    {
+      "id": "af71063f3d30a64a",
+      "module": "net",
+      "kind": "function",
+      "name": "SetTimeoutNative",
+      "owner": "std::net",
+      "qualified": "std::net::SetTimeoutNative",
+      "signature": "fn SetTimeoutNative(handle: opaque, milliseconds: u64, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 97,
+      "modifiers": [],
+      "description": {
+        "en": "Configure the socket's declared timeout value/units.",
+        "tr": "Socket'in timeout değer/birimini ayarlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::SetTimeout)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::SetTimeout",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "milliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in milliseconds.",
+            "tr": "Milisaniye cinsinden süre/sayı."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SetTimeoutNative(handle: opaque, milliseconds: u64, error: ref string) -> bool;",
+      "usage": "std::net::SetTimeoutNative(handle, milliseconds, error)"
+    },
+    {
+      "id": "12db5f727e62e7b4",
+      "module": "net",
+      "kind": "function",
+      "name": "LocalPortNative",
+      "owner": "std::net",
+      "qualified": "std::net::LocalPortNative",
+      "signature": "fn LocalPortNative(handle: opaque) -> u16",
+      "visibility": "public",
+      "line": 99,
+      "modifiers": [],
+      "description": {
+        "en": "Query the socket/listener's bound local port.",
+        "tr": "Socket/listener'ın bağlı yerel portunu sorgular."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::LocalPort)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::LocalPort",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u16",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u16 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u16 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LocalPortNative(handle: opaque) -> u16;",
+      "usage": "std::net::LocalPortNative(handle)"
+    },
+    {
+      "id": "5138197d61538142",
+      "module": "net",
+      "kind": "function",
+      "name": "SendNative",
+      "owner": "std::net",
+      "qualified": "std::net::SendNative",
+      "signature": "fn SendNative(handle: opaque, bytes: string, sent: ref usize, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [],
+      "description": {
+        "en": "Send the declared data through a channel/socket or other transport.",
+        "tr": "Veriyi kanal/socket veya ilgili taşıyıcıyla gönderir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::Send)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::Send",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "sent",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SendNative(handle: opaque, bytes: string, sent: ref usize, error: ref string) -> bool;",
+      "usage": "std::net::SendNative(handle, bytes, sent, error)"
+    },
+    {
+      "id": "1e76ccdb2753141f",
+      "module": "net",
+      "kind": "function",
+      "name": "ReceiveNative",
+      "owner": "std::net",
+      "qualified": "std::net::ReceiveNative",
+      "signature": "fn ReceiveNative(handle: opaque, maximumBytes: usize, bytes: ref string, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 103,
+      "modifiers": [],
+      "description": {
+        "en": "Receive data under the declared pending/EOF/error contract.",
+        "tr": "Pending/EOF/hata sözleşmesiyle veri alır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::Receive)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::Receive",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ReceiveNative(handle: opaque, maximumBytes: usize, bytes: ref string, error: ref string) -> bool;",
+      "usage": "std::net::ReceiveNative(handle, maximumBytes, bytes, error)"
+    },
+    {
+      "id": "7b4bb2d2b971bd64",
+      "module": "net",
+      "kind": "function",
+      "name": "CloseNative",
+      "owner": "std::net",
+      "qualified": "std::net::CloseNative",
+      "signature": "fn CloseNative(handle: opaque)",
+      "visibility": "public",
+      "line": 105,
+      "modifiers": [],
+      "description": {
+        "en": "Close the owned resource according to its error/idempotence contract.",
+        "tr": "Sahip kaynağı hata/tekrarlı çağrı sözleşmesine göre kapatır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::Close)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::Close",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn CloseNative(handle: opaque);",
+      "usage": "std::net::CloseNative(handle)"
+    },
+    {
+      "id": "ac26ce6de59321f7",
+      "module": "net",
+      "kind": "function",
+      "name": "LiveSocketCount",
+      "owner": "std::net",
+      "qualified": "std::net::LiveSocketCount",
+      "signature": "fn LiveSocketCount() -> u64",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Report the runtime's live tracked socket-resource count.",
+        "tr": "Runtime'ın izlediği canlı socket-kaynak sayısını bildirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::LiveSocketCount)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::LiveSocketCount",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LiveSocketCount() -> u64;",
+      "usage": "std::net::LiveSocketCount()"
+    },
+    {
+      "id": "f084f48e26111e4b",
+      "module": "net",
+      "kind": "function",
+      "name": "UdpBindNative",
+      "owner": "std::net",
+      "qualified": "std::net::UdpBindNative",
+      "signature": "fn UdpBindNative(address: string, port: u16, handle: ref opaque?, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 107,
+      "modifiers": [],
+      "description": {
+        "en": "Udp operation. Bind a UDP socket to the requested local endpoint.",
+        "tr": "Udp işlemi. UDP socket'i yerel uç noktaya bağlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::UdpBind)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::UdpBind",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "address",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The address input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde address girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "handle",
+          "type": "ref opaque?",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UdpBindNative(address: string, port: u16, handle: ref opaque?, error: ref string) -> bool;",
+      "usage": "std::net::UdpBindNative(address, port, handle, error)"
+    },
+    {
+      "id": "9a19afc18515b3f1",
+      "module": "net",
+      "kind": "function",
+      "name": "UdpSendToNative",
+      "owner": "std::net",
+      "qualified": "std::net::UdpSendToNative",
+      "signature": "fn UdpSendToNative(handle: opaque, host: string, port: u16, bytes: string, sent: ref usize, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [],
+      "description": {
+        "en": "Udp operation. Send a UDP payload to the declared destination.",
+        "tr": "Udp işlemi. UDP payload'ı belirtilen hedefe gönderir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::UdpSendTo)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::UdpSendTo",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "sent",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UdpSendToNative(handle: opaque, host: string, port: u16, bytes: string, sent: ref usize, error: ref string) -> bool;",
+      "usage": "std::net::UdpSendToNative(handle, host, port, bytes, sent, error)"
+    },
+    {
+      "id": "26a4169cdea23bbf",
+      "module": "net",
+      "kind": "function",
+      "name": "UdpReceiveFromNative",
+      "owner": "std::net",
+      "qualified": "std::net::UdpReceiveFromNative",
+      "signature": "fn UdpReceiveFromNative(handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool",
+      "visibility": "public",
+      "line": 112,
+      "modifiers": [],
+      "description": {
+        "en": "Udp operation. Receive a datagram together with the declared sender metadata.",
+        "tr": "Udp işlemi. Datagram'ı bildirilen gönderici metadata'sıyla alır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_net::UdpReceiveFrom)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_net::UdpReceiveFrom",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "remoteAddress",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "remotePort",
+          "type": "ref u16",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UdpReceiveFromNative(handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool;",
+      "usage": "std::net::UdpReceiveFromNative(handle, maximumBytes, bytes, remoteAddress, remotePort, error)"
+    },
+    {
+      "id": "c8412817a6aa81b9",
+      "module": "net",
+      "kind": "function",
+      "name": "ResolveAsyncNative",
+      "owner": "std::net",
+      "qualified": "std::net::ResolveAsyncNative",
+      "signature": "fn ResolveAsyncNative(host: string, port: u16) -> coroutine<string>",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [],
+      "description": {
+        "en": "Asynchronous form: Resolve a host/service into the declared network addresses.",
+        "tr": "Asenkron biçim: Host/service'i bildirilen ağ adreslerine çözer."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::Resolve)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::Resolve",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "coroutine<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
+        "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
+      },
+      "implementation": "fn ResolveAsyncNative(host: string, port: u16) -> coroutine<string>;",
+      "usage": "std::net::ResolveAsyncNative(host, port)"
+    },
+    {
+      "id": "5af69a6b44aee24c",
+      "module": "net",
+      "kind": "function",
+      "name": "SendAsyncNative",
+      "owner": "std::net",
+      "qualified": "std::net::SendAsyncNative",
+      "signature": "fn SendAsyncNative(handle: opaque, bytes: string) -> coroutine<string>",
+      "visibility": "public",
+      "line": 117,
+      "modifiers": [],
+      "description": {
+        "en": "Asynchronous form: Send the declared data through a channel/socket or other transport.",
+        "tr": "Asenkron biçim: Veriyi kanal/socket veya ilgili taşıyıcıyla gönderir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::Send)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::Send",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "coroutine<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
+        "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
+      },
+      "implementation": "fn SendAsyncNative(handle: opaque, bytes: string) -> coroutine<string>;",
+      "usage": "std::net::SendAsyncNative(handle, bytes)"
+    },
+    {
+      "id": "c5a713363526cf2a",
+      "module": "net",
+      "kind": "function",
+      "name": "ReceiveAsyncNative",
+      "owner": "std::net",
+      "qualified": "std::net::ReceiveAsyncNative",
+      "signature": "fn ReceiveAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>",
+      "visibility": "public",
+      "line": 119,
+      "modifiers": [],
+      "description": {
+        "en": "Asynchronous form: Receive data under the declared pending/EOF/error contract.",
+        "tr": "Asenkron biçim: Pending/EOF/hata sözleşmesiyle veri alır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::Receive)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::Receive",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "coroutine<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
+        "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
+      },
+      "implementation": "fn ReceiveAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>;",
+      "usage": "std::net::ReceiveAsyncNative(handle, maximumBytes)"
+    },
+    {
+      "id": "05ad6451d54a9095",
+      "module": "net",
+      "kind": "function",
+      "name": "AcceptAsyncNative",
+      "owner": "std::net",
+      "qualified": "std::net::AcceptAsyncNative",
+      "signature": "fn AcceptAsyncNative(handle: opaque) -> coroutine<string>",
+      "visibility": "public",
+      "line": 121,
+      "modifiers": [],
+      "description": {
+        "en": "Asynchronous form: Accept a connection from the listener.",
+        "tr": "Asenkron biçim: Listener'dan bağlantı kabul eder."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::Accept)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::Accept",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "coroutine<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
+        "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
+      },
+      "implementation": "fn AcceptAsyncNative(handle: opaque) -> coroutine<string>;",
+      "usage": "std::net::AcceptAsyncNative(handle)"
+    },
+    {
+      "id": "05d3910f60386580",
+      "module": "net",
+      "kind": "function",
+      "name": "UdpSendToAsyncNative",
+      "owner": "std::net",
+      "qualified": "std::net::UdpSendToAsyncNative",
+      "signature": "fn UdpSendToAsyncNative(handle: opaque, host: string, port: u16, bytes: string) -> coroutine<string>",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [],
+      "description": {
+        "en": "Asynchronous form: Udp operation. Send a UDP payload to the declared destination.",
+        "tr": "Asenkron biçim: Udp işlemi. UDP payload'ı belirtilen hedefe gönderir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::UdpSendTo)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::UdpSendTo",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "coroutine<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
+        "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
+      },
+      "implementation": "fn UdpSendToAsyncNative(handle: opaque, host: string, port: u16, bytes: string) -> coroutine<string>;",
+      "usage": "std::net::UdpSendToAsyncNative(handle, host, port, bytes)"
+    },
+    {
+      "id": "e5f70ec7bfb9e617",
+      "module": "net",
+      "kind": "function",
+      "name": "UdpReceiveFromAsyncNative",
+      "owner": "std::net",
+      "qualified": "std::net::UdpReceiveFromAsyncNative",
+      "signature": "fn UdpReceiveFromAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>",
+      "visibility": "public",
+      "line": 125,
+      "modifiers": [],
+      "description": {
+        "en": "Asynchronous form: Udp operation. Receive a datagram together with the declared sender metadata.",
+        "tr": "Asenkron biçim: Udp işlemi. Datagram'ı bildirilen gönderici metadata'sıyla alır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::UdpReceiveFrom)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::UdpReceiveFrom",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "coroutine<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
+        "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
+      },
+      "implementation": "fn UdpReceiveFromAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>;",
+      "usage": "std::net::UdpReceiveFromAsyncNative(handle, maximumBytes)"
+    },
+    {
+      "id": "3ae7adc95a0fa96f",
+      "module": "net",
+      "kind": "function",
+      "name": "DecodeAsyncAddresses",
+      "owner": "std::net",
+      "qualified": "std::net::DecodeAsyncAddresses",
+      "signature": "fn DecodeAsyncAddresses(payload: string, succeeded: ref bool, addresses: ref string[], error: ref string)",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::DecodeAddresses)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::DecodeAddresses",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "succeeded",
+          "type": "ref bool",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "addresses",
+          "type": "ref string[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn DecodeAsyncAddresses(payload: string, succeeded: ref bool, addresses: ref string[], error: ref string);",
+      "usage": "std::net::DecodeAsyncAddresses(payload, succeeded, addresses, error)"
+    },
+    {
+      "id": "018f8719359d5b4f",
+      "module": "net",
+      "kind": "function",
+      "name": "DecodeAsyncSend",
+      "owner": "std::net",
+      "qualified": "std::net::DecodeAsyncSend",
+      "signature": "fn DecodeAsyncSend(payload: string, succeeded: ref bool, count: ref usize, error: ref string)",
+      "visibility": "public",
+      "line": 130,
+      "modifiers": [],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::DecodeSend)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::DecodeSend",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "succeeded",
+          "type": "ref bool",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "count",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn DecodeAsyncSend(payload: string, succeeded: ref bool, count: ref usize, error: ref string);",
+      "usage": "std::net::DecodeAsyncSend(payload, succeeded, count, error)"
+    },
+    {
+      "id": "9be555bf4d98c3a8",
+      "module": "net",
+      "kind": "function",
+      "name": "DecodeAsyncReceive",
+      "owner": "std::net",
+      "qualified": "std::net::DecodeAsyncReceive",
+      "signature": "fn DecodeAsyncReceive(payload: string, succeeded: ref bool, bytes: ref string, error: ref string)",
+      "visibility": "public",
+      "line": 133,
+      "modifiers": [],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::DecodeReceive)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::DecodeReceive",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "succeeded",
+          "type": "ref bool",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn DecodeAsyncReceive(payload: string, succeeded: ref bool, bytes: ref string, error: ref string);",
+      "usage": "std::net::DecodeAsyncReceive(payload, succeeded, bytes, error)"
+    },
+    {
+      "id": "353e70bd60b75135",
+      "module": "net",
+      "kind": "function",
+      "name": "DecodeAsyncAccept",
+      "owner": "std::net",
+      "qualified": "std::net::DecodeAsyncAccept",
+      "signature": "fn DecodeAsyncAccept(payload: string, succeeded: ref bool, error: ref string)",
+      "visibility": "public",
+      "line": 136,
+      "modifiers": [],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::DecodeAccept)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::DecodeAccept",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "succeeded",
+          "type": "ref bool",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn DecodeAsyncAccept(payload: string, succeeded: ref bool, error: ref string);",
+      "usage": "std::net::DecodeAsyncAccept(payload, succeeded, error)"
+    },
+    {
+      "id": "fa9466305063e83e",
+      "module": "net",
+      "kind": "function",
+      "name": "DecodeAsyncDatagram",
+      "owner": "std::net",
+      "qualified": "std::net::DecodeAsyncDatagram",
+      "signature": "fn DecodeAsyncDatagram(payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string)",
+      "visibility": "public",
+      "line": 139,
+      "modifiers": [],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_async_net::DecodeDatagram)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_async_net::DecodeDatagram",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The payload input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde payload girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "succeeded",
+          "type": "ref bool",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "remoteAddress",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "remotePort",
+          "type": "ref u16",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn DecodeAsyncDatagram(payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string);",
+      "usage": "std::net::DecodeAsyncDatagram(payload, succeeded, bytes, remoteAddress, remotePort, error)"
+    },
+    {
+      "id": "fa1115ca1a57ad20",
+      "module": "net",
+      "kind": "function",
+      "name": "NetError",
+      "owner": "std::net",
+      "qualified": "std::net::NetError",
+      "signature": "fn NetError(message: string) -> std::ResultError",
+      "visibility": "public",
+      "line": 143,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the network error with native/status context.",
+        "tr": "Native/status bağlamlı ağ hatası oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns std::ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan std::ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NetError(message: string) -> std::ResultError {\n            return std::MakeResultError(std::ResultDomain::runtime, 1, message);\n        \n}",
+      "usage": "std::net::NetError(message)"
+    },
+    {
+      "id": "a959ad7cbfb49580",
+      "module": "net",
+      "kind": "function",
+      "name": "AwaitCancellableAddresses",
+      "owner": "std::net",
+      "qualified": "std::net::AwaitCancellableAddresses",
+      "signature": "async fn AwaitCancellableAddresses(task: futures::Task<std::Result<string[]> >, token: futures::CancellationToken) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 147,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "task",
+          "type": "futures::Task<std::Result<string[]> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The task input, with the exact declared futures::Task<std::Result<string[]> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::Task<std::Result<string[]> > türünde task girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<string[]>>; await observes the eventual std::Result<string[]>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<string[]>> üretir; await geçici varsayılanı değil tamamlanan std::Result<string[]> değerini gözler."
+      },
+      "implementation": "async fn AwaitCancellableAddresses(task: futures::Task<std::Result<string[]> >, token: futures::CancellationToken) -> std::Result<string[]> {\n            let outcome = await futures::TryWithCancellation<std::Result<string[]> >(task, token);\n            if (outcome.IsNone()) {\n                return std::Err<string[]>(NetError(\"network operation cancelled\"));\n            }\n            return outcome.Value();\n        \n}",
+      "usage": "std::net::AwaitCancellableAddresses(task, token)"
+    },
+    {
+      "id": "f04270328d5513f8",
+      "module": "net",
+      "kind": "function",
+      "name": "AwaitCancellableSize",
+      "owner": "std::net",
+      "qualified": "std::net::AwaitCancellableSize",
+      "signature": "async fn AwaitCancellableSize(task: futures::Task<std::Result<usize> >, token: futures::CancellationToken) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 156,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "task",
+          "type": "futures::Task<std::Result<usize> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The task input, with the exact declared futures::Task<std::Result<usize> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::Task<std::Result<usize> > türünde task girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<usize>>; await observes the eventual std::Result<usize>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan std::Result<usize> değerini gözler."
+      },
+      "implementation": "async fn AwaitCancellableSize(task: futures::Task<std::Result<usize> >, token: futures::CancellationToken) -> std::Result<usize> {\n            let outcome = await futures::TryWithCancellation<std::Result<usize> >(task, token);\n            if (outcome.IsNone()) { return std::Err<usize>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "usage": "std::net::AwaitCancellableSize(task, token)"
+    },
+    {
+      "id": "eede19cdfb80d623",
+      "module": "net",
+      "kind": "function",
+      "name": "AwaitCancellableString",
+      "owner": "std::net",
+      "qualified": "std::net::AwaitCancellableString",
+      "signature": "async fn AwaitCancellableString(task: futures::Task<std::Result<string> >, token: futures::CancellationToken) -> std::Result<string>",
+      "visibility": "public",
+      "line": 163,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "task",
+          "type": "futures::Task<std::Result<string> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The task input, with the exact declared futures::Task<std::Result<string> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::Task<std::Result<string> > türünde task girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<string>>; await observes the eventual std::Result<string>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan std::Result<string> değerini gözler."
+      },
+      "implementation": "async fn AwaitCancellableString(task: futures::Task<std::Result<string> >, token: futures::CancellationToken) -> std::Result<string> {\n            let outcome = await futures::TryWithCancellation<std::Result<string> >(task, token);\n            if (outcome.IsNone()) { return std::Err<string>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "usage": "std::net::AwaitCancellableString(task, token)"
+    },
+    {
+      "id": "1ea5b01ffcf6bb76",
+      "module": "net",
+      "kind": "function",
+      "name": "Resolve",
+      "owner": "std::net",
+      "qualified": "std::net::Resolve",
+      "signature": "fn Resolve(host: string, port: u16) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 170,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve a host/service into the declared network addresses.",
+        "tr": "Host/service'i bildirilen ağ adreslerine çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Resolve(host: string, port: u16) -> std::Result<string[]> {\n            mut addresses: string[] = [];\n            mut error = \"\";\n            if (ResolveNative(host, port, ref addresses, ref error)) { return std::Ok(addresses); }\n            return std::Err<string[]>(NetError(error));\n        \n}",
+      "usage": "std::net::Resolve(host, port)"
+    },
+    {
+      "id": "57ac2e3be5bd434e",
+      "module": "net",
+      "kind": "function",
+      "name": "ResolveAsync",
+      "owner": "std::net",
+      "qualified": "std::net::ResolveAsync",
+      "signature": "async fn ResolveAsync(host: string, port: u16) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 177,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Resolve a host/service into the declared network addresses.",
+        "tr": "Asenkron biçim: Host/service'i bildirilen ağ adreslerine çözer."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<string[]>>; await observes the eventual std::Result<string[]>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<string[]>> üretir; await geçici varsayılanı değil tamamlanan std::Result<string[]> değerini gözler."
+      },
+      "implementation": "async fn ResolveAsync(host: string, port: u16) -> std::Result<string[]> {\n            let payload = await ResolveAsyncNative(host, port);\n            mut succeeded = false; mut addresses: string[] = []; mut error = \"\";\n            DecodeAsyncAddresses(payload, ref succeeded, ref addresses, ref error);\n            if (succeeded) { return std::Ok<string[]>(addresses); }\n            return std::Err<string[]>(NetError(error));\n        \n}",
+      "usage": "std::net::ResolveAsync(host, port)"
+    },
+    {
+      "id": "781c9471ad95102e",
+      "module": "net",
+      "kind": "function",
+      "name": "ResolveAsync",
+      "owner": "std::net",
+      "qualified": "std::net::ResolveAsync",
+      "signature": "async fn ResolveAsync(host: string, port: u16, token: futures::CancellationToken) -> std::Result<string[]>",
+      "visibility": "public",
+      "line": 185,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Resolve a host/service into the declared network addresses.",
+        "tr": "Asenkron biçim: Host/service'i bildirilen ağ adreslerine çözer."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string[]>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<string[]>>; await observes the eventual std::Result<string[]>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<string[]>> üretir; await geçici varsayılanı değil tamamlanan std::Result<string[]> değerini gözler."
+      },
+      "implementation": "async fn ResolveAsync(host: string, port: u16, token: futures::CancellationToken) -> std::Result<string[]> {\n            return await AwaitCancellableAddresses(\n                ResolveAsync(host, port), token);\n        \n}",
+      "usage": "std::net::ResolveAsync(host, port, token)"
+    },
+    {
+      "id": "ebbb9cc3243885e1",
+      "module": "net",
+      "kind": "object",
+      "name": "Socket",
+      "owner": "std::net",
+      "qualified": "std::net::Socket",
+      "signature": "object Socket",
+      "visibility": "public",
+      "line": 191,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::net::Socket"
+    },
+    {
+      "id": "ef927694a328d5bd",
+      "module": "net",
+      "kind": "field",
+      "name": "handle",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::handle",
+      "signature": "handle: opaque",
+      "visibility": "private",
+      "line": 192,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.handle"
+    },
+    {
+      "id": "f641f4e0d440c420",
+      "module": "net",
+      "kind": "field",
+      "name": "closed",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::closed",
+      "signature": "closed: bool",
+      "visibility": "private",
+      "line": 193,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.closed"
+    },
+    {
+      "id": "2a6719d661102d34",
+      "module": "net",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::OnConstruct",
+      "signature": "fn OnConstruct(handle: opaque)",
+      "visibility": "public",
+      "line": 194,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(handle: opaque) {\n self.handle = handle; self.closed = false; \n}",
+      "usage": "std::net::Socket(handle)"
+    },
+    {
+      "id": "254bb2208b4eda37",
+      "module": "net",
+      "kind": "destructor",
+      "name": "OnDestruct",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::OnDestruct",
+      "signature": "fn OnDestruct()",
+      "visibility": "public",
+      "line": 195,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Release the enclosing type's lifecycle-owned state when destruction runs.",
+        "tr": "Yok etme çalışırken türün sahip olduğu yaşam döngüsü durumunu bırakır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "usage": "// Runs through lifecycle cleanup; do not manually double-release."
+    },
+    {
+      "id": "9b3b277a34710d53",
+      "module": "net",
+      "kind": "method",
+      "name": "Close",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::Close",
+      "signature": "fn Close()",
+      "visibility": "public",
+      "line": 196,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Close the owned resource according to its error/idempotence contract.",
+        "tr": "Sahip kaynağı hata/tekrarlı çağrı sözleşmesine göre kapatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Close() {\n if (not self.closed) { CloseNative(self.handle); self.closed = true; } \n}",
+      "usage": "receiver.Close()"
+    },
+    {
+      "id": "12d2781c4b8619ef",
+      "module": "net",
+      "kind": "method",
+      "name": "IsClosed",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::IsClosed",
+      "signature": "fn IsClosed() -> bool",
+      "visibility": "public",
+      "line": 197,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the resource/channel is closed.",
+        "tr": "Kaynak/kanalın kapalı olduğunu denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsClosed() -> bool {\n return self.closed; \n}",
+      "usage": "receiver.IsClosed()"
+    },
+    {
+      "id": "c077393cde21d77c",
+      "module": "net",
+      "kind": "method",
+      "name": "SetTimeout",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::SetTimeout",
+      "signature": "fn SetTimeout(milliseconds: u64) -> std::UnitResult",
+      "visibility": "public",
+      "line": 198,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Configure the socket's declared timeout value/units.",
+        "tr": "Socket'in timeout değer/birimini ayarlar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "milliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in milliseconds.",
+            "tr": "Milisaniye cinsinden süre/sayı."
+          }
+        }
+      ],
+      "returnType": "std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn SetTimeout(milliseconds: u64) -> std::UnitResult {\n                mut error = \"\";\n                if (SetTimeoutNative(self.handle, milliseconds, ref error)) { return std::OkUnit(); }\n                return std::ErrUnit(NetError(error));\n            \n}",
+      "usage": "receiver.SetTimeout(milliseconds)"
+    },
+    {
+      "id": "ecb6a4bbf0a9c9e8",
+      "module": "net",
+      "kind": "method",
+      "name": "Send",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::Send",
+      "signature": "fn Send(bytes: string) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 203,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Send the declared data through a channel/socket or other transport.",
+        "tr": "Veriyi kanal/socket veya ilgili taşıyıcıyla gönderir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Send(bytes: string) -> std::Result<usize> {\n                mut sent: usize = 0usize;\n                mut error = \"\";\n                if (SendNative(self.handle, bytes, ref sent, ref error)) { return std::Ok(sent); }\n                return std::Err<usize>(NetError(error));\n            \n}",
+      "usage": "receiver.Send(bytes)"
+    },
+    {
+      "id": "96b54b55c274988f",
+      "module": "net",
+      "kind": "method",
+      "name": "Receive",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::Receive",
+      "signature": "fn Receive(maximumBytes: usize) -> std::Result<string>",
+      "visibility": "public",
+      "line": 209,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Receive data under the declared pending/EOF/error contract.",
+        "tr": "Pending/EOF/hata sözleşmesiyle veri alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Receive(maximumBytes: usize) -> std::Result<string> {\n                mut bytes = \"\";\n                mut error = \"\";\n                if (ReceiveNative(self.handle, maximumBytes, ref bytes, ref error)) { return std::Ok(bytes); }\n                return std::Err<string>(NetError(error));\n            \n}",
+      "usage": "receiver.Receive(maximumBytes)"
+    },
+    {
+      "id": "140f7f6614c2380e",
+      "module": "net",
+      "kind": "method",
+      "name": "SendAsync",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::SendAsync",
+      "signature": "async fn SendAsync(bytes: string) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 215,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Send the declared data through a channel/socket or other transport.",
+        "tr": "Asenkron biçim: Veriyi kanal/socket veya ilgili taşıyıcıyla gönderir."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<usize>>; await observes the eventual std::Result<usize>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan std::Result<usize> değerini gözler."
+      },
+      "implementation": "async fn SendAsync(bytes: string) -> std::Result<usize> {\n                if (self.closed) { return std::Err<usize>(NetError(\"socket is closed\")); }\n                let payload = await SendAsyncNative(self.handle, bytes);\n                mut succeeded = false; mut sent = 0usize; mut error = \"\";\n                DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);\n                if (succeeded) { return std::Ok<usize>(sent); }\n                return std::Err<usize>(NetError(error));\n            \n}",
+      "usage": "receiver.SendAsync(bytes)"
+    },
+    {
+      "id": "49ddf2ec6105b02d",
+      "module": "net",
+      "kind": "method",
+      "name": "ReceiveAsync",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::ReceiveAsync",
+      "signature": "async fn ReceiveAsync(maximumBytes: usize) -> std::Result<string>",
+      "visibility": "public",
+      "line": 223,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Receive data under the declared pending/EOF/error contract.",
+        "tr": "Asenkron biçim: Pending/EOF/hata sözleşmesiyle veri alır."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<string>>; await observes the eventual std::Result<string>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan std::Result<string> değerini gözler."
+      },
+      "implementation": "async fn ReceiveAsync(maximumBytes: usize) -> std::Result<string> {\n                if (self.closed) { return std::Err<string>(NetError(\"socket is closed\")); }\n                let payload = await ReceiveAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false; mut bytes = \"\"; mut error = \"\";\n                DecodeAsyncReceive(payload, ref succeeded, ref bytes, ref error);\n                if (succeeded) { return std::Ok<string>(bytes); }\n                return std::Err<string>(NetError(error));\n            \n}",
+      "usage": "receiver.ReceiveAsync(maximumBytes)"
+    },
+    {
+      "id": "c9decc8b53262590",
+      "module": "net",
+      "kind": "method",
+      "name": "SendAsync",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::SendAsync",
+      "signature": "async fn SendAsync(bytes: string, token: futures::CancellationToken) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 231,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Send the declared data through a channel/socket or other transport.",
+        "tr": "Asenkron biçim: Veriyi kanal/socket veya ilgili taşıyıcıyla gönderir."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<usize>>; await observes the eventual std::Result<usize>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan std::Result<usize> değerini gözler."
+      },
+      "implementation": "async fn SendAsync(bytes: string, token: futures::CancellationToken) -> std::Result<usize> {\n                return await AwaitCancellableSize(\n                    self.SendAsync(bytes), token);\n            \n}",
+      "usage": "receiver.SendAsync(bytes, token)"
+    },
+    {
+      "id": "523904e9fe76470e",
+      "module": "net",
+      "kind": "method",
+      "name": "ReceiveAsync",
+      "owner": "std::net::Socket",
+      "qualified": "std::net::Socket::ReceiveAsync",
+      "signature": "async fn ReceiveAsync(maximumBytes: usize, token: futures::CancellationToken) -> std::Result<string>",
+      "visibility": "public",
+      "line": 236,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Receive data under the declared pending/EOF/error contract.",
+        "tr": "Asenkron biçim: Pending/EOF/hata sözleşmesiyle veri alır."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<string>>; await observes the eventual std::Result<string>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan std::Result<string> değerini gözler."
+      },
+      "implementation": "async fn ReceiveAsync(maximumBytes: usize, token: futures::CancellationToken) -> std::Result<string> {\n                return await AwaitCancellableString(\n                    self.ReceiveAsync(maximumBytes), token);\n            \n}",
+      "usage": "receiver.ReceiveAsync(maximumBytes, token)"
+    },
+    {
+      "id": "da27b339a2e44d26",
+      "module": "net",
+      "kind": "function",
+      "name": "Connect",
+      "owner": "std::net",
+      "qualified": "std::net::Connect",
+      "signature": "fn Connect(host: string, port: u16, timeoutMilliseconds: u64) -> std::Result<Socket>",
+      "visibility": "public",
+      "line": 243,
+      "modifiers": [],
+      "description": {
+        "en": "Connect the socket under the declared timeout/error policy.",
+        "tr": "Socket'i timeout/hata politikasıyla bağlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "timeoutMilliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in milliseconds.",
+            "tr": "Milisaniye cinsinden süre/sayı."
+          }
+        }
+      ],
+      "returnType": "std::Result<Socket>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Connect(host: string, port: u16, timeoutMilliseconds: u64) -> std::Result<Socket> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (ConnectNative(host, port, timeoutMilliseconds, ref handle, ref error)) {\n                if (handle != null) { return std::Ok(Socket(handle)); }\n            }\n            return std::Err<Socket>(NetError(error));\n        \n}",
+      "usage": "std::net::Connect(host, port, timeoutMilliseconds)"
+    },
+    {
+      "id": "41b7c19ce9302619",
+      "module": "net",
+      "kind": "function",
+      "name": "ConnectAsync",
+      "owner": "std::net",
+      "qualified": "std::net::ConnectAsync",
+      "signature": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64) -> std::Result<Socket>",
+      "visibility": "public",
+      "line": 252,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Connect the socket under the declared timeout/error policy.",
+        "tr": "Asenkron biçim: Socket'i timeout/hata politikasıyla bağlar."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "timeoutMilliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in milliseconds.",
+            "tr": "Milisaniye cinsinden süre/sayı."
+          }
+        }
+      ],
+      "returnType": "std::Result<Socket>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Socket>>; await observes the eventual std::Result<Socket>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Socket> değerini gözler."
+      },
+      "implementation": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64) -> std::Result<Socket> {\n            let action: fn() -> std::Result<Socket> = () => Connect(host, port, timeoutMilliseconds);\n            return await futures::RunBlocking<std::Result<Socket> >(action);\n        \n}",
+      "usage": "std::net::ConnectAsync(host, port, timeoutMilliseconds)"
+    },
+    {
+      "id": "99ded7067f7cb8a3",
+      "module": "net",
+      "kind": "function",
+      "name": "AwaitCancellableSocket",
+      "owner": "std::net",
+      "qualified": "std::net::AwaitCancellableSocket",
+      "signature": "async fn AwaitCancellableSocket(task: futures::Task<std::Result<Socket> >, token: futures::CancellationToken) -> std::Result<Socket>",
+      "visibility": "public",
+      "line": 257,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "task",
+          "type": "futures::Task<std::Result<Socket> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The task input, with the exact declared futures::Task<std::Result<Socket> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::Task<std::Result<Socket> > türünde task girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Socket>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Socket>>; await observes the eventual std::Result<Socket>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Socket> değerini gözler."
+      },
+      "implementation": "async fn AwaitCancellableSocket(task: futures::Task<std::Result<Socket> >, token: futures::CancellationToken) -> std::Result<Socket> {\n            let outcome = await futures::TryWithCancellation<std::Result<Socket> >(task, token);\n            if (outcome.IsNone()) { return std::Err<Socket>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "usage": "std::net::AwaitCancellableSocket(task, token)"
+    },
+    {
+      "id": "5ac037926a01b9d4",
+      "module": "net",
+      "kind": "function",
+      "name": "ConnectAsync",
+      "owner": "std::net",
+      "qualified": "std::net::ConnectAsync",
+      "signature": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64, token: futures::CancellationToken) -> std::Result<Socket>",
+      "visibility": "public",
+      "line": 264,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Connect the socket under the declared timeout/error policy.",
+        "tr": "Asenkron biçim: Socket'i timeout/hata politikasıyla bağlar."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "timeoutMilliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in milliseconds.",
+            "tr": "Milisaniye cinsinden süre/sayı."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Socket>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Socket>>; await observes the eventual std::Result<Socket>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Socket> değerini gözler."
+      },
+      "implementation": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64, token: futures::CancellationToken) -> std::Result<Socket> {\n            return await AwaitCancellableSocket(\n                ConnectAsync(host, port, timeoutMilliseconds), token);\n        \n}",
+      "usage": "std::net::ConnectAsync(host, port, timeoutMilliseconds, token)"
+    },
+    {
+      "id": "21deb2eebf3aa5a5",
+      "module": "net",
+      "kind": "object",
+      "name": "Listener",
+      "owner": "std::net",
+      "qualified": "std::net::Listener",
+      "signature": "object Listener",
+      "visibility": "public",
+      "line": 270,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::net::Listener"
+    },
+    {
+      "id": "cad493ccaa58d93e",
+      "module": "net",
+      "kind": "field",
+      "name": "handle",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::handle",
+      "signature": "handle: opaque",
+      "visibility": "private",
+      "line": 271,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.handle"
+    },
+    {
+      "id": "08905df0848eebc0",
+      "module": "net",
+      "kind": "field",
+      "name": "closed",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::closed",
+      "signature": "closed: bool",
+      "visibility": "private",
+      "line": 272,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.closed"
+    },
+    {
+      "id": "5522309bc381af4c",
+      "module": "net",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::OnConstruct",
+      "signature": "fn OnConstruct(handle: opaque)",
+      "visibility": "public",
+      "line": 273,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(handle: opaque) {\n self.handle = handle; self.closed = false; \n}",
+      "usage": "std::net::Listener(handle)"
+    },
+    {
+      "id": "0e3a6dd3ddf404fe",
+      "module": "net",
+      "kind": "destructor",
+      "name": "OnDestruct",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::OnDestruct",
+      "signature": "fn OnDestruct()",
+      "visibility": "public",
+      "line": 274,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Release the enclosing type's lifecycle-owned state when destruction runs.",
+        "tr": "Yok etme çalışırken türün sahip olduğu yaşam döngüsü durumunu bırakır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "usage": "// Runs through lifecycle cleanup; do not manually double-release."
+    },
+    {
+      "id": "fbc2875c96bd20b0",
+      "module": "net",
+      "kind": "method",
+      "name": "Close",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::Close",
+      "signature": "fn Close()",
+      "visibility": "public",
+      "line": 275,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Close the owned resource according to its error/idempotence contract.",
+        "tr": "Sahip kaynağı hata/tekrarlı çağrı sözleşmesine göre kapatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Close() {\n if (not self.closed) { CloseNative(self.handle); self.closed = true; } \n}",
+      "usage": "receiver.Close()"
+    },
+    {
+      "id": "0183c5d2f7191cb6",
+      "module": "net",
+      "kind": "method",
+      "name": "LocalPort",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::LocalPort",
+      "signature": "fn LocalPort() -> u16",
+      "visibility": "public",
+      "line": 276,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Query the socket/listener's bound local port.",
+        "tr": "Socket/listener'ın bağlı yerel portunu sorgular."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u16",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u16 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u16 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LocalPort() -> u16 {\n                if (self.closed) { return 0u16; }\n                return LocalPortNative(self.handle);\n            \n}",
+      "usage": "receiver.LocalPort()"
+    },
+    {
+      "id": "2bedd672f6a7e09e",
+      "module": "net",
+      "kind": "method",
+      "name": "Accept",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::Accept",
+      "signature": "fn Accept() -> std::Result<Socket>",
+      "visibility": "public",
+      "line": 280,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Accept a connection from the listener.",
+        "tr": "Listener'dan bağlantı kabul eder."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<Socket>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Accept() -> std::Result<Socket> {\n                if (self.closed) { return std::Err<Socket>(NetError(\"listener is closed\")); }\n                mut accepted: opaque? = null;\n                mut error = \"\";\n                if (AcceptNative(self.handle, ref accepted, ref error)) {\n                    if (accepted != null) { return std::Ok(Socket(accepted)); }\n                }\n                return std::Err<Socket>(NetError(error));\n            \n}",
+      "usage": "receiver.Accept()"
+    },
+    {
+      "id": "4c8e5d54bdcc8bfb",
+      "module": "net",
+      "kind": "method",
+      "name": "AcceptAsync",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::AcceptAsync",
+      "signature": "async fn AcceptAsync() -> std::Result<Socket>",
+      "visibility": "public",
+      "line": 289,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Accept a connection from the listener.",
+        "tr": "Asenkron biçim: Listener'dan bağlantı kabul eder."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "std::Result<Socket>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Socket>>; await observes the eventual std::Result<Socket>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Socket> değerini gözler."
+      },
+      "implementation": "async fn AcceptAsync() -> std::Result<Socket> {\n                if (self.closed) { return std::Err<Socket>(NetError(\"listener is closed\")); }\n                let payload = await AcceptAsyncNative(self.handle);\n                mut succeeded = false;\n                mut error = \"\";\n                DecodeAsyncAccept(payload, ref succeeded, ref error);\n                if (self.closed) {\n                    return std::Err<Socket>(NetError(\"listener is closed\"));\n                }\n                if (succeeded) {\n                    return self.Accept();\n                }\n                return std::Err<Socket>(NetError(error));\n            \n}",
+      "usage": "receiver.AcceptAsync()"
+    },
+    {
+      "id": "d03b23a44caec52a",
+      "module": "net",
+      "kind": "method",
+      "name": "AcceptAsync",
+      "owner": "std::net::Listener",
+      "qualified": "std::net::Listener::AcceptAsync",
+      "signature": "async fn AcceptAsync(token: futures::CancellationToken) -> std::Result<Socket>",
+      "visibility": "public",
+      "line": 303,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Accept a connection from the listener.",
+        "tr": "Asenkron biçim: Listener'dan bağlantı kabul eder."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Socket>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Socket>>; await observes the eventual std::Result<Socket>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Socket> değerini gözler."
+      },
+      "implementation": "async fn AcceptAsync(token: futures::CancellationToken) -> std::Result<Socket> {\n                return await AwaitCancellableSocket(\n                    self.AcceptAsync(), token);\n            \n}",
+      "usage": "receiver.AcceptAsync(token)"
+    },
+    {
+      "id": "8d4468bd0691f1b8",
+      "module": "net",
+      "kind": "function",
+      "name": "Listen",
+      "owner": "std::net",
+      "qualified": "std::net::Listen",
+      "signature": "fn Listen(address: string, port: u16, backlog: i32) -> std::Result<Listener>",
+      "visibility": "public",
+      "line": 309,
+      "modifiers": [],
+      "description": {
+        "en": "Create a listening socket using the requested address/backlog.",
+        "tr": "İstenen adres/backlog ile dinleyen socket oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "address",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The address input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde address girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "backlog",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The backlog input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde backlog girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Listener>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Listen(address: string, port: u16, backlog: i32) -> std::Result<Listener> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (ListenNative(address, port, backlog, ref handle, ref error)) {\n                if (handle != null) { return std::Ok(Listener(handle)); }\n            }\n            return std::Err<Listener>(NetError(error));\n        \n}",
+      "usage": "std::net::Listen(address, port, backlog)"
+    },
+    {
+      "id": "f3f93023ad97047c",
+      "module": "net",
+      "kind": "component",
+      "name": "Datagram",
+      "owner": "std::net",
+      "qualified": "std::net::Datagram",
+      "signature": "component Datagram",
+      "visibility": "public",
+      "line": 318,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::net::Datagram"
+    },
+    {
+      "id": "8adaf78761b55194",
+      "module": "net",
+      "kind": "field",
+      "name": "bytes",
+      "owner": "std::net::Datagram",
+      "qualified": "std::net::Datagram::bytes",
+      "signature": "bytes: string",
+      "visibility": "public",
+      "line": 319,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.bytes"
+    },
+    {
+      "id": "043484065712a1d9",
+      "module": "net",
+      "kind": "field",
+      "name": "remoteAddress",
+      "owner": "std::net::Datagram",
+      "qualified": "std::net::Datagram::remoteAddress",
+      "signature": "remoteAddress: string",
+      "visibility": "public",
+      "line": 320,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.remoteAddress"
+    },
+    {
+      "id": "f726c16213a8b328",
+      "module": "net",
+      "kind": "field",
+      "name": "remotePort",
+      "owner": "std::net::Datagram",
+      "qualified": "std::net::Datagram::remotePort",
+      "signature": "remotePort: u16",
+      "visibility": "public",
+      "line": 321,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.remotePort"
+    },
+    {
+      "id": "bd07293058c9bd21",
+      "module": "net",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::net::Datagram",
+      "qualified": "std::net::Datagram::OnConstruct",
+      "signature": "OnConstruct(bytes: string, remoteAddress: string, remotePort: u16)",
+      "visibility": "public",
+      "line": 323,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "remoteAddress",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The remoteAddress input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde remoteAddress girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "remotePort",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The remotePort input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde remotePort girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(bytes: string, remoteAddress: string, remotePort: u16) {\n                self.bytes = bytes;\n                self.remoteAddress = remoteAddress;\n                self.remotePort = remotePort;\n            \n}",
+      "usage": "std::net::Datagram(bytes, remoteAddress, remotePort)"
+    },
+    {
+      "id": "94960857e3ecd44d",
+      "module": "net",
+      "kind": "function",
+      "name": "AwaitCancellableDatagram",
+      "owner": "std::net",
+      "qualified": "std::net::AwaitCancellableDatagram",
+      "signature": "async fn AwaitCancellableDatagram(task: futures::Task<std::Result<Datagram> >, token: futures::CancellationToken) -> std::Result<Datagram>",
+      "visibility": "public",
+      "line": 330,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
+        "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "task",
+          "type": "futures::Task<std::Result<Datagram> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The task input, with the exact declared futures::Task<std::Result<Datagram> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::Task<std::Result<Datagram> > türünde task girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Datagram>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Datagram>>; await observes the eventual std::Result<Datagram>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Datagram>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Datagram> değerini gözler."
+      },
+      "implementation": "async fn AwaitCancellableDatagram(task: futures::Task<std::Result<Datagram> >, token: futures::CancellationToken) -> std::Result<Datagram> {\n            let outcome = await futures::TryWithCancellation<std::Result<Datagram> >(task, token);\n            if (outcome.IsNone()) { return std::Err<Datagram>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "usage": "std::net::AwaitCancellableDatagram(task, token)"
+    },
+    {
+      "id": "30cd34a0be521066",
+      "module": "net",
+      "kind": "object",
+      "name": "UdpSocket",
+      "owner": "std::net",
+      "qualified": "std::net::UdpSocket",
+      "signature": "object UdpSocket",
+      "visibility": "public",
+      "line": 337,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::net::UdpSocket"
+    },
+    {
+      "id": "d2bac79a6e804710",
+      "module": "net",
+      "kind": "field",
+      "name": "handle",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::handle",
+      "signature": "handle: opaque",
+      "visibility": "private",
+      "line": 338,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.handle"
+    },
+    {
+      "id": "36fea9a3f5565c68",
+      "module": "net",
+      "kind": "field",
+      "name": "closed",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::closed",
+      "signature": "closed: bool",
+      "visibility": "private",
+      "line": 339,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.closed"
+    },
+    {
+      "id": "7bff05a4c5e815c3",
+      "module": "net",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::OnConstruct",
+      "signature": "fn OnConstruct(handle: opaque)",
+      "visibility": "public",
+      "line": 340,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "opaque",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared opaque type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen opaque türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(handle: opaque) {\n self.handle = handle; self.closed = false; \n}",
+      "usage": "std::net::UdpSocket(handle)"
+    },
+    {
+      "id": "fdaa7d1a2ee5aa62",
+      "module": "net",
+      "kind": "destructor",
+      "name": "OnDestruct",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::OnDestruct",
+      "signature": "fn OnDestruct()",
+      "visibility": "public",
+      "line": 341,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Release the enclosing type's lifecycle-owned state when destruction runs.",
+        "tr": "Yok etme çalışırken türün sahip olduğu yaşam döngüsü durumunu bırakır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "usage": "// Runs through lifecycle cleanup; do not manually double-release."
+    },
+    {
+      "id": "60a2fec3fa2b704e",
+      "module": "net",
+      "kind": "method",
+      "name": "Close",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::Close",
+      "signature": "fn Close()",
+      "visibility": "public",
+      "line": 342,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Close the owned resource according to its error/idempotence contract.",
+        "tr": "Sahip kaynağı hata/tekrarlı çağrı sözleşmesine göre kapatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Close() {\n if (not self.closed) { CloseNative(self.handle); self.closed = true; } \n}",
+      "usage": "receiver.Close()"
+    },
+    {
+      "id": "b9d4637949313238",
+      "module": "net",
+      "kind": "method",
+      "name": "LocalPort",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::LocalPort",
+      "signature": "fn LocalPort() -> u16",
+      "visibility": "public",
+      "line": 343,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Query the socket/listener's bound local port.",
+        "tr": "Socket/listener'ın bağlı yerel portunu sorgular."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u16",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u16 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u16 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LocalPort() -> u16 {\n return LocalPortNative(self.handle); \n}",
+      "usage": "receiver.LocalPort()"
+    },
+    {
+      "id": "ce49e87afca97f52",
+      "module": "net",
+      "kind": "method",
+      "name": "SetTimeout",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::SetTimeout",
+      "signature": "fn SetTimeout(milliseconds: u64) -> std::UnitResult",
+      "visibility": "public",
+      "line": 344,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Configure the socket's declared timeout value/units.",
+        "tr": "Socket'in timeout değer/birimini ayarlar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "milliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in milliseconds.",
+            "tr": "Milisaniye cinsinden süre/sayı."
+          }
+        }
+      ],
+      "returnType": "std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn SetTimeout(milliseconds: u64) -> std::UnitResult {\n                mut error = \"\";\n                if (SetTimeoutNative(self.handle, milliseconds, ref error)) { return std::OkUnit(); }\n                return std::ErrUnit(NetError(error));\n            \n}",
+      "usage": "receiver.SetTimeout(milliseconds)"
+    },
+    {
+      "id": "819d78f24235c5ad",
+      "module": "net",
+      "kind": "method",
+      "name": "SendTo",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::SendTo",
+      "signature": "fn SendTo(host: string, port: u16, bytes: string) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 349,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Send a UDP payload to the declared destination.",
+        "tr": "UDP payload'ı belirtilen hedefe gönderir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn SendTo(host: string, port: u16, bytes: string) -> std::Result<usize> {\n                mut sent = 0usize;\n                mut error = \"\";\n                if (UdpSendToNative(self.handle, host, port, bytes, ref sent, ref error)) {\n                    return std::Ok(sent);\n                }\n                return std::Err<usize>(NetError(error));\n            \n}",
+      "usage": "receiver.SendTo(host, port, bytes)"
+    },
+    {
+      "id": "f9d7c7a77edf72b6",
+      "module": "net",
+      "kind": "method",
+      "name": "ReceiveFrom",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::ReceiveFrom",
+      "signature": "fn ReceiveFrom(maximumBytes: usize) -> std::Result<Datagram>",
+      "visibility": "public",
+      "line": 357,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Receive a datagram together with the declared sender metadata.",
+        "tr": "Datagram'ı bildirilen gönderici metadata'sıyla alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Datagram>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ReceiveFrom(maximumBytes: usize) -> std::Result<Datagram> {\n                mut bytes = \"\";\n                mut address = \"\";\n                mut port = 0u16;\n                mut error = \"\";\n                if (UdpReceiveFromNative(self.handle, maximumBytes, ref bytes, ref address, ref port, ref error)) {\n                    return std::Ok(Datagram(bytes, address, port));\n                }\n                return std::Err<Datagram>(NetError(error));\n            \n}",
+      "usage": "receiver.ReceiveFrom(maximumBytes)"
+    },
+    {
+      "id": "63b7a372b8167a73",
+      "module": "net",
+      "kind": "method",
+      "name": "SendToAsync",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::SendToAsync",
+      "signature": "async fn SendToAsync(host: string, port: u16, bytes: string) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 367,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Send a UDP payload to the declared destination.",
+        "tr": "Asenkron biçim: UDP payload'ı belirtilen hedefe gönderir."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<usize>>; await observes the eventual std::Result<usize>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan std::Result<usize> değerini gözler."
+      },
+      "implementation": "async fn SendToAsync(host: string, port: u16, bytes: string) -> std::Result<usize> {\n                if (self.closed) { return std::Err<usize>(NetError(\"socket is closed\")); }\n                let payload = await UdpSendToAsyncNative(self.handle, host, port, bytes);\n                mut succeeded = false; mut sent = 0usize; mut error = \"\";\n                DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);\n                if (succeeded) { return std::Ok<usize>(sent); }\n                return std::Err<usize>(NetError(error));\n            \n}",
+      "usage": "receiver.SendToAsync(host, port, bytes)"
+    },
+    {
+      "id": "96412cb708806ab4",
+      "module": "net",
+      "kind": "method",
+      "name": "ReceiveFromAsync",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::ReceiveFromAsync",
+      "signature": "async fn ReceiveFromAsync(maximumBytes: usize) -> std::Result<Datagram>",
+      "visibility": "public",
+      "line": 375,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Receive a datagram together with the declared sender metadata.",
+        "tr": "Asenkron biçim: Datagram'ı bildirilen gönderici metadata'sıyla alır."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Datagram>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Datagram>>; await observes the eventual std::Result<Datagram>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Datagram>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Datagram> değerini gözler."
+      },
+      "implementation": "async fn ReceiveFromAsync(maximumBytes: usize) -> std::Result<Datagram> {\n                if (self.closed) { return std::Err<Datagram>(NetError(\"socket is closed\")); }\n                let payload = await UdpReceiveFromAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false; mut bytes = \"\"; mut address = \"\";\n                mut port = 0u16; mut error = \"\";\n                DecodeAsyncDatagram(payload, ref succeeded, ref bytes, ref address, ref port, ref error);\n                if (succeeded) { return std::Ok<Datagram>(Datagram(bytes, address, port)); }\n                return std::Err<Datagram>(NetError(error));\n            \n}",
+      "usage": "receiver.ReceiveFromAsync(maximumBytes)"
+    },
+    {
+      "id": "d3667831792b2d32",
+      "module": "net",
+      "kind": "method",
+      "name": "SendToAsync",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::SendToAsync",
+      "signature": "async fn SendToAsync(host: string, port: u16, bytes: string, token: futures::CancellationToken) -> std::Result<usize>",
+      "visibility": "public",
+      "line": 384,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Send a UDP payload to the declared destination.",
+        "tr": "Asenkron biçim: UDP payload'ı belirtilen hedefe gönderir."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "host",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The host input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde host girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "bytes",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The bytes input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde bytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<usize>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<usize>>; await observes the eventual std::Result<usize>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan std::Result<usize> değerini gözler."
+      },
+      "implementation": "async fn SendToAsync(host: string, port: u16, bytes: string, token: futures::CancellationToken) -> std::Result<usize> {\n                return await AwaitCancellableSize(\n                    self.SendToAsync(host, port, bytes), token);\n            \n}",
+      "usage": "receiver.SendToAsync(host, port, bytes, token)"
+    },
+    {
+      "id": "ff767742ab66296d",
+      "module": "net",
+      "kind": "method",
+      "name": "ReceiveFromAsync",
+      "owner": "std::net::UdpSocket",
+      "qualified": "std::net::UdpSocket::ReceiveFromAsync",
+      "signature": "async fn ReceiveFromAsync(maximumBytes: usize, token: futures::CancellationToken) -> std::Result<Datagram>",
+      "visibility": "public",
+      "line": 389,
+      "modifiers": [
+        "public",
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Receive a datagram together with the declared sender metadata.",
+        "tr": "Asenkron biçim: Datagram'ı bildirilen gönderici metadata'sıyla alır."
+      },
+      "attributes": "public async",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "maximumBytes",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maximumBytes input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maximumBytes girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "token",
+          "type": "futures::CancellationToken",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The token input, with the exact declared futures::CancellationToken type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen futures::CancellationToken türünde token girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<Datagram>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<std::Result<Datagram>>; await observes the eventual std::Result<Datagram>, not a placeholder.",
+        "tr": "Çağrı coroutine<std::Result<Datagram>> üretir; await geçici varsayılanı değil tamamlanan std::Result<Datagram> değerini gözler."
+      },
+      "implementation": "async fn ReceiveFromAsync(maximumBytes: usize, token: futures::CancellationToken) -> std::Result<Datagram> {\n                return await AwaitCancellableDatagram(\n                    self.ReceiveFromAsync(maximumBytes), token);\n            \n}",
+      "usage": "receiver.ReceiveFromAsync(maximumBytes, token)"
+    },
+    {
+      "id": "98ee9eda2ba5a691",
+      "module": "net",
+      "kind": "function",
+      "name": "BindUdp",
+      "owner": "std::net",
+      "qualified": "std::net::BindUdp",
+      "signature": "fn BindUdp(address: string, port: u16) -> std::Result<UdpSocket>",
+      "visibility": "public",
+      "line": 396,
+      "modifiers": [],
+      "description": {
+        "en": "Bind a UDP socket to the requested local endpoint.",
+        "tr": "UDP socket'i yerel uç noktaya bağlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "address",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The address input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde address girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "port",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The port input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde port girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<UdpSocket>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn BindUdp(address: string, port: u16) -> std::Result<UdpSocket> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (UdpBindNative(address, port, ref handle, ref error)) {\n                if (handle != null) { return std::Ok(UdpSocket(handle)); }\n            }\n            return std::Err<UdpSocket>(NetError(error));\n        \n}",
+      "usage": "std::net::BindUdp(address, port)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/net.wio",
+      "code": "use std::net as net;\n\nfn Entry() -> i32 {\n    // Parsing a URI does not open a network connection.\n    let uri = net::ParseUri!(\"https://example.com:443/path\");\n    return uri.host == \"example.com\" and uri.port == 443u16 ? 0 : 1;\n}\n"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ The SDK headers alone are not a complete compiler installation.
 
 ## Verify the toolchain
 
+<a id="install"></a>
+
 Open a new terminal and run:
 
 ```sh
@@ -22,6 +24,8 @@ The current Windows installer is unsigned; verify the official source and
 published SHA-256 values. A checksum detects a mismatch, not publisher identity.
 
 ## Run a file
+
+<a id="run"></a>
 
 Save `hello.wio`:
 

@@ -1,0 +1,2402 @@
+{
+  "name": "result",
+  "baseline": "0.20.8",
+  "sourcePath": "std/result.wio",
+  "sourceSha256": "e20ca4be37635789655f419d32ba63fb1dffa45c32366bae9a223c88096b4fa1",
+  "overview": {
+    "en": "Success/error values, UnitResult, structured error identity, mapping, chaining, collection and explicit inspection.",
+    "tr": "Başarı/hata değeri, UnitResult, yapısal hata kimliği, map, zincirleme, toplama ve açık inceleme."
+  },
+  "notes": {
+    "en": "Ordinary calls preserve Result; ! unwraps/panics and ? propagates from a compatible caller. ErrorValue is meaningful on the error path. ResultUnit is the current unit payload, not a silently substituted marker flag.",
+    "tr": "Normal çağrı Result'ı korur; ! açar/panic üretir; ? uyumlu çağırandan aktarır. ErrorValue hata yolunda anlamlıdır. ResultUnit mevcut unit payload'dır; sessizce flag'e çevrilmez."
+  },
+  "nativeHeaders": [
+    "std_assert.h"
+  ],
+  "entries": [
+    {
+      "id": "5022bf1a7a816068",
+      "module": "result",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "ac38c5eaa8c9d106",
+      "module": "result",
+      "kind": "function",
+      "name": "Panic",
+      "owner": "std",
+      "qualified": "std::Panic",
+      "signature": "fn Panic(message: string)",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Stop the operation through the Wio panic path.",
+        "tr": "İşlemi Wio panic yoluyla durdurur."
+      },
+      "attributes": "[Native]\n    [CppName(wio::runtime::std_assert::Fail)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_assert::Fail",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Panic(message: string);",
+      "usage": "std::Panic(message)"
+    },
+    {
+      "id": "83f0bba4023dcf08",
+      "module": "result",
+      "kind": "enum",
+      "name": "ResultDomain",
+      "owner": "std",
+      "qualified": "std::ResultDomain",
+      "signature": "enum ResultDomain",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Type(i32)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultDomain"
+    },
+    {
+      "id": "5712a4279f046665",
+      "module": "result",
+      "kind": "enum_case",
+      "name": "none",
+      "owner": "std::ResultDomain",
+      "qualified": "std::ResultDomain::none",
+      "signature": "none = 0",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultDomain::none"
+    },
+    {
+      "id": "5c2180828536c4bc",
+      "module": "result",
+      "kind": "enum_case",
+      "name": "console",
+      "owner": "std::ResultDomain",
+      "qualified": "std::ResultDomain::console",
+      "signature": "console = 1",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultDomain::console"
+    },
+    {
+      "id": "030445e06364cee2",
+      "module": "result",
+      "kind": "enum_case",
+      "name": "io",
+      "owner": "std::ResultDomain",
+      "qualified": "std::ResultDomain::io",
+      "signature": "io = 2",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultDomain::io"
+    },
+    {
+      "id": "a9e58c80840ec463",
+      "module": "result",
+      "kind": "enum_case",
+      "name": "fs",
+      "owner": "std::ResultDomain",
+      "qualified": "std::ResultDomain::fs",
+      "signature": "fs = 3",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultDomain::fs"
+    },
+    {
+      "id": "322c0911e54bc3a7",
+      "module": "result",
+      "kind": "enum_case",
+      "name": "runtime",
+      "owner": "std::ResultDomain",
+      "qualified": "std::ResultDomain::runtime",
+      "signature": "runtime = 4",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultDomain::runtime"
+    },
+    {
+      "id": "bd0e566aa27c8c29",
+      "module": "result",
+      "kind": "enum_case",
+      "name": "custom",
+      "owner": "std::ResultDomain",
+      "qualified": "std::ResultDomain::custom",
+      "signature": "custom = 5",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultDomain::custom"
+    },
+    {
+      "id": "aa2fc4267378396f",
+      "module": "result",
+      "kind": "component",
+      "name": "ResultUnit",
+      "owner": "std",
+      "qualified": "std::ResultUnit",
+      "signature": "component ResultUnit",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultUnit"
+    },
+    {
+      "id": "14c05f632df08e24",
+      "module": "result",
+      "kind": "component",
+      "name": "ResultError",
+      "owner": "std",
+      "qualified": "std::ResultError",
+      "signature": "component ResultError",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ResultError"
+    },
+    {
+      "id": "4c0f640ab47183ff",
+      "module": "result",
+      "kind": "field",
+      "name": "domain",
+      "owner": "std::ResultError",
+      "qualified": "std::ResultError::domain",
+      "signature": "domain: ResultDomain",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.domain"
+    },
+    {
+      "id": "ed52e09a0de67129",
+      "module": "result",
+      "kind": "field",
+      "name": "code",
+      "owner": "std::ResultError",
+      "qualified": "std::ResultError::code",
+      "signature": "code: i32",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.code"
+    },
+    {
+      "id": "3bcdd85ff09ae979",
+      "module": "result",
+      "kind": "field",
+      "name": "nativeCode",
+      "owner": "std::ResultError",
+      "qualified": "std::ResultError::nativeCode",
+      "signature": "nativeCode: i64",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.nativeCode"
+    },
+    {
+      "id": "3603f9dd83f0cca7",
+      "module": "result",
+      "kind": "field",
+      "name": "message",
+      "owner": "std::ResultError",
+      "qualified": "std::ResultError::message",
+      "signature": "message: string",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.message"
+    },
+    {
+      "id": "3940428bed0948af",
+      "module": "result",
+      "kind": "object",
+      "name": "Result",
+      "owner": "std",
+      "qualified": "std::Result",
+      "signature": "object Result<T>",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::Result"
+    },
+    {
+      "id": "c6eba7c452e1af68",
+      "module": "result",
+      "kind": "field",
+      "name": "ok",
+      "owner": "std::Result",
+      "qualified": "std::Result::ok",
+      "signature": "ok: bool",
+      "visibility": "private",
+      "line": 28,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.ok"
+    },
+    {
+      "id": "f4ee4801761c5396",
+      "module": "result",
+      "kind": "field",
+      "name": "value",
+      "owner": "std::Result",
+      "qualified": "std::Result::value",
+      "signature": "value: T",
+      "visibility": "private",
+      "line": 29,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "27dcc0a3637e49d4",
+      "module": "result",
+      "kind": "field",
+      "name": "error",
+      "owner": "std::Result",
+      "qualified": "std::Result::error",
+      "signature": "error: ResultError",
+      "visibility": "private",
+      "line": 30,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.error"
+    },
+    {
+      "id": "5e61a61a13318fa2",
+      "module": "result",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::Result",
+      "qualified": "std::Result::OnConstruct",
+      "signature": "OnConstruct(value: T)",
+      "visibility": "private",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(value: T) {\n            self.ok = true;\n            self.value = value;\n            self.error = ResultError();\n            self.error.domain = ResultDomain::none;\n            self.error.code = 0;\n            self.error.nativeCode = 0;\n            self.error.message = \"\";\n        \n}",
+      "usage": "std::Result<T>(value)"
+    },
+    {
+      "id": "c89c5c1f3eb9da7d",
+      "module": "result",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::Result",
+      "qualified": "std::Result::OnConstruct",
+      "signature": "OnConstruct(error: ResultError)",
+      "visibility": "private",
+      "line": 42,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "ResultError",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared ResultError type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultError türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(error: ResultError) {\n            self.ok = false;\n            self.error = error;\n        \n}",
+      "usage": "std::Result<T>(error)"
+    },
+    {
+      "id": "3a77bb6f77396cab",
+      "module": "result",
+      "kind": "method",
+      "name": "IsOk",
+      "owner": "std::Result",
+      "qualified": "std::Result::IsOk",
+      "signature": "fn IsOk() -> bool",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test for Result success.",
+        "tr": "Result başarısını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsOk() -> bool {\n            return self.ok;\n        \n}",
+      "usage": "receiver.IsOk()"
+    },
+    {
+      "id": "48f432c320e02d3c",
+      "module": "result",
+      "kind": "method",
+      "name": "IsError",
+      "owner": "std::Result",
+      "qualified": "std::Result::IsError",
+      "signature": "fn IsError() -> bool",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test for Result failure.",
+        "tr": "Result hatasını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsError() -> bool {\n            return not self.ok;\n        \n}",
+      "usage": "receiver.IsError()"
+    },
+    {
+      "id": "5fbafe66ce9fe286",
+      "module": "result",
+      "kind": "method",
+      "name": "HasValue",
+      "owner": "std::Result",
+      "qualified": "std::Result::HasValue",
+      "signature": "fn HasValue() -> bool",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the owner's payload-presence/success state.",
+        "tr": "Sahibin payload-varlık/başarı durumunu denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasValue() -> bool {\n            return self.ok;\n        \n}",
+      "usage": "receiver.HasValue()"
+    },
+    {
+      "id": "eb5b0773049ad4b9",
+      "module": "result",
+      "kind": "method",
+      "name": "Value",
+      "owner": "std::Result",
+      "qualified": "std::Result::Value",
+      "signature": "fn Value() -> T",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
+        "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Value() -> T {\n            if (self.ok) {\n                return self.value;\n            }\n\n            Panic(\"Result<T> does not contain a success value.\");\n            return self.value;\n        \n}",
+      "usage": "receiver.Value()"
+    },
+    {
+      "id": "96e8530a289064b9",
+      "module": "result",
+      "kind": "method",
+      "name": "Unwrap",
+      "owner": "std::Result",
+      "qualified": "std::Result::Unwrap",
+      "signature": "fn Unwrap() -> T",
+      "visibility": "public",
+      "line": 68,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Require and return the successful/present payload; otherwise follow the failure path.",
+        "tr": "Başarılı/var payload ister ve döndürür; yoksa hata yolunu izler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Unwrap() -> T {\n            if (self.ok) {\n                return self.value;\n            }\n\n            if (self.error.message != \"\") {\n                Panic(self.error.message);\n            }\n\n            Panic(\"Result<T> does not contain a success value.\");\n            return self.value;\n        \n}",
+      "usage": "receiver.Unwrap()"
+    },
+    {
+      "id": "084821d426dd772a",
+      "module": "result",
+      "kind": "method",
+      "name": "ValueOr",
+      "owner": "std::Result",
+      "qualified": "std::Result::ValueOr",
+      "signature": "fn ValueOr(fallback: T) -> T",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve a present/successful payload or return the supplied fallback.",
+        "tr": "Var/başarılı payload'ı veya verilen yedeği alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ValueOr(fallback: T) -> T {\n            if (self.ok) {\n                return self.value;\n            }\n\n            return fallback;\n        \n}",
+      "usage": "receiver.ValueOr(fallback)"
+    },
+    {
+      "id": "15de49a66459e03c",
+      "module": "result",
+      "kind": "method",
+      "name": "ErrorValue",
+      "owner": "std::Result",
+      "qualified": "std::Result::ErrorValue",
+      "signature": "fn ErrorValue() -> ResultError",
+      "visibility": "public",
+      "line": 89,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the structured error from the failure state.",
+        "tr": "Hata durumundan yapısal hatayı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ErrorValue() -> ResultError {\n            return self.error;\n        \n}",
+      "usage": "receiver.ErrorValue()"
+    },
+    {
+      "id": "62835fd200abb02d",
+      "module": "result",
+      "kind": "method",
+      "name": "Map",
+      "owner": "std::Result",
+      "qualified": "std::Result::Map",
+      "signature": "fn Map<U>(transform: fn(T) -> U) -> Result<U>",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Transform only the successful Result payload, preserving its error unchanged.",
+        "tr": "Yalnızca başarılı Result payload'ını dönüştürür; hatayı aynen korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "transform",
+          "type": "fn(T) -> U",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Result<U>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Map<U>(transform: fn(T) -> U) -> Result<U> {\n            if (self.ok) {\n                return std::Ok<U>(transform(self.value));\n            }\n\n            return std::Err<U>(self.error);\n        \n}",
+      "usage": "receiver.Map<U>(transform)"
+    },
+    {
+      "id": "2eb3b12577063ecf",
+      "module": "result",
+      "kind": "method",
+      "name": "MapError",
+      "owner": "std::Result",
+      "qualified": "std::Result::MapError",
+      "signature": "fn MapError(transform: fn(ResultError) -> ResultError) -> Result<T>",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Transform the error path while preserving success.",
+        "tr": "Başarıyı koruyarak hata yolunu dönüştürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "transform",
+          "type": "fn(ResultError) -> ResultError",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn MapError(transform: fn(ResultError) -> ResultError) -> Result<T> {\n            if (self.ok) {\n                return std::Ok<T>(self.value);\n            }\n\n            return std::Err<T>(transform(self.error));\n        \n}",
+      "usage": "receiver.MapError(transform)"
+    },
+    {
+      "id": "bb4f6d5c9999ee67",
+      "module": "result",
+      "kind": "method",
+      "name": "AndThen",
+      "owner": "std::Result",
+      "qualified": "std::Result::AndThen",
+      "signature": "fn AndThen<U>(transform: fn(T) -> Result<U>) -> Result<U>",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Chain a payload-dependent operation while preserving absence/error propagation.",
+        "tr": "Yokluk/hata aktarımını koruyarak payload'a bağlı işlemi zincirler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [
+        "U"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "transform",
+          "type": "fn(T) -> Result<U>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Result<U>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn AndThen<U>(transform: fn(T) -> Result<U>) -> Result<U> {\n            if (self.ok) {\n                return transform(self.value);\n            }\n\n            return std::Err<U>(self.error);\n        \n}",
+      "usage": "receiver.AndThen<U>(transform)"
+    },
+    {
+      "id": "25a56c3894dd6376",
+      "module": "result",
+      "kind": "method",
+      "name": "OrElse",
+      "owner": "std::Result",
+      "qualified": "std::Result::OrElse",
+      "signature": "fn OrElse(recover: fn(ResultError) -> Result<T>) -> Result<T>",
+      "visibility": "public",
+      "line": 117,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Recover through the supplied callback when the source is absent/failed.",
+        "tr": "Kaynak yok/hatalıysa verilen callback ile kurtarır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "recover",
+          "type": "fn(ResultError) -> Result<T>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn OrElse(recover: fn(ResultError) -> Result<T>) -> Result<T> {\n            if (self.ok) {\n                return std::Ok<T>(self.value);\n            }\n\n            return recover(self.error);\n        \n}",
+      "usage": "receiver.OrElse(recover)"
+    },
+    {
+      "id": "90e15c20c6f9e0d9",
+      "module": "result",
+      "kind": "method",
+      "name": "Inspect",
+      "owner": "std::Result",
+      "qualified": "std::Result::Inspect",
+      "signature": "fn Inspect(action: fn(T)) -> Result<T>",
+      "visibility": "public",
+      "line": 125,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Observe a successful/present payload without replacing its declared container contract.",
+        "tr": "Kap sözleşmesini değiştirmeden başarılı/var payload'ı gözler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "action",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Inspect(action: fn(T)) -> Result<T> {\n            if (self.ok) {\n                action(self.value);\n                return std::Ok<T>(self.value);\n            }\n\n            return std::Err<T>(self.error);\n        \n}",
+      "usage": "receiver.Inspect(action)"
+    },
+    {
+      "id": "8968a1c8aea35de9",
+      "module": "result",
+      "kind": "method",
+      "name": "InspectError",
+      "owner": "std::Result",
+      "qualified": "std::Result::InspectError",
+      "signature": "fn InspectError(action: fn(ResultError)) -> Result<T>",
+      "visibility": "public",
+      "line": 134,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Observe a Result error without replacing its failure identity.",
+        "tr": "Hata kimliğini değiştirmeden Result hatasını gözler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "action",
+          "type": "fn(ResultError)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn InspectError(action: fn(ResultError)) -> Result<T> {\n            if (not self.ok) {\n                action(self.error);\n                return std::Err<T>(self.error);\n            }\n\n            return std::Ok<T>(self.value);\n        \n}",
+      "usage": "receiver.InspectError(action)"
+    },
+    {
+      "id": "e4371de24cfad902",
+      "module": "result",
+      "kind": "type",
+      "name": "ResultValue",
+      "owner": "std",
+      "qualified": "std::ResultValue",
+      "signature": "type ResultValue<T> = Result<T>",
+      "visibility": "public",
+      "line": 144,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "usage": "std::ResultValue"
+    },
+    {
+      "id": "431335d38827f755",
+      "module": "result",
+      "kind": "type",
+      "name": "UnitResult",
+      "owner": "std",
+      "qualified": "std::UnitResult",
+      "signature": "type UnitResult = Result<ResultUnit>",
+      "visibility": "public",
+      "line": 145,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::UnitResult"
+    },
+    {
+      "id": "97def2c2a8bb4cb8",
+      "module": "result",
+      "kind": "function",
+      "name": "MakeResultError",
+      "owner": "std",
+      "qualified": "std::MakeResultError",
+      "signature": "fn MakeResultError(domain: ResultDomain, code: i32, message: string) -> ResultError",
+      "visibility": "public",
+      "line": 147,
+      "modifiers": [],
+      "description": {
+        "en": "Construct structured domain/code/native-code/message error data.",
+        "tr": "Domain/code/native-code/message hata verisi oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "domain",
+          "type": "ResultDomain",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The domain input, with the exact declared ResultDomain type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultDomain türünde domain girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "code",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeResultError(domain: ResultDomain, code: i32, message: string) -> ResultError {\n        mut error = ResultError();\n        error.domain = domain;\n        error.code = code;\n        error.nativeCode = 0;\n        error.message = message;\n        return error;\n    \n}",
+      "usage": "std::MakeResultError(domain, code, message)"
+    },
+    {
+      "id": "20550809f387acb8",
+      "module": "result",
+      "kind": "function",
+      "name": "MakeResultError",
+      "owner": "std",
+      "qualified": "std::MakeResultError",
+      "signature": "fn MakeResultError(domain: ResultDomain, code: i32, nativeCode: i64, message: string) -> ResultError",
+      "visibility": "public",
+      "line": 156,
+      "modifiers": [],
+      "description": {
+        "en": "Construct structured domain/code/native-code/message error data.",
+        "tr": "Domain/code/native-code/message hata verisi oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "domain",
+          "type": "ResultDomain",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The domain input, with the exact declared ResultDomain type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultDomain türünde domain girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "code",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "nativeCode",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The nativeCode input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde nativeCode girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeResultError(domain: ResultDomain, code: i32, nativeCode: i64, message: string) -> ResultError {\n        mut error = ResultError();\n        error.domain = domain;\n        error.code = code;\n        error.nativeCode = nativeCode;\n        error.message = message;\n        return error;\n    \n}",
+      "usage": "std::MakeResultError(domain, code, nativeCode, message)"
+    },
+    {
+      "id": "03e7c218034407ef",
+      "module": "result",
+      "kind": "function",
+      "name": "Ok",
+      "owner": "std",
+      "qualified": "std::Ok",
+      "signature": "fn Ok<T>(value: T) -> Result<T>",
+      "visibility": "public",
+      "line": 165,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a successful Result containing the supplied payload.",
+        "tr": "Verilen payload'lı başarılı Result oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Ok<T>(value: T) -> Result<T> {\n        return Result<T>(value);\n    \n}",
+      "usage": "std::Ok<T>(value)"
+    },
+    {
+      "id": "a0e0917a42ad8b66",
+      "module": "result",
+      "kind": "function",
+      "name": "OkUnit",
+      "owner": "std",
+      "qualified": "std::OkUnit",
+      "signature": "fn OkUnit() -> UnitResult",
+      "visibility": "public",
+      "line": 169,
+      "modifiers": [],
+      "description": {
+        "en": "Construct successful completion without a data payload.",
+        "tr": "Veri payload'ı olmadan başarılı tamamlanma oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn OkUnit() -> UnitResult {\n        return UnitResult(ResultUnit());\n    \n}",
+      "usage": "std::OkUnit()"
+    },
+    {
+      "id": "dafccb7915bd106d",
+      "module": "result",
+      "kind": "function",
+      "name": "Err",
+      "owner": "std",
+      "qualified": "std::Err",
+      "signature": "fn Err<T>(error: ResultError) -> Result<T>",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a failed Result with the supplied structured error.",
+        "tr": "Verilen yapısal hatayla başarısız Result oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "ResultError",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared ResultError type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultError türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Err<T>(error: ResultError) -> Result<T> {\n        return Result<T>(error);\n    \n}",
+      "usage": "std::Err<T>(error)"
+    },
+    {
+      "id": "2c4d57e37f39adda",
+      "module": "result",
+      "kind": "function",
+      "name": "ErrUnit",
+      "owner": "std",
+      "qualified": "std::ErrUnit",
+      "signature": "fn ErrUnit(error: ResultError) -> UnitResult",
+      "visibility": "public",
+      "line": 177,
+      "modifiers": [],
+      "description": {
+        "en": "Construct payload-free Result failure.",
+        "tr": "Payload'sız Result hatası oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "ResultError",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared ResultError type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultError türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ErrUnit(error: ResultError) -> UnitResult {\n        return UnitResult(error);\n    \n}",
+      "usage": "std::ErrUnit(error)"
+    },
+    {
+      "id": "825ebdea6527276a",
+      "module": "result",
+      "kind": "function",
+      "name": "OkResultValue",
+      "owner": "std",
+      "qualified": "std::OkResultValue",
+      "signature": "fn OkResultValue<T>(value: T) -> Result<T>",
+      "visibility": "public",
+      "line": 181,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a successful Result containing the supplied payload.",
+        "tr": "Verilen payload'lı başarılı Result oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn OkResultValue<T>(value: T) -> Result<T> {\n        return Ok<T>(value);\n    \n}",
+      "usage": "std::OkResultValue<T>(value)"
+    },
+    {
+      "id": "af952840e777c340",
+      "module": "result",
+      "kind": "function",
+      "name": "OkUnitResult",
+      "owner": "std",
+      "qualified": "std::OkUnitResult",
+      "signature": "fn OkUnitResult() -> UnitResult",
+      "visibility": "public",
+      "line": 185,
+      "modifiers": [],
+      "description": {
+        "en": "Construct successful completion without a data payload.",
+        "tr": "Veri payload'ı olmadan başarılı tamamlanma oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn OkUnitResult() -> UnitResult {\n        return OkUnit();\n    \n}",
+      "usage": "std::OkUnitResult()"
+    },
+    {
+      "id": "2d5f8074c3ffe0c1",
+      "module": "result",
+      "kind": "function",
+      "name": "ErrResultValue",
+      "owner": "std",
+      "qualified": "std::ErrResultValue",
+      "signature": "fn ErrResultValue<T>(error: ResultError) -> Result<T>",
+      "visibility": "public",
+      "line": 189,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a failed Result with the supplied structured error.",
+        "tr": "Verilen yapısal hatayla başarısız Result oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "ResultError",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared ResultError type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultError türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ErrResultValue<T>(error: ResultError) -> Result<T> {\n        return Err<T>(error);\n    \n}",
+      "usage": "std::ErrResultValue<T>(error)"
+    },
+    {
+      "id": "d477d04e08e9cf64",
+      "module": "result",
+      "kind": "function",
+      "name": "Flatten",
+      "owner": "std",
+      "qualified": "std::Flatten",
+      "signature": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>",
+      "visibility": "public",
+      "line": 193,
+      "modifiers": [],
+      "description": {
+        "en": "Flatten one supported sequence/result layer as its signature specifies.",
+        "tr": "İmzanın belirttiği desteklenen dizi/Result katmanını düzleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "nested",
+          "type": "Result<Result<T> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The nested input, with the exact declared Result<Result<T> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Result<Result<T> > türünde nested girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T> {\n        if (nested.IsOk()) {\n            return nested.Value();\n        }\n\n        return Err<T>(nested.ErrorValue());\n    \n}",
+      "usage": "std::Flatten<T>(nested)"
+    },
+    {
+      "id": "791eddf5d3ec3bbc",
+      "module": "result",
+      "kind": "function",
+      "name": "ErrLike",
+      "owner": "std",
+      "qualified": "std::ErrLike",
+      "signature": "fn ErrLike<T>(error: ResultError, typeHint: T) -> Result<T>",
+      "visibility": "public",
+      "line": 201,
+      "modifiers": [],
+      "description": {
+        "en": "Re-express the supplied error in the declared Result type.",
+        "tr": "Verilen hatayı bildirilen Result türünde yeniden sunar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "ResultError",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared ResultError type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultError türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "typeHint",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The typeHint input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde typeHint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ErrLike<T>(error: ResultError, typeHint: T) -> Result<T> {\n        return Err<T>(error);\n    \n}",
+      "usage": "std::ErrLike<T>(error, typeHint)"
+    },
+    {
+      "id": "e58be99bbc663163",
+      "module": "result",
+      "kind": "function",
+      "name": "Collect",
+      "owner": "std",
+      "qualified": "std::Collect",
+      "signature": "fn Collect<T>(values: Result<T>[]) -> Result<T[]>",
+      "visibility": "public",
+      "line": 205,
+      "modifiers": [],
+      "description": {
+        "en": "Collect the declared successful results, preserving failure according to the operation.",
+        "tr": "Başarılı sonuçları toplar; hatayı işlem sözleşmesiyle korur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Result<T>[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Result<T>[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Result<T>[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Collect<T>(values: Result<T>[]) -> Result<T[]> {\n        mut collected: T[] = [];\n        collected.Reserve(values.Count());\n        for (value in values) {\n            if (value.IsError()) {\n                return ErrLike(value.ErrorValue(), collected);\n            }\n            collected.Push(value.Value());\n        }\n        return Ok(collected);\n    \n}",
+      "usage": "std::Collect<T>(values)"
+    },
+    {
+      "id": "3e4be0755423afd2",
+      "module": "result",
+      "kind": "function",
+      "name": "Sequence",
+      "owner": "std",
+      "qualified": "std::Sequence",
+      "signature": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]>",
+      "visibility": "public",
+      "line": 217,
+      "modifiers": [],
+      "description": {
+        "en": "Sequence the declared result values into the aggregate outcome.",
+        "tr": "Result değerlerini birleşik sonuca sıralar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Result<T>[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Result<T>[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Result<T>[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]> {\n        return Collect<T>(values);\n    \n}",
+      "usage": "std::Sequence<T>(values)"
+    },
+    {
+      "id": "689d39b8e4c28ef2",
+      "module": "result",
+      "kind": "realm",
+      "name": "result",
+      "owner": "std",
+      "qualified": "std::result",
+      "signature": "realm result",
+      "visibility": "public",
+      "line": 221,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::result"
+    },
+    {
+      "id": "e7f9ec3381b7b5cb",
+      "module": "result",
+      "kind": "type",
+      "name": "Domain",
+      "owner": "std::result",
+      "qualified": "std::result::Domain",
+      "signature": "type Domain = ResultDomain",
+      "visibility": "public",
+      "line": 222,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::result::Domain"
+    },
+    {
+      "id": "fa18773a3ba1320e",
+      "module": "result",
+      "kind": "type",
+      "name": "Unit",
+      "owner": "std::result",
+      "qualified": "std::result::Unit",
+      "signature": "type Unit = ResultUnit",
+      "visibility": "public",
+      "line": 223,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::result::Unit"
+    },
+    {
+      "id": "8719b1801be75502",
+      "module": "result",
+      "kind": "type",
+      "name": "Error",
+      "owner": "std::result",
+      "qualified": "std::result::Error",
+      "signature": "type Error = ResultError",
+      "visibility": "public",
+      "line": 224,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::result::Error"
+    },
+    {
+      "id": "19e13d805d2c0133",
+      "module": "result",
+      "kind": "type",
+      "name": "Result",
+      "owner": "std::result",
+      "qualified": "std::result::Result",
+      "signature": "type Result<T> = std::Result<T>",
+      "visibility": "public",
+      "line": 225,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::result::Result"
+    },
+    {
+      "id": "c136d6db6e1a58aa",
+      "module": "result",
+      "kind": "type",
+      "name": "UnitResult",
+      "owner": "std::result",
+      "qualified": "std::result::UnitResult",
+      "signature": "type UnitResult = std::UnitResult",
+      "visibility": "public",
+      "line": 226,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::result::UnitResult"
+    },
+    {
+      "id": "4b340499c2b9e913",
+      "module": "result",
+      "kind": "function",
+      "name": "MakeError",
+      "owner": "std::result",
+      "qualified": "std::result::MakeError",
+      "signature": "fn MakeError(domain: Domain, code: i32, message: string) -> Error",
+      "visibility": "public",
+      "line": 228,
+      "modifiers": [],
+      "description": {
+        "en": "Construct this module's structured error value.",
+        "tr": "Modülün yapısal hata değerini oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "domain",
+          "type": "Domain",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The domain input, with the exact declared Domain type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Domain türünde domain girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "code",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Error",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Error directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Error döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeError(domain: Domain, code: i32, message: string) -> Error {\n            return MakeResultError(domain, code, message);\n        \n}",
+      "usage": "std::result::MakeError(domain, code, message)"
+    },
+    {
+      "id": "2ac7acdca44abb41",
+      "module": "result",
+      "kind": "function",
+      "name": "MakeError",
+      "owner": "std::result",
+      "qualified": "std::result::MakeError",
+      "signature": "fn MakeError(domain: Domain, code: i32, nativeCode: i64, message: string) -> Error",
+      "visibility": "public",
+      "line": 232,
+      "modifiers": [],
+      "description": {
+        "en": "Construct this module's structured error value.",
+        "tr": "Modülün yapısal hata değerini oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "domain",
+          "type": "Domain",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The domain input, with the exact declared Domain type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Domain türünde domain girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "code",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "nativeCode",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The nativeCode input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde nativeCode girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Error",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Error directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Error döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeError(domain: Domain, code: i32, nativeCode: i64, message: string) -> Error {\n            return MakeResultError(domain, code, nativeCode, message);\n        \n}",
+      "usage": "std::result::MakeError(domain, code, nativeCode, message)"
+    },
+    {
+      "id": "f4496d805250de8c",
+      "module": "result",
+      "kind": "function",
+      "name": "Ok",
+      "owner": "std::result",
+      "qualified": "std::result::Ok",
+      "signature": "fn Ok<T>(value: T) -> Result<T>",
+      "visibility": "public",
+      "line": 236,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a successful Result containing the supplied payload.",
+        "tr": "Verilen payload'lı başarılı Result oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Ok<T>(value: T) -> Result<T> {\n            return std::Ok<T>(value);\n        \n}",
+      "usage": "std::result::Ok<T>(value)"
+    },
+    {
+      "id": "f7cbbd322584c406",
+      "module": "result",
+      "kind": "function",
+      "name": "OkUnit",
+      "owner": "std::result",
+      "qualified": "std::result::OkUnit",
+      "signature": "fn OkUnit() -> UnitResult",
+      "visibility": "public",
+      "line": 240,
+      "modifiers": [],
+      "description": {
+        "en": "Construct successful completion without a data payload.",
+        "tr": "Veri payload'ı olmadan başarılı tamamlanma oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn OkUnit() -> UnitResult {\n            return std::OkUnit();\n        \n}",
+      "usage": "std::result::OkUnit()"
+    },
+    {
+      "id": "204e2d32e15e0578",
+      "module": "result",
+      "kind": "function",
+      "name": "ErrUnit",
+      "owner": "std::result",
+      "qualified": "std::result::ErrUnit",
+      "signature": "fn ErrUnit(error: Error) -> UnitResult",
+      "visibility": "public",
+      "line": 244,
+      "modifiers": [],
+      "description": {
+        "en": "Construct payload-free Result failure.",
+        "tr": "Payload'sız Result hatası oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "Error",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared Error type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Error türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ErrUnit(error: Error) -> UnitResult {\n            return std::ErrUnit(error);\n        \n}",
+      "usage": "std::result::ErrUnit(error)"
+    },
+    {
+      "id": "9c01183f9a929658",
+      "module": "result",
+      "kind": "function",
+      "name": "Err",
+      "owner": "std::result",
+      "qualified": "std::result::Err",
+      "signature": "fn Err<T>(error: Error) -> Result<T>",
+      "visibility": "public",
+      "line": 248,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a failed Result with the supplied structured error.",
+        "tr": "Verilen yapısal hatayla başarısız Result oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "error",
+          "type": "Error",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The error input, with the exact declared Error type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Error türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Err<T>(error: Error) -> Result<T> {\n            return std::Err<T>(error);\n        \n}",
+      "usage": "std::result::Err<T>(error)"
+    },
+    {
+      "id": "3247d628ae45f559",
+      "module": "result",
+      "kind": "function",
+      "name": "Flatten",
+      "owner": "std::result",
+      "qualified": "std::result::Flatten",
+      "signature": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>",
+      "visibility": "public",
+      "line": 252,
+      "modifiers": [],
+      "description": {
+        "en": "Flatten one supported sequence/result layer as its signature specifies.",
+        "tr": "İmzanın belirttiği desteklenen dizi/Result katmanını düzleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "nested",
+          "type": "Result<Result<T> >",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The nested input, with the exact declared Result<Result<T> > type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Result<Result<T> > türünde nested girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T> {\n            return std::Flatten<T>(nested);\n        \n}",
+      "usage": "std::result::Flatten<T>(nested)"
+    },
+    {
+      "id": "0b23ec7b5bb793c4",
+      "module": "result",
+      "kind": "function",
+      "name": "Collect",
+      "owner": "std::result",
+      "qualified": "std::result::Collect",
+      "signature": "fn Collect<T>(values: Result<T>[]) -> Result<T[]>",
+      "visibility": "public",
+      "line": 256,
+      "modifiers": [],
+      "description": {
+        "en": "Collect the declared successful results, preserving failure according to the operation.",
+        "tr": "Başarılı sonuçları toplar; hatayı işlem sözleşmesiyle korur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Result<T>[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Result<T>[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Result<T>[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Collect<T>(values: Result<T>[]) -> Result<T[]> {\n            return std::Collect<T>(values);\n        \n}",
+      "usage": "std::result::Collect<T>(values)"
+    },
+    {
+      "id": "08d11818047c93ee",
+      "module": "result",
+      "kind": "function",
+      "name": "Sequence",
+      "owner": "std::result",
+      "qualified": "std::result::Sequence",
+      "signature": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]>",
+      "visibility": "public",
+      "line": 260,
+      "modifiers": [],
+      "description": {
+        "en": "Sequence the declared result values into the aggregate outcome.",
+        "tr": "Result değerlerini birleşik sonuca sıralar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Result<T>[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Result<T>[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Result<T>[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Result<T[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]> {\n            return std::Sequence<T>(values);\n        \n}",
+      "usage": "std::result::Sequence<T>(values)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/result.wio",
+      "code": "use std::result;\n\nfn Answer() -> std::Result<i32> {\n    return std::Ok<i32>(42);\n}\n\nfn Entry() -> i32 {\n    let result = Answer();\n    if (result.IsError()) {\n        return 1;\n    }\n\n    return result.Value() == 42 ? 0 : 1;\n}\n"
+    }
+  ]
+}

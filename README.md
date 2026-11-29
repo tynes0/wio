@@ -1,7 +1,7 @@
 # Wio
 
 [![release validation](https://github.com/tynes0/wio/actions/workflows/v1-validation.yml/badge.svg?branch=main)](https://github.com/tynes0/wio/actions/workflows/v1-validation.yml)
-[Documentation](https://wio-web.vercel.app/) · [Downloads](https://github.com/tynes0/wio/releases) · [Language reference](docs/WIO_LANGUAGE_DRAFT.md) · [Examples](docs/WIO_EXAMPLES.md)
+[Documentation](https://wio-web.vercel.app/) · [Downloads](https://github.com/tynes0/wio/releases) · [Language reference](docs/en/syntax.md) · [Türkçe](docs/tr/overview.md) · [Examples](https://wio-web.vercel.app/#examples)
 
 **A statically typed language for native applications, tools, and embedded scripting—with a direct bridge to C++.**
 
@@ -14,8 +14,8 @@ or embed Wio modules in an existing C++ application.
 > intended Wio 1.0 surface, not an announcement that 1.0 has shipped. The release
 > line covered here is **0.20.8**; see Downloads for published artifacts.
 > Remaining 0.20.x family goals are not all completed by this first slice.
-> Parenthetical **(v1 target; pending)** labels identify accepted work that is
-> not yet complete. Examples use implemented syntax; performance figures are
+> **`*` means development is ongoing:** marked contracts may be absent or
+> partially implemented. Examples use implemented syntax; performance figures are
 > dated measurements, not promises about every program or the latest release.
 
 ## Contents
@@ -118,8 +118,6 @@ wio project run
 wio project run -- "two words" --verbose
 ```
 
-`project check` requires Wio 0.20.0 or newer; it is not part of 0.19.0.
-
 The primary manifest is `wio.makewio`. Project commands discover it in the current
 directory or its ancestors. Arguments after `--` belong to your application;
 the child process's exit code is preserved.
@@ -128,9 +126,9 @@ Use a project manifest for multi-file programs, native include directories,
 sources, libraries, host applications, and packaging—not a growing collection
 of single-file compiler flags.
 
-See [Getting started](docs/WIO_GETTING_STARTED.md),
-[CLI reference](docs/WIO_CLI_REFERENCE.md), and
-[Project system](docs/WIO_PROJECT_SYSTEM.md).
+See [Getting started](docs/en/getting-started.md),
+[CLI reference](docs/en/cli.md), and
+[Project system](docs/en/projects.md).
 
 ## Language at a glance
 
@@ -181,7 +179,7 @@ stack-allocated, and reference counting alone does not collect ownership cycles.
 
 Generics also cover objects, components, interfaces, aliases, constraints,
 specialization, and supported const arguments. See the
-[language reference](docs/WIO_LANGUAGE_DRAFT.md) for exact rules and boundaries.
+[language reference](docs/en/syntax.md) for exact rules and boundaries.
 
 ### Unicode literals and interpolation
 
@@ -204,8 +202,8 @@ fn Entry() -> i32
 
 Unicode text is not a synonym for C++ `wchar_t*`. Encoding, scalar/grapheme
 operations, normalization, and native conversions have explicit contracts.
-See the [standard library](docs/WIO_STD.md) and
-[Unicode text contract](docs/spec/WIO_LANGUAGE_SPEC_0_13.md).
+See the [standard library](docs/en/stdlib.md) and
+[Unicode text contract](https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_13.md).
 
 ### Result-based failure handling
 
@@ -239,7 +237,7 @@ fn Entry() -> i32
 `std::Option<T>` remains available for explicitly optional data.
 
 **Result-first standard APIs** are the intended uniform contract
-**(v1 target; pending across remaining std/intrinsic operations)**. Current
+**\***. Current
 releases still contain Option-returning retrieval APIs and compatibility
 `Try...`/Raw/Result variants; their removal is not implied by this example.
 
@@ -267,7 +265,7 @@ async fn Entry() -> i32
 implicitly turn every operation into a background thread. The runtime also
 provides explicit task start, cancellation, combinators, structured scopes, and
 worker/main-executor operations. Blocking waits remain explicit. See the
-[async model](docs/WIO_ASYNC_MODEL.md).
+[async model](docs/en/async.md).
 
 ### Attributes, reflection, and application lifecycles
 
@@ -327,10 +325,10 @@ application Demo
 Systems, fixed stages, ordering, and main-thread affinity extend this model.
 Attribute syntax in this README is exclusively `[Attribute]`; scoped
 `using cpp::header(...)` is unchanged. Removal of legacy `@...` and postfix
-attribute `with ...` acceptance is **(v1 target; pending)**.
+attribute `with ...` acceptance is **\***.
 
 See the [attribute contract](docs/WIO_ATTRIBUTE_SYSTEM_PLAN.md) and
-[application/system model](docs/WIO_0_17_APPLICATION_MODEL.md).
+[application/system model](docs/en/application.md).
 
 ## Native and VM backends
 
@@ -363,7 +361,7 @@ bytecode magically converted into optimized machine code.
 
 Native dependencies must be declared and deployed explicitly. Full SDK value
 coverage is separate from the currently qualified artifact paths
-**(v1 target; pending)**. Native calls are privileged, not sandboxed.
+**\***. Native calls are privileged, not sandboxed.
 
 See [C++ backend](docs/WIO_CPP_BACKEND.md),
 [VM artifacts](docs/WIO_VM_ARTIFACTS.md), and
@@ -455,11 +453,11 @@ Use the corresponding shared-library filename and host build settings on
 Linux/macOS. The SDK also provides commands/events, reflection, hot reload, and
 qualified task/session hosting. Full parity for every stable v1 host-observable
 value, ownership, async, application, and reload shape remains
-**(v1 target; pending)**; do not assume an arbitrary nested signature crosses
+**\***; do not assume an arbitrary nested signature crosses
 every native or VM ABI today.
 
-See [Interop guide](docs/WIO_INTEROP_GUIDE.md),
-[Host SDK](docs/WIO_SDK.md), and
+See [Interop guide](docs/en/native.md),
+[Host SDK](docs/en/sdk.md), and
 [SDK parity plan](docs/WIO_SDK_EVOLUTION_PLAN.md).
 
 ## Standard library
@@ -481,11 +479,11 @@ stack, and Unicode text does not imply full locale-sensitive collation.
 
 API consolidation, removal of redundant helpers, consistent Result-based errors,
 the agreed std formatting/access rules, and remaining performance work are
-**(v1 target; pending)**. These improvements are coordinated with the native
+**\***. These improvements are coordinated with the native
 optimization pass rather than treated as a second unrelated rewrite.
 
-See [std reference](docs/WIO_STD.md),
-[builtin method signatures](docs/WIO_BUILTIN_METHODS.md), and
+See [std reference](docs/en/stdlib.md),
+[builtin method signatures](docs/en/builtins.md), and
 [benchmark library/tool](tools/wio-bench/README.md).
 
 ## Measured performance
@@ -539,7 +537,7 @@ reference, not an identical algorithm.
 
 These results do not establish universal C++ parity, whole-program memory
 budgets, current VM speed, or C#/Python rankings. Native, non-JIT VM, and compiler
-throughput have separate open acceptance gates **(v1 target; pending)**.
+throughput have separate open acceptance gates **\***.
 The native 5–10% overhead objective is a workload-dependent target, not a
 measured language-wide guarantee.
 
@@ -547,16 +545,16 @@ measured language-wide guarantee.
 
 | Surface | Available now | Before v1 |
 | --- | --- | --- |
-| Core language | Components/objects/interfaces, generics, references, containers, matching, interpolation, async | Remaining coherence/specification and conformance closure (v1 target; pending) |
-| Attributes | Bracket syntax, user metadata, composition, bounded processors | Remove legacy attachment syntaxes and finish migration/tooling (v1 target; pending) |
-| std errors | Result, propagation, checked unwrap, UnitResult, explicit Option | Uniform Result-first fallible APIs and removal of redundant families (v1 target; pending) |
-| Backends | Native C++ and non-JIT VM; qualified executable/shared/static paths | Runtime, memory, generated-size and build-time budgets (v1 target; pending) |
-| C++/SDK | Typed bindings, supported POD/opaque/callback paths, host loading/reflection/reload | Complete stable v1 SDK parity and boundary qualification (v1 target; pending) |
-| Platforms | Focused Windows Debug, Linux Release, macOS Release backend gates | Full supported install/upgrade/toolchain/configuration matrix (v1 target; pending) |
-| Editor support | VS Code integration; CMake playground/source targets | Compiler-owned language service and aligned Rider/CLion/VS clients, Rider first (v1 target; pending) |
-| Developer tools | File/project checks and execution, manifests, build/package/env workflows | Deterministic formatter, baseline lint, unified structured diagnostics (v1 target; pending) |
-| Distribution | Archives/installers and explicit native dependency packaging | Complete dependency/package workflow, reproducibility/provenance and clean-machine acceptance (v1 target; pending) |
-| Documentation | Language/std/SDK guides, examples, builtin methods and issue/code references | Normative v1 consistency, versioned migration and real-project release gates (v1 target; pending) |
+| Core language | Components/objects/interfaces, generics, references, containers, matching, interpolation, async | Remaining coherence/specification and conformance closure * |
+| Attributes | Bracket syntax, user metadata, composition, bounded processors | Remove legacy attachment syntaxes and finish migration/tooling * |
+| std errors | Result, propagation, checked unwrap, UnitResult, explicit Option | Uniform Result-first fallible APIs and removal of redundant families * |
+| Backends | Native C++ and non-JIT VM; qualified executable/shared/static paths | Runtime, memory, generated-size and build-time budgets * |
+| C++/SDK | Typed bindings, supported POD/opaque/callback paths, host loading/reflection/reload | Complete stable v1 SDK parity and boundary qualification * |
+| Platforms | Focused Windows Debug, Linux Release, macOS Release backend gates | Full supported install/upgrade/toolchain/configuration matrix * |
+| Editor support | VS Code integration; CMake playground/source targets | Compiler-owned language service and aligned Rider/CLion/VS clients, Rider first * |
+| Developer tools | File/project checks and execution, manifests, build/package/env workflows | Deterministic formatter, baseline lint, unified structured diagnostics * |
+| Distribution | Archives/installers and explicit native dependency packaging | Complete dependency/package workflow, reproducibility/provenance and clean-machine acceptance * |
+| Documentation | Language/std/SDK guides, examples, builtin methods and issue/code references | Normative v1 consistency, versioned migration and real-project release gates * |
 
 Important current boundaries:
 
@@ -625,11 +623,11 @@ sample counts, output checksums, and timing/memory scope.
 
 | Start here | Go deeper |
 | --- | --- |
-| [Getting started](docs/WIO_GETTING_STARTED.md) | [Language reference](docs/WIO_LANGUAGE_DRAFT.md) |
-| [CLI reference](docs/WIO_CLI_REFERENCE.md) | [Project and manifest system](docs/WIO_PROJECT_SYSTEM.md) |
-| [Examples](docs/WIO_EXAMPLES.md) | [Interop](docs/WIO_INTEROP_GUIDE.md) and [Host SDK](docs/WIO_SDK.md) |
-| [Standard library](docs/WIO_STD.md) | [Builtin methods](docs/WIO_BUILTIN_METHODS.md) and [Async model](docs/WIO_ASYNC_MODEL.md) |
-| [Troubleshooting](docs/WIO_TROUBLESHOOTING.md) | [Error/status codes](docs/WIO_ERROR_CODES.md) |
+| [Getting started](docs/en/getting-started.md) | [Language reference](docs/en/syntax.md) |
+| [CLI reference](docs/en/cli.md) | [Project and manifest system](docs/en/projects.md) |
+| [Examples](docs/en/overview.md) | [Interop](docs/en/native.md) and [Host SDK](docs/en/sdk.md) |
+| [Standard library](docs/en/stdlib.md) | [Builtin methods](docs/en/builtins.md) and [Async model](docs/en/async.md) |
+| [Troubleshooting](docs/en/troubleshooting.md) | [Error/status codes](docs/WIO_ERROR_CODES.md) |
 | [V1 release plan](docs/WIO_V1_RELEASE_PLAN.md) | [Surface consolidation](docs/WIO_V1_SURFACE_CONSOLIDATION_PLAN.md) and [Post-v1 roadmap](docs/WIO_POST_V1_ROADMAP.md) |
 
 The [documentation index](docs/README.md) routes the remaining specifications,

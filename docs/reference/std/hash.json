@@ -1,0 +1,559 @@
+{
+  "name": "hash",
+  "baseline": "0.20.8",
+  "sourcePath": "std/hash.wio",
+  "sourceSha256": "133aa7a506d2773e43bf649b5fea678e1bd8c7f50ad0f3cee2d358a5bf652722",
+  "overview": {
+    "en": "Fast FNV-1a hashing and SHA-256 digest/text output.",
+    "tr": "Hızlı FNV-1a hash ile SHA-256 digest/metin çıktısı."
+  },
+  "notes": {
+    "en": "Hash defaults to FNV-1a for lookup; it is not cryptographic integrity/authentication. Use the distinct SHA-256 API when that digest is required. A digest alone does not establish publisher identity.",
+    "tr": "Hash arama için varsayılan FNV-1a kullanır; kriptografik doğrulama değildir. Gerektiğinde ayrı SHA-256 API kullanın. Digest tek başına yayıncı kimliği kurmaz."
+  },
+  "nativeHeaders": [
+    "std_hash.h"
+  ],
+  "entries": [
+    {
+      "id": "320a6a233f9853b9",
+      "module": "hash",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "9457860865515c62",
+      "module": "hash",
+      "kind": "realm",
+      "name": "hash",
+      "owner": "std",
+      "qualified": "std::hash",
+      "signature": "realm hash",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::hash"
+    },
+    {
+      "id": "8bfbc2535a80f782",
+      "module": "hash",
+      "kind": "function",
+      "name": "Fnv1a32",
+      "owner": "std::hash",
+      "qualified": "std::hash::Fnv1a32",
+      "signature": "fn Fnv1a32(value: string) -> u32",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the 32-bit FNV-1a hash.",
+        "tr": "32 bit FNV-1a hash hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a32)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Fnv1a32",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Fnv1a32(value: string) -> u32;",
+      "usage": "std::hash::Fnv1a32(value)"
+    },
+    {
+      "id": "7f617aec287abda4",
+      "module": "hash",
+      "kind": "function",
+      "name": "Fnv1a64",
+      "owner": "std::hash",
+      "qualified": "std::hash::Fnv1a64",
+      "signature": "fn Fnv1a64(value: string) -> u64",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the 64-bit FNV-1a hash.",
+        "tr": "64 bit FNV-1a hash hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a64)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Fnv1a64",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Fnv1a64(value: string) -> u64;",
+      "usage": "std::hash::Fnv1a64(value)"
+    },
+    {
+      "id": "4c7c7c9db3ded1b4",
+      "module": "hash",
+      "kind": "function",
+      "name": "Fnv1a32",
+      "owner": "std::hash",
+      "qualified": "std::hash::Fnv1a32",
+      "signature": "fn Fnv1a32(value: byte[]) -> u32",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the 32-bit FNV-1a hash.",
+        "tr": "32 bit FNV-1a hash hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a32Bytes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Fnv1a32Bytes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Fnv1a32(value: byte[]) -> u32;",
+      "usage": "std::hash::Fnv1a32(value)"
+    },
+    {
+      "id": "ed505707501165ae",
+      "module": "hash",
+      "kind": "function",
+      "name": "Fnv1a64",
+      "owner": "std::hash",
+      "qualified": "std::hash::Fnv1a64",
+      "signature": "fn Fnv1a64(value: byte[]) -> u64",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the 64-bit FNV-1a hash.",
+        "tr": "64 bit FNV-1a hash hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a64Bytes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Fnv1a64Bytes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Fnv1a64(value: byte[]) -> u64;",
+      "usage": "std::hash::Fnv1a64(value)"
+    },
+    {
+      "id": "e2e140283205b785",
+      "module": "hash",
+      "kind": "function",
+      "name": "Hash",
+      "owner": "std::hash",
+      "qualified": "std::hash::Hash",
+      "signature": "fn Hash(value: string) -> u64",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the module's default noncryptographic FNV-1a hash.",
+        "tr": "Modülün varsayılan kriptografik olmayan FNV-1a hash'ini hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Hash(value: string) -> u64 {\n            return Fnv1a64(value);\n        \n}",
+      "usage": "std::hash::Hash(value)"
+    },
+    {
+      "id": "325c703691a6b6b4",
+      "module": "hash",
+      "kind": "function",
+      "name": "Hash",
+      "owner": "std::hash",
+      "qualified": "std::hash::Hash",
+      "signature": "fn Hash(value: byte[]) -> u64",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the module's default noncryptographic FNV-1a hash.",
+        "tr": "Modülün varsayılan kriptografik olmayan FNV-1a hash'ini hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Hash(value: byte[]) -> u64 {\n            return Fnv1a64(value);\n        \n}",
+      "usage": "std::hash::Hash(value)"
+    },
+    {
+      "id": "18d634e527c54adc",
+      "module": "hash",
+      "kind": "function",
+      "name": "HashValue",
+      "owner": "std::hash",
+      "qualified": "std::hash::HashValue",
+      "signature": "fn HashValue<T>(value: T) -> u64",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Hash a value using the supported representation/equality contract.",
+        "tr": "Desteklenen gösterim/eşitlik sözleşmesiyle değer hash'ler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HashValue<T>(value: T) -> u64 {\n            return Hash(convert::ToString<T>(value));\n        \n}",
+      "usage": "std::hash::HashValue<T>(value)"
+    },
+    {
+      "id": "07f15c86c79a9f50",
+      "module": "hash",
+      "kind": "function",
+      "name": "Sha256",
+      "owner": "std::hash",
+      "qualified": "std::hash::Sha256",
+      "signature": "fn Sha256(value: string) -> string",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the declared SHA-256 text/digest representation.",
+        "tr": "Bildirilen SHA-256 metin/digest gösterimini hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Sha256",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sha256(value: string) -> string;",
+      "usage": "std::hash::Sha256(value)"
+    },
+    {
+      "id": "a7297fbff67ce52d",
+      "module": "hash",
+      "kind": "function",
+      "name": "Sha256",
+      "owner": "std::hash",
+      "qualified": "std::hash::Sha256",
+      "signature": "fn Sha256(value: byte[]) -> string",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the declared SHA-256 text/digest representation.",
+        "tr": "Bildirilen SHA-256 metin/digest gösterimini hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256Bytes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Sha256Bytes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sha256(value: byte[]) -> string;",
+      "usage": "std::hash::Sha256(value)"
+    },
+    {
+      "id": "0591c3eaa075c472",
+      "module": "hash",
+      "kind": "function",
+      "name": "Sha256Digest",
+      "owner": "std::hash",
+      "qualified": "std::hash::Sha256Digest",
+      "signature": "fn Sha256Digest(value: string) -> byte[]",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the SHA-256 byte digest.",
+        "tr": "SHA-256 byte digest hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256Digest)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Sha256Digest",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "byte[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sha256Digest(value: string) -> byte[];",
+      "usage": "std::hash::Sha256Digest(value)"
+    },
+    {
+      "id": "2d477c1b7ef8c839",
+      "module": "hash",
+      "kind": "function",
+      "name": "Sha256Digest",
+      "owner": "std::hash",
+      "qualified": "std::hash::Sha256Digest",
+      "signature": "fn Sha256Digest(value: byte[]) -> byte[]",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the SHA-256 byte digest.",
+        "tr": "SHA-256 byte digest hesaplar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256DigestBytes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_hash::Sha256DigestBytes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "byte[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sha256Digest(value: byte[]) -> byte[];",
+      "usage": "std::hash::Sha256Digest(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/hash.wio",
+      "code": "use std::hash as hash;\n\nfn Entry() -> i32 {\n    let lookup = hash::Fnv1a64(\"Wio\");\n    let digest = hash::Sha256(\"Wio\");\n    return digest.Count() == 64usize and lookup != 0u64 ? 0 : 1;\n}\n"
+    }
+  ]
+}

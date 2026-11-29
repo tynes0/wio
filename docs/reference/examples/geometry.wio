@@ -1,0 +1,7 @@
+use std::geometry as geometry;
+
+fn Entry() -> i32 {
+    let bounds = geometry::Rect(0.0, 0.0, 10.0, 10.0);
+    let point = geometry::Point(3.0, 4.0);
+    return geometry::Contains(bounds, point) ? 0 : 1;
+}

@@ -29,6 +29,57 @@ The 2026-11-29 packaging followup adds KI-016, observed while preparing
 The same day's VM library build-path work adds KI-017 for GNU Windows CMake
 wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 
+## Reference-program findings
+
+Documentation renewal on **2026-11-29**, using the unchanged 0.20.8 compiler
+and VM, adds KI-021 through KI-024. It checks only new reference programs, not a
+full compiler suite. Older issue evidence retains its original scope.
+
+### KI-021 — tuple Make concrete pack return mismatch (open)
+
+`std::tuple::Make<i32, string>(42, "Wio")` fails Wio analysis: expected
+`Tuple<i32, string>`, got `Tuple<Args...>` at `std/tuple.wio:50`.
+Direct `std::tuple::Tuple<i32, string>(42, "Wio")` is the documented workaround
+and passes frontend analysis. This is not a native-versus-VM runtime claim;
+analysis rejects before either backend. The source declaration remains indexed
+with a development marker. Closure requires a concrete-pack regression on both
+backends, not removal of the reference warning alone.
+
+### KI-022 — resource Owned example fails in VM (open)
+
+The new `docs/reference/examples/resource.wio` constructs `MakeOwned<i32>`,
+calls `Dispose` twice and verifies one close. Native exits 0. The current VM
+fails with **WVM1042: Store requires an initialized mutable place**. This also
+reproduces in an isolated resource-only runtime test, not just the all-std batch.
+Observed on Windows with unchanged 0.20.8 implementation; exact failing store
+and root cause are not yet established. Do not claim all Owned operations are
+broken or silently weaken lifecycle checks. There is no qualified VM workaround.
+The example and relevant API records carry `*`; native behavior remains usable.
+Closure requires source-level native/VM resource and global-state regressions.
+
+### KI-023 — array Get Option result fails in VM (open)
+
+The built-in example containing `values.Get(0usize).Value()` succeeds natively
+but fails on the current Windows VM with **WVM1161: Dynamic dispatch requires
+a live object receiver**. It reproduces in the isolated built-ins program.
+`docs/reference/known-issues/array-get.wio` preserves the reduced source for
+future triage; the exact reduced file is not separately runtime-qualified yet.
+Do not generalize this observation to every Option operation or every Get.
+The built-in table marks this path `*`. For a known-valid index, At is a
+different, strict retrieval alternative, not a drop-in absence-preserving fix.
+Closure requires both in-range and missing-index behavior on native/VM.
+
+### KI-024 — tuple access intrinsic is unavailable in VM (open)
+
+`docs/reference/examples/tuple.wio` uses the direct concrete Tuple constructor
+and indexed access, avoiding KI-021's Make helper. It exits 0 natively, but the
+current Windows VM fails with **WVM1036: Opcode is not implemented by this VM
+runtime slice: IntrinsicCall**. An isolated tuple-only run reproduces it.
+Root-cause implementation work is outside this documentation change. The module
+example is marked `*`; frontend acceptance is not claimed runtime parity.
+Closure needs concrete heterogeneous pack construction, access and cleanup
+tests through both backends.
+
 ## How to read this register
 
 - **Defect**: an observed failure or a documented implementation/performance
@@ -506,7 +557,7 @@ produces no movement in VM. This is independent of its lower render FPS.
 The application-delta differential gate and affected application/cleanup tests
 pass on Windows, Linux and macOS. Existing delta-context, schedule and fixed-stage
 fixtures also match locally. Rebuild old application bytecode: its literal zero
-cannot be repaired by a runner update. See [release qualification](WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
+cannot be repaired by a runner update. See [release qualification](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
 
 ### KI-019 — VM component value copies alias source storage (fixed in 0.20.8)
 

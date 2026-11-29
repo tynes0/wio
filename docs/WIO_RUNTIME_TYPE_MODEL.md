@@ -20,7 +20,7 @@ Some parts are already implemented, while others are planned but not yet fully
 shipped.
 
 For current syntax and stabilized semantics, see
-[`WIO_LANGUAGE_DRAFT.md`](./WIO_LANGUAGE_DRAFT.md).
+[`WIO_LANGUAGE_DRAFT.md`](en/syntax.md).
 
 For the current `v1` freeze, this document should be read in three layers:
 

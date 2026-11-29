@@ -55,3 +55,22 @@ deyim match'i eylem yapabilir. Örüntü bağlamaları seçilen kolun kapsamınd
 C/C++ switch fallthrough davranışı varsaymayın; flagset'i tek enum durumu gibi
 yorumlamayın. Desteklenmeyen veya eksik eşleştirme sessizce başka kolu seçmemeli,
 tanı üretmelidir.
+
+```wio
+fn Describe(value: i32) -> string {
+    return match (value) {
+        0: "zero";
+        1 or 2: "small";
+        3...9 if value != 5: "range";
+        assumed: "other";
+    };
+}
+```
+
+`Some(value)`/`None()` ve `Ok(value)`/`Err(error)` mevcut Option/Result payload'ını
+açar. `[first, second]` tam uzunluklu array eşler. Bağlamalar boolean guard'ın
+eriştiği değişmez, kola yerel değerlerdir. Guard kapsam tamlığını kanıtlamaz;
+girdi bir kez değerlendirilir. Enum/Option/Result değer match'i tüm durumlar
+guardsız kapsanıyorsa assumed istemez. Tekrarlanan guardsız durum hatadır.
+Kullanılıyorsa `assumed` son ve guardsızdır. Deyim match'i hayalî sonuç değeri
+veya gereksiz assumed kolu üretmek zorunda değildir.

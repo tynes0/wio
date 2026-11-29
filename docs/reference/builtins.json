@@ -701,9 +701,9 @@
       "section": "Arrays: T[] and [T; N]",
       "group": "Shared by both array types — no mutable receiver required",
       "signature": "Get(index: usize) -> std::Option<T>",
-      "description": "`Some` for a valid index, otherwise `None`.",
+      "description": "`Some` for a valid index, otherwise `None`. * The current VM array-Get/Option.Value example fails with WVM1161 (KI-023); native succeeds. Use At only when the index is known valid; it is not the same absence contract.",
       "requirement": "",
-      "descriptionTr": "Geçerli indiste `Some`; aksi durumda `None`."
+      "descriptionTr": "Geçerli indiste `Some`; aksi durumda `None`. * Mevcut VM array-Get/Option.Value örneği WVM1161 verir (KI-023); native çalışır. At yalnız indis geçerliyken kullanılabilir; aynı yokluk sözleşmesi değildir."
     },
     {
       "section": "Arrays: T[] and [T; N]",

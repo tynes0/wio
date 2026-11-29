@@ -20,7 +20,7 @@ Notes:
 - [x] Qualify 21 affected gates on each of Windows, Linux and macOS (63/63),
   plus 21/21 locally and three existing application scheduling fixtures.
   Recheck unchanged headless Pacman movement traces. No rendering-FPS or
-  universal-parity claim. See [release evidence](docs/WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
+  universal-parity claim. See [release evidence](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
 
 ## Analysis-only project checks — 2026-11-27 (unreleased)
 

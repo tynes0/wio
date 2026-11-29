@@ -1,0 +1,10 @@
+use std::semver as semver;
+
+fn Entry() -> i32 {
+    let version = semver::Parse("1.2.3");
+    if (version.IsNone()) {
+        return 1;
+    }
+
+    return version.Value().Major() == 1u64 ? 0 : 1;
+}

@@ -1,0 +1,3163 @@
+{
+  "name": "buffer",
+  "baseline": "0.20.8",
+  "sourcePath": "std/buffer.wio",
+  "sourceSha256": "90e63c1b9096bf19d992ee576a4c441a94d92dd499685d10b0af1c8385ac3a06",
+  "overview": {
+    "en": "Resizable byte storage, cursor-based reads/writes, little-endian integers and owner/generation-checked reusable pools.",
+    "tr": "Büyüyebilir byte depolama, cursor tabanlı okuma/yazma, little-endian tamsayı ve owner/generation denetimli pool."
+  },
+  "notes": {
+    "en": "Core types are declared under std::heap with aliases elsewhere. Count, capacity and position differ. Returning a pool handle ends that rental; an old generation cannot access a reused slot. Try APIs remain current until the std migration.",
+    "tr": "Çekirdek türler std::heap altında, takma adlar diğer kapsamlardadır. Count, capacity, position farklıdır. Handle iadesi kiralamayı bitirir; eski generation yeni slot'a erişemez. Try API geçişe kadar korunur."
+  },
+  "nativeHeaders": [
+    "std_utility.h"
+  ],
+  "entries": [
+    {
+      "id": "0cb650d692631933",
+      "module": "buffer",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "08eea092f7a49ec6",
+      "module": "buffer",
+      "kind": "realm",
+      "name": "heap",
+      "owner": "std",
+      "qualified": "std::heap",
+      "signature": "realm heap",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::heap"
+    },
+    {
+      "id": "7d4c66c1c8a0b54d",
+      "module": "buffer",
+      "kind": "function",
+      "name": "NextPoolOwnerIdNative",
+      "owner": "std::heap",
+      "qualified": "std::heap::NextPoolOwnerIdNative",
+      "signature": "fn NextPoolOwnerIdNative() -> u64",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Allocate the pool owner's identity used in handle validation.",
+        "tr": "Handle doğrulamada kullanılan pool-owner kimliğini ayırır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_heap::NextPoolOwnerId)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_heap::NextPoolOwnerId",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NextPoolOwnerIdNative() -> u64;",
+      "usage": "std::heap::NextPoolOwnerIdNative()"
+    },
+    {
+      "id": "30aedee12d3b3af3",
+      "module": "buffer",
+      "kind": "function",
+      "name": "WriteByteBufferNative",
+      "owner": "std::heap",
+      "qualified": "std::heap::WriteByteBufferNative",
+      "signature": "fn WriteByteBufferNative(destination: ref byte[], position: usize, source: view byte[]) -> usize",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Write buffer contents through the native byte-I/O helper.",
+        "tr": "Buffer içeriğini native byte-G/Ç yardımcısıyla yazar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_heap::WriteByteBuffer)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_heap::WriteByteBuffer",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "destination",
+          "type": "ref byte[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "position",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "source",
+          "type": "view byte[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn WriteByteBufferNative(destination: ref byte[], position: usize, source: view byte[]) -> usize;",
+      "usage": "std::heap::WriteByteBufferNative(destination, position, source)"
+    },
+    {
+      "id": "4c677334a3546238",
+      "module": "buffer",
+      "kind": "component",
+      "name": "PoolHandle",
+      "owner": "std::heap",
+      "qualified": "std::heap::PoolHandle",
+      "signature": "component PoolHandle",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::heap::PoolHandle"
+    },
+    {
+      "id": "569962e45b365a35",
+      "module": "buffer",
+      "kind": "field",
+      "name": "owner",
+      "owner": "std::heap::PoolHandle",
+      "qualified": "std::heap::PoolHandle::owner",
+      "signature": "owner: u64",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.owner"
+    },
+    {
+      "id": "87d950cfecbd36b3",
+      "module": "buffer",
+      "kind": "field",
+      "name": "index",
+      "owner": "std::heap::PoolHandle",
+      "qualified": "std::heap::PoolHandle::index",
+      "signature": "index: usize",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.index"
+    },
+    {
+      "id": "29becc7fd55ca411",
+      "module": "buffer",
+      "kind": "field",
+      "name": "generation",
+      "owner": "std::heap::PoolHandle",
+      "qualified": "std::heap::PoolHandle::generation",
+      "signature": "generation: u32",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.generation"
+    },
+    {
+      "id": "95a7f74879f96d8a",
+      "module": "buffer",
+      "kind": "function",
+      "name": "IsValid",
+      "owner": "std::heap",
+      "qualified": "std::heap::IsValid",
+      "signature": "fn IsValid(handle: PoolHandle) -> bool",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
+        "tr": "Her bit desenini geçerli saymadan handle/değeri doğrular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsValid(handle: PoolHandle) -> bool {\n            return handle.owner != 0u64 and handle.generation != 0u32;\n        \n}",
+      "usage": "std::heap::IsValid(handle)"
+    },
+    {
+      "id": "be809c7b44620780",
+      "module": "buffer",
+      "kind": "object",
+      "name": "ByteBuffer",
+      "owner": "std::heap",
+      "qualified": "std::heap::ByteBuffer",
+      "signature": "object ByteBuffer",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::heap::ByteBuffer"
+    },
+    {
+      "id": "fa300210e1d28013",
+      "module": "buffer",
+      "kind": "field",
+      "name": "data",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::data",
+      "signature": "data: byte[]",
+      "visibility": "private",
+      "line": 25,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.data"
+    },
+    {
+      "id": "26f9f3b1a4a0e1e8",
+      "module": "buffer",
+      "kind": "field",
+      "name": "position",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::position",
+      "signature": "position: usize",
+      "visibility": "private",
+      "line": 26,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.position"
+    },
+    {
+      "id": "01f0bf067bd54207",
+      "module": "buffer",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n                self.data = [];\n                self.position = 0usize;\n            \n}",
+      "usage": "std::heap::ByteBuffer()"
+    },
+    {
+      "id": "5d3fdd6c3ed9be40",
+      "module": "buffer",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::OnConstruct",
+      "signature": "fn OnConstruct(capacity: usize)",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "capacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested reserved capacity; it is distinct from logical element count.",
+            "tr": "İstenen ayrılmış kapasite; mantıksal eleman sayısından farklıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(capacity: usize) {\n                self.data = [];\n                self.data.Reserve(capacity);\n                self.position = 0usize;\n            \n}",
+      "usage": "std::heap::ByteBuffer(capacity)"
+    },
+    {
+      "id": "abdf3e31347719ce",
+      "module": "buffer",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::OnConstruct",
+      "signature": "fn OnConstruct(values: byte[])",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(values: byte[]) {\n                self.data = values.Clone();\n                self.position = 0usize;\n            \n}",
+      "usage": "std::heap::ByteBuffer(values)"
+    },
+    {
+      "id": "10eaeb68946fb29b",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n                return self.data.Count();\n            \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "649caf990ea9d189",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Capacity",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Capacity",
+      "signature": "fn Capacity() -> usize",
+      "visibility": "public",
+      "line": 48,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report reserved storage capacity, distinct from the current count.",
+        "tr": "Mevcut sayıdan farklı olan ayrılmış kapasiteyi bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Capacity() -> usize {\n                return self.data.Capacity();\n            \n}",
+      "usage": "receiver.Capacity()"
+    },
+    {
+      "id": "274f1fa5395ef867",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Position",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Position",
+      "signature": "fn Position() -> usize",
+      "visibility": "public",
+      "line": 52,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the current reader/writer cursor.",
+        "tr": "Mevcut reader/writer konumunu bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Position() -> usize {\n                return self.position;\n            \n}",
+      "usage": "receiver.Position()"
+    },
+    {
+      "id": "44e77d9ff88326a5",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Remaining",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Remaining",
+      "signature": "fn Remaining() -> usize",
+      "visibility": "public",
+      "line": 56,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the available contents after the current cursor.",
+        "tr": "Mevcut cursor sonrasındaki kullanılabilir içeriği bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Remaining() -> usize {\n                if (self.position >= self.data.Count()) {\n                    return 0usize;\n                }\n                return self.data.Count() - self.position;\n            \n}",
+      "usage": "receiver.Remaining()"
+    },
+    {
+      "id": "35d5df9171fa9205",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Empty",
+      "signature": "fn Empty() -> bool",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty() -> bool {\n                return self.data.Empty();\n            \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "bf4fa897f0d1a9b2",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Reserve",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Reserve",
+      "signature": "fn Reserve(capacity: usize)",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Request capacity without adding logical elements.",
+        "tr": "Mantıksal eleman eklemeden kapasite ister."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "capacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested reserved capacity; it is distinct from logical element count.",
+            "tr": "İstenen ayrılmış kapasite; mantıksal eleman sayısından farklıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Reserve(capacity: usize) {\n                self.data.Reserve(capacity);\n            \n}",
+      "usage": "receiver.Reserve(capacity)"
+    },
+    {
+      "id": "0d826c1b5509d8f8",
+      "module": "buffer",
+      "kind": "method",
+      "name": "ShrinkToFit",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::ShrinkToFit",
+      "signature": "fn ShrinkToFit()",
+      "visibility": "public",
+      "line": 71,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Request release of excess reserved capacity.",
+        "tr": "Fazla ayrılmış kapasitenin bırakılmasını ister."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ShrinkToFit() {\n                self.data.ShrinkToFit();\n            \n}",
+      "usage": "receiver.ShrinkToFit()"
+    },
+    {
+      "id": "d9810678186fe642",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Rewind",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Rewind",
+      "signature": "fn Rewind()",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Move the cursor back to its initial position.",
+        "tr": "Cursor'ı başlangıca alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Rewind() {\n                self.position = 0usize;\n            \n}",
+      "usage": "receiver.Rewind()"
+    },
+    {
+      "id": "50ea7a0f0c0868d8",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Seek",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Seek",
+      "signature": "fn Seek(position: usize) -> bool",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Move the cursor according to the requested origin/offset contract.",
+        "tr": "İstenen başlangıç/offset sözleşmesine göre cursor taşır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "position",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Seek(position: usize) -> bool {\n                if (position > self.data.Count()) {\n                    return false;\n                }\n                self.position = position;\n                return true;\n            \n}",
+      "usage": "receiver.Seek(position)"
+    },
+    {
+      "id": "a69b7511cf8d97be",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Clear",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Clear",
+      "signature": "fn Clear()",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Clear() {\n                self.data.Clear();\n                self.position = 0usize;\n            \n}",
+      "usage": "receiver.Clear()"
+    },
+    {
+      "id": "157629cf2129b983",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Write",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Write",
+      "signature": "fn Write(value: byte)",
+      "visibility": "public",
+      "line": 92,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "byte",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Write(value: byte) {\n                if (self.position < self.data.Count()) {\n                    self.data[self.position] = value;\n                } else {\n                    self.data.Push(value);\n                }\n                self.position += 1usize;\n            \n}",
+      "usage": "receiver.Write(value)"
+    },
+    {
+      "id": "00333df704778a1a",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Write",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Write",
+      "signature": "fn Write(values: byte[])",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "byte[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared byte[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Write(values: byte[]) {\n                for (value in values) {\n                    self.Write(value);\n                }\n            \n}",
+      "usage": "receiver.Write(values)"
+    },
+    {
+      "id": "9624e4db173c8fb8",
+      "module": "buffer",
+      "kind": "method",
+      "name": "WriteBlock",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::WriteBlock",
+      "signature": "fn WriteBlock(values: view byte[])",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write the specified byte block/range.",
+        "tr": "Belirtilen byte bloğu/aralığını yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "view byte[]",
+          "mode": "view",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Read-only borrowed argument; its source must remain valid for the permitted use.",
+            "tr": "Salt okunur ödünç argüman; izinli kullanım süresince kaynak geçerli kalmalıdır."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteBlock(values: view byte[]) {\n                if (values.Empty()) return;\n\n                self.position = WriteByteBufferNative(ref self.data, self.position, values);\n            \n}",
+      "usage": "receiver.WriteBlock(values)"
+    },
+    {
+      "id": "a6cecc8bc0448519",
+      "module": "buffer",
+      "kind": "method",
+      "name": "WriteU16LE",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::WriteU16LE",
+      "signature": "fn WriteU16LE(value: u16)",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 16-bit value using little-endian representation.",
+        "tr": "İşaretsiz 16 bit değeri little-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU16LE(value: u16) {\n                self.Write((value & 0xFFu16) fit byte);\n                self.Write(((value >> 8u16) & 0xFFu16) fit byte);\n            \n}",
+      "usage": "receiver.WriteU16LE(value)"
+    },
+    {
+      "id": "744e3a46c53f98ed",
+      "module": "buffer",
+      "kind": "method",
+      "name": "WriteU32LE",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::WriteU32LE",
+      "signature": "fn WriteU32LE(value: u32)",
+      "visibility": "public",
+      "line": 120,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 32-bit value using little-endian representation.",
+        "tr": "İşaretsiz 32 bit değeri little-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU32LE(value: u32) {\n                self.Write((value & 0xFFu32) fit byte);\n                self.Write(((value >> 8u32) & 0xFFu32) fit byte);\n                self.Write(((value >> 16u32) & 0xFFu32) fit byte);\n                self.Write(((value >> 24u32) & 0xFFu32) fit byte);\n            \n}",
+      "usage": "receiver.WriteU32LE(value)"
+    },
+    {
+      "id": "bec8df55b993101a",
+      "module": "buffer",
+      "kind": "method",
+      "name": "WriteU64LE",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::WriteU64LE",
+      "signature": "fn WriteU64LE(value: u64)",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Write an unsigned 64-bit value using little-endian representation.",
+        "tr": "İşaretsiz 64 bit değeri little-endian gösterimle yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn WriteU64LE(value: u64) {\n                self.Write((value & 0xFFu64) fit byte);\n                self.Write(((value >> 8u64) & 0xFFu64) fit byte);\n                self.Write(((value >> 16u64) & 0xFFu64) fit byte);\n                self.Write(((value >> 24u64) & 0xFFu64) fit byte);\n                self.Write(((value >> 32u64) & 0xFFu64) fit byte);\n                self.Write(((value >> 40u64) & 0xFFu64) fit byte);\n                self.Write(((value >> 48u64) & 0xFFu64) fit byte);\n                self.Write(((value >> 56u64) & 0xFFu64) fit byte);\n            \n}",
+      "usage": "receiver.WriteU64LE(value)"
+    },
+    {
+      "id": "67e5815254d2a05d",
+      "module": "buffer",
+      "kind": "method",
+      "name": "TryRead",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::TryRead",
+      "signature": "fn TryRead(value: ref byte) -> bool",
+      "visibility": "public",
+      "line": 138,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Attempt the operation: Read the declared unit/count from the source. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Kaynaktan bildirilen birim/sayıyı okur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref byte",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryRead(value: ref byte) -> bool {\n                if (self.position >= self.data.Count()) {\n                    return false;\n                }\n                value = self.data[self.position];\n                self.position += 1usize;\n                return true;\n            \n}",
+      "usage": "receiver.TryRead(value)"
+    },
+    {
+      "id": "5d743bb3d3c41e0f",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Read",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Read",
+      "signature": "fn Read() -> byte",
+      "visibility": "public",
+      "line": 147,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Read the declared unit/count from the source.",
+        "tr": "Kaynaktan bildirilen birim/sayıyı okur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "byte",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Read() -> byte {\n                mut value = 0u8;\n                if (not self.TryRead(ref value)) {\n                    std::Panic(\"ByteBuffer.Read reached the end of the buffer.\");\n                }\n                return value;\n            \n}",
+      "usage": "receiver.Read()"
+    },
+    {
+      "id": "79e691b08ed3daba",
+      "module": "buffer",
+      "kind": "method",
+      "name": "TryReadU16LE",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::TryReadU16LE",
+      "signature": "fn TryReadU16LE(value: ref u16) -> bool",
+      "visibility": "public",
+      "line": 155,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Attempt the operation: Read an unsigned 16-bit value using little-endian representation. Inspect status and output parameters.",
+        "tr": "İşlemi dener: İşaretsiz 16 bit değeri little-endian gösterimle okur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref u16",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryReadU16LE(value: ref u16) -> bool {\n                if (self.Remaining() < 2usize) {\n                    return false;\n                }\n                value = (self.Read() fit u16) |\n                    ((self.Read() fit u16) << 8u16);\n                return true;\n            \n}",
+      "usage": "receiver.TryReadU16LE(value)"
+    },
+    {
+      "id": "58131c2d3d92f8a5",
+      "module": "buffer",
+      "kind": "method",
+      "name": "TryReadU32LE",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::TryReadU32LE",
+      "signature": "fn TryReadU32LE(value: ref u32) -> bool",
+      "visibility": "public",
+      "line": 164,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Attempt the operation: Read an unsigned 32-bit value using little-endian representation. Inspect status and output parameters.",
+        "tr": "İşlemi dener: İşaretsiz 32 bit değeri little-endian gösterimle okur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref u32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryReadU32LE(value: ref u32) -> bool {\n                if (self.Remaining() < 4usize) {\n                    return false;\n                }\n                value = (self.Read() fit u32) |\n                    ((self.Read() fit u32) << 8u32) |\n                    ((self.Read() fit u32) << 16u32) |\n                    ((self.Read() fit u32) << 24u32);\n                return true;\n            \n}",
+      "usage": "receiver.TryReadU32LE(value)"
+    },
+    {
+      "id": "d91d86cf7015db8d",
+      "module": "buffer",
+      "kind": "method",
+      "name": "TryReadU64LE",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::TryReadU64LE",
+      "signature": "fn TryReadU64LE(value: ref u64) -> bool",
+      "visibility": "public",
+      "line": 175,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Attempt the operation: Read an unsigned 64-bit value using little-endian representation. Inspect status and output parameters.",
+        "tr": "İşlemi dener: İşaretsiz 64 bit değeri little-endian gösterimle okur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref u64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryReadU64LE(value: ref u64) -> bool {\n                if (self.Remaining() < 8usize) {\n                    return false;\n                }\n                value = (self.Read() fit u64) |\n                    ((self.Read() fit u64) << 8u64) |\n                    ((self.Read() fit u64) << 16u64) |\n                    ((self.Read() fit u64) << 24u64) |\n                    ((self.Read() fit u64) << 32u64) |\n                    ((self.Read() fit u64) << 40u64) |\n                    ((self.Read() fit u64) << 48u64) |\n                    ((self.Read() fit u64) << 56u64);\n                return true;\n            \n}",
+      "usage": "receiver.TryReadU64LE(value)"
+    },
+    {
+      "id": "57ea4cacf9473a33",
+      "module": "buffer",
+      "kind": "method",
+      "name": "At",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::At",
+      "signature": "fn At(index: usize) -> byte",
+      "visibility": "public",
+      "line": 190,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "byte",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At(index: usize) -> byte {\n                return self.data[index];\n            \n}",
+      "usage": "receiver.At(index)"
+    },
+    {
+      "id": "726fb4e9826864f1",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Get",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Get",
+      "signature": "fn Get(index: usize) -> std::Option<byte>",
+      "visibility": "public",
+      "line": 194,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "std::Option<byte>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get(index: usize) -> std::Option<byte> {\n                return self.data.Get(index);\n            \n}",
+      "usage": "receiver.Get(index)"
+    },
+    {
+      "id": "a8555b2b60aa67fd",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Set",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Set",
+      "signature": "fn Set(index: usize, value: byte) -> bool",
+      "visibility": "public",
+      "line": 198,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Store the supplied value at the declared position/key.",
+        "tr": "Verilen değeri belirtilen konum/anahtara yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "byte",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared byte type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen byte türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Set(index: usize, value: byte) -> bool {\n                if (index >= self.data.Count()) {\n                    return false;\n                }\n                self.data[index] = value;\n                return true;\n            \n}",
+      "usage": "receiver.Set(index, value)"
+    },
+    {
+      "id": "734bdd1cd77231e8",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Slice",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Slice",
+      "signature": "fn Slice(start: usize, count: usize) -> byte[]",
+      "visibility": "public",
+      "line": 206,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "byte[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Slice(start: usize, count: usize) -> byte[] {\n                return self.data.Slice(start, count);\n            \n}",
+      "usage": "receiver.Slice(start, count)"
+    },
+    {
+      "id": "3c5793a5629f42c3",
+      "module": "buffer",
+      "kind": "method",
+      "name": "ToArray",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::ToArray",
+      "signature": "fn ToArray() -> byte[]",
+      "visibility": "public",
+      "line": 210,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "byte[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns byte[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan byte[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray() -> byte[] {\n                return self.data.Clone();\n            \n}",
+      "usage": "receiver.ToArray()"
+    },
+    {
+      "id": "a7bb75e4b49bf9ee",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Clone",
+      "owner": "std::heap::ByteBuffer",
+      "qualified": "std::heap::ByteBuffer::Clone",
+      "signature": "fn Clone() -> ByteBuffer",
+      "visibility": "public",
+      "line": 214,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
+        "tr": "Bildirilen kopyayı üretir; saklı object handle normal kimlik sözleşmesini korur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "ByteBuffer",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ByteBuffer directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ByteBuffer döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Clone() -> ByteBuffer {\n                let copy = ByteBuffer(self.Capacity());\n                copy.WriteBlock(ref self.data);\n                copy.Seek(self.position);\n                return copy;\n            \n}",
+      "usage": "receiver.Clone()"
+    },
+    {
+      "id": "b8dd3ffa5db172c2",
+      "module": "buffer",
+      "kind": "object",
+      "name": "BytePool",
+      "owner": "std::heap",
+      "qualified": "std::heap::BytePool",
+      "signature": "object BytePool",
+      "visibility": "public",
+      "line": 222,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::heap::BytePool"
+    },
+    {
+      "id": "bff6d35f0c2ea287",
+      "module": "buffer",
+      "kind": "field",
+      "name": "buffers",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::buffers",
+      "signature": "buffers: ByteBuffer[]",
+      "visibility": "private",
+      "line": 223,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.buffers"
+    },
+    {
+      "id": "e48238fa30881677",
+      "module": "buffer",
+      "kind": "field",
+      "name": "used",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::used",
+      "signature": "used: bit[]",
+      "visibility": "private",
+      "line": 224,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.used"
+    },
+    {
+      "id": "f2ba3381a6c187ba",
+      "module": "buffer",
+      "kind": "field",
+      "name": "generations",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::generations",
+      "signature": "generations: u32[]",
+      "visibility": "private",
+      "line": 225,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.generations"
+    },
+    {
+      "id": "626533de92c5a6ab",
+      "module": "buffer",
+      "kind": "field",
+      "name": "free",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::free",
+      "signature": "free: usize[]",
+      "visibility": "private",
+      "line": 226,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.free"
+    },
+    {
+      "id": "8ab2574fd5620995",
+      "module": "buffer",
+      "kind": "field",
+      "name": "blockCapacity",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::blockCapacity",
+      "signature": "blockCapacity: usize",
+      "visibility": "private",
+      "line": 227,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.blockCapacity"
+    },
+    {
+      "id": "cc15bd864bf48a2d",
+      "module": "buffer",
+      "kind": "field",
+      "name": "active",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::active",
+      "signature": "active: usize",
+      "visibility": "private",
+      "line": 228,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.active"
+    },
+    {
+      "id": "628e95d73e6c930a",
+      "module": "buffer",
+      "kind": "field",
+      "name": "ownerId",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::ownerId",
+      "signature": "ownerId: u64",
+      "visibility": "private",
+      "line": 229,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.ownerId"
+    },
+    {
+      "id": "8b152c7f411136f0",
+      "module": "buffer",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::OnConstruct",
+      "signature": "fn OnConstruct(blockCapacity: usize)",
+      "visibility": "public",
+      "line": 231,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "blockCapacity",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The blockCapacity input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde blockCapacity girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(blockCapacity: usize) {\n                self.buffers = [];\n                self.used = [];\n                self.generations = [];\n                self.free = [];\n                self.blockCapacity = blockCapacity;\n                self.active = 0usize;\n                self.ownerId = NextPoolOwnerIdNative();\n            \n}",
+      "usage": "std::heap::BytePool(blockCapacity)"
+    },
+    {
+      "id": "81089ec5cbb4f630",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 241,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n return self.active; \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "04c1d60311be98ad",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Capacity",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::Capacity",
+      "signature": "fn Capacity() -> usize",
+      "visibility": "public",
+      "line": 242,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report reserved storage capacity, distinct from the current count.",
+        "tr": "Mevcut sayıdan farklı olan ayrılmış kapasiteyi bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Capacity() -> usize {\n return self.buffers.Count(); \n}",
+      "usage": "receiver.Capacity()"
+    },
+    {
+      "id": "f8d6c3a82ccb6cbf",
+      "module": "buffer",
+      "kind": "method",
+      "name": "BlockCapacity",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::BlockCapacity",
+      "signature": "fn BlockCapacity() -> usize",
+      "visibility": "public",
+      "line": 243,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the byte pool's per-block capacity.",
+        "tr": "Byte pool'un blok başına kapasitesini bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BlockCapacity() -> usize {\n return self.blockCapacity; \n}",
+      "usage": "receiver.BlockCapacity()"
+    },
+    {
+      "id": "ffee5ae48908d16c",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Rent",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::Rent",
+      "signature": "fn Rent() -> PoolHandle",
+      "visibility": "public",
+      "line": 245,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Acquire a reusable pool slot and its validated handle.",
+        "tr": "Yeniden kullanılabilir pool slot ve denetimli handle edinir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "PoolHandle",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns PoolHandle directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan PoolHandle döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Rent() -> PoolHandle {\n                mut index = 0usize;\n                if (not self.free.Empty()) {\n                    index = self.free.Pop();\n                    self.used[index] = true;\n                    self.buffers[index].Clear();\n                } else {\n                    index = self.buffers.Count();\n                    self.buffers.Push(ByteBuffer(self.blockCapacity));\n                    self.used.Push(true);\n                    self.generations.Push(1u32);\n                }\n                self.active += 1usize;\n                mut handle = PoolHandle();\n                handle.owner = self.ownerId;\n                handle.index = index;\n                handle.generation = self.generations[index];\n                return handle;\n            \n}",
+      "usage": "receiver.Rent()"
+    },
+    {
+      "id": "c76b8b9d11188d8a",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Owns",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::Owns",
+      "signature": "fn Owns(handle: PoolHandle) -> bool",
+      "visibility": "public",
+      "line": 265,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Validate that a rental handle belongs to this owner/generation.",
+        "tr": "Kiralanmış handle'ın bu owner/generation'a aitliğini doğrular."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Owns(handle: PoolHandle) -> bool {\n                return handle.owner == self.ownerId and\n                    handle.index < self.buffers.Count() and\n                    self.used[handle.index] and\n                    self.generations[handle.index] == handle.generation;\n            \n}",
+      "usage": "receiver.Owns(handle)"
+    },
+    {
+      "id": "3b29449de52a5822",
+      "module": "buffer",
+      "kind": "method",
+      "name": "At",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::At",
+      "signature": "fn At(handle: PoolHandle) -> ByteBuffer",
+      "visibility": "public",
+      "line": 272,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "ByteBuffer",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ByteBuffer directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ByteBuffer döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At(handle: PoolHandle) -> ByteBuffer {\n                if (not self.Owns(handle)) {\n                    std::Panic(\"BytePool.At received a stale or foreign handle.\");\n                }\n                return self.buffers[handle.index];\n            \n}",
+      "usage": "receiver.At(handle)"
+    },
+    {
+      "id": "891940d0846c4853",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Get",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::Get",
+      "signature": "fn Get(handle: PoolHandle) -> std::Option<ByteBuffer>",
+      "visibility": "public",
+      "line": 279,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<ByteBuffer>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get(handle: PoolHandle) -> std::Option<ByteBuffer> {\n                if (not self.Owns(handle)) { return std::None<ByteBuffer>(); }\n                return std::Some<ByteBuffer>(self.buffers[handle.index]);\n            \n}",
+      "usage": "receiver.Get(handle)"
+    },
+    {
+      "id": "942f2bbc914cbe6c",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Return",
+      "owner": "std::heap::BytePool",
+      "qualified": "std::heap::BytePool::Return",
+      "signature": "fn Return(handle: PoolHandle) -> bool",
+      "visibility": "public",
+      "line": 284,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return a rented slot to its pool under owner/generation checks.",
+        "tr": "Owner/generation denetimiyle kiralanmış slot'u iade eder."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Return(handle: PoolHandle) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                self.buffers[handle.index].Clear();\n                self.used[handle.index] = false;\n                self.generations[handle.index] += 1u32;\n                if (self.generations[handle.index] == 0u32) {\n                    self.generations[handle.index] = 1u32;\n                }\n                self.free.Push(handle.index);\n                self.active -= 1usize;\n                return true;\n            \n}",
+      "usage": "receiver.Return(handle)"
+    },
+    {
+      "id": "c730c526600db505",
+      "module": "buffer",
+      "kind": "object",
+      "name": "Pool",
+      "owner": "std::heap",
+      "qualified": "std::heap::Pool",
+      "signature": "object Pool<T>",
+      "visibility": "public",
+      "line": 300,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::heap::Pool"
+    },
+    {
+      "id": "ce79107cf571c451",
+      "module": "buffer",
+      "kind": "field",
+      "name": "values",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::values",
+      "signature": "values: T[]",
+      "visibility": "private",
+      "line": 301,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.values"
+    },
+    {
+      "id": "883e0adb0f6a4520",
+      "module": "buffer",
+      "kind": "field",
+      "name": "used",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::used",
+      "signature": "used: bit[]",
+      "visibility": "private",
+      "line": 302,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.used"
+    },
+    {
+      "id": "854eb1820b695421",
+      "module": "buffer",
+      "kind": "field",
+      "name": "generations",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::generations",
+      "signature": "generations: u32[]",
+      "visibility": "private",
+      "line": 303,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.generations"
+    },
+    {
+      "id": "46ab9a3d0e6c5d19",
+      "module": "buffer",
+      "kind": "field",
+      "name": "free",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::free",
+      "signature": "free: usize[]",
+      "visibility": "private",
+      "line": 304,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.free"
+    },
+    {
+      "id": "b09d244fb4d03c98",
+      "module": "buffer",
+      "kind": "field",
+      "name": "active",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::active",
+      "signature": "active: usize",
+      "visibility": "private",
+      "line": 305,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.active"
+    },
+    {
+      "id": "4cdd68315402b337",
+      "module": "buffer",
+      "kind": "field",
+      "name": "emptyValue",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::emptyValue",
+      "signature": "emptyValue: T",
+      "visibility": "private",
+      "line": 306,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.emptyValue"
+    },
+    {
+      "id": "4a4db3c045c61ff0",
+      "module": "buffer",
+      "kind": "field",
+      "name": "clearReturned",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::clearReturned",
+      "signature": "clearReturned: bit",
+      "visibility": "private",
+      "line": 307,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.clearReturned"
+    },
+    {
+      "id": "eb2fd2cfb5215b0e",
+      "module": "buffer",
+      "kind": "field",
+      "name": "ownerId",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::ownerId",
+      "signature": "ownerId: u64",
+      "visibility": "private",
+      "line": 308,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.ownerId"
+    },
+    {
+      "id": "7e950ce10239b25d",
+      "module": "buffer",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 310,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n                self.values = [];\n                self.used = [];\n                self.generations = [];\n                self.free = [];\n                self.active = 0usize;\n                self.clearReturned = false;\n                self.ownerId = NextPoolOwnerIdNative();\n            \n}",
+      "usage": "std::heap::Pool<T>()"
+    },
+    {
+      "id": "1b96e2cfa98859fc",
+      "module": "buffer",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::OnConstruct",
+      "signature": "fn OnConstruct(emptyValue: T)",
+      "visibility": "public",
+      "line": 320,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "emptyValue",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The emptyValue input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde emptyValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(emptyValue: T) {\n                self.values = [];\n                self.used = [];\n                self.generations = [];\n                self.free = [];\n                self.active = 0usize;\n                self.emptyValue = emptyValue;\n                self.clearReturned = true;\n                self.ownerId = NextPoolOwnerIdNative();\n            \n}",
+      "usage": "std::heap::Pool<T>(emptyValue)"
+    },
+    {
+      "id": "30629e9919ceb146",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Count",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 331,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n return self.active; \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "76dbb6ec51e01806",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Capacity",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::Capacity",
+      "signature": "fn Capacity() -> usize",
+      "visibility": "public",
+      "line": 332,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report reserved storage capacity, distinct from the current count.",
+        "tr": "Mevcut sayıdan farklı olan ayrılmış kapasiteyi bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Capacity() -> usize {\n return self.values.Count(); \n}",
+      "usage": "receiver.Capacity()"
+    },
+    {
+      "id": "3364b5544cd010d4",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Rent",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::Rent",
+      "signature": "fn Rent(value: T) -> PoolHandle",
+      "visibility": "public",
+      "line": 334,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Acquire a reusable pool slot and its validated handle.",
+        "tr": "Yeniden kullanılabilir pool slot ve denetimli handle edinir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "PoolHandle",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns PoolHandle directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan PoolHandle döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Rent(value: T) -> PoolHandle {\n                mut index = 0usize;\n                if (not self.free.Empty()) {\n                    index = self.free.Pop();\n                    self.values[index] = value;\n                    self.used[index] = true;\n                } else {\n                    index = self.values.Count();\n                    self.values.Push(value);\n                    self.used.Push(true);\n                    self.generations.Push(1u32);\n                }\n                self.active += 1usize;\n                mut handle = PoolHandle();\n                handle.owner = self.ownerId;\n                handle.index = index;\n                handle.generation = self.generations[index];\n                return handle;\n            \n}",
+      "usage": "receiver.Rent(value)"
+    },
+    {
+      "id": "9ed265042d1f5ab2",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Owns",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::Owns",
+      "signature": "fn Owns(handle: PoolHandle) -> bool",
+      "visibility": "public",
+      "line": 354,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Validate that a rental handle belongs to this owner/generation.",
+        "tr": "Kiralanmış handle'ın bu owner/generation'a aitliğini doğrular."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Owns(handle: PoolHandle) -> bool {\n                return handle.owner == self.ownerId and\n                    handle.index < self.values.Count() and\n                    self.used[handle.index] and\n                    self.generations[handle.index] == handle.generation;\n            \n}",
+      "usage": "receiver.Owns(handle)"
+    },
+    {
+      "id": "e2f24073b949e6bd",
+      "module": "buffer",
+      "kind": "method",
+      "name": "TryGet",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::TryGet",
+      "signature": "fn TryGet(handle: PoolHandle, value: ref T) -> bool",
+      "visibility": "public",
+      "line": 361,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Attempt the operation: Retrieve the selected payload/element using this overload's checked or direct contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryGet(handle: PoolHandle, value: ref T) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                value = self.values[handle.index];\n                return true;\n            \n}",
+      "usage": "receiver.TryGet(handle, value)"
+    },
+    {
+      "id": "219c0d9521890fc8",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Get",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::Get",
+      "signature": "fn Get(handle: PoolHandle) -> std::Option<T>",
+      "visibility": "public",
+      "line": 369,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get(handle: PoolHandle) -> std::Option<T> {\n                if (not self.Owns(handle)) { return std::None<T>(); }\n                return std::Some<T>(self.values[handle.index]);\n            \n}",
+      "usage": "receiver.Get(handle)"
+    },
+    {
+      "id": "13fcbb427b773cac",
+      "module": "buffer",
+      "kind": "method",
+      "name": "At",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::At",
+      "signature": "fn At(handle: PoolHandle) -> T",
+      "visibility": "public",
+      "line": 374,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At(handle: PoolHandle) -> T {\n                if (not self.Owns(handle)) {\n                    std::Panic(\"Pool<T>.At received a stale or foreign handle.\");\n                }\n                return self.values[handle.index];\n            \n}",
+      "usage": "receiver.At(handle)"
+    },
+    {
+      "id": "291013b89ebabd7d",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Set",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::Set",
+      "signature": "fn Set(handle: PoolHandle, value: T) -> bool",
+      "visibility": "public",
+      "line": 381,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Store the supplied value at the declared position/key.",
+        "tr": "Verilen değeri belirtilen konum/anahtara yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Set(handle: PoolHandle, value: T) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                self.values[handle.index] = value;\n                return true;\n            \n}",
+      "usage": "receiver.Set(handle, value)"
+    },
+    {
+      "id": "bf67e43e7ce1d7a2",
+      "module": "buffer",
+      "kind": "method",
+      "name": "Return",
+      "owner": "std::heap::Pool",
+      "qualified": "std::heap::Pool::Return",
+      "signature": "fn Return(handle: PoolHandle) -> bool",
+      "visibility": "public",
+      "line": 389,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return a rented slot to its pool under owner/generation checks.",
+        "tr": "Owner/generation denetimiyle kiralanmış slot'u iade eder."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "handle",
+          "type": "PoolHandle",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The handle input, with the exact declared PoolHandle type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen PoolHandle türünde handle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Return(handle: PoolHandle) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                if (self.clearReturned) {\n                    self.values[handle.index] = self.emptyValue;\n                }\n                self.used[handle.index] = false;\n                self.generations[handle.index] += 1u32;\n                if (self.generations[handle.index] == 0u32) {\n                    self.generations[handle.index] = 1u32;\n                }\n                self.free.Push(handle.index);\n                self.active -= 1usize;\n                return true;\n            \n}",
+      "usage": "receiver.Return(handle)"
+    },
+    {
+      "id": "68f4af0856143450",
+      "module": "buffer",
+      "kind": "realm",
+      "name": "buffer",
+      "owner": "std",
+      "qualified": "std::buffer",
+      "signature": "realm buffer",
+      "visibility": "public",
+      "line": 408,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::buffer"
+    },
+    {
+      "id": "a94acdc455478875",
+      "module": "buffer",
+      "kind": "type",
+      "name": "ByteBuffer",
+      "owner": "std::buffer",
+      "qualified": "std::buffer::ByteBuffer",
+      "signature": "type ByteBuffer = heap::ByteBuffer",
+      "visibility": "public",
+      "line": 409,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::buffer::ByteBuffer"
+    },
+    {
+      "id": "528a3547f7545428",
+      "module": "buffer",
+      "kind": "type",
+      "name": "BytePool",
+      "owner": "std::buffer",
+      "qualified": "std::buffer::BytePool",
+      "signature": "type BytePool = heap::BytePool",
+      "visibility": "public",
+      "line": 410,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::buffer::BytePool"
+    },
+    {
+      "id": "05e3b1355ddeee93",
+      "module": "buffer",
+      "kind": "type",
+      "name": "Pool",
+      "owner": "std::buffer",
+      "qualified": "std::buffer::Pool",
+      "signature": "type Pool<T> = heap::Pool<T>",
+      "visibility": "public",
+      "line": 411,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::buffer::Pool"
+    },
+    {
+      "id": "e75c6480d61f9df9",
+      "module": "buffer",
+      "kind": "type",
+      "name": "PoolHandle",
+      "owner": "std::buffer",
+      "qualified": "std::buffer::PoolHandle",
+      "signature": "type PoolHandle = heap::PoolHandle",
+      "visibility": "public",
+      "line": 412,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::buffer::PoolHandle"
+    },
+    {
+      "id": "e522ddfff073d214",
+      "module": "buffer",
+      "kind": "type",
+      "name": "ByteBuffer",
+      "owner": "std",
+      "qualified": "std::ByteBuffer",
+      "signature": "type ByteBuffer = heap::ByteBuffer",
+      "visibility": "public",
+      "line": 415,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::ByteBuffer"
+    },
+    {
+      "id": "e9d8682e238bb225",
+      "module": "buffer",
+      "kind": "type",
+      "name": "BytePool",
+      "owner": "std",
+      "qualified": "std::BytePool",
+      "signature": "type BytePool = heap::BytePool",
+      "visibility": "public",
+      "line": 416,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::BytePool"
+    },
+    {
+      "id": "8c7c572503fce8e2",
+      "module": "buffer",
+      "kind": "type",
+      "name": "Pool",
+      "owner": "std",
+      "qualified": "std::Pool",
+      "signature": "type Pool<T> = heap::Pool<T>",
+      "visibility": "public",
+      "line": 417,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::Pool"
+    },
+    {
+      "id": "d1fa7f84bf6651ee",
+      "module": "buffer",
+      "kind": "type",
+      "name": "PoolHandle",
+      "owner": "std",
+      "qualified": "std::PoolHandle",
+      "signature": "type PoolHandle = heap::PoolHandle",
+      "visibility": "public",
+      "line": 418,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::PoolHandle"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/buffer.wio",
+      "code": "use std::buffer;\n\nfn Entry() -> i32 {\n    let bytes = std::heap::ByteBuffer();\n    bytes.WriteU16LE(513u16);\n    bytes.Rewind();\n    let first = bytes.Read();\n    let second = bytes.Read();\n    return first == 1u8 and second == 2u8 ? 0 : 1;\n}\n"
+    }
+  ]
+}

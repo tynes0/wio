@@ -1,0 +1,1980 @@
+{
+  "name": "time",
+  "baseline": "0.20.8",
+  "sourcePath": "std/time.wio",
+  "sourceSha256": "b6df4e0310e48db0b162a14fe65a0d0fecc294ce5c533061084660b787f515b6",
+  "overview": {
+    "en": "Duration/instant/date-time values, monotonic elapsed clocks, Unix timestamps, sleeping and formatting.",
+    "tr": "Duration/instant/date-time, monoton geçen-zaman saati, Unix damgaları, bekleme ve biçimlendirme."
+  },
+  "notes": {
+    "en": "Unix and monotonic clocks are not interchangeable. Names specify nanoseconds/microseconds/milliseconds/seconds; sleep arguments use their explicit units. Current Duration is a std object, distinct from the planned literal-inferred language duration migration.",
+    "tr": "Unix ile monoton saat birbirinin yerine geçmez. İsim nanosaniye/mikrosaniye/milisaniye/saniyeyi belirtir; sleep açık birimini kullanır. Mevcut Duration std object'idir; literalden çıkarılan dil duration geçişinden ayrıdır."
+  },
+  "nativeHeaders": [
+    "std_time.h"
+  ],
+  "entries": [
+    {
+      "id": "848f8945f2648962",
+      "module": "time",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "373863ba8c763c78",
+      "module": "time",
+      "kind": "realm",
+      "name": "time",
+      "owner": "std",
+      "qualified": "std::time",
+      "signature": "realm time",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::time"
+    },
+    {
+      "id": "31cbb05cae610c7e",
+      "module": "time",
+      "kind": "object",
+      "name": "Duration",
+      "owner": "std::time",
+      "qualified": "std::time::Duration",
+      "signature": "object Duration",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::time::Duration"
+    },
+    {
+      "id": "4adf8c52a65fe401",
+      "module": "time",
+      "kind": "field",
+      "name": "nanoseconds",
+      "owner": "std::time::Duration",
+      "qualified": "std::time::Duration::nanoseconds",
+      "signature": "nanoseconds: i64",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.nanoseconds"
+    },
+    {
+      "id": "26a33b2ad542317c",
+      "module": "time",
+      "kind": "method",
+      "name": "Nanoseconds",
+      "owner": "std::time::Duration",
+      "qualified": "std::time::Duration::Nanoseconds",
+      "signature": "fn Nanoseconds() -> i64",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Construct/report duration in nanoseconds according to the owner/parameters.",
+        "tr": "Sahip/parametreye göre nanosaniyede süre oluşturur/bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Nanoseconds() -> i64 {\n return self.nanoseconds; \n}",
+      "usage": "receiver.Nanoseconds()"
+    },
+    {
+      "id": "36e343750825fe05",
+      "module": "time",
+      "kind": "method",
+      "name": "Microseconds",
+      "owner": "std::time::Duration",
+      "qualified": "std::time::Duration::Microseconds",
+      "signature": "fn Microseconds() -> i64",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Construct/report duration in microseconds.",
+        "tr": "Mikrosaniyede süre oluşturur/bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Microseconds() -> i64 {\n return self.nanoseconds / 1000i64; \n}",
+      "usage": "receiver.Microseconds()"
+    },
+    {
+      "id": "c6f705bf6959d6e5",
+      "module": "time",
+      "kind": "method",
+      "name": "Milliseconds",
+      "owner": "std::time::Duration",
+      "qualified": "std::time::Duration::Milliseconds",
+      "signature": "fn Milliseconds() -> i64",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Construct/report duration in milliseconds.",
+        "tr": "Milisaniyede süre oluşturur/bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Milliseconds() -> i64 {\n return self.nanoseconds / 1000000i64; \n}",
+      "usage": "receiver.Milliseconds()"
+    },
+    {
+      "id": "b2dfa3bfa3ce771e",
+      "module": "time",
+      "kind": "method",
+      "name": "Seconds",
+      "owner": "std::time::Duration",
+      "qualified": "std::time::Duration::Seconds",
+      "signature": "fn Seconds() -> f64",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Construct/report duration in seconds.",
+        "tr": "Saniyede süre oluşturur/bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Seconds() -> f64 {\n return (self.nanoseconds fit f64) / 1000000000.0f64; \n}",
+      "usage": "receiver.Seconds()"
+    },
+    {
+      "id": "2a28ddd2f90289aa",
+      "module": "time",
+      "kind": "object",
+      "name": "Instant",
+      "owner": "std::time",
+      "qualified": "std::time::Instant",
+      "signature": "object Instant",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::time::Instant"
+    },
+    {
+      "id": "c391bbfeaeeba1e4",
+      "module": "time",
+      "kind": "field",
+      "name": "nanoseconds",
+      "owner": "std::time::Instant",
+      "qualified": "std::time::Instant::nanoseconds",
+      "signature": "nanoseconds: i64",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.nanoseconds"
+    },
+    {
+      "id": "4877e797151f8041",
+      "module": "time",
+      "kind": "method",
+      "name": "Elapsed",
+      "owner": "std::time::Instant",
+      "qualified": "std::time::Instant::Elapsed",
+      "signature": "fn Elapsed() -> Duration",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Compute elapsed monotonic duration from the stored instant.",
+        "tr": "Saklı andan geçen monoton süreyi hesaplar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Duration",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Duration directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Duration döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Elapsed() -> Duration {\n                mut result = Duration();\n                result.nanoseconds = MonotonicNanoseconds() - self.nanoseconds;\n                return result;\n            \n}",
+      "usage": "receiver.Elapsed()"
+    },
+    {
+      "id": "f318e6c2939c5c1e",
+      "module": "time",
+      "kind": "object",
+      "name": "DateTime",
+      "owner": "std::time",
+      "qualified": "std::time::DateTime",
+      "signature": "object DateTime",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::time::DateTime"
+    },
+    {
+      "id": "f11d78633ee1462e",
+      "module": "time",
+      "kind": "field",
+      "name": "year",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::year",
+      "signature": "year: i32",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.year"
+    },
+    {
+      "id": "53b855dc0dc691ea",
+      "module": "time",
+      "kind": "field",
+      "name": "month",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::month",
+      "signature": "month: i32",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.month"
+    },
+    {
+      "id": "fb9bab41847d1e43",
+      "module": "time",
+      "kind": "field",
+      "name": "day",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::day",
+      "signature": "day: i32",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.day"
+    },
+    {
+      "id": "10d21bdb47d79d19",
+      "module": "time",
+      "kind": "field",
+      "name": "hour",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::hour",
+      "signature": "hour: i32",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.hour"
+    },
+    {
+      "id": "646350fb075a9e81",
+      "module": "time",
+      "kind": "field",
+      "name": "minute",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::minute",
+      "signature": "minute: i32",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.minute"
+    },
+    {
+      "id": "1082a833c8095172",
+      "module": "time",
+      "kind": "field",
+      "name": "second",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::second",
+      "signature": "second: i32",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.second"
+    },
+    {
+      "id": "7da91cee4a58a9a2",
+      "module": "time",
+      "kind": "field",
+      "name": "millisecond",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::millisecond",
+      "signature": "millisecond: i32",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.millisecond"
+    },
+    {
+      "id": "900353e5f80970d3",
+      "module": "time",
+      "kind": "field",
+      "name": "weekDay",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::weekDay",
+      "signature": "weekDay: i32",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.weekDay"
+    },
+    {
+      "id": "01c177f8832fee81",
+      "module": "time",
+      "kind": "field",
+      "name": "yearDay",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::yearDay",
+      "signature": "yearDay: i32",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.yearDay"
+    },
+    {
+      "id": "6f72da2878b7b5ca",
+      "module": "time",
+      "kind": "field",
+      "name": "unixMilliseconds",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::unixMilliseconds",
+      "signature": "unixMilliseconds: i64",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.unixMilliseconds"
+    },
+    {
+      "id": "ef5207adc9830e07",
+      "module": "time",
+      "kind": "field",
+      "name": "local",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::local",
+      "signature": "local: bool",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.local"
+    },
+    {
+      "id": "d4b7edab959e1108",
+      "module": "time",
+      "kind": "method",
+      "name": "IsUtc",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::IsUtc",
+      "signature": "fn IsUtc() -> bool",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the UTC date-time representation flag.",
+        "tr": "UTC date-time bayrağını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsUtc() -> bool {\n return not self.local; \n}",
+      "usage": "receiver.IsUtc()"
+    },
+    {
+      "id": "799bd2e321ca2fde",
+      "module": "time",
+      "kind": "method",
+      "name": "IsLocal",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::IsLocal",
+      "signature": "fn IsLocal() -> bool",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the local date-time representation flag.",
+        "tr": "Yerel date-time bayrağını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsLocal() -> bool {\n return self.local; \n}",
+      "usage": "receiver.IsLocal()"
+    },
+    {
+      "id": "f2e1ed6c3eccbcee",
+      "module": "time",
+      "kind": "method",
+      "name": "ToIso8601",
+      "owner": "std::time::DateTime",
+      "qualified": "std::time::DateTime::ToIso8601",
+      "signature": "fn ToIso8601() -> string",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Format the date-time in the declared ISO 8601 form.",
+        "tr": "Date-time değerini ISO 8601 biçimine getirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToIso8601() -> string {\n                return FormatIso8601(self.unixMilliseconds, self.local);\n            \n}",
+      "usage": "receiver.ToIso8601()"
+    },
+    {
+      "id": "00139bf54450a85a",
+      "module": "time",
+      "kind": "function",
+      "name": "UnixSeconds",
+      "owner": "std::time",
+      "qualified": "std::time::UnixSeconds",
+      "signature": "fn UnixSeconds() -> i64",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [],
+      "description": {
+        "en": "Read the Unix clock in seconds.",
+        "tr": "Unix saatini saniye okur."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::UnixSeconds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::UnixSeconds",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UnixSeconds() -> i64;",
+      "usage": "std::time::UnixSeconds()"
+    },
+    {
+      "id": "7f7c821d66986da4",
+      "module": "time",
+      "kind": "function",
+      "name": "UnixMilliseconds",
+      "owner": "std::time",
+      "qualified": "std::time::UnixMilliseconds",
+      "signature": "fn UnixMilliseconds() -> i64",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [],
+      "description": {
+        "en": "Read the Unix clock in milliseconds.",
+        "tr": "Unix saatini milisaniye okur."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::UnixMilliseconds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::UnixMilliseconds",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UnixMilliseconds() -> i64;",
+      "usage": "std::time::UnixMilliseconds()"
+    },
+    {
+      "id": "08ed708bc6bfa29e",
+      "module": "time",
+      "kind": "function",
+      "name": "UnixNanoseconds",
+      "owner": "std::time",
+      "qualified": "std::time::UnixNanoseconds",
+      "signature": "fn UnixNanoseconds() -> i64",
+      "visibility": "public",
+      "line": 54,
+      "modifiers": [],
+      "description": {
+        "en": "Read the Unix clock in nanoseconds.",
+        "tr": "Unix saatini nanosaniye okur."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::UnixNanoseconds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::UnixNanoseconds",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UnixNanoseconds() -> i64;",
+      "usage": "std::time::UnixNanoseconds()"
+    },
+    {
+      "id": "e30c7e448c1835c4",
+      "module": "time",
+      "kind": "function",
+      "name": "MonotonicNanoseconds",
+      "owner": "std::time",
+      "qualified": "std::time::MonotonicNanoseconds",
+      "signature": "fn MonotonicNanoseconds() -> i64",
+      "visibility": "public",
+      "line": 58,
+      "modifiers": [],
+      "description": {
+        "en": "Read the elapsed-time monotonic clock in nanoseconds.",
+        "tr": "Geçen-zaman monoton saatini nanosaniye okur."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::MonotonicNanoseconds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::MonotonicNanoseconds",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "i64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MonotonicNanoseconds() -> i64;",
+      "usage": "std::time::MonotonicNanoseconds()"
+    },
+    {
+      "id": "51f1beeeac49c055",
+      "module": "time",
+      "kind": "function",
+      "name": "SleepMilliseconds",
+      "owner": "std::time",
+      "qualified": "std::time::SleepMilliseconds",
+      "signature": "fn SleepMilliseconds(milliseconds: u64)",
+      "visibility": "public",
+      "line": 62,
+      "modifiers": [],
+      "description": {
+        "en": "Block the caller for the requested millisecond delay.",
+        "tr": "Çağıranı istenen milisaniye süresi bekletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::SleepMilliseconds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::SleepMilliseconds",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "milliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in milliseconds.",
+            "tr": "Milisaniye cinsinden süre/sayı."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn SleepMilliseconds(milliseconds: u64);",
+      "usage": "std::time::SleepMilliseconds(milliseconds)"
+    },
+    {
+      "id": "2aa97e370f36d19c",
+      "module": "time",
+      "kind": "function",
+      "name": "SleepNanoseconds",
+      "owner": "std::time",
+      "qualified": "std::time::SleepNanoseconds",
+      "signature": "fn SleepNanoseconds(nanoseconds: u64)",
+      "visibility": "public",
+      "line": 66,
+      "modifiers": [],
+      "description": {
+        "en": "Block the caller for the requested nanosecond delay.",
+        "tr": "Çağıranı istenen nanosaniye süresi bekletir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::SleepNanoseconds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::SleepNanoseconds",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "nanoseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Duration/count in nanoseconds.",
+            "tr": "Nanosaniye cinsinden süre/sayı."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn SleepNanoseconds(nanoseconds: u64);",
+      "usage": "std::time::SleepNanoseconds(nanoseconds)"
+    },
+    {
+      "id": "2bb2d5a056c26882",
+      "module": "time",
+      "kind": "function",
+      "name": "IsLeapYear",
+      "owner": "std::time",
+      "qualified": "std::time::IsLeapYear",
+      "signature": "fn IsLeapYear(year: i32) -> bool",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [],
+      "description": {
+        "en": "Test the supported calendar's leap-year rule.",
+        "tr": "Desteklenen takvimin artık-yıl kuralını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::IsLeapYear)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::IsLeapYear",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "year",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The year input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde year girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsLeapYear(year: i32) -> bool;",
+      "usage": "std::time::IsLeapYear(year)"
+    },
+    {
+      "id": "0d0c0e7c91514bca",
+      "module": "time",
+      "kind": "function",
+      "name": "DaysInMonth",
+      "owner": "std::time",
+      "qualified": "std::time::DaysInMonth",
+      "signature": "fn DaysInMonth(year: i32, month: i32) -> i32",
+      "visibility": "public",
+      "line": 74,
+      "modifiers": [],
+      "description": {
+        "en": "Return the calendar month length for the declared year/month.",
+        "tr": "Yıl/ay için takvim ay uzunluğunu döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::DaysInMonth)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::DaysInMonth",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "year",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The year input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde year girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "month",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The month input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde month girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DaysInMonth(year: i32, month: i32) -> i32;",
+      "usage": "std::time::DaysInMonth(year, month)"
+    },
+    {
+      "id": "f99dd94a99ee69d9",
+      "module": "time",
+      "kind": "function",
+      "name": "BreakDownNative",
+      "owner": "std::time",
+      "qualified": "std::time::BreakDownNative",
+      "signature": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32) -> bool",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Convert a Unix instant into calendar fields under the UTC/local policy.",
+        "tr": "Unix anını UTC/yerel politikayla takvim alanlarına çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::BreakDown)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::BreakDown",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "unixMilliseconds",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The unixMilliseconds input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde unixMilliseconds girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "local",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The local input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde local girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "year",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "month",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "day",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "hour",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "minute",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "second",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "millisecond",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "weekDay",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "yearDay",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32) -> bool;",
+      "usage": "std::time::BreakDownNative(unixMilliseconds, local, year, month, day, hour, minute, second, millisecond, weekDay, yearDay)"
+    },
+    {
+      "id": "f81418eeb5bfcd5a",
+      "module": "time",
+      "kind": "function",
+      "name": "ToUnixMillisecondsNative",
+      "owner": "std::time",
+      "qualified": "std::time::ToUnixMillisecondsNative",
+      "signature": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64) -> bool",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [],
+      "description": {
+        "en": "Convert calendar fields to the declared Unix millisecond value.",
+        "tr": "Takvim alanlarını Unix milisaniyeye çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::ToUnixMilliseconds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::ToUnixMilliseconds",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "year",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The year input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde year girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "month",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The month input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde month girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "day",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The day input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde day girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "hour",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The hour input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde hour girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minute",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minute input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde minute girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "second",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The second input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde second girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "millisecond",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The millisecond input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde millisecond girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "local",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The local input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde local girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref i64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64) -> bool;",
+      "usage": "std::time::ToUnixMillisecondsNative(year, month, day, hour, minute, second, millisecond, local, value)"
+    },
+    {
+      "id": "3a865f13d822802c",
+      "module": "time",
+      "kind": "function",
+      "name": "FormatIso8601",
+      "owner": "std::time",
+      "qualified": "std::time::FormatIso8601",
+      "signature": "fn FormatIso8601(unixMilliseconds: i64, local: bool) -> string",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Format the supplied date-time as ISO 8601.",
+        "tr": "Verilen date-time değerini ISO 8601 yazar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_time::FormatIso8601)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::FormatIso8601",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "unixMilliseconds",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The unixMilliseconds input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde unixMilliseconds girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "local",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The local input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde local girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FormatIso8601(unixMilliseconds: i64, local: bool) -> string;",
+      "usage": "std::time::FormatIso8601(unixMilliseconds, local)"
+    },
+    {
+      "id": "22be8111f9029217",
+      "module": "time",
+      "kind": "function",
+      "name": "Format",
+      "owner": "std::time",
+      "qualified": "std::time::Format",
+      "signature": "fn Format(unixMilliseconds: i64, local: bool, pattern: string) -> string",
+      "visibility": "public",
+      "line": 108,
+      "modifiers": [],
+      "description": {
+        "en": "Format the declared values/template into the returned representation.",
+        "tr": "Değer/şablonu dönen gösterime biçimlendirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_time::Format)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::Format",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "unixMilliseconds",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The unixMilliseconds input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde unixMilliseconds girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "local",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The local input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde local girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Pattern syntax interpreted by this module, not an escaped literal by default.",
+            "tr": "Modülün yorumladığı desen; varsayılan olarak escape edilmiş literal değildir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Format(unixMilliseconds: i64, local: bool, pattern: string) -> string;",
+      "usage": "std::time::Format(unixMilliseconds, local, pattern)"
+    },
+    {
+      "id": "4b9e792aa606d848",
+      "module": "time",
+      "kind": "function",
+      "name": "LocalUtcOffsetMinutes",
+      "owner": "std::time",
+      "qualified": "std::time::LocalUtcOffsetMinutes",
+      "signature": "fn LocalUtcOffsetMinutes(unixMilliseconds: i64) -> i32",
+      "visibility": "public",
+      "line": 110,
+      "modifiers": [],
+      "description": {
+        "en": "Report the local UTC offset in minutes.",
+        "tr": "Yerel UTC farkını dakika bildirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_time::LocalUtcOffsetMinutes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_time::LocalUtcOffsetMinutes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "unixMilliseconds",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The unixMilliseconds input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde unixMilliseconds girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LocalUtcOffsetMinutes(unixMilliseconds: i64) -> i32;",
+      "usage": "std::time::LocalUtcOffsetMinutes(unixMilliseconds)"
+    },
+    {
+      "id": "17fd9783a79a0eaa",
+      "module": "time",
+      "kind": "function",
+      "name": "Nanoseconds",
+      "owner": "std::time",
+      "qualified": "std::time::Nanoseconds",
+      "signature": "fn Nanoseconds(value: i64) -> Duration",
+      "visibility": "public",
+      "line": 113,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/report duration in nanoseconds according to the owner/parameters.",
+        "tr": "Sahip/parametreye göre nanosaniyede süre oluşturur/bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Duration",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Duration directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Duration döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Nanoseconds(value: i64) -> Duration {\n            mut result = Duration();\n            result.nanoseconds = value;\n            return result;\n        \n}",
+      "usage": "std::time::Nanoseconds(value)"
+    },
+    {
+      "id": "c9d0038204bc76f7",
+      "module": "time",
+      "kind": "function",
+      "name": "Microseconds",
+      "owner": "std::time",
+      "qualified": "std::time::Microseconds",
+      "signature": "fn Microseconds(value: i64) -> Duration",
+      "visibility": "public",
+      "line": 119,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/report duration in microseconds.",
+        "tr": "Mikrosaniyede süre oluşturur/bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Duration",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Duration directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Duration döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Microseconds(value: i64) -> Duration {\n            return Nanoseconds(value * 1000i64);\n        \n}",
+      "usage": "std::time::Microseconds(value)"
+    },
+    {
+      "id": "fd1627d5e4df4688",
+      "module": "time",
+      "kind": "function",
+      "name": "Milliseconds",
+      "owner": "std::time",
+      "qualified": "std::time::Milliseconds",
+      "signature": "fn Milliseconds(value: i64) -> Duration",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/report duration in milliseconds.",
+        "tr": "Milisaniyede süre oluşturur/bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Duration",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Duration directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Duration döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Milliseconds(value: i64) -> Duration {\n            return Nanoseconds(value * 1000000i64);\n        \n}",
+      "usage": "std::time::Milliseconds(value)"
+    },
+    {
+      "id": "e31c37568d98cefb",
+      "module": "time",
+      "kind": "function",
+      "name": "Seconds",
+      "owner": "std::time",
+      "qualified": "std::time::Seconds",
+      "signature": "fn Seconds(value: f64) -> Duration",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/report duration in seconds.",
+        "tr": "Saniyede süre oluşturur/bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Duration",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Duration directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Duration döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Seconds(value: f64) -> Duration {\n            return Nanoseconds((value * 1000000000.0f64) fit i64);\n        \n}",
+      "usage": "std::time::Seconds(value)"
+    },
+    {
+      "id": "c8f76d856d4d46d1",
+      "module": "time",
+      "kind": "function",
+      "name": "Now",
+      "owner": "std::time",
+      "qualified": "std::time::Now",
+      "signature": "fn Now() -> Instant",
+      "visibility": "public",
+      "line": 131,
+      "modifiers": [],
+      "description": {
+        "en": "Read the module's current monotonic/time instant in its declared representation.",
+        "tr": "Modülün mevcut monoton/zaman anını bildirilen gösterimde okur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Instant",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Instant directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Instant döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Now() -> Instant {\n            mut result = Instant();\n            result.nanoseconds = MonotonicNanoseconds();\n            return result;\n        \n}",
+      "usage": "std::time::Now()"
+    },
+    {
+      "id": "f02df38872beb878",
+      "module": "time",
+      "kind": "function",
+      "name": "FromUnixMilliseconds",
+      "owner": "std::time",
+      "qualified": "std::time::FromUnixMilliseconds",
+      "signature": "fn FromUnixMilliseconds(value: i64, local: bool) -> DateTime",
+      "visibility": "public",
+      "line": 137,
+      "modifiers": [],
+      "description": {
+        "en": "Construct date-time data from a Unix millisecond instant.",
+        "tr": "Unix milisaniyeden date-time oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "local",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The local input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde local girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "DateTime",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns DateTime directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan DateTime döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromUnixMilliseconds(value: i64, local: bool) -> DateTime {\n            mut result = DateTime();\n            result.unixMilliseconds = value;\n            result.local = local;\n            BreakDownNative(\n                value,\n                local,\n                ref result.year,\n                ref result.month,\n                ref result.day,\n                ref result.hour,\n                ref result.minute,\n                ref result.second,\n                ref result.millisecond,\n                ref result.weekDay,\n                ref result.yearDay);\n            return result;\n        \n}",
+      "usage": "std::time::FromUnixMilliseconds(value, local)"
+    },
+    {
+      "id": "1295ab36dd15e734",
+      "module": "time",
+      "kind": "function",
+      "name": "UtcNow",
+      "owner": "std::time",
+      "qualified": "std::time::UtcNow",
+      "signature": "fn UtcNow() -> DateTime",
+      "visibility": "public",
+      "line": 156,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the current UTC date-time.",
+        "tr": "Mevcut UTC date-time oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "DateTime",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns DateTime directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan DateTime döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UtcNow() -> DateTime {\n            return FromUnixMilliseconds(UnixMilliseconds(), false);\n        \n}",
+      "usage": "std::time::UtcNow()"
+    },
+    {
+      "id": "9ac9a3543aed2835",
+      "module": "time",
+      "kind": "function",
+      "name": "LocalNow",
+      "owner": "std::time",
+      "qualified": "std::time::LocalNow",
+      "signature": "fn LocalNow() -> DateTime",
+      "visibility": "public",
+      "line": 160,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the current local date-time.",
+        "tr": "Mevcut yerel date-time oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "DateTime",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns DateTime directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan DateTime döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LocalNow() -> DateTime {\n            return FromUnixMilliseconds(UnixMilliseconds(), true);\n        \n}",
+      "usage": "std::time::LocalNow()"
+    },
+    {
+      "id": "93b5de73ae2e6f61",
+      "module": "time",
+      "kind": "function",
+      "name": "TryCreate",
+      "owner": "std::time",
+      "qualified": "std::time::TryCreate",
+      "signature": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime) -> bool",
+      "visibility": "public",
+      "line": 164,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Create the module's configured value/resource. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Modülün ayarlı değer/kaynağını oluşturur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "year",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The year input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde year girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "month",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The month input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde month girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "day",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The day input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde day girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "hour",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The hour input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde hour girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minute",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minute input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde minute girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "second",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The second input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde second girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "millisecond",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The millisecond input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde millisecond girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "local",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The local input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde local girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "result",
+          "type": "ref DateTime",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime) -> bool {\n            mut value = 0i64;\n            if (not ToUnixMillisecondsNative(\n                    year,\n                    month,\n                    day,\n                    hour,\n                    minute,\n                    second,\n                    millisecond,\n                    local,\n                    ref value)) {\n                return false;\n            }\n            result = FromUnixMilliseconds(value, local);\n            return true;\n        \n}",
+      "usage": "std::time::TryCreate(year, month, day, hour, minute, second, millisecond, local, result)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/time.wio",
+      "code": "use std::time as time;\n\nfn Entry() -> i32 {\n    return time::IsLeapYear(2024) and time::DaysInMonth(2024, 2) == 29 ? 0 : 1;\n}\n"
+    }
+  ]
+}

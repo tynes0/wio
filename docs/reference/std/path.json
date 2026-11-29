@@ -1,0 +1,2548 @@
+{
+  "name": "path",
+  "baseline": "0.20.8",
+  "sourcePath": "std/path.wio",
+  "sourceSha256": "cc7e09b232ed49900c6bc81be7f1542c666ef354e032c0e36a9ba1a552faf1a7",
+  "overview": {
+    "en": "Path joining, normalization, components, absolute/relative/canonical resolution and filesystem equivalence.",
+    "tr": "Yol birleştirme, normalize etme, bileşenler, absolute/relative/canonical çözümleme ve dosya sistemi eşdeğerliği."
+  },
+  "notes": {
+    "en": "Lexical normalization differs from resolving real symlinks or requiring an existing path. Use Result-returning resolution for recoverable failures. String equality alone does not prove two files differ: hard links and symlinks matter.",
+    "tr": "Sözcüksel normalize, gerçek symlink çözmek veya var olan yol istemekten farklıdır. Kurtarılabilir hatada Result çözümlemesi kullanın. String eşitsizliği dosya farklılığını kanıtlamaz; hard link/symlink önemlidir."
+  },
+  "nativeHeaders": [
+    "std_fs.h"
+  ],
+  "entries": [
+    {
+      "id": "fd9b62a2374e000e",
+      "module": "path",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "f2ec3fb5b18bb01c",
+      "module": "path",
+      "kind": "realm",
+      "name": "path",
+      "owner": "std",
+      "qualified": "std::path",
+      "signature": "realm path",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::path"
+    },
+    {
+      "id": "49555be4556a7e9d",
+      "module": "path",
+      "kind": "function",
+      "name": "IsAbsolute",
+      "owner": "std::path",
+      "qualified": "std::path::IsAbsolute",
+      "signature": "fn IsAbsolute(path: string) -> bool",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Test lexical absolute-path form.",
+        "tr": "Sözcüksel absolute yol biçimini denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::IsAbsolute)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::IsAbsolute",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsAbsolute(path: string) -> bool;",
+      "usage": "std::path::IsAbsolute(path)"
+    },
+    {
+      "id": "cafa1337832dc49d",
+      "module": "path",
+      "kind": "function",
+      "name": "FileName",
+      "owner": "std::path",
+      "qualified": "std::path::FileName",
+      "signature": "fn FileName(path: string) -> string",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the final filename component.",
+        "tr": "Son dosya adı parçasını alır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::FileName)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::FileName",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FileName(path: string) -> string;",
+      "usage": "std::path::FileName(path)"
+    },
+    {
+      "id": "39bc3c91719ce17d",
+      "module": "path",
+      "kind": "function",
+      "name": "Stem",
+      "owner": "std::path",
+      "qualified": "std::path::Stem",
+      "signature": "fn Stem(path: string) -> string",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the filename stem under the platform path rules.",
+        "tr": "Platform yol kurallarıyla dosya kök adını alır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Stem)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Stem",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Stem(path: string) -> string;",
+      "usage": "std::path::Stem(path)"
+    },
+    {
+      "id": "f8d52e9c062536fd",
+      "module": "path",
+      "kind": "function",
+      "name": "Extension",
+      "owner": "std::path",
+      "qualified": "std::path::Extension",
+      "signature": "fn Extension(path: string) -> string",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the filename extension.",
+        "tr": "Dosya uzantısını alır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Extension)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Extension",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Extension(path: string) -> string;",
+      "usage": "std::path::Extension(path)"
+    },
+    {
+      "id": "209c5e0f4c44d6db",
+      "module": "path",
+      "kind": "function",
+      "name": "RootName",
+      "owner": "std::path",
+      "qualified": "std::path::RootName",
+      "signature": "fn RootName(path: string) -> string",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the platform root-name component.",
+        "tr": "Platform root-name parçasını alır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::RootName)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::RootName",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RootName(path: string) -> string;",
+      "usage": "std::path::RootName(path)"
+    },
+    {
+      "id": "cb574a9433f5dbe0",
+      "module": "path",
+      "kind": "function",
+      "name": "RootPath",
+      "owner": "std::path",
+      "qualified": "std::path::RootPath",
+      "signature": "fn RootPath(path: string) -> string",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the path root.",
+        "tr": "Yol kökünü alır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::RootPath)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::RootPath",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RootPath(path: string) -> string;",
+      "usage": "std::path::RootPath(path)"
+    },
+    {
+      "id": "40958124b4656e18",
+      "module": "path",
+      "kind": "function",
+      "name": "ParentPath",
+      "owner": "std::path",
+      "qualified": "std::path::ParentPath",
+      "signature": "fn ParentPath(path: string) -> string",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the parent path lexically.",
+        "tr": "Üst yolu sözcüksel alır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::ParentPath)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::ParentPath",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParentPath(path: string) -> string;",
+      "usage": "std::path::ParentPath(path)"
+    },
+    {
+      "id": "20df1f423643635e",
+      "module": "path",
+      "kind": "function",
+      "name": "Normalize",
+      "owner": "std::path",
+      "qualified": "std::path::Normalize",
+      "signature": "fn Normalize(path: string) -> string",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
+        "tr": "Sahibin açık politikasıyla kanonik/normalize gösterim üretir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Normalize)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Normalize",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Normalize(path: string) -> string;",
+      "usage": "std::path::Normalize(path)"
+    },
+    {
+      "id": "7c1045462b9a6c5a",
+      "module": "path",
+      "kind": "function",
+      "name": "AbsoluteRaw",
+      "owner": "std::path",
+      "qualified": "std::path::AbsoluteRaw",
+      "signature": "fn AbsoluteRaw(path: string) -> string",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve an absolute path under the current-base/error contract.",
+        "tr": "Mevcut taban/hata sözleşmesiyle absolute yol çözer."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_fs::Absolute)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Absolute",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AbsoluteRaw(path: string) -> string;",
+      "usage": "std::path::AbsoluteRaw(path)"
+    },
+    {
+      "id": "8107015db064c3cb",
+      "module": "path",
+      "kind": "function",
+      "name": "RelativeRaw",
+      "owner": "std::path",
+      "qualified": "std::path::RelativeRaw",
+      "signature": "fn RelativeRaw(path: string, base: string) -> string",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the declared relative path.",
+        "tr": "Bildirilen relative yolu hesaplar."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_fs::Relative)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Relative",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RelativeRaw(path: string, base: string) -> string;",
+      "usage": "std::path::RelativeRaw(path, base)"
+    },
+    {
+      "id": "10f74c2d0d81fcd9",
+      "module": "path",
+      "kind": "function",
+      "name": "AbsoluteNative",
+      "owner": "std::path",
+      "qualified": "std::path::AbsoluteNative",
+      "signature": "fn AbsoluteNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve an absolute path under the current-base/error contract.",
+        "tr": "Mevcut taban/hata sözleşmesiyle absolute yol çözer."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryAbsoluteResult)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::TryAbsoluteResult",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "nativeError",
+          "type": "ref i64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AbsoluteNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;",
+      "usage": "std::path::AbsoluteNative(path, value, error, nativeError, message)"
+    },
+    {
+      "id": "06a9c722a5baf9bb",
+      "module": "path",
+      "kind": "function",
+      "name": "CanonicalNative",
+      "owner": "std::path",
+      "qualified": "std::path::CanonicalNative",
+      "signature": "fn CanonicalNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve the filesystem's canonical path and symlinks under its error policy.",
+        "tr": "Hata politikasıyla canonical dosya yolu/symlink çözer."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryCanonicalResult)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::TryCanonicalResult",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "nativeError",
+          "type": "ref i64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CanonicalNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;",
+      "usage": "std::path::CanonicalNative(path, value, error, nativeError, message)"
+    },
+    {
+      "id": "aa0600118be05f48",
+      "module": "path",
+      "kind": "function",
+      "name": "RelativeNative",
+      "owner": "std::path",
+      "qualified": "std::path::RelativeNative",
+      "signature": "fn RelativeNative(path: string, base: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the declared relative path.",
+        "tr": "Bildirilen relative yolu hesaplar."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryRelativeResult)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::TryRelativeResult",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "error",
+          "type": "ref i32",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "nativeError",
+          "type": "ref i64",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "message",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RelativeNative(path: string, base: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;",
+      "usage": "std::path::RelativeNative(path, base, value, error, nativeError, message)"
+    },
+    {
+      "id": "2fbbf1ecf4b4ea52",
+      "module": "path",
+      "kind": "function",
+      "name": "Equivalent",
+      "owner": "std::path",
+      "qualified": "std::path::Equivalent",
+      "signature": "fn Equivalent(left: string, right: string) -> bool",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Query whether two filesystem paths identify equivalent files.",
+        "tr": "İki yolun eşdeğer dosyayı gösterdiğini sorgular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Equivalent)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Equivalent",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Equivalent(left: string, right: string) -> bool;",
+      "usage": "std::path::Equivalent(left, right)"
+    },
+    {
+      "id": "5bf89d83b57ed690",
+      "module": "path",
+      "kind": "function",
+      "name": "Join",
+      "owner": "std::path",
+      "qualified": "std::path::Join",
+      "signature": "fn Join(left: string, right: string) -> string",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [],
+      "description": {
+        "en": "Combine values using the declared separator or join owned work according to the owner type.",
+        "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Join)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Join",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Join(left: string, right: string) -> string;",
+      "usage": "std::path::Join(left, right)"
+    },
+    {
+      "id": "6f0d3fbcb62364f5",
+      "module": "path",
+      "kind": "function",
+      "name": "Join3",
+      "owner": "std::path",
+      "qualified": "std::path::Join3",
+      "signature": "fn Join3(first: string, second: string, third: string) -> string",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Combine values using the declared separator or join owned work according to the owner type.",
+        "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Join3)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::Join3",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "first",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The first input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde first girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "second",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The second input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde second girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "third",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The third input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde third girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Join3(first: string, second: string, third: string) -> string;",
+      "usage": "std::path::Join3(first, second, third)"
+    },
+    {
+      "id": "282355992e4d830f",
+      "module": "path",
+      "kind": "function",
+      "name": "ChangeExtension",
+      "owner": "std::path",
+      "qualified": "std::path::ChangeExtension",
+      "signature": "fn ChangeExtension(path: string, extension: string) -> string",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a path with the extension changed.",
+        "tr": "Uzantısı değiştirilmiş yol üretir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::ChangeExtension)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_fs::ChangeExtension",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "extension",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The extension input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde extension girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ChangeExtension(path: string, extension: string) -> string;",
+      "usage": "std::path::ChangeExtension(path, extension)"
+    },
+    {
+      "id": "06eebb11b96b21d4",
+      "module": "path",
+      "kind": "function",
+      "name": "IsRelative",
+      "owner": "std::path",
+      "qualified": "std::path::IsRelative",
+      "signature": "fn IsRelative(path: string) -> bool",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "Test lexical relative-path form.",
+        "tr": "Sözcüksel relative yol biçimini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsRelative(path: string) -> bool {\n            return not IsAbsolute(path);\n        \n}",
+      "usage": "std::path::IsRelative(path)"
+    },
+    {
+      "id": "699e55bc8319e1c5",
+      "module": "path",
+      "kind": "function",
+      "name": "PathFailure",
+      "owner": "std::path",
+      "qualified": "std::path::PathFailure",
+      "signature": "fn PathFailure(code: i32, nativeCode: i64, message: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 69,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the path operation's structured error.",
+        "tr": "Yol işleminin yapısal hatasını oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "nativeCode",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The nativeCode input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde nativeCode girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn PathFailure(code: i32, nativeCode: i64, message: string) -> std::Result<string> {\n            return std::Err<string>(std::MakeResultError(std::ResultDomain::fs, code, nativeCode, message));\n        \n}",
+      "usage": "std::path::PathFailure(code, nativeCode, message)"
+    },
+    {
+      "id": "3c1bac555c5399b5",
+      "module": "path",
+      "kind": "function",
+      "name": "Absolute",
+      "owner": "std::path",
+      "qualified": "std::path::Absolute",
+      "signature": "fn Absolute(path: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 73,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve an absolute path under the current-base/error contract.",
+        "tr": "Mevcut taban/hata sözleşmesiyle absolute yol çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Absolute(path: string) -> std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (AbsoluteNative(path, ref value, ref code, ref nativeCode, ref message)) { return std::Ok<string>(value); }\n            return PathFailure(code, nativeCode, message);\n        \n}",
+      "usage": "std::path::Absolute(path)"
+    },
+    {
+      "id": "010a065f8d3ef5f7",
+      "module": "path",
+      "kind": "function",
+      "name": "Canonical",
+      "owner": "std::path",
+      "qualified": "std::path::Canonical",
+      "signature": "fn Canonical(path: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve the filesystem's canonical path and symlinks under its error policy.",
+        "tr": "Hata politikasıyla canonical dosya yolu/symlink çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Canonical(path: string) -> std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (CanonicalNative(path, ref value, ref code, ref nativeCode, ref message)) { return std::Ok<string>(value); }\n            return PathFailure(code, nativeCode, message);\n        \n}",
+      "usage": "std::path::Canonical(path)"
+    },
+    {
+      "id": "dcd60b834ed092b1",
+      "module": "path",
+      "kind": "function",
+      "name": "Relative",
+      "owner": "std::path",
+      "qualified": "std::path::Relative",
+      "signature": "fn Relative(path: string, base: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [],
+      "description": {
+        "en": "Compute the declared relative path.",
+        "tr": "Bildirilen relative yolu hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Relative(path: string, base: string) -> std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (RelativeNative(path, base, ref value, ref code, ref nativeCode, ref message)) { return std::Ok<string>(value); }\n            return PathFailure(code, nativeCode, message);\n        \n}",
+      "usage": "std::path::Relative(path, base)"
+    },
+    {
+      "id": "5f501696b9657453",
+      "module": "path",
+      "kind": "function",
+      "name": "HasParent",
+      "owner": "std::path",
+      "qualified": "std::path::HasParent",
+      "signature": "fn HasParent(path: string) -> bool",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [],
+      "description": {
+        "en": "Test for a parent-path component.",
+        "tr": "Üst yol parçasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasParent(path: string) -> bool {\n            return ParentPath(path) != \"\";\n        \n}",
+      "usage": "std::path::HasParent(path)"
+    },
+    {
+      "id": "d5c5e418ee6a815a",
+      "module": "path",
+      "kind": "function",
+      "name": "HasExtension",
+      "owner": "std::path",
+      "qualified": "std::path::HasExtension",
+      "signature": "fn HasExtension(path: string) -> bool",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [],
+      "description": {
+        "en": "Test for an extension component.",
+        "tr": "Uzantı parçasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasExtension(path: string) -> bool {\n            return Extension(path) != \"\";\n        \n}",
+      "usage": "std::path::HasExtension(path)"
+    },
+    {
+      "id": "39dbb762992f6e31",
+      "module": "path",
+      "kind": "function",
+      "name": "HasRoot",
+      "owner": "std::path",
+      "qualified": "std::path::HasRoot",
+      "signature": "fn HasRoot(path: string) -> bool",
+      "visibility": "public",
+      "line": 99,
+      "modifiers": [],
+      "description": {
+        "en": "Test for a root component.",
+        "tr": "Kök parçasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasRoot(path: string) -> bool {\n            return RootPath(path) != \"\";\n        \n}",
+      "usage": "std::path::HasRoot(path)"
+    },
+    {
+      "id": "ff43eb78a4757248",
+      "module": "path",
+      "kind": "function",
+      "name": "HasFileName",
+      "owner": "std::path",
+      "qualified": "std::path::HasFileName",
+      "signature": "fn HasFileName(path: string) -> bool",
+      "visibility": "public",
+      "line": 103,
+      "modifiers": [],
+      "description": {
+        "en": "Test for a filename component.",
+        "tr": "Dosya adı parçasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasFileName(path: string) -> bool {\n            return FileName(path) != \"\";\n        \n}",
+      "usage": "std::path::HasFileName(path)"
+    },
+    {
+      "id": "a6d3d0b4118edbaf",
+      "module": "path",
+      "kind": "function",
+      "name": "Join4",
+      "owner": "std::path",
+      "qualified": "std::path::Join4",
+      "signature": "fn Join4(first: string, second: string, third: string, fourth: string) -> string",
+      "visibility": "public",
+      "line": 107,
+      "modifiers": [],
+      "description": {
+        "en": "Combine values using the declared separator or join owned work according to the owner type.",
+        "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "first",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The first input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde first girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "second",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The second input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde second girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "third",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The third input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde third girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fourth",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fourth input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde fourth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Join4(first: string, second: string, third: string, fourth: string) -> string {\n            return Join(Join3(first, second, third), fourth);\n        \n}",
+      "usage": "std::path::Join4(first, second, third, fourth)"
+    },
+    {
+      "id": "2a2dc670ee450429",
+      "module": "path",
+      "kind": "function",
+      "name": "Join5",
+      "owner": "std::path",
+      "qualified": "std::path::Join5",
+      "signature": "fn Join5(first: string, second: string, third: string, fourth: string, fifth: string) -> string",
+      "visibility": "public",
+      "line": 111,
+      "modifiers": [],
+      "description": {
+        "en": "Combine values using the declared separator or join owned work according to the owner type.",
+        "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "first",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The first input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde first girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "second",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The second input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde second girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "third",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The third input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde third girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fourth",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fourth input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde fourth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fifth",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fifth input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde fifth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Join5(first: string, second: string, third: string, fourth: string, fifth: string) -> string {\n            return Join(Join4(first, second, third, fourth), fifth);\n        \n}",
+      "usage": "std::path::Join5(first, second, third, fourth, fifth)"
+    },
+    {
+      "id": "81be5e6a7195eb37",
+      "module": "path",
+      "kind": "function",
+      "name": "JoinAll",
+      "owner": "std::path",
+      "qualified": "std::path::JoinAll",
+      "signature": "fn JoinAll(parts: string[]) -> string",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [],
+      "description": {
+        "en": "Join the owned child work according to its failure/cancellation contract.",
+        "tr": "Sahip çocuk işleri hata/iptal sözleşmesine göre birleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "parts",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The parts input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde parts girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn JoinAll(parts: string[]) -> string {\n            if (parts.Empty()) {\n                return \"\";\n            }\n\n            mut current = parts.First();\n            mut index: usize = 1usize;\n            while (index < parts.Count()) {\n                current = Join(current, parts[index]);\n                index += 1usize;\n            }\n\n            return current;\n        \n}",
+      "usage": "std::path::JoinAll(parts)"
+    },
+    {
+      "id": "04b33af077495dad",
+      "module": "path",
+      "kind": "function",
+      "name": "FileNameWithoutExtension",
+      "owner": "std::path",
+      "qualified": "std::path::FileNameWithoutExtension",
+      "signature": "fn FileNameWithoutExtension(path: string) -> string",
+      "visibility": "public",
+      "line": 130,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the final filename without its extension.",
+        "tr": "Son dosya adını uzantısız alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FileNameWithoutExtension(path: string) -> string {\n            return Stem(path);\n        \n}",
+      "usage": "std::path::FileNameWithoutExtension(path)"
+    },
+    {
+      "id": "f87f42ac9e3d4c48",
+      "module": "path",
+      "kind": "function",
+      "name": "DirectoryName",
+      "owner": "std::path",
+      "qualified": "std::path::DirectoryName",
+      "signature": "fn DirectoryName(path: string) -> string",
+      "visibility": "public",
+      "line": 134,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the containing directory path.",
+        "tr": "İçeren dizin yolunu alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DirectoryName(path: string) -> string {\n            return ParentPath(path);\n        \n}",
+      "usage": "std::path::DirectoryName(path)"
+    },
+    {
+      "id": "f33175620e947b8a",
+      "module": "path",
+      "kind": "function",
+      "name": "BaseName",
+      "owner": "std::path",
+      "qualified": "std::path::BaseName",
+      "signature": "fn BaseName(path: string) -> string",
+      "visibility": "public",
+      "line": 138,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the helper's final filename/base component.",
+        "tr": "Yardımcının son dosya/taban parçasını alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BaseName(path: string) -> string {\n            return FileName(path);\n        \n}",
+      "usage": "std::path::BaseName(path)"
+    },
+    {
+      "id": "7b4c03e46698dce7",
+      "module": "path",
+      "kind": "function",
+      "name": "RemoveExtension",
+      "owner": "std::path",
+      "qualified": "std::path::RemoveExtension",
+      "signature": "fn RemoveExtension(path: string) -> string",
+      "visibility": "public",
+      "line": 142,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a path with its extension removed.",
+        "tr": "Uzantısı kaldırılmış yol üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RemoveExtension(path: string) -> string {\n            return ChangeExtension(path, \"\");\n        \n}",
+      "usage": "std::path::RemoveExtension(path)"
+    },
+    {
+      "id": "178e3394dc1805a4",
+      "module": "path",
+      "kind": "function",
+      "name": "EnsureExtension",
+      "owner": "std::path",
+      "qualified": "std::path::EnsureExtension",
+      "signature": "fn EnsureExtension(path: string, extension: string) -> string",
+      "visibility": "public",
+      "line": 146,
+      "modifiers": [],
+      "description": {
+        "en": "Ensure the requested extension under the helper's replacement policy.",
+        "tr": "Değiştirme politikasıyla istenen uzantıyı sağlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "extension",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The extension input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde extension girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EnsureExtension(path: string, extension: string) -> string {\n            if (HasExtension(path)) {\n                return path;\n            }\n\n            return ChangeExtension(path, extension);\n        \n}",
+      "usage": "std::path::EnsureExtension(path, extension)"
+    },
+    {
+      "id": "1a95c6a51d8385fd",
+      "module": "path",
+      "kind": "function",
+      "name": "ReplaceFileName",
+      "owner": "std::path",
+      "qualified": "std::path::ReplaceFileName",
+      "signature": "fn ReplaceFileName(path: string, fileName: string) -> string",
+      "visibility": "public",
+      "line": 154,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a path with a new final filename.",
+        "tr": "Yeni son dosya adlı yol üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "fileName",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fileName input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde fileName girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ReplaceFileName(path: string, fileName: string) -> string {\n            let parent = ParentPath(path);\n            if (parent == \"\") {\n                return Normalize(fileName);\n            }\n\n            return Join(parent, fileName);\n        \n}",
+      "usage": "std::path::ReplaceFileName(path, fileName)"
+    },
+    {
+      "id": "ff7ce6ba65785b16",
+      "module": "path",
+      "kind": "function",
+      "name": "ReplaceStem",
+      "owner": "std::path",
+      "qualified": "std::path::ReplaceStem",
+      "signature": "fn ReplaceStem(path: string, stem: string) -> string",
+      "visibility": "public",
+      "line": 163,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a path with a new filename stem.",
+        "tr": "Yeni dosya kök adlı yol üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "stem",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The stem input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde stem girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ReplaceStem(path: string, stem: string) -> string {\n            return ReplaceFileName(path, stem + Extension(path));\n        \n}",
+      "usage": "std::path::ReplaceStem(path, stem)"
+    },
+    {
+      "id": "cd2ae844b03ca679",
+      "module": "path",
+      "kind": "function",
+      "name": "AbsoluteFrom",
+      "owner": "std::path",
+      "qualified": "std::path::AbsoluteFrom",
+      "signature": "fn AbsoluteFrom(base: string, value: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 167,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve an absolute path using the explicit base.",
+        "tr": "Açık tabanla absolute yol çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn AbsoluteFrom(base: string, value: string) -> std::Result<string> {\n            if (IsAbsolute(value)) {\n                return std::Ok<string>(Normalize(value));\n            }\n\n            return Absolute(Join(base, value));\n        \n}",
+      "usage": "std::path::AbsoluteFrom(base, value)"
+    },
+    {
+      "id": "49892e8650935e59",
+      "module": "path",
+      "kind": "function",
+      "name": "RelativeTo",
+      "owner": "std::path",
+      "qualified": "std::path::RelativeTo",
+      "signature": "fn RelativeTo(path: string, base: string) -> std::Result<string>",
+      "visibility": "public",
+      "line": 175,
+      "modifiers": [],
+      "description": {
+        "en": "Compute a path relative to the explicit base.",
+        "tr": "Açık tabana göre relative yol hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn RelativeTo(path: string, base: string) -> std::Result<string> {\n            return Relative(path, base);\n        \n}",
+      "usage": "std::path::RelativeTo(path, base)"
+    },
+    {
+      "id": "3b36ad79bc2339d8",
+      "module": "path",
+      "kind": "function",
+      "name": "AbsoluteFromRaw",
+      "owner": "std::path",
+      "qualified": "std::path::AbsoluteFromRaw",
+      "signature": "fn AbsoluteFromRaw(base: string, value: string) -> string",
+      "visibility": "public",
+      "line": 179,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve an absolute path using the explicit base.",
+        "tr": "Açık tabanla absolute yol çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AbsoluteFromRaw(base: string, value: string) -> string {\n            if (IsAbsolute(value)) { return Normalize(value); }\n            return AbsoluteRaw(Join(base, value));\n        \n}",
+      "usage": "std::path::AbsoluteFromRaw(base, value)"
+    },
+    {
+      "id": "4b882aa429db49b1",
+      "module": "path",
+      "kind": "function",
+      "name": "RelativeToRaw",
+      "owner": "std::path",
+      "qualified": "std::path::RelativeToRaw",
+      "signature": "fn RelativeToRaw(path: string, base: string) -> string",
+      "visibility": "public",
+      "line": 184,
+      "modifiers": [],
+      "description": {
+        "en": "Compute a path relative to the explicit base.",
+        "tr": "Açık tabana göre relative yol hesaplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RelativeToRaw(path: string, base: string) -> string {\n            return RelativeRaw(path, base);\n        \n}",
+      "usage": "std::path::RelativeToRaw(path, base)"
+    },
+    {
+      "id": "7bd21bb61fa630ae",
+      "module": "path",
+      "kind": "function",
+      "name": "TryAbsolute",
+      "owner": "std::path",
+      "qualified": "std::path::TryAbsolute",
+      "signature": "fn TryAbsolute(path: string, value: ref string) -> bool",
+      "visibility": "public",
+      "line": 188,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Resolve an absolute path under the current-base/error contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Mevcut taban/hata sözleşmesiyle absolute yol çözer. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryAbsolute(path: string, value: ref string) -> bool {\n            let result = Absolute(path);\n            if (result.IsError()) { return false; }\n            value = result.Value();\n            return true;\n        \n}",
+      "usage": "std::path::TryAbsolute(path, value)"
+    },
+    {
+      "id": "7a2249d94530537c",
+      "module": "path",
+      "kind": "function",
+      "name": "TryCanonical",
+      "owner": "std::path",
+      "qualified": "std::path::TryCanonical",
+      "signature": "fn TryCanonical(path: string, value: ref string) -> bool",
+      "visibility": "public",
+      "line": 195,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Resolve the filesystem's canonical path and symlinks under its error policy. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Hata politikasıyla canonical dosya yolu/symlink çözer. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryCanonical(path: string, value: ref string) -> bool {\n            let result = Canonical(path);\n            if (result.IsError()) { return false; }\n            value = result.Value();\n            return true;\n        \n}",
+      "usage": "std::path::TryCanonical(path, value)"
+    },
+    {
+      "id": "981724b857f91d6e",
+      "module": "path",
+      "kind": "function",
+      "name": "TryRelative",
+      "owner": "std::path",
+      "qualified": "std::path::TryRelative",
+      "signature": "fn TryRelative(path: string, base: string, value: ref string) -> bool",
+      "visibility": "public",
+      "line": 202,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Compute the declared relative path. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Bildirilen relative yolu hesaplar. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The base input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde base girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryRelative(path: string, base: string, value: ref string) -> bool {\n            let result = Relative(path, base);\n            if (result.IsError()) { return false; }\n            value = result.Value();\n            return true;\n        \n}",
+      "usage": "std::path::TryRelative(path, base, value)"
+    },
+    {
+      "id": "c332e72c8ac4f4bd",
+      "module": "path",
+      "kind": "function",
+      "name": "Segments",
+      "owner": "std::path",
+      "qualified": "std::path::Segments",
+      "signature": "fn Segments(path: string) -> string[]",
+      "visibility": "public",
+      "line": 209,
+      "modifiers": [],
+      "description": {
+        "en": "Split the path into declared components.",
+        "tr": "Yolu bildirilen parçalara böler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Segments(path: string) -> string[] {\n            let normalized = Normalize(path);\n            if (normalized == \"\" or normalized == \".\") {\n                return [];\n            }\n\n            let root = RootPath(normalized);\n            mut trimmed = normalized;\n            if (root != \"\") {\n                trimmed = trimmed.Slice(root.Count());\n            }\n\n            while (trimmed.StartsWith(\"/\")) {\n            trimmed = trimmed.Slice(1usize);\n            }\n\n            if (trimmed == \"\" or trimmed == \".\") {\n                return [];\n            }\n\n            return trimmed.Split(\"/\");\n        \n}",
+      "usage": "std::path::Segments(path)"
+    },
+    {
+      "id": "00b6603fbf1f1e6a",
+      "module": "path",
+      "kind": "function",
+      "name": "Depth",
+      "owner": "std::path",
+      "qualified": "std::path::Depth",
+      "signature": "fn Depth(path: string) -> usize",
+      "visibility": "public",
+      "line": 232,
+      "modifiers": [],
+      "description": {
+        "en": "Count path components under the root policy.",
+        "tr": "Kök politikasıyla yol parçası sayar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Depth(path: string) -> usize {\n            return Segments(path).Count();\n        \n}",
+      "usage": "std::path::Depth(path)"
+    },
+    {
+      "id": "9099226451ed27f0",
+      "module": "path",
+      "kind": "function",
+      "name": "Ancestor",
+      "owner": "std::path",
+      "qualified": "std::path::Ancestor",
+      "signature": "fn Ancestor(path: string, levels: usize) -> string",
+      "visibility": "public",
+      "line": 236,
+      "modifiers": [],
+      "description": {
+        "en": "Select the declared ancestor level of a path.",
+        "tr": "Yolun belirtilen üst düzeyini seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "levels",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The levels input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde levels girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Ancestor(path: string, levels: usize) -> string {\n            mut current = Normalize(path);\n            mut remaining = levels;\n            while (remaining > 0usize and current != \"\") {\n                current = ParentPath(current);\n                remaining -= 1usize;\n            }\n\n            return current;\n        \n}",
+      "usage": "std::path::Ancestor(path, levels)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/path.wio",
+      "code": "use std::path as path;\n\nfn Entry() -> i32 {\n    let image = path::Join(\"assets\", \"image.png\");\n    return path::FileName(image) == \"image.png\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

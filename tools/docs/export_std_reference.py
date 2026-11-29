@@ -14,7 +14,7 @@ import re
 
 TOKEN = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_][\w]*|\d+(?:\.\d+)?|::|->|[^\s]', re.UNICODE)
 CONTAINERS = {'realm', 'object', 'component', 'interface', 'extension', 'enum', 'flagset', 'attribute', 'application', 'system'}
-LEAVES = {'fn', 'flag', 'opaque', 'alias', 'type', 'const'}
+LEAVES = {'fn', 'flag', 'opaque', 'alias', 'type', 'const', 'let', 'mut'}
 
 
 def inventory(source: str, module: str) -> list[dict]:
@@ -50,13 +50,34 @@ def inventory(source: str, module: str) -> list[dict]:
 
     def add(kind, name, a, b, owner, visibility, body='', attributes=''):
         signature = re.sub(r'\s+', ' ', text(a, b)).rstrip(';').strip()
+        # Postfix attachment is still present in current std. Preserve its
+        # metadata but never mistake it for part of a return type.
+        nesting = 0
+        for match in TOKEN.finditer(signature):
+            token = match.group()
+            if token in ('(', '['):
+                nesting += 1
+            elif token in (')', ']'):
+                nesting -= 1
+            elif token == 'with' and nesting == 0:
+                attributes += '\n[' + signature[match.end():].strip() + ']'
+                signature = signature[:match.start()].rstrip()
+                break
+        modifiers = []
+        k = a - 1
+        while k >= 0 and tokens[k][0] in {'public', 'private', 'protected', 'async', 'view', 'ref', 'static', 'pack'}:
+            modifiers.insert(0, tokens[k][0])
+            k -= 1
+        semantic_modifiers = [value for value in modifiers if value not in {'public', 'private', 'protected'}]
+        if semantic_modifiers:
+            signature = ' '.join(semantic_modifiers) + ' ' + signature
         qualified = '::'.join([*owner, name])
         identity = hashlib.sha256(f'{module}|{qualified}|{signature}'.encode()).hexdigest()[:16]
         output.append(dict(id=identity, module=module, kind=kind, name=name,
                            owner='::'.join(owner), qualified=qualified,
                            signature=signature, visibility=visibility,
                            line=source.count('\n', 0, tokens[a][1]) + 1,
-                           body=body, attributes=attributes))
+                           body=body, attributes=attributes, modifiers=modifiers))
 
     def walk(a, stop, owner=(), parent='realm'):
         i = a
@@ -72,6 +93,8 @@ def inventory(source: str, module: str) -> list[dict]:
                 # `type` inside attributes is not a declaration; attributes are
                 # skipped below as balanced applications before reaching here.
                 kind = value
+                if kind in {'let', 'mut'}:
+                    kind = 'variable'
                 if i + 1 >= stop:
                     break
                 name = value if value.startswith('On') else tokens[i + 1][0]
@@ -81,7 +104,10 @@ def inventory(source: str, module: str) -> list[dict]:
                 has_body = tokens[boundary][0] == '{'
                 finish = close(boundary, stop) if has_body else boundary
                 if kind == 'fn':
-                    kind = 'method' if parent in {'object', 'interface', 'extension'} else 'function'
+                    if name in {'OnConstruct', 'OnDestruct'}:
+                        kind = 'constructor' if name == 'OnConstruct' else 'destructor'
+                    else:
+                        kind = 'method' if parent in {'object', 'component', 'interface', 'extension'} else 'function'
                 elif kind.startswith('On'):
                     kind = 'constructor' if kind == 'OnConstruct' else 'destructor'
                 add(kind, name, i, boundary, owner, visibility,

@@ -23,6 +23,8 @@ are preferable when imports/native include paths come from a manifest.
 
 ## Projects
 
+<a id="project-check"></a>
+
 | Command | Purpose |
 | --- | --- |
 | `wio project new NAME` | Create a selected template |
@@ -73,3 +75,56 @@ Nonzero exit means the requested operation failed. Preserve compiler/backend
 stderr and source spans in tools. Analysis-only success does not verify C++
 templates or linker inputs. Use `project describe` and [troubleshooting](troubleshooting.md)
 to distinguish frontend errors, native build failures and VM runtime failures.
+
+## Run arguments and artifact inspection
+
+`wio run` is shorthand for `wio project run`. Run arguments are assembled from
+manifest `run.args`, repeated `--arg VALUE`, then arguments after `--`.
+`--no-manifest-args` drops the first group; `--cwd DIR` overrides the working
+directory; `--print-command` shows the resolved launch. Application exit status
+is returned unchanged.
+
+`project build --emit-cpp` preserves generated C++ and stops before C++/host
+compilation. `--emit-typed-wir` and `--emit-lowered-wir` stop at their IR stage;
+`--ir-output FILE` selects a path. Select only one emission mode. These are
+explicit build diagnostics, not effects of analysis-only check.
+
+`project test --list` lists tests; `--filter REGEX` selects project-relative test
+paths. Every test is its own executable with manifest native/import settings.
+`project package --output-dir DIR` stages a distribution; an existing package
+is preserved unless `--clean` is supplied. Use a dedicated output directory.
+
+## VM policy options
+
+Executable projects default to unlimited instruction execution. Use
+`--vm-instruction-limit N` with `--backend vm`, or `[vm] instructionLimit = N`.
+N is a decimal unsigned 64-bit value; zero explicitly disables the quota.
+The policy travels with the packaged image. `--no-build` rejects mismatched
+policy instead of silently running an older image. Libraries leave policy to
+their host. Direct embedding `MachineOptions` retains its bounded default.
+
+```sh
+wio project run --backend vm --vm-instruction-limit 50000000
+wio-vm app.wiob --instruction-limit 50000000 -- --application-argument
+```
+
+The quota spans calls and coroutine resumes in one execution state. WVM1008
+reports exhaustion, not a compile error or a wall-clock/native-call timeout.
+
+## Environment and source migrations
+
+`env print --wio-root PATH --shell powershell --add-path` previews commands;
+`env setup --set-user --add-path` changes requested user settings. Status/doctor
+are diagnostic. Open a new terminal after persistent environment changes.
+`env remove --set-user --remove-path` removes Wio's requested registration.
+
+`migrate attributes PATH --check` reports legacy attachments and exits 1 when
+found. `--write` applies supported source-aware changes, preserving strings and
+comments. Review a diff: postfix constructs and schedule/resource rewrites can
+need context. `migrate applications` deliberately leaves schedules it cannot
+express with equivalent semantics. A successful migration is not a build test.
+
+For compiler profiling, direct compilation accepts `--profile-compiler FILE`.
+It records opt-in phase timing in Chrome/Perfetto trace format; ordinary builds
+do not create profiler files. `--show-backend-info --dry-run` inspects resolved
+native toolchain inputs without executing the backend.

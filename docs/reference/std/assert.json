@@ -1,0 +1,3018 @@
+{
+  "name": "assert",
+  "baseline": "0.20.8",
+  "sourcePath": "std/assert.wio",
+  "sourceSha256": "913eff7b3f35a194e527cee121922d947e769b77452fb9dd819d681e924dd0b0",
+  "overview": {
+    "en": "Assertions and explicit failures for invariants, tests, numeric tolerance, sequences and container expectations.",
+    "tr": "Değişmezler, testler, sayısal tolerans, diziler ve koleksiyon beklentileri için assertion ve açık hata işlemleri."
+  },
+  "notes": {
+    "en": "A failed assertion stops the operation; it is not recoverable validation of external input. Near comparisons express an application tolerance, not permission to conceal a backend precision bug.",
+    "tr": "Başarısız assertion işlemi durdurur; dış girdinin kurtarılabilir doğrulaması değildir. Near uygulama toleransıdır; backend hassasiyet hatasını gizleme izni değildir."
+  },
+  "nativeHeaders": [
+    "std_assert.h"
+  ],
+  "entries": [
+    {
+      "id": "f2a97f7f23e3f4c9",
+      "module": "assert",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "367be8421fb9977d",
+      "module": "assert",
+      "kind": "realm",
+      "name": "assert",
+      "owner": "std",
+      "qualified": "std::assert",
+      "signature": "realm assert",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::assert"
+    },
+    {
+      "id": "67dca78982562a04",
+      "module": "assert",
+      "kind": "function",
+      "name": "Fail",
+      "owner": "std::assert",
+      "qualified": "std::assert::Fail",
+      "signature": "fn Fail(message: string)",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Report a failure through this module's failure boundary.",
+        "tr": "Modülün hata sınırından başarısızlığı bildirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_assert::Fail)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_assert::Fail",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Fail(message: string);",
+      "usage": "std::assert::Fail(message)"
+    },
+    {
+      "id": "53f1c21019aa34ac",
+      "module": "assert",
+      "kind": "function",
+      "name": "Require",
+      "owner": "std::assert",
+      "qualified": "std::assert::Require",
+      "signature": "fn Require(condition: bool, message: string)",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Require an invariant; fail when the condition is false.",
+        "tr": "Değişmez ister; koşul false ise hata verir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_assert::Require)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_assert::Require",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The condition input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde condition girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Require(condition: bool, message: string);",
+      "usage": "std::assert::Require(condition, message)"
+    },
+    {
+      "id": "feb21edb4bc7bc34",
+      "module": "assert",
+      "kind": "function",
+      "name": "Unreachable",
+      "owner": "std::assert",
+      "qualified": "std::assert::Unreachable",
+      "signature": "fn Unreachable(message: string)",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Report execution of a path declared unreachable.",
+        "tr": "Ulaşılamaz denilen yolun yürütülmesini bildirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_assert::Unreachable)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_assert::Unreachable",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Unreachable(message: string);",
+      "usage": "std::assert::Unreachable(message)"
+    },
+    {
+      "id": "974182feb34a3e15",
+      "module": "assert",
+      "kind": "function",
+      "name": "That",
+      "owner": "std::assert",
+      "qualified": "std::assert::That",
+      "signature": "fn That(condition: bool, message: string)",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the supplied condition.",
+        "tr": "Verilen koşulu assertion ile denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The condition input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde condition girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn That(condition: bool, message: string) {\n            Require(condition, message);\n        \n}",
+      "usage": "std::assert::That(condition, message)"
+    },
+    {
+      "id": "2005c5cdde971d09",
+      "module": "assert",
+      "kind": "function",
+      "name": "FailIf",
+      "owner": "std::assert",
+      "qualified": "std::assert::FailIf",
+      "signature": "fn FailIf(condition: bool, message: string)",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Fail when the supplied condition holds.",
+        "tr": "Verilen koşul doğruysa hata verir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The condition input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde condition girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn FailIf(condition: bool, message: string) {\n            if (condition) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::FailIf(condition, message)"
+    },
+    {
+      "id": "1e0b64bbf0243323",
+      "module": "assert",
+      "kind": "function",
+      "name": "NotImplementedYet",
+      "owner": "std::assert",
+      "qualified": "std::assert::NotImplementedYet",
+      "signature": "fn NotImplementedYet()",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Fail explicitly for behavior not implemented by the application.",
+        "tr": "Uygulamada sağlanmayan davranış için açık hata verir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn NotImplementedYet() {\n            Fail(\"Not implemented yet.\");\n        \n}",
+      "usage": "std::assert::NotImplementedYet()"
+    },
+    {
+      "id": "e79b4833665ab6ad",
+      "module": "assert",
+      "kind": "function",
+      "name": "NotImplementedYet",
+      "owner": "std::assert",
+      "qualified": "std::assert::NotImplementedYet",
+      "signature": "fn NotImplementedYet(message: string)",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Fail explicitly for behavior not implemented by the application.",
+        "tr": "Uygulamada sağlanmayan davranış için açık hata verir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn NotImplementedYet(message: string) {\n            Fail(\"Not implemented yet: \" + message);\n        \n}",
+      "usage": "std::assert::NotImplementedYet(message)"
+    },
+    {
+      "id": "f208c7d60ae2ecb1",
+      "module": "assert",
+      "kind": "function",
+      "name": "Equal",
+      "owner": "std::assert",
+      "qualified": "std::assert::Equal",
+      "signature": "fn Equal<T>(left: T, right: T, message: string)",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Assert equality under the overload's comparison contract.",
+        "tr": "Overload karşılaştırma sözleşmesiyle eşitlik ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Equal<T>(left: T, right: T, message: string) {\n            if (left != right) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::Equal<T>(left, right, message)"
+    },
+    {
+      "id": "dc5b88d0b2cd7aa5",
+      "module": "assert",
+      "kind": "function",
+      "name": "Equal",
+      "owner": "std::assert",
+      "qualified": "std::assert::Equal",
+      "signature": "fn Equal(left: string, right: string, message: string)",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Assert equality under the overload's comparison contract.",
+        "tr": "Overload karşılaştırma sözleşmesiyle eşitlik ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Equal(left: string, right: string, message: string) {\n            if (left != right) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::Equal(left, right, message)"
+    },
+    {
+      "id": "cd1139127ee3a4ef",
+      "module": "assert",
+      "kind": "function",
+      "name": "NotEqual",
+      "owner": "std::assert",
+      "qualified": "std::assert::NotEqual",
+      "signature": "fn NotEqual<T>(left: T, right: T, message: string)",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Assert inequality under the overload's comparison contract.",
+        "tr": "Overload karşılaştırma sözleşmesiyle eşitsizlik ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn NotEqual<T>(left: T, right: T, message: string) {\n            if (left == right) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::NotEqual<T>(left, right, message)"
+    },
+    {
+      "id": "7f1fcfe5fffea895",
+      "module": "assert",
+      "kind": "function",
+      "name": "NotEqual",
+      "owner": "std::assert",
+      "qualified": "std::assert::NotEqual",
+      "signature": "fn NotEqual(left: string, right: string, message: string)",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Assert inequality under the overload's comparison contract.",
+        "tr": "Overload karşılaştırma sözleşmesiyle eşitsizlik ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn NotEqual(left: string, right: string, message: string) {\n            if (left == right) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::NotEqual(left, right, message)"
+    },
+    {
+      "id": "26fbce951080f5e6",
+      "module": "assert",
+      "kind": "function",
+      "name": "Expect",
+      "owner": "std::assert",
+      "qualified": "std::assert::Expect",
+      "signature": "fn Expect(condition: bool, message: string)",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared expectation and fail with context otherwise.",
+        "tr": "Beklentiyi denetler; sağlanmazsa bağlamla hata verir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The condition input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde condition girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Expect(condition: bool, message: string) {\n            Require(condition, message);\n        \n}",
+      "usage": "std::assert::Expect(condition, message)"
+    },
+    {
+      "id": "8be578aa61a2b6bd",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectTrue",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectTrue",
+      "signature": "fn ExpectTrue(condition: bool, message: string)",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Require a true condition.",
+        "tr": "Koşulun true olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The condition input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde condition girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectTrue(condition: bool, message: string) {\n            Expect(condition, message);\n        \n}",
+      "usage": "std::assert::ExpectTrue(condition, message)"
+    },
+    {
+      "id": "9b792d7556a6b55c",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectFalse",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectFalse",
+      "signature": "fn ExpectFalse(condition: bool, message: string)",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [],
+      "description": {
+        "en": "Require a false condition.",
+        "tr": "Koşulun false olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The condition input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde condition girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectFalse(condition: bool, message: string) {\n            Expect(not condition, message);\n        \n}",
+      "usage": "std::assert::ExpectFalse(condition, message)"
+    },
+    {
+      "id": "19520681d7308a5c",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectEqual",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectEqual",
+      "signature": "fn ExpectEqual<T>(left: T, right: T, message: string)",
+      "visibility": "public",
+      "line": 71,
+      "modifiers": [],
+      "description": {
+        "en": "Require the expected and actual values to compare equal.",
+        "tr": "Beklenen ve gerçek değerin eşit olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectEqual<T>(left: T, right: T, message: string) {\n            Equal(left, right, message);\n        \n}",
+      "usage": "std::assert::ExpectEqual<T>(left, right, message)"
+    },
+    {
+      "id": "a5bf91ea42c74e76",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectEqual",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectEqual",
+      "signature": "fn ExpectEqual(left: string, right: string, message: string)",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [],
+      "description": {
+        "en": "Require the expected and actual values to compare equal.",
+        "tr": "Beklenen ve gerçek değerin eşit olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectEqual(left: string, right: string, message: string) {\n            Equal(left, right, message);\n        \n}",
+      "usage": "std::assert::ExpectEqual(left, right, message)"
+    },
+    {
+      "id": "b4e54ce216aa28ee",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectNotEqual",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectNotEqual",
+      "signature": "fn ExpectNotEqual<T>(left: T, right: T, message: string)",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Require the compared values to differ.",
+        "tr": "Karşılaştırılan değerlerin farklı olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectNotEqual<T>(left: T, right: T, message: string) {\n            NotEqual(left, right, message);\n        \n}",
+      "usage": "std::assert::ExpectNotEqual<T>(left, right, message)"
+    },
+    {
+      "id": "5811dcf0a0ceead7",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectNotEqual",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectNotEqual",
+      "signature": "fn ExpectNotEqual(left: string, right: string, message: string)",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Require the compared values to differ.",
+        "tr": "Karşılaştırılan değerlerin farklı olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectNotEqual(left: string, right: string, message: string) {\n            NotEqual(left, right, message);\n        \n}",
+      "usage": "std::assert::ExpectNotEqual(left, right, message)"
+    },
+    {
+      "id": "d0467d7f4ac6ace9",
+      "module": "assert",
+      "kind": "function",
+      "name": "InRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::InRangeInclusive",
+      "signature": "fn InRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string)",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership including both supplied endpoints.",
+        "tr": "Verilen iki uç dahil üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn InRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::InRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "bda23d29b68ad31c",
+      "module": "assert",
+      "kind": "function",
+      "name": "InRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::InRangeInclusive",
+      "signature": "fn InRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string)",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership including both supplied endpoints.",
+        "tr": "Verilen iki uç dahil üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn InRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::InRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "02a59b2872888663",
+      "module": "assert",
+      "kind": "function",
+      "name": "InRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::InRangeInclusive",
+      "signature": "fn InRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string)",
+      "visibility": "public",
+      "line": 99,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership including both supplied endpoints.",
+        "tr": "Verilen iki uç dahil üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn InRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::InRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "917c2cc0f064ab79",
+      "module": "assert",
+      "kind": "function",
+      "name": "InRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::InRangeInclusive",
+      "signature": "fn InRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string)",
+      "visibility": "public",
+      "line": 105,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership including both supplied endpoints.",
+        "tr": "Verilen iki uç dahil üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn InRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::InRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "03f5f78f7938b28d",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectRangeInclusive",
+      "signature": "fn ExpectRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string)",
+      "visibility": "public",
+      "line": 111,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen RangeInclusive koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string) {\n            InRangeInclusive(value, minValue, maxValue, message);\n        \n}",
+      "usage": "std::assert::ExpectRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "f041a69d6de98675",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectRangeInclusive",
+      "signature": "fn ExpectRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string)",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen RangeInclusive koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string) {\n            InRangeInclusive(value, minValue, maxValue, message);\n        \n}",
+      "usage": "std::assert::ExpectRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "4181206d4bd0aeb5",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectRangeInclusive",
+      "signature": "fn ExpectRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string)",
+      "visibility": "public",
+      "line": 119,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen RangeInclusive koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string) {\n            InRangeInclusive(value, minValue, maxValue, message);\n        \n}",
+      "usage": "std::assert::ExpectRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "a5cdeaa7b9e0706e",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectRangeInclusive",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectRangeInclusive",
+      "signature": "fn ExpectRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string)",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen RangeInclusive koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "minValue",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The minValue input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde minValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxValue",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxValue input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde maxValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string) {\n            InRangeInclusive(value, minValue, maxValue, message);\n        \n}",
+      "usage": "std::assert::ExpectRangeInclusive(value, minValue, maxValue, message)"
+    },
+    {
+      "id": "6c2c07bd4fe9536e",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectEmpty",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectEmpty",
+      "signature": "fn ExpectEmpty<T>(values: T[], message: string)",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared Empty condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen Empty koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectEmpty<T>(values: T[], message: string) {\n            if (not values.Empty()) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectEmpty<T>(values, message)"
+    },
+    {
+      "id": "662af7853f0ca732",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectNotEmpty",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectNotEmpty",
+      "signature": "fn ExpectNotEmpty<T>(values: T[], message: string)",
+      "visibility": "public",
+      "line": 133,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared NotEmpty condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen NotEmpty koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectNotEmpty<T>(values: T[], message: string) {\n            if (values.Empty()) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectNotEmpty<T>(values, message)"
+    },
+    {
+      "id": "5e51dd00e82fdea8",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectStringEmpty",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectStringEmpty",
+      "signature": "fn ExpectStringEmpty(value: string, message: string)",
+      "visibility": "public",
+      "line": 139,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared StringEmpty condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen StringEmpty koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectStringEmpty(value: string, message: string) {\n            if (value != \"\") {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectStringEmpty(value, message)"
+    },
+    {
+      "id": "3fdc9689a3c28a4f",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectStringNotEmpty",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectStringNotEmpty",
+      "signature": "fn ExpectStringNotEmpty(value: string, message: string)",
+      "visibility": "public",
+      "line": 145,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared StringNotEmpty condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen StringNotEmpty koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectStringNotEmpty(value: string, message: string) {\n            if (value == \"\") {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectStringNotEmpty(value, message)"
+    },
+    {
+      "id": "2060d95c5966da74",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectContains",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectContains",
+      "signature": "fn ExpectContains<T>(values: T[], target: T, message: string)",
+      "visibility": "public",
+      "line": 151,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared Contains condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen Contains koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectContains<T>(values: T[], target: T, message: string) {\n            if (not values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectContains<T>(values, target, message)"
+    },
+    {
+      "id": "7a300f937035cad5",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectContains",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectContains",
+      "signature": "fn ExpectContains(values: string[], target: string, message: string)",
+      "visibility": "public",
+      "line": 157,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared Contains condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen Contains koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectContains(values: string[], target: string, message: string) {\n            if (not values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectContains(values, target, message)"
+    },
+    {
+      "id": "201cf826d99a7196",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectNotContains",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectNotContains",
+      "signature": "fn ExpectNotContains<T>(values: T[], target: T, message: string)",
+      "visibility": "public",
+      "line": 163,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared NotContains condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen NotContains koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectNotContains<T>(values: T[], target: T, message: string) {\n            if (values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectNotContains<T>(values, target, message)"
+    },
+    {
+      "id": "453e0d30a603f608",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectNotContains",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectNotContains",
+      "signature": "fn ExpectNotContains(values: string[], target: string, message: string)",
+      "visibility": "public",
+      "line": 169,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared NotContains condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen NotContains koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectNotContains(values: string[], target: string, message: string) {\n            if (values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectNotContains(values, target, message)"
+    },
+    {
+      "id": "d4df9c1cf137b9c2",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectStringContains",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectStringContains",
+      "signature": "fn ExpectStringContains(value: string, target: string, message: string)",
+      "visibility": "public",
+      "line": 175,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared StringContains condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen StringContains koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectStringContains(value: string, target: string, message: string) {\n            if (not value.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectStringContains(value, target, message)"
+    },
+    {
+      "id": "5342c1d5559a8dea",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectStringStartsWith",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectStringStartsWith",
+      "signature": "fn ExpectStringStartsWith(value: string, prefix: string, message: string)",
+      "visibility": "public",
+      "line": 181,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared StringStartsWith condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen StringStartsWith koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The prefix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde prefix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectStringStartsWith(value: string, prefix: string, message: string) {\n            if (not value.StartsWith(prefix)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectStringStartsWith(value, prefix, message)"
+    },
+    {
+      "id": "0fc94adea58d21bd",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectStringEndsWith",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectStringEndsWith",
+      "signature": "fn ExpectStringEndsWith(value: string, suffix: string, message: string)",
+      "visibility": "public",
+      "line": 187,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared StringEndsWith condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen StringEndsWith koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The suffix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde suffix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectStringEndsWith(value: string, suffix: string, message: string) {\n            if (not value.EndsWith(suffix)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectStringEndsWith(value, suffix, message)"
+    },
+    {
+      "id": "5335e03d2c82b601",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectNear",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectNear",
+      "signature": "fn ExpectNear(left: f32, right: f32, epsilon: f32, message: string)",
+      "visibility": "public",
+      "line": 193,
+      "modifiers": [],
+      "description": {
+        "en": "Require numeric values within the supplied tolerance.",
+        "tr": "Sayıların verilen tolerans içinde olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "epsilon",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The epsilon input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde epsilon girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectNear(left: f32, right: f32, epsilon: f32, message: string) {\n            mut delta = left - right;\n            if (delta < 0.0f) {\n                delta = -delta;\n            }\n\n            if (delta > epsilon) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectNear(left, right, epsilon, message)"
+    },
+    {
+      "id": "7a62767a1863b582",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectNear",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectNear",
+      "signature": "fn ExpectNear(left: f64, right: f64, epsilon: f64, message: string)",
+      "visibility": "public",
+      "line": 204,
+      "modifiers": [],
+      "description": {
+        "en": "Require numeric values within the supplied tolerance.",
+        "tr": "Sayıların verilen tolerans içinde olmasını ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "epsilon",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The epsilon input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde epsilon girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectNear(left: f64, right: f64, epsilon: f64, message: string) {\n            mut delta = left - right;\n            if (delta < 0.0) {\n                delta = -delta;\n            }\n\n            if (delta > epsilon) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectNear(left, right, epsilon, message)"
+    },
+    {
+      "id": "2794d2cf179aebf7",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectSequenceEqual",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectSequenceEqual",
+      "signature": "fn ExpectSequenceEqual<T>(left: T[], right: T[], message: string)",
+      "visibility": "public",
+      "line": 215,
+      "modifiers": [],
+      "description": {
+        "en": "Require matching lengths and corresponding sequence values.",
+        "tr": "Dizi uzunluğu ve karşılıklı değerlerin eşleşmesini ister."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectSequenceEqual<T>(left: T[], right: T[], message: string) {\n            if (left.Count() != right.Count()) {\n                Fail(message);\n            }\n\n            mut index: usize = 0usize;\n            while (index < left.Count()) {\n                if (left[index] != right[index]) {\n                    Fail(message);\n                }\n\n                index += 1usize;\n            }\n        \n}",
+      "usage": "std::assert::ExpectSequenceEqual<T>(left, right, message)"
+    },
+    {
+      "id": "f096682228505633",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectDictHasKey",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectDictHasKey",
+      "signature": "fn ExpectDictHasKey<K, V>(values: Dict<K, V>, key: K, message: string)",
+      "visibility": "public",
+      "line": 230,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared DictHasKey condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen DictHasKey koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectDictHasKey<K, V>(values: Dict<K, V>, key: K, message: string) {\n            if (not values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectDictHasKey<K, V>(values, key, message)"
+    },
+    {
+      "id": "763842f9cea711b8",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectDictHasKey",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectDictHasKey",
+      "signature": "fn ExpectDictHasKey<V>(values: Dict<string, V>, key: string, message: string)",
+      "visibility": "public",
+      "line": 236,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared DictHasKey condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen DictHasKey koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<string, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<string, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<string, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectDictHasKey<V>(values: Dict<string, V>, key: string, message: string) {\n            if (not values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectDictHasKey<V>(values, key, message)"
+    },
+    {
+      "id": "71964b8317592e56",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectDictMissingKey",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectDictMissingKey",
+      "signature": "fn ExpectDictMissingKey<K, V>(values: Dict<K, V>, key: K, message: string)",
+      "visibility": "public",
+      "line": 242,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared DictMissingKey condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen DictMissingKey koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectDictMissingKey<K, V>(values: Dict<K, V>, key: K, message: string) {\n            if (values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectDictMissingKey<K, V>(values, key, message)"
+    },
+    {
+      "id": "62e61076a063fab6",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectDictMissingKey",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectDictMissingKey",
+      "signature": "fn ExpectDictMissingKey<V>(values: Dict<string, V>, key: string, message: string)",
+      "visibility": "public",
+      "line": 248,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared DictMissingKey condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen DictMissingKey koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<string, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<string, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<string, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectDictMissingKey<V>(values: Dict<string, V>, key: string, message: string) {\n            if (values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectDictMissingKey<V>(values, key, message)"
+    },
+    {
+      "id": "714fb31f2cf98067",
+      "module": "assert",
+      "kind": "function",
+      "name": "ExpectTreeCount",
+      "owner": "std::assert",
+      "qualified": "std::assert::ExpectTreeCount",
+      "signature": "fn ExpectTreeCount<K, V>(values: Tree<K, V>, expectedCount: usize, message: string)",
+      "visibility": "public",
+      "line": 254,
+      "modifiers": [],
+      "description": {
+        "en": "Assert the declared TreeCount condition and report the supplied diagnostic on failure.",
+        "tr": "Bildirilen TreeCount koşulunu assertion ile denetler; hatada verilen tanıyı bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "expectedCount",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The expectedCount input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde expectedCount girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn ExpectTreeCount<K, V>(values: Tree<K, V>, expectedCount: usize, message: string) {\n            if (values.Count() != expectedCount) {\n                Fail(message);\n            }\n        \n}",
+      "usage": "std::assert::ExpectTreeCount<K, V>(values, expectedCount, message)"
+    },
+    {
+      "id": "53e7d546a49ff4a2",
+      "module": "assert",
+      "kind": "function",
+      "name": "Todo",
+      "owner": "std::assert",
+      "qualified": "std::assert::Todo",
+      "signature": "fn Todo(message: string)",
+      "visibility": "public",
+      "line": 260,
+      "modifiers": [],
+      "description": {
+        "en": "Report the explicitly unfinished execution path.",
+        "tr": "Açıkça tamamlanmamış yürütme yolunu bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Todo(message: string) {\n            Fail($\"TODO: ${message}\");\n        \n}",
+      "usage": "std::assert::Todo(message)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/assert.wio",
+      "code": "use std::assert as check;\n\nfn Entry() -> i32 {\n    check::ExpectEqual(2 + 2, 4, \"addition\");\n    return 0;\n}\n"
+    }
+  ]
+}

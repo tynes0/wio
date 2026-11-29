@@ -27,6 +27,10 @@ genel bir i64 değeri, alıcı i8 diye sessizce i8'e daraltılmaz.
 
 ## Sabitler
 
+Sabit hesaplama sınırlıdır: mevcut uygulamada bağımlılık/ifade derinliği 128,
+ziyaret edilen düğüm 16.384, katlanan metin 1 MiB ile sınırlıdır. Döngü veya kota
+tükenmesi anlamsal hatadır; üretilen C++ sürprizi değildir.
+
 Sabitler, derleyicinin sınırlı sabit ifade kuralları içinde skaler, enum/flagset,
 `string` ve Unicode `text` değerlerini destekler:
 

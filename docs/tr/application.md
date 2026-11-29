@@ -7,7 +7,7 @@ sonlandırma ister.
 
 ```wio
 application CounterApp {
-    resource frames: i32;
+    frames: i32;
 
     fn Start() {
         self.frames = 0;
@@ -45,6 +45,20 @@ Aşama sırası normalize attribute kullanır: `[After(Physics)]` bağımlılık
 `[Fixed(60)]` sabit frekans, `[Main]` main bağlılığı belirtir. Döngü ve uyumsuz
 kaynak erişimi belirsiz sıralama yerine tanı üretmelidir. Geleneksel
 Start/Update/Close isimleri ve açık attribute'lar aynı modeli besler.
+
+Yaşam döngüsü handler'ları senkron, generic olmayan ve unit döndüren fonksiyonlardır.
+Start/Close parametresizdir; Update parametresiz veya tek f64 delta alır.
+Application tek update rolü taşır; tekrar rol hatadır. Normal alanlar varsayılan
+mutable'dır. Sahip system alanı alan sırasıyla başlar, başarıyla başlayanların
+ters sırasıyla kapanır. Aynı anda hazır aşamalar bildirim sırasını korur. Fixed
+adım delta biriktirir; render frame'inde sıfır veya birden fazla kez çalışabilir.
+
+`[Worker]` handler çalıştırma ayrılmıştır `*`; paralel update etkin değildir.
+Mevcut kanonik scheduler sıralıdır. Yalnız attribute yüzeyinde türlü kaynak
+enjeksiyonu `*` olarak sürer; bugünkü açık kaynak argümanları eski schedule
+uyumluluk yazımını kullanır. Parametre adına göre enjeksiyon tahmin etmeyin.
+Yerel birleşik schedule attribute'u aynı modülde daha önce bildirilmelidir;
+import/ileri bildirim üzerinden birleşim `*` olarak sürer.
 
 ## Hata ve kapanış
 

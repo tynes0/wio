@@ -10,7 +10,7 @@ What it shows:
 - runtime access through the public SDK and `WioModuleGetApi()`
 
 For the broader host-SDK contract, see
-[`docs/WIO_SDK.md`](../../docs/WIO_SDK.md).
+[`docs/WIO_SDK.md`](../../docs/en/sdk.md).
 
 ## Layout
 

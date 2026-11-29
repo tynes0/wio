@@ -42,6 +42,11 @@ calls. A `view` operation reads the receiver; a `ref` operation can mutate it.
 The extension does not add an object header, heap identity or virtual table to
 the component. It lowers to an external callable with an explicit receiver.
 
+Operator/lifecycle declarations are special member contracts; current std values
+such as Version declare comparison operators inside a component. Do not infer
+that arbitrary object-style member behavior or virtual identity is therefore
+added to every component.
+
 ## Native components
 
 `[Native, CppName(...)]` can bind a supported C++ POD-style layout. Size,

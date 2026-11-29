@@ -7,6 +7,8 @@ tam bir derleyici kurulumu değildir.
 
 ## Araç zincirini doğrulamak
 
+<a id="install"></a>
+
 Yeni terminal açıp şu komutları çalıştırın:
 
 ```sh
@@ -22,6 +24,8 @@ Mevcut Windows installer imzasızdır; resmi kaynağı ve yayımlanan SHA-256
 değerlerini doğrulayın. Hash uyuşmazlığı gösterir, yayıncı kimliğini doğrulamaz.
 
 ## Tek dosya çalıştırmak
+
+<a id="run"></a>
 
 `hello.wio` dosyasını kaydedin:
 

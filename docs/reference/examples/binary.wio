@@ -1,0 +1,8 @@
+use std::binary as binary;
+
+fn Entry() -> i32 {
+    let payload: byte[] = [1u8, 2u8, 3u8];
+    let encoded = binary::EncodeFrame(payload, 1u16);
+    let decoded = binary::DecodeFrame(encoded);
+    return decoded.IsOk() ? 0 : 1;
+}

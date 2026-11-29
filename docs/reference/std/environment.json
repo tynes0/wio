@@ -1,0 +1,1099 @@
+{
+  "name": "environment",
+  "baseline": "0.20.8",
+  "sourcePath": "std/environment.wio",
+  "sourceSha256": "288a99252548ddab97a09909a8e7374842d47d951d9d9849619aa7aabf350acf",
+  "overview": {
+    "en": "Process/user environment lookup, mutation, PATH management and conventional user/application directories.",
+    "tr": "Process/kullanıcı ortamı arama, değiştirme, PATH yönetimi ve standart kullanıcı/uygulama dizinleri."
+  },
+  "notes": {
+    "en": "Process environment and persistent user environment differ; changes need not affect an existing unrelated shell. Preserve missing-value and OS failure distinctions. Do not overwrite unrelated PATH entries.",
+    "tr": "Process ortamıyla kalıcı kullanıcı ortamı farklıdır; değişiklik açık ilgisiz terminale yansımayabilir. Eksik değer ile OS hatasını ayırın. İlgisiz PATH kayıtlarını ezmeyin."
+  },
+  "nativeHeaders": [
+    "std_process.h"
+  ],
+  "entries": [
+    {
+      "id": "d60b631cb4857f43",
+      "module": "environment",
+      "kind": "realm",
+      "name": "std",
+      "owner": "",
+      "qualified": "std",
+      "signature": "realm std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std"
+    },
+    {
+      "id": "dbf174d4fd4f99d6",
+      "module": "environment",
+      "kind": "realm",
+      "name": "environment",
+      "owner": "std",
+      "qualified": "std::environment",
+      "signature": "realm environment",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "std::environment"
+    },
+    {
+      "id": "0ec8eed51bdff716",
+      "module": "environment",
+      "kind": "function",
+      "name": "TryGet",
+      "owner": "std::environment",
+      "qualified": "std::environment::TryGet",
+      "signature": "fn TryGet(name: string, value: ref string) -> bool",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Retrieve the selected payload/element using this overload's checked or direct contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::TryGet)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::TryGet",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryGet(name: string, value: ref string) -> bool;",
+      "usage": "std::environment::TryGet(name, value)"
+    },
+    {
+      "id": "236fe541c19ebd19",
+      "module": "environment",
+      "kind": "function",
+      "name": "Set",
+      "owner": "std::environment",
+      "qualified": "std::environment::Set",
+      "signature": "fn Set(name: string, value: string) -> bool",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Store the supplied value at the declared position/key.",
+        "tr": "Verilen değeri belirtilen konum/anahtara yazar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::Set)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::Set",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Set(name: string, value: string) -> bool;",
+      "usage": "std::environment::Set(name, value)"
+    },
+    {
+      "id": "c7e7f582691893aa",
+      "module": "environment",
+      "kind": "function",
+      "name": "Remove",
+      "owner": "std::environment",
+      "qualified": "std::environment::Remove",
+      "signature": "fn Remove(name: string) -> bool",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Remove the selected item/key according to the returned removal-status contract.",
+        "tr": "Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::Remove)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::Remove",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Remove(name: string) -> bool;",
+      "usage": "std::environment::Remove(name)"
+    },
+    {
+      "id": "8e122feefcc17c00",
+      "module": "environment",
+      "kind": "function",
+      "name": "TryGetUser",
+      "owner": "std::environment",
+      "qualified": "std::environment::TryGetUser",
+      "signature": "fn TryGetUser(name: string, value: ref string) -> bool",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Read a persistent user-environment value under its absence/error contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Kalıcı kullanıcı ortamını yokluk/hata sözleşmesiyle okur. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::TryGetUser)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::TryGetUser",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryGetUser(name: string, value: ref string) -> bool;",
+      "usage": "std::environment::TryGetUser(name, value)"
+    },
+    {
+      "id": "97523c53eae61c6a",
+      "module": "environment",
+      "kind": "function",
+      "name": "SetUser",
+      "owner": "std::environment",
+      "qualified": "std::environment::SetUser",
+      "signature": "fn SetUser(name: string, value: string) -> bool",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Set the persistent user-environment value.",
+        "tr": "Kalıcı kullanıcı ortamı değerini ayarlar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::SetUser)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::SetUser",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SetUser(name: string, value: string) -> bool;",
+      "usage": "std::environment::SetUser(name, value)"
+    },
+    {
+      "id": "be6f5bc459d38fd6",
+      "module": "environment",
+      "kind": "function",
+      "name": "RemoveUser",
+      "owner": "std::environment",
+      "qualified": "std::environment::RemoveUser",
+      "signature": "fn RemoveUser(name: string) -> bool",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Remove a persistent user-environment entry.",
+        "tr": "Kalıcı kullanıcı ortamı kaydını kaldırır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::RemoveUser)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::RemoveUser",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RemoveUser(name: string) -> bool;",
+      "usage": "std::environment::RemoveUser(name)"
+    },
+    {
+      "id": "7bb6861c1a8300d0",
+      "module": "environment",
+      "kind": "function",
+      "name": "UserPathContains",
+      "owner": "std::environment",
+      "qualified": "std::environment::UserPathContains",
+      "signature": "fn UserPathContains(entry: string) -> bool",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership in the user's PATH under platform path rules.",
+        "tr": "Platform yol kurallarıyla kullanıcı PATH üyeliğini denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::UserPathContains)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::UserPathContains",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "entry",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The entry input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde entry girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UserPathContains(entry: string) -> bool;",
+      "usage": "std::environment::UserPathContains(entry)"
+    },
+    {
+      "id": "b38a4ede321dff0a",
+      "module": "environment",
+      "kind": "function",
+      "name": "AddUserPath",
+      "owner": "std::environment",
+      "qualified": "std::environment::AddUserPath",
+      "signature": "fn AddUserPath(entry: string) -> bool",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Add a user-PATH entry through the helper's duplicate handling.",
+        "tr": "Tekrar denetimiyle kullanıcı PATH kaydı ekler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::AddUserPath)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::AddUserPath",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "entry",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The entry input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde entry girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AddUserPath(entry: string) -> bool;",
+      "usage": "std::environment::AddUserPath(entry)"
+    },
+    {
+      "id": "63d9078500c5e481",
+      "module": "environment",
+      "kind": "function",
+      "name": "RemoveUserPath",
+      "owner": "std::environment",
+      "qualified": "std::environment::RemoveUserPath",
+      "signature": "fn RemoveUserPath(entry: string) -> bool",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Remove the selected user-PATH entry without deleting unrelated entries.",
+        "tr": "İlgisiz kayıtları silmeden kullanıcı PATH girdisini kaldırır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::RemoveUserPath)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::RemoveUserPath",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "entry",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The entry input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde entry girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RemoveUserPath(entry: string) -> bool;",
+      "usage": "std::environment::RemoveUserPath(entry)"
+    },
+    {
+      "id": "7b43bdcab5c07a1d",
+      "module": "environment",
+      "kind": "function",
+      "name": "DuplicateKeys",
+      "owner": "std::environment",
+      "qualified": "std::environment::DuplicateKeys",
+      "signature": "fn DuplicateKeys() -> string[]",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [],
+      "description": {
+        "en": "Identify duplicate environment keys under the platform's naming rules.",
+        "tr": "Platform adlandırma kurallarıyla yinelenen ortam anahtarlarını bulur."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::DuplicateKeys)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::DuplicateKeys",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DuplicateKeys() -> string[];",
+      "usage": "std::environment::DuplicateKeys()"
+    },
+    {
+      "id": "c444be4f189bf387",
+      "module": "environment",
+      "kind": "function",
+      "name": "TemporaryDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::TemporaryDirectory",
+      "signature": "fn TemporaryDirectory() -> string",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Return the platform's temporary-directory location.",
+        "tr": "Platform geçici dizin konumunu döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::TemporaryDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::TemporaryDirectory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TemporaryDirectory() -> string;",
+      "usage": "std::environment::TemporaryDirectory()"
+    },
+    {
+      "id": "5a543c72d5fd33f3",
+      "module": "environment",
+      "kind": "function",
+      "name": "HomeDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::HomeDirectory",
+      "signature": "fn HomeDirectory() -> string",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Return the current user's home-directory location.",
+        "tr": "Geçerli kullanıcının ev dizinini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::HomeDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::HomeDirectory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HomeDirectory() -> string;",
+      "usage": "std::environment::HomeDirectory()"
+    },
+    {
+      "id": "8d5d45bfd9b21b33",
+      "module": "environment",
+      "kind": "function",
+      "name": "CacheDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::CacheDirectory",
+      "signature": "fn CacheDirectory() -> string",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [],
+      "description": {
+        "en": "Return the application/user cache-directory location.",
+        "tr": "Uygulama/kullanıcı cache dizinini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::CacheDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::CacheDirectory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CacheDirectory() -> string;",
+      "usage": "std::environment::CacheDirectory()"
+    },
+    {
+      "id": "4c0775a89d2a91de",
+      "module": "environment",
+      "kind": "function",
+      "name": "ConfigDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::ConfigDirectory",
+      "signature": "fn ConfigDirectory() -> string",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [],
+      "description": {
+        "en": "Return the application/user configuration-directory location.",
+        "tr": "Uygulama/kullanıcı yapılandırma dizinini döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_environment::ConfigDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::ConfigDirectory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ConfigDirectory() -> string;",
+      "usage": "std::environment::ConfigDirectory()"
+    },
+    {
+      "id": "ed8ce7055bc387bd",
+      "module": "environment",
+      "kind": "function",
+      "name": "DataDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::DataDirectory",
+      "signature": "fn DataDirectory() -> string",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Return the application/user data-directory location.",
+        "tr": "Uygulama/kullanıcı veri dizinini döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_environment::DataDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::DataDirectory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DataDirectory() -> string;",
+      "usage": "std::environment::DataDirectory()"
+    },
+    {
+      "id": "27094ba56347b376",
+      "module": "environment",
+      "kind": "function",
+      "name": "RuntimeDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::RuntimeDirectory",
+      "signature": "fn RuntimeDirectory() -> string",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [],
+      "description": {
+        "en": "Return the platform's runtime-directory convention.",
+        "tr": "Platformun runtime dizini konumunu döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_environment::RuntimeDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::RuntimeDirectory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RuntimeDirectory() -> string;",
+      "usage": "std::environment::RuntimeDirectory()"
+    },
+    {
+      "id": "201c48afae906550",
+      "module": "environment",
+      "kind": "function",
+      "name": "CurrentDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::CurrentDirectory",
+      "signature": "fn CurrentDirectory() -> string",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Obtain the process working directory.",
+        "tr": "Process çalışma dizinini alır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_environment::CurrentDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::CurrentDirectory",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CurrentDirectory() -> string;",
+      "usage": "std::environment::CurrentDirectory()"
+    },
+    {
+      "id": "1b05f6f1f5c196d6",
+      "module": "environment",
+      "kind": "function",
+      "name": "SetCurrentDirectory",
+      "owner": "std::environment",
+      "qualified": "std::environment::SetCurrentDirectory",
+      "signature": "fn SetCurrentDirectory(path: string) -> bool",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "Change the process working directory.",
+        "tr": "Process çalışma dizinini değiştirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_environment::SetCurrentDirectory)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_environment::SetCurrentDirectory",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SetCurrentDirectory(path: string) -> bool;",
+      "usage": "std::environment::SetCurrentDirectory(path)"
+    },
+    {
+      "id": "f4be5dee01607ffa",
+      "module": "environment",
+      "kind": "function",
+      "name": "Get",
+      "owner": "std::environment",
+      "qualified": "std::environment::Get",
+      "signature": "fn Get(name: string, fallback: string) -> string",
+      "visibility": "public",
+      "line": 68,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Get(name: string, fallback: string) -> string {\n            mut value = \"\";\n            if (TryGet(name, ref value)) {\n                return value;\n            }\n            return fallback;\n        \n}",
+      "usage": "std::environment::Get(name, fallback)"
+    },
+    {
+      "id": "57e625e36959bca1",
+      "module": "environment",
+      "kind": "function",
+      "name": "Get",
+      "owner": "std::environment",
+      "qualified": "std::environment::Get",
+      "signature": "fn Get(name: string) -> string",
+      "visibility": "public",
+      "line": 76,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Get(name: string) -> string {\n            return Get(name, \"\");\n        \n}",
+      "usage": "std::environment::Get(name)"
+    },
+    {
+      "id": "af05c18ba6660565",
+      "module": "environment",
+      "kind": "function",
+      "name": "Has",
+      "owner": "std::environment",
+      "qualified": "std::environment::Has",
+      "signature": "fn Has(name: string) -> bool",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether all requested members/bits are present.",
+        "tr": "İstenen üye/bitlerin tümünün varlığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Has(name: string) -> bool {\n            mut value = \"\";\n            return TryGet(name, ref value);\n        \n}",
+      "usage": "std::environment::Has(name)"
+    },
+    {
+      "id": "f3c72978ab23891c",
+      "module": "environment",
+      "kind": "function",
+      "name": "GetUser",
+      "owner": "std::environment",
+      "qualified": "std::environment::GetUser",
+      "signature": "fn GetUser(name: string, fallback: string) -> string",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [],
+      "description": {
+        "en": "Read a persistent user-environment value under its absence/error contract.",
+        "tr": "Kalıcı kullanıcı ortamını yokluk/hata sözleşmesiyle okur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GetUser(name: string, fallback: string) -> string {\n            mut value = \"\";\n            return TryGetUser(name, ref value) ? value : fallback;\n        \n}",
+      "usage": "std::environment::GetUser(name, fallback)"
+    },
+    {
+      "id": "bc5cf5a28a5fd7a9",
+      "module": "environment",
+      "kind": "function",
+      "name": "GetUser",
+      "owner": "std::environment",
+      "qualified": "std::environment::GetUser",
+      "signature": "fn GetUser(name: string) -> string",
+      "visibility": "public",
+      "line": 90,
+      "modifiers": [],
+      "description": {
+        "en": "Read a persistent user-environment value under its absence/error contract.",
+        "tr": "Kalıcı kullanıcı ortamını yokluk/hata sözleşmesiyle okur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GetUser(name: string) -> string {\n            return GetUser(name, \"\");\n        \n}",
+      "usage": "std::environment::GetUser(name)"
+    },
+    {
+      "id": "29ce3715b32de395",
+      "module": "environment",
+      "kind": "function",
+      "name": "HasUser",
+      "owner": "std::environment",
+      "qualified": "std::environment::HasUser",
+      "signature": "fn HasUser(name: string) -> bool",
+      "visibility": "public",
+      "line": 94,
+      "modifiers": [],
+      "description": {
+        "en": "Test persistent user-environment key presence.",
+        "tr": "Kalıcı kullanıcı ortamı anahtar varlığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasUser(name: string) -> bool {\n            mut value = \"\";\n            return TryGetUser(name, ref value);\n        \n}",
+      "usage": "std::environment::HasUser(name)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/environment.wio",
+      "code": "use std::environment as environment;\nuse std::console as console;\n\nfn Entry() -> i32 {\n    let home = environment::HomeDirectory();\n    console::PrintLine!(home);\n    return 0;\n}\n"
+    }
+  ]
+}

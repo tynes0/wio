@@ -1,0 +1,12 @@
+use std::compression as compression;
+
+fn Entry() -> i32 {
+    let input: byte[] = [7u8, 7u8, 7u8, 7u8];
+    let encoded = compression::RleEncode(input);
+    let decoded = compression::RleDecode(encoded, 32usize);
+    if (decoded.IsError()) {
+        return 1;
+    }
+
+    return decoded.Value().Count() == input.Count() ? 0 : 1;
+}

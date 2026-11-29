@@ -1,0 +1,7 @@
+use std::span as spans;
+
+fn Entry() -> i32 {
+    mut values: i32[] = [10, 20, 30];
+    let window = spans::Make<i32>(ref values, 1usize, 2usize);
+    return spans::At<i32>(ref values, window, 0usize) == 20 ? 0 : 1;
+}
