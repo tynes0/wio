@@ -91,6 +91,7 @@ namespace wio::codegen
         std::map<std::string, Input> inputs_;
         std::map<std::string, std::string> probes_;
         std::map<std::string, std::string> probeResults_;
+        std::set<std::string> plannedTools_;
         std::map<std::string, std::string> environment_;
         std::map<std::string, std::string> searchState_;
         std::vector<std::filesystem::path> cacheSearchDirectories_;
@@ -115,6 +116,8 @@ namespace wio::codegen
                               const NativeDependencySnapshot* revalidated);
         void addInput(const std::filesystem::path& path, std::string_view role);
         [[nodiscard]] bool readBounded(const std::filesystem::path& path, std::string& bytes, std::size_t limit) const;
+        [[nodiscard]] bool hashBounded(const std::filesystem::path& path, std::string& digest, std::uintmax_t& bytes,
+                                       std::size_t limit) const;
         std::string probe(const std::string& argument);
         [[nodiscard]] std::filesystem::path resolveTool(const std::string& value) const;
         [[nodiscard]] bool preprocessingArguments(std::vector<std::string>& result);

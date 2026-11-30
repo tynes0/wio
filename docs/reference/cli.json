@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.20.9",
+  "baseline": "0.20.10",
   "commands": [
     {
       "name": "project new",

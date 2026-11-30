@@ -2,11 +2,13 @@
 #include "wio/codegen/native_cpp_cache_policy.h"
 
 #include "std_hash.h"
+#include "detail/sha256_state.h"
 #include "std_serialization.h"
 #include "wio/common/filesystem/filesystem.h"
 #include "wio/common/profiling.h"
 
 #include <algorithm>
+#include <array>
 #include <cerrno>
 #include <cctype>
 #include <cstdlib>
@@ -205,6 +207,36 @@ namespace wio::codegen
         return stream.peek() == std::char_traits<char>::eof();
     }
 
+    bool NativeDependencySnapshot::hashBounded(const std::filesystem::path& path, std::string& digest,
+                                               std::uintmax_t& bytes, std::size_t limit) const
+    {
+        std::error_code error;
+        const auto size = std::filesystem::file_size(path, error);
+        if (error || size > limit)
+            return false;
+        std::ifstream stream(path, std::ios::binary);
+        if (!stream)
+            return false;
+        runtime::std_hash::detail::Sha256State state;
+        std::array<char, 64 * 1024> buffer;
+        auto remaining = size;
+        while (remaining != 0)
+        {
+            const auto count = static_cast<std::size_t>(std::min<std::uintmax_t>(remaining, buffer.size()));
+            if (!stream.read(buffer.data(), static_cast<std::streamsize>(count)))
+                return false;
+            state.update(std::string_view(buffer.data(), count));
+            remaining -= count;
+        }
+        // Preserve bounded-read behavior: a shrinking file fails a read and
+        // growth beyond the initial size must not authorize an observation.
+        if (stream.peek() != std::char_traits<char>::eof() || stream.bad())
+            return false;
+        digest = state.hexDigest();
+        bytes = size;
+        return true;
+    }
+
     void NativeDependencySnapshot::addInput(const std::filesystem::path& path, std::string_view role)
     {
         const auto key = pathText(path);
@@ -216,15 +248,15 @@ namespace wio::codegen
             return;
         }
         observedPaths_.push_back(path);
-        std::string bytes;
-        if (!readBounded(path, bytes, std::min(FileLimit, TotalLimit - hashedBytes_)))
+        std::string digest;
+        std::uintmax_t bytes = 0;
+        if (!hashBounded(path, digest, bytes, std::min(FileLimit, TotalLimit - hashedBytes_)))
         {
             reason("unreadable-or-oversized-input: " + key);
             return;
         }
-        hashedBytes_ += bytes.size();
-        inputs_.emplace(
-            key, Input{key, resolvedText(path), runtime::std_hash::Sha256(bytes), std::string(role), bytes.size()});
+        hashedBytes_ += static_cast<std::size_t>(bytes);
+        inputs_.emplace(key, Input{key, resolvedText(path), std::move(digest), std::string(role), bytes});
     }
 
     std::filesystem::path NativeDependencySnapshot::resolveTool(const std::string& value) const
@@ -453,22 +485,33 @@ namespace wio::codegen
             probe("-print-sysroot");
             probe("-dumpspecs");
         }
-        for (const char* tool : {"cc1plus", "as", "ld", "collect2"})
+        std::vector<std::string> arguments;
+        const bool compileOptionsUnderstood = preprocessingArguments(arguments);
+        const bool linkOptionsUnderstood = linkArgumentsUnderstood();
+        optionsUnderstood_ = compileOptionsUnderstood && linkOptionsUnderstood;
+        bool usePlannedTools = config_.enableCache && optionsUnderstood_ && !clang;
+#ifdef __APPLE__
+        usePlannedTools = false;
+#endif
+        const auto observeTool = [&](const char* tool)
         {
-            if (clang && (std::string_view(tool) == "cc1plus" || std::string_view(tool) == "collect2"))
-                continue;
             const auto value = probe(std::string("-print-prog-name=") + tool);
             const auto path = resolveTool(value);
             if (path.empty())
                 reason(std::string("unresolved-tool: ") + tool);
             else
                 addInput(path, "toolchain-tool");
+        };
+        for (const char* tool : {"cc1plus", "as", "ld", "collect2"})
+        {
+            if (clang && (std::string_view(tool) == "cc1plus" || std::string_view(tool) == "collect2"))
+                continue;
+            // The fresh effective driver plan observes these exact executable
+            // paths below. Defer redundant GNU queries, never their hashing.
+            if (usePlannedTools && std::string_view(tool) != "ld")
+                continue;
+            observeTool(tool);
         }
-
-        std::vector<std::string> arguments;
-        const bool compileOptionsUnderstood = preprocessingArguments(arguments);
-        const bool linkOptionsUnderstood = linkArgumentsUnderstood();
-        optionsUnderstood_ = compileOptionsUnderstood && linkOptionsUnderstood;
         if (!compileOptionsUnderstood)
             return;
         auto sources = config_.sources;
@@ -511,6 +554,10 @@ namespace wio::codegen
         }
         if (config_.enableCache && optionsUnderstood_)
             captureLinkContext();
+        if (usePlannedTools)
+            for (const char* tool : {"cc1plus", "as", "collect2"})
+                if (!plannedTools_.contains(tool))
+                    observeTool(tool);
     }
 
     std::vector<std::string> NativeDependencySnapshot::linkerCaptureArguments()
@@ -601,10 +648,11 @@ namespace wio::codegen
                     continue;
                 }
             }
-            std::string bytes;
+            std::string digest;
+            std::uintmax_t bytes = 0;
             const auto path = common::filesystem::fromUtf8(key);
-            if (!readBounded(path, bytes, FileLimit) || resolvedText(path) != input.resolvedPath ||
-                runtime::std_hash::Sha256(bytes) != input.sha256)
+            if (!hashBounded(path, digest, bytes, FileLimit) || resolvedText(path) != input.resolvedPath ||
+                digest != input.sha256)
             {
                 knownInputsStable_ = false;
                 reason("input-changed-during-build: " + key);
@@ -664,10 +712,8 @@ namespace wio::codegen
                         found->second.role = "linker-input";
                 }
         }
-        std::string bytes;
-        if (readBounded(artifact, bytes, FileLimit))
-            artifactSha256_ = runtime::std_hash::Sha256(bytes);
-        else
+        std::uintmax_t artifactBytes = 0;
+        if (!hashBounded(artifact, artifactSha256_, artifactBytes, FileLimit))
             reason("artifact-unreadable-or-oversized");
         captureFinished_ = true;
     }
@@ -719,19 +765,27 @@ namespace wio::codegen
     {
         if (!inspectedScripts_.insert(pathText(path)).second)
             return;
-        std::string bytes;
-        if (!readBounded(path, bytes, FileLimit))
+        std::ifstream prefix(path, std::ios::binary);
+        if (!prefix)
             return;
+        std::array<char, 8> magic;
+        prefix.read(magic.data(), static_cast<std::streamsize>(magic.size()));
+        const std::string_view signature(magic.data(), static_cast<std::size_t>(prefix.gcount()));
         // Archives, ELF, PE and Mach-O are binary linker inputs. Text-based
         // Darwin stubs are themselves hashed; external references are handled
         // conservatively by the actual-link dependency closure check.
-        if (bytes.starts_with("!<arch>\n") ||
-            bytes.starts_with("\x7f"
-                              "ELF") ||
-            bytes.starts_with("MZ") || bytes.starts_with("---") ||
-            (bytes.size() >= 4 &&
-             (static_cast<unsigned char>(bytes[0]) == 0xcf || static_cast<unsigned char>(bytes[0]) == 0xce ||
-              static_cast<unsigned char>(bytes[0]) == 0xfe || static_cast<unsigned char>(bytes[0]) == 0xca)))
+        if (signature.starts_with("!<arch>\n") ||
+            signature.starts_with("\x7f"
+                                  "ELF") ||
+            signature.starts_with("MZ") || signature.starts_with("---") ||
+            (signature.size() >= 4 &&
+             (static_cast<unsigned char>(signature[0]) == 0xcf || static_cast<unsigned char>(signature[0]) == 0xce ||
+              static_cast<unsigned char>(signature[0]) == 0xfe || static_cast<unsigned char>(signature[0]) == 0xca)))
+            return;
+        // Binary inputs have already been hashed in full by addInput. Only a
+        // possible text linker script needs another complete read for parsing.
+        std::string bytes;
+        if (!readBounded(path, bytes, FileLimit))
             return;
         if (bytes.find('\0') != std::string::npos)
             return;
@@ -953,7 +1007,13 @@ namespace wio::codegen
             foundLinker |= link;
             std::error_code programError;
             if (program.is_absolute() && std::filesystem::is_regular_file(program, programError))
+            {
                 phases.push_back(args);
+                auto toolName = name;
+                if (toolName.ends_with(".exe"))
+                    toolName.resize(toolName.size() - 4);
+                plannedTools_.insert(std::move(toolName));
+            }
             for (std::size_t i = 0; i < args.size(); ++i)
             {
                 const auto& arg = args[i];

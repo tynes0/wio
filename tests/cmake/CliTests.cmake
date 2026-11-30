@@ -2,7 +2,7 @@
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
-    foreach(parity_fixture IN ITEMS component_values application_delta movement)
+    foreach(parity_fixture IN ITEMS component_values application_delta movement hash)
         add_test(NAME wio_vm_parity_${parity_fixture}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/backend_parity.py"
                 --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"
