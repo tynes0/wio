@@ -619,12 +619,22 @@ it does not invalidate historical MSVC wrapper qualification or establish a
 failure on Linux/macOS.
 
 **Workaround:** keep MinGW CMake build, runtime-prefix and wrapper/host output
-paths ASCII, or use an MSVC wrapper toolchain with a matching installed VM
-runtime. Spaces alone are covered by the focused tests.
+paths short and ASCII, or use an MSVC wrapper toolchain with a matching
+installed VM runtime. Spaces alone are covered by the focused tests.
+
+The 0.20.10 package qualification additionally reproduces a deep-path failure
+under MinGW Makefiles, even with ASCII paths: a retained
+`inputs-v1/producers/<64-character-sha>/standardlibrary.vm-native.dll` dependency
+is rejected with `No rule to make target`. The same fixture/path depth fails
+with the published 0.20.9 package. The 0.20.10 package passes all cold/warm,
+Wio/native-change and relocation checks with a shorter scratch/build root.
+This observation does not establish the exact root cause or a universal path
+length threshold. It is separate from KI-016's package cleanup stall.
 
 **Closure gate:** qualify shared/static CMake wrappers and hosts with Unicode
-paths under the affected GNU Windows toolchains, including failed-build
-preservation, incremental rebuilds and relocated package execution. Do not
+and deeply nested hash-addressed producer paths under the affected GNU Windows
+toolchains, including failed-build preservation, incremental rebuilds and
+relocated package execution. Do not
 silently rename or lossy-convert the user's destination.
 
 ### KI-018 — VM application entry passes zero delta (fixed in 0.20.8)
