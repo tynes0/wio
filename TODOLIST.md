@@ -1512,12 +1512,13 @@ Rider, and CLion are defined in
   native VM warm build followup; do not close this from narrow fixture results.
   Version 0.20.7 extends std producer reuse to shared/static libraries:
   direct library bytecode, no per-project adapter build, and incremental CMake
-  embedding wrappers/hosts. The 0.20.9 candidate extends custom-native library
-  adapter caching and private cohorts with retained, hash-verified CMake inputs;
-  qualify shared/static cold/warm/Wio-edit/header-edit/source-edit cases and
-  package relocation before publication. This is not SDK kit closure or the
-  heavy compile-time optimization pass. See `docs/WIO_VM_ARTIFACTS.md`, project CLI
-  library section.
+  embedding wrappers/hosts. Published 0.20.9 extends custom-native library
+  adapter caching and private cohorts with retained, hash-verified CMake inputs.
+  Shared/static host/bare cold/warm/Wio-edit/header-edit/source-edit and package
+  relocation gates pass; platform/commit scope is recorded in
+  `docs/WIO_VM_WARM_BUILD_STATUS.md`. This closes that library build-path slice,
+  not the remaining real-project warm latency gate, SDK kit closure or the heavy
+  compile-time optimization pass.
 
 - [ ] After the three passes, rerun the same Mandelbrot case across C++, Wio
   native, Wio VM, C# and Python, with separate compute/format-buffer/full-PPM

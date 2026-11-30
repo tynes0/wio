@@ -128,3 +128,48 @@ static outputs. The CMake project retains hash-addressed matched inputs before
 the CLI removes the request cohort, so unchanged wrappers remain incremental.
 Necessary embedding-wrapper and host compilation remains distinct from adapter
 cache work; see [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).
+
+## 0.20.9 publication checkpoint
+
+Published on 2026-11-30 from main `cdfba4b`, whose tree is identical to the tested
+candidate `df8446f`. See [release assets and qualification](https://github.com/tynes0/wio/releases/tag/v0.20.9).
+This closes custom-native shared/static adapter reuse and retained private inputs,
+not the remaining several-second warm dependency-preparation cost.
+
+The explicit-source local fixture records actual adapter work separately:
+
+| Build | Adapter C++ generation | Object compilations | Links |
+| --- | ---: | ---: | ---: |
+| Cold | 1 | 2 | 1 |
+| Unchanged | 0 | 0 | 0 |
+| Wio body edit | 0 | 0 | 0 |
+| Native header edit | 0 | 2 | 1 |
+| Native source edit | 0 | 2 | 1 |
+
+Header/source edits can reuse generated adapter source but must rebuild native
+objects. Fresh dependency preprocessing/queries still occur on a hit. Wrapper
+compile counts are independently asserted as 1/0/1 for cold/unchanged/Wio edits;
+they are not included in the adapter table. No runtime speedup is claimed.
+
+| Qualification | Commit scope | Result |
+| --- | --- | --- |
+| [Windows CI](https://github.com/tynes0/wio/actions/runs/46333344412) | `df8446f` | Five library/build gates pass, 304.47 s |
+| [Ubuntu CI](https://github.com/tynes0/wio/actions/runs/46333226945) | `df8446f` | Five library/build gates pass, 189.30 s |
+| [macOS CI](https://github.com/tynes0/wio/actions/runs/46332156904/job/141564240845) | Cache/CMake implementation `59a73ab`, before the small CLI prefix guard and fixture follow-ups | Five library/build gates pass, 251.86 s; safe cache bypass |
+| Local GNU Windows | Final `df8446f` implementation | Five scoped gates pass, 392.53 s; includes SDK version, std library, custom-native library, frozen inputs and executable selection |
+| Packaged Windows CLI/runtime | Exact published binaries/prefix | Static cold/warm/Wio/native edit, preservation, package relocation pass, 54.36 s |
+| [Reference CI](https://github.com/tynes0/wio/actions/runs/46332160139) | Reference/metadata in `59a73ab` | Windows/Ubuntu, 14 inventory tests plus paired pages/links and regeneration |
+
+The custom-native gate includes four shared/static host/bare scenarios and eight
+fast input-safety tests. The initial Ubuntu attempt inherited setup-python's
+`LD_LIBRARY_PATH` and correctly selected production bypass; fixture-only loader
+cleanup establishes the classified cache baseline. Production validation was not
+relaxed. A cancelled initial Windows job is not counted as passing evidence.
+No full suite was run for this bounded patch. KI-017's GNU Windows Unicode wrapper
+limitation remains open; the CI project-library path uses the configured platform
+toolchain, not a claim that local MinGW Unicode support was fixed.
+
+ZIP key-file hashes match the tested package. GitHub's SHA-256 digests and sizes
+match all five uploaded assets, including the checksum file. Installer generation
+used a temporary short drive mapping for the existing long-source-path limitation;
+the mapping was removed. Prior archives and dependency sources were preserved.
