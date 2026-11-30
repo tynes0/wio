@@ -65,8 +65,10 @@ Private native cohorts keep matching artifacts together.
 
 ## Remaining closure *
 
-Custom-native shared/static adapter cache/cohort extension, some platform cache
-classification and full product acceptance remain work. On affected GNU Windows
+Some platform cache classification and full product acceptance remain work.
+Custom-native shared/static builds retain matched, hash-verified inputs before
+cleaning their private cohort; Wio-only edits can reuse the native adapter while
+new bytecode rebuilds the necessary embedding wrapper. On affected GNU Windows
 wrapper builds use ASCII build/runtime/output paths until Unicode toolchain
 handling is corrected. For deep staging cleanup failures use a fresh package
 output directory instead of deleting source/dependency directories.

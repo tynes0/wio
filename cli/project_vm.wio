@@ -48,12 +48,18 @@ realm SelfHostedProject
         ]);
     }
 
-    fn BuildVmLibrary(info: ProjectInfo, forceRebuild: bool, producer: string) -> std::Result<i32>
+    fn BuildVmLibrary(info: ProjectInfo, forceRebuild: bool, producer: string,
+        bytecode: string = "", nativeCohort: string = "") -> std::Result<i32>
     {
         let package = VmRuntimePackage(info);
         if (not fs::IsFile(path::Join(package, "WioVmRuntimeConfig.cmake")))
         {
             return Failure<i32>("VM library builds require an installed WioVmRuntime. Set vm.runtimePrefix to its prefix; its C++ toolchain and configuration must match the wrapper/host.");
+        }
+
+        if (nativeCohort != "" and not fs::IsFile(path::Join(package, "FreezeWioVmProjectInputs.cmake")))
+        {
+            return Failure<i32>("Custom-native VM libraries require the private-input support in WioVmRuntime 0.20.9 or newer. Reinstall the matching runtime package or update vm.runtimePrefix.");
         }
 
         mut producers: string[] = [producer];
@@ -64,7 +70,8 @@ realm SelfHostedProject
 
         mut plan = "{\n";
         plan += "\"kind\":" + serialization::QuoteJson(info.wioTarget);
-        plan += ",\"bytecode\":" + serialization::QuoteJson(info.vmBytecodeOutput);
+        plan += ",\"bytecode\":" + serialization::QuoteJson(bytecode == "" ? info.vmBytecodeOutput : bytecode);
+        plan += ",\"nativeCohort\":" + serialization::QuoteJson(nativeCohort);
         plan += ",\"module\":" + serialization::QuoteJson(info.vmModuleOutput);
         plan += ",\"host\":" + serialization::QuoteJson(info.hostEnabled ? info.vmHostOutput : "");
         plan += ",\"getter\":" + serialization::QuoteJson(info.vmGetter);
@@ -84,7 +91,10 @@ realm SelfHostedProject
 
         plan += ",\"hostLibraries\":" + VmJsonStrings(libraries) + "\n}\n";
         let directory = VmProjectDirectory(info);
-        let planFile = path::Join(directory, "plan.json");
+        // Custom-native inputs are a matched private pair. CMake freezes them
+        // before this request's resource cleanup removes the cohort directory.
+        let planFile = nativeCohort == "" ? path::Join(directory, "plan.json")
+            : path::Join(path::ParentPath(nativeCohort), "library-plan.json");
         if (not fs::TryWriteTextEnsured(planFile, plan))
         {
             return Failure<i32>($"Could not write VM module build plan: ${planFile}");

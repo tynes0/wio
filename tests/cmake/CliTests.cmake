@@ -23,6 +23,19 @@ if(Python3_Interpreter_FOUND)
             --platform "${CMAKE_GENERATOR_PLATFORM}" --config "$<CONFIG>" --mingw "${WIO_LIBRARY_TEST_MINGW}")
     wio_test_labels(wio_vm_library_bytecode_first cli project vm shared static bytecode build)
     set_tests_properties(wio_vm_library_bytecode_first PROPERTIES TIMEOUT 600)
+      add_test(NAME wio_vm_library_native_cache
+          COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/vm_library_native_cache.py"
+              --wio "$<TARGET_FILE:wio_app>" --wio-root "${CMAKE_SOURCE_DIR}"
+              --build "${CMAKE_BINARY_DIR}" --scratch "${CMAKE_BINARY_DIR}/vm-lib-cache"
+              --cxx "${CMAKE_CXX_COMPILER}" --generator "${CMAKE_GENERATOR}"
+              --platform "${CMAKE_GENERATOR_PLATFORM}" --config "$<CONFIG>" --mingw "${WIO_LIBRARY_TEST_MINGW}")
+      wio_test_labels(wio_vm_library_native_cache cli project vm shared static native cache cohort build)
+      set_tests_properties(wio_vm_library_native_cache PROPERTIES TIMEOUT 600)
+      add_test(NAME wio_vm_project_frozen_inputs
+          COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/vm_project_frozen_inputs.py"
+              --source "${CMAKE_SOURCE_DIR}")
+      wio_test_labels(wio_vm_project_frozen_inputs cli project vm native cache cohort security)
+      set_tests_properties(wio_vm_project_frozen_inputs PROPERTIES TIMEOUT 90)
     add_test(NAME wio_vm_native_adapter_cache
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/vm_native_adapter_cache.py"
             --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"
