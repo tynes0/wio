@@ -235,9 +235,13 @@ this real-project acceptance gate.
 The 0.20.7 shared/static build-path slice is qualified on Windows, Ubuntu and
 macOS: standard-covered libraries emit library bytecode, reuse the std
 producer and build only the required embedding wrapper/host. Unchanged bytecode
-preserves the wrapper's incremental build. The next patch extends custom-native
+preserves the wrapper's incremental build. Published 0.20.9 extends custom-native
 library adapter caching and private cohorts, with retained hash-addressed inputs
-for wrapper incrementality; this does not close SDK kit parity.
+for wrapper incrementality. Its five scoped library/build gates pass on Windows,
+Ubuntu and macOS; exact candidate/guard follow-up qualification is recorded in
+[the warm-build status](WIO_VM_WARM_BUILD_STATUS.md#0209-publication-checkpoint).
+This closes that library-path slice, not the remaining warm latency gate or SDK
+kit parity.
 See [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).
 
 This followup belongs to `0.20.x` usability/correctness, not a reason to
@@ -277,7 +281,7 @@ rounding defects (KI-018/KI-019/KI-020) are fixed. The focused 21-gate selection
 passes on Windows, Linux and macOS, including exact native/VM movement and value
 comparisons. Headless Pacman traces match without rewriting user logic. See
 [release qualification](https://github.com/tynes0/wio/blob/v0.20.8/docs/WIO_0_20_8_RELEASE_NOTES.md#release-qualification).
-Resume custom-native library cache work next. The continuing parity contract
+The custom-native library cache follow-up shipped in 0.20.9. The continuing parity contract
 remains a v1 gate; this correctness patch is not the later heavy VM optimization
 pass or a full-suite claim. Preserve impact-based test/release qualification.
 
