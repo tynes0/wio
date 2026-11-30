@@ -35,7 +35,10 @@ doğrulamasıdır; object derleme veya link değildir.
 
 Shared/static VM çıktısı gömme wrapper'ı; C++ host normal compiler/linker ister.
 Standart kapsamındaki library yolu ayrı proje adapter'ını atlar. Custom-native
-library cache/cohort kapanışı `*` olarak sürer. macOS toolchain bağımlılıkları tam
+shared/static build'ler de adapter cache ve eşleşen özel bytecode/producer cohort'u
+kullanır. İçerik hash'iyle tutulan kalıcı girdiler sayesinde geçici cohort silinse
+de değişmeyen wrapper yeniden derlenmez. Native header/kaynak değişikliği adapter'ı
+geçersiz kılmaya devam eder. macOS toolchain bağımlılıkları tam
 sınıflandırılana kadar güvenli native-cache bypass kullanır.
 
 ## Yürütme politikası

@@ -235,8 +235,9 @@ this real-project acceptance gate.
 The 0.20.7 shared/static build-path slice is qualified on Windows, Ubuntu and
 macOS: standard-covered libraries emit library bytecode, reuse the std
 producer and build only the required embedding wrapper/host. Unchanged bytecode
-preserves the wrapper's incremental build. Custom-native library adapter caching
-and private-cohort extension remain open; this does not close SDK kit parity.
+preserves the wrapper's incremental build. The next patch extends custom-native
+library adapter caching and private cohorts, with retained hash-addressed inputs
+for wrapper incrementality; this does not close SDK kit parity.
 See [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).
 
 This followup belongs to `0.20.x` usability/correctness, not a reason to

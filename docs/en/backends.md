@@ -35,7 +35,10 @@ queries validate dependencies; they are not object compilation or linking.
 
 Shared/static VM artifacts still need an embedding wrapper, and a C++ host still
 needs its normal compiler/linker. Standard-covered library paths avoid a separate
-project adapter. Custom-native library cache/cohort closure is `*`. macOS keeps
+project adapter. Custom-native shared/static builds also use the adapter cache
+and a matched private bytecode/provider cohort. Their retained, content-addressed
+inputs let unchanged wrappers stay incremental after the temporary cohort is removed.
+Native header/source changes still invalidate the adapter. macOS keeps
 a safe native-cache bypass until its toolchain dependencies are fully classified.
 
 ## Execution policy

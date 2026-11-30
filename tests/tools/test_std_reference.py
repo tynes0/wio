@@ -7,6 +7,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+VERSION = json.loads((ROOT / 'release-manifest.json').read_text(encoding='utf-8'))['version']
 SPEC = importlib.util.spec_from_file_location('std_reference', ROOT / 'tools/docs/export_std_reference.py')
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -26,7 +27,7 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(data['sourceSha256'], hashlib.sha256(source.encode()).hexdigest())
             actual = MODULE.inventory(source, module['name'])
             self.assertEqual({item['id'] for item in actual}, {item['id'] for item in data['entries']})
-            self.assertEqual(data['baseline'], '0.20.8')
+            self.assertEqual(data['baseline'], VERSION)
             self.assertEqual(len(data['examples']), 1)
             self.assertTrue(data['examples'][0]['sourcePath'].startswith('docs/reference/examples/'))
             for entry in data['entries']:
@@ -127,7 +128,7 @@ class InventoryTests(unittest.TestCase):
         from build_cli_reference import options
         from cli_translations import TURKISH
         data = json.loads((ROOT / 'docs/reference/cli.json').read_text(encoding='utf-8'))
-        self.assertEqual(data['baseline'], '0.20.8')
+        self.assertEqual(data['baseline'], VERSION)
         self.assertEqual(len({row['name'] for row in data['commands']}), len(data['commands']))
         rows = [row for command in data['commands'] for row in command['options']] + data['compilerOptions']
         for row in rows:

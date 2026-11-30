@@ -715,8 +715,31 @@ a native contract outside the std producer keep the project-specific adapter
 path. Library builds also retain that path when the standalone runner or std
 producer/catalog is absent. The std preflight validates requirements without
 executing Wio application code; errors other than an unsupported contract do
-not silently select another path. Custom-native library adapter caching and
-private-cohort extension remain open work.
+not silently select another path.
+
+Custom-native shared/static builds now use the same content-validated native
+adapter cache and private cohort protocol as executable projects. Each normal
+request still validates native dependencies and emits bytecode. A matching
+contract and dependency closure can reuse the adapter with zero adapter C++
+generation, object compilation or linking; a changed native header/source must
+invalidate that reuse. macOS retains its classified safe bypass.
+
+The installed CMake project verifies the request receipt, then freezes the
+matched producer and bytecode under `vm-module-project/build/inputs-v1` using
+separate SHA-256-addressed blobs. Wio-only edits do not duplicate the same native
+image for each new bytecode generation. A retained plan references those stable
+inputs, not the subsequently removed `.vnc` request directory. Unchanged inputs
+preserve their mtimes and wrapper object; changed bytecode still compiles the
+embedding wrapper and may relink a static host. A freshly emitted public sidecar
+can have a new timestamp without causing that wrapper rebuild.
+
+Retained input hashes are checked on reconfiguration; corrupt blobs, mismatched
+receipts and paths escaping through symlinks reject rather than silently using
+another generation. These hashes are integrity checks, not authentication.
+Snapshots are reproducible build artifacts retained with the CMake build tree;
+they are not installed or packaged as extra source inputs. Old generations are
+not automatically garbage-collected. This does not add concurrent builds of a
+single CMake binary directory, full SDK kit parity or a no-C++ library artifact.
 
 The focused Windows Release gate `wio_vm_library_bytecode_first` passed all six
 scenarios in 102.86 seconds on 2026-11-29. It covers real std native calls,

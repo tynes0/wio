@@ -84,7 +84,8 @@ fn Echo(value: string) -> string
 
     def check_standard(self, output):
         if self.native:
-            self.assertIn("building a project-specific adapter", output)
+            if not self.native_source:
+                self.assertIn("building a project-specific adapter", output)
         elif self.missing_runner:
             self.assertNotIn("reusing the standard adapter", output)
         else:
@@ -95,8 +96,9 @@ fn Echo(value: string) -> string
         for directory in (self.project, self.build):
             self.assertEqual(list(directory.rglob(".wbc/*")), [], "Private bytecode staging leaked")
 
-    def scenario(self, kind, host_enabled=True, native=False, missing_runner=False):
+    def scenario(self, kind, host_enabled=True, native=False, missing_runner=False, native_source=False):
         self.native = native
+        self.native_source = native_source
         self.missing_runner = missing_runner
         case = self.base / (kind + ("-no-runner" if missing_runner else
                                    "-bare" if not host_enabled else "-native" if native else ""))
@@ -106,7 +108,11 @@ fn Echo(value: string) -> string
         (self.project / "host").mkdir()
         (self.project / "native").mkdir()
         (self.project / "native/fixture.h").write_text(
+            "#pragma once\n#define FIXTURE_OFFSET 0\nint AddOffset(int value, int offset);\n" if native_source else
             "#pragma once\ninline int AddOffset(int value, int offset) { return value + offset; }\n")
+        if native_source:
+            (self.project / "native/fixture.cpp").write_text(
+                '#include "fixture.h"\nint AddOffset(int value, int offset) { return value + offset + FIXTURE_OFFSET; }\n')
         host = (ROOT / "tests/projects/vm_library_cli/host/main.cpp").read_text(encoding="utf-8")
         host = '#include <cstdlib>\n' + host.replace('!= 42)', '!= std::stoi(std::getenv("WIO_TEST_EXPECTED")))')
         (self.project / "host/main.cpp").write_text(host, encoding="utf-8")
@@ -121,6 +127,7 @@ entry = "wio/module.wio"
 target = "{kind}"
 sourceRoots = ["wio"]
 includeDirs = ["native"]
+nativeSources = {json.dumps(["native/fixture.cpp"] if native_source else [])}
 [host]
 enabled = {str(host_enabled).lower()}
 sources = ["host/main.cpp"]
@@ -160,13 +167,19 @@ args = ["manifest-arg"]
         bytecode = Path(info["vm"]["bytecode"])
         image = self.project / f"deploy/{kind}/module{extension}"
         initial_stamp = bytecode.stat().st_mtime_ns
+        initial_bytecode_hash = hashlib.sha256(bytecode.read_bytes()).hexdigest()
         initial_image = hashlib.sha256(image.read_bytes()).hexdigest()
         self.trace.write_text("", encoding="utf-8")
         self.check_standard(self.command(operation, "--backend", "vm", *run_arguments))
         if trace_supported:
             self.assertEqual(self.module_compilations(), 0, "Unchanged library must not recompile its wrapper")
         self.assertEqual(self.module_objects(), initial_objects)
-        self.assertEqual(bytecode.stat().st_mtime_ns, initial_stamp)
+        self.assertEqual(hashlib.sha256(bytecode.read_bytes()).hexdigest(), initial_bytecode_hash)
+        if not native and not missing_runner:
+            self.assertEqual(bytecode.stat().st_mtime_ns, initial_stamp)
+        # A custom adapter request emits fresh public bytecode on every native
+        # dependency validation. Its content-addressed retained input, rather
+        # than that public sidecar's mtime, preserves the wrapper object above.
         self.write_module(3)
         self.environment["WIO_TEST_EXPECTED"] = "43"
         self.check_standard(self.command(operation, "--backend", "vm", *run_arguments))

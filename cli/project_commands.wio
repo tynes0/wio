@@ -396,7 +396,7 @@ realm SelfHostedProject {
         backend: string
     ) -> std::Result<i32>
     {
-        if (backend != "vm" or info.wioTarget != "exe")
+        if (backend != "vm")
             return BuildResolvedWorking(info, forceRebuild, emitMode, irOutput, noBuiltin, cppBackend, backend, "");
 
         let directory = path::Join3(info.outputDirectory, ".vnc", uuid::NewV4());
@@ -451,7 +451,7 @@ realm SelfHostedProject {
             console::PrintLine!("Project VM native support: building a project-specific adapter.");
         }
         let compileTarget = backend == "vm" ? "shared" : info.wioTarget;
-        let nativeCache = backend == "vm" and info.wioTarget == "exe";
+        let nativeCache = backend == "vm";
         if (nativeCache)
             fs::EnsureDirectory?(path::ParentPath(nativeCohort));
         let compileOutput = backend == "vm" ? info.vmBridgeOutput : info.wioOutput;
@@ -550,7 +550,9 @@ realm SelfHostedProject {
                     not fs::IsFile(producer) or not fs::IsFile(bytecode))
                     return Failure<i32>("Native build cohort receipt contains invalid paths.");
 
-                return PackageVmExecutable(info, forceRebuild, producer, bytecode);
+                return info.wioTarget == "exe"
+                    ? PackageVmExecutable(info, forceRebuild, producer, bytecode)
+                    : BuildVmLibrary(info, forceRebuild, producer, bytecode, nativeCohort);
             }
             return info.wioTarget == "exe" ? PackageVmExecutable(info, forceRebuild, info.vmBridgeOutput, info.vmBytecodeOutput) : BuildVmLibrary(info, forceRebuild, info.vmBridgeOutput);
         }

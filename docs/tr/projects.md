@@ -65,8 +65,11 @@ eşleşen çıktıları birlikte tutar.
 
 ## Kalan kapanış *
 
-Custom-native shared/static adapter cache/cohort, bazı platform cache
-sınıflandırmaları ve tam ürün kabulü sürmektedir. Etkilenen GNU Windows wrapper
+Bazı platform cache sınıflandırmaları ve tam ürün kabulü sürmektedir.
+Custom-native shared/static build'ler özel cohort'u temizlemeden önce eşleşen
+girdileri hash ile doğrulayıp saklar; Wio-only değişiklik native adapter'ı yeniden
+kullanabilirken yeni bytecode gerekli gömme wrapper'ını yeniden derletir.
+Etkilenen GNU Windows wrapper
 build'lerinde Unicode toolchain işleme düzelene kadar ASCII build/runtime/output
 yolu kullanın. Derin staging temizlik hatasında kaynak/bağımlılık silmek yerine
 yeni paket çıktı dizini seçin.

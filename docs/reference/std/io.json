@@ -1,6 +1,6 @@
 {
   "name": "io",
-  "baseline": "0.20.8",
+  "baseline": "0.20.9",
   "sourcePath": "std/io.wio",
   "sourceSha256": "0c1963789c96226cdcdcf34ce7d8f9eee55ac03dd74add72e9b7ebf5b9e38497",
   "overview": {

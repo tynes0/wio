@@ -123,5 +123,8 @@ Version 0.20.7 extends standard-producer reuse to
 shared/static libraries. It skips project adapter C++ generation/compilation,
 while retaining necessary bytecode embedding-wrapper and C++ host builds.
 Unchanged bytecode preserves the wrapper's incremental build. Custom-native
-library adapter caching and private-cohort extension remain separate open work;
-see [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).
+library builds now extend the adapter cache/private-cohort path to shared and
+static outputs. The CMake project retains hash-addressed matched inputs before
+the CLI removes the request cohort, so unchanged wrappers remain incremental.
+Necessary embedding-wrapper and host compilation remains distinct from adapter
+cache work; see [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).

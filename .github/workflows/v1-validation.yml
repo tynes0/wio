@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
       vm_library_build_only:
-        description: "Scoped VM library bytecode-first, wrapper and executable regressions"
+        description: "Scoped VM library bytecode-first, custom-native cache/cohort and wrapper regressions"
         type: boolean
         default: false
       native_snapshot_only:
@@ -129,7 +129,7 @@ jobs:
         if: inputs.vm_library_build_only
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^wio_vm_(library_bytecode_first|project_library_cli|bytecode_first)$"
+          -R "^wio_vm_(library_native_cache|project_frozen_inputs|library_bytecode_first|project_library_cli|bytecode_first)$"
       - name: Build native adapter cache patch gates
         if: inputs.vm_native_adapter_cache_only
         run: >
