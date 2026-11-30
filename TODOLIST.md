@@ -159,6 +159,16 @@ found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3
     Complete the broader Unicode category/case tables, locale-sensitive
     behavior, and the full upstream conformance corpus. Do not expose C++
     `wchar_t` width as a Wio language rule.
+    Accepted 2026-11-30: prioritize scalar/text ergonomics in `0.21.x` before
+    heavy optimization. Evaluate a validated 32-bit Unicode scalar type and
+    matching literal (`rune` and `u'🌍'` are proposals), improve checked text
+    indexing and scalar/grapheme iteration, and provide practical Unicode-safe
+    append/insert/remove/replace construction. Current indexing returns a
+    one-code-point text; `CodePoints()` returns u32[]. Freeze index units,
+    Result errors, mutability/ownership and complexity explicitly. No wchar_t
+    layout dependency or mandatory allocating-array traversal. Keep native/VM
+    behavior aligned and SDK capabilities/rejections explicit. See the surface
+    consolidation plan's Unicode scalar/text section; these additions are pending.
 
 17. [~] Extend compile-time constants to `string` and `text`.
     Literal initialization, references to other constants, concatenation,
@@ -205,7 +215,8 @@ found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3
    compatibility conformance vectors are implemented. Complete full Unicode
    category/case data, locale-sensitive behavior, and the full upstream
    conformance corpus. GUI input must not require a native `AppendCharacter`
-   workaround.
+   workaround. The `0.21.x` scalar/text ergonomics closure is recorded under the
+   language Unicode item above; it is not postponed to the optimization passes.
 
 3. [~] Harden JSON into a production-grade module.
    Parsing/writing, nested values, errors, pretty output, exact numeric-token
