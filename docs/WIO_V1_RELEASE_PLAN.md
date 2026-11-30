@@ -304,7 +304,7 @@ closure themes below were completed.
 | Release family | Required theme |
 | --- | --- |
 | **0.20.x** | Daily usability and near-term correctness: analysis-only project checks, VM execution policy, necessary compiler-stage separation and removal of unnecessary build-path work |
-| **0.21.x** | Language/std contract closure: Result-first APIs, bracket-only attributes, std API/style cleanup, lifetime and initialization rules |
+| **0.21.x** | Language/std contract closure: Result-first APIs, bracket-only attributes, std API/style cleanup and PascalCase Std realms, Unicode scalar/text ergonomics, lifetime and initialization rules |
 | **0.22.x** | IDE/tooling: shared frontend, language service, Rider-first clients, formatter and diagnostics |
 | **0.23.x** | SDK/native/application/module contracts, compatibility, packaging and real-project acceptance gates |
 | **0.24.x** | Remaining heavy native optimization: generated C++, runtime and std internals; continue existing N01-N14 progress |
@@ -325,6 +325,23 @@ or marked complete by this reorder. Keep baselines/regression checks during
 earlier families and fix severe correctness, scaling or performance regressions
 when found rather than waiting for `0.24.x`. Remaining lifecycle/borrow/cleanup
 and compatibility hardening belongs to the existing gates, not new feature scope.
+
+### Unicode scalar/text ergonomics (accepted 2026-11-30)
+
+Treat a dedicated Unicode scalar value and usable text indexing/construction as
+`0.21.x` language/std closure, not a feature deferred until optimization. Audit
+the existing text surface first; choose the scalar type/literal and index/error
+contracts, then deliver the needed Unicode-safe append/edit and nonallocating
+iteration paths. `rune` and `u'🌍'` are proposals, not current syntax. Keep scalar,
+byte, grapheme and display-column units distinct, Result-first failures explicit,
+and both backends consistent. Do not inherit platform-specific wchar_t layout.
+See the [scalar/text contract work](WIO_V1_SURFACE_CONSOLIDATION_PLAN.md#unicode-scalar-and-text-ergonomics-closure).
+
+Required native/SDK support or explicit capability rejection accompanies the
+language change; full hosting qualification remains in `0.23.x`. Complexity and
+allocation baselines accompany implementation; heavy native/std, VM and compiler
+optimization remain in `0.24.x`, `0.25.x` and `0.26.x` respectively. This refines
+the existing Unicode gate and does not create another release family.
 
 ### Website reference and bilingual polish (accepted 2026-11-28)
 

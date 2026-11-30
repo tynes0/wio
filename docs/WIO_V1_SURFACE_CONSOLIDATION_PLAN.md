@@ -88,6 +88,58 @@ has no remaining implicit Option returns, except explicitly opt-in Option
 construction/conversion utilities. User-chosen Option remains usable and
 host-visible. No silent compatibility coercion masks an old return type.
 
+### Unicode scalar and text ergonomics closure
+
+Accepted planning addition on **2026-11-30**: close this language/std contract in
+`0.21.x`, before the heavy optimization families. Existing Unicode support is
+not absent: `text`, validated literals, scalar/grapheme operations, transcoding
+and normalization already provide a foundation. The weak single-character,
+indexing and construction surface must be audited rather than called complete
+because those lower-level primitives exist.
+
+- Evaluate a first-class **validated Unicode scalar** type, provisionally named
+  `rune`, with a platform-independent 32-bit representation. Its valid range is
+  U+0000..U+10FFFF excluding U+D800..U+DFFF. A scalar is not a UTF-8 byte, UTF-16
+  code unit, or entire user-perceived grapheme. Do not copy `wchar_t` semantics:
+  Windows wide characters are UTF-16 code units, and their platform layout is
+  not a portable language contract. The current C++ `uchar` mapping is
+  `unsigned char`, not this Unicode scalar contract.
+- Review a matching scalar literal, such as proposed `u'ğ'` / `u'🌍'`, alongside
+  the existing `u"..."` text literal. Freeze naming, literal validation, numeric
+  conversions, comparison/hash, default initialization and invalid-value errors
+  together. Neither the `rune` name nor the new literal is implemented or frozen
+  by this note; do not silently reinterpret existing byte-oriented `char` APIs.
+- Audit `text` indexing and iteration. Currently indexing returns one-code-point
+  `text` and `CodePoints()` returns `u32[]`, not a dedicated scalar value. Review
+  checked scalar retrieval (for example proposed `Get(index) -> Std::Result<rune>`),
+  direct-index failure behavior, slicing and replacement under the Result-first
+  contract. Keep byte offsets, scalar indices, grapheme indices and display
+  columns explicit; decide any operator/return-type migration before changing it.
+- Provide practical append/construction from scalar and text values, plus the
+  necessary insert/remove/replace/slice operations and efficient iteration.
+  Support ordinary GUI character input without a native AppendCharacter shim;
+  grapheme-aware editing must also handle combining marks and joined emoji.
+  Specify receiver mutability, copy-on-write/alias behavior, reserve/capacity
+  units, invalid input and bounds errors. Preserve valid Unicode and ownership.
+- Do not make an allocating `u32[]`/`text[]` conversion the only iteration path.
+  Specify complexity and allocation expectations early: linear streaming
+  traversal and amortized append, without claiming constant-time UTF-8 random
+  scalar access by default or disguising repeated scans/copies. Baseline these
+  properties during implementation; heavy native/std tuning belongs to `0.24.x`,
+  VM tuning to `0.25.x` and compiler/build tuning to `0.26.x`.
+- Qualify lexer/typing, constants, generic containers, WIR, both backends,
+  intrinsic/std APIs and error/cleanup behavior together. Cover ASCII, Turkish
+  letters, supplementary scalars, embedded NUL, combining sequences, joined
+  emoji, invalid UTF encodings, surrogates and out-of-range numeric values.
+  Update EN/TR examples and IDE signatures with the migration. Native/SDK value
+  layouts must either support the new type with explicit capabilities or reject
+  it clearly; full native/SDK hosting qualification remains in `0.23.x`.
+
+The semantic distinctions follow the [Unicode glossary](https://www.unicode.org/glossary/)
+and [Microsoft's character-type documentation](https://learn.microsoft.com/en-us/cpp/cpp/char-wchar-t-char16-t-char32-t?view=msvc-170).
+This is a pending contract/ergonomics slice, not a claim that the current release
+has scalar literals, a `rune` primitive or the proposed text methods.
+
 ## 2. Bracket-only attribute application
 
 ### Accepted contract
