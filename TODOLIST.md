@@ -307,8 +307,16 @@ found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3
     backends, SDK descriptors, CLI consumers and examples together. Remove
     the `Try...` API family, redundant `...Result`/`...Raw` aliases, obsolete helpers/modules
     and duplicated implementations without deleting distinct capabilities.
-    Standardize naming, overloads, ownership, Unicode/bounds/error behavior;
-    profile and optimize allocations/copies, algorithms, containers, builders
+    Standardize naming, overloads, ownership, Unicode/bounds/error behavior.
+    Accepted 2026-11-30: all realms, including the standard root, use PascalCase
+    (`Std::Console`, `Std::Math`, `Std::Result<T>`). Remove repeated namespace/type
+    qualification such as `std::span::Span`; `Std::Span::Span` is not a solution.
+    Audit module paths versus actual exported names and settle the std exposure
+    model separately; removing realm support itself is not decided. Deliver the
+    naming/API migration separately from formatting, with lookup, SDK/IDE,
+    consumer and EN/TR documentation updates. See the consolidation plan's
+    realm naming section. The current release has not been renamed yet.
+    Profile and optimize allocations/copies, algorithms, containers, builders
     and byte/buffer I/O with reproducible native/VM performance gates.
     Publish migration diagnostics/docs and keep IDE/SDK interfaces aligned.
     Accepted 2026-11-27: deliver independently usable, single-purpose versioned

@@ -152,6 +152,42 @@ attachment spelling changed.
   builtin-method reference synchronized with implementation; document each
   surviving operation once with its complete signature and failure behavior.
 
+### Realm naming and nonredundant qualification
+
+Accepted on **2026-11-30** for the `0.21.x` language/std contract pass:
+
+- **All realm identifiers use PascalCase, including the standard root.** The
+  canonical root is `Std`, not `std`: use `Std::Console`, `Std::Math` and
+  `Std::Result<T>` as applicable. Apply the convention to public, nested and
+  internal realms too; the standard library is not an exception. This is a naming
+  convention/migration, not a new parser restriction on arbitrary user identifiers.
+- **Remove redundant std qualification.** Patterns such as the reported
+  `std::vector::Vector2` and actual `std::span::Span` are undesirable API shapes.
+  Renaming the latter to `Std::Span::Span` does not solve the repetition.
+  The current vector file already declares `std::Vector2`; distinguish a source
+  module/import path from a realm-qualified symbol when auditing the surface.
+- Audit all public exported paths, not only these examples. Select a coherent
+  std exposure model: removing unnecessary wrapper realms, flattening selected
+  types, meaningful domain grouping, or another explicit module/export facade.
+  **Removing realm support from the language is not an accepted decision yet.**
+  Neither blanket flattening nor a particular replacement facade is frozen by
+  this note. Preserve useful grouping, distinct symbols and unambiguous lookup.
+- Settle module/import spelling and physical file layout explicitly alongside
+  the exported API. PascalCase realm names do not by themselves require renaming
+  every file/directory. Audit implicit std lookup, builtin signatures, generic
+  identities, reflection/export/SDK metadata, native bindings, CLI consumers,
+  examples, IDE completion and both EN/TR references for the `std` -> `Std`
+  migration. Do not leave an accidental lowercase canonical root or silently
+  introduce case-insensitive lookup.
+- Deliver the naming/exposure migration as a dedicated API patch, separate from
+  mechanical formatting and performance work. Freeze the replacement paths,
+  collision rules and migration diagnostics first; update necessary consumers,
+  tests and documentation atomically. Any temporary compatibility aliases must
+  have an explicit retirement plan before v1, not duplicate the final API forever.
+
+This records the target contract; the released `0.20.9` std and compiler have not
+been renamed by this documentation change.
+
 ### Std source-style and readability requirements
 
 These are mandatory acceptance criteria for the std cleanup, including native
@@ -352,6 +388,10 @@ Separate these kinds of work rather than combining them in one diff:
 - **Mechanical formatting:** apply that profile to bounded module groups without
   changing logic, public signatures, visibility or ownership. Visibility/access
   corrections with semantic effects require their own reviewed migration.
+- **Realm naming/API exposure:** implement the accepted PascalCase convention,
+  including `Std`, and the separately reviewed nonredundant export paths. Keep
+  lookup/import, metadata and consumer migration together; do not present this
+  source-breaking API change as mechanical formatting.
 - **Code organization:** relocate/group helpers or declarations as a separate
   structural change when needed, preserving initialization and declaration-order
   semantics. Do not duplicate a formatting sweep under a different patch name.

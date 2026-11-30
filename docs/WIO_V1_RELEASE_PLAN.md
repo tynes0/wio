@@ -97,6 +97,12 @@ work within the existing coherence, std, migration and performance gates:
   no Try API family, braced control flow with the early-return exception, and
   spaced control-flow parentheses. See the consolidation plan's std style section;
   these are implementation-pending acceptance criteria, not completed cleanup.
+  Accepted 2026-11-30: all realms use PascalCase, including `std` -> `Std`
+  (`Std::Console`, `Std::Math`, `Std::Result<T>`). Eliminate redundant std
+  namespace/type qualification in a separately reviewed API-exposure migration;
+  `Std::Span::Span` is still redundant. Whether to remove wrapper realms or use
+  another std facade remains open; removing realm support is not approved.
+  This belongs to `0.21.x`, not a change to the released `0.20.9` contract.
 
 These are accepted blockers, not completed work. Full scope, migration rules
 and acceptance criteria are in
