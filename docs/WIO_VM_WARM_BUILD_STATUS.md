@@ -219,3 +219,31 @@ ZIP key-file hashes match the tested package. GitHub's SHA-256 digests and sizes
 match all five uploaded assets, including the checksum file. Installer generation
 used a temporary short drive mapping for the existing long-source-path limitation;
 the mapping was removed. Prior archives and dependency sources were preserved.
+
+## 0.20.10 publication checkpoint
+
+Release source/tag: main merge `1da0899`, identical source tree to tested
+candidate `c86eadf`. The Intel macOS follow-up `6036a9f` changes only the runner
+selection, not compiler/runtime/test sources or test selection.
+
+| Platform or surface | Evidence | Result |
+| --- | --- | --- |
+| Windows | [Scoped job](https://github.com/tynes0/wio/actions/runs/46500181062/job/142135763240), `c86eadf` | 14/14 gates, 671.20 s |
+| Ubuntu | [Scoped job](https://github.com/tynes0/wio/actions/runs/46500181062/job/142135763608), `c86eadf` | 14/14 gates, 489.92 s |
+| macOS Intel | [Scoped job](https://github.com/tynes0/wio/actions/runs/46503149705/job/142146264786), `6036a9f` | 14/14 gates, 495.05 s |
+| Reference | [Paired inventory/link/regeneration checks](https://github.com/tynes0/wio/actions/runs/46500910220), `c86eadf` | Windows and Ubuntu pass |
+| Local MinGW final compiler | Ten hash/dependency/ABI/native–VM parity gates | 10/10, 102.00 s |
+| Actual Windows package | Installed compiler/runtime static native-cache and relocation scenario | Pass, 60.924 s |
+
+The original macOS ARM64 job never acquired a hosted runner and was cancelled
+because of GitHub capacity constraints. That cancellation is not counted as
+passing, and the original multi-platform run is not described as wholly green.
+The successful Intel follow-up preserves the accepted macOS safe-cache bypass.
+No full suite was run for this bounded patch.
+
+The packaged scenario verifies cold compilation, unchanged and Wio-body cache
+hits, native header/source invalidation, retained inputs and relocation. A
+separate deeply nested MinGW Makefiles path fails on both published 0.20.9 and
+0.20.10; the same 0.20.10 scenario passes with a shorter build root. That known
+path limitation remains open under [KI-017](WIO_KNOWN_ISSUES.md#ki-017--vm-library-cmake-output-paths-with-mingw-on-windows-open)
+and is not hidden by reporting the shorter-path pass alone.
