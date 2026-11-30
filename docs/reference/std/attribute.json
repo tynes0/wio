@@ -1,6 +1,6 @@
 {
   "name": "attribute",
-  "baseline": "0.20.9",
+  "baseline": "0.20.10",
   "sourcePath": "std/attribute.wio",
   "sourceSha256": "aeda5a35840f1bfff88eee9f9371053765afc09b78d5cda88c2dccb77dbb0183",
   "overview": {

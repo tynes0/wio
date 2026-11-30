@@ -6,6 +6,11 @@ target_include_directories(wio_hash_support PUBLIC "${WIO_RUNTIME_INCLUDE_DIR}")
 set_target_properties(wio_hash_support PROPERTIES FOLDER "compiler" POSITION_INDEPENDENT_CODE ON)
 
 if(BUILD_TESTING)
+    add_executable(wio_sha256_stream_test "${CMAKE_SOURCE_DIR}/tests/sha256_stream_test.cpp")
+    target_link_libraries(wio_sha256_stream_test PRIVATE wio_hash_support)
+    set_target_properties(wio_sha256_stream_test PROPERTIES FOLDER "tests/runtime")
+    add_test(NAME wio_sha256_stream COMMAND wio_sha256_stream_test)
+    set_tests_properties(wio_sha256_stream PROPERTIES LABELS "runtime;hash;memory;build" TIMEOUT 30)
     add_executable(wio_sha256_workspace_test "${CMAKE_SOURCE_DIR}/tests/sha256_workspace_test.cpp")
     target_link_libraries(wio_sha256_workspace_test PRIVATE wio_hash_support)
     set_target_properties(wio_sha256_workspace_test PROPERTIES FOLDER "tests/runtime")
@@ -14,6 +19,7 @@ if(BUILD_TESTING)
 endif()
 
 set(WIO_RUNTIME_HEADERS
+    "${WIO_RUNTIME_INCLUDE_DIR}/detail/sha256_state.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/std_benchmark.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/benchmark_memory.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/wio_benchmark_allocations.h"

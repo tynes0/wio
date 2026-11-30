@@ -136,11 +136,12 @@ jobs:
           cmake --build build --parallel 2 --target wio_selfhost_cli
           wio_native_adapter_cache_test wio_native_dependency_snapshot_test
           wio_wir_native_requirements_test wio_sdk_version_contract_test wio_sha256_workspace_test
+          wio_sha256_stream_test wio_native_snapshot_workspace_test
       - name: Qualify native adapter cache and affected observations
         if: inputs.vm_native_adapter_cache_only
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^(wio_vm_(native_adapter_cache|native_dependencies|bytecode_first|native_requirements)|wio_native_(adapter_cache|dependency_snapshot)|wio_wir_native_requirements|wio_sha256_workspace|wio_sdk_version_contract)$"
+          -R "^(wio_vm_(native_adapter_cache|native_dependencies|bytecode_first|native_requirements|library_native_cache|library_bytecode_first|parity_hash)|wio_native_(adapter_cache|dependency_snapshot|snapshot_workspace)|wio_wir_native_requirements|wio_sha256_(workspace|stream)|wio_sdk_version_contract)$"
       - name: Build native snapshot unit only
         if: inputs.native_snapshot_only
         run: cmake --build build --parallel 2 --target wio_native_dependency_snapshot_test

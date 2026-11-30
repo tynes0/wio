@@ -248,6 +248,11 @@ Ubuntu and macOS; exact candidate/guard follow-up qualification is recorded in
 [the warm-build status](WIO_VM_WARM_BUILD_STATUS.md#0209-publication-checkpoint).
 This closes that library-path slice, not the remaining warm latency gate or SDK
 kit parity.
+The 0.20.10 preparation pass streams file/artifact fingerprints, avoids full
+binary-format inspection reads and removes redundant classified GNU tool
+queries. Its controlled local warm medians improve 6.9–8.6%, with compiler peak
+RSS reductions of 27.5–54.7%; several-second validation latency still remains
+open. See [measurement scope](WIO_VM_WARM_BUILD_STATUS.md#02010-bounded-preparation-pass).
 See [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).
 
 This followup belongs to `0.20.x` usability/correctness, not a reason to

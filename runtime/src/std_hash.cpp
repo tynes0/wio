@@ -1,11 +1,10 @@
 #include "std_hash.h"
+#include "detail/sha256_state.h"
 
 #include <array>
 #include <algorithm>
 #include <bit>
 #include <cstddef>
-#include <iomanip>
-#include <sstream>
 
 namespace wio::runtime::std_hash
 {
@@ -21,107 +20,62 @@ namespace wio::runtime::std_hash
             0x19a4c116u, 0x1e376c08u, 0x2748774cu, 0x34b0bcb5u, 0x391c0cb3u, 0x4ed8aa4au, 0x5b9cca4fu, 0x682e6ff3u,
             0x748f82eeu, 0x78a5636fu, 0x84c87814u, 0x8cc70208u, 0x90befffau, 0xa4506cebu, 0xbef9a3f7u, 0xc67178f2u};
 
-        std::vector<std::uint8_t> sha256Digest(const std::uint8_t* data, const std::size_t size)
+        void compressBlock(std::array<std::uint32_t, 8>& state, const std::uint8_t* block) noexcept
         {
-            std::array<std::uint32_t, 8> state = {0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
-                                                  0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u};
-
-            const auto compress = [&](const std::uint8_t* block)
+            std::array<std::uint32_t, 64> words{};
+            for (std::size_t i = 0; i < 16u; ++i)
             {
-                std::array<std::uint32_t, 64> words{};
-                for (std::size_t i = 0; i < 16u; ++i)
-                {
-                    const std::size_t p = i * 4u;
-                    words[i] = (static_cast<std::uint32_t>(block[p]) << 24u) |
-                               (static_cast<std::uint32_t>(block[p + 1u]) << 16u) |
-                               (static_cast<std::uint32_t>(block[p + 2u]) << 8u) |
-                               static_cast<std::uint32_t>(block[p + 3u]);
-                }
-
-                for (std::size_t i = 16u; i < 64u; ++i)
-                {
-                    const std::uint32_t s0 =
-                        std::rotr(words[i - 15u], 7) ^ std::rotr(words[i - 15u], 18) ^ (words[i - 15u] >> 3u);
-                    const std::uint32_t s1 =
-                        std::rotr(words[i - 2u], 17) ^ std::rotr(words[i - 2u], 19) ^ (words[i - 2u] >> 10u);
-                    words[i] = words[i - 16u] + s0 + words[i - 7u] + s1;
-                }
-
-                std::uint32_t a = state[0];
-                std::uint32_t b = state[1];
-                std::uint32_t c = state[2];
-                std::uint32_t d = state[3];
-                std::uint32_t e = state[4];
-                std::uint32_t f = state[5];
-                std::uint32_t g = state[6];
-                std::uint32_t h = state[7];
-
-                for (std::size_t i = 0; i < 64u; ++i)
-                {
-                    const std::uint32_t sum1 = std::rotr(e, 6) ^ std::rotr(e, 11) ^ std::rotr(e, 25);
-                    const std::uint32_t choose = (e & f) ^ (~e & g);
-                    const std::uint32_t temp1 = h + sum1 + choose + RoundConstants[i] + words[i];
-                    const std::uint32_t sum0 = std::rotr(a, 2) ^ std::rotr(a, 13) ^ std::rotr(a, 22);
-                    const std::uint32_t majority = (a & b) ^ (a & c) ^ (b & c);
-                    const std::uint32_t temp2 = sum0 + majority;
-
-                    h = g;
-                    g = f;
-                    f = e;
-                    e = d + temp1;
-                    d = c;
-                    c = b;
-                    b = a;
-                    a = temp1 + temp2;
-                }
-
-                state[0] += a;
-                state[1] += b;
-                state[2] += c;
-                state[3] += d;
-                state[4] += e;
-                state[5] += f;
-                state[6] += g;
-                state[7] += h;
-            };
-
-            // Read complete blocks directly. Only the final one or two padded
-            // blocks need temporary storage, independent of input size.
-            const auto complete = size - size % 64u;
-            for (std::size_t offset = 0; offset < complete; offset += 64u)
-                compress(data + offset);
-            std::array<std::uint8_t, 128> tail{};
-            const auto remaining = size - complete;
-            if (remaining != 0u)
-                std::copy_n(data + complete, remaining, tail.begin());
-            tail[remaining] = 0x80u;
-            const std::size_t padded = remaining < 56u ? 64u : 128u;
-            const std::uint64_t bitLength = static_cast<std::uint64_t>(size) * 8u;
-            for (std::size_t i = 0; i < 8u; ++i)
-                tail[padded - 1u - i] = static_cast<std::uint8_t>(bitLength >> (i * 8u));
-            compress(tail.data());
-            if (padded == 128u)
-                compress(tail.data() + 64u);
-
-            std::vector<std::uint8_t> digest;
-            digest.reserve(32u);
-            for (const std::uint32_t word : state)
-            {
-                digest.push_back(static_cast<std::uint8_t>(word >> 24u));
-                digest.push_back(static_cast<std::uint8_t>(word >> 16u));
-                digest.push_back(static_cast<std::uint8_t>(word >> 8u));
-                digest.push_back(static_cast<std::uint8_t>(word));
+                const std::size_t p = i * 4u;
+                words[i] =
+                    (static_cast<std::uint32_t>(block[p]) << 24u) | (static_cast<std::uint32_t>(block[p + 1u]) << 16u) |
+                    (static_cast<std::uint32_t>(block[p + 2u]) << 8u) | static_cast<std::uint32_t>(block[p + 3u]);
             }
-            return digest;
-        }
 
-        std::string toHex(const std::vector<std::uint8_t>& digest)
-        {
-            std::ostringstream stream;
-            stream << std::hex << std::setfill('0');
-            for (const auto value : digest)
-                stream << std::setw(2) << static_cast<unsigned int>(value);
-            return stream.str();
+            for (std::size_t i = 16u; i < 64u; ++i)
+            {
+                const std::uint32_t s0 =
+                    std::rotr(words[i - 15u], 7) ^ std::rotr(words[i - 15u], 18) ^ (words[i - 15u] >> 3u);
+                const std::uint32_t s1 =
+                    std::rotr(words[i - 2u], 17) ^ std::rotr(words[i - 2u], 19) ^ (words[i - 2u] >> 10u);
+                words[i] = words[i - 16u] + s0 + words[i - 7u] + s1;
+            }
+
+            std::uint32_t a = state[0];
+            std::uint32_t b = state[1];
+            std::uint32_t c = state[2];
+            std::uint32_t d = state[3];
+            std::uint32_t e = state[4];
+            std::uint32_t f = state[5];
+            std::uint32_t g = state[6];
+            std::uint32_t h = state[7];
+
+            for (std::size_t i = 0; i < 64u; ++i)
+            {
+                const std::uint32_t sum1 = std::rotr(e, 6) ^ std::rotr(e, 11) ^ std::rotr(e, 25);
+                const std::uint32_t choose = (e & f) ^ (~e & g);
+                const std::uint32_t temp1 = h + sum1 + choose + RoundConstants[i] + words[i];
+                const std::uint32_t sum0 = std::rotr(a, 2) ^ std::rotr(a, 13) ^ std::rotr(a, 22);
+                const std::uint32_t majority = (a & b) ^ (a & c) ^ (b & c);
+                const std::uint32_t temp2 = sum0 + majority;
+
+                h = g;
+                g = f;
+                f = e;
+                e = d + temp1;
+                d = c;
+                c = b;
+                b = a;
+                a = temp1 + temp2;
+            }
+
+            state[0] += a;
+            state[1] += b;
+            state[2] += c;
+            state[3] += d;
+            state[4] += e;
+            state[5] += f;
+            state[6] += g;
+            state[7] += h;
         }
 
         template <typename TValue>
@@ -135,6 +89,76 @@ namespace wio::runtime::std_hash
             return hash;
         }
     } // namespace
+
+    void detail::Sha256State::update(const std::string_view value) noexcept
+    {
+        if (value.empty())
+            return;
+        const auto* data = reinterpret_cast<const std::uint8_t*>(value.data());
+        auto size = value.size();
+        bytes_ += static_cast<std::uint64_t>(size);
+        if (pendingBytes_ != 0)
+        {
+            const auto copied = std::min(size, pending_.size() - pendingBytes_);
+            std::copy_n(data, copied, pending_.data() + pendingBytes_);
+            pendingBytes_ += copied;
+            data += copied;
+            size -= copied;
+            if (pendingBytes_ == pending_.size())
+            {
+                compressBlock(state_, pending_.data());
+                pendingBytes_ = 0;
+            }
+        }
+        while (size >= 64u)
+        {
+            compressBlock(state_, data);
+            data += 64u;
+            size -= 64u;
+        }
+        if (size != 0)
+        {
+            std::copy_n(data, size, pending_.begin());
+            pendingBytes_ = size;
+        }
+    }
+
+    std::array<std::uint8_t, 32> detail::Sha256State::finish() const noexcept
+    {
+        auto state = state_;
+        std::array<std::uint8_t, 128> tail{};
+        std::copy_n(pending_.begin(), pendingBytes_, tail.begin());
+        tail[pendingBytes_] = 0x80u;
+        const std::size_t padded = pendingBytes_ < 56u ? 64u : 128u;
+        const auto bitLength = bytes_ * 8u;
+        for (std::size_t i = 0; i < 8u; ++i)
+            tail[padded - 1u - i] = static_cast<std::uint8_t>(bitLength >> (i * 8u));
+        compressBlock(state, tail.data());
+        if (padded == 128u)
+            compressBlock(state, tail.data() + 64u);
+        std::array<std::uint8_t, 32> digest{};
+        for (std::size_t i = 0; i < state.size(); ++i)
+        {
+            digest[i * 4u] = static_cast<std::uint8_t>(state[i] >> 24u);
+            digest[i * 4u + 1u] = static_cast<std::uint8_t>(state[i] >> 16u);
+            digest[i * 4u + 2u] = static_cast<std::uint8_t>(state[i] >> 8u);
+            digest[i * 4u + 3u] = static_cast<std::uint8_t>(state[i]);
+        }
+        return digest;
+    }
+
+    std::string detail::Sha256State::hexDigest() const
+    {
+        constexpr char digits[] = "0123456789abcdef";
+        const auto digest = finish();
+        std::string result(64, '0');
+        for (std::size_t i = 0; i < digest.size(); ++i)
+        {
+            result[i * 2u] = digits[digest[i] >> 4u];
+            result[i * 2u + 1u] = digits[digest[i] & 0x0fu];
+        }
+        return result;
+    }
 
     std::uint32_t Fnv1a32(const std::string_view value) noexcept
     {
@@ -161,21 +185,26 @@ namespace wio::runtime::std_hash
 
     std::vector<std::uint8_t> Sha256Digest(const std::string_view value)
     {
-        return sha256Digest(reinterpret_cast<const std::uint8_t*>(value.data()), value.size());
+        detail::Sha256State state;
+        state.update(value);
+        const auto digest = state.finish();
+        return {digest.begin(), digest.end()};
     }
 
     std::vector<std::uint8_t> Sha256DigestBytes(const std::vector<std::uint8_t>& value)
     {
-        return sha256Digest(value.data(), value.size());
+        return Sha256Digest(std::string_view(reinterpret_cast<const char*>(value.data()), value.size()));
     }
 
     std::string Sha256(const std::string_view value)
     {
-        return toHex(Sha256Digest(value));
+        detail::Sha256State state;
+        state.update(value);
+        return state.hexDigest();
     }
 
     std::string Sha256Bytes(const std::vector<std::uint8_t>& value)
     {
-        return toHex(Sha256DigestBytes(value));
+        return Sha256(std::string_view(reinterpret_cast<const char*>(value.data()), value.size()));
     }
 } // namespace wio::runtime::std_hash

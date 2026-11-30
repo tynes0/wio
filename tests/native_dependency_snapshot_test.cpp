@@ -4,6 +4,8 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <iomanip>
+#include <sstream>
 #include <stdexcept>
 
 namespace
@@ -212,6 +214,69 @@ int main()
                        });
         retry.captureBeforeBuild();
         require(!retry.linkerCaptureArguments().empty() && retriedQueries == 2, "failed tool queries are not memoized");
+
+#ifndef __APPLE__
+        // A fresh GNU -### plan already identifies its compiler, assembler and
+        // collect2. Skip only their redundant queries, not executable hashing.
+        struct PlannedTools final
+        {
+            std::vector<std::filesystem::path> files;
+            ~PlannedTools()
+            {
+                for (const auto& path : files)
+                {
+                    std::error_code ignored;
+                    std::filesystem::remove(path, ignored);
+                }
+            }
+        } plannedTools;
+        for (const auto* name : {"cc1plus", "as", "collect2"})
+        {
+            auto file = fixtures.directory() / name;
+#ifdef _WIN32
+            file += ".exe";
+#endif
+            write(file, "planned executable");
+            plannedTools.files.push_back(file);
+        }
+        int driverPlans = 0;
+        int redundantQueries = 0;
+        const auto plannedRunner = [&](const std::vector<std::string>& args)
+        {
+            if (std::ranges::find(args, "-###") != args.end())
+            {
+                ++driverPlans;
+                std::ostringstream plan;
+                for (std::size_t i = 0; i < plannedTools.files.size(); ++i)
+                {
+                    plan << std::quoted(wio::common::filesystem::toGenericUtf8(plannedTools.files[i]));
+                    plan << (i == 2 ? " -lfixture\n" : " -o temporary\n");
+                }
+                return wio::codegen::NativeProbeResult{0, plan.str()};
+            }
+            for (const auto* name : {"cc1plus", "as", "collect2"})
+                redundantQueries += args.back() == std::string("-print-prog-name=") + name;
+            return runner(args);
+        };
+        auto plannedConfig = config;
+        plannedConfig.enableCache = true;
+        Snapshot plannedBefore(plannedConfig, plannedRunner);
+        plannedBefore.captureBeforeBuild();
+        require(redundantQueries == 0 && driverPlans == 1, "fresh plan avoids redundant GNU tool queries");
+        for (const auto& file : plannedTools.files)
+            require(plannedBefore.containsInput(file), "planned executables remain protected inputs");
+        write(plannedTools.files[0], "changed planned executable");
+        Snapshot plannedFresh(plannedConfig, plannedRunner);
+        plannedFresh.captureBeforeBuild();
+        require(redundantQueries == 0 && driverPlans == 2, "each observation independently captures its driver plan");
+        plannedBefore.captureAfterBuild(artifact, true, plannedFresh);
+        require(plannedBefore.toJson().find("\"knownInputsStable\": false") != std::string::npos,
+                "fresh planned tool hashes detect concurrent changes");
+        std::filesystem::remove(plannedTools.files[1]);
+        Snapshot incompletePlan(plannedConfig, plannedRunner);
+        incompletePlan.captureBeforeBuild();
+        require(redundantQueries == 1, "missing/unrecognized planned tool retains its explicit query fallback");
+#endif
 
         config.compileArguments.push_back("@untrusted-response-file");
         bool preprocessed = false;

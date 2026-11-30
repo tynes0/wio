@@ -1,9 +1,11 @@
 # Wio VM warm build status
 
 The `0.20.6` patch removes unnecessary adapter generation and false native cache
-misses after Wio-only edits. It does not complete the fast-build performance
-pass. The native bridge still spends seconds validating
-dependencies even when no C++ compilation or linking is necessary.
+misses after Wio-only edits; `0.20.9` extends reuse to custom-native libraries.
+`0.20.10` reduces dependency-observation memory and redundant GNU driver queries.
+These changes do not complete the fast-build performance pass. The native bridge
+still spends seconds validating dependencies even when no C++ compilation or
+linking is necessary.
 
 ## Build paths
 
@@ -15,6 +17,50 @@ The first build, or a change to its native contract or dependencies, can require
 C++ generation, object compilation and linking. A warm Wio-only edit should
 reuse that adapter while emitting fresh bytecode. Preprocessing and toolchain
 queries are dependency checks, not object compilation; they still add latency.
+
+## 0.20.10 bounded preparation pass
+
+- File fingerprints and native-artifact verification use streaming SHA-256 with
+  a 64 KiB read buffer instead of allocating each complete input. The public std
+  hash API and digest values are unchanged; incremental state is internal.
+- Binary library classification reads only its eight-byte prefix, after the
+  existing full-content fingerprint. Text linker scripts retain bounded parsing.
+- Classified GNU plans provide the actual `cc1plus`, assembler and `collect2`
+  executable paths, avoiding duplicate `-print-prog-name` subprocesses. Every
+  executable is still content-hashed in each fresh observation. Missing or
+  unrecognized plan entries keep explicit-query fallback; Clang/macOS policy is
+  unchanged. This is not timestamp-only validation or a persistent probe cache.
+- Preprocessing, independent post-build observations, library search candidates,
+  environment checks and corruption rejection remain active.
+
+### Controlled Windows before/after measurement
+
+Seven warm samples per case, one excluded cold prime, Release compiler. Both
+compilers use the identical frozen 0.20.9 distribution prefix/toolchain/runtime;
+only the compiler executable changes. The candidate contains the 0.20.10 code
+before its version-label rebuild. The header case changes only Wio code between
+samples; Pacman is an unchanged-source warm invocation followed by its headless
+scene check. These are direct compiler-path measurements, not project-CLI totals
+or game runtime/FPS measurements.
+
+| Case | 0.20.9 median | Candidate median | Time reduction | Compiler peak RSS median before → after |
+| --- | ---: | ---: | ---: | ---: |
+| Small native header | 3.840 s | 3.576 s | 6.9% | 57.68 → 26.14 MiB (-54.7%) |
+| Pacman native bridge | 4.314 s | 3.941 s | 8.6% | 68.08 → 49.39 MiB (-27.5%) |
+
+Warm work counts in both cases: C++ generation/object compilation/linking remain
+**0/0/0**, preprocessing remains **2**, toolchain queries fall **24 → 18**. All
+fourteen warm samples are classified cache hits. Standard deviations are
+0.051 → 0.069 s (header) and 0.059 → 0.080 s (Pacman). Peak RSS excludes child
+compiler/linker processes; this is a local observation, not a platform-wide SLA.
+The isolated 8 MiB dependency/artifact test observes a largest heap allocation
+of 11,191 bytes, with the separate fixed read buffer on the stack.
+
+Reproduce with `python tools/wio-bench/native_warm_build.py --help`; use
+`--case header` for the portable fixture. Pacman's maintained link configuration
+is Windows-only. The harness retains raw samples only at the requested ignored
+output path and cleans its own temporary build cohorts. Several-second warm
+latency remains open for the later compile-time optimization pass.
 
 ## Implemented changes
 
