@@ -88,6 +88,19 @@ class CustomLibraries(common.StandardLibraries):
             encoding="utf-8")
         self.environment["WIO_TEST_EXPECTED"] = "45"
         self.check_standard(self.command(operation, "--backend", "vm", *arguments))
+        if kind == "shared" and host_enabled:
+            retained = json.loads((self.build / "vm-module-project/build/retained-plan.json").read_text())
+            image = Path(retained["module"])
+            expected_image = hashlib.sha256(image.read_bytes()).hexdigest()
+            helper = self.runtime / "lib/cmake/WioVmRuntime/FreezeWioVmProjectInputs.cmake"
+            hidden = helper.with_suffix(".unavailable")
+            helper.rename(hidden)
+            try:
+                output = self.command("build", "--backend", "vm", success=False)
+                self.assertIn("Reinstall the matching runtime package", output)
+                self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), expected_image)
+            finally:
+                hidden.rename(helper)
 
     def test_shared_cache(self):
         self.cache_scenario("shared")

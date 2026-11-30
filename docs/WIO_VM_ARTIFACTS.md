@@ -719,6 +719,9 @@ not silently select another path.
 
 Custom-native shared/static builds now use the same content-validated native
 adapter cache and private cohort protocol as executable projects. Each normal
+custom-native library build requires the matching installed WioVmRuntime
+0.20.9-or-newer private-input helper; an older runtime prefix rejects with an
+actionable diagnostic instead of retaining dangling cohort paths. Each
 request still validates native dependencies and emits bytecode. A matching
 contract and dependency closure can reuse the adapter with zero adapter C++
 generation, object compilation or linking; a changed native header/source must

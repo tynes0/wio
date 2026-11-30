@@ -57,6 +57,11 @@ realm SelfHostedProject
             return Failure<i32>("VM library builds require an installed WioVmRuntime. Set vm.runtimePrefix to its prefix; its C++ toolchain and configuration must match the wrapper/host.");
         }
 
+        if (nativeCohort != "" and not fs::IsFile(path::Join(package, "FreezeWioVmProjectInputs.cmake")))
+        {
+            return Failure<i32>("Custom-native VM libraries require the private-input support in WioVmRuntime 0.20.9 or newer. Reinstall the matching runtime package or update vm.runtimePrefix.");
+        }
+
         mut producers: string[] = [producer];
         for library in info.vmNativeLibraries
         {
