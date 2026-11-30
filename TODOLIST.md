@@ -160,8 +160,9 @@ found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3
     behavior, and the full upstream conformance corpus. Do not expose C++
     `wchar_t` width as a Wio language rule.
     Accepted 2026-11-30: prioritize scalar/text ergonomics in `0.21.x` before
-    heavy optimization. Evaluate a validated 32-bit Unicode scalar type and
-    matching literal (`rune` and `u'🌍'` are proposals), improve checked text
+    heavy optimization. The owner confirmed the validated Unicode scalar type
+    name `rune`; its contract/text integration must close before v1. Settle its
+    matching literal (`u'🌍'` remains proposed), improve checked text
     indexing and scalar/grapheme iteration, and provide practical Unicode-safe
     append/insert/remove/replace construction. Current indexing returns a
     one-code-point text; `CodePoints()` returns u32[]. Freeze index units,

@@ -97,18 +97,23 @@ and normalization already provide a foundation. The weak single-character,
 indexing and construction surface must be audited rather than called complete
 because those lower-level primitives exist.
 
-- Evaluate a first-class **validated Unicode scalar** type, provisionally named
-  `rune`, with a platform-independent 32-bit representation. Its valid range is
+The owner subsequently confirmed **`rune`** as the type name on the same date.
+Its Unicode scalar contract and text integration are required pre-v1 closure,
+not optional post-v1 work. Implementation and the remaining API details are pending.
+
+- Adopt a first-class **validated Unicode scalar** type named `rune`, with a
+  platform-independent 32-bit representation. Its valid range is
   U+0000..U+10FFFF excluding U+D800..U+DFFF. A scalar is not a UTF-8 byte, UTF-16
   code unit, or entire user-perceived grapheme. Do not copy `wchar_t` semantics:
   Windows wide characters are UTF-16 code units, and their platform layout is
   not a portable language contract. The current C++ `uchar` mapping is
   `unsigned char`, not this Unicode scalar contract.
 - Review a matching scalar literal, such as proposed `u'ğ'` / `u'🌍'`, alongside
-  the existing `u"..."` text literal. Freeze naming, literal validation, numeric
+  the existing `u"..."` text literal. Freeze literal validation, numeric
   conversions, comparison/hash, default initialization and invalid-value errors
-  together. Neither the `rune` name nor the new literal is implemented or frozen
-  by this note; do not silently reinterpret existing byte-oriented `char` APIs.
+  together. The `rune` name is accepted; literal spelling and API details still
+  need review, and the type is not implemented by this note. Do not silently
+  reinterpret existing byte-oriented `char` APIs.
 - Audit `text` indexing and iteration. Currently indexing returns one-code-point
   `text` and `CodePoints()` returns `u32[]`, not a dedicated scalar value. Review
   checked scalar retrieval (for example proposed `Get(index) -> Std::Result<rune>`),

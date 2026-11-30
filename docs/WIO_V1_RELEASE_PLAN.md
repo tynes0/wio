@@ -330,9 +330,10 @@ and compatibility hardening belongs to the existing gates, not new feature scope
 
 Treat a dedicated Unicode scalar value and usable text indexing/construction as
 `0.21.x` language/std closure, not a feature deferred until optimization. Audit
-the existing text surface first; choose the scalar type/literal and index/error
+the existing text surface first; implement the accepted scalar type `rune` and settle literal/index/error
 contracts, then deliver the needed Unicode-safe append/edit and nonallocating
-iteration paths. `rune` and `u'🌍'` are proposals, not current syntax. Keep scalar,
+iteration paths. The owner confirmed the `rune` name as a required pre-v1
+contract; `u'🌍'` and exact API spellings remain proposals, not current syntax. Keep scalar,
 byte, grapheme and display-column units distinct, Result-first failures explicit,
 and both backends consistent. Do not inherit platform-specific wchar_t layout.
 See the [scalar/text contract work](WIO_V1_SURFACE_CONSOLIDATION_PLAN.md#unicode-scalar-and-text-ergonomics-closure).
