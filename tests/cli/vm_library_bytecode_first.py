@@ -82,6 +82,9 @@ fn Echo(value: string) -> string
         return {str(path): path.stat().st_mtime_ns for path in self.build.rglob("*")
                 if ".vm-module" in path.name and path.suffix.lower() in (".obj", ".o")}
 
+    def project_environment(self):
+        return os.environ.copy()
+
     def check_standard(self, output):
         if self.native:
             if not self.native_source:
@@ -146,7 +149,7 @@ args = ["manifest-arg"]
 '''
         (self.project / "wio.makewio").write_text(manifest, encoding="utf-8")
         self.trace = case / "compiler.jsonl"
-        self.environment = os.environ.copy()
+        self.environment = self.project_environment()
         self.environment["WIO_ROOT"] = str(ROOT)
         self.environment["WIO_TEST_EXPECTED"] = "42"
         self.environment["WIO_TEST_CXX_TRACE"] = str(self.trace)

@@ -10,14 +10,25 @@ import vm_library_bytecode_first as common
 
 
 class CustomLibraries(common.StandardLibraries):
+    def project_environment(self):
+        environment = super().project_environment()
+        # Qualify a classified baseline, just like the executable cache gate.
+        # setup-python injects LD_LIBRARY_PATH on Linux; production correctly
+        # bypasses that unclassified loader override instead of trusting it.
+        for name in ("LD_PRELOAD", "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES", "DYLD_LIBRARY_PATH",
+                     "CCC_OVERRIDE_OPTIONS", "RC_DEBUG_OPTIONS"):
+            environment.pop(name, None)
+        return environment
+
     def check_standard(self, output):
         super().check_standard(output)
         info = json.loads(self.command("describe"))
         report = json.loads(Path(info["vm"]["nativeDependencies"]).read_text(encoding="utf-8"))
+        reason = report.get("incompleteReasons", [])
         if sys.platform == "darwin":
-            self.assertEqual(report["cacheStatus"], "bypass", report)
+            self.assertEqual(report["cacheStatus"], "bypass", reason)
         elif self.phase in (1, 2):
-            self.assertEqual(report["cacheStatus"], "hit", report)
+            self.assertEqual(report["cacheStatus"], "hit", reason)
             self.assertEqual(report["artifactSha256"], self.cold_report["artifactSha256"])
             self.assertEqual(report["cacheKey"], self.cold_report["cacheKey"])
             work = report["buildWork"]
@@ -26,7 +37,7 @@ class CustomLibraries(common.StandardLibraries):
                         "linkInvocations", "compileLinkInvocations"):
                 self.assertEqual(work[key], 0, key)
         else:
-            self.assertEqual(report["cacheStatus"], "miss", report)
+            self.assertEqual(report["cacheStatus"], "miss", reason)
             self.assertGreater(report["buildWork"]["objectCompilationInvocations"], 0)
             self.assertGreater(report["buildWork"]["linkInvocations"], 0)
             if self.phase == 0:
