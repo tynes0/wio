@@ -29,6 +29,23 @@ The 2026-11-29 packaging followup adds KI-016, observed while preparing
 The same day's VM library build-path work adds KI-017 for GNU Windows CMake
 wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 
+## Current delivery disposition (owner-confirmed 2026-11-30)
+
+Open actual KI implementation defects are assigned to **0.20.x**, explicitly
+including KI-021 through KI-030. Reproduce/audit older open entries before
+implementation; historical snapshot labels are not a fresh failure or pass.
+Already-fixed entries remain history. Current-behavior defects must not be
+deferred merely because their fix touches frontend, std or native/module code.
+The interim KI-011 workaround does not close its underlying architecture work.
+
+Performance work and missing qualification evidence are tracked separately:
+this decision does not move heavy optimization forward or turn unsupported
+future features into implemented behavior. The nine additional compiler/CLI/
+process/test/installed-toolchain closure items remain mandatory alongside KI
+fixes. See the [0.20.x ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-work-ledger-reaffirmed-2026-11-30).
+0.21.x is accepted language/std/frontend contract completion and polish, not a
+default destination for these existing defects. No defect is fixed by this note.
+
 ## Reference-program findings
 
 Documentation renewal on **2026-11-29**, using the unchanged 0.20.8 compiler

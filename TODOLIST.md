@@ -42,6 +42,26 @@ accepted patch/minor test policy. N01-N14 and existing measured gains are not
 reset; continue baseline/regression checks and fix serious regressions when
 found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3.
 
+### Reaffirmed 0.20.x closure scope (2026-11-30)
+
+The authoritative nine-item acceptance ledger is
+[20X-01 through 20X-09](docs/WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-work-ledger-reaffirmed-2026-11-30):
+source/diagnostics/lexer/parser/AST targets; reusable semantic frontend;
+Typed/Lowered WIR ownership/boundaries; thin backend/driver orchestration;
+project/file invocation; existing CLI output/exit policy; cancellation/child/
+temporary/lock safety; automated label/area test selection with evidence reuse;
+and installed native/VM console/library/native-GUI lifecycle acceptance.
+These are open closure criteria, not nine promised patch versions or claims
+that no foundations exist. Keep every item visible when reporting progress.
+
+Native warm-preparation and platform/distribution follow-ups remain open too.
+The owner also assigns open actual KI implementation defects, explicitly
+including KI-021 through KI-030, to 0.20.x. Audit older states; do not reopen
+fixed entries, call an unverified limitation fixed, or move a current behavior
+bug into 0.21.x polishing. Heavy performance work keeps its existing families.
+0.21.x closes the accepted language/std/frontend contracts; 0.22.x adds the
+persistent language service, IDE clients and full diagnostics system.
+
 ### Immediate native and VM parity followup
 
 - [ ] Maintain native/VM observable behavior parity for the full supported Wio
@@ -464,7 +484,8 @@ found. The canonical family table is in `docs/WIO_V1_RELEASE_PLAN.md`, section 3
    code, emit artifacts or alter cache signatures. This does not close WIR/
    backend validation, unrelated-file checking, persistent incremental service,
    frontend-library separation, or the remaining CLI hardening below. The
-   matching CLI/editor changes are unreleased until release qualification.
+   released analysis-only path is a foundation, not closure of the nine-item
+   0.20.x acceptance ledger above.
    The primary command families and argument forwarding are substantially
    improved. Finish consistent exit codes, JSON/machine output, quiet/verbose
    modes, color policy, progress, cancellation, typo suggestions, help
