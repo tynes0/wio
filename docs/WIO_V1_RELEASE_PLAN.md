@@ -303,9 +303,9 @@ closure themes below were completed.
 
 | Release family | Required theme |
 | --- | --- |
-| **0.20.x** | Daily usability and near-term correctness: analysis-only project checks, VM execution policy, necessary compiler-stage separation and removal of unnecessary build-path work |
+| **0.20.x** | Existing KI defect closure, daily project/CLI correctness, process/artifact safety, test-selection evidence, necessary compiler-stage separation and removal of unnecessary build-path work |
 | **0.21.x** | Language/std contract closure: Result-first APIs, bracket-only attributes, std API/style cleanup and PascalCase Std realms, Unicode scalar/text ergonomics, lifetime and initialization rules |
-| **0.22.x** | IDE/tooling: shared frontend, language service, Rider-first clients, formatter and diagnostics |
+| **0.22.x** | IDE/tooling: persistent language service on the reusable frontend, Rider-first clients, formatter and full structured diagnostics |
 | **0.23.x** | SDK/native/application/module contracts, compatibility, packaging and real-project acceptance gates |
 | **0.24.x** | Remaining heavy native optimization: generated C++, runtime and std internals; continue existing N01-N14 progress |
 | **0.25.x** | Heavy non-JIT VM optimization |
@@ -325,6 +325,82 @@ or marked complete by this reorder. Keep baselines/regression checks during
 earlier families and fix severe correctness, scaling or performance regressions
 when found rather than waiting for `0.24.x`. Remaining lifecycle/borrow/cleanup
 and compatibility hardening belongs to the existing gates, not new feature scope.
+
+### Explicit 0.20.x remaining-work ledger (reaffirmed 2026-11-30)
+
+The owner reaffirmed the following nine work items after 0.20.9. They must not
+disappear inside broad headings such as "compiler-stage separation" or "closure",
+nor be silently deferred to 0.21.x/0.22.x. These are stable tracking IDs, **not
+patch numbers or a promise of nine releases**. Some foundations already exist;
+each item remains an open acceptance boundary until its implementation and
+evidence are audited. Preserve these identities when splitting delivery.
+
+1. **20X-01 — Source/frontend foundation targets.** Separate source management,
+   diagnostics, lexer, parser and AST dependencies into appropriate CMake library
+   targets. Preserve language behavior, identities and source locations; avoid
+   creating target names that still drag in all backend dependencies.
+2. **20X-02 — Reusable semantic frontend.** Expose name/type resolution and
+   semantic analysis through backend-independent targets/APIs. CLI analysis-only
+   check uses this same frontend. Do not duplicate semantics in editor code.
+3. **20X-03 — Typed/Lowered WIR boundaries.** Give production and verification
+   explicit target/API boundaries and data ownership. Specify source, AST,
+   symbol/type-context and IR lifetimes so downstream consumers do not retain
+   expired storage. Preserve both backend observations.
+4. **20X-04 — Thin compiler orchestration.** Compose the C++ backend, bytecode
+   compiler and native compiler driver through a thin orchestration layer.
+   Prove check/emit/build stop at their required stage; no unnecessary lowering,
+   code emission, object compilation or linking. Classify any native-header
+   observation needed for semantic checking separately from executable builds.
+5. **20X-05 — Project/file invocation contract.** Make discovery, manifest
+   selection, single-file versus library handling, configuration precedence,
+   relative-path bases and application argument forwarding consistent. Cover
+   ambiguous/missing manifests, entry-free libraries and different launch CWDs.
+6. **20X-06 — Existing CLI output contract.** Standardize exit codes,
+   stdout/stderr separation, quiet/verbose, color and existing machine-readable
+   output across affected commands. Keep machine output free of unrelated logs.
+   The full diagnostic-code/catalog redesign belongs to 0.22.x, not this item.
+7. **20X-07 — Cancellation and artifact lifecycle.** Qualify Ctrl+C, child/process
+   tree termination, interrupted builds, owned temporary files and lock cleanup.
+   Failed/cancelled operations preserve previously working published outputs;
+   cleanup must not touch unrelated files or live generations.
+8. **20X-08 — Automated impact-based test selection.** Use maintained area/label
+   mappings, including transitive dependencies, to select patch tests and report
+   reused commit/platform/test evidence. Reuse is not a fresh pass. Preserve
+   section 4.1's focused/broader-patch/minor policy; do not drop required coverage
+   merely to satisfy a numeric budget or an obsolete regex.
+9. **20X-09 — Installed-toolchain acceptance and closure.** Exercise
+   check/build/run/test/package from installed toolchains, native and VM, with
+   console, library and native GUI projects. Close remaining 0.20.x defects and
+   verify positive, failure, cancellation and last-good-output paths. Existing
+   focused cache gates alone do not close this integrated acceptance item.
+
+**KI defect track — owner decision, 2026-11-30:** open actual implementation
+defects in the [KI register](WIO_KNOWN_ISSUES.md), including KI-021 through KI-030,
+belong to **0.20.x**, not a later std/frontend polish deferral. Audit older
+KI-005/KI-006/KI-011/KI-016/KI-017 states and reproducers as applicable; retain
+already-fixed entries as history rather than reopening them by identifier.
+The interim KI-011 workaround is not underlying architecture closure. A frontend
+location does not move an existing bug to 0.21.x, and module/native involvement
+does not move its bugfix to the separate 0.23.x SDK-kit expansion.
+
+Distinguish actual defects from performance work, missing evidence, intentional
+unsupported features and target-contract migrations. KI performance records do
+not pull the heavy optimization families forward. Fix supported-behavior bugs
+with focused regressions; do not bless mismatches, weaken tests or remove warning
+markers as a substitute for a fix. Any explicitly unsupported boundary needs
+the owner's disposition, not an automatic "documented, therefore closed" label.
+
+The native warm-preparation/latency gate in section 2.3 and platform/distribution
+follow-ups remain alongside these nine items. Accepted safe macOS cache bypass
+must not be misreported as cache parity. The ledger refines existing scope; it
+does not mark the 0.20.x family closed or reopen the published 0.20.9 payload.
+
+**0.21.x boundary:** complete, reconcile and polish the already accepted
+language/std/frontend contracts (including Result-first APIs, bracket-only
+attributes, PascalCase `Std` realms, rune/text integration, lifetime and
+initialization rules). It is not a holding area for the known current-behavior
+bugs above. Persistent language-service/editor work and the full diagnostic
+system remain in 0.22.x; heavy optimization retains its existing release order.
 
 ### Unicode scalar/text ergonomics (accepted 2026-11-30)
 

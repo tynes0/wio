@@ -69,6 +69,14 @@ Provisional target boundaries, subject to an actual dependency audit:
 - bytecode backend;
 - a thin compiler orchestration/facade target that composes those stages.
 
+Owner reaffirmation on 2026-11-30: the source/AST, semantic API, Typed/Lowered WIR
+ownership and thin backend/native-driver boundaries are **0.20.x** acceptance
+items 20X-01 through 20X-04, not work silently postponed until the IDE sprint.
+CLI check uses that reusable frontend. Persistent workspace/language-service
+state and IDE clients remain 0.22.x; the complete diagnostic-code system also
+remains there, while existing CLI streams/exits/machine-output consistency is
+20X-06. See the [full nine-item ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-work-ledger-reaffirmed-2026-11-30).
+
 Begin with CMake/source ownership and dependency direction rather than a broad
 algorithm rewrite. Break genuine cycles with small interfaces instead of
 duplicating semantic logic or putting every private helper in a shared library.
