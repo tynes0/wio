@@ -67,6 +67,11 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue({"typed", "lowered", "cpp", "bytecode", "vm", "cli"} <= set(plan["affectedAreas"]))
         self.assertTrue({"front", "cpp", "vm"} <= {item["name"] for item in plan["selected"]})
 
+    def test_shared_sdk_runtime_and_std_reach_native_vm_and_cli(self):
+        for path in ("runtime/src/std_string.cpp", "sdk/include/wio_module_api.h", "std/filesystem.wio"):
+            with self.subTest(path=path):
+                self.assertTrue({"cpp", "vm", "cli"} <= set(self.select(path)["affectedAreas"]))
+
     def test_tooling_change_does_not_select_unrelated_compiler_tests(self):
         self.assertEqual([item["name"] for item in self.select("tools/testing/impact.py")["selected"]], ["self"])
 

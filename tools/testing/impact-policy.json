@@ -47,9 +47,9 @@
       "consumers": ["cpp", "bytecode"]
     },
     "native-cache": {
-      "paths": ["compiler/src/wio_compiler/codegen/native_*", "compiler/include/wio/codegen/native_*", "compiler/src/wio_compiler/codegen/wir_native_requirements*", "compiler/include/wio/codegen/wir_native_requirements*"],
-      "selectors": [{"any": ["cache", "dependency", "cohort", "preflight"]}, {"all": ["vm", "project"]}, {"names": ["wio_wir_native_requirements"]}],
-      "consumers": []
+      "paths": ["compiler/src/wio_compiler/codegen/native_adapter_cache.cpp", "compiler/src/wio_compiler/codegen/native_dependency_snapshot.cpp", "compiler/src/wio_compiler/codegen/native_cpp_cache_policy.cpp", "compiler/include/wio/codegen/native_adapter_cache.h", "compiler/include/wio/codegen/native_dependency_snapshot.h", "compiler/include/wio/codegen/native_cpp_cache_policy.h", "compiler/src/wio_compiler/codegen/wir_native_requirements.*", "compiler/include/wio/codegen/wir_native_requirements.*"],
+      "selectors": [{"any": ["cache", "dependency", "cohort", "preflight"]}, {"all": ["vm", "project"]}, {"names": ["wio_wir_native_requirements", "wio_wir_native_bridge_plan"]}],
+      "consumers": ["cli"]
     },
     "hash": {
       "paths": ["runtime/src/std_hash.cpp", "runtime/include/std_hash.h", "runtime/include/detail/sha256_state.h", "std/hash.wio"],
@@ -59,7 +59,7 @@
     "cpp": {
       "paths": ["compiler/src/wio_compiler/codegen/**", "compiler/include/wio/codegen/**"],
       "selectors": [{"any": ["native", "scope:compiler", "scope:interop", "scope:std"]}],
-      "consumers": []
+      "consumers": ["cli"]
     },
     "bytecode": {
       "paths": ["bytecode/**", "compiler/src/wio_compiler/bytecode/**", "compiler/include/wio/bytecode/**"],
@@ -84,7 +84,7 @@
     "sdk": {
       "paths": ["sdk/**"],
       "selectors": [{"any": ["sdk", "scope:sdk", "scope:interop"]}],
-      "consumers": ["vm"]
+      "consumers": ["vm", "cpp"]
     },
     "driver": {
       "paths": ["app/**"],
