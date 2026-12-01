@@ -119,6 +119,7 @@ namespace wio::vm
         constexpr std::uint8_t NominalInterface = 3;
         constexpr std::uint8_t NominalEnum = 4;
         constexpr std::uint8_t NominalFlagset = 5;
+        constexpr std::uint8_t ValueModelOption = 3;
 
         constexpr std::uint8_t IntrinsicArray = 1;
         constexpr std::uint8_t IntrinsicDictionary = 2;
@@ -4763,9 +4764,45 @@ namespace wio::vm
                 {
                     const std::optional<std::size_t> index = indexArgument(1);
                     const Value* value = index ? receiver->element(*index) : nullptr;
-                    if (!value)
-                        return fail("WVM1096", "Array intrinsic index is outside the array bounds");
-                    result = *value;
+                    const auto& resultType = module.types[instruction.resultType];
+                    if (selector == "Get" && resultType.nominalValueModel == ValueModelOption)
+                    {
+                        // Get is absence-preserving, unlike strict At/ArrayGet.
+                        // Keep the concrete Option identity for virtual methods,
+                        // variant operations and normal recursive payload cleanup.
+                        if (resultType.kind != TypeNamed || resultType.nominalKind != NominalObject ||
+                            resultType.fields.size() != 2 || resultType.arguments.size() != 1 ||
+                            resultType.fields[0].type >= module.types.size() ||
+                            module.types[resultType.fields[0].type].kind != TypeBool ||
+                            resultType.fields[1].type != resultType.arguments[0])
+                            return fail("WVM1188", "Array Get requires canonical Option storage");
+                        Value payload;
+                        if (value)
+                            payload = value->cloneOwned();
+                        else
+                        {
+                            std::shared_ptr<const detail::NativePodLayouts> layouts;
+                            {
+                                std::scoped_lock lock{program_->nativeMutex};
+                                layouts = program_->nativePodLayouts;
+                            }
+                            auto initialized = runtimeDefaultValue(module, resultType.fields[1].type, *layouts);
+                            if (!initialized.succeeded())
+                                return fail("WVM1223", initialized.error);
+                            payload = std::move(initialized.value);
+                        }
+                        program_->pinNativeLibraries(payload);
+                        std::vector<Value> fields;
+                        fields.push_back(Value::boolean(value != nullptr));
+                        fields.push_back(std::move(payload));
+                        result = Value::object(instruction.resultType, std::move(fields));
+                    }
+                    else
+                    {
+                        if (!value)
+                            return fail("WVM1096", "Array intrinsic index is outside the array bounds");
+                        result = *value;
+                    }
                 }
                 else if (instruction.intrinsicFamily == IntrinsicArray && receiver->kind() == Value::Kind::Array &&
                          selector == "GetOr" && instruction.operands.size() == 3)

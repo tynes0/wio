@@ -1,0 +1,32 @@
+use std::option;
+use std::console as console;
+
+mut drops: i32 = 0;
+
+object Probe
+{
+    public value: i32;
+
+    OnConstruct(value: i32)
+    {
+        self.value = value;
+    }
+
+    OnDestruct()
+    {
+        drops += 1;
+    }
+}
+
+fn Scope()
+{
+    let owner = std::Some<Probe>(Probe(19));
+    if (owner.Value().value != 19) std::Panic("payload");
+}
+
+fn Entry() -> i32
+{
+    Scope();
+    console::PrintLine!($"drops=${drops}");
+    return drops == 1 ? 0 : 1;
+}

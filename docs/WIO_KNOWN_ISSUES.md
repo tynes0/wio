@@ -32,7 +32,7 @@ wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 ## Current delivery disposition (owner-confirmed 2026-11-30)
 
 Open actual KI implementation defects are assigned to **0.20.x**, explicitly
-including KI-021 through KI-030. Reproduce/audit older open entries before
+including KI-021 through KI-031. Reproduce/audit older open entries before
 implementation; historical snapshot labels are not a fresh failure or pass.
 Already-fixed entries remain history. Current-behavior defects must not be
 deferred merely because their fix touches frontend, std or native/module code.
@@ -83,17 +83,26 @@ raw-codec VM test covers default callables, persistent global replacement,
 explicit unbound invocation failure and preservation of invalid-store guards.
 The stale KI-022 API development markers are removed; other KI markers remain.
 
-### KI-023 — array Get Option result fails in VM (open)
+### KI-023 — array Get Option result fails in VM (fixed in 0.20.14)
 
 The built-in example containing `values.Get(0usize).Value()` succeeds natively
 but fails on the current Windows VM with **WVM1161: Dynamic dispatch requires
 a live object receiver**. It reproduces in the isolated built-ins program.
 `docs/reference/known-issues/array-get.wio` preserves the reduced source for
 future triage; the exact reduced file is not separately runtime-qualified yet.
-Do not generalize this observation to every Option operation or every Get.
-The built-in table marks this path `*`. For a known-valid index, At is a
-different, strict retrieval alternative, not a drop-in absence-preserving fix.
-Closure requires both in-range and missing-index behavior on native/VM.
+The VM grouped Get with strict At and returned a raw element, losing the
+concrete Option object identity required by virtual Value/IsSome/IsNone calls.
+For canonical Option results, Get now creates Some/None storage, including
+empty/large/out-of-range indices, and preserves payload value copies versus
+object identity. Strict At and ArrayGet retain their bounds errors. Existing
+raw-result bytecode Get behavior remains compatible; no bytecode/ABI change.
+Native/VM source regression coverage includes fixed/dynamic arrays, strings,
+components, nested arrays, objects, nullable object values and callables, plus
+payload lifetime after the array ends. Raw-codec tests cover canonical layout,
+missing indices and unchanged strict bounds errors. The stale built-in marker
+is removed. This does not close the independent chained-object cleanup gap
+recorded as KI-031; binding an object payload before member access avoids that
+separate unqualified path. The Result-first API transition remains 0.21 work.
 
 ### KI-024 — tuple access intrinsic is unavailable in VM (open)
 
@@ -180,6 +189,21 @@ coverage are not established. The metadata-composition and typed checked-derive
 recipes in the same chapter pass both backends; do not generalize this failure
 to all attributes. Closure requires direct/composed phase ordering, successful
 and failed exits, and synchronous/async supported pipelines on both backends.
+
+### KI-031 — chained object-return temporary skips VM destructor (open)
+
+Found while qualifying 0.20.14 on Windows. The isolated
+`docs/reference/known-issues/object-return-chain-cleanup.wio` uses Some, not Get:
+native prints **drops=1** and exits 0; VM prints **drops=0** and exits 1.
+The `owner.Value().value` chain produces two Value calls in the observed WIR;
+one returned object temporary has no explicit release. Native C++ RAII cleans
+it up, but normal VM frame teardown does not run its Wio destructor. The exact
+general scope is not established; this is not a claim that all method returns
+or all Option operations fail. The same chain through array Get exposed it.
+Binding the payload first (`let payload = owner.Value();`) passes the qualified
+array lifetime regression. Keep the failing reduced source and fix this under
+the 0.20.x KI track; do not silently remove the destructor assertion or claim
+the entire chained-object surface was qualified by KI-023's fix.
 
 ## How to read this register
 

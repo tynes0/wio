@@ -127,7 +127,7 @@ A is the exact receiver type: Clone/Sorted/Reversed preserve a fixed extent; Sli
 | `LastIndexOf(value: T) -> isize` | Requires equality support; last index, or `-1`.  |
 | `First() -> T` | First element; an empty array is an error.  |
 | `Last() -> T` | Last element; an empty array is an error.  |
-| `Get(index: usize) -> std::Option<T>` | `Some` for a valid index, otherwise `None`. * The current VM array-Get/Option.Value example fails with WVM1161 (KI-023); native succeeds. Use At only when the index is known valid; it is not the same absence contract.  |
+| `Get(index: usize) -> std::Option<T>` | `Some` for a valid index, otherwise `None`, including an empty array. Returned components/arrays are value snapshots; object payloads retain their identity. `At` remains strict and is not the same absence contract. * Chained object-return member access still has the separate VM cleanup gap KI-031; bind the payload to a variable first.  |
 | `At(index: usize) -> T` | An invalid index is an error.  |
 | `GetOr(index: usize, fallback: T) -> T` | Fallback value for an invalid index.  |
 | `Clone() -> A` | Copies the array value; does not automatically deep-clone elements.  |

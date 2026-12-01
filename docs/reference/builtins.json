@@ -701,9 +701,9 @@
       "section": "Arrays: T[] and [T; N]",
       "group": "Shared by both array types — no mutable receiver required",
       "signature": "Get(index: usize) -> std::Option<T>",
-      "description": "`Some` for a valid index, otherwise `None`. * The current VM array-Get/Option.Value example fails with WVM1161 (KI-023); native succeeds. Use At only when the index is known valid; it is not the same absence contract.",
+      "description": "`Some` for a valid index, otherwise `None`, including an empty array. Returned components/arrays are value snapshots; object payloads retain their identity. `At` remains strict and is not the same absence contract. * Chained object-return member access still has the separate VM cleanup gap KI-031; bind the payload to a variable first.",
       "requirement": "",
-      "descriptionTr": "Geçerli indiste `Some`; aksi durumda `None`. * Mevcut VM array-Get/Option.Value örneği WVM1161 verir (KI-023); native çalışır. At yalnız indis geçerliyken kullanılabilir; aynı yokluk sözleşmesi değildir."
+      "descriptionTr": "Geçerli indiste `Some`; boş dizi dahil diğer durumlarda `None`. Dönen component/diziler değer kopyasıdır; object payload'ları kimliğini korur. `At` katı sınır denetimi yapar; aynı yokluk sözleşmesi değildir. * Object döndüren çağrıdan zincirleme üye erişiminde ayrı VM cleanup açığı KI-031 sürüyor; önce payload'ı bir değişkene bağlayın."
     },
     {
       "section": "Arrays: T[] and [T; N]",

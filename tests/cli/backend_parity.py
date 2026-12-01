@@ -22,6 +22,7 @@ parser.add_argument(
         "numeric_fit",
         "owned_resources",
         "owned_globals",
+        "array_get",
     ),
     required=True,
 )
