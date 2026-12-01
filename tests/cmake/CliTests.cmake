@@ -1,6 +1,7 @@
 # Cli test registrations. Included in the app directory scope.
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
+include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 if(Python3_Interpreter_FOUND)
     foreach(parity_fixture IN ITEMS component_values application_delta movement hash)
         add_test(NAME wio_vm_parity_${parity_fixture}

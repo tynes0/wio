@@ -2,6 +2,15 @@ name: bilingual reference
 
 on:
   workflow_dispatch:
+    inputs:
+      impact_selection_only:
+        description: "Run impact-selected patch gates as well as lightweight reference validation"
+        type: boolean
+        default: false
+      base:
+        description: "Base revision for impact selection"
+        type: string
+        default: "v0.20.10"
   pull_request:
     paths:
       - 'docs/en/**'
@@ -16,6 +25,11 @@ permissions:
   contents: read
 
 jobs:
+  impact-selection:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.impact_selection_only }}
+    uses: ./.github/workflows/impact-validation.yml
+    with:
+      base: ${{ inputs.base }}
   reference:
     strategy:
       matrix:

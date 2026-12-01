@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "broadPatchBudget": 100,
+  "registrationLabels": {
+    "compiler/CMakeLists.txt": ["scope:compiler"],
+    "runtime/CMakeLists.txt": ["scope:runtime"],
+    "vm/CMakeLists.txt": ["scope:vm"],
+    "sdk/CMakeLists.txt": ["scope:sdk"],
+    "libs/argonaut/CMakeLists.txt": ["scope:cli"],
+    "libs/coco/CMakeLists.txt": ["scope:benchmark"],
+    "tests/cmake/LanguageTests.cmake": ["scope:language"],
+    "tests/cmake/InvalidTests.cmake": ["scope:language"],
+    "tests/cmake/RuntimeTests.cmake": ["scope:std"],
+    "tests/cmake/InteropTests.cmake": ["scope:interop"],
+    "tests/cmake/CliTests.cmake": ["scope:cli"],
+    "tests/cmake/ImpactTests.cmake": ["scope:tooling"]
+  },
+  "areas": {
+    "selection": {
+      "paths": ["tools/testing/**", "tests/tools/test_impact*.py", "tests/cmake/ImpactTests.cmake", ".github/workflows/impact-validation.yml"],
+      "selectors": [{"any": ["test-selection"]}],
+      "consumers": []
+    },
+    "version": {
+      "paths": ["__version_metadata_only__"],
+      "selectors": [{"names": ["wio_sdk_version_contract"]}],
+      "consumers": ["reference"]
+    },
+    "reference": {
+      "paths": ["docs/**", "README.md", "tools/docs/**", "tests/tools/test_std_reference.py", ".github/workflows/reference.yml"],
+      "selectors": [{"any": ["reference"]}],
+      "consumers": []
+    },
+    "frontend": {
+      "paths": ["compiler/src/wio_compiler/lexer/**", "compiler/src/wio_compiler/parser/**", "compiler/src/wio_compiler/ast/**", "compiler/src/wio_compiler/analysis/**", "compiler/src/wio_compiler/analyzer/**", "compiler/include/wio/lexer/**", "compiler/include/wio/parser/**", "compiler/include/wio/ast/**", "compiler/include/wio/analysis/**", "compiler/include/wio/analyzer/**"],
+      "selectors": [{"any": ["scope:compiler", "scope:language"]}],
+      "consumers": ["typed", "cli"]
+    },
+    "typed": {
+      "paths": ["compiler/src/wio_compiler/wir/typed*", "compiler/include/wio/wir/typed*", "compiler/include/wio/wir/type*"],
+      "selectors": [{"any": ["scope:compiler", "scope:language"]}],
+      "consumers": ["lowered"]
+    },
+    "lowered": {
+      "paths": ["compiler/src/wio_compiler/wir/**", "compiler/include/wio/wir/**"],
+      "selectors": [{"any": ["scope:compiler"]}],
+      "consumers": ["cpp", "bytecode"]
+    },
+    "native-cache": {
+      "paths": ["compiler/src/wio_compiler/codegen/native_*", "compiler/include/wio/codegen/native_*", "compiler/src/wio_compiler/codegen/wir_native_requirements*", "compiler/include/wio/codegen/wir_native_requirements*"],
+      "selectors": [{"any": ["cache", "dependency", "cohort", "preflight"]}, {"all": ["vm", "project"]}, {"names": ["wio_wir_native_requirements"]}],
+      "consumers": []
+    },
+    "hash": {
+      "paths": ["runtime/src/std_hash.cpp", "runtime/include/std_hash.h", "runtime/include/detail/sha256_state.h", "std/hash.wio"],
+      "selectors": [{"any": ["hash"]}, {"names": ["wio_vm_parity_hash", "wio_test_std_hash_random_time_wave_run"]}],
+      "consumers": ["native-cache", "runtime"]
+    },
+    "cpp": {
+      "paths": ["compiler/src/wio_compiler/codegen/**", "compiler/include/wio/codegen/**"],
+      "selectors": [{"any": ["native", "scope:compiler", "scope:interop", "scope:std"]}],
+      "consumers": []
+    },
+    "bytecode": {
+      "paths": ["bytecode/**", "compiler/src/wio_compiler/bytecode/**", "compiler/include/wio/bytecode/**"],
+      "selectors": [{"any": ["bytecode", "scope:compiler"]}],
+      "consumers": ["vm"]
+    },
+    "vm": {
+      "paths": ["vm/src/**", "vm/include/**"],
+      "selectors": [{"any": ["vm", "scope:vm"]}],
+      "consumers": []
+    },
+    "runtime": {
+      "paths": ["runtime/src/**", "runtime/include/**", "runtime/third_party/**"],
+      "selectors": [{"any": ["runtime", "scope:runtime", "native", "scope:std"]}],
+      "consumers": ["vm", "sdk"]
+    },
+    "std": {
+      "paths": ["std/**"],
+      "selectors": [{"any": ["scope:std", "std"]}],
+      "consumers": ["cpp", "vm", "reference"]
+    },
+    "sdk": {
+      "paths": ["sdk/**"],
+      "selectors": [{"any": ["sdk", "scope:sdk", "scope:interop"]}],
+      "consumers": ["vm"]
+    },
+    "driver": {
+      "paths": ["app/**"],
+      "selectors": [{"allTests": true}],
+      "consumers": []
+    },
+    "cli": {
+      "paths": ["cli/**", "libs/argonaut/**"],
+      "selectors": [{"any": ["cli", "project", "scope:cli"]}],
+      "consumers": []
+    },
+    "compiler": {
+      "paths": ["compiler/**", "libs/frenum/**", "libs/dtlog/**"],
+      "selectors": [{"any": ["scope:compiler", "scope:language"]}],
+      "consumers": ["typed", "cli"]
+    },
+    "benchmark": {
+      "paths": ["tools/wio-bench/**", "libs/coco/**", "tests/performance/**", "tests/coco/**"],
+      "selectors": [{"any": ["benchmark", "performance", "optimization", "scope:benchmark"]}],
+      "consumers": []
+    },
+    "build": {
+      "paths": ["CMakeLists.txt", "**/CMakeLists.txt", "cmake/**", "scripts/**", "tools/package/**", "tools/*.ps1", "installer/**", ".github/**", "CMakePresets.json", "CMakeUserPresets.json"],
+      "selectors": [{"allTests": true}],
+      "consumers": []
+    },
+    "test-infrastructure": {
+      "paths": ["tests/cmake/**"],
+      "selectors": [{"allTests": true}],
+      "consumers": []
+    }
+  }
+}
