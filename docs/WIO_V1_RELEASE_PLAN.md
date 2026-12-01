@@ -838,6 +838,15 @@ on Windows, Linux and Intel macOS. This is scoped qualification, not a full
 suite or a performance pass. The broad runtime/codegen path mappings remain
 conservative; they are not narrowed just to make this patch's selector green.
 
+The 0.20.13 follow-up closes KI-022. Its implementation boundary is VM default
+function-value construction, not weakening place initialization/mutability or
+changing std resource ownership semantics. `owned-resources.yml` qualifies
+source-level Owned scope/global behavior on native and VM, raw-codec default
+callable/global-state behavior and negative place-write guards, existing
+callable/object/exceptional cleanup consumers and paired reference/version
+checks on Windows, Linux and Intel macOS. This remains scoped qualification;
+unrelated suites and performance measurements are not claimed as fresh passes.
+
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
 the consumer graph expands shared frontend/IR/runtime changes to downstream

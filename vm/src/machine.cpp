@@ -445,6 +445,11 @@ namespace wio::vm
                 return Value::text({});
             if (kind == TypeOpaque)
                 return Value::opaque(typeId, 0, nullptr);
+            if (kind == TypeFunction)
+                // A default callable is an initialized, unbound value (like an
+                // empty native std::function), not an uninitialized VM register.
+                // Keep Store/Replace's initialization and mutability guards intact.
+                return Value::callable(bytecode::InvalidIndex, {});
             if (kind == TypeNullable || kind == TypeAny)
                 return Value::null();
             if (kind == TypeArray)

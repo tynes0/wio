@@ -62,17 +62,26 @@ analysis rejects before either backend. The source declaration remains indexed
 with a development marker. Closure requires a concrete-pack regression on both
 backends, not removal of the reference warning alone.
 
-### KI-022 — resource Owned example fails in VM (open)
+### KI-022 — resource Owned example fails in VM (fixed in 0.20.13)
 
 The new `docs/reference/examples/resource.wio` constructs `MakeOwned<i32>`,
 calls `Dispose` twice and verifies one close. Native exits 0. The current VM
 fails with **WVM1042: Store requires an initialized mutable place**. This also
 reproduces in an isolated resource-only runtime test, not just the all-std batch.
-Observed on Windows with unchanged 0.20.8 implementation; exact failing store
-and root cause are not yet established. Do not claim all Owned operations are
-broken or silently weaken lifecycle checks. There is no qualified VM workaround.
-The example and relevant API records carry `*`; native behavior remains usable.
-Closure requires source-level native/VM resource and global-state regressions.
+Originally observed on Windows with unchanged 0.20.8 implementation, and
+reproduced on 0.20.12 before this fix. The failing operation is replacement of
+the constructor's `closer` field: the VM treated a default function value as an
+uninitialized VM slot. Default function values now use an initialized, unbound
+callable; Store/Replace/PlaceInit initialization and mutability checks remain
+unchanged. This does not make an unbound callable invocable or nullable.
+
+The original example now exits 0. Source-level native/VM parity regressions
+cover explicit/idempotent Dispose, last-alias destruction, Borrow, Release,
+early-return cleanup, captured closers, primitive/string/component payloads,
+and a global Owned initializer with mutable global callback counters. A
+raw-codec VM test covers default callables, persistent global replacement,
+explicit unbound invocation failure and preservation of invalid-store guards.
+The stale KI-022 API development markers are removed; other KI markers remain.
 
 ### KI-023 — array Get Option result fails in VM (open)
 

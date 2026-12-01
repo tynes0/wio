@@ -271,10 +271,6 @@ def build(output):
                         overview=dict(en=guide[0], tr=guide[1]), notes=dict(en=guide[2], tr=guide[3]),
                         nativeHeaders=sorted(set(re.findall(r'(?:cpp::header|CppHeader)\("([^"]+)"\)', source))),
                         entries=[], examples=[])
-        if module == 'resource':
-            document['development'] = dict(
-                en='* This example passes native execution but currently fails on VM with WVM1042. The source API is documented, not claimed backend-parity complete (KI-022).',
-                tr='* Bu örnek native çalışır; mevcut VM\'de WVM1042 verir. Kaynak API belgelenir, backend eşitliği tamamlanmış sayılmaz (KI-022).')
         if module == 'tuple':
             document['development'] = dict(
                 en='* Direct Tuple construction/access works natively, but this example currently fails in VM with WVM1036 IntrinsicCall (KI-024). The separate Make generic mismatch is KI-021.',
@@ -306,10 +302,6 @@ def build(output):
                 entry['development'] = dict(
                     en='* Current Make<i32, string> specialization fails semantic analysis with a Tuple<Args...> return mismatch. Construct Tuple<i32, string>(...) directly instead; this declaration is not claimed usable for every concrete pack.',
                     tr='* Mevcut Make<i32, string> özelleştirmesi Tuple<Args...> dönüş uyuşmazlığıyla anlamsal analizde başarısız olur. Doğrudan Tuple<i32, string>(...) oluşturun; bu bildirimin her somut pack ile çalıştığı iddia edilmez.')
-            if module == 'resource' and ('Owned' in entry['qualified'] or entry['name'] == 'liveResourceCount'):
-                entry['development'] = dict(
-                    en='* The documented MakeOwned/Dispose example succeeds natively but fails in the current VM with WVM1042 (initialized mutable place). VM resource lifecycle parity is not qualified; see KI-022.',
-                    tr='* Belgelenen MakeOwned/Dispose örneği native çalışır, mevcut VM\'de WVM1042 (başlatılmış mutable place) ile başarısız olur. VM resource yaşam döngüsü eşitliği doğrulanmış değildir; KI-022 kaydına bakın.')
             if module == 'attribute' and entry['name'] == 'Worker' and kind == 'attribute':
                 entry['development'] = dict(en='* Reserved application worker scheduling; currently rejected.',
                                             tr='* Ayrılmış application worker zamanlaması; şu an reddedilir.')
