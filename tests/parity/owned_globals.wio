@@ -1,0 +1,24 @@
+use std::resource as resource;
+use std::console as console;
+
+mut calls: i32 = 0;
+mut released: i32 = 0;
+
+fn Close(value: i32)
+{
+    calls += 1;
+    released += value;
+}
+
+let globalOwner = resource::MakeOwned<i32>(42, Close);
+
+fn Entry() -> i32
+{
+    if (resource::LiveResourceCount() != 1usize or calls != 0) return 1;
+    let alias = globalOwner;
+    if (alias.Value() != 42 or not globalOwner.Dispose()) return 2;
+    if (alias.Dispose() or not alias.IsDisposed()) return 3;
+    if (calls != 1 or released != 42 or resource::LiveResourceCount() != 0usize) return 4;
+    console::PrintLine!("owned global parity: passed");
+    return 0;
+}

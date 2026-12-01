@@ -1,6 +1,6 @@
 {
   "name": "sort",
-  "baseline": "0.20.12",
+  "baseline": "0.20.13",
   "sourcePath": "std/sort.wio",
   "sourceSha256": "7a3d09b3ce2d363bcb38c9ef3322ce01e2b33e1cd73c07027338156b0ba3a31f",
   "overview": {

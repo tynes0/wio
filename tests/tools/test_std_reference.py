@@ -44,10 +44,13 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(index['declarations'], count)
 
     def test_known_unqualified_apis_are_not_advertised_without_markers(self):
-        for name in ('resource', 'tuple'):
+        for name in ('tuple',):
             data = json.loads((ROOT / f'docs/reference/std/{name}.json').read_text(encoding='utf-8'))
             self.assertTrue(data['development']['en'].startswith('*'))
             self.assertTrue(data['development']['tr'].startswith('*'))
+        resource = json.loads((ROOT / 'docs/reference/std/resource.json').read_text(encoding='utf-8'))
+        self.assertNotIn('KI-022', json.dumps(resource))
+        self.assertNotIn('development', resource)
         data = json.loads((ROOT / 'docs/reference/std/attribute.json').read_text(encoding='utf-8'))
         self.assertTrue(next(item for item in data['entries'] if item['kind'] == 'attribute' and item['name'] == 'Worker')['development'])
 

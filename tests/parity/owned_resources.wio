@@ -1,0 +1,110 @@
+use std::resource as resource;
+use std::console as console;
+
+mut closes: i32 = 0;
+mut total: i32 = 0;
+
+fn Require(value: bool, message: string)
+{
+    if (not value) std::Panic(message);
+}
+
+fn Close(value: i32)
+{
+    closes += 1;
+    total += value;
+}
+
+fn ScopeCleanup()
+{
+    let owner = resource::MakeOwned<i32>(7, Close);
+    let alias = owner;
+    Require(owner.Value() == 7 and alias.Value() == 7, "shared owner payload");
+    Require(resource::LiveResourceCount() == 1usize, "aliases do not acquire release authority");
+}
+
+fn ExplicitDispose()
+{
+    let owner = resource::MakeOwned<i32>(42, Close);
+    let alias = owner;
+    let borrowed = owner.Borrow();
+    Require(borrowed.Value() == 42, "borrowed payload");
+    Require(not owner.IsDisposed(), "owner starts live");
+    Require(owner.Dispose(), "first dispose succeeds");
+    Require(alias.IsDisposed(), "alias observes disposal");
+    Require(not alias.Dispose(), "second dispose is idempotent");
+    Require(closes == 2 and total == 49, "dispose closes once");
+    Require(resource::LiveResourceCount() == 0usize, "dispose decrements live count once");
+}
+
+fn Transfer()
+{
+    let owner = resource::MakeOwned<i32>(13, Close);
+    let transferred = owner.Release();
+    Require(transferred == 13 and owner.IsDisposed(), "release transfers payload");
+    Require(not owner.Dispose(), "released owner cannot close transferred payload");
+    Require(closes == 2, "release does not invoke closer");
+    Require(resource::LiveResourceCount() == 0usize, "release decrements live count");
+    Close(transferred);
+}
+
+fn CloseString(value: string)
+{
+    Require(value == "resource", "string payload survives constructor");
+    closes += 1;
+}
+
+component Payload
+{
+    public id: i32;
+    public label: string;
+}
+
+fn ClosePayload(value: Payload)
+{
+    Require(value.id == 21 and value.label == "component", "component payload survives cleanup");
+    closes += 1;
+}
+
+fn GenericPayloads()
+{
+    let text = resource::MakeOwned<string>("resource", CloseString);
+    let data = resource::MakeOwned<Payload>(Payload(21, "component"), ClosePayload);
+    Require(resource::LiveResourceCount() == 2usize, "different generic owners counted");
+    Require(text.Value() == "resource" and data.Value().id == 21, "generic value retrieval");
+}
+
+fn CapturedCloser()
+{
+    let amount: i32 = 5;
+    let close = (value: i32) => Close(value + amount);
+    let owner = resource::MakeOwned<i32>(3, close);
+    Require(owner.Dispose(), "captured closer disposal");
+}
+
+fn EarlyReturn() -> i32
+{
+    let owner = resource::MakeOwned<i32>(1, Close);
+    return owner.Value();
+}
+
+fn Entry() -> i32
+{
+    Require(resource::LiveResourceCount() == 0usize, "initial global count");
+    ScopeCleanup();
+    Require(closes == 1 and total == 7, "last alias destruction closes once");
+    Require(resource::LiveResourceCount() == 0usize, "scope cleanup updates global count");
+    ExplicitDispose();
+    Require(closes == 2, "disposed destructor does not close again");
+    Transfer();
+    Require(closes == 3 and total == 62, "transfer authority remains explicit");
+    GenericPayloads();
+    Require(closes == 5, "generic destructors each close once");
+    CapturedCloser();
+    Require(closes == 6 and total == 70, "captured closer called once");
+    Require(EarlyReturn() == 1, "early return payload");
+    Require(closes == 7 and total == 71, "early return cleanup");
+    Require(resource::LiveResourceCount() == 0usize, "all owners closed");
+    console::PrintLine!("owned resource parity: passed");
+    return 0;
+}

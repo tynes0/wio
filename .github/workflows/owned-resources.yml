@@ -1,0 +1,59 @@
+name: owned resources patch validation
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  owned-resources:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '"C:/msys64/ucrt64/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append'
+      - name: Configure Release owned resource gates
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build affected callable and lifecycle consumers
+        run: >
+          cmake --build build --parallel 2 --target wio_app wio_vm_runner
+          wio_vm_callable_defaults_test wio_vm_callable_execution_test
+          wio_vm_global_initialization_test wio_vm_scalar_execution_test
+          wio_vm_object_lifecycle_execution_test wio_vm_exceptional_cleanup_test
+          wio_vm_value_model_execution_test wio_typed_wir_callable_model_test
+          wio_typed_wir_ownership_cleanup_test wio_sdk_version_contract_test
+      - name: Qualify Owned, global state and callable safety
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit owned-resources.xml
+          -R "^(wio_vm_(callable_defaults|callable_execution|global_initialization|scalar_execution|object_lifecycle_execution|exceptional_cleanup|value_model_execution|parity_owned_resources|parity_owned_globals)|wio_typed_wir_(callable_model|ownership_cleanup)|wio_sdk_version_contract|wio_test_(std_resource_owned_run|native_resource_owned_run)|wio_reference_(inventory|links))$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owned-resources-${{ matrix.os }}
+          path: |
+            build/owned-resources.xml
+            build/Testing/Temporary/

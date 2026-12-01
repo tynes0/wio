@@ -13,7 +13,17 @@ parser.add_argument("--runner", type=Path, required=True)
 parser.add_argument("--root", type=Path, required=True)
 parser.add_argument("--scratch", type=Path, required=True)
 parser.add_argument(
-    "--fixture", choices=("component_values", "application_delta", "movement", "hash", "numeric_fit"), required=True
+    "--fixture",
+    choices=(
+        "component_values",
+        "application_delta",
+        "movement",
+        "hash",
+        "numeric_fit",
+        "owned_resources",
+        "owned_globals",
+    ),
+    required=True,
 )
 options = parser.parse_args()
 root = options.root.resolve()
