@@ -39,12 +39,10 @@ fn Entry() -> i32 {
 }
 ```
 
-The program exits 0 on the current native backend. VM restriction `*` (KI-026):
-the same test returns 1 because integer fit currently wraps instead of matching
-native saturation. The reduced check observes 500 fit i8 as -12 and -5 fit u32
-as 4294967291 in VM, versus 127 and 0 natively. See the
-[issue register](../WIO_KNOWN_ISSUES.md); this is a defect, not a second language
-contract. The suffix-free 12 is checked in an i8 context. Assigning
+The program exits 0 on both native and VM backends: 500 fit i8 is 127,
+-5 fit u32 is 0, and 3.75 fit i32 is 3. Finite numeric `fit` uses the same
+saturating runtime helper on both backends. The suffix-free 12 is checked in
+an i8 context. Assigning
 the general `large` binding directly to i8 is not the same operation. `fit`
 explicitly clamps 500 to 127 rather than wrapping it to a low byte. A finite
 fraction converted to an integer loses its fractional part toward zero.

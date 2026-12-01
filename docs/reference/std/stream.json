@@ -1,6 +1,6 @@
 {
   "name": "stream",
-  "baseline": "0.20.11",
+  "baseline": "0.20.12",
   "sourcePath": "std/stream.wio",
   "sourceSha256": "919e55d08dbf45b7c3094580441fa806decdbf66d6549824e6d57cd32ac42144",
   "overview": {

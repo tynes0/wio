@@ -110,7 +110,7 @@ The handbook keeps the callable invocation on the right side of its own null
 check instead. Closure requires direct and compound nullable-callable flow
 regressions, including reassignment and both backend executions.
 
-### KI-026 — integer fit wraps in VM instead of native saturation (open)
+### KI-026 — integer fit wraps in VM instead of native saturation (fixed in 0.20.12)
 
 The new numbers chapter exits 0 natively and 1 in VM on Windows 0.20.8.
 `docs/reference/known-issues/numeric-fit.wio` prints an isolated diagnostic:
@@ -118,9 +118,18 @@ native produces **saturated=127; nonnegative=0; whole=3**; VM produces
 **saturated=-12; nonnegative=4294967291; whole=3**. Inputs are i64 500 fitted
 to i8, i32 -5 fitted to u32, and f64 3.75 fitted to i32. Both diagnostic runners
 exit 0 deliberately to expose all three values; that exit status is not a
-parity assertion. No root cause or other numeric conversion matrix is claimed.
-Closure needs boundary/signedness fit regressions on both backends, not changing
-the documented saturation contract to bless wrapping.
+parity assertion.
+
+The VM ignored the encoded NumericFit conversion kind and performed bit
+truncation instead. Numeric fit now uses the same `wio::FitNumeric` helper as
+generated native C++. The helper also protects floating-to-i64/u64 boundary
+casts on toolchains where long double has double precision, and treats Wio
+char as an unsigned byte independent of C++ char signedness. NumericWiden
+remains a separate path. The reduced diagnostic now prints **127; 0; 3** on
+both backends. `wio_vm_numeric_fit` covers 653 finite conversion cases through
+the real bytecode codec; `wio_vm_parity_numeric_fit` compiles and executes the
+same Wio boundary/signedness program on both backends. The future separate
+cast operator and full non-finite contract remain outside this fix.
 
 ### KI-027 — recoverable cancellation recipe fails in VM (open)
 

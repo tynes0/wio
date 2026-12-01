@@ -21,6 +21,7 @@
 #include "string_intrinsics.h"
 #include "text_intrinsics.h"
 #include "value_format_internal.h"
+#include "numeric_conversion_internal.h"
 
 #include <algorithm>
 #include <atomic>
@@ -134,6 +135,7 @@ namespace wio::vm
         constexpr std::uint8_t AsyncSwitchExecutor = 2;
 
         constexpr std::uint8_t UnaryNegate = 0;
+        constexpr std::uint8_t ConversionNumericFit = 1;
         constexpr std::uint8_t UnaryLogicalNot = 1;
         constexpr std::uint8_t UnaryBitwiseNot = 2;
 
@@ -5590,7 +5592,52 @@ namespace wio::vm
                     return fail("WVM1025", "Conversion reads an unavailable value");
                 const std::uint8_t target = module.types[instruction.resultType].kind;
                 Value converted;
-                if (isSignedType(target))
+                if (instruction.conversionKind == ConversionNumericFit)
+                {
+                    bool valid = false;
+                    switch (target)
+                    {
+                    case TypeI8:
+                        valid = detail::numericFit<std::int8_t>(*operand, converted);
+                        break;
+                    case TypeI16:
+                        valid = detail::numericFit<std::int16_t>(*operand, converted);
+                        break;
+                    case TypeI32:
+                        valid = detail::numericFit<std::int32_t>(*operand, converted);
+                        break;
+                    case TypeI64:
+                    case TypeISize:
+                        valid = detail::numericFit<std::int64_t>(*operand, converted);
+                        break;
+                    case TypeU8:
+                    case TypeByte:
+                    case TypeChar:
+                        valid = detail::numericFit<std::uint8_t>(*operand, converted);
+                        break;
+                    case TypeU16:
+                        valid = detail::numericFit<std::uint16_t>(*operand, converted);
+                        break;
+                    case TypeU32:
+                        valid = detail::numericFit<std::uint32_t>(*operand, converted);
+                        break;
+                    case TypeU64:
+                    case TypeUSize:
+                        valid = detail::numericFit<std::uint64_t>(*operand, converted);
+                        break;
+                    case TypeF32:
+                        valid = detail::numericFit<float>(*operand, converted);
+                        break;
+                    case TypeF64:
+                        valid = detail::numericFit<double>(*operand, converted);
+                        break;
+                    default:
+                        return fail("WVM1027", "Conversion target is not a numeric bytecode type");
+                    }
+                    if (!valid)
+                        return fail("WVM1026", "Numeric conversion is out of range or invalid");
+                }
+                else if (isSignedType(target))
                 {
                     std::uint64_t bits = 0;
                     if (operand->kind() == Value::Kind::SignedInteger)
