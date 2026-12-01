@@ -1,4 +1,4 @@
-// KI-023: native exits 0; current VM fails with WVM1161.
+// KI-023: fixed in 0.20.14; both backends must exit 0.
 use std::option;
 
 fn Entry() -> i32 {

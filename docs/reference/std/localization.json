@@ -1,6 +1,6 @@
 {
   "name": "localization",
-  "baseline": "0.20.13",
+  "baseline": "0.20.14",
   "sourcePath": "std/localization.wio",
   "sourceSha256": "12a825c5940fcb68a9f635a80888be36dff80ff8804674942f0d6dddaa51476a",
   "overview": {

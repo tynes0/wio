@@ -383,7 +383,7 @@ evidence are audited. Preserve these identities when splitting delivery.
    focused cache gates alone do not close this integrated acceptance item.
 
 **KI defect track — owner decision, 2026-11-30:** open actual implementation
-defects in the [KI register](WIO_KNOWN_ISSUES.md), including KI-021 through KI-030,
+defects in the [KI register](WIO_KNOWN_ISSUES.md), including KI-021 through KI-031,
 belong to **0.20.x**, not a later std/frontend polish deferral. Audit older
 KI-005/KI-006/KI-011/KI-016/KI-017 states and reproducers as applicable; retain
 already-fixed entries as history rather than reopening them by identifier.
@@ -846,6 +846,16 @@ callable/global-state behavior and negative place-write guards, existing
 callable/object/exceptional cleanup consumers and paired reference/version
 checks on Windows, Linux and Intel macOS. This remains scoped qualification;
 unrelated suites and performance measurements are not claimed as fresh passes.
+
+The 0.20.14 patch closes KI-023's array Get raw-result/bounds defect using the
+canonical Option result layout, without changing At, raw ArrayGet or the
+planned Result-first API transition. Its scoped `array-get.yml` gates cover
+Some/None, values versus object handles, bounds safety, recursive payload
+lifetime, existing container/value/callable consumers and reference/version
+contracts. Qualification also discovered KI-031 in an independent Some-based
+object-return chain. Its failing source and destructor assertion are retained;
+it stays open under 0.20.x and is not claimed fixed or hidden by the passing
+Get regression that binds object payloads explicitly.
 
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;

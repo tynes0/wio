@@ -1,6 +1,6 @@
 {
   "name": "heap",
-  "baseline": "0.20.13",
+  "baseline": "0.20.14",
   "sourcePath": "std/heap.wio",
   "sourceSha256": "8a0346f3b39b3238e4f8bfa65583658164ef51b911c4f3ae71712062ea7c7c4b",
   "overview": {

@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      array_get_only:
+        description: "Run reviewed 0.20.14 array Get/Option patch gates"
+        type: boolean
+        default: false
       owned_resources_only:
         description: "Run the reviewed 0.20.13 Owned/callable patch gates"
         type: boolean
@@ -33,6 +37,9 @@ permissions:
   contents: read
 
 jobs:
+  array-get:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.array_get_only }}
+    uses: ./.github/workflows/array-get.yml
   owned-resources:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.owned_resources_only }}
     uses: ./.github/workflows/owned-resources.yml

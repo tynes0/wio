@@ -1,0 +1,112 @@
+use std::option;
+use std::console as console;
+
+mut componentDrops: i32 = 0;
+mut objectDrops: i32 = 0;
+
+component DropProbe
+{
+    OnDestruct()
+    {
+        componentDrops += 1;
+    }
+}
+
+fn Require(value: bool, message: string)
+{
+    if (not value) std::Panic(message);
+}
+
+component Payload
+{
+    public id: i32;
+    public label: string;
+}
+
+object Box
+{
+    public value: i32;
+
+    OnConstruct(value: i32)
+    {
+        self.value = value;
+    }
+
+    OnDestruct()
+    {
+        objectDrops += 1;
+    }
+}
+
+fn MissingPayload()
+{
+    let empty: DropProbe[] = [];
+    let missing = empty.Get(0usize);
+    Require(missing.IsNone(), "missing component payload");
+}
+
+fn RetainPayload() -> std::Option<Box>
+{
+    let values: Box[] = [Box(19)];
+    return values.Get(0usize);
+}
+
+fn ReleasePayload()
+{
+    let snapshot = RetainPayload();
+    let payload = snapshot.Value();
+    Require(payload.value == 19 and objectDrops == 0, "option retains payload after array cleanup");
+}
+
+fn Twice(value: i32) -> i32
+{
+    return value * 2;
+}
+
+fn Entry() -> i32
+{
+    MissingPayload();
+    ReleasePayload();
+    console::PrintLine!($"object drops=${objectDrops}");
+    Require(objectDrops == 1, "option releases retained object exactly once");
+    let values: i32[] = [1, 2, 3];
+    let first = values.Get(0usize);
+    let last = values.Get(2usize);
+    let missing = values.Get(3usize);
+    Require(first.IsSome() and not first.IsNone() and first.Value() == 1, "first Some");
+    Require(last.Unwrap() == 3 and last.ValueOr(99) == 3, "last Some");
+    Require(missing.IsNone() and not missing.IsSome() and missing.ValueOr(99) == 99, "missing None");
+    Require(values.Get(18446744073709551615usize).IsNone(), "huge index None");
+    let empty: i32[] = [];
+    Require(empty.Get(0usize).IsNone(), "empty array None");
+    Require(values.At(0usize) == 1 and values.GetOr(9usize, 7) == 7, "strict/fallback APIs unchanged");
+    let words: string[] = ["Wio", "array"];
+    Require(words.Get(0usize).Value() == "Wio", "string Some");
+    Require(words.Get(2usize).ValueOr("fallback") == "fallback", "string None");
+    mut data: Payload[] = [Payload(7, "component")];
+    let snapshot = data.Get(0usize);
+    data[0usize].id = 9;
+    Require(snapshot.Value().id == 7 and snapshot.Value().label == "component", "component value snapshot");
+    Require(data.Get(1usize).IsNone(), "component None");
+    let box = Box(11);
+    let objects: Box[] = [box];
+    let handle = objects.Get(0usize);
+    box.value = 13;
+    Require(handle.Value().value == 13, "object identity retained");
+    Require(objects.Get(1usize).IsNone(), "object None");
+    let nullable: Box?[] = [null];
+    let presentNull = nullable.Get(0usize);
+    Require(presentNull.IsSome() and presentNull.Value() == null, "Some(null) is distinct from None");
+    let fixed: [i32; 2] = [4, 5];
+    Require(fixed.Get(1usize).Value() == 5 and fixed.Get(2usize).IsNone(), "fixed array bounds");
+    mut nested: i32[][] = [[1, 2]];
+    let nestedSnapshot = nested.Get(0usize);
+    nested[0usize][0usize] = 9;
+    Require(nestedSnapshot.Value()[0usize] == 1, "nested array value snapshot");
+    let callbacks: (fn(i32) -> i32)[] = [Twice];
+    let transform = callbacks.Get(0usize).Value();
+    Require(transform(3) == 6 and callbacks.Get(1usize).IsNone(), "callable payloads");
+    console::PrintLine!($"component drops=${componentDrops}");
+    console::PrintLine!("array Get parity: passed");
+    return 0;
+}
