@@ -1250,7 +1250,7 @@ namespace wio::codegen
                        "#include <any.h>\n#include <entry_args.h>\n#include <intrinsics.h>\n#include <ref.h>\n#include "
                        "<std_async.h>\n#include <text.h>\n#include <wir_iterator.h>\n#include <wir_async.h>\n"
                        "#include <wir_inline_place.h>\n#include <integer_format.h>\n#include <value_format.h>\n"
-                       "#include <formatted_size.h>\n#include <rendered_integer.h>\n";
+                       "#include <formatted_size.h>\n#include <rendered_integer.h>\n#include <fit.h>\n";
                 output_ << "#include <wir_abi.h>\n#include <wir_task_abi.h>\n#include <wir_native.h>\n#include "
                            "<module_api.h>\n#include "
                            "<wio_values.h>\n#include "
@@ -1273,38 +1273,7 @@ namespace wio::wir_backend {
 struct SkipConstructor {};
 struct SkipHostedConstructor {};
 template<class To, class From> To numeric_fit(const From value) {
-    if constexpr (std::is_same_v<To, bool>) {
-        return value != From{};
-    } else if constexpr (std::is_same_v<From, bool>) {
-        return static_cast<To>(value);
-    } else if constexpr (std::is_integral_v<To> && std::is_integral_v<From>) {
-        if constexpr (std::is_signed_v<To> == std::is_signed_v<From>) {
-            if constexpr (sizeof(To) >= sizeof(From)) return static_cast<To>(value);
-            if (value < static_cast<From>(std::numeric_limits<To>::lowest()))
-                return std::numeric_limits<To>::lowest();
-            if (value > static_cast<From>(std::numeric_limits<To>::max()))
-                return std::numeric_limits<To>::max();
-        } else if constexpr (std::is_signed_v<From>) {
-            if (value < 0) return std::numeric_limits<To>::lowest();
-            using UnsignedFrom = std::make_unsigned_t<From>;
-            if constexpr (sizeof(To) < sizeof(UnsignedFrom)) {
-                if (static_cast<UnsignedFrom>(value) > std::numeric_limits<To>::max())
-                    return std::numeric_limits<To>::max();
-            }
-        } else {
-            using UnsignedTo = std::make_unsigned_t<To>;
-            if (value > static_cast<UnsignedTo>(std::numeric_limits<To>::max()))
-                return std::numeric_limits<To>::max();
-        }
-        return static_cast<To>(value);
-    } else {
-        const long double widened = static_cast<long double>(value);
-        if (widened < static_cast<long double>(std::numeric_limits<To>::lowest()))
-            return std::numeric_limits<To>::lowest();
-        if (widened > static_cast<long double>(std::numeric_limits<To>::max()))
-            return std::numeric_limits<To>::max();
-        return static_cast<To>(value);
-    }
+    return wio::FitNumeric<To>(value);
 }
 template<class T> class ScalarPlace
 {

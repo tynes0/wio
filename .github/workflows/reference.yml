@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      numeric_fit_only:
+        description: "Run the reviewed 0.20.12 numeric fit patch gates"
+        type: boolean
+        default: false
       impact_selection_only:
         description: "Run impact-selected patch gates as well as lightweight reference validation"
         type: boolean
@@ -25,6 +29,9 @@ permissions:
   contents: read
 
 jobs:
+  numeric-fit:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.numeric_fit_only }}
+    uses: ./.github/workflows/numeric-fit.yml
   impact-selection:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.impact_selection_only }}
     uses: ./.github/workflows/impact-validation.yml

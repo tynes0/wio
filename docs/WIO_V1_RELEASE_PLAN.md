@@ -827,6 +827,17 @@ in section 3; validation policy does not change its scope or completion state.
 
 #### Maintainer selector delivered in 0.20.11
 
+The 0.20.12 follow-up closes KI-026 (finite numeric fit parity). Its reviewed
+patch boundary is the Convert/NumericFit execution branch and the shared
+numeric fit helper used by native code generation. NumericWiden, the bytecode
+format/ABI, ownership and native dispatch are unchanged. The focused
+`numeric-fit.yml` workflow runs the raw-codec boundary matrix, a real Wio
+native/VM parity program, existing fit/char/generic/implicit-narrowing gates,
+the C++ backend/scalar consumers, version contract and paired reference checks
+on Windows, Linux and Intel macOS. This is scoped qualification, not a full
+suite or a performance pass. The broad runtime/codegen path mappings remain
+conservative; they are not narrowed just to make this patch's selector green.
+
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
 the consumer graph expands shared frontend/IR/runtime changes to downstream

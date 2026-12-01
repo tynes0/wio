@@ -1,0 +1,89 @@
+use std::console as console;
+
+fn Require(value: bool, message: string)
+{
+    if (not value) std::Panic(message);
+}
+
+fn Signed(value: i64)
+{
+    Require((value fit i8) == (value < -128 ? -128 : value > 127 ? 127 : value), "i8 fit");
+    Require((value fit i16) == (value < -32768 ? -32768 : value > 32767 ? 32767 : value), "i16 fit");
+    Require((value fit i32) == (value < -2147483648i64 ? -2147483648i64
+        : value > 2147483647i64 ? 2147483647i64 : value), "i32 fit");
+    Require((value fit i64) == value, "i64 identity");
+    Require((value fit u8) == (value < 0 ? 0 : value > 255 ? 255 : value), "signed to u8");
+    Require((value fit u16) == (value < 0 ? 0 : value > 65535 ? 65535 : value), "signed to u16");
+    Require((value fit u32) == (value < 0 ? 0
+        : value > 4294967295i64 ? 4294967295i64 : value), "signed to u32");
+    Require(value >= 0 or (value fit u64) == 0u64, "negative to u64");
+    Require((value fit byte) == (value fit u8), "byte fit");
+    Require(((value fit char) fit u8) == (value fit u8), "char fit");
+}
+
+fn Unsigned(value: u64)
+{
+    Require((value fit i8) == (value > 127u64 ? 127u64 : value), "unsigned to i8");
+    Require((value fit i16) == (value > 32767u64 ? 32767u64 : value), "unsigned to i16");
+    Require((value fit i32) == (value > 2147483647u64 ? 2147483647u64 : value), "unsigned to i32");
+    Require(((value fit i64) fit u64) == (value > 9223372036854775807u64
+        ? 9223372036854775807u64 : value), "unsigned to i64");
+    Require((value fit u8) == (value > 255u64 ? 255u64 : value), "u8 fit");
+    Require((value fit u16) == (value > 65535u64 ? 65535u64 : value), "u16 fit");
+    Require((value fit u32) == (value > 4294967295u64 ? 4294967295u64 : value), "u32 fit");
+    Require((value fit u64) == value, "u64 identity");
+}
+
+fn Floating(value: f64, signed: i64, unsigned: u64)
+{
+    Require((value fit i64) == signed, "float to i64");
+    Require((value fit u64) == unsigned, "float to u64");
+    Require((value fit i8) == (signed fit i8), "float to i8");
+    Require((value fit i16) == (signed fit i16), "float to i16");
+    Require((value fit i32) == (signed fit i32), "float to i32");
+    Require((value fit u8) == (unsigned fit u8), "float to u8");
+    Require((value fit u16) == (unsigned fit u16), "float to u16");
+    Require((value fit u32) == (unsigned fit u32), "float to u32");
+}
+
+fn Entry() -> i32
+{
+    let signedValues: i64[] = [
+        -9223372036854775808i64, -2147483649i64, -32769, -129, -128, -5, 0, 127, 128,
+        255, 256, 500, 32767, 32768, 65536, 2147483648i64, 4294967296i64, 9223372036854775807i64
+    ];
+    for (let value in signedValues)
+    {
+        Signed(value);
+    }
+
+    let unsignedValues: u64[] = [
+        0, 127, 128, 255, 256, 32767, 32768, 65535, 65536, 2147483647, 2147483648u64,
+        4294967295u64, 4294967296u64, 9223372036854775807u64, 9223372036854775808u64,
+        18446744073709551615u64
+    ];
+    for (let value in unsignedValues)
+    {
+        Unsigned(value);
+    }
+
+    Floating(3.75, 3, 3);
+    Floating(-3.75, -3, 0);
+    Floating(-0.0, 0, 0);
+    Floating(127.99, 127, 127);
+    Floating(128.0, 128, 128);
+    Floating(-129.0, -129, 0);
+    Floating(9223372036854775808.0, 9223372036854775807i64, 9223372036854775808u64);
+    Floating(-9223372036854775808.0, -9223372036854775808i64, 0);
+    Floating(18446744073709551616.0, 9223372036854775807i64, 18446744073709551615u64);
+    Floating(1.0e100, 9223372036854775807i64, 18446744073709551615u64);
+    Floating(-1.0e100, -9223372036854775808i64, 0);
+    let huge: f64 = 1.0e100;
+    Require((huge fit f32) == 3.4028234663852886e38f32, "f32 positive saturation");
+    Require(((-huge) fit f32) == -3.4028234663852886e38f32, "f32 negative saturation");
+    let small: i8 = -128;
+    let widened: i64 = small;
+    Require(widened == -128, "implicit widening unchanged");
+    console::PrintLine!("numeric fit parity: passed");
+    return 0;
+}

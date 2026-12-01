@@ -39,11 +39,10 @@ fn Entry() -> i32 {
 }
 ```
 
-Program mevcut native backend'de 0 ile çıkar. VM kısıtı `*` (KI-026): aynı test,
-tamsayı fit işlemi native sınırlaması yerine sardığı için 1 döndürür. Küçültülmüş
-denetimde 500 fit i8 VM'de -12, -5 fit u32 4294967291 olur; native'de 127 ve 0
-elde edilir. [Hata kaydına](../WIO_KNOWN_ISSUES.md) bakın; bu ikinci dil sözleşmesi
-değil hatadır. Soneksiz 12, i8 bağlamında denetlenir. Genel `large`
+Program native ve VM backend'lerinde 0 ile çıkar: 500 fit i8 sonucu 127,
+-5 fit u32 sonucu 0, 3.75 fit i32 sonucu 3 olur. Sonlu sayısal `fit` işlemi
+iki backend'de de aynı sınırlayıcı runtime yardımcısını kullanır.
+Soneksiz 12, i8 bağlamında denetlenir. Genel `large`
 değişkenini doğrudan i8'e atamak aynı işlem değildir. `fit`, 500'ü alt bayta
 sarmak yerine açıkça 127'ye sınırlar. Sonlu kesirli sayı tamsayıya çevrilirken
 kesir kısmı sıfır yönünde atılır.

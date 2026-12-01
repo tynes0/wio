@@ -6,10 +6,22 @@
 
 namespace wio
 {
-    template <std::integral Dest, std::integral Src>
-    constexpr Dest FitNumeric(Src value)
+    template <std::integral Dest, std::integral Src> constexpr Dest FitNumeric(Src value)
     {
-        if constexpr (std::same_as<Dest, Src>)
+        if constexpr (std::same_as<Dest, char>)
+        {
+            // Wio char carries one unsigned byte, irrespective of C++ char signedness.
+            return static_cast<char>(FitNumeric<unsigned char>(value));
+        }
+        else if constexpr (std::same_as<Src, char>)
+        {
+            return FitNumeric<Dest>(static_cast<unsigned char>(value));
+        }
+        else if constexpr (std::same_as<Dest, bool>)
+        {
+            return value != Src{};
+        }
+        else if constexpr (std::same_as<Src, bool> || std::same_as<Dest, Src>)
         {
             return value;
         }
@@ -47,14 +59,40 @@ namespace wio
         }
     }
 
-    template <std::floating_point Dest, std::integral Src>
-    constexpr Dest FitNumeric(Src value)
+    template <std::floating_point Dest, std::integral Src> constexpr Dest FitNumeric(Src value)
     {
+        if constexpr (std::same_as<Src, char>)
+            return static_cast<Dest>(static_cast<unsigned char>(value));
+        else
+            return static_cast<Dest>(value);
+    }
+
+    template <std::integral Dest, std::floating_point Src> constexpr Dest FitNumeric(Src value)
+    {
+        if constexpr (std::same_as<Dest, char>)
+        {
+            return static_cast<char>(FitNumeric<unsigned char>(value));
+        }
+        else if constexpr (std::same_as<Dest, bool>)
+        {
+            return value != Src{};
+        }
+
+        long double convertedValue = static_cast<long double>(value);
+        long double minValue = static_cast<long double>(std::numeric_limits<Dest>::lowest());
+        long double maxValue = static_cast<long double>(std::numeric_limits<Dest>::max());
+
+        // An integer maximum may round UP when long double has only double
+        // precision (notably MSVC). Equality must clamp before the integer cast:
+        // casting 2^63/2^64 to i64/u64 is undefined, even though max rounded there.
+        if (convertedValue <= minValue)
+            return static_cast<Dest>(std::numeric_limits<Dest>::lowest());
+        if (convertedValue >= maxValue)
+            return static_cast<Dest>(std::numeric_limits<Dest>::max());
         return static_cast<Dest>(value);
     }
 
-    template <std::integral Dest, std::floating_point Src>
-    constexpr Dest FitNumeric(Src value)
+    template <std::floating_point Dest, std::floating_point Src> constexpr Dest FitNumeric(Src value)
     {
         long double convertedValue = static_cast<long double>(value);
         long double minValue = static_cast<long double>(std::numeric_limits<Dest>::lowest());
@@ -66,18 +104,4 @@ namespace wio
             return static_cast<Dest>(std::numeric_limits<Dest>::max());
         return static_cast<Dest>(value);
     }
-
-    template <std::floating_point Dest, std::floating_point Src>
-    constexpr Dest FitNumeric(Src value)
-    {
-        long double convertedValue = static_cast<long double>(value);
-        long double minValue = static_cast<long double>(std::numeric_limits<Dest>::lowest());
-        long double maxValue = static_cast<long double>(std::numeric_limits<Dest>::max());
-
-        if (convertedValue < minValue)
-            return static_cast<Dest>(std::numeric_limits<Dest>::lowest());
-        if (convertedValue > maxValue)
-            return static_cast<Dest>(std::numeric_limits<Dest>::max());
-        return static_cast<Dest>(value);
-    }
-}
+} // namespace wio

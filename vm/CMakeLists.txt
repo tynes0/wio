@@ -15,6 +15,11 @@ add_library(wio_vm STATIC
 add_library(wio-vm ALIAS wio_vm)
 
 if(BUILD_TESTING)
+    add_executable(wio_vm_numeric_fit_test "${CMAKE_SOURCE_DIR}/tests/vm_numeric_fit_test.cpp")
+    target_include_directories(wio_vm_numeric_fit_test PRIVATE "${CMAKE_SOURCE_DIR}/runtime/include")
+    target_link_libraries(wio_vm_numeric_fit_test PRIVATE wio_vm)
+    add_test(NAME wio_vm_numeric_fit COMMAND wio_vm_numeric_fit_test)
+    set_tests_properties(wio_vm_numeric_fit PROPERTIES TIMEOUT 30 LABELS "vm;native;numeric;parity;correctness")
     add_executable(wio_vm_value_format_test "${CMAKE_SOURCE_DIR}/tests/vm_value_format_test.cpp")
     target_include_directories(wio_vm_value_format_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_link_libraries(wio_vm_value_format_test PRIVATE wio_vm)
