@@ -252,6 +252,16 @@ class EvidenceTests(unittest.TestCase):
         self.fingerprints["test"] = {"sha256": "digest", "reusable": False}
         self.assertEqual(self.reuse(), {})
 
+    def test_execution_context_survives_json_round_trip_with_toolchain_inputs(self):
+        with tempfile.TemporaryDirectory(prefix="impact-context-") as directory:
+            build = Path(directory)
+            tool = build / "compiler.bin"
+            tool.write_bytes(b"fixture compiler identity")
+            (build / "CMakeCache.txt").write_text("CMAKE_MAKE_PROGRAM:FILEPATH=" + str(tool) + "\n", encoding="utf-8")
+            context = IMPACT.execution_context(build, "Release")
+            self.assertTrue(context["tools"])
+            self.assertEqual(context, json.loads(json.dumps(context)))
+
 
 @unittest.skipUnless(
     shutil.which("cmake") and shutil.which("ctest") and shutil.which("git"), "CMake/CTest/Git required"

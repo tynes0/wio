@@ -347,7 +347,7 @@ def execution_context(build, config, label=None):
             cache.read_text(encoding="utf-8"),
         ):
             path = Path(value) if Path(value).is_file() else Path(shutil.which(value) or "__unresolved__")
-            tools.append((key, str(path), file_hash(path) if path.is_file() else "unresolved"))
+            tools.append([key, str(path), file_hash(path) if path.is_file() else "unresolved"])
     return {
         "platform": label or platform.system().lower() + "-" + platform.machine().lower(),
         "host": platform.system().lower() + "-" + platform.machine().lower(),
