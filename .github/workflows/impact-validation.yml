@@ -1,0 +1,65 @@
+name: impact selection validation
+
+on:
+  workflow_call:
+    inputs:
+      base:
+        description: "Base revision for the explained patch selection"
+        default: "v0.20.10"
+        type: string
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Base revision for the explained patch selection"
+        default: "v0.20.10"
+        type: string
+  pull_request:
+    paths:
+      - 'tools/testing/**'
+      - 'tests/tools/test_impact_selection.py'
+      - 'tests/cmake/ImpactTests.cmake'
+      - '.github/workflows/impact-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  selector:
+    env:
+      IMPACT_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Configure registered test inventory
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build only the affected SDK version contract
+        run: cmake --build build --target wio_sdk_version_contract_test --config Release
+      - name: Explain this patch from labels and transitive area mappings
+        run: >
+          python tools/testing/impact.py plan --base-env IMPACT_BASE
+          --build build --config Release --platform "${{ matrix.os }}"
+          --output build/impact/plan.json
+      - name: Execute the exact selected gates and save evidence
+        run: >
+          python tools/testing/impact.py run --plan build/impact/plan.json
+          --output build/impact/evidence.json
+      - name: Preserve plan and evidence without committing generated records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: impact-${{ matrix.os }}
+          path: |
+            build/impact/
+            build/Testing/Temporary/

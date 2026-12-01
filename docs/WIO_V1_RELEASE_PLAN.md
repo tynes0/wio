@@ -373,6 +373,9 @@ evidence are audited. Preserve these identities when splitting delivery.
    reused commit/platform/test evidence. Reuse is not a fresh pass. Preserve
    section 4.1's focused/broader-patch/minor policy; do not drop required coverage
    merely to satisfy a numeric budget or an obsolete regex.
+   The 0.20.11 maintainer tool implements this selection/evidence boundary;
+   see the usage and conservative reuse rules in section 4.1 below. This does
+   not make historical full-suite runs fresh or close unrelated release gates.
 9. **20X-09 — Installed-toolchain acceptance and closure.** Exercise
    check/build/run/test/package from installed toolchains, native and VM, with
    console, library and native GUI projects. Close remaining 0.20.x defects and
@@ -821,6 +824,80 @@ by [the optimization plan](WIO_BACKEND_OPTIMIZATION_PLAN.md); this test-selectio
 decision alone does not reduce sample counts or turn old measurements into fresh
 performance evidence. The approved remaining release-family order is recorded
 in section 3; validation policy does not change its scope or completion state.
+
+#### Maintainer selector delivered in 0.20.11
+
+`tools/testing/impact.py` reads the real configured CTest JSON inventory and
+`tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
+the consumer graph expands shared frontend/IR/runtime changes to downstream
+native, VM, SDK and CLI gates. Existing CTest labels remain authoritative.
+Registration-derived `scope:*` labels conservatively cover legacy tests without
+rewriting their CMake labels; plans distinguish these from actual CTest labels.
+Changed direct test inputs and both sides of renames are included. Unmapped
+files or areas without registered coverage require review, not a zero-test pass.
+
+Configure the current checkout and build the affected targets first. The tool
+does not build code or prove that caller-provided binaries are up to date.
+It requires Python 3.9+ and CTest 3.21+ for JUnit evidence. Use a clean worktree
+and keep generated plans/reports under an ignored build directory:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target wio_sdk_version_contract_test --config Release
+python tools/testing/impact.py plan --base v0.20.10 --build build --config Release --output build/impact/plan.json
+python tools/testing/impact.py run --plan build/impact/plan.json --output build/impact/evidence.json
+```
+
+The build target above is appropriate for the 0.20.11 tooling/metadata patch,
+not a universal prerequisite for compiler changes. Build their affected binaries
+before creating the final plan. Changing binaries/configuration after planning
+requires a new plan. Explicit `--head` must match the current checkout.
+
+Plan exit code `0` means the focused scope is selected; `2` means a plan was
+written but needs scope review; `1` is an input/configuration error. Nothing is
+silently truncated at 100 tests. After inspecting the full plan, a maintainer
+can explicitly pass `run --accept-review`, split the patch, or use a minor
+release. `--policy minor` selects the full maintained inventory; a major/minor
+manifest transition forces that policy even if patch mode was requested.
+
+The runner uses an exact numeric CTest selection file, avoiding giant maintained
+regexes and Windows command-line limits. Fixture setup/cleanup and declared
+test dependencies are explicit in the plan. It checks source revision,
+inventory, mapping order, environment/configuration and input fingerprints
+before execution, then invalidates apparent passes if inputs changed during
+the run. Failed, skipped and unobserved tests are never recorded as passed.
+
+Historical evidence is opt-in through repeated `plan --evidence old.json`
+arguments. It is unsigned local/CI data, not cryptographic attestation. A reused
+test must be a genuinely passed ancestor result with the same platform,
+configuration, environment, tool, mapped source/test closure and built-artifact
+fingerprints. These checks are deliberately conservative: version/toolchain or
+binary changes can prevent reuse even when the selected functional scope is
+small. Shared test sources are conservatively fingerprinted together. Reuse is
+reported separately from fresh execution with its original tested commit; it is
+never promoted to a new pass or a new full-suite claim. Keep the original fresh
+record when reusing evidence again. Without eligible evidence, omitted tests
+remain explicitly `notRun`.
+
+This is bounded, non-hermetic provenance, not a snapshot of the operating system
+or network. GitHub orchestration metadata is omitted from the environment hash;
+credentials/endpoints remain hashed. Unlisted dynamic/external dependencies need
+fresh validation. Retained evidence never removes a test selected by current
+impact rules: all selected gates execute freshly.
+
+Reports cannot overwrite tracked files, arbitrary existing JSON, their own
+selection plan or retained evidence. Raw process environment and configured
+CTest environment values are hashed rather than copied into evidence. Test
+commands/properties still appear in plans, so do not put credentials in command
+arguments. Runtime outputs, SDK/product behavior and benchmark medians are not
+changed by this tooling patch. The dedicated impact-selection CI workflow uses
+the same planner and runner; existing reviewed release-validation modes remain
+available rather than being silently replaced wholesale.
+The existing lightweight `reference.yml` dispatcher can invoke it before the
+new workflow is present on the default branch:
+`gh workflow run reference.yml --ref RELEASE_BRANCH -f impact_selection_only=true -f base=BASE_REVISION`.
+The existing paired-reference jobs remain enabled as well; this is not a request
+for the compiler/runtime full suite.
 
 ---
 
