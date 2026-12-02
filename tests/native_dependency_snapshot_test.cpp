@@ -2,6 +2,7 @@
 #include "wio/common/filesystem/filesystem.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <iomanip>
@@ -10,6 +11,42 @@
 
 namespace
 {
+    class ScopedUnsetEnvironment final
+    {
+    public:
+        explicit ScopedUnsetEnvironment(const char* name) : name_(name)
+        {
+            const auto* original = std::getenv(name);
+            wasSet_ = original != nullptr;
+            if (original)
+                value_ = original;
+            if (set(nullptr) != 0)
+                throw std::runtime_error("Could not isolate snapshot fixture environment");
+        }
+
+        ~ScopedUnsetEnvironment()
+        {
+            set(wasSet_ ? value_.c_str() : nullptr);
+        }
+
+        ScopedUnsetEnvironment(const ScopedUnsetEnvironment&) = delete;
+        ScopedUnsetEnvironment& operator=(const ScopedUnsetEnvironment&) = delete;
+
+    private:
+        int set(const char* value) const
+        {
+#ifdef _WIN32
+            return _putenv_s(name_, value ? value : "");
+#else
+            return value ? setenv(name_, value, 1) : unsetenv(name_);
+#endif
+        }
+
+        const char* name_;
+        bool wasSet_ = false;
+        std::string value_;
+    };
+
     void require(bool condition, const char* message)
     {
         if (!condition)
@@ -278,6 +315,16 @@ int main()
         require(redundantQueries == 1, "missing/unrecognized planned tool retains its explicit query fallback");
 
         write(plannedTools.files[1], "restored assembler");
+        // setup-python supplies LD_LIBRARY_PATH on hosted Linux. That is a
+        // deliberate production cache bypass, not a classified fixture. Scope
+        // only this fake-runner matrix to a clean loader environment, as the
+        // real-driver test does; never relax production environment checks.
+        const ScopedUnsetEnvironment noPreload("LD_PRELOAD");
+        const ScopedUnsetEnvironment noLibraryPath("LD_LIBRARY_PATH");
+        const ScopedUnsetEnvironment noDyldInsert("DYLD_INSERT_LIBRARIES");
+        const ScopedUnsetEnvironment noDyldPath("DYLD_LIBRARY_PATH");
+        const ScopedUnsetEnvironment noClangOverride("CCC_OVERRIDE_OPTIONS");
+        const ScopedUnsetEnvironment noRcDebug("RC_DEBUG_OPTIONS");
         const auto libraryDirectory = fixtures.directory() / "libraries";
         std::filesystem::create_directories(libraryDirectory);
         const auto staticLibrary = libraryDirectory / "libfixture.a";
