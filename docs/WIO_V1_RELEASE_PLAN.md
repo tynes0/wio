@@ -878,8 +878,10 @@ proofs. Object field places explicitly unwrap proven nullable receivers and
 evaluate their receiver once. The scoped `nullable-flow.yml` gates include the
 retained original reproducers, negative invalidation cases, control-flow/WIR/C++
 consumers, previous ownership/container parity and version/reference checks on
-Windows, Linux and Intel macOS. KI-031 was independently rechecked and remains
-open; neither full-suite nor performance qualification is claimed by this patch.
+Windows, Linux and Intel macOS. Reusing the receiver while preserving its
+temporary owner also fixes the observed KI-031 double-call/cleanup defect;
+the original reduced source and additional receiver lifetime cases are retained.
+Neither full-suite nor performance qualification is claimed by this patch.
 
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;

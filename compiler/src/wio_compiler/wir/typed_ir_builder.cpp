@@ -5446,9 +5446,11 @@ namespace wio::wir::typed
                 {
                     base = buildPlace(member->object, needsMutable, state);
                 }
-                else if (!base)
+                else
                 {
-                    const ValueId value = buildExpression(member->object, state);
+                    // Preserve the temporary owner that keeps field projections
+                    // alive, but never evaluate an already obtained receiver twice.
+                    const ValueId value = base ? base : buildExpression(member->object, state);
                     if (value && objectTypeInfo && objectTypeInfo->kind == TypeKind::Named)
                     {
                         base = ValueId{state.nextValue++};

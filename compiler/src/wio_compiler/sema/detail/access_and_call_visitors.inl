@@ -1001,14 +1001,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
 
 void SemanticAnalyzer::visit(FunctionCallExpression& node)
 {
-    struct CallFlowExit
-    {
-        nullable_flow::Symbols& symbols;
-        ~CallFlowExit()
-        {
-            nullable_flow::invalidateCall(symbols);
-        }
-    } callFlowExit{nonNullNarrowedSymbols_};
+    const auto incomingCallNarrowing = nonNullNarrowedSymbols_;
     auto formatAppliedTypeName = [](const std::string& baseName,
                                     const std::vector<Ref<Type>>& typeArguments) -> std::string
     {
@@ -1535,6 +1528,14 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         if (!argument)
             return std::nullopt;
 
+        const auto previousNarrowing = nonNullNarrowedSymbols_;
+        nonNullNarrowedSymbols_ = nullable_flow::afterExpression(node.callee, incomingCallNarrowing);
+        for (const auto& preceding : node.arguments)
+        {
+            if (preceding == argument) break;
+            nonNullNarrowedSymbols_ = nullable_flow::afterExpression(preceding, nonNullNarrowedSymbols_);
+        }
+
         Ref<Type> previousExpectedExpressionType = currentExpectedExpressionType_;
         bool previousAllowContextualNumericLiteralTyping = allowContextualNumericLiteralTyping_;
         currentExpectedExpressionType_ = expectedType ? getAutoReadableType(expectedType) : nullptr;
@@ -1544,6 +1545,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             Logger::get().beginDiagnosticProbe();
 
         argument->accept(*this);
+        nonNullNarrowedSymbols_ = previousNarrowing;
 
         const int32_t suppressedErrors = suppressDiagnostics ? Logger::get().endDiagnosticProbe() : 0;
         currentExpectedExpressionType_ = previousExpectedExpressionType;

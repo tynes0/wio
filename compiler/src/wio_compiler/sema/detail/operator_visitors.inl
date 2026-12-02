@@ -12,9 +12,14 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
         const auto outcomes = nullable_flow::condition(node.left, previousNarrowing);
         nonNullNarrowedSymbols_ = isShortCircuitAnd ? outcomes.whenTrue : outcomes.whenFalse;
     }
+    else
+    {
+        nonNullNarrowedSymbols_ = nullable_flow::afterExpression(node.left, previousNarrowing);
+    }
     node.right->accept(*this);
-    const auto outcomes = nullable_flow::condition(NodePtr<Expression>(&node), previousNarrowing);
-    nonNullNarrowedSymbols_ = nullable_flow::intersect(outcomes.whenTrue, outcomes.whenFalse);
+    // Candidate/overload resolution may revisit this expression. Commit effects
+    // only at its execution boundary, not on each semantic probe.
+    nonNullNarrowedSymbols_ = previousNarrowing;
 
     if (node.op.type == TokenType::opEqual || node.op.type == TokenType::opNotEqual)
     {
@@ -607,10 +612,9 @@ void SemanticAnalyzer::visit(ConditionalExpression& node)
     const auto outcomes = nullable_flow::condition(node.condition, incomingNarrowing);
     nonNullNarrowedSymbols_ = outcomes.whenTrue;
     node.whenTrue->accept(*this);
-    const auto trueNarrowing = nonNullNarrowedSymbols_;
     nonNullNarrowedSymbols_ = outcomes.whenFalse;
     node.whenFalse->accept(*this);
-    nonNullNarrowedSymbols_ = nullable_flow::intersect(trueNarrowing, nonNullNarrowedSymbols_);
+    nonNullNarrowedSymbols_ = incomingNarrowing;
 
     currentExpectedExpressionType_ = previousExpectedExpressionType;
     allowContextualNumericLiteralTyping_ = previousAllowContextualNumericLiteralTyping;

@@ -86,9 +86,33 @@ namespace wio::sema::nullable_flow
             return afterExpression(member->object, std::move(incoming));
         if (const auto* element = expression->as<ArrayAccessExpression>())
             return afterExpression(element->index, afterExpression(element->object, std::move(incoming)));
+        if (const auto* array = expression->as<ArrayLiteral>())
+        {
+            for (const auto& element : array->elements)
+                incoming = afterExpression(element, std::move(incoming));
+            return incoming;
+        }
+        if (const auto* dictionary = expression->as<DictionaryLiteral>())
+        {
+            for (const auto& [key, value] : dictionary->pairs)
+                incoming = afterExpression(value, afterExpression(key, std::move(incoming)));
+            return incoming;
+        }
+        if (const auto* interpolation = expression->as<InterpolatedStringLiteral>())
+        {
+            for (const auto& part : interpolation->parts)
+                incoming = afterExpression(part, std::move(incoming));
+            return incoming;
+        }
+        if (const auto* range = expression->as<RangeExpression>())
+            return afterExpression(range->end, afterExpression(range->start, std::move(incoming)));
+        if (const auto* expansion = expression->as<PackExpansionExpression>())
+            return afterExpression(expansion->operand, std::move(incoming));
         if (expression->is<Identifier>() || expression->is<NullExpression>() || expression->is<BoolLiteral>() ||
             expression->is<IntegerLiteral>() || expression->is<FloatLiteral>() || expression->is<StringLiteral>() ||
-            expression->is<CharLiteral>() || expression->is<LambdaExpression>())
+            expression->is<CharLiteral>() || expression->is<ByteLiteral>() || expression->is<DurationLiteral>() ||
+            expression->is<TypeExpression>() || expression->is<SelfExpression>() || expression->is<SuperExpression>() ||
+            expression->is<LambdaExpression>())
             return incoming;
         // Unknown expression forms do not establish new facts about mutable cells.
         invalidateCall(incoming);

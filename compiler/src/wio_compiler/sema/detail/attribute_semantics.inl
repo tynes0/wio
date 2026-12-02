@@ -6,9 +6,11 @@ void SemanticAnalyzer::visit(ExpressionStatement& node)
     if (isDeclarationPass_)
         return;
 
+    const auto incomingNarrowing = nonNullNarrowedSymbols_;
     const Expression* previousDiscardedExpression = discardedExpression_;
     discardedExpression_ = node.expression.Get();
     node.expression->accept(*this);
+    nonNullNarrowedSymbols_ = nullable_flow::afterExpression(node.expression, incomingNarrowing);
     discardedExpression_ = previousDiscardedExpression;
 }
 

@@ -196,13 +196,15 @@ a reference place and a matching value** before a native executable is built.
 The field-place builder used the raw nullable SSA value despite the narrowed
 AST receiver type, then entered the temporary-materialization fallback even
 after obtaining a valid object handle. It now explicitly adapts the receiver
-to its proven readable type and does not evaluate a valid handle again.
+to its proven readable type and does not evaluate a valid handle again. The
+existing temporary-owner anchor is retained so projection lifetime does not
+depend on an unowned SSA handle surviving the read.
 Native/VM regressions cover the original guard, direct field reads/writes,
 compound updates, null early returns and exactly-once evaluation of a function
 returning an object receiver. Verifier matching, source visibility and readonly
-checks are not relaxed. This does not close KI-031: its independent chained
-Some object-return cleanup source still prints native drops=1 versus VM drops=0
-in the 0.20.16 preparation check; its failing source remains intact.
+checks are not relaxed. KI-031's independent Some object-return cleanup source
+remains a separate acceptance case; fixing receiver evaluation is not by itself
+a claim that every chained return cleanup path is qualified.
 
 ### KI-029 — array pattern recipe raises VM bounds failure (open)
 
@@ -225,7 +227,7 @@ recipes in the same chapter pass both backends; do not generalize this failure
 to all attributes. Closure requires direct/composed phase ordering, successful
 and failed exits, and synchronous/async supported pipelines on both backends.
 
-### KI-031 — chained object-return temporary skips VM destructor (open)
+### KI-031 — chained object-return temporary skips VM destructor (fixed in 0.20.16)
 
 Found while qualifying 0.20.14 on Windows. The isolated
 `docs/reference/known-issues/object-return-chain-cleanup.wio` uses Some, not Get:
@@ -236,9 +238,14 @@ it up, but normal VM frame teardown does not run its Wio destructor. The exact
 general scope is not established; this is not a claim that all method returns
 or all Option operations fail. The same chain through array Get exposed it.
 Binding the payload first (`let payload = owner.Value();`) passes the qualified
-array lifetime regression. Keep the failing reduced source and fix this under
-the 0.20.x KI track; do not silently remove the destructor assertion or claim
-the entire chained-object surface was qualified by KI-023's fix.
+array lifetime regression. The KI-028 receiver fix now reuses the already
+computed value when materializing the temporary owner; it no longer creates
+the unreleased first result. The original source is retained and now prints
+**drops=1** on VM as well as native. Dedicated differential cases also cover
+direct returned objects, nested owner/child fields and function-value receivers,
+with exact constructor-call and destructor counts. Previous array Get and tuple
+lifetime regressions remain required. This closes the observed field-chain
+defect, not every possible native borrowed-return, async or callback lifetime.
 
 ## How to read this register
 

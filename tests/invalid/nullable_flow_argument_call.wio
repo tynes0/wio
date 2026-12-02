@@ -1,0 +1,21 @@
+mut callback: (fn(i32) -> i32)? = null;
+
+fn Clear() -> i32
+{
+    callback = null;
+    return 0;
+}
+
+fn Sum(first: i32, second: i32) -> i32
+{
+    return first + second;
+}
+
+fn Entry() -> i32
+{
+    if (callback != null)
+    {
+        return Sum(Clear(), callback(21));
+    }
+    return 0;
+}

@@ -19,10 +19,10 @@ Notes:
 - [x] Keep repeated null checks legal on a narrowed nullable binding. Do not
   reinterpret an unsafe `or` branch, reassignment or call as a non-null proof.
 - [x] Adapt narrowed object receivers before Typed WIR field-place projection;
-  do not enter temporary fallback or evaluate the receiver again once a valid
-  object handle exists. Preserve verifier, visibility and readonly checks.
-- [x] Retain KI-025/KI-028 original sources and expand native/VM differential
-  and invalid-source fixtures. KI-031 remains open after a separate recheck.
+  reuse the computed receiver while retaining the temporary owner required by
+  field projection lifetime. Preserve verifier, visibility and readonly checks.
+- [x] Retain KI-025/KI-028/KI-031 original sources and expand native/VM differential
+  and invalid-source fixtures, including exact object receiver lifetime counts.
   Qualification commands and platform evidence belong to the release record;
   this entry does not assert a full suite, all alias cases or new performance.
 

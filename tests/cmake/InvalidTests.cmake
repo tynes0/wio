@@ -1,6 +1,6 @@
 # Invalid test registrations. Included in the app directory scope.
 
-foreach(nullable_failure IN ITEMS or reassignment branch_write loop_write condition_call)
+foreach(nullable_failure IN ITEMS or reassignment branch_write loop_write condition_call argument_call)
     add_wio_failure_test(wio_invalid_nullable_flow_${nullable_failure}
         "${CMAKE_SOURCE_DIR}/tests/invalid/nullable_flow_${nullable_failure}.wio"
         "Called expression is not a function or struct")
