@@ -45,6 +45,44 @@ int main()
         secondPlan[1] = {"as", "-o", "/tmp/second.o", "/tmp/second.s"};
         secondPlan[2][1] = "-plugin-opt=-fresolution=/tmp/second.res";
         secondPlan[2][2] = "/tmp/second.o";
+        using Search = wio::codegen::NativeLibrarySearchKind;
+        require(Policy::librarySearchKind("g++ (GCC) 15", "OUTPUT_FORMAT(elf64-x86-64)") == Search::GnuElf,
+                "fresh GNU ELF format classification");
+        require(Policy::librarySearchKind("gcc 15", "OUTPUT_FORMAT(\"pei-x86-64\")") == Search::GnuPe,
+                "fresh GNU PE format classification");
+        require(Policy::librarySearchKind("gcc", "OUTPUT_FORMAT(elf64-a, elf32-b, elf64-c)") == Search::GnuElf,
+                "ELF endian alternatives retain the same search family");
+        for (const auto* script :
+             {"", "OUTPUT_FORMAT(unknown)", "OUTPUT_FORMAT(elf64-a, pei-i386, elf64-b)",
+              "OUTPUT_FORMAT(elf64-a) OUTPUT_FORMAT(unknown)", "OUTPUT_FORMAT()", "OUTPUT_FORMAT(elf64-a,)",
+              "OUTPUT_FORMAT(pei-unknown)", "OUTPUT_FORMAT(\"elf64-a)", "OUTPUT_FORMAT(elf64-a\")",
+              "OUTPUT_FORMAT(elf64-a, elf32-b)", "OUTPUT_FORMAT(elf64-a bogus)"})
+            require(Policy::librarySearchKind("gcc", script) == Search::Conservative,
+                    "unknown or mixed formats retain conservative search");
+        for (const auto* version : {"", "unrecognized compiler", "clang (GCC compatible)", "Apple clang"})
+            require(Policy::librarySearchKind(version, "OUTPUT_FORMAT(elf64-x86-64)") == Search::Conservative,
+                    "unknown and Clang drivers retain conservative search");
+        require(Policy::libraryCandidates(Search::GnuElf, "fixture", "cyg") ==
+                    std::vector<std::string>({"libfixture.so", "libfixture.a"}),
+                "ELF retains shared and static candidates");
+        require(Policy::libraryCandidates(Search::GnuPe, "fixture", "custom") ==
+                    std::vector<std::string>({"libfixture.dll.a", "fixture.dll.a", "libfixture.a", "fixture.lib",
+                                              "libfixture.lib", "customfixture.dll", "libfixture.dll", "fixture.dll"}),
+                "PE retains every import and direct-DLL candidate with the actual prefix");
+        require(Policy::libraryCandidates(Search::Conservative, "fixture", "cyg").size() == 11,
+                "unknown formats preserve the previous candidate union");
+        for (const auto kind : {Search::GnuElf, Search::GnuPe, Search::Conservative})
+        {
+            require(Policy::libraryCandidates(kind, ":unusual.dylib", "cyg") ==
+                        std::vector<std::string>({"unusual.dylib"}),
+                    "exact filenames are never suffix-filtered");
+            require(Policy::libraryCandidates(kind, ":lib-İstanbul.a", "cyg") ==
+                        std::vector<std::string>({"lib-İstanbul.a"}),
+                    "exact Unicode filenames stay UTF-8");
+            for (const auto* name : {"", ":", ":..", ":../escape.a", "../escape", "bad/library"})
+                require(Policy::libraryCandidates(kind, name, "cyg").empty(), "invalid search names reject reuse");
+        }
+
         require(Policy::canonicalDriverPlan(firstPlan) == Policy::canonicalDriverPlan(secondPlan),
                 "temporary driver outputs do not invalidate reuse");
         secondPlan[0][1] = "-O3";

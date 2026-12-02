@@ -253,6 +253,12 @@ binary-format inspection reads and removes redundant classified GNU tool
 queries. Its controlled local warm medians improve 6.9–8.6%, with compiler peak
 RSS reductions of 27.5–54.7%; several-second validation latency still remains
 open. See [measurement scope](WIO_VM_WARM_BUILD_STATUS.md#02010-bounded-preparation-pass).
+The 0.20.17 follow-up classifies the fresh GNU linker's ELF/PE output format
+before probing library candidates. Ordinary per-directory candidates decrease
+from eleven to two (ELF) or eight (PE), with conservative fallback for unknown
+toolchains and exact-name/explicit inputs unchanged. This reduces unnecessary
+observations; it does not close the several-second warm latency gate, macOS
+cache parity, or the later heavy compile-time optimization family.
 See [library build selection](WIO_VM_ARTIFACTS.md#project-cli-sharedstatic-modules-and-hosts).
 
 This followup belongs to `0.20.x` usability/correctness, not a reason to

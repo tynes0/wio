@@ -856,24 +856,8 @@ namespace wio::codegen
 
     void NativeDependencySnapshot::captureLibraryCandidates(const std::string& library)
     {
-        std::vector<std::string> candidates;
-        if (library.starts_with(':') && !common::filesystem::fromUtf8(library.substr(1)).has_parent_path())
-            candidates.push_back(library.substr(1));
-        else if (!library.empty() &&
-                 library.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_+.-") ==
-                     std::string::npos)
-            candidates = {"lib" + library + ".so",
-                          "lib" + library + ".a",
-                          "lib" + library + ".dylib",
-                          "lib" + library + ".tbd",
-                          "lib" + library + ".dll.a",
-                          library + ".dll.a",
-                          library + ".lib",
-                          "lib" + library + ".lib",
-                          dllSearchPrefix_ + library + ".dll",
-                          "lib" + library + ".dll",
-                          library + ".dll"};
-        else
+        const auto candidates = NativeCppCachePolicy::libraryCandidates(librarySearchKind_, library, dllSearchPrefix_);
+        if (candidates.empty())
         {
             reason("library-search-name-unclassified: " + library);
             return;
@@ -882,6 +866,7 @@ namespace wio::codegen
             for (const auto& candidate : candidates)
             {
                 const auto file = directory / common::filesystem::fromUtf8(candidate);
+                ++libraryCandidateChecks_;
                 std::error_code error;
                 const auto status = std::filesystem::symlink_status(file, error);
                 if (error && error != std::errc::no_such_file_or_directory && error != std::errc::not_a_directory)
@@ -1089,6 +1074,8 @@ namespace wio::codegen
             return;
         }
         probes_["linker-default-script"] = runtime::std_hash::Sha256(script.output);
+        if (const auto version = probeResults_.find("--version"); version != probeResults_.end())
+            librarySearchKind_ = NativeCppCachePolicy::librarySearchKind(version->second, script.output);
         if (sysroot.empty())
             sysroot = probe("-print-sysroot");
         const std::regex directoryPattern(R"wio(SEARCH_DIR\("([^"]*)"\))wio");
@@ -1266,6 +1253,10 @@ namespace wio::codegen
                ", \"linkInvocations\": " + std::to_string(buildWork_.linkInvocations) +
                ", \"compileLinkInvocations\": " + std::to_string(buildWork_.compileLinkInvocations) + '}';
         out += ",\n  \"cacheKey\": " + JsonQuote(cacheKey());
+        const auto searchPolicy = librarySearchKind_ == NativeLibrarySearchKind::GnuElf ? "gnu-elf"
+                                : librarySearchKind_ == NativeLibrarySearchKind::GnuPe ? "gnu-pe" : "conservative";
+        out += ",\n  \"librarySearch\": {\"policy\": " + JsonQuote(searchPolicy) +
+               ", \"candidateChecks\": " + std::to_string(libraryCandidateChecks_) + '}';
         out += ",\n  \"requirementsSha256\": " + JsonQuote(config_.requirementsSha256);
         out += ",\n  \"artifactSha256\": " + JsonQuote(artifactSha256_);
         out += ",\n  \"wioVersion\": " + JsonQuote(config_.version);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "wio/common/filesystem/backend_workspace.h"
+#include "wio/codegen/native_cpp_cache_policy.h"
 
 #include <filesystem>
 #include <cstdint>
@@ -97,6 +98,8 @@ namespace wio::codegen
         std::vector<std::filesystem::path> cacheSearchDirectories_;
         std::set<std::string> inspectedScripts_;
         std::string dllSearchPrefix_ = "cyg";
+        NativeLibrarySearchKind librarySearchKind_ = NativeLibrarySearchKind::Conservative;
+        std::uint64_t libraryCandidateChecks_ = 0;
         std::vector<std::string> reasons_;
         std::vector<std::string> preprocessed_;
         std::vector<std::filesystem::path> observedPaths_;
