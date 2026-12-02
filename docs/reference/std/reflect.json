@@ -1,6 +1,6 @@
 {
   "name": "reflect",
-  "baseline": "0.20.15",
+  "baseline": "0.20.16",
   "sourcePath": "std/reflect.wio",
   "sourceSha256": "b9cb55b771b8d5a05de01ff90a02edea5795c1d76c132d9785d646d57b7e2aca",
   "overview": {

@@ -1,0 +1,91 @@
+use std::console as console;
+use std::option;
+
+mut childDrops = 0;
+mut holderDrops = 0;
+mut calls = 0;
+
+object Child
+{
+    public value: i32;
+
+    OnConstruct(value: i32)
+    {
+        self.value = value;
+    }
+
+    OnDestruct()
+    {
+        childDrops += 1;
+    }
+}
+
+object Holder
+{
+    public child: Child;
+
+    OnConstruct(value: Child)
+    {
+        self.child = value;
+    }
+
+    OnDestruct()
+    {
+        holderDrops += 1;
+    }
+}
+
+fn Require(value: bool)
+{
+    if (not value) std::Panic("field receiver lifetime assertion");
+}
+
+fn Make(value: i32) -> Child
+{
+    calls += 1;
+    return Child(value);
+}
+
+fn MakeHolder(value: i32) -> Holder
+{
+    calls += 1;
+    return Holder(Child(value));
+}
+
+fn OptionScope()
+{
+    let owner = std::Some<Child>(Make(19));
+    Require(owner.Value().value == 19);
+    Require(childDrops == 0);
+}
+
+fn DirectScope()
+{
+    Require(Make(21).value == 21);
+}
+
+fn NestedScope()
+{
+    Require(MakeHolder(22).child.value == 22);
+}
+
+fn CallableScope()
+{
+    let factory: fn(i32) -> Child = Make;
+    Require(factory(23).value == 23);
+}
+
+fn Entry() -> i32
+{
+    OptionScope();
+    Require(childDrops == 1);
+    DirectScope();
+    Require(childDrops == 2);
+    NestedScope();
+    Require(childDrops == 3 and holderDrops == 1);
+    CallableScope();
+    Require(childDrops == 4);
+    Require(calls == 4);
+    console::PrintLine("field-receiver-lifetime-ok: children=4 holders=1 calls=4");
+    return 0;
+}

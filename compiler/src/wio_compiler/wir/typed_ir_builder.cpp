@@ -5425,7 +5425,7 @@ namespace wio::wir::typed
                 {
                     // Object values are stable handles. Mutating their pointee does not mutate the local handle,
                     // so an immutable `let` binding may still expose mutable object fields.
-                    base = buildExpression(member->object, state);
+                    base = buildExpressionAs(member->object, objectType, state);
                 }
                 bool identifierHasStablePlace = false;
                 if (const auto* identifier = member->object->as<Identifier>())
@@ -5448,7 +5448,9 @@ namespace wio::wir::typed
                 }
                 else
                 {
-                    const ValueId value = buildExpression(member->object, state);
+                    // Preserve the temporary owner that keeps field projections
+                    // alive, but never evaluate an already obtained receiver twice.
+                    const ValueId value = base ? base : buildExpression(member->object, state);
                     if (value && objectTypeInfo && objectTypeInfo->kind == TypeKind::Named)
                     {
                         base = ValueId{state.nextValue++};

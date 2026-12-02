@@ -1,0 +1,58 @@
+name: nullable flow patch validation
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  nullable-flow:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '"C:/msys64/ucrt64/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append'
+      - name: Configure reviewed nullable gates
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build frontend, WIR and backend consumers
+        run: >
+          cmake --build build --parallel 2 --target wio_app wio_vm_runner wio_version
+          wio_typed_wir_control_flow_test wio_typed_wir_short_circuit_test
+          wio_typed_wir_conditional_effects_test wio_typed_wir_lifecycle_test
+          wio_typed_wir_callable_model_test wio_wir_cpp_backend_test
+          wio_sdk_version_contract_test
+      - name: Qualify nullable flow, field places and release metadata
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit nullable-flow.xml
+          -R "^(wio_typed_wir_(control_flow|short_circuit|conditional_effects|lifecycle|callable_model)|wio_wir_cpp_backend|wio_vm_parity_(nullable_.*|object_return_chain|field_receiver_lifetime|tuple_make|tuple_cleanup|component_values|owned_resources|owned_globals|array_get)|wio_test_(nullable_targets_run|conditional_operator_run|lifecycle_semantics_run|control_flow_return_analysis_run|version_tool(_build)?)|wio_invalid_(nullable_flow_.*|null_object_requires_nullable|nullable_member_requires_narrowing|duplicate_nullable_suffix|nullable_dynamic_array_handle|conditional_operator_(requires_bool|branch_type_mismatch)|implicit_narrowing.*)|wio_sdk_version_contract|wio_reference_(inventory|links))$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nullable-flow-${{ matrix.os }}
+          path: |
+            build/nullable-flow.xml
+            build/Testing/Temporary/

@@ -25,6 +25,12 @@ parser.add_argument(
         "array_get",
         "tuple_make",
         "tuple_cleanup",
+        "nullable_flow",
+        "nullable_fields",
+        "nullable_compound_repro",
+        "nullable_field_repro",
+        "object_return_chain",
+        "field_receiver_lifetime",
     ),
     required=True,
 )
@@ -39,14 +45,21 @@ def run(arguments):
     result = subprocess.run(list(map(str, arguments)), env=environment, cwd=root, capture_output=True, timeout=180)
     if result.returncode:
         raise RuntimeError(
-            f"{arguments}\n{result.stdout.decode(errors='replace')}\n" f"{result.stderr.decode(errors='replace')}"
+            f"exit={result.returncode}: {arguments}\n{result.stdout.decode(errors='replace')}\n"
+            f"{result.stderr.decode(errors='replace')}"
         )
     return result.stdout
 
 
 with tempfile.TemporaryDirectory(prefix="parity-", dir=options.scratch.resolve()) as directory:
     work = Path(directory)
-    source = root / "tests/parity" / (options.fixture + ".wio")
+    reproducer = {
+        "nullable_compound_repro": "nullable-compound-callable.wio",
+        "nullable_field_repro": "nullable-field.wio",
+        "object_return_chain": "object-return-chain-cleanup.wio",
+    }.get(options.fixture)
+    source = (root / "docs/reference/known-issues" / reproducer if reproducer
+              else root / "tests/parity" / (options.fixture + ".wio"))
     executable = work / ("probe.exe" if os.name == "nt" else "probe")
     library = work / ("bridge.dll" if os.name == "nt" else "bridge.dylib" if sys.platform == "darwin" else "bridge.so")
     bytecode = work / "probe.wiob"

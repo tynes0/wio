@@ -1,0 +1,14 @@
+fn Double(value: i32) -> i32
+{
+    return value * 2;
+}
+
+fn Entry() -> i32
+{
+    let callback: (fn(i32) -> i32)? = null;
+    if (callback != null or true)
+    {
+        return callback(21);
+    }
+    return 0;
+}

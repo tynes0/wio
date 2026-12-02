@@ -19,6 +19,7 @@
 #include "wio/common/profiling.h"
 #include "wio/common/utility.h"
 #include "wio/sema/intrinsic_member_resolver.h"
+#include "wio/sema/nullable_flow.h"
 #include "wio/sema/constant_evaluator.h"
 #include "wio/sema/generic_support.h"
 #include "wio/sema/scope_lookup.h"

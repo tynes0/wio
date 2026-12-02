@@ -3,6 +3,7 @@
 
     void SemanticAnalyzer::visit(VariableDeclaration& node)
     {
+        const auto incomingNarrowing = nonNullNarrowedSymbols_;
         applyActiveScopedAttributes(
             node.attributes,
             currentScope_->getKind() == ScopeKind::Struct ? "field" : "variable");
@@ -326,6 +327,8 @@
                 "Inferred static array extent '[T; _]' requires an initializer."
             );
         }
+        if (node.initializer && currentScope_->getKind() != ScopeKind::Struct)
+            nonNullNarrowedSymbols_ = nullable_flow::afterExpression(node.initializer, incomingNarrowing);
     }
 
     void SemanticAnalyzer::visit(TypeAliasDeclaration& node)

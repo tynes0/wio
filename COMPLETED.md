@@ -10,6 +10,22 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Nullable-flow and object field places — 0.20.16, 2026-12-02
+
+- [x] Share true/false nullability facts between compound logical conditions,
+  if/else and early-return guards, conditional expressions and while bodies.
+  Intersect continuing alternatives; preserve null-check order and invalidate
+  proofs on writes or arbitrary calls to mutable/global cells.
+- [x] Keep repeated null checks legal on a narrowed nullable binding. Do not
+  reinterpret an unsafe `or` branch, reassignment or call as a non-null proof.
+- [x] Adapt narrowed object receivers before Typed WIR field-place projection;
+  reuse the computed receiver while retaining the temporary owner required by
+  field projection lifetime. Preserve verifier, visibility and readonly checks.
+- [x] Retain KI-025/KI-028/KI-031 original sources and expand native/VM differential
+  and invalid-source fixtures, including exact object receiver lifetime counts.
+  Qualification commands and platform evidence belong to the release record;
+  this entry does not assert a full suite, all alias cases or new performance.
+
 ## Native/VM parity corrections — 0.20.8, 2026-11-29
 
 - [x] Replace synthesized application Update(0.0) with monotonic elapsed time.

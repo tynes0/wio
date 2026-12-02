@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      nullable_flow_only:
+        description: "Run reviewed 0.20.16 nullable semantic and field-place gates"
+        type: boolean
+        default: false
       tuple_make_only:
         description: "Run reviewed 0.20.15 tuple, pack storage and release-tool gates"
         type: boolean
@@ -41,6 +45,9 @@ permissions:
   contents: read
 
 jobs:
+  nullable-flow:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.nullable_flow_only }}
+    uses: ./.github/workflows/nullable-flow.yml
   tuple-tools:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.tuple_make_only }}
     uses: ./.github/workflows/tuple-make.yml

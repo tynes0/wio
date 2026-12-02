@@ -1,0 +1,22 @@
+object Item
+{
+    public value: i32;
+}
+
+fn Touch() -> i32
+{
+    return 0;
+}
+
+fn Read(item: Item?) -> i32
+{
+    mut value = item;
+    if (value == null) return 0;
+    let ignored = true ? Touch() : 0;
+    return value.value;
+}
+
+fn Entry() -> i32
+{
+    return Read(null);
+}

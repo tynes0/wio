@@ -58,7 +58,9 @@ of non-null storage. These are not interchangeable.
 
 A direct nullable variable narrows in a successful non-null branch and after a
 null early-return guard. Short-circuit conditions can prove the right operand
-safe. Assignment invalidates narrowing. Member access outside a proven path is
+safe. Compound guards combine guarantees on each reachable path. Assignment
+invalidates narrowing; arbitrary calls invalidate mutable/global proofs, so
+recheck them or use a stable local snapshot. Member access outside a proven path is
 a compile error. `Option<Service?>` can distinguish an absent Option from an
 Option containing null; neither is an error Result.
 

@@ -134,7 +134,7 @@ tuple regression pass. Public short/empty Tuple behavior is not qualified by the
 raw VM empty-storage test. This remains an actual 0.20.x defect; two-or-more-element
 heterogeneous tuples are the qualified boundary in 0.20.15.
 
-### KI-025 — guarded nullable callable body is rejected (open)
+### KI-025 — guarded nullable callable body is rejected (fixed in 0.20.16)
 
 `docs/reference/known-issues/nullable-compound-callable.wio` checks a nullable
 object and nullable callable with `if (first != null and transform != null)`
@@ -142,10 +142,19 @@ then invokes the callable in the body. Standalone `wio file check` on Windows
 0.20.8 rejects line 17 with **Called expression is not a function or struct**.
 This is a frontend failure before backend execution, not a native/VM runtime
 divergence. The same shape first failed in the new documentation batch.
-The exact narrowing cause and other nullable-callable shapes are not established.
-The handbook keeps the callable invocation on the right side of its own null
-check instead. Closure requires direct and compound nullable-callable flow
-regressions, including reassignment and both backend executions.
+The analyzer only extracted facts from a single direct null comparison; the
+facts proved by nested logical conditions were not available to the body. A
+shared nullable-flow helper now computes separate true/false guarantees with
+short-circuit ordering, union on conjunction-success and intersection at
+alternative paths. If/else, early-return guards, conditional expressions and
+while bodies use the same rules. Branch/loop writes must not resurrect stale
+facts; calls conservatively invalidate mutable/global proofs. Rechecking a
+declared nullable cell remains legal after narrowing. Native/VM fixtures cover
+direct/nested/reversed checks, not, and/or, ternaries, loops, absent values and
+skipped callbacks. Negative fixtures retain reassignment, unsafe disjunction,
+branch/loop writes and effectful-call rejection. This is not whole-program alias
+analysis, concurrency safety or proof that an independently destroyed native
+peer is still alive. Use a stable local snapshot or recheck after arbitrary calls.
 
 ### KI-026 — integer fit wraps in VM instead of native saturation (fixed in 0.20.12)
 
@@ -178,15 +187,24 @@ cancellation rather than a helper/result/status intrinsic. Root cause is unknown
 The example carries a VM development marker. Closure needs the isolated recipe,
 pending/ready/cancel races and cleanup qualification without weakening cancellation.
 
-### KI-028 — narrowed nullable direct field access fails WIR (open)
+### KI-028 — narrowed nullable direct field access fails WIR (fixed in 0.20.16)
 
 `docs/reference/known-issues/nullable-field.wio` returns early on null, then
 reads a public i32 field of the remaining object. Direct compilation on Windows
 0.20.8 fails at line 14 with **WIR1430: Typed WIR place initialization requires
 a reference place and a matching value** before a native executable is built.
-The handbook's object-method form passes native and VM. This does not establish
-that all nullable field access is broken or identify the exact lowering cause.
-Closure requires guarded read/write field and method cases through both backends.
+The field-place builder used the raw nullable SSA value despite the narrowed
+AST receiver type, then entered the temporary-materialization fallback even
+after obtaining a valid object handle. It now explicitly adapts the receiver
+to its proven readable type and does not evaluate a valid handle again. The
+existing temporary-owner anchor is retained so projection lifetime does not
+depend on an unowned SSA handle surviving the read.
+Native/VM regressions cover the original guard, direct field reads/writes,
+compound updates, null early returns and exactly-once evaluation of a function
+returning an object receiver. Verifier matching, source visibility and readonly
+checks are not relaxed. KI-031's independent Some object-return cleanup source
+remains a separate acceptance case; fixing receiver evaluation is not by itself
+a claim that every chained return cleanup path is qualified.
 
 ### KI-029 — array pattern recipe raises VM bounds failure (open)
 
@@ -209,7 +227,7 @@ recipes in the same chapter pass both backends; do not generalize this failure
 to all attributes. Closure requires direct/composed phase ordering, successful
 and failed exits, and synchronous/async supported pipelines on both backends.
 
-### KI-031 — chained object-return temporary skips VM destructor (open)
+### KI-031 — chained object-return temporary skips VM destructor (fixed in 0.20.16)
 
 Found while qualifying 0.20.14 on Windows. The isolated
 `docs/reference/known-issues/object-return-chain-cleanup.wio` uses Some, not Get:
@@ -220,9 +238,14 @@ it up, but normal VM frame teardown does not run its Wio destructor. The exact
 general scope is not established; this is not a claim that all method returns
 or all Option operations fail. The same chain through array Get exposed it.
 Binding the payload first (`let payload = owner.Value();`) passes the qualified
-array lifetime regression. Keep the failing reduced source and fix this under
-the 0.20.x KI track; do not silently remove the destructor assertion or claim
-the entire chained-object surface was qualified by KI-023's fix.
+array lifetime regression. The KI-028 receiver fix now reuses the already
+computed value when materializing the temporary owner; it no longer creates
+the unreleased first result. The original source is retained and now prints
+**drops=1** on VM as well as native. Dedicated differential cases also cover
+direct returned objects, nested owner/child fields and function-value receivers,
+with exact constructor-call and destructor counts. Previous array Get and tuple
+lifetime regressions remain required. This closes the observed field-chain
+defect, not every possible native borrowed-return, async or callback lifetime.
 
 ## How to read this register
 

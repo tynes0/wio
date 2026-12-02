@@ -1,0 +1,118 @@
+use std::console as console;
+
+mut evaluations: i32 = 0;
+
+object Score
+{
+    public points: i32;
+
+    OnConstruct(points: i32)
+    {
+        self.points = points;
+    }
+}
+
+fn Require(value: bool)
+{
+    if (not value) std::Panic("nullable flow assertion");
+}
+
+fn Double(value: i32) -> i32
+{
+    evaluations += 1;
+    return value * 2;
+}
+
+fn Guard(value: Score?, callback: (fn(i32) -> i32)?) -> i32
+{
+    if (value == null or callback == null)
+    {
+        return -1;
+    }
+
+    return callback(value.points);
+}
+
+fn ReversedGuard(value: Score?, callback: (fn(i32) -> i32)?) -> i32
+{
+    if (null != value and null != callback)
+    {
+        return callback(value.points);
+    }
+
+    return -1;
+}
+
+fn Disjunction(value: Score?, callback: (fn(i32) -> i32)?) -> i32
+{
+    if (value == null or callback == null)
+    {
+        return -1;
+    }
+    else
+    {
+        return callback(value.points);
+    }
+}
+
+fn Entry() -> i32
+{
+    let value: Score? = Score(21);
+    let callback: (fn(i32) -> i32)? = Double;
+    if (value != null and callback != null)
+    {
+        Require(callback(value.points) == 42);
+        value.points = 22;
+        Require(value.points == 22);
+        value.points = 21;
+    }
+    else
+    {
+        return 1;
+    }
+
+    Require(Guard(value, callback) == 42);
+    Require(Guard(null, callback) == -1);
+    Require(Guard(value, null) == -1);
+    Require(ReversedGuard(value, callback) == 42);
+    Require(Disjunction(value, callback) == 42);
+    Require(Disjunction(value, null) == -1);
+
+    Require(value != null and callback != null and callback(value.points) == 42);
+    Require(value == null or callback == null or callback(value.points) == 42);
+
+    if (not (value == null or callback == null))
+    {
+        Require(callback(value.points) == 42);
+    }
+
+    if ((value != null and callback != null) or (callback != null and value != null))
+    {
+        Require(callback(value.points) == 42);
+    }
+
+    let chosen = value != null and callback != null ? callback(value.points) : -1;
+    Require(chosen == 42);
+    let chosenElse = value == null or callback == null ? -1 : callback(value.points);
+    Require(chosenElse == 42);
+
+    mut cursor: Score? = value;
+    mut transform: (fn(i32) -> i32)? = callback;
+    mut visits = 0;
+    while (cursor != null and transform != null)
+    {
+        Require(transform(cursor.points) == 42);
+        visits += 1;
+        transform = null;
+    }
+    Require(visits == 1);
+
+    let missing: Score? = null;
+    let absent: (fn(i32) -> i32)? = null;
+    let before = evaluations;
+    Require(not (missing != null and callback != null and callback(missing.points) == 42));
+    Require(not (value != null and absent != null and absent(value.points) == 42));
+    Require(evaluations == before);
+    console::PrintLine("nullable-flow-ok");
+    return 0;
+}

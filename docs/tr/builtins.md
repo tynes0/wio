@@ -127,7 +127,7 @@ A tam alıcı türüdür: Clone/Sorted/Reversed sabit boyutu korur; Slice/Take/S
 | `LastIndexOf(value: T) -> isize` | Eşitlik desteği ister; son indis veya `-1`.  |
 | `First() -> T` | İlk eleman; boş dizi hatadır.  |
 | `Last() -> T` | Son eleman; boş dizi hatadır.  |
-| `Get(index: usize) -> std::Option<T>` | Geçerli indiste `Some`; boş dizi dahil diğer durumlarda `None`. Dönen component/diziler değer kopyasıdır; object payload'ları kimliğini korur. `At` katı sınır denetimi yapar; aynı yokluk sözleşmesi değildir. * Object döndüren çağrıdan zincirleme üye erişiminde ayrı VM cleanup açığı KI-031 sürüyor; önce payload'ı bir değişkene bağlayın.  |
+| `Get(index: usize) -> std::Option<T>` | Geçerli indiste `Some`; boş dizi dahil diğer durumlarda `None`. Dönen component/diziler değer kopyasıdır; object payload'ları kimliğini korur. `At` katı sınır denetimi yapar; aynı yokluk sözleşmesi değildir. Object döndüren alan zincirlerinde her alıcı bir kez değerlendirilir ve geçici sahibin yaşam süresi korunur.  |
 | `At(index: usize) -> T` | Geçersiz indis hatadır.  |
 | `GetOr(index: usize, fallback: T) -> T` | Geçersiz indiste kullanılan yedek değer.  |
 | `Clone() -> A` | Dizi değerini kopyalar; elemanları otomatik derin kopyalamaz.  |
