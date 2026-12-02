@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.20.17",
+  "baseline": "0.20.18",
   "sourceDigestFormat": "sha256-utf8-lf",
   "modules": [
     {
@@ -29315,8 +29315,8 @@
       },
       "sourceSha256": "bfa004db6c779c141dd2f74aca613dd40af0c16a4ce8dfdecd0a1c9ac3c16582",
       "notes": {
-        "en": "Tuple positions retain their concrete types; a tuple is not an untyped dynamic list. Set and Replace variants must respect receiver mutation versus returned-copy signatures.",
-        "tr": "Tuple konumu somut türünü korur; türsüz dinamik liste değildir. Set ve Replace alıcı değişimi/dönen kopya imzalarını izlemelidir."
+        "en": "Tuple positions retain concrete types. Make()/Tuple() create an empty tuple with Count() == 0 and Empty() == true; Set() accepts its empty pack. First/Last and their Replace variants require one element; Second/ReplaceSecond require two. Unavailable positions are rejected during analysis, not returned as Option. Set/Replace mutate the tuple.",
+        "tr": "Tuple konumları somut türünü korur. Make()/Tuple() boş tuple oluşturur; Count() == 0 ve Empty() == true olur, Set() boş paketi kabul eder. First/Last ve Replace biçimleri bir, Second/ReplaceSecond iki eleman ister. Olmayan konumlar Option dönmez; analizde reddedilir. Set/Replace tuple üzerinde değişiklik yapar."
       },
       "symbols": [
         {

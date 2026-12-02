@@ -13,7 +13,7 @@ namespace wio::wir
         {
             const Type* type = types.tryGet(parameter);
             if (!type || (type->kind != TypeKind::TypePack && type->kind != TypeKind::ValuePack) ||
-                type->arguments.empty() || !active.insert(parameter).second)
+                (type->arguments.empty() && !type->name.empty()) || !active.insert(parameter).second)
             {
                 parameters.push_back(parameter);
                 return;

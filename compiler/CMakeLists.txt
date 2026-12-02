@@ -379,6 +379,14 @@ if(BUILD_TESTING)
         COMMAND wio_typed_wir_callable_model_test
     )
 
+    add_executable(wio_typed_wir_short_pack_test
+        "${CMAKE_SOURCE_DIR}/tests/typed_wir_short_pack_test.cpp"
+    )
+    target_link_libraries(wio_typed_wir_short_pack_test PRIVATE wio_compiler)
+    add_test(NAME wio_typed_wir_short_pack COMMAND wio_typed_wir_short_pack_test)
+    set_tests_properties(wio_typed_wir_short_pack PROPERTIES
+        LABELS "wir;generic;pack;tuple;reflection;correctness")
+
     add_executable(wio_typed_wir_value_container_surface_test
         "${CMAKE_SOURCE_DIR}/tests/typed_wir_value_container_surface_test.cpp"
     )

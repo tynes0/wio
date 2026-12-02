@@ -981,11 +981,25 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
     Ref<Type> memberType = foundMember->type;
     if (auto instantiatedStructType = actualStructType ? actualStructType.AsFast<StructType>() : nullptr;
         instantiatedStructType && !instantiatedStructType->genericParameterNames.empty() &&
-        !instantiatedStructType->genericArguments.empty())
+        (!instantiatedStructType->genericArguments.empty() || instantiatedStructType->genericPrimaryType.Lock()))
     {
         auto bindings = buildExtendedGenericBindings(instantiatedStructType->genericParameterNames,
                                                      instantiatedStructType->hasGenericParameterPack,
                                                      instantiatedStructType->genericArguments);
+        if (foundMember->kind != SymbolKind::FunctionGroup)
+        {
+            auto availabilityBindings = bindings;
+            for (const auto& parameter : foundMember->genericParameterNames)
+                availabilityBindings.packBindings.erase(parameter);
+            if (const auto element = generic_support::findUnavailablePackElement(memberType, availabilityBindings))
+            {
+                WIO_LOG_ADD_ERROR(
+                    node.location(), "Member '{}' is unavailable on '{}': pack element '{}' is out of range.",
+                    foundMember->name, ownerTypeName, generic_support::makePackElementBindingName(*element));
+                node.refType = Compiler::get().getTypeContext().getUnknown();
+                return;
+            }
+        }
         memberType = instantiateGenericType(memberType, bindings);
     }
 
@@ -2220,12 +2234,42 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         std::string rejectedOpenNativeTemplateTargetName;
         std::string rejectedOpenNativeTemplateSignature;
 
+        GenericBindingSet memberBindings;
+        if (const auto* member = node.callee->as<MemberAccessExpression>())
+        {
+            Ref<Type> receiver = unwrapAliasType(member->object->refType.Lock());
+            while (receiver && receiver->kind() == TypeKind::Reference)
+                receiver = unwrapAliasType(receiver.AsFast<ReferenceType>()->referredType);
+            Ref<Type> owner;
+            if (receiver && receiver->kind() == TypeKind::Struct)
+                (void)findStructMemberInHierarchy(receiver, member->member->token.value, &owner);
+            const auto structure = owner ? unwrapAliasType(owner).AsFast<StructType>() : nullptr;
+            if (structure && !structure->genericParameterNames.empty() &&
+                (!structure->genericArguments.empty() || structure->genericPrimaryType.Lock()))
+                memberBindings = buildExtendedGenericBindings(
+                    structure->genericParameterNames, structure->hasGenericParameterPack, structure->genericArguments);
+        }
+
         auto tryResolveFunctionCandidate = [&](const Ref<Symbol>& overload) -> std::optional<ResolvedFunctionCandidate>
         {
             if (!overload || !overload->type || overload->type->kind() != TypeKind::Function)
                 return std::nullopt;
 
             Ref<Type> resolvedFunctionType = overload->type;
+            if (!memberBindings.directBindings.empty() || !memberBindings.packBindings.empty() ||
+                !memberBindings.packAliases.empty())
+            {
+                auto receiverBindings = memberBindings;
+                for (const auto& parameter : overload->genericParameterNames)
+                {
+                    receiverBindings.directBindings.erase(parameter);
+                    receiverBindings.packBindings.erase(parameter);
+                    receiverBindings.packAliases.erase(parameter);
+                }
+                if (generic_support::findUnavailablePackElement(resolvedFunctionType, receiverBindings))
+                    return std::nullopt;
+                resolvedFunctionType = instantiateGenericType(resolvedFunctionType, receiverBindings);
+            }
             if (overload == calleeSym)
             {
                 if (auto calleeResolvedType = node.callee->refType.Lock();

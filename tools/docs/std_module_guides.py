@@ -289,8 +289,8 @@ GUIDES = {
     'tuple': (
         'Typed heterogeneous tuple values with positional inspection and replacement.',
         'Konumsal inceleme/değiştirme sağlayan farklı türde tuple değerleri.',
-        'Tuple positions retain their concrete types; a tuple is not an untyped dynamic list. Set and Replace variants must respect receiver mutation versus returned-copy signatures.',
-        'Tuple konumu somut türünü korur; türsüz dinamik liste değildir. Set ve Replace alıcı değişimi/dönen kopya imzalarını izlemelidir.'),
+        'Tuple positions retain concrete types. Make()/Tuple() create an empty tuple with Count() == 0 and Empty() == true; Set() accepts its empty pack. First/Last and their Replace variants require one element; Second/ReplaceSecond require two. Unavailable positions are rejected during analysis, not returned as Option. Set/Replace mutate the tuple.',
+        'Tuple konumları somut türünü korur. Make()/Tuple() boş tuple oluşturur; Count() == 0 ve Empty() == true olur, Set() boş paketi kabul eder. First/Last ve Replace biçimleri bir, Second/ReplaceSecond iki eleman ister. Olmayan konumlar Option dönmez; analizde reddedilir. Set/Replace tuple üzerinde değişiklik yapar.'),
     'unicode': (
         'Validated UTF-8/16/32 conversion, code points, graphemes, display width, classification, case folding and normalization.',
         'Doğrulanan UTF-8/16/32 dönüşümü, code point, grapheme, görüntü genişliği, sınıflandırma, case folding ve normalizasyon.',

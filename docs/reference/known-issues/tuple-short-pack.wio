@@ -2,8 +2,8 @@ use std::tuple as tuples;
 
 fn Entry() -> i32
 {
-    // Current native canonical dispatch still materializes Second/ReplaceSecond
-    // for a one-element tuple; their out-of-range pack return stays open.
+    // Retained KI-032 reproducer: unrelated out-of-range members must not
+    // prevent this valid one-element construction and First call.
     let single = tuples::Make<i32>(7);
     return single.First() == 7 ? 0 : 1;
 }

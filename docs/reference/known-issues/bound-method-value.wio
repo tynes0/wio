@@ -1,0 +1,8 @@
+use std::tuple as tuples;
+
+fn Entry() -> i32
+{
+    let single = tuples::Make<i32>(7);
+    let read: fn() -> i32 = single.First;
+    return read() == 7 ? 0 : 1;
+}

@@ -1,0 +1,25 @@
+object Box<Values...>
+{
+    public pack data: Values...;
+    public fn OnConstruct(values: Values...)
+    {
+        self.data = values.array;
+    }
+
+    public fn Read() -> Values[1usize]
+    {
+        return self.data[1usize];
+    }
+
+    public fn Read(value: i32) -> i32
+    {
+        return value;
+    }
+}
+
+fn Entry() -> i32
+{
+    let box = Box<i32>(7);
+    box.Read();
+    return 0;
+}

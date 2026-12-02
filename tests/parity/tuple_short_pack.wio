@@ -1,0 +1,89 @@
+use std::console as console;
+use std::tuple as tuples;
+
+mut drops: i32 = 0;
+
+object Owner
+{
+    public number: i32 = 21;
+
+    public fn OnDestruct()
+    {
+        drops += 1;
+    }
+}
+
+object PackBox<Values...>
+{
+    public pack values: Values...;
+
+    public fn OnConstruct(values: Values...)
+    {
+        self.values = values.array;
+    }
+
+    public fn Head() -> Values[0usize]
+    {
+        return self.values[0usize];
+    }
+
+    public fn MissingArray() -> Values[1usize][]
+    {
+        return [self.values[1usize]];
+    }
+
+    public fn Read() -> Values[1usize]
+    {
+        return self.values[1usize];
+    }
+
+    public fn Read(fallback: i32) -> i32
+    {
+        return fallback;
+    }
+}
+
+fn Forward<Values...>(values: Values...) -> tuples::Tuple<Values...>
+{
+    return tuples::Make<Values...>(values...);
+}
+
+fn CheckOwner() -> bool
+{
+    let owner = Owner();
+    let single = tuples::Make<Owner>(owner);
+    let alias = single.Last();
+    return alias.number == 21 and drops == 0;
+}
+
+fn Entry() -> i32
+{
+    let single = tuples::Make<i32>(7);
+    if (single.Count() != 1usize or single.Empty()) return 1;
+    if (single.First() != 7 or single.Last() != 7) return 2;
+    single.Set(8);
+    single.ReplaceFirst(9);
+    single.ReplaceLast(10);
+    if (single.First() != 10 or single.data[0usize] != 10) return 3;
+    let inferred = tuples::Make("single");
+    if (inferred.First() != "single" or inferred.Last() != "single") return 4;
+    let direct = tuples::Tuple<i32>(12);
+    let forwarded = Forward<i32>(13);
+    let alias = std::Tuple<i32>(14);
+    if (direct.First() != 12 or forwarded.Last() != 13 or alias.First() != 14) return 5;
+    let empty = tuples::Make();
+    let directEmpty = tuples::Tuple();
+    let forwardedEmpty = Forward();
+    empty.Set();
+    if (not empty.Empty() or empty.Count() != 0usize) return 6;
+    if (not directEmpty.Empty() or not forwardedEmpty.Empty()) return 7;
+    let box = PackBox<i32>(15);
+    if (box.Head() != 15 or box.Read(16) != 16) return 8;
+    let pairBox = PackBox<i32, string>(17, "overloaded");
+    if (pairBox.Read() != "overloaded" or pairBox.MissingArray()[0usize] != "overloaded") return 10;
+    let arrayPayload = tuples::Make([31, 32, 33]);
+    if (arrayPayload.First().Count() != 3usize or arrayPayload.Last()[1usize] != 32) return 11;
+    if (not CheckOwner() or drops != 1) return 9;
+    console::PrintLine("short/empty Tuple and generic pack dispatch: passed");
+    return 0;
+}

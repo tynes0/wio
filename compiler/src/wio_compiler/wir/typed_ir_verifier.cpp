@@ -1342,8 +1342,14 @@ namespace wio::wir::typed
                         const bool packSizeWithoutValue = instruction.intrinsicFamily == IntrinsicFamily::Pack &&
                                                           instruction.selector == "Size" &&
                                                           instruction.operands.empty();
+                        const Type* packTarget = module.types.tryGet(instruction.targetType);
+                        const bool emptyPackArray = instruction.intrinsicFamily == IntrinsicFamily::Pack &&
+                                                    instruction.selector == "Array" && instruction.operands.empty() &&
+                                                    packTarget && packTarget->kind == TypeKind::PackStorage &&
+                                                    packTarget->name.empty() && packTarget->arguments.empty() &&
+                                                    instruction.resultType == instruction.targetType;
                         if (instruction.intrinsicFamily == IntrinsicFamily::None || instruction.selector.empty() ||
-                            (instruction.operands.empty() && !packSizeWithoutValue) ||
+                            (instruction.operands.empty() && !packSizeWithoutValue && !emptyPackArray) ||
                             instruction.signatureTypes.size() != instruction.operands.size() ||
                             !module.types.tryGet(instruction.targetType) || !signaturesMatch)
                         {

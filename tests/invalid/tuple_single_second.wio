@@ -1,0 +1,8 @@
+use std::tuple as tuples;
+
+fn Entry() -> i32
+{
+    let single = tuples::Make<i32>(7);
+    single.Second();
+    return 0;
+}

@@ -2558,11 +2558,14 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                         return "std::tuple_size_v<" + cppType(instruction.targetType) + ">";
                     if (instruction.selector == "Array")
                     {
+                        if (instruction.operands.empty())
+                            return cppType(instruction.resultType) + "{}";
                         const Type& receiverType = module_.types.get(valueType(instruction.operands.front()));
                         const Type& receiverValueType = receiverType.kind == TypeKind::Reference
                                                             ? module_.types.get(receiverType.arguments.front())
                                                             : receiverType;
-                        if (instruction.operands.size() == 1 && receiverValueType.kind == TypeKind::PackStorage)
+                        if (instruction.operands.size() == 1 && receiverValueType.kind == TypeKind::PackStorage &&
+                            receiverValueType.arguments == module_.types.get(instruction.resultType).arguments)
                         {
                             const std::string receiver = operand(instruction.operands.front()) +
                                                          (receiverType.kind == TypeKind::Reference ? ".read()" : "");

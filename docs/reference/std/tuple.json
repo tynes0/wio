@@ -1,6 +1,6 @@
 {
   "name": "tuple",
-  "baseline": "0.20.17",
+  "baseline": "0.20.18",
   "sourcePath": "std/tuple.wio",
   "sourceSha256": "bfa004db6c779c141dd2f74aca613dd40af0c16a4ce8dfdecd0a1c9ac3c16582",
   "overview": {
@@ -8,8 +8,8 @@
     "tr": "Konumsal inceleme/değiştirme sağlayan farklı türde tuple değerleri."
   },
   "notes": {
-    "en": "Tuple positions retain their concrete types; a tuple is not an untyped dynamic list. Set and Replace variants must respect receiver mutation versus returned-copy signatures.",
-    "tr": "Tuple konumu somut türünü korur; türsüz dinamik liste değildir. Set ve Replace alıcı değişimi/dönen kopya imzalarını izlemelidir."
+    "en": "Tuple positions retain concrete types. Make()/Tuple() create an empty tuple with Count() == 0 and Empty() == true; Set() accepts its empty pack. First/Last and their Replace variants require one element; Second/ReplaceSecond require two. Unavailable positions are rejected during analysis, not returned as Option. Set/Replace mutate the tuple.",
+    "tr": "Tuple konumları somut türünü korur. Make()/Tuple() boş tuple oluşturur; Count() == 0 ve Empty() == true olur, Set() boş paketi kabul eder. First/Last ve Replace biçimleri bir, Second/ReplaceSecond iki eleman ister. Olmayan konumlar Option dönmez; analizde reddedilir. Set/Replace tuple üzerinde değişiklik yapar."
   },
   "nativeHeaders": [],
   "entries": [
@@ -562,10 +562,6 @@
       "native": false,
       "nativeSymbol": null,
       "compatibility": false,
-      "development": {
-        "en": "* Explicit/inferred concrete heterogeneous packs of at least two elements are qualified on native and VM, including forwarding. Singleton Tuple dispatch remains blocked by KI-032.",
-        "tr": "* En az iki elemanlı açık/çıkarılan somut heterojen paketler, paket aktarımı dahil native ve VM üzerinde doğrulanmıştır. Tek elemanlı Tuple dispatch KI-032 nedeniyle engellidir."
-      },
       "parameters": [
         {
           "name": "args",
@@ -622,7 +618,7 @@
     }
   ],
   "development": {
-    "en": "* Concrete heterogeneous Tuple construction, Make, access, writes and lifecycle are qualified for packs with at least two elements. Singleton Tuple dispatch still materializes out-of-range Second/ReplaceSecond members (KI-032); do not infer full short/empty-pack support from the raw VM storage tests.",
-    "tr": "* En az iki elemanlı somut heterojen paketlerde Tuple oluşturma, Make, erişim, yazma ve yaşam döngüsü doğrulanmıştır. Tek elemanlı Tuple dispatch hâlâ sınır dışı Second/ReplaceSecond üyelerini üretir (KI-032); ham VM storage testleri kısa/boş Tuple desteğinin tamamlandığı anlamına gelmez."
+    "en": "* Ordinary empty/singleton/multi-element construction and positional calls are supported. Taking an available generic-owner instance method as a callable value remains KI-033; this is separate from ordinary method invocation.",
+    "tr": "* Boş/tek/çok elemanlı oluşturma ve konumsal method çağrıları desteklenir. Kullanılabilir generic-owner instance methodunu callable değere bağlama KI-033 kapsamında açıktır; sıradan method çağrısından ayrıdır."
   }
 }

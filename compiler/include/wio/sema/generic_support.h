@@ -56,6 +56,8 @@ namespace wio::sema::generic_support
     std::optional<std::size_t> tryResolveConcretePackElementIndex(
         const ParsedPackElementBinding& binding,
         std::size_t packSize);
+    std::optional<ParsedPackElementBinding> findUnavailablePackElement(const Ref<Type>& type,
+                                                                       const GenericBindingSet& bindings);
     std::optional<std::string> tryGetSymbolicPackReferenceName(const Ref<Type>& type);
     std::optional<std::string> tryGetNormalizedSymbolicPackName(const Ref<Type>& type);
     std::size_t getMinimumGenericArgumentCount(

@@ -38,6 +38,29 @@ strategy. Never use unordered traversal as a stable serialization order.
 A queue represents FIFO operations; check empty/dequeue behavior. A tuple groups
 heterogeneous positions rather than a resizable sequence of one element type.
 
+Empty and singleton tuples are valid. A positional member is available only
+when its position exists: First/Last require one element; Second requires two.
+The Replace variants have the same arity limits. Invalid positions are analysis
+errors, not Option results. Count, Empty and Set also work on an empty tuple.
+
+```wio
+use std::tuple as tuples;
+
+fn Entry() -> i32
+{
+    let empty = tuples::Make();
+    let single = tuples::Make(7);
+    single.ReplaceLast(9);
+    return empty.Empty() and single.First() == 9 ? 0 : 1;
+}
+```
+
+This applies to signatures indexed into a concrete generic owner pack, not just
+Tuple. Applicable method slots retain their identities; required interface
+contracts, invalid fields and invalid base types do not become optional.
+Calling a method normally is distinct from binding `single.First` as a callable
+value; the latter remains [KI-033](../WIO_KNOWN_ISSUES.md).
+
 ## Spans and buffers
 
 A span views a bounded region without becoming an owner of independent contents.
@@ -76,5 +99,5 @@ element order; ordinary sort is not a stability promise.
 Method signatures distinguish mutable receivers from returned copies. Clear/
 Clone/Sorted/With-style names must be read with that signature; name similarity
 is not enough. Missing lookup, an explicitly stored null, empty collection and
-out-of-range access are different states. The current tuple, resource and array
-Get VM restrictions are listed beside their APIs and in [known issues](../WIO_KNOWN_ISSUES.md).
+out-of-range access are different states. Current qualification boundaries and
+remaining limitations are listed beside their APIs and in [known issues](../WIO_KNOWN_ISSUES.md).

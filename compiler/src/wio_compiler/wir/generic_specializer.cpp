@@ -236,6 +236,7 @@ namespace wio::wir
                     return;
 
                 auto methods = currentType.methods;
+                std::unordered_set<std::uint32_t> unavailableSlots;
                 for (auto& method : methods)
                 {
                     const auto source = templates_.find(method.function);
@@ -265,6 +266,19 @@ namespace wio::wir
                     Bindings ownerBindings;
                     if (!bind(source->second.ownerType, owner, ownerBindings))
                         continue;
+                    const bool unavailable =
+                        hasUnavailablePackElement(source->second.returnType, ownerBindings) ||
+                        std::ranges::any_of(source->second.parameters | std::views::drop(1),
+                                            [&](const Parameter& parameter)
+                                            { return hasUnavailablePackElement(parameter.type, ownerBindings); });
+                    if (unavailable)
+                    {
+                        // A bound pack has no such member signature. Keep the
+                        // original slots of applicable members stable; do not
+                        // turn an open implementation into a dispatch target.
+                        unavailableSlots.insert(method.slot);
+                        continue;
+                    }
                     Bindings cache;
                     // A concrete semantic type can be interned before its
                     // generic declaration has finished populating every
@@ -281,7 +295,7 @@ namespace wio::wir
                         const TypeId concrete = substitute(parameter, ownerBindings, cache);
                         const Type& concreteType = module_.types.get(concrete);
                         if ((concreteType.kind == TypeKind::TypePack || concreteType.kind == TypeKind::ValuePack) &&
-                            !concreteType.arguments.empty())
+                            !openType(concrete))
                             concreteParameters.insert(concreteParameters.end(), concreteType.arguments.begin(),
                                                       concreteType.arguments.end());
                         else
@@ -302,6 +316,13 @@ namespace wio::wir
                                                   method.parameterTypes.end());
                     request.resultType = method.returnType;
                     method.function = instantiate(request);
+                }
+                if (!unavailableSlots.empty())
+                {
+                    std::erase_if(methods,
+                                  [&](const MethodLayout& method) { return unavailableSlots.contains(method.slot); });
+                    auto& removed = unavailableMethodSlots_[id];
+                    removed.insert(unavailableSlots.begin(), unavailableSlots.end());
                 }
                 if (module_.types.get(id).methods != methods)
                 {
@@ -363,6 +384,7 @@ namespace wio::wir
             std::unordered_map<FunctionId, Function, IdHash> templates_;
             std::unordered_map<std::string, std::vector<FunctionId>> lifecycleTemplates_;
             std::unordered_map<TypeId, std::vector<MethodLayout>, IdHash> processedMethods_;
+            std::unordered_map<TypeId, std::unordered_set<std::uint32_t>, IdHash> unavailableMethodSlots_;
             std::unordered_map<std::string, FunctionId> instances_;
             std::unordered_map<FunctionId, std::string, IdHash> instanceKeys_;
             std::unordered_map<FunctionId, std::size_t, IdHash> instanceCounts_;
@@ -412,6 +434,10 @@ namespace wio::wir
                     }
                     if (openType(descriptor.type))
                         continue;
+                    if (const auto removed = unavailableMethodSlots_.find(descriptor.type);
+                        removed != unavailableMethodSlots_.end())
+                        std::erase_if(descriptor.methods, [&](const ReflectedMethodDescriptor& method)
+                                      { return removed->second.contains(method.slot); });
                     for (const auto& method : type->methods)
                     {
                         const auto found = implementations.find(method.function);
@@ -522,6 +548,32 @@ namespace wio::wir
                                                                           { return openType(parameter); });
                                            });
             }
+            bool hasUnavailablePackElement(TypeId id, const Bindings& bindings) const
+            {
+                std::unordered_set<TypeId, IdHash> visited;
+                std::function<bool(TypeId)> visit = [&](TypeId current)
+                {
+                    const Type* type = module_.types.tryGet(current);
+                    if (!type || !visited.insert(current).second)
+                        return false;
+                    if (type->kind == TypeKind::GenericParameter)
+                        if (const auto element = sema::generic_support::tryParsePackElementBindingName(type->name))
+                            for (const auto& [parameter, bound] : bindings)
+                            {
+                                const Type& parameterType = module_.types.get(parameter);
+                                const Type& pack = module_.types.get(bound);
+                                if (parameterType.kind == TypeKind::GenericParameterPack &&
+                                    parameterType.name == element->packName && !openType(bound) &&
+                                    (pack.kind == TypeKind::TypePack || pack.kind == TypeKind::ValuePack ||
+                                     pack.kind == TypeKind::PackStorage) &&
+                                    !sema::generic_support::tryResolveConcretePackElementIndex(*element,
+                                                                                               pack.arguments.size()))
+                                    return true;
+                            }
+                    return visit(type->extentParameter) || std::ranges::any_of(type->arguments, visit);
+                };
+                return visit(id);
+            }
             bool typeReferencesBindings(TypeId id, const Bindings& bindings,
                                         std::unordered_set<TypeId, IdHash>& visiting) const
             {
@@ -630,6 +682,8 @@ namespace wio::wir
                             return false;
                     Type pack{.kind = TypeKind::TypePack, .name = module_.types.get(p->arguments.back()).name};
                     pack.arguments.insert(pack.arguments.end(), a->arguments.begin() + fixedCount, a->arguments.end());
+                    if (!openType(actual))
+                        pack.name.clear();
                     return bind(p->arguments.back(), module_.types.intern(std::move(pack)), bindings);
                 }
                 if (p->kind != a->kind || p->arguments.size() != a->arguments.size())
@@ -695,6 +749,8 @@ namespace wio::wir
                         if (parameterType.kind == TypeKind::GenericParameterPack && parameterType.name == type.name)
                         {
                             type.arguments = pack.arguments;
+                            if (!openType(bound))
+                                type.name.clear();
                             break;
                         }
                     }
@@ -763,7 +819,7 @@ namespace wio::wir
                         const TypeId concrete = substitute(parameter, bindings, cache);
                         const Type& concreteType = module_.types.get(concrete);
                         if ((concreteType.kind == TypeKind::TypePack || concreteType.kind == TypeKind::ValuePack) &&
-                            !concreteType.arguments.empty())
+                            !openType(concrete))
                             concreteParameters.insert(concreteParameters.end(), concreteType.arguments.begin(),
                                                       concreteType.arguments.end());
                         else
