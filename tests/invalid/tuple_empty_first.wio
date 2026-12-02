@@ -1,0 +1,8 @@
+use std::tuple as tuples;
+
+fn Entry() -> i32
+{
+    let empty = tuples::Make();
+    empty.First();
+    return 0;
+}

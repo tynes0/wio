@@ -4,6 +4,8 @@
 #include "wio/sema/type_queries.h"
 
 #include <algorithm>
+#include <functional>
+#include <unordered_set>
 
 namespace wio::sema::generic_support
 {
@@ -83,6 +85,72 @@ namespace wio::sema::generic_support
         if (binding.value == 0 || binding.value > packSize)
             return std::nullopt;
         return packSize - binding.value;
+    }
+
+    std::optional<ParsedPackElementBinding> findUnavailablePackElement(const Ref<Type>& type,
+                                                                       const GenericBindingSet& bindings)
+    {
+        if (bindings.packBindings.empty())
+            return std::nullopt;
+        std::unordered_set<const Type*> visited;
+        std::function<std::optional<ParsedPackElementBinding>(Ref<Type>)> visit =
+            [&](Ref<Type> current) -> std::optional<ParsedPackElementBinding>
+        {
+            current = type_queries::unwrapAliasType(current);
+            if (!current || !visited.insert(current.Get()).second)
+                return std::nullopt;
+            if (current->kind() == TypeKind::GenericParameter)
+            {
+                const auto element = tryParsePackElementBindingName(current.AsFast<GenericParameterType>()->name);
+                if (element && !bindings.packAliases.contains(element->packName))
+                    if (const auto pack = bindings.packBindings.find(element->packName);
+                        pack != bindings.packBindings.end() &&
+                        !tryResolveConcretePackElementIndex(*element, pack->second.size()))
+                        return element;
+            }
+            std::vector<Ref<Type>> children;
+            switch (current->kind())
+            {
+            case TypeKind::Reference:
+                children = {current.AsFast<ReferenceType>()->referredType};
+                break;
+            case TypeKind::Nullable:
+                children = {current.AsFast<NullableType>()->valueType};
+                break;
+            case TypeKind::Array:
+                children = {current.AsFast<ArrayType>()->elementType, current.AsFast<ArrayType>()->extentType};
+                break;
+            case TypeKind::Dictionary:
+                children = {current.AsFast<DictionaryType>()->keyType, current.AsFast<DictionaryType>()->valueType};
+                break;
+            case TypeKind::AsyncTask:
+                children = {current.AsFast<AsyncTaskType>()->valueType};
+                break;
+            case TypeKind::Function:
+                children = current.AsFast<FunctionType>()->paramTypes;
+                children.push_back(current.AsFast<FunctionType>()->returnType);
+                break;
+            case TypeKind::Struct:
+                children = current.AsFast<StructType>()->genericArguments;
+                break;
+            case TypeKind::ValuePackView:
+                children = current.AsFast<ValuePackViewType>()->elementTypes;
+                break;
+            case TypeKind::TypePackView:
+                children = current.AsFast<TypePackViewType>()->elementTypes;
+                break;
+            case TypeKind::PackStorage:
+                children = current.AsFast<PackStorageType>()->elementTypes;
+                break;
+            default:
+                break;
+            }
+            for (const auto& child : children)
+                if (auto unavailable = visit(child))
+                    return unavailable;
+            return std::nullopt;
+        };
+        return visit(type);
     }
 
     std::optional<std::string> tryGetSymbolicPackReferenceName(const Ref<Type>& type)

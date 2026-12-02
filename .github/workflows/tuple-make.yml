@@ -2,7 +2,16 @@ name: tuple and release tools patch validation
 
 on:
   workflow_dispatch:
+    inputs:
+      execution_only:
+        description: "Requalify only pack execution after a runtime-only follow-up"
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      execution_only:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,18 +44,32 @@ jobs:
       - name: Configure the reviewed patch gates
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build compiler, VM and version metadata consumers
+        if: ${{ !inputs.execution_only }}
         run: >
           cmake --build build --parallel 2 --target wio_app wio_vm_runner
           wio_vm_pack_storage_test wio_version wio_sdk_version_contract_test
           wio_vm_object_lifecycle_execution_test wio_vm_value_model_execution_test
-          wio_vm_exceptional_cleanup_test
+          wio_vm_exceptional_cleanup_test wio_typed_wir_short_pack_test
+          wio_typed_wir_value_container_surface_test wio_wir_cpp_backend_test
       - name: Qualify concrete packs and maintainer tools
+        if: ${{ !inputs.execution_only }}
         env:
           WIO_ROOT: ${{ github.workspace }}
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
           --output-junit tuple-tools.xml
-          -R "^(wio_vm_(pack_storage|object_lifecycle_execution|value_model_execution|exceptional_cleanup|parity_(tuple_make|tuple_cleanup|component_values|owned_resources|owned_globals|array_get))|wio_invalid_tuple_make_wrong_return|wio_test_(version_tool(_build)?|workspace_cleanup|function_parameter_pack(_explicit_type_arguments|_constraints|_defaults)?_run|pack_storage_write_semantics_run|pack_meta_and_generic_declarations_run|std_meta_pack_algorithms_run)|wio_sdk_version_contract|wio_reference_(inventory|links))$"
+          -R "^(wio_typed_wir_(short_pack|value_container_surface)|wio_wir_cpp_backend|wio_vm_(pack_storage|object_lifecycle_execution|value_model_execution|exceptional_cleanup|parity_(tuple_make|tuple_cleanup|tuple_short_pack|tuple_short_repro|component_values|owned_resources|owned_globals|array_get))|wio_invalid_tuple_(make_wrong_return|single_.*|empty_.*|pack_overload_unavailable)|wio_test_(version_tool(_build)?|workspace_cleanup|function_parameter_pack(_explicit_type_arguments|_constraints|_defaults)?_run|pack_storage_write_semantics_run|pack_meta_and_generic_declarations_run|std_meta_pack_algorithms_run)|wio_sdk_version_contract|wio_reference_(inventory|links))$"
+      - name: Build pack execution follow-up consumers
+        if: inputs.execution_only
+        run: cmake --build build --parallel 2 --target wio_app wio_vm_runner wio_vm_pack_storage_test
+      - name: Qualify only the affected pack execution path
+        if: inputs.execution_only
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit tuple-tools.xml
+          -R "^(wio_vm_pack_storage|wio_vm_parity_tuple_(make|cleanup|short_pack|short_repro)|wio_test_pack_(storage_write_semantics|meta_and_generic_declarations)_run)$"
       - name: Preserve scoped evidence
         if: always()
         uses: actions/upload-artifact@v4

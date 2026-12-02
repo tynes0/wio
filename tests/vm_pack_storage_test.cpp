@@ -40,7 +40,11 @@ namespace
                        bc::Type{.kind = 29, .arguments = {3}, .flags = 1},
                        bc::Type{.kind = 29, .arguments = {1}, .flags = 1},
                        bc::Type{.kind = 29, .arguments = {1}},
-                       bc::Type{.kind = 27}};
+                       bc::Type{.kind = 27},
+                       bc::Type{.kind = 27, .arguments = {1}},
+                       bc::Type{.kind = 31, .arguments = {1}},
+                       bc::Type{.kind = 27, .arguments = {10}},
+                       bc::Type{.kind = 27, .arguments = {9}}};
         const auto add = [&](std::uint32_t resultType, std::vector<std::pair<std::uint32_t, std::uint32_t>> parameters,
                              std::vector<bc::Instruction> instructions, std::uint32_t returned)
         {
@@ -76,6 +80,17 @@ namespace
                 4);
         }
 
+        auto single = intrinsic(1, 9, 0, {0});
+        single.targetType = 9;
+        add(9, {{0, 1}}, {single}, 1);
+        add(9, {{0, 9}}, {single}, 1);
+        auto nestedArray = intrinsic(1, 11, 0, {0});
+        nestedArray.targetType = 11;
+        add(11, {{0, 10}}, {nestedArray}, 1);
+        auto nestedPack = intrinsic(1, 12, 0, {0});
+        nestedPack.targetType = 12;
+        add(12, {{0, 9}}, {nestedPack}, 1);
+        add(9, {{0, 3}}, {single}, 1);
         return value;
     }
 
@@ -123,6 +138,28 @@ int main()
     ok &= expect(changed.succeeded() && changed.value().asSignedInteger() == 99, "Pack element borrow write failed");
     const auto readonly = machine.invoke(9, mutation);
     ok &= expect(!readonly.succeeded() && readonly.error().code == "WVM1042", "Readonly pack borrow admitted a write");
+    const auto singleton = machine.invoke(10, std::span{values, 1});
+    ok &= expect(singleton.succeeded() && singleton.value().elementCount() == 1 &&
+                     singleton.value().element(0)->asSignedInteger() == 42,
+                 "Singleton scalar must be packed, not copied");
+    if (!singleton.succeeded())
+        return 1;
+    const vm::Value singleArgument[] = {singleton.value()};
+    const auto singleCopy = machine.invoke(11, singleArgument);
+    ok &= expect(singleCopy.succeeded() && singleCopy.value().element(0)->asSignedInteger() == 42,
+                 "Singleton pack copy must retain its shape");
+    const vm::Value arrayArgument[] = {vm::Value::array({vm::Value::signedInteger(7), vm::Value::signedInteger(8)})};
+    const auto arrayPack = machine.invoke(12, arrayArgument);
+    ok &= expect(arrayPack.succeeded() && arrayPack.value().elementCount() == 1 &&
+                     arrayPack.value().element(0)->elementCount() == 2,
+                 "Array payload must not be flattened as pack storage");
+    const auto nested = machine.invoke(13, singleArgument);
+    ok &= expect(nested.succeeded() && nested.value().elementCount() == 1 &&
+                     nested.value().element(0)->element(0)->asSignedInteger() == 42,
+                 "Nested pack payload must not be mistaken for a same-shape copy");
+    const auto wrongPayload = machine.invoke(14, arguments);
+    ok &= expect(!wrongPayload.succeeded() && wrongPayload.error().code == "WVM1243",
+                 "A mismatched pack cannot be wrapped as a scalar singleton payload");
     if (ok)
         std::cout << "VM pack storage: passed\n";
     return ok ? 0 : 1;

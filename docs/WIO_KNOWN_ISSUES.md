@@ -32,7 +32,7 @@ wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 ## Current delivery disposition (owner-confirmed 2026-11-30)
 
 Open actual KI implementation defects are assigned to **0.20.x**, explicitly
-including KI-021 through KI-032. Reproduce/audit older open entries before
+including KI-021 through KI-033. Reproduce/audit older open entries before
 implementation; historical snapshot labels are not a fresh failure or pass.
 Already-fixed entries remain history. Current-behavior defects must not be
 deferred merely because their fix touches frontend, std or native/module code.
@@ -63,8 +63,8 @@ compares both return types under the same bindings, while keeping symbolic AST
 annotations intact for later specialization. Forwarded symbolic packs retain
 their identity instead of becoming empty packs. Wrong concrete returns remain
 errors. Native/VM regressions cover explicit/inferred and forwarded heterogeneous
-packs with two or more elements. Singleton dispatch remains a separate KI-032
-limitation; the API marker now explains that boundary rather than the old error.
+packs with two or more elements. KI-032 subsequently extends the qualified
+dispatch surface to singleton and empty packs in 0.20.18.
 
 ### KI-022 — resource Owned example fails in VM (fixed in 0.20.13)
 
@@ -123,16 +123,43 @@ counts, not just exit codes. Raw-codec tests preserve bounds and readonly-write
 rejections. This closes the observed two-element example and qualified larger
 packs, not all short/empty Tuple APIs or native/SDK tuple marshalling; see KI-032.
 
-### KI-032 — singleton Tuple dispatch includes unavailable pack members (open)
+### KI-032 — singleton Tuple dispatch includes unavailable pack members (fixed in 0.20.18)
 
 `docs/reference/known-issues/tuple-short-pack.wio` passes frontend analysis with
 the KI-021 fix, but native emission rejects canonical dispatch for the one-element
 `Tuple<i32>` with WCPP1212. `Second` and `ReplaceSecond` still expose out-of-range
 pack types in the fully materialized object method table, even though the program
-only calls `First`. The reproducer is retained, not removed to make the broader
-tuple regression pass. Public short/empty Tuple behavior is not qualified by the
-raw VM empty-storage test. This remains an actual 0.20.x defect; two-or-more-element
-heterogeneous tuples are the qualified boundary in 0.20.15.
+only calls `First`. The original reproducer remains in the regression gate.
+
+Concrete owner-pack specialization now excludes methods whose signature indexes
+an absent element, without renumbering applicable slots or weakening interface
+or canonical-dispatch validation. Reflection drops the same unavailable methods.
+Direct member access and overload selection reject those signatures in frontend
+analysis. Empty packs retain concrete identity through binding/substitution and
+zero-operand Array construction is accepted only for concrete empty pack storage.
+The native emitter handles that construction without reading a nonexistent
+receiver. VM construction distinguishes a singleton payload from copying storage
+using its declared operand type and concrete shape, not its runtime Array kind.
+
+Native/VM source regressions cover empty/singleton direct constructors, Make,
+inference, forwarding, Set/Replace, custom generic pack owners, overloaded and
+nested signatures, array payloads and exactly-once object destruction. IR tests
+check retained slot identities, reflection, and malformed empty construction;
+raw VM tests retain bounds/readonly/shape failures and exercise scalar, array and
+nested-pack payloads. This is not full native/SDK tuple marshalling closure or a
+claim that bound instance-method values work; the latter is KI-033.
+
+### KI-033 — bound generic-owner method value is not lowered (open)
+
+Discovered on 2026-12-03 while qualifying KI-032. The retained
+`docs/reference/known-issues/bound-method-value.wio` assigns `single.First` to
+`fn() -> i32`. Analysis accepts it, but Typed WIR verification reports WIR1445:
+the function reference does not pin a matching callable declaration. The
+published 0.20.17 compiler reproduces the same failure, so this is not introduced
+by 0.20.18. Normal `single.First()` invocation is qualified separately. Capturing
+an instance receiver in a callable value needs its own lowering/ownership fix;
+it remains an actual 0.20.x follow-up, not a passing short-pack test or a removed
+reproducer.
 
 ### KI-025 — guarded nullable callable body is rejected (fixed in 0.20.16)
 

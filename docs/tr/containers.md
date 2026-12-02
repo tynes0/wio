@@ -36,6 +36,29 @@ Unordered dolaşımı sabit serileştirme sırası olarak kullanmayın. Kuyruk F
 işlemlerini temsil eder; boşken dequeue sözleşmesine bakın. Tuple, tek türden
 büyüyen dizi yerine farklı türlerde konumları gruplar.
 
+Boş ve tek elemanlı tuple geçerlidir. Konumsal üye yalnızca konum mevcutsa
+kullanılır: First/Last bir, Second iki eleman ister. Replace biçimlerinin eleman
+sayısı sınırı aynıdır. Olmayan konumlar Option sonucu değil analiz hatasıdır.
+Count, Empty ve Set boş tuple üzerinde de çalışır.
+
+```wio
+use std::tuple as tuples;
+
+fn Entry() -> i32
+{
+    let empty = tuples::Make();
+    let single = tuples::Make(7);
+    single.ReplaceLast(9);
+    return empty.Empty() and single.First() == 9 ? 0 : 1;
+}
+```
+
+Bu kural yalnızca Tuple için değil, somut generic owner paketini indisleyen
+imzalar için geçerlidir. Kullanılabilir method slotlarının kimliği korunur;
+zorunlu interface sözleşmeleri, geçersiz field ve base türleri isteğe bağlı olmaz.
+Normal method çağrısı ile `single.First` ifadesini callable değere bağlamak
+farklıdır; ikinci durum [KI-033](../WIO_KNOWN_ISSUES.md) kapsamında açıktır.
+
 ## Span ve buffer
 
 Span sınırlandırılmış bölgeyi bağımsız içerik sahibi olmadan görüntüler.
@@ -72,5 +95,5 @@ elemanların sırasını korur; sıradan sort kararlılık sözü değildir.
 
 İmzalar değişen receiver ile dönen kopyayı ayırır. Clear/Clone/Sorted/With gibi
 isimleri imzayla birlikte okuyun; isim benzerliği yetmez. Eksik arama, açıkça
-saklanmış null, boş koleksiyon ve sınır dışı erişim farklıdır. Mevcut tuple,
-resource ve array Get VM kısıtları kendi API'lerinde ve [bilinen hatalarda](../WIO_KNOWN_ISSUES.md) bulunur.
+saklanmış null, boş koleksiyon ve sınır dışı erişim farklıdır. Güncel doğrulama
+sınırları ve kalan kısıtlar kendi API'lerinde ve [bilinen hatalarda](../WIO_KNOWN_ISSUES.md) bulunur.

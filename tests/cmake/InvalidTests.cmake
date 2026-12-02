@@ -6,6 +6,10 @@ foreach(nullable_failure IN ITEMS or reassignment branch_write loop_write condit
         "Called expression is not a function or struct")
     wio_test_labels(wio_invalid_nullable_flow_${nullable_failure} invalid nullable flow callable)
 endforeach()
+add_wio_failure_test(wio_invalid_tuple_pack_overload_unavailable
+    "${CMAKE_SOURCE_DIR}/tests/invalid/tuple_pack_overload_unavailable.wio"
+    "No matching overload")
+wio_test_labels(wio_invalid_tuple_pack_overload_unavailable invalid generic pack tuple)
 add_wio_failure_test(wio_invalid_nullable_flow_conditional_write
     "${CMAKE_SOURCE_DIR}/tests/invalid/nullable_flow_conditional_write.wio"
     "Member access requires a non-null value")
@@ -15,6 +19,13 @@ add_wio_failure_test(wio_invalid_tuple_make_wrong_return
     "${CMAKE_SOURCE_DIR}/tests/invalid/tuple_make_wrong_return.wio"
     "Return type mismatch")
 wio_test_labels(wio_invalid_tuple_make_wrong_return invalid generic pack tuple)
+
+foreach(tuple_failure IN ITEMS single_second single_replace_second empty_first empty_last)
+    add_wio_failure_test(wio_invalid_tuple_${tuple_failure}
+        "${CMAKE_SOURCE_DIR}/tests/invalid/tuple_${tuple_failure}.wio"
+        "pack element .* is out of range")
+    wio_test_labels(wio_invalid_tuple_${tuple_failure} invalid generic pack tuple)
+endforeach()
 
 add_wio_failure_test(wio_invalid_native_callback_async_borrow_contract
     "${CMAKE_SOURCE_DIR}/tests/invalid/native_callback_async_borrow_contract.wio"

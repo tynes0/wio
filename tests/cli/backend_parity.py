@@ -25,6 +25,8 @@ parser.add_argument(
         "array_get",
         "tuple_make",
         "tuple_cleanup",
+        "tuple_short_pack",
+        "tuple_short_repro",
         "nullable_flow",
         "nullable_fields",
         "nullable_compound_repro",
@@ -57,6 +59,7 @@ with tempfile.TemporaryDirectory(prefix="parity-", dir=options.scratch.resolve()
         "nullable_compound_repro": "nullable-compound-callable.wio",
         "nullable_field_repro": "nullable-field.wio",
         "object_return_chain": "object-return-chain-cleanup.wio",
+        "tuple_short_repro": "tuple-short-pack.wio",
     }.get(options.fixture)
     source = (root / "docs/reference/known-issues" / reproducer if reproducer
               else root / "tests/parity" / (options.fixture + ".wio"))

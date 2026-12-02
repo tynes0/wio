@@ -302,6 +302,23 @@ namespace wio::vm
                 }
         }
 
+        [[nodiscard]] std::uint32_t declaredValueType(const bytecode::Function& function, const std::uint32_t value)
+        {
+            for (const auto& parameter : function.parameters)
+                if (parameter.value == value)
+                    return parameter.type;
+            for (const auto& block : function.blocks)
+            {
+                for (const auto& parameter : block.parameters)
+                    if (parameter.value == value)
+                        return parameter.type;
+                for (const auto& instruction : block.instructions)
+                    if (instruction.result == value)
+                        return instruction.resultType;
+            }
+            return bytecode::InvalidIndex;
+        }
+
         [[nodiscard]] bool isOwnedValue(const bytecode::Function& function, const std::uint32_t value)
         {
             for (const auto& parameter : function.parameters)
@@ -4536,7 +4553,20 @@ namespace wio::vm
                     const auto& elementTypes = module.types[instruction.resultType].arguments;
                     std::vector<Value> elements;
                     elements.reserve(elementTypes.size());
+                    const auto declaredOperandType =
+                        instruction.operands.size() == 1
+                            ? declaredValueType(*frame.function, instruction.operands.front())
+                            : bytecode::InvalidIndex;
+                    auto operandType = declaredOperandType;
+                    for (unsigned depth = 0; operandType < module.types.size() && depth < 32 &&
+                                             module.types[operandType].kind == TypeReference &&
+                                             module.types[operandType].arguments.size() == 1;
+                         ++depth)
+                        operandType = module.types[operandType].arguments.front();
                     const bool copiesStorage = instruction.operands.size() == 1 && receiver &&
+                                               operandType < module.types.size() &&
+                                               module.types[operandType].kind == TypePackStorage &&
+                                               module.types[operandType].arguments == elementTypes &&
                                                instruction.targetType < module.types.size() &&
                                                module.types[instruction.targetType].kind == TypePackStorage;
                     if (copiesStorage)
@@ -4550,6 +4580,8 @@ namespace wio::vm
                     {
                         if (instruction.operands.size() != elementTypes.size())
                             return fail("WVM1243", "Pack Array operand count differs from its concrete storage");
+                        if (instruction.operands.size() == 1 && declaredOperandType != elementTypes.front())
+                            return fail("WVM1243", "Singleton pack payload type differs from its concrete storage");
                         for (const auto operand : instruction.operands)
                         {
                             const auto* value = read(operand);

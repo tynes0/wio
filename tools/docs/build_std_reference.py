@@ -273,8 +273,8 @@ def build(output):
                         entries=[], examples=[])
         if module == 'tuple':
             document['development'] = dict(
-                en='* Concrete heterogeneous Tuple construction, Make, access, writes and lifecycle are qualified for packs with at least two elements. Singleton Tuple dispatch still materializes out-of-range Second/ReplaceSecond members (KI-032); do not infer full short/empty-pack support from the raw VM storage tests.',
-                tr='* En az iki elemanlı somut heterojen paketlerde Tuple oluşturma, Make, erişim, yazma ve yaşam döngüsü doğrulanmıştır. Tek elemanlı Tuple dispatch hâlâ sınır dışı Second/ReplaceSecond üyelerini üretir (KI-032); ham VM storage testleri kısa/boş Tuple desteğinin tamamlandığı anlamına gelmez.')
+                en='* Ordinary empty/singleton/multi-element construction and positional calls are supported. Taking an available generic-owner instance method as a callable value remains KI-033; this is separate from ordinary method invocation.',
+                tr='* Boş/tek/çok elemanlı oluşturma ve konumsal method çağrıları desteklenir. Kullanılabilir generic-owner instance methodunu callable değere bağlama KI-033 kapsamında açıktır; sıradan method çağrısından ayrıdır.')
         if module == 'attribute':
             document['development'] = dict(
                 en='* The combined Around/Pre/Post handbook recipe currently executes only its body in VM (KI-030). Metadata composition and checked derive recipes pass both backends; this is not a claim that all attributes are unavailable.',
@@ -298,10 +298,6 @@ def build(output):
             cpp = re.search(r'(?:CppName|cpp::name)\(([^\n]+?)\)', prefix)
             entry['nativeSymbol'] = cpp[1].strip().strip('"') if cpp else None
             entry['compatibility'] = bool(entry['name'].startswith('Try') or entry['name'].endswith(('Raw', 'ResultValue')))
-            if module == 'tuple' and entry['name'] == 'Make' and kind == 'function':
-                entry['development'] = dict(
-                    en='* Explicit/inferred concrete heterogeneous packs of at least two elements are qualified on native and VM, including forwarding. Singleton Tuple dispatch remains blocked by KI-032.',
-                    tr='* En az iki elemanlı açık/çıkarılan somut heterojen paketler, paket aktarımı dahil native ve VM üzerinde doğrulanmıştır. Tek elemanlı Tuple dispatch KI-032 nedeniyle engellidir.')
             if module == 'attribute' and entry['name'] == 'Worker' and kind == 'attribute':
                 entry['development'] = dict(en='* Reserved application worker scheduling; currently rejected.',
                                             tr='* Ayrılmış application worker zamanlaması; şu an reddedilir.')
