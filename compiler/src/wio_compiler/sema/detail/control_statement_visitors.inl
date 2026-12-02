@@ -468,7 +468,17 @@ void SemanticAnalyzer::visit(ReturnStatement& node)
         actualType = node.value->refType.Lock();
     }
 
-    Ref<Type> resolvedExpectedReturnType = unwrapAliasType(currentFunctionReturnType_);
+    // Concrete revalidation deliberately retains the template AST's symbolic
+    // pack annotations. Compare both return sides under the same bindings;
+    // never treat an unresolved pack as a wildcard or skip compatibility.
+    Ref<Type> expectedReturnType = currentFunctionReturnType_;
+    if (concreteValidationBindings_)
+    {
+        expectedReturnType = instantiateGenericType(expectedReturnType, *concreteValidationBindings_);
+        actualType = instantiateGenericType(actualType, *concreteValidationBindings_);
+    }
+
+    Ref<Type> resolvedExpectedReturnType = unwrapAliasType(expectedReturnType);
     Ref<Type> resolvedActualReturnType = unwrapAliasType(actualType);
     if (node.value && resolvedExpectedReturnType && resolvedActualReturnType &&
         resolvedExpectedReturnType->kind() == TypeKind::Reference &&
@@ -483,21 +493,21 @@ void SemanticAnalyzer::visit(ReturnStatement& node)
         }
     }
 
-    if (currentFunctionReturnType_)
+    if (expectedReturnType)
     {
-        if (!currentFunctionReturnType_->isUnknown() && actualType && !actualType->isUnknown() &&
-            !isAssignmentLikeCompatible(currentFunctionReturnType_, actualType))
+        if (!expectedReturnType->isUnknown() && actualType && !actualType->isUnknown() &&
+            !isAssignmentLikeCompatible(expectedReturnType, actualType))
         {
-            if (isRejectedImplicitNumericConversion(currentFunctionReturnType_, actualType))
+            if (isRejectedImplicitNumericConversion(expectedReturnType, actualType))
             {
                 WIO_LOG_ADD_ERROR(node.location(),
                                   "Implicit narrowing return conversion from '{}' to '{}' requires explicit 'fit'.",
-                                  actualType->toString(), currentFunctionReturnType_->toString());
+                                  actualType->toString(), expectedReturnType->toString());
             }
             else
             {
                 WIO_LOG_ADD_ERROR(node.location(), "Return type mismatch! Expected '{}', but got '{}'.",
-                                  currentFunctionReturnType_->toString(), actualType->toString());
+                                  expectedReturnType->toString(), actualType->toString());
             }
         }
     }

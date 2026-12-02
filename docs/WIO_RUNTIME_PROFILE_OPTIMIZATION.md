@@ -157,12 +157,12 @@ platform jobs: Windows Debug, Ubuntu Release and macOS 15 Release,
 This checks the expanded N04 gate and the workflow's scoped N03 regressions,
 not every historical language test or a cross-platform performance guarantee.
 
-- [Selected samples](evidence/n04-runtime-profile-after-2026-10-19.json),
-  [build commands/times](evidence/n04-runtime-profile-build-2026-10-19.json),
-  [native allocation windows](evidence/n04-runtime-profile-memory-2026-10-19.json).
-- [Artifact/source identities and install/reuse checks](evidence/n04-runtime-profile-artifacts-2026-10-19.json).
+- [Selected samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-runtime-profile-after-2026-10-19.json),
+  [build commands/times](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-runtime-profile-build-2026-10-19.json),
+  [native allocation windows](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-runtime-profile-memory-2026-10-19.json).
+- [Artifact/source identities and install/reuse checks](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-runtime-profile-artifacts-2026-10-19.json).
 - [Two passing local gates](evidence/n04-runtime-profile-tests-2026-10-19.xml),
-  [21 process contract records](evidence/n04-runtime-profile-contract-2026-10-19.json).
+  [21 process contract records](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-runtime-profile-contract-2026-10-19.json).
 - Historical original/previous raw sessions and their limits remain in the
   [direct-read report](WIO_BYTE_IO_OPTIMIZATION.md).
 

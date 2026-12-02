@@ -141,7 +141,7 @@ and one bool view; its source body falls 9864 -> 9620 characters. Actual Windows
 GCC O2 prologue reservation falls **584 -> 520 bytes**, with the same eight saved
 general registers. This 64-byte reduction includes spill/layout/call-space
 choices, not all caller/callee frames or whole-program peak stack. See
-[actual prologues and artifact hashes](evidence/n03-fragment-stack-prologues-2026-10-18.json).
+[actual prologues and artifact hashes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-stack-prologues-2026-10-18.json).
 
 Heap diagnostics in the frozen classic-locale workload are unchanged:
 
@@ -174,18 +174,18 @@ The source-size difference includes a four-byte increase in folder provenance
 and the new helper include; it is not all removed instructions. Neither file
 size is a heap or timing measurement.
 
-- Before: [all samples](evidence/n03-fragment-before-2026-10-18.json),
-  [copied build provenance](evidence/n03-fragment-build-before-2026-10-18.json),
-  [heap](evidence/n03-fragment-memory-before-2026-10-18.json).
-- After: [all samples](evidence/n03-fragment-after-2026-10-18.json),
-  [build](evidence/n03-fragment-build-after-2026-10-18.json),
-  [heap](evidence/n03-fragment-memory-after-2026-10-18.json).
+- Before: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-before-2026-10-18.json),
+  [copied build provenance](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-build-before-2026-10-18.json),
+  [heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-memory-before-2026-10-18.json).
+- After: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-after-2026-10-18.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-build-after-2026-10-18.json),
+  [heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-memory-after-2026-10-18.json).
 - Validation: [final CTest](evidence/n03-fragment-tests-2026-10-18.xml),
-  [final Wio/native/VM processes](evidence/n03-fragment-validation-2026-10-18.json),
+  [final Wio/native/VM processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-validation-2026-10-18.json),
   [initial CTest](evidence/n03-fragment-initial-tests-2026-10-18.xml),
-  [initial processes](evidence/n03-fragment-initial-validation-2026-10-18.json),
-  [fixture diagnostic summary](evidence/n03-fragment-initial-fixture-error-2026-10-18.json),
-  [strict GCC syntax/runtime unit](evidence/n03-fragment-gcc-runtime-2026-10-18.json).
+  [initial processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-initial-validation-2026-10-18.json),
+  [fixture diagnostic summary](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-initial-fixture-error-2026-10-18.json),
+  [strict GCC syntax/runtime unit](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-fragment-gcc-runtime-2026-10-18.json).
 
 N03 stays open for live-locale costs, richer/legacy formatting and KI-008 hooks.
 Do not defer conversion across hooks or trade the old VM-expanding streaming

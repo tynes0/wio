@@ -239,6 +239,7 @@
         }
 
         Ref<Type> previousExpectedExpressionType = currentExpectedExpressionType_;
+        const auto* previousValidationBindings = concreteValidationBindings_;
         Ref<Type> previousFunctionReturnType = currentFunctionReturnType_;
         bool previousFunctionIsAsync = currentFunctionIsAsync_;
         Ref<Type> previousCurrentStructType = currentStructType_;
@@ -249,6 +250,7 @@
         bool previousAllowContextualNumericLiteralTyping = allowContextualNumericLiteralTyping_;
 
         currentExpectedExpressionType_ = nullptr;
+        concreteValidationBindings_ = &bindingSet;
         currentFunctionReturnType_ = instantiateGenericType(declaredFunctionType->returnType, bindingSet);
         if (node.isAsync)
         {
@@ -427,6 +429,7 @@
         if (hasOwnerGenericContext)
             genericTypeParameterScopes_.pop_back();
         currentExpectedExpressionType_ = previousExpectedExpressionType;
+        concreteValidationBindings_ = previousValidationBindings;
         currentFunctionReturnType_ = previousFunctionReturnType;
         currentFunctionIsAsync_ = previousFunctionIsAsync;
         currentStructType_ = previousCurrentStructType;

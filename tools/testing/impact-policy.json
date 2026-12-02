@@ -13,9 +13,21 @@
     "tests/cmake/RuntimeTests.cmake": ["scope:std"],
     "tests/cmake/InteropTests.cmake": ["scope:interop"],
     "tests/cmake/CliTests.cmake": ["scope:cli"],
-    "tests/cmake/ImpactTests.cmake": ["scope:tooling"]
+    "tests/cmake/ImpactTests.cmake": ["scope:tooling"],
+    "tests/cmake/VersionToolTests.cmake": ["scope:tooling"],
+    "tests/cmake/WorkspaceCleanupTests.cmake": ["scope:tooling"]
   },
   "areas": {
+    "workspace-cleanup": {
+      "paths": ["tools/workspace_cleanup.py", "tools/archive_workspace_evidence.py", "tests/tools/test_*workspace*.py", "tests/cmake/WorkspaceCleanupTests.cmake"],
+      "selectors": [{"any": ["workspace"]}],
+      "consumers": []
+    },
+    "version-tool": {
+      "paths": ["tools/wio-version/**", "tests/tools/test_version_tool.py", "tests/cmake/VersionToolTests.cmake", "cmake/WioVersionTool.cmake", "cmake/WioProductVersion.cmake"],
+      "selectors": [{"any": ["version"]}],
+      "consumers": []
+    },
     "selection": {
       "paths": ["tools/testing/**", "tests/tools/test_impact*.py", "tests/cmake/ImpactTests.cmake", ".github/workflows/impact-validation.yml"],
       "selectors": [{"any": ["test-selection"]}],

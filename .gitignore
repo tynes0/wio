@@ -10,6 +10,11 @@
 /x64/
 /artifacts/
 
+# Release version transaction files; retain for manual recovery after interruption.
+.wio-version.lock
+*.wio-version-backup
+*.wio-version-next
+
 # =========================
 # CMake
 # =========================

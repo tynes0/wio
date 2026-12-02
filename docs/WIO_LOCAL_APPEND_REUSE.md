@@ -65,8 +65,8 @@ Deterministic allocation/memory improvements above are independently checked.
 
 The earlier pilot also failed timing gates. It was kept separately; the final
 collection adds endpoint power-state qualification, not a repeat-until-pass run.
-See [final raw evidence](evidence/n02-append-reuse-2026-10-16.json) and
-[pilot raw evidence](evidence/n02-append-reuse-pilot-2026-10-16.json).
+See [final raw evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-append-reuse-2026-10-16.json) and
+[pilot raw evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-append-reuse-pilot-2026-10-16.json).
 
 ## New tests and limits
 
@@ -74,7 +74,7 @@ Only the two new CTests ran locally: selection-proof plus Wio native O0/O2 and V
 semantics. Empty/SSO/growth, NUL, combining/emoji/Japanese text, self-append,
 snapshots, RHS mutation, borrowed references and field fallback are covered.
 The final new-only CTest run passed 2/2 in 13.93 seconds; its Wio subprocess
-record is [saved here](evidence/n02-append-semantics-2026-10-16.json).
+record is [saved here](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-append-semantics-2026-10-16.json).
 No old corpus was run. Multi-platform CI is configured, not locally proven.
 
 Two fixture assumptions were corrected during setup: compound assignment is
@@ -117,8 +117,8 @@ Previous N01 copy-attribution tracking medians were 51.7406/278.5126 ms native a
 42.6891409/52.4043856 s VM, also unqualified, with unchanged VM artifacts. That
 large cross-session change is not a VM optimization in this patch.
 
-[Raw tracking](evidence/mandelbrot-n02-append-2026-10-16.json) and
-[native rebuild provenance](evidence/mandelbrot-n02-append-build-2026-10-16.json)
+[Raw tracking](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-n02-append-2026-10-16.json) and
+[native rebuild provenance](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-n02-append-build-2026-10-16.json)
 keep all inputs and samples. The reused collector has historical `Stage=N01`
 and `Rebuilt=false` fields; the companion build record specifies what was rebuilt.
 

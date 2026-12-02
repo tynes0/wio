@@ -80,7 +80,7 @@ saved sources were not run as stale binaries. CPU affinity/power policy was not
 pinned. Local generation retains pre-existing unrelated std worktree changes;
 clean remote correctness evidence below is separate from local performance.
 Compiler/runtime/source/generated/binary hashes and all samples are in
-[the raw evidence](evidence/managed-strings-2026-10-15.json).
+[the raw evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/managed-strings-2026-10-15.json).
 
 ```powershell
 pwsh -File tests/performance/std_builders/run.ps1 `

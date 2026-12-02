@@ -191,20 +191,20 @@ compiler SHA256 is `35320925d6e5ddb2a4d7e3d9d4b616f7737792ec7fb40d0a4dabce12a847
 Runtime archive, controller and Release VM hashes remain unchanged. Generated
 source is intentionally different; PE timestamps can also change binary hashes.
 
-- Samples: [before](evidence/n03-generated-stream-before-2026-10-18.json),
-  [unbounded](evidence/n03-generated-stream-unbounded-2026-10-18.json),
-  [selected](evidence/n03-generated-stream-after-2026-10-18.json).
-- Builds: [before](evidence/n03-generated-stream-build-before-2026-10-18.json),
-  [unbounded](evidence/n03-generated-stream-build-unbounded-2026-10-18.json),
-  [selected](evidence/n03-generated-stream-build-after-2026-10-18.json).
-- Heap: [before](evidence/n03-generated-stream-memory-before-2026-10-18.json),
-  [unbounded](evidence/n03-generated-stream-memory-unbounded-2026-10-18.json),
-  [selected](evidence/n03-generated-stream-memory-after-2026-10-18.json).
+- Samples: [before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-before-2026-10-18.json),
+  [unbounded](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-unbounded-2026-10-18.json),
+  [selected](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-after-2026-10-18.json).
+- Builds: [before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-build-before-2026-10-18.json),
+  [unbounded](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-build-unbounded-2026-10-18.json),
+  [selected](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-build-after-2026-10-18.json).
+- Heap: [before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-memory-before-2026-10-18.json),
+  [unbounded](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-memory-unbounded-2026-10-18.json),
+  [selected](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-memory-after-2026-10-18.json).
 - Final [CTest XML](evidence/n03-generated-stream-final-tests-2026-10-18.xml)
-  and [processes/helper counters](evidence/n03-generated-stream-final-validation-2026-10-18.json).
+  and [processes/helper counters](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-final-validation-2026-10-18.json).
   Initial and intermediate reports remain beside them under `tests`/`validation`
   and `unbounded-tests`/`unbounded-validation` names.
-- [Artifact/source/session proof](evidence/n03-generated-stream-artifacts-2026-10-18.json)
+- [Artifact/source/session proof](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-artifacts-2026-10-18.json)
   identifies all stages. Build directories named `after` hold the **intermediate**;
   selected build directories are named `bounded`. Published evidence names
   `after` refer to the selected result, with all original paths retained.

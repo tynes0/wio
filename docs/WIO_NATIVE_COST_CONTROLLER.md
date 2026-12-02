@@ -82,9 +82,9 @@ fields remain null. This supports the cost-map observations, not a timing gain.
 No samples were trimmed or rerun until passing. The rejected timings and their
 ranges are retained in full:
 
-- [Core raw](evidence/native-cost-python-core-2026-10-15.json)
-- [Extended counted raw](evidence/native-cost-python-counted-2026-10-15.json)
-- [Extended counter-free raw](evidence/native-cost-python-plain-2026-10-15.json)
+- [Core raw](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-python-core-2026-10-15.json)
+- [Extended counted raw](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-python-counted-2026-10-15.json)
+- [Extended counter-free raw](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-python-plain-2026-10-15.json)
 
 Examples of unchanged Wio evidence at count 2000: concat **2003 allocations /
 64,034,122 requested bytes**; component **4001 / 160,033**; object **6001 / 192,033**;
@@ -114,7 +114,7 @@ median difference is **6.52%**, below its 10% gate but not 5% accuracy evidence.
 | Release VM compute | 20,503.4887 | 19,861.9410-20,914.5332 / 3 |
 | Release VM PPM child wall | 22,000.8845 | 21,749.5095-22,431.4787 / 3 |
 
-[All Python Mandelbrot samples](evidence/mandelbrot-python-native-cost-2026-10-15.json).
+[All Python Mandelbrot samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-python-native-cost-2026-10-15.json).
 This locally validates the new Mandelbrot driver on Windows, not a claim that
 the Mandelbrot artifact path has been tested on every OS. VM keeps the existing
 diagnostic-only finite 10-billion-instruction budget; production defaults are
@@ -146,7 +146,7 @@ table is context, not a precise current cross-language speed ratio.
 The original fast tracking session had native compute 23.3227 ms and VM compute
 19,044.3468 ms. The immediately preceding read-only follow-up had 26.1001 ms and
 21,134.2951 ms, with ranges failing acceptance
-([retained evidence](evidence/measurement-followup-2026-10-15.json)). The earlier
+([retained evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/measurement-followup-2026-10-15.json)). The earlier
 unstable controller session had native 59.7378 ms and VM development observation
 59,212.9412 ms. The 2-4x difference does **not** recur here. No production code or
 same-binary runtime improvement is attributed to this controller migration.

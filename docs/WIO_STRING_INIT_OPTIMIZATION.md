@@ -106,7 +106,7 @@ source characters. This does not remove all remaining string temporaries.
 Its actual Windows GCC O2 prologue reservation falls **696 -> 584 bytes**,
 with the same eight saved general registers. The 112-byte reduction includes
 spill/layout/call-space choices, not all caller/callee frames or whole-program
-peak stack. See [actual prologue excerpts and hashes](evidence/n03-init-stack-prologues-2026-10-17.json).
+peak stack. See [actual prologue excerpts and hashes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-stack-prologues-2026-10-17.json).
 
 Heap diagnostics are unchanged:
 
@@ -149,16 +149,16 @@ and the additional native-initializer failure fixture; both XML reports remain.
 No old full corpus ran. The previous transfer commit's three-platform CI passed;
 this change requires its own platform CI, not an inherited success claim.
 
-- Before: [all samples](evidence/n03-init-before-2026-10-17.json),
-  [copied build provenance](evidence/n03-init-build-before-2026-10-17.json),
-  [heap](evidence/n03-init-memory-before-2026-10-17.json).
-- After: [all samples](evidence/n03-init-after-2026-10-17.json),
-  [build](evidence/n03-init-build-after-2026-10-17.json),
-  [heap](evidence/n03-init-memory-after-2026-10-17.json).
+- Before: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-before-2026-10-17.json),
+  [copied build provenance](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-build-before-2026-10-17.json),
+  [heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-memory-before-2026-10-17.json).
+- After: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-after-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-build-after-2026-10-17.json),
+  [heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-memory-after-2026-10-17.json).
 - Validation: [final CTest](evidence/n03-init-tests-2026-10-17.xml),
   [initial CTest](evidence/n03-init-initial-tests-2026-10-17.xml),
-  [Wio/native/VM process results](evidence/n03-init-validation-2026-10-17.json),
-  [strict GCC syntax](evidence/n03-init-gcc-syntax-2026-10-17.json).
+  [Wio/native/VM process results](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-validation-2026-10-17.json),
+  [strict GCC syntax](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-init-gcc-syntax-2026-10-17.json).
 
 N03 remains open. Next cost attribution includes separately materialized
 primitive parts, live-locale formatting work and richer/legacy formatting;

@@ -1,0 +1,649 @@
+use std::console as console;
+use std::convert as convert;
+use std::fs as fs;
+use std::io as io;
+use std::json as json;
+use std::path as path;
+use std::result;
+use std::semver as semver;
+use std::strings as strings;
+
+using cpp::header("version_paths.h");
+
+[native, cpp::name(wio_version::IsPlainPath)]
+fn IsPlainPath(value: string) -> bool;
+
+const MaximumPart: u64 = 4294967295u64;
+
+component Version
+{
+    major: u64;
+    minor: u64;
+    patch: u64;
+    prerelease: string;
+    build: string;
+}
+
+object Change
+{
+    public file: string;
+    public before: string;
+    public after: string;
+    public backed: bool;
+    public staged: bool;
+    public committed: bool;
+}
+
+object Plan
+{
+    public changes: Change[];
+    public files: string[];
+    public roots: string[];
+}
+
+fn Failure<T>(message: string) -> std::Result<T>
+{
+    return std::Err<T>(std::MakeResultError(std::ResultDomain::custom, 1, message));
+}
+
+fn Field(value: json::Value, key: string) -> json::Value
+{
+    return value.objectValue.GetOr(key, json::NullValue());
+}
+
+fn Text(value: json::Value, key: string) -> string
+{
+    return Field(value, key).StringOr("");
+}
+
+fn Core(value: Version) -> string
+{
+    return $"${value.major}.${value.minor}.${value.patch}";
+}
+
+fn Format(value: Version) -> string
+{
+    mut output = Core(value);
+    if (value.prerelease != "") output += "-" + value.prerelease;
+    if (value.build != "") output += "+" + value.build;
+    return output;
+}
+
+fn ParseVersion(text: string) -> std::Result<Version>
+{
+    mut input = text;
+    if (input.StartsWith("v")) input = input.Slice(1usize);
+    mut output = Version();
+    if (not semver::ParseDetailedNative(input, ref output.major, ref output.minor,
+        ref output.patch, ref output.prerelease, ref output.build))
+    {
+        return Failure<Version>("Invalid SemVer: " + text);
+    }
+
+    if (output.major > MaximumPart or output.minor > MaximumPart or output.patch > MaximumPart)
+    {
+        return Failure<Version>("Version parts must fit an unsigned 32-bit SDK version field.");
+    }
+
+    return std::Ok<Version>(output);
+}
+
+fn ReadJson(file: string) -> std::Result<json::Value>
+{
+    let source = fs::ReadText(file);
+    if (source.IsError()) return Failure<json::Value>("Cannot read " + file + ": " + source.ErrorValue().message);
+    let parsed = json::Parse(source.Value());
+    if (parsed.IsError()) return Failure<json::Value>("Invalid JSON: " + file);
+    return parsed;
+}
+
+fn Render(pattern: string, value: Version) -> string
+{
+    return pattern.Replace("{version}", Format(value))
+        .Replace("{core}", Core(value))
+        .Replace("{major}", $"${value.major}")
+        .Replace("{minor}", $"${value.minor}")
+        .Replace("{patch}", $"${value.patch}")
+        .Replace("{series}", $"${value.major}.${value.minor}")
+        .Replace("{prereleaseCpp}", value.prerelease == "" ? "{}" : "\"" + value.prerelease + "\"")
+        .Replace("{channel}", value.prerelease == "" ? "stable" : "prerelease");
+}
+
+fn SafeFile(root: string, relative: string) -> std::Result<string>
+{
+    if (relative == "" or path::IsAbsolute(relative) or relative.Contains("\\") or relative.Contains(":"))
+    {
+        return Failure<string>("Target must be a nonempty relative slash-separated path: " + relative);
+    }
+
+    for (part in relative.Split("/"))
+    {
+        if (part == ".." or part == "." or part == "" or part == ".git")
+        {
+            return Failure<string>("Unsafe target path: " + relative);
+        }
+    }
+
+    let joined = path::Normalize(path::Join(root, relative));
+    let canonical = path::Canonical(joined);
+    if (canonical.IsError() or path::Normalize(canonical.Value()) != joined or not IsPlainPath(joined))
+    {
+        return Failure<string>("Missing target or symbolic-link target refused: " + joined);
+    }
+
+    if (not joined.StartsWith(root + "/")) return Failure<string>("Target escapes its repository: " + joined);
+    return std::Ok<string>(joined);
+}
+
+fn AddFile(plan: Plan, root: string, relative: string, rules: json::Value,
+    previous: Version, next: Version) -> std::UnitResult
+{
+    let resolved = SafeFile(root, relative);
+    if (resolved.IsError()) return Failure<std::ResultUnit>(resolved.ErrorValue().message);
+    let file = resolved.Value();
+    for (existing in plan.files)
+    {
+        if (path::Equivalent(existing, file)) return Failure<std::ResultUnit>("Duplicate target: " + file);
+    }
+
+    let source = fs::ReadText(file);
+    if (source.IsError()) return Failure<std::ResultUnit>("Cannot read target: " + file);
+    let before = source.Value();
+    if (before.Contains("\0")) return Failure<std::ResultUnit>("Binary target refused: " + file);
+    if (not rules.IsArray() or rules.Count() == 0usize)
+    {
+        return Failure<std::ResultUnit>("Target requires replacement rules: " + file);
+    }
+
+    mut after = before;
+    for (rule in rules.arrayValue)
+    {
+        let pattern = Text(rule, "template");
+        let count = Field(rule, "count").I64();
+        if (pattern == "" or count.IsError() or count.Value() < 1 or count.Value() > 1000)
+        {
+            return Failure<std::ResultUnit>("Invalid template/count in " + file);
+        }
+
+        mut unknown = pattern;
+        for (token in ["version", "core", "major", "minor", "patch", "series", "prereleaseCpp", "channel"])
+        {
+            unknown = unknown.Replace("{" + token + "}", "");
+        }
+
+        if (unknown.Contains("{") or unknown.Contains("}"))
+        {
+            return Failure<std::ResultUnit>("Unknown template token in " + file);
+        }
+
+        let newline = before.Contains("\r\n") ? "\r\n" : "\n";
+        let oldText = Render(pattern, previous).Replace("\n", newline);
+        let newText = Render(pattern, next).Replace("\n", newline);
+        if (strings::CountOccurrences(after, oldText) != (count.Value() fit usize))
+        {
+            return Failure<std::ResultUnit>("Version drift or unexpected occurrence count in " + file
+                + " (expected " + $"${count.Value()}" + " matches for " + oldText + ")");
+        }
+
+        after = after.Replace(oldText, newText);
+    }
+
+    if (fs::Exists(file + ".wio-version-backup") or fs::Exists(file + ".wio-version-next"))
+    {
+        return Failure<std::ResultUnit>("Unfinished transaction beside " + file + "; inspect/restore its backup first.");
+    }
+
+    plan.files.Push(file);
+    if (before != after)
+    {
+        mut item = Change();
+        item.file = file;
+        item.before = before;
+        item.after = after;
+        plan.changes.Push(item);
+    }
+
+    return std::OkUnit();
+}
+
+fn AddGroup(plan: Plan, manifest: json::Value, group: string, location: string,
+    previous: Version, next: Version) -> std::UnitResult
+{
+    let rootResult = path::Canonical(location);
+    if (rootResult.IsError()) return Failure<std::ResultUnit>("Repository not found: " + location);
+    let root = path::Normalize(rootResult.Value());
+    if (not fs::IsDirectory(root) or not IsPlainPath(root))
+    {
+        return Failure<std::ResultUnit>("Not a plain repository directory: " + root);
+    }
+    for (existing in plan.roots)
+    {
+        if (path::Equivalent(existing, root)) return Failure<std::ResultUnit>("Repository groups must have distinct roots.");
+    }
+
+    plan.roots.Push(root);
+    let targets = Field(manifest, group);
+    if (not targets.IsArray() or targets.Count() == 0usize)
+    {
+        return Failure<std::ResultUnit>("Missing target group: " + group);
+    }
+
+    for (target in targets.arrayValue)
+    {
+        let file = Text(target, "path");
+        let directory = Text(target, "directory");
+        if ((file == "") == (directory == ""))
+        {
+            return Failure<std::ResultUnit>("Target requires exactly one path or directory.");
+        }
+
+        if (file != "")
+        {
+            let added = AddFile(plan, root, file, Field(target, "rules"), previous, next);
+            if (added.IsError()) return added;
+        }
+        else
+        {
+            let resolved = SafeFile(root, directory);
+            if (resolved.IsError()) return Failure<std::ResultUnit>(resolved.ErrorValue().message);
+            let listed = fs::ListFilesRecursive(resolved.Value());
+            if (listed.IsError()) return Failure<std::ResultUnit>("Cannot list " + directory);
+            mut found = 0usize;
+            for (item in listed.Value())
+            {
+                if (path::Extension(item) != ".json") continue;
+                let relative = path::RelativeRaw(item, root);
+                let added = AddFile(plan, root, relative, Field(target, "rules"), previous, next);
+                if (added.IsError()) return added;
+                found += 1usize;
+            }
+
+            if (found == 0usize) return Failure<std::ResultUnit>("No JSON snapshots in " + directory);
+        }
+    }
+
+    return std::OkUnit();
+}
+
+fn ExclusiveWrite(file: string, text: string) -> std::UnitResult
+{
+    let opened = io::Open(file, io::OpenMode::write | io::OpenMode::create_new | io::OpenMode::binary);
+    if (opened.IsError()) return Failure<std::ResultUnit>("Cannot exclusively create " + file);
+    mut handle = opened.Value();
+    let written = io::Write(ref handle, text);
+    let closed = io::Close(ref handle);
+    if (written.IsError() or closed.IsError() or written.Value() != text.Count())
+    {
+        let removed = fs::Remove(file);
+        return Failure<std::ResultUnit>("Cannot completely write " + file);
+    }
+
+    return std::OkUnit();
+}
+
+fn Unlock(locks: string[]) -> bool
+{
+    mut succeeded = true;
+    for (file in locks)
+    {
+        if (fs::Remove(file).IsError())
+        {
+            console::WriteErrorLine("Cannot remove lock: " + file);
+            succeeded = false;
+        }
+    }
+
+    return succeeded;
+}
+
+fn Cleanup(plan: Plan) -> bool
+{
+    mut succeeded = true;
+    for (item in plan.changes)
+    {
+        if (item.staged and fs::Remove(item.file + ".wio-version-next").IsError()) succeeded = false;
+        if (item.backed and fs::Remove(item.file + ".wio-version-backup").IsError()) succeeded = false;
+    }
+
+    return succeeded;
+}
+
+fn Rollback(plan: Plan) -> bool
+{
+    mut succeeded = true;
+    for (item in plan.changes)
+    {
+        if (not item.committed) continue;
+        let current = fs::ReadText(item.file);
+        if (current.IsError() or current.Value() != item.after
+            or fs::ReplaceFileAtomic(item.file + ".wio-version-backup", item.file).IsError())
+        {
+            console::WriteErrorLine("Rollback requires manual recovery; backup retained: " + item.file);
+            succeeded = false;
+        }
+        else
+        {
+            item.committed = false;
+            item.backed = false;
+        }
+    }
+
+    // Never delete recovery evidence if even one restore failed.
+    if (not succeeded) return false;
+    return Cleanup(plan);
+}
+
+fn Commit(plan: Plan) -> std::UnitResult
+{
+    mut locks: string[] = [];
+    for (root in plan.roots)
+    {
+        let lock = root + "/.wio-version.lock";
+        let acquired = ExclusiveWrite(lock, "wio-version transaction; do not remove while running\n");
+        if (acquired.IsError())
+        {
+            Unlock(locks);
+            return Failure<std::ResultUnit>("Repository locked or unwritable: " + root);
+        }
+
+        locks.Push(lock);
+    }
+
+    for (item in plan.changes)
+    {
+        let current = fs::ReadText(item.file);
+        if (current.IsError() or current.Value() != item.before)
+        {
+            Cleanup(plan);
+            Unlock(locks);
+            return Failure<std::ResultUnit>("Target changed after planning: " + item.file);
+        }
+
+        let backup = ExclusiveWrite(item.file + ".wio-version-backup", item.before);
+        if (backup.IsError())
+        {
+            Cleanup(plan);
+            Unlock(locks);
+            return Failure<std::ResultUnit>("Staging failed; original targets unchanged: " + item.file);
+        }
+
+        item.backed = true;
+        let staged = ExclusiveWrite(item.file + ".wio-version-next", item.after);
+        if (staged.IsError())
+        {
+            Cleanup(plan);
+            Unlock(locks);
+            return Failure<std::ResultUnit>("Staging failed; original targets unchanged: " + item.file);
+        }
+
+        item.staged = true;
+    }
+
+    for (item in plan.changes)
+    {
+        let current = fs::ReadText(item.file);
+        if (current.IsError() or current.Value() != item.before
+            or fs::ReplaceFileAtomic(item.file + ".wio-version-next", item.file).IsError())
+        {
+            let restored = Rollback(plan);
+            Unlock(locks);
+            return Failure<std::ResultUnit>(restored ? "Commit failed; changes rolled back."
+                : "Commit failed; recovery backups retained. Do not rerun before recovery.");
+        }
+
+        item.staged = false;
+        item.committed = true;
+    }
+
+    let cleaned = Cleanup(plan);
+    let unlocked = Unlock(locks);
+    if (not cleaned or not unlocked)
+    {
+        return Failure<std::ResultUnit>("Version updated, but transaction files require manual cleanup.");
+    }
+
+    return std::OkUnit();
+}
+
+fn NextVersion(previous: Version, positional: string[], by: u64) -> std::Result<Version>
+{
+    let command = positional[0usize];
+    if (command == "check" or command == "show" or command == "sync")
+    {
+        if (positional.Count() != 1usize) return Failure<Version>("Unexpected positional arguments.");
+        return std::Ok<Version>(previous);
+    }
+
+    if (command == "set" and positional.Count() == 2usize) return ParseVersion(positional[1usize]);
+    if (positional.Count() < 2usize) return Failure<Version>("Expected major, minor or patch.");
+    let part = positional[1usize];
+    if (part != "major" and part != "minor" and part != "patch")
+    {
+        return Failure<Version>("Expected major, minor or patch.");
+    }
+
+    mut output = previous;
+    mut value = 0u64;
+    if (command == "bump" or command == "increment")
+    {
+        if (positional.Count() != 2usize) return Failure<Version>("Unexpected bump arguments.");
+        let current = part == "major" ? previous.major : (part == "minor" ? previous.minor : previous.patch);
+        if (by > MaximumPart - current) return Failure<Version>("Version increment overflow.");
+        value = current + by;
+    }
+    else if (command == "set" and positional.Count() == 3usize)
+    {
+        let parsed = convert::ParseU64(positional[2usize]);
+        if (parsed.IsError() or parsed.Value() > MaximumPart) return Failure<Version>("Invalid version part.");
+        value = parsed.Value();
+    }
+    else
+    {
+        return Failure<Version>("Expected show, check, set or bump.");
+    }
+
+    if (part == "major")
+    {
+        output.major = value;
+        output.minor = 0u64;
+        output.patch = 0u64;
+    }
+    else if (part == "minor")
+    {
+        output.minor = value;
+        output.patch = 0u64;
+    }
+    else
+    {
+        output.patch = value;
+    }
+
+    output.prerelease = "";
+    output.build = "";
+    return std::Ok<Version>(output);
+}
+
+fn Help()
+{
+    console::PrintLine("wio-version show | check | sync\n"
+        + "wio-version set VERSION | set major|minor|patch NUMBER\n"
+        + "wio-version bump major|minor|patch [--by NUMBER]\n"
+        + "Options: --root DIR --targets FILE --vscode DIR --web DIR\n"
+        + "         --write | --dry-run (default), --allow-downgrade\n"
+        + "Core, prerelease and build metadata are supported. v prefix is accepted.\n"
+        + "Major resets minor/patch; minor resets patch. Increments clear prerelease/build.\n"
+        + "No Git operations, tags, publication, ABI bumps or changelog rewriting.\n"
+        + "Exit: 0 success, 1 validation/I/O failure.");
+}
+
+fn CompanionVersion(location: string, command: string, current: Version) -> std::Result<Version>
+{
+    if (command != "sync") return std::Ok<Version>(current);
+    let manifest = ReadJson(path::Join(location, "release-manifest.json"));
+    if (manifest.IsError()) return Failure<Version>(manifest.ErrorValue().message);
+    return ParseVersion(Text(manifest.Value(), "version"));
+}
+
+fn Run(args: string[]) -> std::UnitResult
+{
+    mut root = ".";
+    mut targets = "";
+    mut vscode = "";
+    mut web = "";
+    mut write = false;
+    mut mode = "";
+    mut allowDowngrade = false;
+    mut by = 1u64;
+    mut bySpecified = false;
+    mut positional: string[] = [];
+    mut seen: Dict<string, bool> = {};
+    mut index = 1usize;
+    while (index < args.Count())
+    {
+        let arg = args[index];
+        if (arg.StartsWith("--"))
+        {
+            if (seen.ContainsKey(arg)) return Failure<std::ResultUnit>("Duplicate option: " + arg);
+            seen.Set(arg, true);
+            if (arg == "--write" or arg == "--dry-run")
+            {
+                if (mode != "") return Failure<std::ResultUnit>("--write and --dry-run are mutually exclusive.");
+                mode = arg;
+                write = arg == "--write";
+            }
+            else if (arg == "--allow-downgrade")
+            {
+                allowDowngrade = true;
+            }
+            else if (arg == "--root" or arg == "--targets" or arg == "--vscode" or arg == "--web" or arg == "--by")
+            {
+                index += 1usize;
+                if (index >= args.Count()) return Failure<std::ResultUnit>("Missing value for " + arg);
+                let value = args[index];
+                if (arg == "--root") root = value;
+                if (arg == "--targets") targets = value;
+                if (arg == "--vscode") vscode = value;
+                if (arg == "--web") web = value;
+                if (arg == "--by")
+                {
+                    let parsed = convert::ParseU64(value);
+                    if (parsed.IsError() or parsed.Value() == 0u64 or parsed.Value() > MaximumPart)
+                    {
+                        return Failure<std::ResultUnit>("--by must be a positive unsigned 32-bit integer.");
+                    }
+
+                    by = parsed.Value();
+                    bySpecified = true;
+                }
+            }
+            else
+            {
+                return Failure<std::ResultUnit>("Unknown option: " + arg);
+            }
+        }
+        else
+        {
+            positional.Push(arg);
+        }
+
+        index += 1usize;
+    }
+
+    if (positional.Count() == 0usize) return Failure<std::ResultUnit>("A command is required.");
+    let command = positional[0usize];
+    if (bySpecified and command != "bump" and command != "increment")
+    {
+        return Failure<std::ResultUnit>("--by is only valid with bump/increment.");
+    }
+
+    if (write and (command == "show" or command == "check"))
+    {
+        return Failure<std::ResultUnit>("show/check cannot write.");
+    }
+
+    if (targets == "") targets = path::Join(root, "tools/wio-version/targets.json");
+    let source = ReadJson(path::Join(root, "release-manifest.json"));
+    if (source.IsError()) return Failure<std::ResultUnit>(source.ErrorValue().message);
+    let previous = ParseVersion(Text(source.Value(), "version"));
+    if (previous.IsError()) return Failure<std::ResultUnit>(previous.ErrorValue().message);
+    let next = NextVersion(previous.Value(), positional, by);
+    if (next.IsError()) return Failure<std::ResultUnit>(next.ErrorValue().message);
+    if (not allowDowngrade and semver::CompareText(Format(next.Value()), Format(previous.Value())) < 0)
+    {
+        return Failure<std::ResultUnit>("Downgrade refused; use --allow-downgrade explicitly.");
+    }
+
+    let manifest = ReadJson(targets);
+    if (manifest.IsError()) return Failure<std::ResultUnit>(manifest.ErrorValue().message);
+    if (Field(manifest.Value(), "schemaVersion").I64().ValueOr(0i64) != 1i64)
+    {
+        return Failure<std::ResultUnit>("Unsupported target manifest schema.");
+    }
+
+    let plan = Plan();
+    let core = AddGroup(plan, manifest.Value(), "core", root, previous.Value(), next.Value());
+    if (core.IsError()) return core;
+    if (vscode != "")
+    {
+        let from = CompanionVersion(vscode, command, previous.Value());
+        if (from.IsError()) return Failure<std::ResultUnit>(from.ErrorValue().message);
+        if (not allowDowngrade and semver::CompareText(Format(next.Value()), Format(from.Value())) < 0)
+        {
+            return Failure<std::ResultUnit>("Companion downgrade refused: " + vscode);
+        }
+
+        let added = AddGroup(plan, manifest.Value(), "vscode", vscode, from.Value(), next.Value());
+        if (added.IsError()) return added;
+    }
+
+    if (web != "")
+    {
+        let from = CompanionVersion(web, command, previous.Value());
+        if (from.IsError()) return Failure<std::ResultUnit>(from.ErrorValue().message);
+        if (not allowDowngrade and semver::CompareText(Format(next.Value()), Format(from.Value())) < 0)
+        {
+            return Failure<std::ResultUnit>("Companion downgrade refused: " + web);
+        }
+
+        let added = AddGroup(plan, manifest.Value(), "web", web, from.Value(), next.Value());
+        if (added.IsError()) return added;
+    }
+
+    console::PrintLine(Format(previous.Value()) + " -> " + Format(next.Value()));
+    for (item in plan.changes)
+    {
+        console::PrintLine("  " + item.file);
+    }
+
+    console::PrintLine($"Checked ${plan.files.Count()} files; ${plan.changes.Count()} changes.");
+    if (write and plan.changes.Count() > 0usize)
+    {
+        let committed = Commit(plan);
+        if (committed.IsError()) return committed;
+        console::PrintLine("Written. Review the Git diff before building or publishing.");
+    }
+    else if (plan.changes.Count() > 0usize)
+    {
+        console::PrintLine("Dry run; no files written. Pass --write to apply.");
+    }
+
+    return std::OkUnit();
+}
+
+fn Entry(args: string[]) -> i32
+{
+    if (args.Count() == 1usize or (args.Count() == 2usize and (args[1usize] == "--help" or args[1usize] == "help")))
+    {
+        Help();
+        return 0;
+    }
+
+    let result = Run(args);
+    if (result.IsError())
+    {
+        console::WriteErrorLine("wio-version: " + result.ErrorValue().message);
+        return 1;
+    }
+
+    return 0;
+}

@@ -134,7 +134,7 @@ Every completed full render has 5,156,528 bytes and SHA-256
 `1984A4F3A3575BD438EBD79F6EC3D0EB571BD141E5A9CBD29DFABA37941FF733`.
 All 20 warm-up/measured executions pass their respective checksums; no timeouts.
 Source/generated/bytecode/bridge/compiler/runtime/host/binary hashes and samples:
-[raw current evidence](evidence/mandelbrot-progress-integer-2026-10-15.json).
+[raw current evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-progress-integer-2026-10-15.json).
 
 ## Fixed reference comparison
 
@@ -160,7 +160,7 @@ speed ranking from references collected on a different day. The historical
 full-C++ 76.02 ms also differs from the later 55.233 ms session, illustrating
 why dates/measurement provenance cannot be discarded. Fixed reference compute
 raw samples and full-output documented medians are preserved in
-[reference evidence](evidence/mandelbrot-reference-baselines-2026-10-04.json),
+[reference evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-reference-baselines-2026-10-04.json),
 with the original [audit](WIO_MANDELBROT_PERFORMANCE_AUDIT.md) as provenance.
 
 Remaining pass-1 work includes owning argument/alias proofs, direct numeric

@@ -39,7 +39,7 @@ The six new N03 tests passed locally in 131.76 seconds: the primitive fusion
 proof, numeric allocation/locale unit, 60,000-value float oracle, VM formatter
 unit, and both Wio native O0/O2 + VM gates. No old functional corpus was run.
 The macOS failure evidence is retained separately from the passing local run:
-[CI probe failure](evidence/n03-libcpp-failure-2026-10-17.json),
+[CI probe failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-libcpp-failure-2026-10-17.json),
 [CI test log](evidence/n03-libcpp-failure-2026-10-17.log),
 [local six-test result](evidence/n03-portability-tests-2026-10-17.xml).
 
@@ -121,9 +121,9 @@ there is no isolated resident-memory reduction claim. C# current-thread managed
 allocation counts retain their separate scope; their workload bytes remain
 1400232 / 1840384 / 485192, not native requested-byte or RSS equivalents.
 
-Raw evidence: [full controller session](evidence/n03-portability-benchmark-2026-10-17.json),
-[serial build commands](evidence/n03-portability-build-2026-10-17.json),
-[native allocation diagnostics](evidence/n03-portability-memory-2026-10-17.json).
+Raw evidence: [full controller session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-portability-benchmark-2026-10-17.json),
+[serial build commands](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-portability-build-2026-10-17.json),
+[native allocation diagnostics](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-portability-memory-2026-10-17.json).
 
 ## Remaining work
 

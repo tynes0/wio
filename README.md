@@ -12,7 +12,7 @@ or embed Wio modules in an existing C++ application.
 
 > **Reading this README:** this is the product-oriented introduction to the
 > intended Wio 1.0 surface, not an announcement that 1.0 has shipped. The release
-> line covered here is **0.20.14**; see Downloads for published artifacts.
+> line covered here is **0.20.15**; see Downloads for published artifacts.
 > Remaining 0.20.x family goals are not all completed by this first slice.
 > **`*` means development is ongoing:** marked contracts may be absent or
 > partially implemented. Examples use implemented syntax; performance figures are
@@ -609,6 +609,12 @@ wio build --build-dir build --config Release
 wio test --build-dir build --config Release
 wio package --build-dir build --config Release --output-dir artifacts/packages
 ```
+
+Release maintainers can update product metadata with the Wio-written
+[`wio-version`](tools/wio-version/README.md) tool. `wio-version bump patch`
+previews the complete plan; `--write` applies it after validation. Major/minor
+increments reset lower parts, and explicitly selected web/VSCode repositories
+can be updated or synchronized in the same workflow.
 
 For quick experiments, select the runnable `wio_playground` CMake target.
 It launches the native project at `playground/wio.makewio`. Source-only solution

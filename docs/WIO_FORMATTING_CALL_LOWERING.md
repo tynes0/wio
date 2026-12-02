@@ -65,7 +65,7 @@ gates; the preceding portability CI 38994486788 passed all three platforms.
 See [the Wio fixtures and reproduction](../tests/performance/formatting_calls/README.md).
 
 Evidence: [two tests](evidence/n03-hook-tests-2026-10-17.xml),
-[Wio processes](evidence/n03-hook-validation-2026-10-17.json),
+[Wio processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-validation-2026-10-17.json),
 [initial development test failure](evidence/n03-hook-initial-test-failure-2026-10-17.xml).
 
 ## Controlled measurement baseline
@@ -82,15 +82,15 @@ Frozen workload files/inputs and the unchanged Wio controller are shared.
 
 Relocating the baseline compiler initially omitted `wio-selfhost`, so --version
 failed **before any timing sample**. That separate
-[preflight failure](evidence/n03-hook-preflight-failure-2026-10-17.json) is retained.
+[preflight failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-preflight-failure-2026-10-17.json) is retained.
 The companion was copied, and the shared preparation harness now hashes an
 existing companion as a declared input. Existing binaries were not rebuilt or
 retimed to select favorable samples; the one actual baseline collection is
-[retained in full](evidence/n03-hook-before-2026-10-17.json).
+[retained in full](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-before-2026-10-17.json).
 Its 64/84 process outputs are correct, with 20 unsupported VM WVM1062 failures.
 Those missing timings are not zero-cost observations or a VM speedup denominator.
-Baseline [build commands](evidence/n03-hook-build-before-2026-10-17.json) and
-[allocation diagnostics](evidence/n03-hook-memory-before-2026-10-17.json) are separate.
+Baseline [build commands](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-build-before-2026-10-17.json) and
+[allocation diagnostics](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-memory-before-2026-10-17.json) are separate.
 
 ## Observations, including the native cost
 
@@ -156,9 +156,9 @@ different metric from native requested bytes or RSS. All declared-input hashes
 are retained; this is not a clean full-transitive-source qualification, and the
 user's existing dirty std/playground edits remain untouched.
 
-Raw after evidence: [controller session](evidence/n03-hook-after-2026-10-17.json),
-[build commands](evidence/n03-hook-build-after-2026-10-17.json),
-[allocation diagnostics](evidence/n03-hook-memory-after-2026-10-17.json).
+Raw after evidence: [controller session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-after-2026-10-17.json),
+[build commands](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-build-after-2026-10-17.json),
+[allocation diagnostics](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-memory-after-2026-10-17.json).
 
 ## Final generic-owner guard
 
@@ -168,7 +168,7 @@ owner types (both receiver/callee and containing function), not merely a method'
 own generic parameter list. A dedicated IR negative case covers that distinction.
 The final two-test recheck passed in 98.96 seconds:
 [final tests](evidence/n03-hook-final-tests-2026-10-17.xml),
-[final Wio processes](evidence/n03-hook-final-validation-2026-10-17.json).
+[final Wio processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-hook-final-validation-2026-10-17.json).
 
 The measured before/after collection above is the `bae711d` implementation;
 this final guard was added afterwards. Re-emitting the same frozen benchmark

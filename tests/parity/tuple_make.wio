@@ -1,0 +1,72 @@
+use std::console as console;
+use std::tuple as tuples;
+
+mut objectDrops = 0;
+mut componentDrops = 0;
+
+object Owner
+{
+    public number: i32 = 11;
+
+    public fn OnDestruct()
+    {
+        objectDrops += 1;
+    }
+}
+
+component Payload
+{
+    number: i32;
+
+    fn OnDestruct()
+    {
+        componentDrops += 1;
+    }
+}
+
+fn Forward<Values...>(values: Values...) -> tuples::Tuple<Values...>
+{
+    return tuples::Make<Values...>(values...);
+}
+
+fn CheckLifetime() -> bool
+{
+    let owner = Owner();
+    let packed = tuples::Make<Owner, string>(owner, "owned");
+    let borrowed = packed.First();
+    if (borrowed.number != 11 or objectDrops != 0) return false;
+    return true;
+}
+
+fn CheckComponent() -> bool
+{
+    let value = Payload(3);
+    let packed = tuples::Make<Payload, string>(value, "component");
+    let first = packed.First();
+    return first.number == 3;
+}
+
+fn Entry() -> i32
+{
+    let first = tuples::Make<i32, string>(42, "Wio");
+    if (first.Count() != 2usize or first.First() != 42 or first.Second() != "Wio") return 1;
+    let triple = tuples::Make<i32, string, bool>(7, "three", true);
+    if (triple.First() != 7 or triple.Last() != true or triple.Count() != 3usize) return 2;
+    let inferred = tuples::Make(12, "inferred");
+    if (inferred.First() != 12 or inferred.Second() != "inferred") return 3;
+    let other = tuples::Make<string, i32>("reversed", 19);
+    if (other.First() != "reversed" or other.Second() != 19) return 4;
+    let again = tuples::Make<i32, string>(5, "second instance");
+    if (again.First() != 5 or again.Second() != "second instance") return 5;
+    let forwarded = Forward<i32, string>(31, "forwarded");
+    if (forwarded.First() != 31 or forwarded.Second() != "forwarded") return 6;
+    forwarded.Set(32, "updated");
+    forwarded.ReplaceFirst(33);
+    forwarded.ReplaceSecond("replaced");
+    if (forwarded.First() != 33 or forwarded.Second() != "replaced") return 7;
+    if (not CheckLifetime() or objectDrops != 1) return 8;
+    if (not CheckComponent() or componentDrops == 0) return 9;
+    console::PrintLine($"tuple lifecycle: objects=${objectDrops}; components=${componentDrops}");
+    console::PrintLine("tuple Make parity: passed");
+    return 0;
+}

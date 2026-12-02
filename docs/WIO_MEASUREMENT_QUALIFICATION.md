@@ -76,10 +76,10 @@ run uses the committed controller and the same frozen binary artifacts.
 
 | Run | Raw executions | Outcome / evidence |
 | --- | ---: | --- |
-| CPU 0 native smoke, development controller | 12 | Rejected; [raw](evidence/measurement-native-smoke-2026-10-15.json) |
-| CPU 2 native + Release VM, development controller | 38 | Rejected; [quarantined raw](evidence/measurement-development-cpu2-2026-10-15.json) |
-| CPU 2 final native controller | 40 | Rejected; [raw](evidence/measurement-final-native-cpu2-2026-10-15.json) |
-| Final controller, intentional one-second VM timeout | 3 | Expected failure; [raw](evidence/measurement-vm-timeout-2026-10-15.json) |
+| CPU 0 native smoke, development controller | 12 | Rejected; [raw](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/measurement-native-smoke-2026-10-15.json) |
+| CPU 2 native + Release VM, development controller | 38 | Rejected; [quarantined raw](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/measurement-development-cpu2-2026-10-15.json) |
+| CPU 2 final native controller | 40 | Rejected; [raw](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/measurement-final-native-cpu2-2026-10-15.json) |
+| Final controller, intentional one-second VM timeout | 3 | Expected failure; [raw](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/measurement-vm-timeout-2026-10-15.json) |
 
 All 90 executions in the first three experiments pass their fingerprints, but
 **none of the experiments qualifies for performance comparison**. The timeout

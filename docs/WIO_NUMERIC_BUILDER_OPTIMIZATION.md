@@ -200,18 +200,18 @@ These describe the whole scoped patch/API and path/link layout, not a standalone
 fusion-only size attribution or compilation-throughput proof. The broad code-
 size/build-scalability objective remains open.
 
-Raw evidence: [before](evidence/n03-builder-before-2026-10-17.json),
-[after](evidence/n03-builder-after-2026-10-17.json),
+Raw evidence: [before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-before-2026-10-17.json),
+[after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-after-2026-10-17.json),
 [baseline std](evidence/n03-builder-baseline-2026-10-17.wio),
-[build before](evidence/n03-builder-build-before-2026-10-17.json),
-[build after](evidence/n03-builder-build-after-2026-10-17.json),
-[allocation before](evidence/n03-builder-memory-before-2026-10-17.json),
-[allocation after](evidence/n03-builder-memory-after-2026-10-17.json),
+[build before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-build-before-2026-10-17.json),
+[build after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-build-after-2026-10-17.json),
+[allocation before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-memory-before-2026-10-17.json),
+[allocation after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-memory-after-2026-10-17.json),
 [three tests](evidence/n03-builder-tests-2026-10-17.xml),
 [final proof recheck](evidence/n03-builder-plan-final-2026-10-17.xml),
-[Wio validation](evidence/n03-builder-validation-2026-10-17.json),
-[initial unit failure](evidence/n03-builder-unit-failure-2026-10-17.json),
-[diagnostic-channel assertion failure](evidence/n03-builder-diagnostic-channel-failure-2026-10-17.json).
+[Wio validation](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-validation-2026-10-17.json),
+[initial unit failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-unit-failure-2026-10-17.json),
+[diagnostic-channel assertion failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-builder-diagnostic-channel-failure-2026-10-17.json).
 
 ## Remaining work
 

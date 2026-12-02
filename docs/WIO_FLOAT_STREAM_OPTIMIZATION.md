@@ -168,7 +168,7 @@ calls that helper at its scalar sites; its own reservation remains **856 bytes**
 The outlined fallback has a separate frame and the nonfinite branch tail-jumps
 after restoring the wrapper's frame in this binary. This is not a whole-program
 peak-stack measurement or a claim that every cold frame shrinks. See
-[prologues, call sites and artifact hashes](evidence/n03-float-stream-prologues-2026-10-18.json).
+[prologues, call sites and artifact hashes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-prologues-2026-10-18.json).
 
 | Artifact bytes | Before | After |
 | --- | ---: | ---: |
@@ -184,19 +184,19 @@ Source/binary sizes alone are not runtime or heap performance claims.
 
 ## Retained evidence and remaining work
 
-- Before: [all samples](evidence/n03-float-stream-before-2026-10-18.json),
-  [build](evidence/n03-float-stream-build-before-2026-10-18.json),
-  [production heap](evidence/n03-float-stream-memory-before-2026-10-18.json).
-- After: [all samples](evidence/n03-float-stream-after-2026-10-18.json),
-  [build](evidence/n03-float-stream-build-after-2026-10-18.json),
-  [production heap](evidence/n03-float-stream-memory-after-2026-10-18.json).
+- Before: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-before-2026-10-18.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-build-before-2026-10-18.json),
+  [production heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-memory-before-2026-10-18.json).
+- After: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-after-2026-10-18.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-build-after-2026-10-18.json),
+  [production heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-memory-after-2026-10-18.json).
 - Allocation attribution: [unchanged baseline probe](evidence/n03-float-stream-copy-before-2026-10-18.jsonl),
   [final GCC reserved/growing probe](evidence/n03-float-stream-copy-after-2026-10-18.jsonl),
-  [commands](evidence/n03-float-stream-gcc-probe-2026-10-18.json).
+  [commands](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-gcc-probe-2026-10-18.json).
 - Gates: [final CTest and MSVC diagnostic output](evidence/n03-float-stream-tests-2026-10-18.xml),
-  [final Wio processes](evidence/n03-float-stream-validation-2026-10-18.json),
+  [final Wio processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-validation-2026-10-18.json),
   [initial failed count assumption](evidence/n03-float-stream-initial-tests-2026-10-18.xml),
-  [initial Wio processes](evidence/n03-float-stream-initial-validation-2026-10-18.json),
+  [initial Wio processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-float-stream-initial-validation-2026-10-18.json),
   [pre-capacity-guard pass](evidence/n03-float-stream-pre-guard-tests-2026-10-18.xml).
 
 N03 remains open for richer/legacy formatting and the remaining KI-008 hook

@@ -116,10 +116,10 @@ This is not clean-tree local performance qualification; clean CI is separate.
 Raw evidence preserves source/generated/binary/runtime/runner hashes, current
 revision and dirty state, flags, all samples, modes and ranges:
 
-- [Instrumented samples](evidence/native-cost-extended-counted-2026-10-15.json)
-  and [summary](evidence/native-cost-extended-counted-summary-2026-10-15.json).
-- [Counter-free samples](evidence/native-cost-extended-plain-2026-10-15.json)
-  and [summary](evidence/native-cost-extended-plain-summary-2026-10-15.json).
+- [Instrumented samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-extended-counted-2026-10-15.json)
+  and [summary](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-extended-counted-summary-2026-10-15.json).
+- [Counter-free samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-extended-plain-2026-10-15.json)
+  and [summary](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-extended-plain-summary-2026-10-15.json).
 
 N01 remains open for copy/move and retain/release attribution, peak/live memory,
 scheduled/suspended/cancelled async, broader containers, reflection/startup and
@@ -148,7 +148,7 @@ compute `11613930/3721766287256/94440`; PPM **5,156,528 bytes**, SHA-256
 Kernel excludes startup/bridge loading/reporting; full wall includes startup,
 loading, numeric work, formatting/reporting and file write/close, not compilation
 or hash validation. Normal OS caches, not durable sync. The user playground/PPM
-was untouched. [Complete evidence](evidence/mandelbrot-n01-extended-2026-10-15.json).
+was untouched. [Complete evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-n01-extended-2026-10-15.json).
 
 **These timings are substantially slower and more variable than the preceding
 session; they are retained, not replaced with a more favorable rerun.** Previous
@@ -182,5 +182,5 @@ C++/C#/Python are unchanged **2026-10-04** observations, not rerun here. GCC
 15.2.0, .NET 9 Release, plain CPython 3.12.14; same 800x800, 100-iteration, f64
 workload and output/fingerprints, with storage/formatting differences documented
 in [the original audit](WIO_MANDELBROT_PERFORMANCE_AUDIT.md) and
-[reference evidence](evidence/mandelbrot-reference-baselines-2026-10-04.json).
+[reference evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-reference-baselines-2026-10-04.json).
 Historical rows are context, not controlled comparisons to this variable session.

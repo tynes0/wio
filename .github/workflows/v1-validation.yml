@@ -69,7 +69,7 @@ jobs:
       fail-fast: false
       matrix:
         os: ${{ fromJSON((inputs.vm_project_platform == '' || inputs.vm_project_platform == 'all') && '["ubuntu-latest","windows-latest","macos-15"]' || format('["{0}"]', inputs.vm_project_platform)) }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-15' && 'macos-15-intel' || matrix.os }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

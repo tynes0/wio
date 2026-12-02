@@ -1121,6 +1121,19 @@
                             resolvedArgument->kind() == TypeKind::TypePackView)
                         {
                             const auto packView = resolvedArgument.AsFast<TypePackViewType>();
+                            if (packView->elementTypes.empty())
+                            {
+                                const auto originalPack = tryGetSymbolicPackReferenceName(genericArgument);
+                                if (originalPack && bindings.packAliases.contains(*originalPack))
+                                {
+                                    // A forwarded symbolic pack is not a concrete
+                                    // empty pack. Retain its identity until the
+                                    // caller supplies concrete element types.
+                                    instantiatedArguments.push_back(ctx.getOrCreateGenericParameterPackType(packView->packName));
+                                    continue;
+                                }
+                            }
+
                             instantiatedArguments.insert(
                                 instantiatedArguments.end(),
                                 packView->elementTypes.begin(),

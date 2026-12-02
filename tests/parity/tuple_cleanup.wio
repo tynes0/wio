@@ -1,0 +1,29 @@
+use std::console as console;
+use std::tuple as tuples;
+
+component Payload
+{
+    number: i32;
+
+    fn OnDestruct()
+    {
+        console::PrintLine($"drop ${self.number}");
+    }
+}
+
+fn Probe()
+{
+    let value = Payload(3);
+    console::PrintLine("value ready");
+    let packed = tuples::Make<Payload, string>(value, "component");
+    console::PrintLine("tuple ready");
+    let first = packed.First();
+    console::PrintLine($"first ready ${first.number}");
+}
+
+fn Entry() -> i32
+{
+    Probe();
+    console::PrintLine("tuple cleanup done");
+    return 0;
+}

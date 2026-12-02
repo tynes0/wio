@@ -10,6 +10,11 @@
 
 namespace wio::sema
 {
+    namespace generic_support
+    {
+        struct GenericBindingSet;
+    }
+
     // NOLINTNEXTLINE(cppcoreguidelines-special-member-functions
     class SemanticAnalyzer : public ASTVisitor
     {
@@ -48,6 +53,7 @@ namespace wio::sema
         bool allowContextualNumericLiteralTyping_ = false;
         bool allowInferredStaticArrayExtent_ = false;
         Ref<Type> currentFunctionReturnType_ = nullptr;
+        const generic_support::GenericBindingSet* concreteValidationBindings_ = nullptr;
         bool currentFunctionIsAsync_ = false;
         struct LambdaCaptureContext
         {

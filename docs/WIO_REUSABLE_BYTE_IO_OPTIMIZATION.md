@@ -190,13 +190,13 @@ VM allocation or cycle profile.
 
 ## Evidence
 
-- [Selected 168 samples](evidence/n04-reuse-results-2026-10-19.json),
-  [native heap windows](evidence/n04-reuse-memory-2026-10-19.json),
-  [build commands and elapsed times](evidence/n04-reuse-build-2026-10-19.json).
-- [Source/tool/artifact identities and CI](evidence/n04-reuse-artifacts-2026-10-19.json).
+- [Selected 168 samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-reuse-results-2026-10-19.json),
+  [native heap windows](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-reuse-memory-2026-10-19.json),
+  [build commands and elapsed times](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-reuse-build-2026-10-19.json).
+- [Source/tool/artifact identities and CI](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-reuse-artifacts-2026-10-19.json).
 - [Passing scoped test](evidence/n04-reuse-tests-2026-10-19.xml),
-  [29 process records](evidence/n04-reuse-contract-2026-10-19.json),
-  [initial fixture failure](evidence/n04-reuse-initial-contract-2026-10-19.json).
+  [29 process records](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-reuse-contract-2026-10-19.json),
+  [initial fixture failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-reuse-initial-contract-2026-10-19.json).
 
 N04 remains in progress; N05 has not started. KI-010 computed VM globals,
 VM/bulk-ABI optimization, N14 timing acceptance and compile-time optimization

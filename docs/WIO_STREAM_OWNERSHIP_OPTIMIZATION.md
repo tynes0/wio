@@ -164,19 +164,19 @@ This slice is not a generated-code-size or whole-process-memory optimization.
 
 ## Evidence
 
-- [Before samples](evidence/n03-stream-own-before-2026-10-18.json),
-  [after samples](evidence/n03-stream-own-after-2026-10-18.json).
-- [Before build and appended diagnostic repair](evidence/n03-stream-own-build-before-2026-10-18.json),
-  [fresh after build](evidence/n03-stream-own-build-after-2026-10-18.json).
-- [Before heap](evidence/n03-stream-own-memory-before-2026-10-18.json),
-  [after heap](evidence/n03-stream-own-memory-after-2026-10-18.json).
+- [Before samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-before-2026-10-18.json),
+  [after samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-after-2026-10-18.json).
+- [Before build and appended diagnostic repair](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-build-before-2026-10-18.json),
+  [fresh after build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-build-after-2026-10-18.json).
+- [Before heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-memory-before-2026-10-18.json),
+  [after heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-memory-after-2026-10-18.json).
 - [Original standalone probe](evidence/n03-stream-own-probe-before-2026-10-18.jsonl),
   [after same-image control/probe](evidence/n03-stream-own-probe-after-2026-10-18.jsonl).
 - [CTest/MSVC diagnostic](evidence/n03-stream-own-tests-2026-10-18.xml),
-  [Wio native/VM processes](evidence/n03-stream-own-validation-2026-10-18.json).
-- [Frozen-source equality and artifact hashes](evidence/n03-stream-own-artifacts-2026-10-18.json).
-- [Initial reference include failure](evidence/n03-stream-own-initial-build-failure-2026-10-18.json),
-  [initial mixed-runtime diagnostic failure](evidence/n03-stream-own-initial-memory-failure-2026-10-18.json).
+  [Wio native/VM processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-validation-2026-10-18.json).
+- [Frozen-source equality and artifact hashes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-artifacts-2026-10-18.json).
+- [Initial reference include failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-initial-build-failure-2026-10-18.json),
+  [initial mixed-runtime diagnostic failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-stream-own-initial-memory-failure-2026-10-18.json).
 
 The preceding `970c03b` commit's Windows Debug, Ubuntu Release and macOS Release
 CI passed. This change needs its own platform qualification.

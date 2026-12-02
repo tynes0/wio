@@ -224,19 +224,19 @@ scope are not renumbered or declared complete by these two slices.
 
 ## Evidence
 
-- [Before session](evidence/n03-field-before-2026-10-17.json),
-  [build](evidence/n03-field-build-before-2026-10-17.json),
-  [allocation window](evidence/n03-field-memory-before-2026-10-17.json).
-- [Field-only session](evidence/n03-field-intermediate-2026-10-17.json),
-  [build](evidence/n03-field-build-intermediate-2026-10-17.json),
-  [allocation window](evidence/n03-field-memory-intermediate-2026-10-17.json).
-- [Final session](evidence/n03-field-after-2026-10-17.json),
-  [build](evidence/n03-field-build-after-2026-10-17.json),
-  [allocation window](evidence/n03-field-memory-after-2026-10-17.json).
+- [Before session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-before-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-build-before-2026-10-17.json),
+  [allocation window](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-memory-before-2026-10-17.json).
+- [Field-only session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-intermediate-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-build-intermediate-2026-10-17.json),
+  [allocation window](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-memory-intermediate-2026-10-17.json).
+- [Final session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-after-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-build-after-2026-10-17.json),
+  [allocation window](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-memory-after-2026-10-17.json).
 - [Three focused tests](evidence/n03-field-tests-2026-10-17.xml),
-  [Wio native/VM process evidence](evidence/n03-field-validation-2026-10-17.json),
+  [Wio native/VM process evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-validation-2026-10-17.json),
   [field-only tests](evidence/n03-field-intermediate-tests-2026-10-17.xml),
   [post-annotation C++ tests](evidence/n03-field-post-annotation-tests-2026-10-17.xml).
 - [Initial extension fixture error](evidence/n03-field-fixture-failure-2026-10-17.xml),
-  [process record](evidence/n03-field-fixture-failure-2026-10-17.json),
+  [process record](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-field-fixture-failure-2026-10-17.json),
   [strict-warning check](evidence/n03-field-strict-warning-2026-10-17.txt).
