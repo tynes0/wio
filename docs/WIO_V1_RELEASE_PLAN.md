@@ -383,7 +383,7 @@ evidence are audited. Preserve these identities when splitting delivery.
    focused cache gates alone do not close this integrated acceptance item.
 
 **KI defect track — owner decision, 2026-11-30:** open actual implementation
-defects in the [KI register](WIO_KNOWN_ISSUES.md), including KI-021 through KI-031,
+defects in the [KI register](WIO_KNOWN_ISSUES.md), including KI-021 through KI-032,
 belong to **0.20.x**, not a later std/frontend polish deferral. Audit older
 KI-005/KI-006/KI-011/KI-016/KI-017 states and reproducers as applicable; retain
 already-fixed entries as history rather than reopening them by identifier.
@@ -856,6 +856,19 @@ contracts. Qualification also discovered KI-031 in an independent Some-based
 object-return chain. Its failing source and destructor assertion are retained;
 it stays open under 0.20.x and is not claimed fixed or hidden by the passing
 Get regression that binds object payloads explicitly.
+
+The 0.20.15 patch repairs KI-021 concrete generic return validation and the
+related KI-024 VM pack-storage execution path. Native/VM gates compare construction,
+access, mutation, object lifetime and exact component destructor traces. Singleton
+Tuple dispatch surfaced KI-032 and remains explicitly open with a reduced source.
+The patch also adds the Wio-written `tools/wio-version` maintainer tool, including
+read-only plans, explicit writes, SemVer/reset rules, companion sync, drift checks,
+exclusive locks, per-file atomic replacement and handled-error rollback. SDK
+version assertions derive from CMake rather than duplicating patch numbers;
+installer fallback versions are no longer stale implicit defaults. The cleanup
+tools qualify explicit retirement of old build products without recursively
+deleting source/dependency/history directories. These are scoped correctness and
+maintainer-workflow gates, not a full-suite or performance qualification.
 
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;

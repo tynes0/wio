@@ -119,7 +119,7 @@ is separate. Reproduce using
 The runner records the selected fixture hash instead of pretending to use the
 default literal-only fixture. Source/compiler/runtime/generated/binary hashes
 and all 48 executions are in
-[the raw evidence](evidence/string-direct-append-2026-10-15.json).
+[the raw evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/string-direct-append-2026-10-15.json).
 
 ## Per-update Mandelbrot
 
@@ -132,14 +132,14 @@ docs only), so this paired full-output comparison isolates the current slice.
 The first five-sample full-native comparison measured current **135.035 ms**
 (130.798–138.465) against previous **132.854 ms** (131.685–134.348): an adverse
 1.64% median delta, with overlapping ranges. Both sets and the VM measurements
-are retained in [the first progress evidence](evidence/mandelbrot-direct-append-2026-10-15.json),
+are retained in [the first progress evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-direct-append-2026-10-15.json),
 not discarded in favor of a nicer number.
 
 A separate native-only recheck then alternates previous/current execution order
 every round, reusing those exact binaries with no concurrent VM/build work.
 Fifteen measured pairs follow an excluded warm-up pair. Every image is checked;
 all times, pair ordering, binary hashes and the parent evidence's original file
-hash are in [the balanced recheck](evidence/mandelbrot-direct-balanced-2026-10-15.json).
+hash are in [the balanced recheck](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-direct-balanced-2026-10-15.json).
 This is a subsequent manual recheck of the saved executables, not a fresh rebuild
 or an additional independent VM sample set.
 
@@ -193,7 +193,7 @@ C++/C#/Python are the unchanged **2026-10-04** references, not fresh paired rows
 Same dimensions, iteration limit, precision policy and output/checksums;
 GCC 15.2.0, .NET 9 Release, plain CPython 3.12.14. Reference storage/formatting
 algorithms differ as documented in [the baseline audit](WIO_MANDELBROT_PERFORMANCE_AUDIT.md).
-Their [preserved reference evidence](evidence/mandelbrot-reference-baselines-2026-10-04.json)
+Their [preserved reference evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-reference-baselines-2026-10-04.json)
 and sample dates remain visible. The two table columns are different metrics;
 do not subtract them to fabricate a Wio formatting-only time or infer an exact
 current cross-language performance budget from historical reference rows.

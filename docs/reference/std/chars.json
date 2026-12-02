@@ -1,6 +1,6 @@
 {
   "name": "chars",
-  "baseline": "0.20.14",
+  "baseline": "0.20.15",
   "sourcePath": "std/chars.wio",
   "sourceSha256": "7cdfcdf36444511d1d6cff68be749b382507c52d88193279b6c5e2a7a03abb89",
   "overview": {

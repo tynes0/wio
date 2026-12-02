@@ -123,7 +123,7 @@ are compiled against the same current toolchain, headers and runtime archive.
 15 interleaved measured rounds follow one excluded warm-up round. CPU power/
 affinity was not pinned; these are diagnostic medians/ranges, not universal
 guarantees. Source/compiler/runtime/generated/binary hashes and every sample are
-in [the raw evidence](evidence/std-builders-2026-10-15.json). Local generation
+in [the raw evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/std-builders-2026-10-15.json). Local generation
 retains the user's pre-existing unrelated std worktree changes; remote clean
 correctness qualification is separate from these local performance samples.
 
@@ -192,7 +192,7 @@ Wio is still **4.48x C++** on this whole-program wall metric. The historical
 revision/session; do not invent an exact full-program speedup from it. This is
 native completion/hash evidence, not VM full-render performance qualification.
 Samples and source/binary hashes are preserved in
-[the full-workload evidence](evidence/mandelbrot-full-2026-10-15.json); sources,
+[the full-workload evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-full-2026-10-15.json); sources,
 generated output and the prior audit's C++ reference are retained under ignored
 `build/mandelbrot-ddfa2b2` and `build/mandelbrot-audit`. This diagnostic follows
 the existing local audit and is not yet a standalone clean-checkout benchmark

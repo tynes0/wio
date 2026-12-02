@@ -133,7 +133,7 @@ receiver-only body after normalizing the output-folder source path (one five-
 byte path difference). Thus that proof correction does not silently change this
 kernel between stages. The new integer header is a distinct build input and the
 final executable is rebuilt, not assumed binary-equivalent. See the retained
-[source identity check](evidence/n03-receiver-source-equivalence-2026-10-17.json).
+[source identity check](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-source-equivalence-2026-10-17.json).
 
 ## Observations: fresh before -> receiver -> receiver + cold integer fallback
 
@@ -207,19 +207,19 @@ and runs under GCC O2 with `-Wall -Wextra -Werror -pedantic`; the new receiver
 plan/test pass GCC C++20 syntax checking in addition to the MSVC build. No old
 full functional corpus was run locally. Cross-platform CI remains independent.
 
-- Before: [all samples](evidence/n03-receiver-before-2026-10-17.json),
-  [original build provenance](evidence/n03-receiver-build-before-2026-10-17.json),
-  [memory](evidence/n03-receiver-memory-before-2026-10-17.json).
-- Receiver-only: [all samples](evidence/n03-receiver-intermediate-2026-10-17.json),
-  [build](evidence/n03-receiver-build-intermediate-2026-10-17.json),
-  [memory](evidence/n03-receiver-memory-intermediate-2026-10-17.json).
-- Final: [all samples](evidence/n03-receiver-after-2026-10-17.json),
-  [build](evidence/n03-receiver-build-after-2026-10-17.json),
-  [memory](evidence/n03-receiver-memory-after-2026-10-17.json).
+- Before: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-before-2026-10-17.json),
+  [original build provenance](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-build-before-2026-10-17.json),
+  [memory](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-memory-before-2026-10-17.json).
+- Receiver-only: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-intermediate-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-build-intermediate-2026-10-17.json),
+  [memory](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-memory-intermediate-2026-10-17.json).
+- Final: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-after-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-build-after-2026-10-17.json),
+  [memory](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-memory-after-2026-10-17.json).
 - Correctness: [CTest](evidence/n03-receiver-tests-2026-10-17.xml),
-  [Wio/native/VM processes](evidence/n03-receiver-validation-2026-10-17.json),
+  [Wio/native/VM processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-validation-2026-10-17.json),
   [retained prelude-proof discovery](evidence/n03-receiver-order-discovery-2026-10-17.xml),
-  [strict toolchain checks](evidence/n03-receiver-strict-2026-10-17.json).
+  [strict toolchain checks](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-receiver-strict-2026-10-17.json).
 
 N03 stays open. Next cost attribution is remaining formatted-value/merge
 transport and live-locale work, then richer formatting/legacy Format and KI-008

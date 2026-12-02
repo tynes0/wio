@@ -140,22 +140,22 @@ VM cost model. Keep KI-008, KI-009 and N01/N14 qualification open; N04 has not b
 
 ## Retained evidence
 
-- Before: [session](evidence/n03-borrow-before-2026-10-17.json),
-  [original build commands](evidence/n03-borrow-build-before-2026-10-17.json),
-  [allocation window](evidence/n03-borrow-memory-before-2026-10-17.json).
-- Final: [session](evidence/n03-borrow-after-2026-10-17.json),
-  [build commands](evidence/n03-borrow-build-after-2026-10-17.json),
-  [allocation window](evidence/n03-borrow-memory-after-2026-10-17.json).
-- Rejected streaming implementation: [session](evidence/n03-borrow-rejected-stream-2026-10-17.json),
-  [build](evidence/n03-borrow-rejected-stream-build-2026-10-17.json),
-  [memory](evidence/n03-borrow-rejected-stream-memory-2026-10-17.json),
+- Before: [session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-before-2026-10-17.json),
+  [original build commands](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-build-before-2026-10-17.json),
+  [allocation window](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-memory-before-2026-10-17.json).
+- Final: [session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-after-2026-10-17.json),
+  [build commands](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-build-after-2026-10-17.json),
+  [allocation window](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-memory-after-2026-10-17.json).
+- Rejected streaming implementation: [session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-rejected-stream-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-rejected-stream-build-2026-10-17.json),
+  [memory](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-rejected-stream-memory-2026-10-17.json),
   [initial WIR1470 failure](evidence/n03-borrow-initial-ownership-failure-2026-10-17.xml).
 - Final local 3/3 tests in 65.44 seconds:
   [CTest](evidence/n03-borrow-tests-2026-10-17.xml),
-  [all Wio build/run processes](evidence/n03-borrow-validation-2026-10-17.json).
+  [all Wio build/run processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-validation-2026-10-17.json).
   The additional indirect VM discovery is retained separately:
   [failed CTest](evidence/n03-borrow-indirect-discovery-2026-10-17.xml),
-  [failed process](evidence/n03-borrow-indirect-discovery-2026-10-17.json).
+  [failed process](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-borrow-indirect-discovery-2026-10-17.json).
 
 Subsequent work: [bounded scalar fields and pre-sized rendered interpolation](WIO_SCALAR_FIELD_OPTIMIZATION.md)
 records two further production optimizations with distinct before/intermediate/

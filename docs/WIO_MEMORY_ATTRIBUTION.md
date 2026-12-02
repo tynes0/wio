@@ -47,7 +47,7 @@ At count 2000, requested-byte diagnostics (not elapsed-time or RSS comparisons):
 | Wio retained strings | 8013 | 503758 | 152518 | 152674 | 0 |
 | Wio byte array | 13 | 4143 | 2096 | 3120 | 0 |
 
-[Raw memory samples and provenance](evidence/memory-attribution-2026-10-15.json).
+[Raw memory samples and provenance](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/memory-attribution-2026-10-15.json).
 For example, object-array process working set was 7553024 bytes at baseline,
 7823360 at the live point and 7610368 after cleanup, while window-owned live
 requested bytes reached zero. Its process-lifetime working-set peak was
@@ -61,7 +61,7 @@ attribution change is confirmed green:
 
 ## Fresh unchanged-artifact Mandelbrot tracking
 
-[Raw tracking samples](evidence/mandelbrot-n01-memory-2026-10-15.json): **32/32**
+[Raw tracking samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-n01-memory-2026-10-15.json): **32/32**
 output checks, unchanged hashes and endpoint power state, CPU2 inherited
 affinity, excluded warm-ups, five native/three VM samples per lane. Overall
 **TimingQualified=false**: native A/A chronological drift, VM compute spread/

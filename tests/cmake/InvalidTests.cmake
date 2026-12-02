@@ -1,5 +1,10 @@
 # Invalid test registrations. Included in the app directory scope.
 
+add_wio_failure_test(wio_invalid_tuple_make_wrong_return
+    "${CMAKE_SOURCE_DIR}/tests/invalid/tuple_make_wrong_return.wio"
+    "Return type mismatch")
+wio_test_labels(wio_invalid_tuple_make_wrong_return invalid generic pack tuple)
+
 add_wio_failure_test(wio_invalid_native_callback_async_borrow_contract
     "${CMAKE_SOURCE_DIR}/tests/invalid/native_callback_async_borrow_contract.wio"
     "cannot be ref/view because the borrow may outlive its caller")

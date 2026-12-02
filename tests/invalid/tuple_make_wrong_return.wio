@@ -1,0 +1,12 @@
+use std::tuple as tuples;
+
+fn Wrong<Args...>(args: Args...) -> tuples::Tuple<Args...>
+{
+    return tuples::Tuple<string, string>("wrong", "types");
+}
+
+fn Entry() -> i32
+{
+    let item = Wrong<i32, string>(42, "Wio");
+    return 0;
+}

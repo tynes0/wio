@@ -1,6 +1,6 @@
 {
   "name": "unicode",
-  "baseline": "0.20.14",
+  "baseline": "0.20.15",
   "sourcePath": "std/unicode.wio",
   "sourceSha256": "d82506dae263e9c5779011791717245577c275463ea9a6826b5d3bebd6e0f94b",
   "overview": {

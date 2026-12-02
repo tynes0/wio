@@ -15,6 +15,10 @@ add_library(wio_vm STATIC
 add_library(wio-vm ALIAS wio_vm)
 
 if(BUILD_TESTING)
+    add_executable(wio_vm_pack_storage_test "${CMAKE_SOURCE_DIR}/tests/vm_pack_storage_test.cpp")
+    target_link_libraries(wio_vm_pack_storage_test PRIVATE wio_vm)
+    add_test(NAME wio_vm_pack_storage COMMAND wio_vm_pack_storage_test)
+    set_tests_properties(wio_vm_pack_storage PROPERTIES TIMEOUT 30 LABELS "vm;tuple;pack;bounds;correctness")
     add_executable(wio_vm_array_get_option_test "${CMAKE_SOURCE_DIR}/tests/vm_array_get_option_test.cpp")
     target_link_libraries(wio_vm_array_get_option_test PRIVATE wio_vm)
     add_test(NAME wio_vm_array_get_option COMMAND wio_vm_array_get_option_test)

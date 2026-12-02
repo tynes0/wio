@@ -32,6 +32,9 @@ if(BUILD_TESTING)
     target_link_libraries(wio_sdk_version_contract_test PRIVATE wio_sdk)
     target_compile_definitions(wio_sdk_version_contract_test
         PRIVATE WIO_EXPECTED_PRODUCT_VERSION="${WIO_PRODUCT_VERSION}"
+            WIO_EXPECTED_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+            WIO_EXPECTED_VERSION_MINOR=${PROJECT_VERSION_MINOR}
+            WIO_EXPECTED_VERSION_PATCH=${PROJECT_VERSION_PATCH}
     )
     add_test(
         NAME wio_sdk_version_contract

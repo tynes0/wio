@@ -100,15 +100,15 @@ This protocol update makes no new memory optimization claim; the previous owning
 
 ## Evidence and independent verification
 
-- [Compact verified summary](evidence/n04-high-sampling-summary-2026-10-19.json).
+- [Compact verified summary](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-high-sampling-summary-2026-10-19.json).
 - [Full raw archive](evidence/n04-high-sampling-raw-2026-10-19.zip): complete
   results.json, samples.jsonl, generated Markdown, manifest, the frozen five
   fixture sources/input payload and controller/profile sources. No raw row is
   discarded. This is measurement evidence, not a hermetic toolchain package;
   executable/runtime identities are recorded, not embedded as binaries.
-- [Archive entry hashes](evidence/n04-high-sampling-archive-2026-10-19.json),
+- [Archive entry hashes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-high-sampling-archive-2026-10-19.json),
   [independent verifier](evidence/n04-high-sampling-verify-2026-10-19.py),
-  [platform CI metadata](evidence/n04-high-sampling-ci-2026-10-19.json).
+  [platform CI metadata](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-high-sampling-ci-2026-10-19.json).
 
 The independent Python verifier agrees with all twelve Wio-produced summaries:
 counts, min/max, mean/median, SD/SE, MAD, p90/p95/p99, drift, ranges and native A/A

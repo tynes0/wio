@@ -75,7 +75,7 @@ recorded alongside the original/current hashes in the evidence.
 The historical 35.03x audit used another measurement session; its absolute times
 must not be mixed into these speedup calculations. C#/Python were not rerun.
 Process wall samples, compiler/runtime/source/generated/binary hashes and every
-kernel sample are in [the raw evidence](evidence/native-scalar-2026-10-15.json).
+kernel sample are in [the raw evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-scalar-2026-10-15.json).
 Working outputs are under `build/native-scalar-722e836`; original and intermediate
 snapshots are retained in separate ignored build directories.
 

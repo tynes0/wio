@@ -3,8 +3,9 @@
 find_package(Python3 COMPONENTS Interpreter QUIET)
 include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
+include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
-    foreach(parity_fixture IN ITEMS component_values application_delta movement hash numeric_fit owned_resources owned_globals array_get)
+    foreach(parity_fixture IN ITEMS component_values application_delta movement hash numeric_fit owned_resources owned_globals array_get tuple_make tuple_cleanup)
         add_test(NAME wio_vm_parity_${parity_fixture}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/backend_parity.py"
                 --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"

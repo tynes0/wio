@@ -29,6 +29,7 @@ to reject Windows junctions/reparse points reliably on MinGW.
 ```sh
 wio-version show
 wio-version check
+wio-version sync --vscode /work/wio-vscode --web /work/wio-web
 wio-version bump patch                    # 0.20.14 -> 0.20.15, dry run
 wio-version increment patch --by 3        # 0.20.14 -> 0.20.17
 wio-version bump minor                    # 0.20.14 -> 0.21.0
@@ -49,6 +50,9 @@ clear prerelease/build metadata. `--by` is positive and only allowed for
 error, not wraparound. CMake receives the numeric core, SDK/product manifests
 receive the full SemVer, and prerelease SDK descriptors/channel fields are updated.
 Build metadata does not affect precedence when detecting a downgrade.
+Windows installer file-version fields have the separate platform limit 65535;
+the installer wrapper uses only the numeric core there, retaining full SemVer
+for the displayed product version.
 
 Every mutation defaults to **dry run**. `--write` and `--dry-run` cannot be combined.
 `check`/`show` validate every selected target against the source version and cannot
@@ -81,6 +85,11 @@ from the updated core reference; they are not authoritative version targets.
 Updating metadata is not qualification: build, capture fresh CLI help when it
 changes, sync web content, test/package and publish separately. In particular,
 the website's source-commit pin must be set after the new source commit exists.
+
+`sync` resumes a core-only bump: it reads each explicitly supplied companion's
+own manifest version, validates that companion internally, and updates it to the
+current core version without bumping core again. It is also dry-run by default;
+an ahead-of-core companion cannot be downgraded without `--allow-downgrade`.
 
 ## Target registry
 

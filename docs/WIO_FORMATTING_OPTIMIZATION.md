@@ -160,15 +160,15 @@ reports current-thread managed allocation bytes of 655104/3855856/8400928 for th
 three kernels. Those GC counters are not directly equivalent to C++ requested
 bytes, VM heap accounting or OS RSS.
 
-Raw evidence: [before](evidence/n03-format-before-2026-10-17.json),
-[after](evidence/n03-format-after-2026-10-17.json),
-[build before](evidence/n03-format-build-before-2026-10-17.json),
-[build after](evidence/n03-format-build-after-2026-10-17.json),
-[allocation before](evidence/n03-format-memory-before-2026-10-17.json),
-[allocation after](evidence/n03-format-memory-after-2026-10-17.json),
-[latest Wio validation](evidence/n03-format-validation-2026-10-17.json),
+Raw evidence: [before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-before-2026-10-17.json),
+[after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-after-2026-10-17.json),
+[build before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-build-before-2026-10-17.json),
+[build after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-build-after-2026-10-17.json),
+[allocation before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-memory-before-2026-10-17.json),
+[allocation after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-memory-after-2026-10-17.json),
+[latest Wio validation](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-validation-2026-10-17.json),
 [host/VM unit validation](evidence/n03-format-unit-2026-10-17.xml),
-[initial user-hook failure](evidence/n03-format-user-hook-failure-2026-10-17.json).
+[initial user-hook failure](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-format-user-hook-failure-2026-10-17.json).
 The original collector's Markdown renders an empty statistics median as zero;
 failed VM-vector rows have no valid timing observations, not zero execution cost.
 The tables here mark those rows unsupported, and the JSON retains each failure.

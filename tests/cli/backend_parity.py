@@ -23,6 +23,8 @@ parser.add_argument(
         "owned_resources",
         "owned_globals",
         "array_get",
+        "tuple_make",
+        "tuple_cleanup",
     ),
     required=True,
 )

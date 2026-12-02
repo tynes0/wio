@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import subprocess
@@ -62,6 +63,10 @@ class VersionToolTests(unittest.TestCase):
                                    ("compiler", "runtime", "standardLibrary", "cli",
                                     "sdk", "vscode", "documentation")}}
         (self.core / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        for root, fields in ((self.vscode, {"compatibleWio": "0.20.x"}),
+                             (self.web, {"documentedWio": "0.20.14"})):
+            manifest = {"schemaVersion": 1, "version": "0.20.14", "channel": "stable", **fields}
+            (root / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         self.registry = self.base / "targets.json"
         self.save_registry()
 
@@ -299,6 +304,22 @@ class VersionToolTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("differs from release manifest", result.stderr)
 
+    @unittest.skipUnless(shutil.which("pwsh"), "PowerShell 7 needed for the existing installer boundary")
+    def test_installer_numeric_file_version_keeps_semver_suffix_out(self):
+        source = (ROOT / "tools/Build-WioVisualInstaller.ps1").read_text(encoding="utf-8")
+        function = re.search(r"function Get-VersionInfo\(.*?\n}\n", source, re.S).group()
+        for version, expected in (("0.20.15", "0.20.15.0"), ("1.0.0-beta.1+build.9", "1.0.0.0"),
+                                  ("1.2.3+sha.4", "1.2.3.0"), ("1.2.3.4", "1.2.3.4")):
+            result = subprocess.run(["pwsh", "-NoProfile", "-Command",
+                                     function + f"\nGet-VersionInfo '{version}'"],
+                                    capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.strip(), expected)
+        result = subprocess.run(["pwsh", "-NoProfile", "-Command",
+                                 function + "\nGet-VersionInfo '65536.0.0'"],
+                                capture_output=True, text=True, timeout=15)
+        self.assertNotEqual(result.returncode, 0)
+
     def test_stale_lock_does_not_get_deleted(self):
         lock = self.core / ".wio-version.lock"
         lock.write_text("someone else's lock")
@@ -334,6 +355,29 @@ class VersionToolTests(unittest.TestCase):
                   for p in root.rglob("*") if p.is_file()}
         self.run_tool("bump", "patch", "--write")
         self.assertEqual(before, {name: Path(name).read_bytes() for name in before})
+
+    def test_sync_resumes_a_core_only_bump_without_rewriting_core(self):
+        self.run_tool("bump", "patch", "--write")
+        core = {str(p): p.read_bytes() for p in self.core.rglob("*") if p.is_file()}
+        before = self.snapshot()
+        self.run_tool("sync", "--vscode", str(self.vscode), "--web", str(self.web))
+        self.assertEqual(before, self.snapshot())
+        self.run_tool("sync", "--vscode", str(self.vscode), "--web", str(self.web), "--write")
+        self.run_tool("check", "--vscode", str(self.vscode), "--web", str(self.web))
+        self.assertEqual(core, {name: Path(name).read_bytes() for name in core})
+        self.assert_clean()
+
+    def test_sync_does_not_mask_internal_companion_drift(self):
+        path = self.web / "package.json"
+        path.write_bytes(path.read_bytes().replace(b"0.20.14", b"0.20.13"))
+        self.run_tool("sync", "--web", str(self.web), "--write", success=False)
+
+    def test_sync_core_downgrade_is_explicit(self):
+        self.run_tool("bump", "minor", "--web", str(self.web), "--write")
+        self.run_tool("set", "0.20.14", "--allow-downgrade", "--write")
+        self.run_tool("sync", "--web", str(self.web), "--write", success=False)
+        self.run_tool("sync", "--web", str(self.web), "--write", "--allow-downgrade")
+        self.run_tool("check", "--web", str(self.web))
 
     def test_second_lock_failure_releases_only_owned_lock(self):
         lock = self.web / ".wio-version.lock"

@@ -1,13 +1,13 @@
 #ifndef AppVersion
-  #define AppVersion "0.20.8"
+  #error "Supply /DAppVersion or use tools/Build-WioVisualInstaller.ps1"
 #endif
 
 #ifndef AppVersionInfo
-  #define AppVersionInfo "0.20.8.0"
+  #error "Supply /DAppVersionInfo or use tools/Build-WioVisualInstaller.ps1"
 #endif
 
 #ifndef PackageRoot
-  #define PackageRoot "..\artifacts\packages-release\wio-0.20.8-windows-x64-release"
+  #error "Supply /DPackageRoot or use tools/Build-WioVisualInstaller.ps1"
 #endif
 
 #ifndef OutputDir

@@ -167,7 +167,7 @@ gate also passes again after the policy correction (25.06s).
 | Ubuntu / Release | 118386156804 | success |
 | macOS 15 / Release | 118386157164 | success |
 
-[CI evidence](evidence/n04-buffer-bulk-ci-2026-10-20.json) retains both the first
+[CI evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-buffer-bulk-ci-2026-10-20.json) retains both the first
 run's failed/cancelled platform outcomes and the corrected source/run/job/step
 identities. It does not relabel the original run green.
 
@@ -250,10 +250,10 @@ ByteBuffer.Write caller retains its old hook/copy behavior.
 
 - [Raw-data ZIP](evidence/n04-buffer-bulk-raw-2026-10-20.zip), 491395 bytes,
   SHA-256 `8d71c06e3be171f5c78a0db210be7f041f525f337dcc95aead4bc63c482e945b`.
-- [Independent summary](evidence/n04-buffer-bulk-summary-2026-10-20.json) and
-  [extracted-archive verification](evidence/n04-buffer-bulk-archive-check-2026-10-20.json).
+- [Independent summary](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-buffer-bulk-summary-2026-10-20.json) and
+  [extracted-archive verification](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-buffer-bulk-archive-check-2026-10-20.json).
 - [Standalone verifier](evidence/n04-buffer-bulk-verify-2026-10-20.py).
-- [New 17-process correctness gate](evidence/n04-buffer-bulk-contract-2026-10-20.json),
+- [New 17-process correctness gate](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-buffer-bulk-contract-2026-10-20.json),
   [affected shape gate](evidence/n04-buffer-bulk-shape-2026-10-20.xml) and
   [shape gate after CMake policy fix](evidence/n04-buffer-bulk-policy-2026-10-20.xml).
 

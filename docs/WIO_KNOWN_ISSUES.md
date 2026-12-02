@@ -32,7 +32,7 @@ wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 ## Current delivery disposition (owner-confirmed 2026-11-30)
 
 Open actual KI implementation defects are assigned to **0.20.x**, explicitly
-including KI-021 through KI-031. Reproduce/audit older open entries before
+including KI-021 through KI-032. Reproduce/audit older open entries before
 implementation; historical snapshot labels are not a fresh failure or pass.
 Already-fixed entries remain history. Current-behavior defects must not be
 deferred merely because their fix touches frontend, std or native/module code.
@@ -52,15 +52,19 @@ Documentation renewal on **2026-11-29**, using the unchanged 0.20.8 compiler
 and VM, adds KI-021 through KI-030. It checks only new reference programs, not a
 full compiler suite. Older issue evidence retains its original scope.
 
-### KI-021 — tuple Make concrete pack return mismatch (open)
+### KI-021 — tuple Make concrete pack return mismatch (fixed in 0.20.15)
 
 `std::tuple::Make<i32, string>(42, "Wio")` fails Wio analysis: expected
 `Tuple<i32, string>`, got `Tuple<Args...>` at `std/tuple.wio:50`.
 Direct `std::tuple::Tuple<i32, string>(42, "Wio")` is the documented workaround
 and passes frontend analysis. This is not a native-versus-VM runtime claim;
-analysis rejects before either backend. The source declaration remains indexed
-with a development marker. Closure requires a concrete-pack regression on both
-backends, not removal of the reference warning alone.
+analysis rejects before either backend. Concrete generic body revalidation now
+compares both return types under the same bindings, while keeping symbolic AST
+annotations intact for later specialization. Forwarded symbolic packs retain
+their identity instead of becoming empty packs. Wrong concrete returns remain
+errors. Native/VM regressions cover explicit/inferred and forwarded heterogeneous
+packs with two or more elements. Singleton dispatch remains a separate KI-032
+limitation; the API marker now explains that boundary rather than the old error.
 
 ### KI-022 — resource Owned example fails in VM (fixed in 0.20.13)
 
@@ -104,16 +108,31 @@ is removed. This does not close the independent chained-object cleanup gap
 recorded as KI-031; binding an object payload before member access avoids that
 separate unqualified path. The Result-first API transition remains 0.21 work.
 
-### KI-024 — tuple access intrinsic is unavailable in VM (open)
+### KI-024 — tuple access intrinsic is unavailable in VM (fixed in 0.20.15)
 
 `docs/reference/examples/tuple.wio` uses the direct concrete Tuple constructor
 and indexed access, avoiding KI-021's Make helper. It exits 0 natively, but the
 current Windows VM fails with **WVM1036: Opcode is not implemented by this VM
 runtime slice: IntrinsicCall**. An isolated tuple-only run reproduces it.
-Root-cause implementation work is outside this documentation change. The module
-example is marked `*`; frontend acceptance is not claimed runtime parity.
-Closure needs concrete heterogeneous pack construction, access and cleanup
-tests through both backends.
+The VM now implements concrete pack storage defaults, construction/copy, size,
+typed element reads and mutable/view projections. Owned operands move into pack
+storage; later cleanup observes the proper moved-from state. Component place
+writes transfer their owned SSA storage and borrowed component/pack loads do not
+retain hidden ownership claims. Source regressions compare destructor order and
+counts, not just exit codes. Raw-codec tests preserve bounds and readonly-write
+rejections. This closes the observed two-element example and qualified larger
+packs, not all short/empty Tuple APIs or native/SDK tuple marshalling; see KI-032.
+
+### KI-032 — singleton Tuple dispatch includes unavailable pack members (open)
+
+`docs/reference/known-issues/tuple-short-pack.wio` passes frontend analysis with
+the KI-021 fix, but native emission rejects canonical dispatch for the one-element
+`Tuple<i32>` with WCPP1212. `Second` and `ReplaceSecond` still expose out-of-range
+pack types in the fully materialized object method table, even though the program
+only calls `First`. The reproducer is retained, not removed to make the broader
+tuple regression pass. Public short/empty Tuple behavior is not qualified by the
+raw VM empty-storage test. This remains an actual 0.20.x defect; two-or-more-element
+heterogeneous tuples are the qualified boundary in 0.20.15.
 
 ### KI-025 — guarded nullable callable body is rejected (open)
 

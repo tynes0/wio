@@ -1,6 +1,6 @@
 {
   "name": "tuple",
-  "baseline": "0.20.14",
+  "baseline": "0.20.15",
   "sourcePath": "std/tuple.wio",
   "sourceSha256": "bfa004db6c779c141dd2f74aca613dd40af0c16a4ce8dfdecd0a1c9ac3c16582",
   "overview": {
@@ -563,8 +563,8 @@
       "nativeSymbol": null,
       "compatibility": false,
       "development": {
-        "en": "* Current Make<i32, string> specialization fails semantic analysis with a Tuple<Args...> return mismatch. Construct Tuple<i32, string>(...) directly instead; this declaration is not claimed usable for every concrete pack.",
-        "tr": "* Mevcut Make<i32, string> özelleştirmesi Tuple<Args...> dönüş uyuşmazlığıyla anlamsal analizde başarısız olur. Doğrudan Tuple<i32, string>(...) oluşturun; bu bildirimin her somut pack ile çalıştığı iddia edilmez."
+        "en": "* Explicit/inferred concrete heterogeneous packs of at least two elements are qualified on native and VM, including forwarding. Singleton Tuple dispatch remains blocked by KI-032.",
+        "tr": "* En az iki elemanlı açık/çıkarılan somut heterojen paketler, paket aktarımı dahil native ve VM üzerinde doğrulanmıştır. Tek elemanlı Tuple dispatch KI-032 nedeniyle engellidir."
       },
       "parameters": [
         {
@@ -622,7 +622,7 @@
     }
   ],
   "development": {
-    "en": "* Direct Tuple construction/access works natively, but this example currently fails in VM with WVM1036 IntrinsicCall (KI-024). The separate Make generic mismatch is KI-021.",
-    "tr": "* Doğrudan Tuple oluşturma/erişim native çalışır; bu örnek mevcut VM'de WVM1036 IntrinsicCall verir (KI-024). Ayrı Make generic uyuşmazlığı KI-021 kaydıdır."
+    "en": "* Concrete heterogeneous Tuple construction, Make, access, writes and lifecycle are qualified for packs with at least two elements. Singleton Tuple dispatch still materializes out-of-range Second/ReplaceSecond members (KI-032); do not infer full short/empty-pack support from the raw VM storage tests.",
+    "tr": "* En az iki elemanlı somut heterojen paketlerde Tuple oluşturma, Make, erişim, yazma ve yaşam döngüsü doğrulanmıştır. Tek elemanlı Tuple dispatch hâlâ sınır dışı Second/ReplaceSecond üyelerini üretir (KI-032); ham VM storage testleri kısa/boş Tuple desteğinin tamamlandığı anlamına gelmez."
   }
 }

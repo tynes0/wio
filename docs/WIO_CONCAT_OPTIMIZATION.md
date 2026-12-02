@@ -171,9 +171,9 @@ above remains frozen separately; this smoke check did not replace timing samples
 
 Raw evidence:
 
-- [Before](evidence/n02-concat-before-2026-10-16.json), [intermediate](evidence/n02-concat-intermediate-2026-10-16.json), [final](evidence/n02-concat-final-2026-10-16.json).
-- Allocation [before](evidence/n02-concat-memory-before-2026-10-16.json), [intermediate](evidence/n02-concat-memory-intermediate-2026-10-16.json), [final](evidence/n02-concat-memory-final-2026-10-16.json).
-- [Final build commands](evidence/n02-concat-build-final-2026-10-16.json), [Wio test process records](evidence/n02-concat-validation-2026-10-16.json).
+- [Before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-before-2026-10-16.json), [intermediate](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-intermediate-2026-10-16.json), [final](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-final-2026-10-16.json).
+- Allocation [before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-memory-before-2026-10-16.json), [intermediate](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-memory-intermediate-2026-10-16.json), [final](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-memory-final-2026-10-16.json).
+- [Final build commands](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-build-final-2026-10-16.json), [Wio test process records](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n02-concat-validation-2026-10-16.json).
 - [Fixtures and reproduction](../tests/performance/concat_reuse/README.md).
 
 N02 closes this bounded optimization scope, not every possible string operation

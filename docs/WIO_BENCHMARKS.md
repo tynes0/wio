@@ -88,7 +88,7 @@ the controller itself is native O2, and workload flags/VM Release provenance are
 explicit in the manifest. Windows tool is statically linked to avoid requiring
 MinGW DLLs in an installed user's PATH.
 
-[Raw session](evidence/wio-bench-compute-2026-10-16.json) and
+[Raw session](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/wio-bench-compute-2026-10-16.json) and
 [generated report](evidence/wio-bench-compute-2026-10-16.md) include all samples,
 build/version output, source/toolchain/runtime/binary hashes and memory scopes.
 Two earlier preparation attempts were rejected before collecting timings: a
@@ -102,7 +102,7 @@ bytes/blocks. Those are diagnostic requested sizes, not RSS or optimized speed.
 Binding the Begin Result to a long-lived local exposed a real generated local
 cell allocation; the scoped example consumes that Result immediately. The window
 does not hide generated bookkeeping or promise to measure only user payloads.
-The [diagnostic observations and artifact hashes](evidence/wio-benchmark-memory-2026-10-16.json)
+The [diagnostic observations and artifact hashes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/wio-benchmark-memory-2026-10-16.json)
 are retained separately from the plain timing session.
 
 ## Final validation
@@ -116,8 +116,8 @@ and negative manifests, no-overwrite/checkpoints, ordinary descendant cleanup,
 and actual four-implementation build/comparison/final phases. An intentionally
 wrong inherited WIO_ROOT is overridden by the suite's declared process-only root.
 
-[Contract evidence](evidence/wio-benchmark-contract-2026-10-16.json) and
-[its four-implementation output](evidence/wio-benchmark-contract-compute-2026-10-16.json)
+[Contract evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/wio-benchmark-contract-2026-10-16.json) and
+[its four-implementation output](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/wio-benchmark-contract-compute-2026-10-16.json)
 are separate from the 20,000-operation Release-VM demonstration above. The
 functional contract's VM host follows its Debug CTest configuration and its
 timings are not substituted into that performance table. The CMake target,

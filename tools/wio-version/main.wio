@@ -408,7 +408,7 @@ fn Commit(plan: Plan) -> std::UnitResult
 fn NextVersion(previous: Version, positional: string[], by: u64) -> std::Result<Version>
 {
     let command = positional[0usize];
-    if (command == "check" or command == "show")
+    if (command == "check" or command == "show" or command == "sync")
     {
         if (positional.Count() != 1usize) return Failure<Version>("Unexpected positional arguments.");
         return std::Ok<Version>(previous);
@@ -465,7 +465,7 @@ fn NextVersion(previous: Version, positional: string[], by: u64) -> std::Result<
 
 fn Help()
 {
-    console::PrintLine("wio-version show | check\n"
+    console::PrintLine("wio-version show | check | sync\n"
         + "wio-version set VERSION | set major|minor|patch NUMBER\n"
         + "wio-version bump major|minor|patch [--by NUMBER]\n"
         + "Options: --root DIR --targets FILE --vscode DIR --web DIR\n"
@@ -474,6 +474,14 @@ fn Help()
         + "Major resets minor/patch; minor resets patch. Increments clear prerelease/build.\n"
         + "No Git operations, tags, publication, ABI bumps or changelog rewriting.\n"
         + "Exit: 0 success, 1 validation/I/O failure.");
+}
+
+fn CompanionVersion(location: string, command: string, current: Version) -> std::Result<Version>
+{
+    if (command != "sync") return std::Ok<Version>(current);
+    let manifest = ReadJson(path::Join(location, "release-manifest.json"));
+    if (manifest.IsError()) return Failure<Version>(manifest.ErrorValue().message);
+    return ParseVersion(Text(manifest.Value(), "version"));
 }
 
 fn Run(args: string[]) -> std::UnitResult
@@ -577,13 +585,27 @@ fn Run(args: string[]) -> std::UnitResult
     if (core.IsError()) return core;
     if (vscode != "")
     {
-        let added = AddGroup(plan, manifest.Value(), "vscode", vscode, previous.Value(), next.Value());
+        let from = CompanionVersion(vscode, command, previous.Value());
+        if (from.IsError()) return Failure<std::ResultUnit>(from.ErrorValue().message);
+        if (not allowDowngrade and semver::CompareText(Format(next.Value()), Format(from.Value())) < 0)
+        {
+            return Failure<std::ResultUnit>("Companion downgrade refused: " + vscode);
+        }
+
+        let added = AddGroup(plan, manifest.Value(), "vscode", vscode, from.Value(), next.Value());
         if (added.IsError()) return added;
     }
 
     if (web != "")
     {
-        let added = AddGroup(plan, manifest.Value(), "web", web, previous.Value(), next.Value());
+        let from = CompanionVersion(web, command, previous.Value());
+        if (from.IsError()) return Failure<std::ResultUnit>(from.ErrorValue().message);
+        if (not allowDowngrade and semver::CompareText(Format(next.Value()), Format(from.Value())) < 0)
+        {
+            return Failure<std::ResultUnit>("Companion downgrade refused: " + web);
+        }
+
+        let added = AddGroup(plan, manifest.Value(), "web", web, from.Value(), next.Value());
         if (added.IsError()) return added;
     }
 

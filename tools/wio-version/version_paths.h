@@ -31,7 +31,8 @@ namespace wio_version
     inline bool IsPlainPath(const std::string& value)
     {
         const auto input = std::filesystem::path(std::u8string(value.begin(), value.end()));
-        if (!input.is_absolute()) return false;
+        if (!input.is_absolute())
+            return false;
         auto current = input.root_path();
         for (const auto& part : input.relative_path())
         {
@@ -57,4 +58,4 @@ namespace wio_version
         return true;
     }
 
-}
+} // namespace wio_version

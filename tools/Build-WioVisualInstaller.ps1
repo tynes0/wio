@@ -145,14 +145,20 @@ function Validate-PackageRoot([string]$Root) {
 }
 
 function Get-VersionInfo([string]$SemanticVersion) {
-    $parts = $SemanticVersion.Split('.')
-    if ($parts.Count -eq 3) {
-        return "$($parts[0]).$($parts[1]).$($parts[2]).0"
+    $numericVersion = ($SemanticVersion -split '[-+]', 2)[0]
+    $parts = $numericVersion.Split('.')
+    if ($parts.Count -eq 3 -or $parts.Count -eq 4) {
+        foreach ($part in $parts) {
+            if ($part -notmatch '^\d+$' -or $part.Length -gt 5 -or [int]$part -gt 65535) {
+                throw "Windows file-version parts must be in 0..65535. Got '$SemanticVersion'."
+            }
+        }
+        if ($parts.Count -eq 3) {
+            return "$numericVersion.0"
+        }
+        return $numericVersion
     }
-    if ($parts.Count -eq 4) {
-        return $SemanticVersion
-    }
-    throw "Version must be in 1.0.0 or 1.0.0.0 form. Got '$SemanticVersion'."
+    throw "Version must have a three-part SemVer core or four numeric file-version parts. Got '$SemanticVersion'."
 }
 
 if (-not (Test-Path -LiteralPath $issPath)) {

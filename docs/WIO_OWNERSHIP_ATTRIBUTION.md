@@ -40,7 +40,7 @@ Windows Debug, Ubuntu Release and macOS Release:
 ## Observed diagnostic counts
 
 At count 2000, GCC 15.2.0 (raw per-template data and provenance in
-[ownership evidence](evidence/ownership-attribution-2026-10-15.json)):
+[ownership evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/ownership-attribution-2026-10-15.json)):
 
 | Wio path | IncStrong | DecStrong | IncWeak | DecWeak | TryIncStrong entries | Physical destruction |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -71,7 +71,7 @@ remove ownership/safety checks without lifetime proofs.
 
 ## Fresh Mandelbrot tracking, unchanged production binaries
 
-[All raw samples](evidence/mandelbrot-n01-ownership-2026-10-15.json): 32/32 output
+[All raw samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-n01-ownership-2026-10-15.json): 32/32 output
 checks pass, input/binary hashes and endpoint power state unchanged; same CPU2
 affinity, five native and three VM measured samples per lane after warm-up.
 The full-VM lane exceeds range and drift limits, so **overall TimingQualified is

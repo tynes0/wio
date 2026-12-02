@@ -33,8 +33,8 @@ and byte sums include that setup. Requested bytes are cumulative requests, not
 peak memory, copied bytes or retained capacity. Aligned allocation, malloc,
 live bytes and retain/release events are not measured.
 
-All ranges are retained in [the summary](evidence/native-cost-map-summary-2026-10-15.json)
-and all samples in [raw evidence](evidence/native-cost-map-2026-10-15.json).
+All ranges are retained in [the summary](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-map-summary-2026-10-15.json)
+and all samples in [raw evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/native-cost-map-2026-10-15.json).
 For example, Wio concat spans **1.2745–21.1634 ms**, rather than hiding its long
 outlier behind the median. Short reference cases run in microseconds; do not
 interpret their ratios as precise universal compiler overheads.
@@ -126,7 +126,7 @@ Kernel timing excludes startup, reporting and bridge loading; full PPM external
 wall time includes startup/loading, computation, formatting/reporting and file
 write/close, but excludes compilation/hash validation and does not imply durable
 disk sync. Raw samples/hashes/configuration are in
-[the progress evidence](evidence/mandelbrot-n01-2026-10-15.json).
+[the progress evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-n01-2026-10-15.json).
 
 ### Fixed-reference comparison
 
@@ -143,6 +143,6 @@ GCC 15.2.0, .NET 9 Release and plain CPython 3.12.14. Same dimensions (800x800),
 100-iteration limit, FP precision policy and checksums; differing output/storage
 algorithms and original environment are documented in
 [the baseline audit](WIO_MANDELBROT_PERFORMANCE_AUDIT.md) and
-[preserved reference evidence](evidence/mandelbrot-reference-baselines-2026-10-04.json).
+[preserved reference evidence](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-reference-baselines-2026-10-04.json).
 Do not subtract columns to invent a formatting-only time or infer a precise
 current cross-language speed ratio from historical rows.

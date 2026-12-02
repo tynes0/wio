@@ -117,17 +117,17 @@ qualification state for the selected implementation.
 
 Evidence: [six gates](evidence/n03-closure-final-tests-2026-10-18.xml),
 [final verifier/POD recheck](evidence/n03-closure-verifier-tests-2026-10-18.xml),
-[shared calls](evidence/n03-closure-final-calls-2026-10-18.json),
-[final POD/native processes](evidence/n03-closure-verifier-pod-2026-10-18.json),
-[indexed scratch](evidence/n03-closure-final-indexed-2026-10-18.json),
-[float/container processes](evidence/n03-closure-final-format-2026-10-18.json).
+[shared calls](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-final-calls-2026-10-18.json),
+[final POD/native processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-verifier-pod-2026-10-18.json),
+[indexed scratch](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-final-indexed-2026-10-18.json),
+[float/container processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-final-format-2026-10-18.json).
 The preceding `c70c58c` passed all three platform jobs (CI 39145272357).
 This implementation's own [CI 39149670456](https://github.com/tynes0/wio/actions/runs/39149670456)
 also passes all three jobs: Windows Debug, Ubuntu Release and macOS 15 Release.
 It qualifies production source `29fabf1`; the following measurement/report commit
 does not change compiler/runtime sources. This is the scoped backend-closure
 workflow, not a claim that every historical test ran. The retained
-[CI snapshot](evidence/n03-closure-ci-2026-10-18.json) pins the full source SHA.
+[CI snapshot](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-ci-2026-10-18.json) pins the full source SHA.
 
 The indexed benchmark uses Wio `console::Format`, specialized C++ `to_chars`
 output and C# invariant `string.Format`, with independent Python byte checksums.
@@ -229,19 +229,19 @@ After artifacts use production sources from `29fabf16e3fdf0252b12d843caff4577d18
 Debug compiler, Release VM, GCC 15.2 generated code at O2 with FP contraction off,
 and .NET 9 Release with tiering disabled. Debug compiler/controller configuration
 does not make the timed generated program Debug. Artifact identities, workload
-hashes and size changes are retained in the [artifact manifest](evidence/n03-closure-artifacts-2026-10-18.json).
+hashes and size changes are retained in the [artifact manifest](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-artifacts-2026-10-18.json).
 Build commands and controller results retain native/VM bridge, runtime and
 environment details; no local timing overlaps another build or correctness gate.
 
-- Indexed: [before](evidence/n03-closure-indexed-before-2026-10-18.json),
-  [after](evidence/n03-closure-indexed-after-2026-10-18.json),
-  [after build](evidence/n03-closure-indexed-build-after-2026-10-18.json),
-  [before heap](evidence/n03-closure-indexed-memory-before-2026-10-18.json),
-  [after heap](evidence/n03-closure-indexed-memory-after-2026-10-18.json).
-- Native POD: [previous selected before](evidence/n03-generated-stream-after-2026-10-18.json),
-  [after](evidence/n03-closure-pod-after-2026-10-18.json),
-  [after build](evidence/n03-closure-pod-build-after-2026-10-18.json),
-  [after heap](evidence/n03-closure-pod-memory-after-2026-10-18.json).
+- Indexed: [before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-indexed-before-2026-10-18.json),
+  [after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-indexed-after-2026-10-18.json),
+  [after build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-indexed-build-after-2026-10-18.json),
+  [before heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-indexed-memory-before-2026-10-18.json),
+  [after heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-indexed-memory-after-2026-10-18.json).
+- Native POD: [previous selected before](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-generated-stream-after-2026-10-18.json),
+  [after](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-pod-after-2026-10-18.json),
+  [after build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-pod-build-after-2026-10-18.json),
+  [after heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-closure-pod-memory-after-2026-10-18.json).
 
 N03 implementation is complete for the frozen contract. The separate VM
 performance pass, KI-007/KI-009 and N14 budget acceptance remain open; N04 has

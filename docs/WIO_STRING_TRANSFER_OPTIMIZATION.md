@@ -146,7 +146,7 @@ O2 Windows build, Work's prologue stack reservation falls from **0x408 (1032)
 to 0x2b8 (696) bytes**, with the same eight saved general registers: 336 fewer
 reserved bytes in that function. This includes spill/layout/call-space choices,
 not all caller/callee frames or a whole-program peak stack measurement. See
-[the actual prologue excerpts](evidence/n03-transfer-stack-prologues-2026-10-17.json).
+[the actual prologue excerpts](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-stack-prologues-2026-10-17.json).
 
 Final comparison process peak RSS medians (KiB), native/VM/C++/C#:
 9208/21328/5200/28620 and 9212/21324/5200/35532. Before native RSS is 9236/9240;
@@ -171,16 +171,16 @@ uses the existing intern API instead. Its diagnostic excerpt is retained, not
 misrepresented as a production compiler regression. No old full corpus ran.
 The preceding commit's three-platform CI passed; this change needs its own CI.
 
-- Before: [all samples](evidence/n03-transfer-before-2026-10-17.json),
-  [original build provenance](evidence/n03-transfer-build-before-2026-10-17.json),
-  [memory](evidence/n03-transfer-memory-before-2026-10-17.json).
-- After: [all samples](evidence/n03-transfer-after-2026-10-17.json),
-  [build](evidence/n03-transfer-build-after-2026-10-17.json),
-  [memory](evidence/n03-transfer-memory-after-2026-10-17.json).
+- Before: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-before-2026-10-17.json),
+  [original build provenance](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-build-before-2026-10-17.json),
+  [memory](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-memory-before-2026-10-17.json).
+- After: [all samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-after-2026-10-17.json),
+  [build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-build-after-2026-10-17.json),
+  [memory](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-memory-after-2026-10-17.json).
 - Correctness: [CTest](evidence/n03-transfer-tests-2026-10-17.xml),
-  [Wio/native/VM processes](evidence/n03-transfer-validation-2026-10-17.json),
-  [initial fixture diagnostic excerpt](evidence/n03-transfer-initial-fixture-error-2026-10-17.json),
-  [GCC syntax](evidence/n03-transfer-gcc-syntax-2026-10-17.json).
+  [Wio/native/VM processes](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-validation-2026-10-17.json),
+  [initial fixture diagnostic excerpt](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-initial-fixture-error-2026-10-17.json),
+  [GCC syntax](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n03-transfer-gcc-syntax-2026-10-17.json).
 
 N03 remains open. Next cost attribution is the remaining formatting-result to
 local-cell transfer, independently materialized primitive parts, live locale

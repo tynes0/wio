@@ -58,7 +58,7 @@ language copies, hardware memory traffic or production-O2 counts:
 | Text repeated += | 8002 | 168086004 | 0 |
 | Scalar-only component | 0 | 0 | 0 |
 
-[Raw copy samples/provenance](evidence/copy-attribution-2026-10-15.json).
+[Raw copy samples/provenance](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/copy-attribution-2026-10-15.json).
 Native calibration's memmove call count is also exactly 4000. Zero-length copies
 count as calls but add no bytes; both overlap directions preserve the independently
 modeled buffer. Zero for the scalar component is not proof of zero field copies.
@@ -87,7 +87,7 @@ order, exceptions and native/VM parity; this slice does not implement that fix.
 
 ## Fresh unchanged-artifact Mandelbrot tracking
 
-[Raw tracking samples](evidence/mandelbrot-n01-copies-2026-10-15.json): **32/32**
+[Raw tracking samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/mandelbrot-n01-copies-2026-10-15.json): **32/32**
 output checks, unchanged artifact hashes and endpoint power state, inherited
 CPU2 affinity, excluded warm-ups, five native/three VM samples per lane.
 **Overall TimingQualified=false**. Same-binary native A/A medians differ by

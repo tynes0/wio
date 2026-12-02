@@ -1,6 +1,6 @@
 {
   "name": "vector",
-  "baseline": "0.20.14",
+  "baseline": "0.20.15",
   "sourcePath": "std/vector.wio",
   "sourceSha256": "1eeaedc1156c9aeb5023ade756207d7821335c00f049011b68ac3777adfe5422",
   "overview": {

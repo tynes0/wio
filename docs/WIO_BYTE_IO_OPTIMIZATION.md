@@ -97,7 +97,7 @@ Source `3c9e268` passes all three jobs in
 [CI 39169819998](https://github.com/tynes0/wio/actions/runs/39169819998):
 Windows Debug, Ubuntu Release and macOS 15 Release, including the new N04 gate.
 This is the scoped backend-closure workflow, not the whole historical corpus.
-The [CI snapshot](evidence/n04-byte-io-ci-2026-10-19.json) pins the full SHA;
+The [CI snapshot](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-ci-2026-10-19.json) pins the full SHA;
 the subsequent measurement/report commit changes no production code.
 
 ### Runtime build-policy finding
@@ -202,18 +202,18 @@ archive and native images are rebuilt. GCC is 15.2; C# is .NET 9 Release with
 tiering disabled. Keep the default runtime/bridge optimization caveat above.
 Builds and tests do not overlap local timing sessions.
 
-- [Before samples](evidence/n04-byte-io-before-2026-10-19.json),
-  [after samples](evidence/n04-byte-io-after-2026-10-19.json).
-- [Before build](evidence/n04-byte-io-build-before-2026-10-19.json),
-  [after build](evidence/n04-byte-io-build-after-2026-10-19.json),
-  [artifact/source identities](evidence/n04-byte-io-artifacts-2026-10-19.json).
-- [Before heap](evidence/n04-byte-io-memory-before-2026-10-19.json),
-  [after heap](evidence/n04-byte-io-memory-after-2026-10-19.json).
+- [Before samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-before-2026-10-19.json),
+  [after samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-after-2026-10-19.json).
+- [Before build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-build-before-2026-10-19.json),
+  [after build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-build-after-2026-10-19.json),
+  [artifact/source identities](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-artifacts-2026-10-19.json).
+- [Before heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-memory-before-2026-10-19.json),
+  [after heap](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-memory-after-2026-10-19.json).
 - [Passing local gate](evidence/n04-byte-io-tests-2026-10-19.xml),
-  [17 process records](evidence/n04-byte-io-contract-2026-10-19.json).
-- [Initial ref-argument fixture build](evidence/n04-byte-io-initial-build-2026-10-19.json),
+  [17 process records](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-contract-2026-10-19.json).
+- [Initial ref-argument fixture build](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-initial-build-2026-10-19.json),
   [initial cast fixture gate](evidence/n04-byte-io-initial-tests-2026-10-19.xml),
-  [KI-010 discovery samples](evidence/n04-byte-io-global-mode-failure-2026-10-19.json).
+  [KI-010 discovery samples](https://github.com/tynes0/wio/blob/179413c856fd2fa3ab75b8dfb77c505ae60d34fe/docs/evidence/n04-byte-io-global-mode-failure-2026-10-19.json).
 
 N04 remains in progress. This closes only the direct owning-read conversion
 slice and its local correctness/memory evidence, not KI-010, optimized runtime

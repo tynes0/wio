@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      tuple_make_only:
+        description: "Run reviewed 0.20.15 tuple, pack storage and release-tool gates"
+        type: boolean
+        default: false
       array_get_only:
         description: "Run reviewed 0.20.14 array Get/Option patch gates"
         type: boolean
@@ -37,6 +41,9 @@ permissions:
   contents: read
 
 jobs:
+  tuple-tools:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.tuple_make_only }}
+    uses: ./.github/workflows/tuple-make.yml
   array-get:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.array_get_only }}
     uses: ./.github/workflows/array-get.yml

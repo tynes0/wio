@@ -104,6 +104,7 @@ namespace wio::vm
         constexpr std::uint8_t TypeText = 18;
         constexpr std::uint8_t TypeAny = 19;
         constexpr std::uint8_t TypeOpaque = 20;
+        constexpr std::uint8_t TypePackStorage = 27;
         constexpr std::uint8_t TypeNamed = 28;
         constexpr std::uint8_t TypeReference = 29;
         constexpr std::uint8_t TypeNullable = 30;
@@ -125,6 +126,7 @@ namespace wio::vm
         constexpr std::uint8_t IntrinsicDictionary = 2;
         constexpr std::uint8_t IntrinsicString = 3;
         constexpr std::uint8_t IntrinsicText = 4;
+        constexpr std::uint8_t IntrinsicPack = 13;
         constexpr std::uint8_t IntrinsicEnum = 5;
         constexpr std::uint8_t IntrinsicFlagset = 6;
 
@@ -300,6 +302,18 @@ namespace wio::vm
                 }
         }
 
+        [[nodiscard]] bool isOwnedValue(const bytecode::Function& function, const std::uint32_t value)
+        {
+            for (const auto& parameter : function.parameters)
+                if (parameter.value == value)
+                    return parameter.ownership == 2;
+            for (const auto& block : function.blocks)
+                for (const auto& instruction : block.instructions)
+                    if (instruction.result == value)
+                        return instruction.resultOwnership == 2;
+            return false;
+        }
+
         [[nodiscard]] ExecutionError withStack(ExecutionError error, const std::vector<Frame>& frames)
         {
             error.stack.reserve(error.stack.size() + frames.size());
@@ -453,6 +467,15 @@ namespace wio::vm
                 return Value::callable(bytecode::InvalidIndex, {});
             if (kind == TypeNullable || kind == TypeAny)
                 return Value::null();
+            if (kind == TypePackStorage)
+            {
+                std::vector<Value> elements;
+                elements.reserve(type.arguments.size());
+                for (const auto argument : type.arguments)
+                    elements.push_back(defaultValue(module, argument, depth + 1));
+                return Value::array(std::move(elements));
+            }
+
             if (kind == TypeArray)
             {
                 std::vector<Value> elements;
@@ -508,16 +531,18 @@ namespace wio::vm
             const bool component = type.kind == TypeNamed && type.nominalKind == NominalComponent;
             const bool fixedArray =
                 type.kind == TypeArray && type.staticExtent != (std::numeric_limits<std::uint64_t>::max)();
-            if (component || fixedArray)
+            const bool pack = type.kind == TypePackStorage;
+            if (component || fixedArray || pack)
             {
-                const auto count = component ? type.fields.size() : type.staticExtent;
+                const auto count = component ? type.fields.size() : (pack ? type.arguments.size() : type.staticExtent);
                 if (count > (std::numeric_limits<std::size_t>::max)() || (fixedArray && type.arguments.size() != 1))
                     return {{}, "default array has an invalid extent or element type"};
                 std::vector<Value> values;
                 values.reserve(static_cast<std::size_t>(count));
                 for (std::size_t index = 0; index < count; ++index)
                 {
-                    const auto elementType = component ? type.fields[index].type : type.arguments.front();
+                    const auto elementType =
+                        component ? type.fields[index].type : (pack ? type.arguments[index] : type.arguments.front());
                     auto value = runtimeDefaultValue(module, elementType, layouts, depth + 1);
                     if (!value.succeeded())
                         return value;
@@ -4495,6 +4520,105 @@ namespace wio::vm
                 ++frame.instruction;
                 continue;
             }
+            if (instruction.opcode == bytecode::Opcode::IntrinsicCall && instruction.intrinsicFamily == IntrinsicPack)
+            {
+                if (instruction.resultType >= module.types.size() || instruction.result == bytecode::InvalidIndex)
+                    return fail("WVM1243", "Pack intrinsic requires a valid result type and register");
+                const auto selector = module.string(instruction.selector);
+                const Value* rawReceiver = instruction.operands.empty() ? nullptr : read(instruction.operands.front());
+                const auto* receiver = storedValue(rawReceiver);
+                Value result;
+                if (selector == "Array")
+                {
+                    if (instruction.resultType >= module.types.size() ||
+                        module.types[instruction.resultType].kind != TypePackStorage)
+                        return fail("WVM1243", "Pack Array requires concrete pack storage metadata");
+                    const auto& elementTypes = module.types[instruction.resultType].arguments;
+                    std::vector<Value> elements;
+                    elements.reserve(elementTypes.size());
+                    const bool copiesStorage = instruction.operands.size() == 1 && receiver &&
+                                               instruction.targetType < module.types.size() &&
+                                               module.types[instruction.targetType].kind == TypePackStorage;
+                    if (copiesStorage)
+                    {
+                        if (receiver->kind() != Value::Kind::Array || receiver->elementCount() != elementTypes.size())
+                            return fail("WVM1243", "Pack storage copy has an incompatible concrete shape");
+                        for (std::size_t index = 0; index < elementTypes.size(); ++index)
+                            elements.push_back(receiver->element(index)->cloneOwned());
+                    }
+                    else
+                    {
+                        if (instruction.operands.size() != elementTypes.size())
+                            return fail("WVM1243", "Pack Array operand count differs from its concrete storage");
+                        for (const auto operand : instruction.operands)
+                        {
+                            const auto* value = read(operand);
+                            if (!value)
+                                return fail("WVM1244", "Pack Array reads an unavailable operand");
+                            auto* slot = readRegister(operand);
+                            if (isOwnedValue(*frame.function, operand) && !slot->borrowedValue)
+                            {
+                                const auto kind = value->kind();
+                                elements.push_back(std::move(slot->value));
+                                // A later explicit DropValue still targets this
+                                // SSA cell. Keep an initialized moved-from cell,
+                                // just like the native component's inactive move.
+                                const bool handle = kind == Value::Kind::Null || kind == Value::Kind::Object ||
+                                                    kind == Value::Kind::ForeignObject ||
+                                                    kind == Value::Kind::Callable || kind == Value::Kind::AsyncTask ||
+                                                    kind == Value::Kind::Any || kind == Value::Kind::Iterator;
+                                slot->value = handle ? Value::null() : Value{};
+                            }
+                            else
+                            {
+                                elements.push_back(value->cloneOwned());
+                            }
+                        }
+                    }
+
+                    result = Value::array(std::move(elements));
+                }
+                else
+                {
+                    if (!receiver || receiver->kind() != Value::Kind::Array || instruction.operands.size() != 1)
+                        return fail("WVM1244", "Pack intrinsic requires one initialized pack receiver");
+                    if (selector == "Size")
+                    {
+                        result = Value::unsignedInteger(receiver->elementCount());
+                    }
+                    else
+                    {
+                        const auto* element = receiver->element(instruction.projectionIndex);
+                        if (!element)
+                            return fail("WVM1245", "Pack element projection is outside its concrete storage");
+                        if (module.types[instruction.resultType].kind == TypeReference)
+                        {
+                            auto storage = std::make_unique<PlaceStorage>();
+                            storage->bindProjection(projectionRoot(instruction.operands.front()),
+                                                    &program_->projections);
+                            if (!storage->borrowedRoot)
+                                storage->owner = *receiver;
+                            storage->alias = const_cast<Value*>(receiver)->mutableElement(instruction.projectionIndex);
+                            storage->initialized = true;
+                            const auto* parent =
+                                rawReceiver->kind() == Value::Kind::Place ? rawReceiver->asPlace() : nullptr;
+                            storage->mutableValue = (module.types[instruction.resultType].flags & 0x01u) != 0 &&
+                                                    (!parent || parent->mutableValue);
+                            result = Value::place(storage.get());
+                            frame.localPlaces.push_back(std::move(storage));
+                        }
+                        else
+                        {
+                            result = element->cloneOwned();
+                        }
+                    }
+                }
+
+                if (!write(instruction.result, std::move(result)))
+                    return fail("WVM1009", "Pack result register is invalid");
+                ++frame.instruction;
+                continue;
+            }
             if (instruction.opcode == bytecode::Opcode::IntrinsicCall &&
                 (instruction.intrinsicFamily == IntrinsicEnum || instruction.intrinsicFamily == IntrinsicFlagset))
             {
@@ -5760,10 +5884,10 @@ namespace wio::vm
                 if (instruction.opcode != bytecode::Opcode::PlaceInit && (!place->initialized || !place->mutableValue))
                     return fail("WVM1042", "Store requires an initialized mutable place");
                 Register* sourceRegister = readRegister(instruction.operands[1]);
-                const bool transferable = source->kind() == Value::Kind::Object ||
-                                          source->kind() == Value::Kind::ForeignObject ||
-                                          source->kind() == Value::Kind::Any || source->kind() == Value::Kind::Array ||
-                                          source->kind() == Value::Kind::Dictionary;
+                const bool transferable =
+                    source->kind() == Value::Kind::Object || source->kind() == Value::Kind::Component ||
+                    source->kind() == Value::Kind::ForeignObject || source->kind() == Value::Kind::Any ||
+                    source->kind() == Value::Kind::Array || source->kind() == Value::Kind::Dictionary;
                 const bool objectBorrow = source->kind() == Value::Kind::ObjectBorrow;
                 Value retainedBorrow;
                 if (objectBorrow)
@@ -5771,7 +5895,9 @@ namespace wio::vm
                 else if (transferable && sourceRegister->borrowedValue)
                     retainedBorrow = source->cloneOwned();
                 if (place->initialized &&
-                    (source->kind() == Value::Kind::Object || source->kind() == Value::Kind::ObjectBorrow ||
+                    (source->kind() == Value::Kind::Component ||
+                     place->storedValue().kind() == Value::Kind::Component || source->kind() == Value::Kind::Object ||
+                     source->kind() == Value::Kind::ObjectBorrow ||
                      place->storedValue().kind() == Value::Kind::Object ||
                      source->kind() == Value::Kind::ForeignObject ||
                      place->storedValue().kind() == Value::Kind::ForeignObject || source->kind() == Value::Kind::Any ||
@@ -5844,9 +5970,10 @@ namespace wio::vm
                     continue;
                 }
                 if (instruction.resultOwnership == 1 && instruction.resultType < module.types.size() &&
-                    (loaded.kind() == Value::Kind::ForeignObject ||
+                    (loaded.kind() == Value::Kind::Component || loaded.kind() == Value::Kind::ForeignObject ||
                      module.types[instruction.resultType].kind == TypeAny ||
                      module.types[instruction.resultType].kind == TypeArray ||
+                     module.types[instruction.resultType].kind == TypePackStorage ||
                      module.types[instruction.resultType].kind == TypeDictionary))
                 {
                     // A borrowed foreign-object/Any/container load is a live cell reference, not an
