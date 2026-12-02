@@ -4553,9 +4553,11 @@ namespace wio::vm
                     const auto& elementTypes = module.types[instruction.resultType].arguments;
                     std::vector<Value> elements;
                     elements.reserve(elementTypes.size());
-                    auto operandType = instruction.operands.size() == 1
-                                           ? declaredValueType(*frame.function, instruction.operands.front())
-                                           : bytecode::InvalidIndex;
+                    const auto declaredOperandType =
+                        instruction.operands.size() == 1
+                            ? declaredValueType(*frame.function, instruction.operands.front())
+                            : bytecode::InvalidIndex;
+                    auto operandType = declaredOperandType;
                     for (unsigned depth = 0; operandType < module.types.size() && depth < 32 &&
                                              module.types[operandType].kind == TypeReference &&
                                              module.types[operandType].arguments.size() == 1;
@@ -4578,6 +4580,8 @@ namespace wio::vm
                     {
                         if (instruction.operands.size() != elementTypes.size())
                             return fail("WVM1243", "Pack Array operand count differs from its concrete storage");
+                        if (instruction.operands.size() == 1 && declaredOperandType != elementTypes.front())
+                            return fail("WVM1243", "Singleton pack payload type differs from its concrete storage");
                         for (const auto operand : instruction.operands)
                         {
                             const auto* value = read(operand);

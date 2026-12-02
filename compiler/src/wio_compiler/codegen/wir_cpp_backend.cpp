@@ -2565,7 +2565,8 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                                                             ? module_.types.get(receiverType.arguments.front())
                                                             : receiverType;
                         if (instruction.operands.size() == 1 && receiverValueType.kind == TypeKind::PackStorage &&
-                            receiverValueType.arguments == module_.types.get(instruction.resultType).arguments)
+                            (module_.types.get(instruction.resultType).kind != TypeKind::PackStorage ||
+                             receiverValueType.arguments == module_.types.get(instruction.resultType).arguments))
                         {
                             const std::string receiver = operand(instruction.operands.front()) +
                                                          (receiverType.kind == TypeKind::Reference ? ".read()" : "");

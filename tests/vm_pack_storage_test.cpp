@@ -90,6 +90,7 @@ namespace
         auto nestedPack = intrinsic(1, 12, 0, {0});
         nestedPack.targetType = 12;
         add(12, {{0, 9}}, {nestedPack}, 1);
+        add(9, {{0, 3}}, {single}, 1);
         return value;
     }
 
@@ -156,6 +157,9 @@ int main()
     ok &= expect(nested.succeeded() && nested.value().elementCount() == 1 &&
                      nested.value().element(0)->element(0)->asSignedInteger() == 42,
                  "Nested pack payload must not be mistaken for a same-shape copy");
+    const auto wrongPayload = machine.invoke(14, arguments);
+    ok &= expect(!wrongPayload.succeeded() && wrongPayload.error().code == "WVM1243",
+                 "A mismatched pack cannot be wrapped as a scalar singleton payload");
     if (ok)
         std::cout << "VM pack storage: passed\n";
     return ok ? 0 : 1;
