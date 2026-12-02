@@ -1,11 +1,110 @@
 #include "wio/codegen/native_cpp_cache_policy.h"
+#include "wio/common/filesystem/filesystem.h"
 
 #include <cctype>
+#include <algorithm>
 #include <map>
+#include <regex>
 #include <string>
 
 namespace wio::codegen
 {
+    NativeLibrarySearchKind NativeCppCachePolicy::librarySearchKind(std::string_view compilerVersion,
+                                                                    std::string_view linkerScript)
+    {
+        std::string version(compilerVersion);
+        std::ranges::transform(version, version.begin(),
+                               [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        if (version.find("clang") != std::string::npos ||
+            (version.find("gcc") == std::string::npos && version.find("g++") == std::string::npos))
+            return NativeLibrarySearchKind::Conservative;
+
+        // Classify the freshly queried linker's actual output format, not the
+        // host OS or compiler filename. Unknown/mixed formats retain the union.
+        static const std::regex format(R"(\bOUTPUT_FORMAT\s*\(([^)]*)\))");
+        const std::string script(linkerScript);
+        NativeLibrarySearchKind result = NativeLibrarySearchKind::Conservative;
+        bool found = false;
+        for (auto match = std::sregex_iterator(script.begin(), script.end(), format); match != std::sregex_iterator();
+             ++match)
+        {
+            std::string formats = (*match)[1].str();
+            std::size_t begin = 0;
+            std::size_t alternatives = 0;
+            do
+            {
+                const auto end = formats.find(',', begin);
+                auto value = formats.substr(begin, end == std::string::npos ? end : end - begin);
+                const auto first = value.find_first_not_of(" \t\r\n");
+                const auto last = value.find_last_not_of(" \t\r\n");
+                value = first == std::string::npos ? "" : value.substr(first, last - first + 1);
+                if (value.starts_with('"'))
+                {
+                    if (value.size() < 2 || !value.ends_with('"'))
+                        return NativeLibrarySearchKind::Conservative;
+                    value = value.substr(1, value.size() - 2);
+                }
+                if (value.empty() ||
+                    value.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-") != std::string::npos)
+                    return NativeLibrarySearchKind::Conservative;
+                ++alternatives;
+                NativeLibrarySearchKind kind = NativeLibrarySearchKind::Conservative;
+                if (value.starts_with("elf32-") || value.starts_with("elf64-"))
+                    kind = NativeLibrarySearchKind::GnuElf;
+                else if (value == "pei-x86-64" || value == "pei-i386" || value == "pe-x86-64" || value == "pe-i386")
+                    kind = NativeLibrarySearchKind::GnuPe;
+                if (kind == NativeLibrarySearchKind::Conservative || (found && kind != result))
+                    return NativeLibrarySearchKind::Conservative;
+                result = kind;
+                found = true;
+                if (end == std::string::npos)
+                    break;
+                begin = end + 1;
+            } while (begin <= formats.size());
+            if (alternatives != 1 && alternatives != 3)
+                return NativeLibrarySearchKind::Conservative;
+        }
+        return result;
+    }
+
+    std::vector<std::string> NativeCppCachePolicy::libraryCandidates(NativeLibrarySearchKind kind,
+                                                                     std::string_view library,
+                                                                     std::string_view dllPrefix)
+    {
+        if (library.starts_with(':'))
+        {
+            const auto name = library.substr(1);
+            if (!name.empty() && name != "." && name != ".." &&
+                !common::filesystem::fromUtf8(std::string(name)).has_parent_path())
+                return {std::string(name)};
+            return {};
+        }
+        if (library.empty() ||
+            library.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_+.-") !=
+                std::string_view::npos)
+            return {};
+        const std::string name(library);
+        // GNU ld ELF and PE search rules differ. Keep both static/dynamic forms
+        // and every PE import/direct-DLL candidate; never infer the winning file.
+        if (kind == NativeLibrarySearchKind::GnuElf)
+            return {"lib" + name + ".so", "lib" + name + ".a"};
+        if (kind == NativeLibrarySearchKind::GnuPe)
+            return {"lib" + name + ".dll.a", name + ".dll.a",       "lib" + name + ".a",
+                    name + ".lib",           "lib" + name + ".lib", std::string(dllPrefix) + name + ".dll",
+                    "lib" + name + ".dll",   name + ".dll"};
+        return {"lib" + name + ".so",
+                "lib" + name + ".a",
+                "lib" + name + ".dylib",
+                "lib" + name + ".tbd",
+                "lib" + name + ".dll.a",
+                name + ".dll.a",
+                name + ".lib",
+                "lib" + name + ".lib",
+                std::string(dllPrefix) + name + ".dll",
+                "lib" + name + ".dll",
+                name + ".dll"};
+    }
+
     std::string NativeCppCachePolicy::canonicalDriverPlan(const std::vector<std::vector<std::string>>& phases)
     {
         constexpr std::string_view resolution = "-plugin-opt=-fresolution=";

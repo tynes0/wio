@@ -3,6 +3,8 @@
 The `0.20.6` patch removes unnecessary adapter generation and false native cache
 misses after Wio-only edits; `0.20.9` extends reuse to custom-native libraries.
 `0.20.10` reduces dependency-observation memory and redundant GNU driver queries.
+`0.20.17` removes foreign-format library candidate probes for classified GNU
+ELF and PE linkers; unknown toolchains retain the conservative search union.
 These changes do not complete the fast-build performance pass. The native bridge
 still spends seconds validating dependencies even when no C++ compilation or
 linking is necessary.
@@ -247,3 +249,57 @@ separate deeply nested MinGW Makefiles path fails on both published 0.20.9 and
 0.20.10; the same 0.20.10 scenario passes with a shorter build root. That known
 path limitation remains open under [KI-017](WIO_KNOWN_ISSUES.md#ki-017--vm-library-cmake-output-paths-with-mingw-on-windows-open)
 and is not hidden by reporting the shorter-path pass alone.
+
+## 0.20.17 classified library-search preparation
+
+The dependency snapshot now classifies the freshly queried GNU linker's
+`OUTPUT_FORMAT`, rather than assuming that the host OS identifies its target.
+Ordinary `-l` candidates per library/search directory decrease from eleven to
+two for GNU ELF and eight for GNU x86 PE. The policy follows
+[GNU ELF library lookup](https://sourceware.org/binutils/docs/ld/Options.html)
+and [GNU PE import-library lookup](https://sourceware.org/binutils/docs-2.39/ld/WIN32.html).
+Unknown, mixed or malformed formats and Clang retain the prior conservative
+union. Exact `-l:filename` requests and explicitly named files are never removed
+by this format filter; custom PE DLL prefixes remain observed.
+
+Every applicable missing candidate and existing file is still freshly observed.
+Content fingerprints, driver/linker/environment observations, preprocessing,
+input protection and independent post-build verification remain enabled. There
+is no persistent timestamp-only dependency cache. A foreign-format file no
+longer causes a false invalidation, but a real higher-priority library or changed
+library content still invalidates reuse. `librarySearch.policy` and
+`librarySearch.candidateChecks` are additive schema-1 report fields; the count
+describes the reported snapshot, not all snapshots combined.
+
+### Controlled Windows measurement, 2026-12-02
+
+Both compilers use the same frozen 0.20.16 package root, GNU toolchain, runtime
+and VM runner. The baseline is the published 0.20.16 compiler; the candidate is
+the 0.20.17 implementation before its metadata bump. Two rounds each contain
+seven measured warm samples per case, with cold priming excluded. Every emitted
+cohort is executed successfully. No concurrent compiler build ran during timing.
+Raw reports remain in ignored build output, not checked-in benchmark evidence.
+
+| Warm case | Baseline median / sample SD | Candidate median / sample SD | Median change | Compiler peak RSS, before → after |
+| --- | ---: | ---: | ---: | ---: |
+| Header, Wio-body edit | 2.448 / 0.116 s | 2.449 / 0.052 s | +0.03% | 25.51 → 25.65 MiB |
+| Headless Pacman, unchanged native contract | 2.879 / 0.221 s | 2.794 / 0.120 s | −2.92% | 47.79 → 47.76 MiB |
+
+These are medians of fourteen warm samples per compiler/case, not best cases.
+The two separate rounds vary: header medians move 2.433→2.483 s and
+2.475→2.385 s; Pacman moves 2.801→2.774 s and 3.121→2.821 s. Therefore the
+header result is effectively unchanged and Pacman's modest improvement is not
+a universal latency guarantee. Compiler-process RSS excludes child tools;
+neither case demonstrates a meaningful memory reduction.
+
+All 56 measured warm builds remain cache hits with zero adapter C++ generation,
+object compilations and links. Two preprocessing invocations and eighteen
+toolchain queries remain. The candidate records 1,144 header or 1,632 Pacman
+library-candidate checks per reported snapshot. On Windows the ordinary search
+set is 27.3% smaller; GNU ELF's policy set is 81.8% smaller, but no Linux timing
+speedup is inferred from Windows measurements.
+
+The several-second warm latency gate remains open. macOS retains its accepted
+safe cache bypass; classification unit tests are not macOS cache-parity evidence.
+This patch does not claim runtime speedups, full-suite qualification or completion
+of the heavy 0.26.x compile-time optimization pass.

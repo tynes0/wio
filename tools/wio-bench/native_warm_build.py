@@ -198,6 +198,7 @@ fn Entry() -> i32 {{ return NativeAnswer(41) == 42 ? {expected} : 9; }}
                 work=report["buildWork"],
                 milliseconds=timings,
                 incompleteReasons=report["incompleteReasons"],
+                librarySearch=report.get("librarySearch"),
             )
             samples.append(sample)
             print(json.dumps(dict(label=options.label, case=name, **sample)), flush=True)

@@ -252,6 +252,16 @@ async fn Entry() -> i32 {
         self.archive("native/low", 1)
         arguments = ("--link-dir", "native/high", "--link-dir", "native/low", "--link-lib", "shadow")
         before = self.warm(*arguments)
+        # A foreign-format file cannot shadow GNU ELF/PE resolution. Keep a
+        # real-driver regression in addition to the snapshot's policy matrix.
+        self.assertIn(before["librarySearch"]["policy"], ("gnu-elf", "gnu-pe"))
+        self.assertGreater(before["librarySearch"]["candidateChecks"], 0)
+        self.write("native/high/libshadow.dylib", "not a GNU ELF/PE library")
+        _, unchanged, cohort = self.compile(*arguments)
+        self.assertEqual(unchanged["cacheStatus"], "hit", unchanged["incompleteReasons"])
+        self.assertEqual(before["cacheKey"], unchanged["cacheKey"])
+        self.assert_no_native_work(unchanged)
+        self.run_cohort(cohort)
         self.archive("native/high", 2)
         self.write("main.wio", (self.root / "main.wio").read_text(encoding="utf-8").replace("== 42", "== 43"))
         _, after, cohort = self.compile(*arguments)

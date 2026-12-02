@@ -276,6 +276,78 @@ int main()
         Snapshot incompletePlan(plannedConfig, plannedRunner);
         incompletePlan.captureBeforeBuild();
         require(redundantQueries == 1, "missing/unrecognized planned tool retains its explicit query fallback");
+
+        write(plannedTools.files[1], "restored assembler");
+        const auto libraryDirectory = fixtures.directory() / "libraries";
+        std::filesystem::create_directories(libraryDirectory);
+        const auto staticLibrary = libraryDirectory / "libfixture.a";
+        const auto foreignLibrary = libraryDirectory / "libfixture.dylib";
+        write(staticLibrary, "!<arch>\nstatic input");
+        auto searchConfig = plannedConfig;
+        std::string outputFormat = "elf64-x86-64";
+        const auto searchRunner = [&](const std::vector<std::string>& args) -> wio::codegen::NativeProbeResult
+        {
+            if (args.back() == "--verbose")
+                return {0, "OUTPUT_FORMAT(" + outputFormat + ")\nSEARCH_DIR(\"" +
+                               wio::common::filesystem::toGenericUtf8(libraryDirectory) + "\");\n"};
+            return plannedRunner(args);
+        };
+        Snapshot elfBefore(searchConfig, searchRunner);
+        elfBefore.captureBeforeBuild();
+        const auto elfKey = elfBefore.cacheKey();
+        require(!elfKey.empty(), "classified ELF fixture authorizes a complete observation");
+        require(elfBefore.toJson().find("\"candidateChecks\": 2}") != std::string::npos,
+                "ELF observes only its two search candidates");
+        write(foreignLibrary, "!<arch>\nnot an ELF search candidate");
+        Snapshot elfForeign(searchConfig, searchRunner);
+        elfForeign.captureBeforeBuild();
+        require(elfForeign.cacheKey() == elfKey && !elfForeign.containsInput(foreignLibrary),
+                "foreign suffix does not alter a classified ELF search");
+        const auto sharedCandidate = libraryDirectory / "libfixture.so";
+        write(sharedCandidate, "!<arch>\nnew higher-priority ELF candidate");
+        Snapshot elfChanged(searchConfig, searchRunner);
+        elfChanged.captureBeforeBuild();
+        require(elfChanged.cacheKey() != elfKey && elfChanged.containsInput(sharedCandidate),
+                "new shared candidate invalidates ELF reuse");
+        const auto oldStatic = elfChanged.cacheKey();
+        write(staticLibrary, "!<arch>\nchanged static bytes");
+        Snapshot elfContent(searchConfig, searchRunner);
+        elfContent.captureBeforeBuild();
+        require(elfContent.cacheKey() != oldStatic, "static candidates remain content-hashed");
+
+        outputFormat = "pei-x86-64";
+        Snapshot peBefore(searchConfig, searchRunner);
+        peBefore.captureBeforeBuild();
+        const auto peKey = peBefore.cacheKey();
+        require(!peKey.empty() && peBefore.toJson().find("\"candidateChecks\": 8}") != std::string::npos,
+                "PE observes every import/direct-DLL candidate");
+        write(foreignLibrary, "!<arch>\nchanged unrelated Darwin input");
+        Snapshot peForeign(searchConfig, searchRunner);
+        peForeign.captureBeforeBuild();
+        require(peForeign.cacheKey() == peKey && !peForeign.containsInput(sharedCandidate),
+                "foreign formats do not alter PE search validity");
+        const auto importCandidate = libraryDirectory / "libfixture.dll.a";
+        write(importCandidate, "!<arch>\nnew PE import candidate");
+        Snapshot peChanged(searchConfig, searchRunner);
+        peChanged.captureBeforeBuild();
+        require(peChanged.cacheKey() != peKey && peChanged.containsInput(importCandidate),
+                "new PE import candidate invalidates reuse");
+
+        outputFormat = "unknown";
+        Snapshot unknownFormat(searchConfig, searchRunner);
+        unknownFormat.captureBeforeBuild();
+        require(unknownFormat.containsInput(foreignLibrary) &&
+                    unknownFormat.toJson().find("\"candidateChecks\": 11}") != std::string::npos,
+                "unknown formats retain all previous candidates");
+        outputFormat = "elf64-x86-64";
+        searchConfig.explicitInputs.push_back(foreignLibrary);
+        Snapshot explicitBefore(searchConfig, searchRunner);
+        explicitBefore.captureBeforeBuild();
+        write(foreignLibrary, "!<arch>\nchanged explicit foreign-suffix input");
+        Snapshot explicitAfter(searchConfig, searchRunner);
+        explicitAfter.captureBeforeBuild();
+        require(explicitBefore.cacheKey() != explicitAfter.cacheKey() && explicitAfter.containsInput(foreignLibrary),
+                "explicit inputs are never discarded by suffix policy");
 #endif
 
         config.compileArguments.push_back("@untrusted-response-file");
