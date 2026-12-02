@@ -1,0 +1,54 @@
+use std::console as console;
+
+mut calls: i32 = 0;
+
+object Box
+{
+    public value: i32;
+
+    OnConstruct(value: i32)
+    {
+        self.value = value;
+    }
+}
+
+fn Require(value: bool)
+{
+    if (not value) std::Panic("nullable field assertion");
+}
+
+fn Get(value: Box) -> Box
+{
+    calls += 1;
+    return value;
+}
+
+fn Read(value: Box?) -> i32
+{
+    if (value == null) return -1;
+    return value.value;
+}
+
+fn Write(value: Box?, number: i32)
+{
+    if (value == null) return;
+    value.value = number;
+    value.value += 1;
+}
+
+fn Entry() -> i32
+{
+    let owner = Box(19);
+    Require(Read(owner) == 19);
+    Require(Read(null) == -1);
+    Write(owner, 40);
+    Write(null, 123);
+    Require(owner.value == 41);
+    Require(Get(owner).value == 41);
+    Require(calls == 1);
+    Get(owner).value = 42;
+    Require(calls == 2);
+    Require(owner.value == 42);
+    console::PrintLine("nullable-fields-ok");
+    return 0;
+}

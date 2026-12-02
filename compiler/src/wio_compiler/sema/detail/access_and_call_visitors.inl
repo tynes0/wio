@@ -1001,6 +1001,14 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
 
 void SemanticAnalyzer::visit(FunctionCallExpression& node)
 {
+    struct CallFlowExit
+    {
+        nullable_flow::Symbols& symbols;
+        ~CallFlowExit()
+        {
+            nullable_flow::invalidateCall(symbols);
+        }
+    } callFlowExit{nonNullNarrowedSymbols_};
     auto formatAppliedTypeName = [](const std::string& baseName,
                                     const std::vector<Ref<Type>>& typeArguments) -> std::string
     {

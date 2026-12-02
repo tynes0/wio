@@ -25,6 +25,10 @@ parser.add_argument(
         "array_get",
         "tuple_make",
         "tuple_cleanup",
+        "nullable_flow",
+        "nullable_fields",
+        "nullable_compound_repro",
+        "nullable_field_repro",
     ),
     required=True,
 )
@@ -46,7 +50,12 @@ def run(arguments):
 
 with tempfile.TemporaryDirectory(prefix="parity-", dir=options.scratch.resolve()) as directory:
     work = Path(directory)
-    source = root / "tests/parity" / (options.fixture + ".wio")
+    reproducer = {
+        "nullable_compound_repro": "nullable-compound-callable.wio",
+        "nullable_field_repro": "nullable-field.wio",
+    }.get(options.fixture)
+    source = (root / "docs/reference/known-issues" / reproducer if reproducer
+              else root / "tests/parity" / (options.fixture + ".wio"))
     executable = work / ("probe.exe" if os.name == "nt" else "probe")
     library = work / ("bridge.dll" if os.name == "nt" else "bridge.dylib" if sys.platform == "darwin" else "bridge.so")
     bytecode = work / "probe.wiob"

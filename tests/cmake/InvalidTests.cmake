@@ -1,5 +1,16 @@
 # Invalid test registrations. Included in the app directory scope.
 
+foreach(nullable_failure IN ITEMS or reassignment branch_write loop_write condition_call)
+    add_wio_failure_test(wio_invalid_nullable_flow_${nullable_failure}
+        "${CMAKE_SOURCE_DIR}/tests/invalid/nullable_flow_${nullable_failure}.wio"
+        "Called expression is not a function or struct")
+    wio_test_labels(wio_invalid_nullable_flow_${nullable_failure} invalid nullable flow callable)
+endforeach()
+add_wio_failure_test(wio_invalid_nullable_flow_conditional_write
+    "${CMAKE_SOURCE_DIR}/tests/invalid/nullable_flow_conditional_write.wio"
+    "Member access requires a non-null value")
+wio_test_labels(wio_invalid_nullable_flow_conditional_write invalid nullable flow callable)
+
 add_wio_failure_test(wio_invalid_tuple_make_wrong_return
     "${CMAKE_SOURCE_DIR}/tests/invalid/tuple_make_wrong_return.wio"
     "Return type mismatch")

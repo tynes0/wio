@@ -26,7 +26,7 @@ fn Read(value: Score?) -> i32 {
         return -1;
     }
 
-    return value.Value();
+    return value.points;
 }
 
 fn Double(value: i32) -> i32 {
@@ -38,10 +38,8 @@ fn Entry() -> i32 {
     let scores: Score?[] = [Score(21), null];
     let first = scores[0];
     let transform: (fn(i32) -> i32)? = Double;
-    if (first != null) {
-        if (transform != null and transform(first.Value()) == 42) {
-            return Read(missing) == -1 ? 0 : 1;
-        }
+    if (first != null and transform != null) {
+        return transform(first.points) == 42 and Read(missing) == -1 ? 0 : 1;
     }
 
     return 2;
@@ -53,13 +51,14 @@ Program 0 ile çıkar. Erken return, Read içindeki null yolunu ortadan kaldır�
 önce denetlenir. Bu kanıttan önce transform'u çağırmak
 veya doğrudan missing.Value() çağırmak reddedilmelidir.
 
-Mevcut kısıt `*`: object ve nullable callable'ı birlikte denetleyen ayrı bir
-compound guard, gövdedeki sonraki callable çağrısını güvenilir biçimde kabul
-ettirmiyor. Küçültülmüş KI-025 örneği [hata kaydında](../WIO_KNOWN_ISSUES.md)
-bulunur. Yukarıdaki doğrulanmış kısa devre biçimini kullanın; nullable akış
-matrisinin tamamının bitmiş olduğunu varsaymayın.
-Nullable guard sonrası doğrudan alan erişimi de küçültülmüş KI-028 örneğinde
-WIR doğrulamasında hata veriyor; yukarıdaki örnek normal object method'u kullanır.
+`and`, iki başarılı operandın garantilerini birleştirir. `or` doğru dalında
+yalnızca iki alternatifin ortak garantileri kalır; yanlış dalında iki null
+kontrolünün de yanlış olduğu kanıtlanabilir. `not` yolları ters çevirir. Aynı
+bilgiler `if`/`else`, erken-return guard'ları, kısa devrenin sağ operandı, koşullu
+ifadeler ve `while` gövdesinde kullanılır. Null olmadığı kanıtlanan object handle
+üzerinde method çağrısının yanında doğrudan alan okuma/yazma da çalışır;
+görünürlük ve readonly kuralları değişmez. KI-025 ve KI-028'in özgün kaynakları
+[hata kaydında](../WIO_KNOWN_ISSUES.md) regresyon örnekleri olarak korunur.
 
 ## Parantez, neyin nullable olduğunu değiştirir
 
@@ -79,8 +78,13 @@ bir denetimin sonraki her indeksli erişimi güvenli yaptığını varsaymayın:
 koleksiyon veya alias'lar değişebilir. Tekrarlanan fonksiyon çağrıları da aynı
 kararlı değer değildir. Sonucu bir kez saklayın, denetleyin ve o değişkeni kullanın.
 
-Atama, denetimden sonra nullable değişkeni değiştirebilir. Kanıtı kullanıma yakın
-tutun; denetlenmeyen değişim veya eşzamanlama boyunca geçerli saymayın. Referans,
+Atama, nullable değişkenin kanıtını geçersiz kılar. Dal birleşiminde garanti tüm
+devam eden yollarda geçerli olmalıdır; dal veya döngüdeki atama eski bilgi kümesini
+geri yükleyerek yok sayılamaz. Keyfi çağrılar, capture/ref erişimi olabilen hücreler
+dahil mutable bağlamalar ve global değişkenlerin kanıtlarını temkinli olarak
+geçersiz kılar. Kararlı bir `let` kopyası alın veya çağrıdan sonra yeniden denetleyin.
+Kanıtı kullanıma yakın tutun; denetlenmeyen değişim veya eşzamanlama boyunca
+geçerli saymayın. Referans,
 tüm program alias analizini veya guard'ın bağımsız olarak yok edilen native
 karşılığı canlı tutacağını vaat etmez.
 

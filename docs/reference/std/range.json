@@ -1,6 +1,6 @@
 {
   "name": "range",
-  "baseline": "0.20.15",
+  "baseline": "0.20.16",
   "sourcePath": "std/range.wio",
   "sourceSha256": "108ea31d39c8ee1dee6c1a0a063e130cc86f17bedb3e9dca72809bfa4dd65847",
   "overview": {

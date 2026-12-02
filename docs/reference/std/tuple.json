@@ -1,6 +1,6 @@
 {
   "name": "tuple",
-  "baseline": "0.20.15",
+  "baseline": "0.20.16",
   "sourcePath": "std/tuple.wio",
   "sourceSha256": "bfa004db6c779c141dd2f74aca613dd40af0c16a4ce8dfdecd0a1c9ac3c16582",
   "overview": {

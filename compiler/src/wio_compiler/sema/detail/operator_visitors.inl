@@ -3,34 +3,31 @@
 
 void SemanticAnalyzer::visit(BinaryExpression& node)
 {
-    node.left->accept(*this);
     const auto previousNarrowing = nonNullNarrowedSymbols_;
+    node.left->accept(*this);
     const bool isShortCircuitAnd = node.op.type == TokenType::opLogicalAnd || node.op.type == TokenType::kwAnd;
     const bool isShortCircuitOr = node.op.type == TokenType::opLogicalOr || node.op.type == TokenType::kwOr;
     if (isShortCircuitAnd || isShortCircuitOr)
     {
-        auto comparison = node.left->as<BinaryExpression>();
-        if (comparison && (comparison->op.type == TokenType::opEqual || comparison->op.type == TokenType::opNotEqual))
-        {
-            const bool leftIsNull = comparison->left->is<NullExpression>();
-            const bool rightIsNull = comparison->right->is<NullExpression>();
-            if (leftIsNull != rightIsNull)
-            {
-                auto candidate = leftIsNull ? comparison->right : comparison->left;
-                auto symbol = candidate->is<Identifier>() ? candidate->referencedSymbol.Lock() : nullptr;
-                Ref<Type> symbolType = symbol ? unwrapAliasType(symbol->type) : nullptr;
-                const bool trueMeansNonNull = comparison->op.type == TokenType::opNotEqual;
-                const bool rightExecutesOnTrue = isShortCircuitAnd;
-                if (symbol && symbolType && symbolType->kind() == TypeKind::Nullable &&
-                    trueMeansNonNull == rightExecutesOnTrue)
-                {
-                    nonNullNarrowedSymbols_.insert(symbol.Get());
-                }
-            }
-        }
+        const auto outcomes = nullable_flow::condition(node.left, previousNarrowing);
+        nonNullNarrowedSymbols_ = isShortCircuitAnd ? outcomes.whenTrue : outcomes.whenFalse;
     }
     node.right->accept(*this);
-    nonNullNarrowedSymbols_ = previousNarrowing;
+    const auto outcomes = nullable_flow::condition(NodePtr<Expression>(&node), previousNarrowing);
+    nonNullNarrowedSymbols_ = nullable_flow::intersect(outcomes.whenTrue, outcomes.whenFalse);
+
+    if (node.op.type == TokenType::opEqual || node.op.type == TokenType::opNotEqual)
+    {
+        const auto& candidate = node.left->is<NullExpression>() ? node.right : node.left;
+        if ((node.left->is<NullExpression>() || node.right->is<NullExpression>()) && candidate->is<Identifier>())
+        {
+            const auto symbol = candidate->referencedSymbol.Lock();
+            const auto declaredType = symbol ? unwrapAliasType(symbol->type) : nullptr;
+            // Rechecking a narrowed nullable cell is legal; a guard still tests
+            // its declared nullable representation, not a new non-null variable.
+            if (declaredType && declaredType->kind() == TypeKind::Nullable) candidate->refType = symbol->type;
+        }
+    }
 
     const Ref<Type> initialLeftType = node.left->refType.Lock();
     const Ref<Type> initialRightType = node.right->refType.Lock();
@@ -590,6 +587,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
 
 void SemanticAnalyzer::visit(ConditionalExpression& node)
 {
+    const auto incomingNarrowing = nonNullNarrowedSymbols_;
     Ref<Type> previousExpectedExpressionType = currentExpectedExpressionType_;
     bool previousAllowContextualNumericLiteralTyping = allowContextualNumericLiteralTyping_;
 
@@ -606,8 +604,13 @@ void SemanticAnalyzer::visit(ConditionalExpression& node)
 
     currentExpectedExpressionType_ = previousExpectedExpressionType;
     allowContextualNumericLiteralTyping_ = true;
+    const auto outcomes = nullable_flow::condition(node.condition, incomingNarrowing);
+    nonNullNarrowedSymbols_ = outcomes.whenTrue;
     node.whenTrue->accept(*this);
+    const auto trueNarrowing = nonNullNarrowedSymbols_;
+    nonNullNarrowedSymbols_ = outcomes.whenFalse;
     node.whenFalse->accept(*this);
+    nonNullNarrowedSymbols_ = nullable_flow::intersect(trueNarrowing, nonNullNarrowedSymbols_);
 
     currentExpectedExpressionType_ = previousExpectedExpressionType;
     allowContextualNumericLiteralTyping_ = previousAllowContextualNumericLiteralTyping;

@@ -1,0 +1,16 @@
+mut callback: (fn(i32) -> i32)? = null;
+
+fn Clear() -> bool
+{
+    callback = null;
+    return true;
+}
+
+fn Entry() -> i32
+{
+    if (callback != null and Clear())
+    {
+        return callback(21);
+    }
+    return 0;
+}

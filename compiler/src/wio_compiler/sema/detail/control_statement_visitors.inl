@@ -3,34 +3,10 @@
 
 void SemanticAnalyzer::visit(IfStatement& node)
 {
-    node.condition->accept(*this);
-
-    const auto narrowedSymbolForNullComparison = [&](bool nonNullBranch) -> Ref<Symbol>
-    {
-        auto binary = node.condition->as<BinaryExpression>();
-        if (!binary || (binary->op.type != TokenType::opEqual && binary->op.type != TokenType::opNotEqual))
-        {
-            return nullptr;
-        }
-
-        const bool leftIsNull = binary->left->is<NullExpression>();
-        const bool rightIsNull = binary->right->is<NullExpression>();
-        if (leftIsNull == rightIsNull)
-            return nullptr;
-
-        auto candidate = leftIsNull ? binary->right : binary->left;
-        auto symbol = candidate->is<Identifier>() ? candidate->referencedSymbol.Lock() : nullptr;
-        Ref<Type> symbolType = symbol ? unwrapAliasType(symbol->type) : nullptr;
-        if (!symbolType || symbolType->kind() != TypeKind::Nullable)
-            return nullptr;
-
-        const bool conditionMeansNonNull = binary->op.type == TokenType::opNotEqual;
-        return conditionMeansNonNull == nonNullBranch ? symbol : nullptr;
-    };
-
     const auto previousNarrowing = nonNullNarrowedSymbols_;
-    if (auto thenNarrowed = narrowedSymbolForNullComparison(true))
-        nonNullNarrowedSymbols_.insert(thenNarrowed.Get());
+    node.condition->accept(*this);
+    const auto outcomes = nullable_flow::condition(node.condition, previousNarrowing);
+    nonNullNarrowedSymbols_ = outcomes.whenTrue;
 
     auto ifScope = Ref<Scope>::Create(currentScope_, ScopeKind::Block);
     auto prevScope = currentScope_;
@@ -84,14 +60,13 @@ void SemanticAnalyzer::visit(IfStatement& node)
 
     if (node.thenBranch)
         node.thenBranch->accept(*this);
+    const auto thenNarrowing = nonNullNarrowedSymbols_;
 
     currentScope_ = prevScope;
-    nonNullNarrowedSymbols_ = previousNarrowing;
-    if (auto elseNarrowed = narrowedSymbolForNullComparison(false))
-        nonNullNarrowedSymbols_.insert(elseNarrowed.Get());
+    nonNullNarrowedSymbols_ = outcomes.whenFalse;
     if (node.elseBranch)
         node.elseBranch->accept(*this);
-    nonNullNarrowedSymbols_ = previousNarrowing;
+    const auto elseNarrowing = nonNullNarrowedSymbols_;
 
     const auto definitelyReturns = [&](const auto& self, const NodePtr<Statement>& statement) -> bool
     {
@@ -104,11 +79,12 @@ void SemanticAnalyzer::visit(IfStatement& node)
         return false;
     };
 
-    if (!node.elseBranch && definitelyReturns(definitelyReturns, node.thenBranch))
-    {
-        if (auto guardNarrowed = narrowedSymbolForNullComparison(false))
-            nonNullNarrowedSymbols_.insert(guardNarrowed.Get());
-    }
+    if (definitelyReturns(definitelyReturns, node.thenBranch))
+        nonNullNarrowedSymbols_ = elseNarrowing;
+    else if (definitelyReturns(definitelyReturns, node.elseBranch))
+        nonNullNarrowedSymbols_ = thenNarrowing;
+    else
+        nonNullNarrowedSymbols_ = nullable_flow::intersect(thenNarrowing, elseNarrowing);
 }
 
 void SemanticAnalyzer::visit(WhileStatement& node)
@@ -130,26 +106,13 @@ void SemanticAnalyzer::visit(WhileStatement& node)
     }
 
     const auto previousNarrowing = nonNullNarrowedSymbols_;
-    if (auto comparison = node.condition->as<BinaryExpression>();
-        comparison && comparison->op.type == TokenType::opNotEqual)
-    {
-        const bool leftIsNull = comparison->left->is<NullExpression>();
-        const bool rightIsNull = comparison->right->is<NullExpression>();
-        if (leftIsNull != rightIsNull)
-        {
-            auto candidate = leftIsNull ? comparison->right : comparison->left;
-            auto symbol = candidate->is<Identifier>() ? candidate->referencedSymbol.Lock() : nullptr;
-            Ref<Type> symbolType = symbol ? unwrapAliasType(symbol->type) : nullptr;
-            if (symbol && symbolType && symbolType->kind() == TypeKind::Nullable)
-                nonNullNarrowedSymbols_.insert(symbol.Get());
-        }
-    }
+    nonNullNarrowedSymbols_ = nullable_flow::condition(node.condition, previousNarrowing).whenTrue;
 
     loopDepth_++;
     if (node.body)
         node.body->accept(*this);
     loopDepth_--;
-    nonNullNarrowedSymbols_ = previousNarrowing;
+    nonNullNarrowedSymbols_ = nullable_flow::intersect(previousNarrowing, nonNullNarrowedSymbols_);
 }
 
 void SemanticAnalyzer::visit(ForInStatement& node)

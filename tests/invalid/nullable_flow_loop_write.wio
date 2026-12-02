@@ -1,0 +1,11 @@
+fn Entry() -> i32
+{
+    mut callback: (fn(i32) -> i32)? = null;
+    if (callback == null) return 0;
+    while (true)
+    {
+        callback = null;
+        break;
+    }
+    return callback(21);
+}

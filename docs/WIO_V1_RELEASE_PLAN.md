@@ -870,6 +870,17 @@ tools qualify explicit retirement of old build products without recursively
 deleting source/dependency/history directories. These are scoped correctness and
 maintainer-workflow gates, not a full-suite or performance qualification.
 
+The 0.20.16 patch closes KI-025 and KI-028's concrete nullable-flow/field-place
+defects. A shared true/false fact model covers compound logical conditions,
+guards, branches, conditional expressions and while bodies without restoring
+proofs invalidated by writes. Calls conservatively invalidate mutable/global
+proofs. Object field places explicitly unwrap proven nullable receivers and
+evaluate their receiver once. The scoped `nullable-flow.yml` gates include the
+retained original reproducers, negative invalidation cases, control-flow/WIR/C++
+consumers, previous ownership/container parity and version/reference checks on
+Windows, Linux and Intel macOS. KI-031 was independently rechecked and remains
+open; neither full-suite nor performance qualification is claimed by this patch.
+
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
 the consumer graph expands shared frontend/IR/runtime changes to downstream

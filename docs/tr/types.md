@@ -57,7 +57,10 @@ depolamaya nullable borrow'dur. Birbirlerinin yerine kullanılamazlar.
 
 Doğrudan nullable değişken başarılı non-null dalında ve null erken-return
 guard'ından sonra daralır. Kısa devre koşul sağ operandın güvenliğini kanıtlayabilir.
-Atama daraltmayı bozar. Kanıt olmayan yolda üye erişimi derleme hatasıdır.
+Birleşik guard'lar her erişilebilir yolun garantilerini birleştirir. Atama
+daraltmayı bozar; keyfi çağrılar mutable/global kanıtlarını geçersiz kılar.
+Yeniden denetleyin veya kararlı yerel kopya kullanın. Kanıt olmayan yolda üye
+erişimi derleme hatasıdır.
 `Option<Service?>`, olmayan Option ile null içeren Option'ı ayırabilir;
 ikisi de hata Result'ı değildir.
 

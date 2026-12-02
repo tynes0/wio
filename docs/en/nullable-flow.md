@@ -26,7 +26,7 @@ fn Read(value: Score?) -> i32 {
         return -1;
     }
 
-    return value.Value();
+    return value.points;
 }
 
 fn Double(value: i32) -> i32 {
@@ -38,10 +38,8 @@ fn Entry() -> i32 {
     let scores: Score?[] = [Score(21), null];
     let first = scores[0];
     let transform: (fn(i32) -> i32)? = Double;
-    if (first != null) {
-        if (transform != null and transform(first.Value()) == 42) {
-            return Read(missing) == -1 ? 0 : 1;
-        }
+    if (first != null and transform != null) {
+        return transform(first.points) == 42 and Read(missing) == -1 ? 0 : 1;
     }
 
     return 2;
@@ -53,13 +51,14 @@ right-hand side of `and` runs only if the left-hand condition succeeds, so the
 callable is checked immediately before the call. Calling transform before
 that proof or calling missing.Value() directly must be rejected.
 
-Current restriction `*`: a separate compound guard checking an object and a
-nullable callable does not reliably make a subsequent callable invocation in
-its body acceptable. The reduced KI-025 reproducer is recorded in the
-[issue register](../WIO_KNOWN_ISSUES.md). Use the qualified short-circuit form
-above; do not assume the entire nullable flow matrix is complete.
-Direct field access after a nullable guard also currently fails WIR verification
-in the reduced KI-028 case; the example uses a normal object method instead.
+`and` combines facts guaranteed by both successful operands. An `or` true branch
+keeps only facts shared by both alternatives; its false branch can prove both
+null checks false. `not` reverses the paths. The same facts apply to `if`/`else`,
+early-return guards, short-circuit right operands, conditional expressions and
+the guarded body of a `while`. A proven object handle supports direct field reads
+and writes as well as method calls. This does not waive visibility or readonly
+checks. KI-025 and KI-028's original sources are retained as regression cases in
+the [issue register](../WIO_KNOWN_ISSUES.md).
 
 ## Parentheses change what is nullable
 
@@ -79,7 +78,11 @@ check on `scores[index]` proves every later indexed read safe: the index,
 container or aliases may change. Likewise, repeated function calls are not the
 same stable value. Save the result once, check it and use that binding.
 
-Assignment can change a nullable variable after a check. Keep the proof close
+Assignment invalidates a nullable variable's proof. At a branch merge, a fact
+must hold on every continuing path; a write in a branch or loop must not be
+undone by restoring an earlier fact set. Arbitrary calls conservatively invalidate
+facts about mutable bindings and globals, including captured/ref-accessible
+cells. Save a stable `let` snapshot or recheck after the call. Keep the proof close
 to the use and do not carry it across uncontrolled mutation or concurrency.
 The reference does not promise whole-program alias analysis or that a guard
 retains an independently destroyed native peer.
