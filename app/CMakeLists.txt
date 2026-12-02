@@ -66,7 +66,7 @@ file(TO_CMAKE_PATH "${CMAKE_SOURCE_DIR}" WIO_APP_DEFAULT_ROOT_DIR)
 target_compile_definitions(wio_app
     PRIVATE
         WIO_DEFAULT_ROOT_DIR="${WIO_APP_DEFAULT_ROOT_DIR}"
-        WIO_VERSION="${PROJECT_VERSION}"
+        WIO_VERSION="${WIO_PRODUCT_VERSION}"
 )
 
 install(TARGETS wio_app
@@ -168,6 +168,7 @@ if(EXISTS "${WIO_SELFHOST_CLI_SOURCE}" AND EXISTS "${WIO_SELFHOST_ARGONAUT_SOURC
 endif()
 
 include("${CMAKE_SOURCE_DIR}/cmake/WioBenchmarkTool.cmake")
+include("${CMAKE_SOURCE_DIR}/cmake/WioVersionTool.cmake")
 
 set(WIO_PLAYGROUND_DIR "${CMAKE_SOURCE_DIR}/playground")
 

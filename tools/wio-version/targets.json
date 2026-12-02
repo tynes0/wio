@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "core": [
+    {"path": "CMakeLists.txt", "rules": [{"template": "    VERSION {core}\n", "count": 1}]},
+    {"path": "release-manifest.json", "rules": [
+      {"template": "\"{version}\"", "count": 8},
+      {"template": "\"channel\": \"{channel}\"", "count": 1}
+    ]},
+    {"path": "sdk/include/wio_version.h", "rules": [
+      {"template": "#define WIO_SDK_VERSION_MAJOR {major}\n", "count": 1},
+      {"template": "#define WIO_SDK_VERSION_MINOR {minor}\n", "count": 1},
+      {"template": "#define WIO_SDK_VERSION_PATCH {patch}\n", "count": 1},
+      {"template": "#define WIO_SDK_VERSION_STRING \"{version}\"", "count": 1},
+      {"template": "        {prereleaseCpp}\n", "count": 1}
+    ]},
+    {"path": "README.md", "rules": [{"template": "line covered here is **{version}**", "count": 1}]},
+    {"path": "docs/reference/catalog.json", "rules": [{"template": "\"implementationBaseline\": \"{version}\"", "count": 1}]},
+    {"path": "docs/reference/cli.json", "rules": [{"template": "\"baseline\": \"{version}\"", "count": 1}]},
+    {"directory": "docs/reference/std", "rules": [{"template": "\"baseline\": \"{version}\"", "count": 1}]}
+  ],
+  "vscode": [
+    {"path": "package.json", "rules": [
+      {"template": "\"version\": \"{version}\"", "count": 1},
+      {"template": "for Wio {series}.", "count": 1}
+    ]},
+    {"path": "package-lock.json", "rules": [{"template": "\"version\": \"{version}\"", "count": 2}]},
+    {"path": "release-manifest.json", "rules": [
+      {"template": "\"version\": \"{version}\"", "count": 1},
+      {"template": "\"compatibleWio\": \"{series}.x\"", "count": 1},
+      {"template": "\"channel\": \"{channel}\"", "count": 1}
+    ]},
+    {"path": "test/v014LanguageSurface.test.js", "rules": [{"template": "assert.equal(packageJson.version, \"{version}\")", "count": 1}]}
+  ],
+  "web": [
+    {"path": "package.json", "rules": [{"template": "\"version\": \"{version}\"", "count": 1}]},
+    {"path": "package-lock.json", "rules": [{"template": "\"version\": \"{version}\"", "count": 2}]},
+    {"path": "release-manifest.json", "rules": [
+      {"template": "\"version\": \"{version}\"", "count": 1},
+      {"template": "\"documentedWio\": \"{version}\"", "count": 1},
+      {"template": "\"channel\": \"{channel}\"", "count": 1}
+    ]},
+    {"path": "src/reference-data.js", "rules": [{"template": "implementationBaseline: '{version}'", "count": 1}]},
+    {"path": "tests/localization.test.js", "rules": [{"template": "assert.equal(documentedWioVersion, '{version}')", "count": 1}]}
+  ]
+}

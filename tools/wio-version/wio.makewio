@@ -1,0 +1,25 @@
+schemaVersion = 1
+name = "wio-version"
+template = "wio-app"
+
+[wio]
+entry = "main.wio"
+target = "exe"
+sourceRoots = ["."]
+includeDirs = ["."]
+backendArgs = ["-O2"]
+
+[host]
+enabled = false
+
+[build]
+buildDir = ".wio-build"
+config = "Release"
+
+[outputs]
+directory = ".wio-build/interop"
+baseName = "wio-version"
+
+[run]
+workingDirectory = "../.."
+args = []

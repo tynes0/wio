@@ -5,6 +5,12 @@ project(wio_lang
     LANGUAGES C CXX
 )
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/WioProductVersion.cmake")
+wio_read_product_version("${CMAKE_CURRENT_SOURCE_DIR}/release-manifest.json"
+    "${PROJECT_VERSION}" WIO_PRODUCT_VERSION)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/release-manifest.json")
+
 include(CTest)
 include(GNUInstallDirs)
 
@@ -104,6 +110,9 @@ if (WIO_BUILD_APP)
     set(WIO_DIST_DEPENDENCIES wio_app wio_runtime_backend wio_vm_runner)
     if(TARGET wio_bench)
         list(APPEND WIO_DIST_DEPENDENCIES wio_bench)
+    endif()
+    if(TARGET wio_version)
+        list(APPEND WIO_DIST_DEPENDENCIES wio_version)
     endif()
     if (TARGET wio_selfhost_cli)
         list(APPEND WIO_DIST_DEPENDENCIES wio_selfhost_cli)
