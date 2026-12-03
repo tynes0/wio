@@ -6007,9 +6007,9 @@ namespace wio::vm
                 }
                 if (instruction.resultOwnership == 1 && instruction.resultType < module.types.size() &&
                     (loaded.kind() == Value::Kind::Component || loaded.kind() == Value::Kind::ForeignObject ||
+                     loaded.kind() == Value::Kind::Callable ||
                      module.types[instruction.resultType].kind == TypeAny ||
                      module.types[instruction.resultType].kind == TypeArray ||
-                     module.types[instruction.resultType].kind == TypeFunction ||
                      module.types[instruction.resultType].kind == TypePackStorage ||
                      module.types[instruction.resultType].kind == TypeDictionary))
                 {

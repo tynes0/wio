@@ -43,6 +43,19 @@ fn Entry() -> i32
 {
     Scope();
     Check(drops == 1);
-    console::PrintLine("callable-cleanup-ok: init/borrow/copy/self-assign/replace/scope/drops=1");
+    {
+        mut optional: (fn() -> i32)? = Owner().Reader();
+        Check(optional != null);
+        if (optional != null)
+        {
+            Check(optional() == 41);
+        }
+
+        optional = null;
+        Check(drops == 2);
+    }
+
+    Check(drops == 2);
+    console::PrintLine("callable-cleanup-ok: init/borrow/copy/self-assign/replace/nullable/scope/drops=2");
     return 0;
 }
