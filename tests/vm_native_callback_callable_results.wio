@@ -4,6 +4,10 @@ use std::async as futures;
 
 type Unary = fn(i32) -> i32;
 type Pair = [i32; 2];
+// Keep the ABI's rejection of borrowed callback environments independent of
+// the frontend's rejection of dangling local-borrow escapes. This storage
+// remains alive while the native boundary probes inspect those environments.
+mut callbackBorrowStorage = 7;
 [Native, CppName(vm_callback_callable_results::Point)]
 component Point
 {
@@ -161,8 +165,7 @@ fn NullableCell(value: ref Item?) -> ref Item? { return value; }
 fn UnaryCell(value: ref Unary) -> ref Unary { return value; }
 fn BorrowFactory() -> Unary
 {
-    mut value = 7;
-    let borrowed = ref value;
+    let borrowed = ref callbackBorrowStorage;
     return (argument: i32) => deref borrowed + argument;
 }
 fn NestedBorrowFactory() -> Unary
@@ -183,8 +186,7 @@ fn MutatingFactory() -> Unary
     return (argument: i32) => {
         if (argument == 0)
         {
-            mut value = 7;
-            let borrowed = ref value;
+            let borrowed = ref callbackBorrowStorage;
             inner = (value: i32) => deref borrowed + value;
             return 0;
         }
