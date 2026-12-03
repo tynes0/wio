@@ -225,6 +225,98 @@ namespace
         return module;
     }
 
+    bool verifyActiveEnvironmentCleanup()
+    {
+        auto module = makeModule();
+        constexpr std::uint32_t RefReader = 9;
+        constexpr std::uint32_t Destructor = 10;
+        module.types.push_back(bytecode::Type{.kind = 29, .arguments = {Reader}, .flags = 1});
+        module.types.push_back(bytecode::Type{.kind = 33, .arguments = {RefBox, Void}});
+        module.types[Box].destructor = 8;
+        module.globals = {bytecode::Global{.id = 0, .type = Reader, .flags = 1},
+                          bytecode::Global{.id = 1, .type = I32, .flags = 1}};
+
+        const auto global = [](std::uint32_t result, std::uint32_t type, std::uint32_t id)
+        {
+            auto output = instruction(bytecode::Opcode::GlobalPlace);
+            output.result = result;
+            output.resultType = type;
+            output.global = id;
+            return output;
+        };
+        const auto load = [](std::uint32_t result, std::uint32_t type, std::uint32_t place, std::uint8_t ownership = 0)
+        {
+            auto output = instruction(bytecode::Opcode::Load);
+            output.result = result;
+            output.resultType = type;
+            output.operands = {place};
+            output.resultOwnership = ownership;
+            return output;
+        };
+        const auto replace = [](std::uint32_t place, std::uint32_t value)
+        {
+            auto output = instruction(bytecode::Opcode::Replace);
+            output.operands = {place, value};
+            return output;
+        };
+
+        // The callback unregisters itself. Its retained-self capture must stay
+        // alive during that invocation, then run its Wio destructor exactly once.
+        auto empty = instruction(bytecode::Opcode::DefaultValue);
+        empty.result = 2;
+        empty.resultType = Reader;
+        module.functions[5].parameters[0].ownership = 1;
+        module.functions[5].blocks[0].instructions = {global(1, RefReader, 0), empty,           replace(1, 2),
+                                                      global(3, RefI32, 1),    load(4, I32, 3), returnValue(4)};
+        auto& entry = module.functions[7].blocks[0].instructions;
+        // This probe does not need a projected field owner; isolate the active
+        // callable lease from independent caller-owned projection lifetimes.
+        entry.erase(entry.begin() + 1, entry.begin() + 4);
+        entry.erase(entry.end() - 2, entry.end());
+        entry.push_back(global(5, RefReader, 0));
+        entry.push_back(replace(5, 3));
+        entry.push_back(load(6, Reader, 5, 1));
+        entry.push_back(indirectCall(4, 6, {}, {Reader}));
+        entry.push_back(returnValue(4));
+
+        auto done = instruction(bytecode::Opcode::Return);
+        module.functions.push_back(
+            function(8, Void, Destructor, {parameter(0, RefBox)},
+                     {global(1, RefI32, 1), load(2, I32, 1), constant(3, 1), binaryAdd(4, 2, 3), replace(1, 4), done}));
+        module.functions.push_back(
+            function(9, I32, Reader, {}, {global(0, RefI32, 1), load(1, I32, 0), returnValue(1)}));
+        const auto decoded = bytecode::decode(bytecode::encode(module));
+        if (!decoded.succeeded())
+            return false;
+        const auto verification = bytecode::Verifier{}.verify(decoded.module);
+        if (!verification.succeeded())
+        {
+            for (const auto& diagnostic : verification.diagnostics())
+                std::cerr << diagnostic.code << ": " << diagnostic.message << '\n';
+            return false;
+        }
+        vm::Machine machine{decoded.module};
+        const auto during = machine.invoke(7);
+        const auto after = machine.invoke(9);
+        const bool completed =
+            expect(during.succeeded() && during.value().asSignedInteger() == 0,
+                   "A self-unregistered callback must pin its active retained-self environment") &&
+            expect(after.succeeded() && after.value().asSignedInteger() == 1,
+                   "Active callback completion must run exactly one final captured-object destructor");
+        module.functions[5].blocks[0].instructions.back() = instruction(bytecode::Opcode::Unreachable);
+        const auto failing = bytecode::decode(bytecode::encode(module));
+        if (!failing.succeeded() || !bytecode::Verifier{}.verify(failing.module).succeeded())
+            return false;
+        vm::Machine failingMachine{failing.module};
+        const auto failed = failingMachine.invoke(7);
+        const auto unwound = failingMachine.invoke(9);
+        return completed &&
+               expect(!failed.succeeded() && failed.error().code == "WVM1035" && failed.error().cleanupFailures.empty(),
+                      "An active callback failure must retain its primary error while unwinding") &&
+               expect(unwound.succeeded() && unwound.value().asSignedInteger() == 1,
+                      "Unwinding a self-unregistered callback must release its captured object exactly once");
+    }
+
     bool verifySparseFunctionIdRemapping()
     {
         namespace typed = wio::wir::typed;
@@ -316,6 +408,7 @@ namespace
 int main(const int argc, const char* const* argv)
 {
     bool ok = true;
+    ok &= verifyActiveEnvironmentCleanup();
     ok &= expect(verifySparseFunctionIdRemapping(),
                  "Bytecode compilation must densely remap optimized WIR function identities");
     const bytecode::DecodeResult decoded = bytecode::decode(bytecode::encode(makeModule()));

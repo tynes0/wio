@@ -1,0 +1,13 @@
+fn Reader() -> fn() -> fn() -> i32
+{
+    let value = 4;
+    return () => {
+        let borrowed = ref value;
+        return () => deref borrowed;
+    };
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

@@ -1,0 +1,16 @@
+fn Identity(value: fn() -> i32) -> fn() -> i32
+{
+    return value;
+}
+
+fn Reader() -> fn() -> i32
+{
+    mut value = 4;
+    let borrowed = ref value;
+    return Identity(() => deref borrowed);
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

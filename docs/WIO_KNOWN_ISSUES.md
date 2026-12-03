@@ -435,7 +435,37 @@ implemented behavior, accepted pending migration and deferred capabilities.
 Use the later consolidation decision for intent; it is not implemented merely
 because it is approved. Close with a versioned contract/docs consistency pass.
 
-### KI-006 — Escaping local ref capture reaches an expired cell (P1 diagnostic/contract gap)
+### KI-006 — Escaping local ref capture reaches an expired cell (source escape boundary fixed in 0.20.19)
+
+The original returned-local-string reproducer now fails semantic analysis with
+`Cannot return a callable borrowing local 'value'`, before either backend runs.
+The source validator tracks capture snapshots, local ref/view aliases, callback
+aliases, branch joins, nested captures, direct callable forwarding and known
+aggregate construction. A known borrowed callback cannot be returned from its
+owner activation or assigned to global/outer lexical storage. Replacing a local
+callback with an owning callback before returning it remains valid.
+
+Owning string/component captures, retained object/self captures and synchronous
+borrowed invocation inside the owner's scope remain valid. Loading an owning
+component copy through a ref does not turn that copy into a borrowed callback.
+Caller-supplied borrows do not become owners: a returned callback borrowing one
+is only usable while the caller's target is alive. A static/global target is
+not function-local storage.
+
+This is an **intraprocedural source escape diagnostic**, not complete lifetime
+inference. Arbitrary callee retention, aliased heap-field writes, container
+mutation hidden behind methods, native retention and every possible loop/alias
+flow are not proven by it. A successful check is not a lifetime certificate for
+those patterns. Existing ownership/native callback restrictions still apply;
+the complete lifetime matrix remains a v1 acceptance item. No local lifetime is
+extended and no ref capture is silently promoted to ownership. Qualification
+also exposed VM callable SSA claims surviving lexical scope cleanup. Owned
+callable place writes now transfer their SSA claim, borrowed callable loads do
+not add an owning claim, and replacement releases captured resources through
+the normal destructor path. Self-assignment retains its source before release.
+Native/runtime/SDK representations and ABI versions are unchanged.
+
+Historical discovery (the following describes the pre-fix compiler):
 
 2026-10-15 Windows Debug host / native generated `-O0` reproducer:
 [escaped_string_borrow.wio](../tests/known_issues/escaped_string_borrow.wio).
@@ -456,7 +486,7 @@ scope ends. The new managed-storage gate qualifies those two valid cases
 separately. Freeze/qualify the escaping-local-borrow rejection boundary and add
 an actionable early diagnostic (or explicitly document a checked-runtime-only
 boundary); do not silently extend local lifetimes to hide the failure. No fix
-or cross-platform reproduction is claimed by this scoped optimization.
+or cross-platform reproduction was claimed by that scoped optimization.
 
 ### KI-007 — Borrowed string LHS across a mutating RHS (fixed in 0.19 candidate)
 

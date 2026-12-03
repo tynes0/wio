@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.20.18",
+  "baseline": "0.20.19",
   "sourceDigestFormat": "sha256-utf8-lf",
   "modules": [
     {

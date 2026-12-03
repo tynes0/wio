@@ -1,0 +1,12 @@
+mut saved: fn() -> i32;
+fn Save()
+{
+    mut value = 4;
+    let borrowed = ref value;
+    saved = () => deref borrowed;
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

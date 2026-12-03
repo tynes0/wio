@@ -1,0 +1,99 @@
+use std::console as console;
+
+mut shared = "global";
+mut drops = 0;
+
+component Record
+{
+    value: i32;
+}
+
+object Owner
+{
+    public value: i32 = 41;
+
+    public fn Reader() -> fn() -> i32
+    {
+        return () => self.value;
+    }
+
+    public fn OnDestruct()
+    {
+        drops += 1;
+    }
+}
+
+fn Snapshot() -> fn() -> string
+{
+    mut value = "before";
+    let reader: fn() -> string = () => value;
+    value = "after";
+    return reader;
+}
+
+fn ComponentSnapshot() -> fn() -> i32
+{
+    mut record = Record();
+    record.value = 17;
+    return () => record.value;
+}
+
+fn ComponentCopy() -> Record
+{
+    mut record = Record();
+    record.value = 19;
+    let borrowed = ref record;
+    return deref borrowed;
+}
+
+fn CallerBorrow(value: view string) -> fn() -> string
+{
+    return () => deref value;
+}
+
+fn GlobalBorrow() -> fn() -> string
+{
+    let borrowed = ref shared;
+    return () => deref borrowed;
+}
+
+fn ResetBeforeReturn() -> fn() -> i32
+{
+    mut value = 3;
+    let borrowed = ref value;
+    mut reader: fn() -> i32 = () => deref borrowed;
+    if (reader() != 3) std::Panic("local borrow");
+    reader = () => 23;
+    return reader;
+}
+
+fn Entry() -> i32
+{
+    mut value = "local";
+    let borrowed = ref value;
+    let alias: view string = borrowed;
+    let reader: fn() -> string = () => deref alias;
+    value.Append("!");
+    if (reader() != "local!") return 1;
+    if (CallerBorrow(ref value)() != "local!") return 2;
+    if (Snapshot()() != "before" or ComponentSnapshot()() != 17) return 3;
+    if (ComponentCopy().value != 19) return 9;
+    if (GlobalBorrow()() != "global") return 4;
+    if (ResetBeforeReturn()() != 23) return 5;
+    {
+        let readOwner = Owner().Reader();
+        if (readOwner() != 41 or drops != 0) return 6;
+    }
+
+    if (drops != 1) return 7;
+    // The outer closure copies an owning string. A nested closure may borrow
+    // it only while that invocation is live.
+    let nested: fn() -> string = () => {
+        let innerBorrow = ref value;
+        let inner: fn() -> string = () => deref innerBorrow;
+        return inner();
+    };
+    if (nested() != "local!") return 8;
+    console::PrintLine("borrowed-capture-ok: scoped/alias/caller/global/value/component/self/reset/nested/drops=1");
+    return 0;
+}

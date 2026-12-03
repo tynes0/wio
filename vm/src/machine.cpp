@@ -281,6 +281,10 @@ namespace wio::vm
             std::size_t instruction = 0;
             std::vector<Register> registers;
             std::vector<std::unique_ptr<PlaceStorage>> localPlaces;
+            // A borrowed callable load must not own an accidental caller SSA
+            // claim. The invocation itself still pins its active environment,
+            // including retained-self captures, until completion/unwind.
+            Value callableOwner;
             FrameContinuation continuation;
             Value resumedValue;
             std::uint32_t resumedState = bytecode::InvalidIndex;
@@ -1641,6 +1645,7 @@ namespace wio::vm
                 cleanupValue(registerValue->value, error);
                 registerValue->initialized = false;
             }
+            cleanupValue(frame->callableOwner, error);
         }
         state.frames.clear();
         return error;
@@ -2257,8 +2262,12 @@ namespace wio::vm
 
     ExecutionResult Machine::invokeNativeCallable(const Value& callable, std::span<const Value> arguments)
     {
-        const auto callback = callable.nativeCallback();
-        const auto type = callable.nativeCallableType();
+        // Marshalling and the foreign invocation can reenter Wio and replace
+        // the source cell. Keep the ABI userdata/producer lease alive as well
+        // as pinning ordinary Wio closure environments in their call frames.
+        const Value activeCallable = callable;
+        const auto callback = activeCallable.nativeCallback();
+        const auto type = activeCallable.nativeCallableType();
         const auto& module = *program_->module;
         const auto fail = [](std::string message)
         { return ExecutionResult::failure(ExecutionError{"WVM1223", std::move(message)}); };
@@ -2267,7 +2276,7 @@ namespace wio::vm
         const auto& signature = module.types[type].arguments;
         if (signature.empty() || arguments.size() != signature.size() - 1)
             return fail("Native callable argument count does not match its signature");
-        if (!callable.nativeCallableThreadAllowed())
+        if (!activeCallable.nativeCallableThreadAllowed())
             return ExecutionResult::failure(ExecutionError{"WVM1222", "Native callable has caller-thread affinity"});
         std::shared_ptr<const detail::NativePodLayouts> layouts;
         {
@@ -3923,6 +3932,8 @@ namespace wio::vm
             frame.block = &function.blocks.front();
             frame.registers.resize(count);
             frame.continuation = std::move(continuation);
+            if (callable && callable->captureCount() != 0)
+                frame.callableOwner = *callable;
             for (std::size_t index = 0; index < values.size(); ++index)
             {
                 const std::uint32_t id = function.parameters[index].value;
@@ -3996,7 +4007,16 @@ namespace wio::vm
                 }
             }
             FrameContinuation continuation = std::move(frames.back().continuation);
+            Value completedCallable = std::move(frames.back().callableOwner);
             frames.pop_back();
+            ExecutionError callableCleanup;
+            cleanupValue(completedCallable, callableCleanup);
+            if (!callableCleanup.cleanupFailures.empty())
+            {
+                callableCleanup.code = "WVM1211";
+                callableCleanup.message = "Callable invocation cleanup failed while running a destructor";
+                return failWithStack(std::move(callableCleanup));
+            }
             if (frames.empty())
                 return ExecutionResult::success(std::move(returned));
 
@@ -5909,17 +5929,20 @@ namespace wio::vm
                 const Value* placeValue = instruction.operands.size() == 2 ? read(instruction.operands[0]) : nullptr;
                 const Value* source = instruction.operands.size() == 2 ? read(instruction.operands[1]) : nullptr;
                 PlaceStorage* const place = placeValue ? placeValue->asPlace() : nullptr;
-                if (!place || !source)
+                if (!place)
                     return fail("WVM1040", "Place write requires an available place and source value");
                 if (instruction.opcode == bytecode::Opcode::PlaceInit && place->initialized)
                     return fail("WVM1041", "Place can only be initialized once");
                 if (instruction.opcode != bytecode::Opcode::PlaceInit && (!place->initialized || !place->mutableValue))
                     return fail("WVM1042", "Store requires an initialized mutable place");
+                if (!source)
+                    return fail("WVM1040", "Place write requires an available place and source value");
                 Register* sourceRegister = readRegister(instruction.operands[1]);
                 const bool transferable =
                     source->kind() == Value::Kind::Object || source->kind() == Value::Kind::Component ||
                     source->kind() == Value::Kind::ForeignObject || source->kind() == Value::Kind::Any ||
-                    source->kind() == Value::Kind::Array || source->kind() == Value::Kind::Dictionary;
+                    source->kind() == Value::Kind::Array || source->kind() == Value::Kind::Dictionary ||
+                    source->kind() == Value::Kind::Callable;
                 const bool objectBorrow = source->kind() == Value::Kind::ObjectBorrow;
                 Value retainedBorrow;
                 if (objectBorrow)
@@ -5934,6 +5957,7 @@ namespace wio::vm
                      source->kind() == Value::Kind::ForeignObject ||
                      place->storedValue().kind() == Value::Kind::ForeignObject || source->kind() == Value::Kind::Any ||
                      place->storedValue().kind() == Value::Kind::Any ||
+                     source->kind() == Value::Kind::Callable || place->storedValue().kind() == Value::Kind::Callable ||
                      place->storedValue().kind() == Value::Kind::Array ||
                      place->storedValue().kind() == Value::Kind::Dictionary))
                 {
@@ -6003,6 +6027,7 @@ namespace wio::vm
                 }
                 if (instruction.resultOwnership == 1 && instruction.resultType < module.types.size() &&
                     (loaded.kind() == Value::Kind::Component || loaded.kind() == Value::Kind::ForeignObject ||
+                     loaded.kind() == Value::Kind::Callable ||
                      module.types[instruction.resultType].kind == TypeAny ||
                      module.types[instruction.resultType].kind == TypeArray ||
                      module.types[instruction.resultType].kind == TypePackStorage ||

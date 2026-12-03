@@ -896,6 +896,17 @@ reflection and singleton construction/copy discrimination have focused native
 and VM coverage. It does not close generic-owner bound method values (new
 KI-033), heavy optimization, or SDK-kit tuple marshalling acceptance.
 
+The 0.20.19 patch closes KI-006's actionable source escape boundary: known local
+ref/view captures cannot escape via callback returns, tracked aliases/branches,
+direct callable forwarding or global/outer-scope assignment. Owning captures,
+retained self and in-scope borrowed calls keep their existing ownership behavior.
+This is intraprocedural validation, not interprocedural retention inference or a
+claim that the entire lifetime/alias matrix is complete. Unknown native/callee
+retention and indirect heap/container mutation remain subject to the existing
+lifetime contract and v1 qualification; they are not made safe by accepting a
+source file. Scoped native/VM consumers and rejection gates qualify this patch,
+not a full-suite or heavy optimization pass.
+
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
 the consumer graph expands shared frontend/IR/runtime changes to downstream

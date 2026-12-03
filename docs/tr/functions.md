@@ -53,6 +53,29 @@ lifetime sözleşmesi ister. Stack referansı yakalayıp callback'i native kodda
 saklamak, function-pointer dönüşümüyle güvenli hâle gelmez. Desteklenmeyen
 capture/ABI birleşimi açıkça reddedilmelidir.
 
+Yerel borrow taşıdığı bilinen callback, sahibinin fonksiyonundan döndürülemez
+ve global/dış sözcüksel kapsamda saklanamaz. Tanı yerel sahibin adını verir;
+sahipli değer yakalamayı veya callback'i sahibinin kapsamında çağırmayı önerir.
+Callback alias'ları ve koşullu atamalar bilinen borrow'u gizlemez. Sahipli
+capture döndürmek, ref capture döndürmekten farklıdır:
+
+```wio
+fn MakeReader() -> fn() -> string {
+    let value = "owned snapshot";
+    return () => value;
+}
+
+fn Entry() -> i32 {
+    return MakeReader()() == "owned snapshot" ? 0 : 1;
+}
+```
+
+Kaçış denetimi fonksiyon içidir; genel bir borrow checker değildir. Callback'i
+keyfi/native koda geçirmek o kodun callback'i saklamayacağını kanıtlamaz.
+Çağıranın borrow ettiği storage canlı kalmalıdır; gizli heap/container alias'ları
+ve tam lifetime çıkarımı `*` kapsamındadır. [Sahiplik](memory.md) bölümüne bakın.
+Hiçbir capture ödünç yerel değerin ömrünü uzatmaz.
+
 ## Native callback
 
 C uyumlu callback ABI'si yönetilen callable değerinden farklı olabilir. Native

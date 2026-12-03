@@ -1,0 +1,61 @@
+use std::console as console;
+
+mut drops = 0;
+
+object Owner
+{
+    public fn Reader() -> fn() -> i32
+    {
+        return () => self.Read();
+    }
+
+    public fn Read() -> i32
+    {
+        return 41;
+    }
+
+    public fn OnDestruct()
+    {
+        drops += 1;
+    }
+}
+
+fn Check(value: bool)
+{
+    if (not value) std::Panic("callable cleanup mismatch");
+}
+
+fn Scope()
+{
+    mut reader: fn() -> i32 = Owner().Reader();
+    reader = reader;
+    Check(reader() == 41 and drops == 0);
+    {
+        let alias = reader;
+        reader = () => 0;
+        Check(alias() == 41 and reader() == 0 and drops == 0);
+    }
+
+    Check(drops == 1);
+}
+
+fn Entry() -> i32
+{
+    Scope();
+    Check(drops == 1);
+    {
+        mut optional: (fn() -> i32)? = Owner().Reader();
+        Check(optional != null);
+        if (optional != null)
+        {
+            Check(optional() == 41);
+        }
+
+        optional = null;
+        Check(drops == 2);
+    }
+
+    Check(drops == 2);
+    console::PrintLine("callable-cleanup-ok: init/borrow/copy/self-assign/replace/nullable/scope/drops=2");
+    return 0;
+}

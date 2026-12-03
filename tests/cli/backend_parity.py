@@ -33,6 +33,8 @@ parser.add_argument(
         "nullable_field_repro",
         "object_return_chain",
         "field_receiver_lifetime",
+        "borrowed_capture",
+        "callable_cleanup",
     ),
     required=True,
 )
