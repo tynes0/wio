@@ -1,10 +1,7 @@
 #pragma once
 
-#include <algorithm>
 #include <cassert>
 #include <mutex>
-#include <utility>
-#include <vector>
 
 namespace wio::vm::detail
 {
@@ -16,28 +13,14 @@ namespace wio::vm::detail
     public:
         void lock()
         {
-            auto entry = std::ranges::find(held_, this, &Held::mutex);
-            if (entry == held_.end())
-                entry = held_.insert(held_.end(), {this, 0});
-            try
-            {
-                mutex_.lock();
-                ++entry->depth;
-            }
-            catch (...)
-            {
-                if (!entry->depth)
-                    held_.erase(entry);
-                throw;
-            }
+            mutex_.lock();
+            ++depth_;
         }
 
         void unlock()
         {
-            const auto entry = std::ranges::find(held_, this, &Held::mutex);
-            assert(entry != held_.end() && entry->depth);
-            if (!--entry->depth)
-                held_.erase(entry);
+            assert(depth_);
+            --depth_;
             mutex_.unlock();
         }
 
@@ -46,8 +29,10 @@ namespace wio::vm::detail
         public:
             explicit Suspension(ExecutionMutex& mutex, bool enabled = true) : mutex_(mutex)
             {
-                const auto entry = std::ranges::find(held_, &mutex, &Held::mutex);
-                depth_ = enabled && entry != held_.end() ? entry->depth : 0;
+                // The caller owns the gate. Its recursion count is protected
+                // by the underlying mutex, including across full suspension.
+                depth_ = enabled ? mutex.depth_ : 0;
+                assert(!enabled || depth_);
                 for (unsigned depth = 0; depth < depth_; ++depth)
                     mutex_.unlock();
             }
@@ -67,13 +52,7 @@ namespace wio::vm::detail
         };
 
     private:
-        struct Held
-        {
-            ExecutionMutex* mutex;
-            unsigned depth;
-        };
-
-        static thread_local std::vector<Held> held_;
         std::recursive_mutex mutex_;
+        unsigned depth_ = 0;
     };
 }

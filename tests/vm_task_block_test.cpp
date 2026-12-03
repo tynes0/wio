@@ -128,5 +128,16 @@ int main()
     const auto failure = invoke(faulted);
     ok &= expect(!failure.succeeded() && failure.error().code == "TEST-FAULT" &&
                      failure.error().message == "original failure", "Block preserves original failure identity");
+
+    // The main thread's TLS destructors run before static object teardown.
+    // A statically owned VM must still be able to acquire its execution gate
+    // during shutdown; the gate must not rely on a destroyed TLS container.
+    static vm::Machine staticMachine{std::make_shared<const bc::Module>(decoded.module)};
+    const auto staticTask = staticMachine.makeExternalTask();
+    ok &= expect(staticMachine.complete(staticTask, vm::Value::signedInteger(9)), "Complete static owner task");
+    const std::array staticArguments{staticTask};
+    const auto staticResult = staticMachine.invoke(0, staticArguments);
+    ok &= expect(staticResult.succeeded() && staticResult.value().asSignedInteger() == 9,
+                 "Static owner remains valid through program teardown");
     return ok ? 0 : 1;
 }
