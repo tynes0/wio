@@ -1,5 +1,17 @@
 # Invalid test registrations. Included in the app directory scope.
 
+add_wio_failure_test(wio_invalid_borrowed_capture_original
+    "${CMAKE_SOURCE_DIR}/tests/known_issues/escaped_string_borrow.wio"
+    "Cannot return a callable borrowing local 'value'")
+wio_test_labels(wio_invalid_borrowed_capture_original invalid lifetime callable)
+
+foreach(capture_failure IN ITEMS alias conditional reassignment global outer_scope nested array parameter view forward wrapper nested_owner loop)
+    add_wio_failure_test(wio_invalid_borrowed_capture_${capture_failure}
+        "${CMAKE_SOURCE_DIR}/tests/invalid/borrowed_capture_${capture_failure}.wio"
+        "Cannot (return|store) a callable borrowing local")
+    wio_test_labels(wio_invalid_borrowed_capture_${capture_failure} invalid lifetime callable)
+endforeach()
+
 foreach(nullable_failure IN ITEMS or reassignment branch_write loop_write condition_call argument_call)
     add_wio_failure_test(wio_invalid_nullable_flow_${nullable_failure}
         "${CMAKE_SOURCE_DIR}/tests/invalid/nullable_flow_${nullable_failure}.wio"

@@ -1,0 +1,21 @@
+object Wrapper
+{
+    public reader: fn() -> i32;
+
+    public fn OnConstruct(reader: fn() -> i32)
+    {
+        self.reader = reader;
+    }
+}
+
+fn Reader() -> Wrapper
+{
+    mut value = 4;
+    let borrowed = ref value;
+    return Wrapper(() => deref borrowed);
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

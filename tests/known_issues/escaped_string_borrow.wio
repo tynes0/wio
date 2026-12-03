@@ -1,6 +1,6 @@
-// Known issue: the returned closure retains the reference cell, but function
-// cleanup clears its stored value. This uses the full Place path, not the new
-// closed-string inline storage. Do not treat this as a passing ownership case.
+// KI-006 regression: returning this closure must fail semantic analysis because
+// the captured borrow targets function-local storage. Retained as a rejection
+// test, not a valid owning capture or a runtime-success case.
 fn Reader() -> fn() -> string
 {
     mut value = "borrow";

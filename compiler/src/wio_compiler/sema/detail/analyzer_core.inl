@@ -45,6 +45,7 @@
         seenModuleRestoreState_ = false;
 
         program->accept(*this);
+        validateBorrowedCaptureEscapes(*program);
     }
 
     void SemanticAnalyzer::enterScope(ScopeKind kind)

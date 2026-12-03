@@ -1,0 +1,56 @@
+name: borrowed capture patch validation
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  borrowed-capture:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '"C:/msys64/ucrt64/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append'
+      - name: Configure reviewed escape-boundary gates
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build frontend and ownership consumers
+        run: >
+          cmake --build build --parallel 2 --target wio_app wio_vm_runner
+          wio_typed_wir_callable_model_test wio_typed_wir_lifecycle_test
+          wio_wir_cpp_backend_test wio_sdk_version_contract_test
+      - name: Qualify borrowed and owning captures
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit borrowed-capture.xml
+          -R "^(wio_invalid_borrowed_capture_.*|wio_vm_parity_(borrowed_capture|field_receiver_lifetime|tuple_cleanup|owned_resources|nullable_flow)|wio_typed_wir_(callable_model|lifecycle)|wio_wir_cpp_backend|wio_test_(lambda_(capture_value|contextual_typing)_run|ref_(view_lifetime_matrix|view_fit_is_semantics|indexed_element)_run|lifecycle_semantics_run)|wio_invalid_(ref_.*|native_callback_async_.*|async_run(_blocking)?_borrow_capture|spawn_(worker|blocking)_borrow_capture)|wio_sdk_version_contract|wio_reference_(inventory|links))$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: borrowed-capture-${{ matrix.os }}
+          path: |
+            build/borrowed-capture.xml
+            build/Testing/Temporary/

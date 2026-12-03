@@ -1,0 +1,16 @@
+fn Reader() -> fn() -> i32
+{
+    mut saved: fn() -> i32 = () => 3;
+    {
+        mut value = 4;
+        let borrowed = ref value;
+        saved = () => deref borrowed;
+    }
+
+    return saved;
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

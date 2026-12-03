@@ -54,6 +54,29 @@ Escaping callbacks need an explicit ownership/lifetime contract. Capturing a
 stack reference and storing the callback in native code is not made safe by a
 function-pointer cast. Unsupported capture/ABI combinations must reject explicitly.
 
+Known local-borrow callbacks cannot be returned from their owner's function or
+stored in global/outer lexical storage. The diagnostic names the local owner
+and recommends an owning value capture or an in-scope invocation. Callback
+aliases and conditional assignments do not hide a known borrowed capture.
+Returning an owning capture is different from returning a ref capture:
+
+```wio
+fn MakeReader() -> fn() -> string {
+    let value = "owned snapshot";
+    return () => value;
+}
+
+fn Entry() -> i32 {
+    return MakeReader()() == "owned snapshot" ? 0 : 1;
+}
+```
+
+The escape check is intraprocedural, not a general borrow checker. Passing a
+callback to arbitrary/native code does not prove that code won't retain it.
+Caller-owned borrows still require the caller's storage to stay alive; hidden
+heap/container aliases and complete lifetime inference remain `*`. See
+[ownership](memory.md). No capture extends the lifetime of a borrowed local.
+
 ## Native callbacks
 
 A C-compatible callback ABI can differ from a managed callable value. Native

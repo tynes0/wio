@@ -1,4 +1,5 @@
 #include "wio/sema/analyzer.h"
+#include "wio/sema/borrowed_capture_validator.h"
 
 #include <array>
 #include "wio/ast/attribute_contract.h"

@@ -1,0 +1,13 @@
+fn Reader(flag: bool) -> fn() -> i32
+{
+    mut value = 4;
+    let borrowed = ref value;
+    let unsafe: fn() -> i32 = () => deref borrowed;
+    let safe: fn() -> i32 = () => 3;
+    return flag ? unsafe : safe;
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

@@ -1,0 +1,13 @@
+fn Reader() -> fn() -> string
+{
+    mut value = "local";
+    let borrowed = ref value;
+    let first: fn() -> string = () => deref borrowed;
+    let alias = first;
+    return alias;
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

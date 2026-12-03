@@ -1,0 +1,18 @@
+fn Reader(flag: bool) -> fn() -> i32
+{
+    mut value = 4;
+    let borrowed = ref value;
+    mut reader: fn() -> i32 = () => 3;
+    while (flag)
+    {
+        reader = () => deref borrowed;
+        break;
+    }
+
+    return reader;
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}

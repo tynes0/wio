@@ -1,0 +1,10 @@
+fn Reader(value: i32) -> fn() -> i32
+{
+    let borrowed = ref value;
+    return () => deref borrowed;
+}
+
+fn Entry() -> i32
+{
+    return 0;
+}
