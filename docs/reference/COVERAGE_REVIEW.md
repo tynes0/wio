@@ -21,6 +21,12 @@ blocked after the follow-up material has been added.
 
 ## Three separate kinds of coverage
 
+Incremental correction in 0.20.20: the retained KI-027 cancellation recipe now
+has a VM Block execution path and scoped native/VM regression gates, including
+pending/ready cancellation and cleanup. Historical counts below retain their
+original 0.20.8 scope. This does not qualify the remaining task member intrinsic
+surface (KI-034), all async APIs, or a full platform/toolchain suite.
+
 1. **Discovery:** every current std source declaration is indexed, including
    private declarations when selected, type members, realm state and attributes.
    The inventory has 60 modules / 3,858 declarations; the built-in table has

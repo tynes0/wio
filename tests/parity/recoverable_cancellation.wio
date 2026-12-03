@@ -1,0 +1,107 @@
+use std::async as tasks;
+use std::console as console;
+use std::resource as resource;
+use std::concurrency as concurrency;
+
+let closes = concurrency::AtomicI64();
+mut entered = 0;
+
+fn Check(value: bool)
+{
+    if (not value) std::Panic("recoverable cancellation mismatch");
+}
+
+fn Close(value: i32)
+{
+    closes.Add(value fit i64);
+}
+
+async fn Pending() -> i32
+{
+    let owner = resource::MakeOwned<i32>(1, Close);
+    entered += 1;
+    while (true)
+    {
+        await tasks::Sleep(1u64);
+    }
+
+    return owner.Value();
+}
+
+async fn PendingVoid()
+{
+    while (true)
+    {
+        await tasks::Sleep(1u64);
+    }
+}
+
+async fn Ready() -> i32
+{
+    return 42;
+}
+
+async fn ReadyVoid()
+{
+}
+
+component Payload
+{
+    public number: i32;
+}
+
+async fn Data() -> Payload
+{
+    return Payload(7);
+}
+
+async fn Numbers() -> i32[]
+{
+    return [3, 5];
+}
+
+async fn Nested() -> i32
+{
+    // Eager coroutine entry is recursive interpreter execution. Block must
+    // release all recursive execution claims so the sleep can complete.
+    tasks::Sleep(1u64).Block();
+    return 17;
+}
+
+fn Entry() -> i32
+{
+    tasks::BindMain();
+    let before = tasks::CancellationSource();
+    before.Cancel();
+    Check(tasks::TryWithCancellation<i32>(Pending(), before.Token()).Block().IsNone());
+    Check(before.IsCancelled());
+
+    let during = tasks::CancellationSource();
+    let pending = tasks::TryWithCancellation<i32>(Pending(), during.Token());
+    Check(entered == 2);
+    during.Cancel();
+    Check(pending.Block().IsNone());
+    Check(pending.Block().IsNone());
+
+    let ready = tasks::CancellationSource();
+    ready.Cancel();
+    let completed = tasks::TryWithCancellation<i32>(Ready(), ready.Token()).Block();
+    Check(completed.IsSome() and completed.Value() == 42);
+    Check(not tasks::TryWithCancellation(PendingVoid(), ready.Token()).Block());
+    Check(tasks::TryWithCancellation(ReadyVoid(), ready.Token()).Block());
+    Check(Nested().Block() == 17);
+
+    let data = Data();
+    mut copy = data.Block();
+    copy.number = 99;
+    Check(data.Block().number == 7);
+    let numbers = Numbers();
+    mut array = numbers.Block();
+    array[0] = 99;
+    Check(numbers.Block()[0] == 3);
+
+    tasks::ShutdownRuntime();
+    Check(closes.Load() == 2i64);
+    console::PrintLine("recoverable-cancellation-ok: pre/pending/ready/void/nested/block-copy/cleanup=2");
+    return 0;
+}

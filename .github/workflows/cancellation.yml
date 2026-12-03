@@ -1,0 +1,78 @@
+name: recoverable cancellation patch validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      parity_only:
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      parity_only:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  cancellation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '"C:/msys64/ucrt64/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append'
+      - name: Configure reviewed task execution gates
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build VM and transitive callback/cleanup consumers
+        if: ${{ !inputs.parity_only }}
+        run: >
+          cmake --build build --parallel 2 --target wio_app wio_vm_runner
+          wio_vm_task_block_test wio_vm_coroutine_execution_test
+          wio_vm_async_services_test wio_vm_native_async_bridge_test
+          wio_vm_exceptional_cleanup_test wio_vm_native_callback_callable_results_test
+          wio_vm_callable_execution_test wio_vm_object_lifecycle_execution_test
+      - name: Qualify cancellation, recursive execution and ownership
+        if: ${{ !inputs.parity_only }}
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit cancellation.xml
+          -R "^(wio_vm_(task_block|coroutine_execution|async_services|native_async_bridge|exceptional_cleanup|native_callback_callable_results|callable_execution|object_lifecycle_execution|parity_(recoverable_cancellation.*|callable_cleanup|owned_resources|owned_globals|tuple_cleanup|field_receiver_lifetime|borrowed_capture))|wio_test_async_cancellation_outcome_run|wio_reference_(inventory|links))$"
+      - name: Build unchanged compiler and runner for fixture-only follow-up
+        if: inputs.parity_only
+        run: cmake --build build --parallel 2 --target wio_app wio_vm_runner
+      - name: Requalify only the thread-safe cleanup fixture
+        if: inputs.parity_only
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit cancellation.xml -R "^wio_vm_parity_recoverable_cancellation$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cancellation-${{ matrix.os }}
+          path: |
+            build/cancellation.xml
+            build/Testing/Temporary/

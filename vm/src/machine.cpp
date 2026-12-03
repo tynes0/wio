@@ -22,6 +22,7 @@
 #include "text_intrinsics.h"
 #include "value_format_internal.h"
 #include "numeric_conversion_internal.h"
+#include "execution_mutex_internal.h"
 
 #include <algorithm>
 #include <atomic>
@@ -127,6 +128,7 @@ namespace wio::vm
         constexpr std::uint8_t IntrinsicString = 3;
         constexpr std::uint8_t IntrinsicText = 4;
         constexpr std::uint8_t IntrinsicPack = 13;
+        constexpr std::uint8_t IntrinsicAsyncTask = 14;
         constexpr std::uint8_t IntrinsicEnum = 5;
         constexpr std::uint8_t IntrinsicFlagset = 6;
 
@@ -1254,8 +1256,12 @@ namespace wio::vm
         std::unique_ptr<TimerScheduler> timers;
         std::mutex continuationMutex;
         std::vector<std::pair<Value, std::shared_ptr<void>>> continuations;
-        std::recursive_mutex executionMutex;
+        detail::ExecutionMutex executionMutex;
         std::atomic_uint32_t retainedForeignCallbacks{0};
+        // Cancellation/ready publication may finish before a producer's worker
+        // has left its completion callback. Later native calls (notably runtime
+        // shutdown) can join that worker even with no task argument of their own.
+        std::atomic_bool nativeAsyncEntered{false};
         std::mutex nativeMutex;
         std::unordered_map<std::string, NativeFunction> nativeFunctions;
         std::shared_ptr<const detail::NativePodLayouts> nativePodLayouts = std::make_shared<detail::NativePodLayouts>();
@@ -1286,6 +1292,7 @@ namespace wio::vm
         }
 
         auto adapter = std::make_shared<NativeTaskAdapter>();
+        nativeAsyncEntered.store(true, std::memory_order_release);
         adapter->program = shared_from_this();
         adapter->task = task;
         adapter->nativeTask = nativeTask;
@@ -2628,7 +2635,7 @@ namespace wio::vm
             // Scalar/string/text results are immutable after the task's acquire
             // state transition. Querying them must not wait behind unrelated
             // worker execution. Complex codec traversal remains serialized.
-            std::unique_lock<std::recursive_mutex> lock{program->executionMutex, std::defer_lock};
+            std::unique_lock<detail::ExecutionMutex> lock{program->executionMutex, std::defer_lock};
             std::uint8_t payloadCodec = 0;
             if (!detail::nativeValueMarshalling(*program->module, payload, payloadCodec) || payloadCodec > 3)
                 lock.lock();
@@ -3588,14 +3595,9 @@ namespace wio::vm
         if (task.taskState() == AsyncTaskState::Running)
             return ExecutionResult::suspended();
         if (task.taskFunction() == bytecode::InvalidIndex)
-        {
-            task.waitTask();
-            if (task.taskState() == AsyncTaskState::Ready)
-                return ExecutionResult::success(task.taskResult());
-            if (task.taskState() == AsyncTaskState::Cancelled)
-                return ExecutionResult::failure({"WVM1165", "Async task was cancelled"});
-            return ExecutionResult::failure(task.taskError());
-        }
+            // The synchronous wait loop pumps main-affine completions. A
+            // producer task must not bypass that loop with an unpumped wait.
+            return ExecutionResult::suspended();
         if (!task.beginTask())
             return ExecutionResult::failure({"WVM1166", "Async task is already running or has an invalid state"});
 
@@ -4554,6 +4556,35 @@ namespace wio::vm
                                    : Value::unsignedInteger(lowBits(enumCase->rawValue, integerWidth(underlying)));
                 if (!write(instruction.result, std::move(result)))
                     return fail("WVM1009", "Enum constant result register is invalid");
+                ++frame.instruction;
+                continue;
+            }
+            if (instruction.opcode == bytecode::Opcode::IntrinsicCall &&
+                instruction.intrinsicFamily == IntrinsicAsyncTask &&
+                module.string(instruction.selector) == "Block")
+            {
+                const Value* receiver =
+                    instruction.operands.size() == 1 ? storedValue(read(instruction.operands[0])) : nullptr;
+                if (!receiver || receiver->kind() != Value::Kind::AsyncTask)
+                    return fail("WVM1164", "Task intrinsic requires an available async task receiver");
+                const Value task = *receiver;
+                const auto outsideExecution = [&](auto action)
+                {
+                    // A synchronous wait must not prevent a worker/native
+                    // completion from reentering the serialized VM executor.
+                    detail::ExecutionMutex::Suspension release{program_->executionMutex};
+                    return action();
+                };
+                auto completed = outsideExecution([&] { return wait(task); });
+                if (frames.empty())
+                    return failWithStack({"WVM1165", "Blocking task owner was cancelled while waiting"});
+                if (!completed.succeeded())
+                    return failWithStack(completed.error());
+                // Components/containers are result snapshots; object handles
+                // retain identity. Never alias the task's stored payload.
+                Value result = completed.value().cloneOwned();
+                if (instruction.result != bytecode::InvalidIndex && !write(instruction.result, std::move(result)))
+                    return fail("WVM1009", "Task intrinsic result register is invalid");
                 ++frame.instruction;
                 continue;
             }
@@ -7157,6 +7188,7 @@ namespace wio::vm
                                                [&](auto child) { return self(self, child, depth + 1); });
                 };
                 const bool permitsForeignThreadCallback =
+                    program_->nativeAsyncEntered.load(std::memory_order_acquire) ||
                     program_->retainedForeignCallbacks.load(std::memory_order_acquire) != 0 ||
                     std::ranges::any_of(declaration.nativeBinding.parameters, [&](const auto& parameter)
                                         { return taskInput(taskInput, parameter.type, 0); }) ||
@@ -7168,19 +7200,18 @@ namespace wio::vm
                                         [&](const auto& parameter) { return taskInput(taskInput, parameter.type, 0); }))
                     return fail("WVM1223",
                                 "Native thunk does not advertise task-source input support; rebuild its producer");
-                if (permitsForeignThreadCallback)
-                    executionLock.unlock();
-                const WioNativeAbiStatus status =
-                    native.thunk(nativeFrame.arguments.empty() ? nullptr : nativeFrame.arguments.data(),
-                                 nativeFrame.arguments.size(), &nativeFrame.result, &nativeFailure);
+                WioNativeAbiStatus status;
+                {
+                    detail::ExecutionMutex::Suspension release{program_->executionMutex, permitsForeignThreadCallback};
+                    status = native.thunk(nativeFrame.arguments.empty() ? nullptr : nativeFrame.arguments.data(),
+                                          nativeFrame.arguments.size(), &nativeFrame.result, &nativeFailure);
+                }
                 // The advertised thunk owns these claims even on decode/throw
                 // failure. Clearing is not releasing; NativeFrame still owns
                 // every argument that was not transferred.
                 for (auto& argument : nativeFrame.arguments)
                     if (argument.flags & WIO_NATIVE_ABI_VALUE_CONSUMED)
                         argument = {};
-                if (permitsForeignThreadCallback)
-                    executionLock.lock();
                 nativeFrame.releaseCallbackArguments();
                 ExecutionError callbackCleanup;
                 cleanupNativeObjects(false, &callbackCleanup);

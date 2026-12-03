@@ -15,6 +15,11 @@ add_library(wio_vm STATIC
 add_library(wio-vm ALIAS wio_vm)
 
 if(BUILD_TESTING)
+    add_executable(wio_vm_task_block_test "${CMAKE_SOURCE_DIR}/tests/vm_task_block_test.cpp")
+    target_include_directories(wio_vm_task_block_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_link_libraries(wio_vm_task_block_test PRIVATE wio_vm)
+    add_test(NAME wio_vm_task_block COMMAND wio_vm_task_block_test)
+    set_tests_properties(wio_vm_task_block PROPERTIES TIMEOUT 30 LABELS "vm;async;cancellation;cleanup;correctness")
     add_executable(wio_vm_pack_storage_test "${CMAKE_SOURCE_DIR}/tests/vm_pack_storage_test.cpp")
     target_link_libraries(wio_vm_pack_storage_test PRIVATE wio_vm)
     add_test(NAME wio_vm_pack_storage COMMAND wio_vm_pack_storage_test)

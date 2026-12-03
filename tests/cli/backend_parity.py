@@ -35,6 +35,8 @@ parser.add_argument(
         "field_receiver_lifetime",
         "borrowed_capture",
         "callable_cleanup",
+        "recoverable_cancellation",
+        "recoverable_cancellation_repro",
     ),
     required=True,
 )
@@ -62,6 +64,7 @@ with tempfile.TemporaryDirectory(prefix="parity-", dir=options.scratch.resolve()
         "nullable_field_repro": "nullable-field.wio",
         "object_return_chain": "object-return-chain-cleanup.wio",
         "tuple_short_repro": "tuple-short-pack.wio",
+        "recoverable_cancellation_repro": "recoverable-cancellation.wio",
     }.get(options.fixture)
     source = (root / "docs/reference/known-issues" / reproducer if reproducer
               else root / "tests/parity" / (options.fixture + ".wio"))
