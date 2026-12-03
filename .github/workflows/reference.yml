@@ -7,6 +7,10 @@ on:
         description: "Run reviewed recoverable cancellation/task Block execution gates"
         type: boolean
         default: false
+      cancellation_parity_only:
+        description: "Requalify only the thread-safe cancellation cleanup fixture"
+        type: boolean
+        default: false
       borrowed_capture_only:
         description: "Run reviewed local-borrow callable escape gates"
         type: boolean
@@ -60,6 +64,8 @@ jobs:
   cancellation:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.cancellation_only }}
     uses: ./.github/workflows/cancellation.yml
+    with:
+      parity_only: ${{ inputs.cancellation_parity_only }}
   borrowed-capture:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.borrowed_capture_only }}
     uses: ./.github/workflows/borrowed-capture.yml

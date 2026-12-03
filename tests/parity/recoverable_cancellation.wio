@@ -1,8 +1,9 @@
 use std::async as tasks;
 use std::console as console;
 use std::resource as resource;
+use std::concurrency as concurrency;
 
-mut closes = 0;
+let closes = concurrency::AtomicI64();
 mut entered = 0;
 
 fn Check(value: bool)
@@ -12,7 +13,7 @@ fn Check(value: bool)
 
 fn Close(value: i32)
 {
-    closes += value;
+    closes.Add(value fit i64);
 }
 
 async fn Pending() -> i32
@@ -100,7 +101,7 @@ fn Entry() -> i32
     Check(numbers.Block()[0] == 3);
 
     tasks::ShutdownRuntime();
-    Check(closes == 2);
+    Check(closes.Load() == 2i64);
     console::PrintLine("recoverable-cancellation-ok: pre/pending/ready/void/nested/block-copy/cleanup=2");
     return 0;
 }
