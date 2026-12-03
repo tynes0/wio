@@ -2262,8 +2262,12 @@ namespace wio::vm
 
     ExecutionResult Machine::invokeNativeCallable(const Value& callable, std::span<const Value> arguments)
     {
-        const auto callback = callable.nativeCallback();
-        const auto type = callable.nativeCallableType();
+        // Marshalling and the foreign invocation can reenter Wio and replace
+        // the source cell. Keep the ABI userdata/producer lease alive as well
+        // as pinning ordinary Wio closure environments in their call frames.
+        const Value activeCallable = callable;
+        const auto callback = activeCallable.nativeCallback();
+        const auto type = activeCallable.nativeCallableType();
         const auto& module = *program_->module;
         const auto fail = [](std::string message)
         { return ExecutionResult::failure(ExecutionError{"WVM1223", std::move(message)}); };
@@ -2272,7 +2276,7 @@ namespace wio::vm
         const auto& signature = module.types[type].arguments;
         if (signature.empty() || arguments.size() != signature.size() - 1)
             return fail("Native callable argument count does not match its signature");
-        if (!callable.nativeCallableThreadAllowed())
+        if (!activeCallable.nativeCallableThreadAllowed())
             return ExecutionResult::failure(ExecutionError{"WVM1222", "Native callable has caller-thread affinity"});
         std::shared_ptr<const detail::NativePodLayouts> layouts;
         {
