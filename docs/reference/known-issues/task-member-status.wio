@@ -1,0 +1,11 @@
+// Retained separately from KI-027: closing Block does not implement every
+// AsyncTask member intrinsic in the VM.
+async fn Ready() -> i32
+{
+    return 42;
+}
+
+fn Entry() -> i32
+{
+    return Ready().IsReady() ? 0 : 1;
+}

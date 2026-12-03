@@ -84,10 +84,11 @@ fn Entry() -> i32 {
 }
 ```
 
-Bu native'de 0 ile çıkar. VM kısıtı `*` (KI-027): izole örnek şu an desteklenmeyen
-IntrinsicCall nedeniyle WVM1036 ile duruyor. Doğrulanmış VM kullanımı değildir;
-[hata kaydına](../WIO_KNOWN_ISSUES.md) bakın. Mevcut Try yardımcısı bilerek Option
-sonuç döndürür. Bu, bugünkü
+Bu native ve VM backend'lerinde 0 ile çıkar. Mevcut Try yardımcısı bilerek Option
+sonuç döndürür. `.Block()` açık senkron beklemedir ve saklanan sonucu tüketmez;
+değer içerikleri kopyalanır, object handle'ları kimliğini korur. Ayrı task üye
+durum/kontrol yüzeyinin VM eksikleri sürüyor `*` (KI-034);
+[hata kaydına](../WIO_KNOWN_ISSUES.md) bakın. Bu, bugünkü
 API'nin belgesidir; nihai Result-first isim/imzası değildir. Token'ı işlemden
 önce iptal etmek `Slow()` argümanının hiç değerlendirilmediği anlamına gelmez:
 argümanlar yardımcıya ulaşmadan değerlendirilir. Geri alınamaz yan etkiyi iptal

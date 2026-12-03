@@ -1,0 +1,18 @@
+// KI-027: retained original recoverable cancellation recipe.
+use std::async as tasks;
+
+async fn Slow() -> i32
+{
+    await tasks::Sleep(1000u64);
+    return 42;
+}
+
+fn Entry() -> i32
+{
+    let source = tasks::CancellationSource();
+    source.Cancel();
+    let outcome = tasks::TryWithCancellation<i32>(Slow(), source.Token()).Block();
+    let cancelled = outcome.IsNone() and source.IsCancelled();
+    tasks::ShutdownRuntime();
+    return cancelled ? 0 : 1;
+}

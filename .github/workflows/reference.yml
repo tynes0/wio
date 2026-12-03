@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      cancellation_only:
+        description: "Run reviewed recoverable cancellation/task Block execution gates"
+        type: boolean
+        default: false
       borrowed_capture_only:
         description: "Run reviewed local-borrow callable escape gates"
         type: boolean
@@ -53,6 +57,9 @@ permissions:
   contents: read
 
 jobs:
+  cancellation:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.cancellation_only }}
+    uses: ./.github/workflows/cancellation.yml
   borrowed-capture:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.borrowed_capture_only }}
     uses: ./.github/workflows/borrowed-capture.yml

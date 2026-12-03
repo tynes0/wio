@@ -1,6 +1,6 @@
 {
   "name": "async",
-  "baseline": "0.20.19",
+  "baseline": "0.20.20",
   "sourcePath": "std/async.wio",
   "sourceSha256": "14a3ff69d9ed5ade95c50da4c9a84e7f82aa5167695b50c008ee05c1ccf831f5",
   "overview": {

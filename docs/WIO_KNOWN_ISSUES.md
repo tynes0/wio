@@ -32,7 +32,7 @@ wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 ## Current delivery disposition (owner-confirmed 2026-11-30)
 
 Open actual KI implementation defects are assigned to **0.20.x**, explicitly
-including KI-021 through KI-033. Reproduce/audit older open entries before
+including KI-021 through KI-034. Reproduce/audit older open entries before
 implementation; historical snapshot labels are not a fresh failure or pass.
 Already-fixed entries remain history. Current-behavior defects must not be
 deferred merely because their fix touches frontend, std or native/module code.
@@ -204,15 +204,40 @@ the real bytecode codec; `wio_vm_parity_numeric_fit` compiles and executes the
 same Wio boundary/signedness program on both backends. The future separate
 cast operator and full non-finite contract remain outside this fix.
 
-### KI-027 — recoverable cancellation recipe fails in VM (open)
+### KI-027 — recoverable cancellation recipe fails in VM (fixed in 0.20.20)
 
 The second complete program in `docs/en/async-patterns.md` uses a pre-cancelled
 CancellationSource, TryWithCancellation and Block. Native exits 0; an isolated
 VM-only run fails with **WVM1036: unsupported IntrinsicCall** on Windows 0.20.8.
-This records the whole recipe, not proof that the source of the failure is
-cancellation rather than a helper/result/status intrinsic. Root cause is unknown.
-The example carries a VM development marker. Closure needs the isolated recipe,
-pending/ready/cancel races and cleanup qualification without weakening cancellation.
+The retained original source is `reference/known-issues/recoverable-cancellation.wio`.
+Reproduction on 0.20.19 identifies the missing **AsyncTask Block** intrinsic.
+Adding Block also exposes a shutdown deadlock: a native completion worker can
+need the VM execution gate while ShutdownRuntime joins it under that same gate.
+Recursive eager coroutine/callback entry means unlocking one recursive level
+does not reliably permit completion.
+
+Block now waits with the full current-thread execution claim suspended and
+restores it on both success and exception. Native task/callback-capable boundaries
+use the same scoped mechanism; after entering a native task runtime, subsequent
+native calls can also drain/join its outstanding completion work. Producer-task
+waits go through the main-executor pump rather than a bare blocking wait. Block
+copies value payloads without consuming the task and preserves fault/cancellation
+diagnostics. The original recipe and additional pre-cancel/pending/ready/void,
+nested Block, component/array snapshot and exactly-once cleanup cases have
+native/VM gates. This is not a Result-first API migration or a claim that every
+task member intrinsic is implemented; see KI-034.
+
+### KI-034 — VM task member status/control surface remains incomplete (open)
+
+`reference/known-issues/task-member-status.wio` uses `Ready().IsReady()` after
+an immediately completing async function. Bytecode compilation succeeds, but
+the VM raises **WVM1036: unsupported IntrinsicCall**. This is independent of
+the KI-027 Block recipe and remains assigned to 0.20.x. The VM's AsyncTask
+intrinsic family previously had no handler; 0.20.20 adds Block, not the whole
+status/control surface. Free functions in `std::async` already have distinct
+native task-source paths. Audit all member selectors against their native
+contracts (including fault/cancellation status, deadlines and payload types)
+before claiming complete parity; accepting a source file is not runtime support.
 
 ### KI-028 — narrowed nullable direct field access fails WIR (fixed in 0.20.16)
 

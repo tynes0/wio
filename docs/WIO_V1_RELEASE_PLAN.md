@@ -907,6 +907,18 @@ lifetime contract and v1 qualification; they are not made safe by accepting a
 source file. Scoped native/VM consumers and rejection gates qualify this patch,
 not a full-suite or heavy optimization pass.
 
+The 0.20.20 patch closes KI-027's retained cancellation recipe by implementing
+VM Task.Block and correcting recursive execution-gate release at synchronous
+task/native callback boundaries. Shutdown can join producer completions without
+holding their reentry gate; producer waits retain main-executor pumping. Scoped
+gates cover cancellation outcomes, repeated/copied Block values, nested eager
+execution and cleanup, plus affected callable/callback/coroutine consumers.
+No std API/signature, Result-first migration, native ABI or bytecode encoding
+changes are included. The independently reproduced remaining task-member
+status/control surface is KI-034 and remains in 0.20.x, not silently deferred
+to the 0.21.x language/std contract migration. No heavy performance or full-suite
+qualification is claimed.
+
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
 the consumer graph expands shared frontend/IR/runtime changes to downstream

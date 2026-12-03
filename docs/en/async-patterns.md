@@ -85,10 +85,11 @@ fn Entry() -> i32 {
 }
 ```
 
-This exits 0 natively. VM restriction `*` (KI-027): the isolated example currently
-fails with WVM1036, an unsupported IntrinsicCall. It is not qualified VM usage;
-see the [issue register](../WIO_KNOWN_ISSUES.md). The current Try helper
-deliberately returns an Option outcome.
+This exits 0 on the native and VM backends. The current Try helper deliberately
+returns an Option outcome. `.Block()` is an explicit synchronous wait and does
+not consume the stored result; value payloads are copied, object handles keep
+their identity. The separate task member status/control surface still has VM
+gaps `*` (KI-034); see the [issue register](../WIO_KNOWN_ISSUES.md).
 This is documentation of today's API, not the final Result-first name/signature.
 Cancelling a token before the operation does not mean the argument `Slow()`
 was never evaluated: arguments are evaluated before the helper receives them.
