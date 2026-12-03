@@ -281,6 +281,10 @@ namespace wio::vm
             std::size_t instruction = 0;
             std::vector<Register> registers;
             std::vector<std::unique_ptr<PlaceStorage>> localPlaces;
+            // A borrowed callable load must not own an accidental caller SSA
+            // claim. The invocation itself still pins its active environment,
+            // including retained-self captures, until completion/unwind.
+            Value callableOwner;
             FrameContinuation continuation;
             Value resumedValue;
             std::uint32_t resumedState = bytecode::InvalidIndex;
@@ -1641,6 +1645,7 @@ namespace wio::vm
                 cleanupValue(registerValue->value, error);
                 registerValue->initialized = false;
             }
+            cleanupValue(frame->callableOwner, error);
         }
         state.frames.clear();
         return error;
@@ -3923,6 +3928,8 @@ namespace wio::vm
             frame.block = &function.blocks.front();
             frame.registers.resize(count);
             frame.continuation = std::move(continuation);
+            if (callable && callable->captureCount() != 0)
+                frame.callableOwner = *callable;
             for (std::size_t index = 0; index < values.size(); ++index)
             {
                 const std::uint32_t id = function.parameters[index].value;
@@ -3996,7 +4003,16 @@ namespace wio::vm
                 }
             }
             FrameContinuation continuation = std::move(frames.back().continuation);
+            Value completedCallable = std::move(frames.back().callableOwner);
             frames.pop_back();
+            ExecutionError callableCleanup;
+            cleanupValue(completedCallable, callableCleanup);
+            if (!callableCleanup.cleanupFailures.empty())
+            {
+                callableCleanup.code = "WVM1211";
+                callableCleanup.message = "Callable invocation cleanup failed while running a destructor";
+                return failWithStack(std::move(callableCleanup));
+            }
             if (frames.empty())
                 return ExecutionResult::success(std::move(returned));
 
