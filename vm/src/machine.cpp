@@ -5909,17 +5909,20 @@ namespace wio::vm
                 const Value* placeValue = instruction.operands.size() == 2 ? read(instruction.operands[0]) : nullptr;
                 const Value* source = instruction.operands.size() == 2 ? read(instruction.operands[1]) : nullptr;
                 PlaceStorage* const place = placeValue ? placeValue->asPlace() : nullptr;
-                if (!place || !source)
+                if (!place)
                     return fail("WVM1040", "Place write requires an available place and source value");
                 if (instruction.opcode == bytecode::Opcode::PlaceInit && place->initialized)
                     return fail("WVM1041", "Place can only be initialized once");
                 if (instruction.opcode != bytecode::Opcode::PlaceInit && (!place->initialized || !place->mutableValue))
                     return fail("WVM1042", "Store requires an initialized mutable place");
+                if (!source)
+                    return fail("WVM1040", "Place write requires an available place and source value");
                 Register* sourceRegister = readRegister(instruction.operands[1]);
                 const bool transferable =
                     source->kind() == Value::Kind::Object || source->kind() == Value::Kind::Component ||
                     source->kind() == Value::Kind::ForeignObject || source->kind() == Value::Kind::Any ||
-                    source->kind() == Value::Kind::Array || source->kind() == Value::Kind::Dictionary;
+                    source->kind() == Value::Kind::Array || source->kind() == Value::Kind::Dictionary ||
+                    source->kind() == Value::Kind::Callable;
                 const bool objectBorrow = source->kind() == Value::Kind::ObjectBorrow;
                 Value retainedBorrow;
                 if (objectBorrow)
@@ -5934,6 +5937,7 @@ namespace wio::vm
                      source->kind() == Value::Kind::ForeignObject ||
                      place->storedValue().kind() == Value::Kind::ForeignObject || source->kind() == Value::Kind::Any ||
                      place->storedValue().kind() == Value::Kind::Any ||
+                     source->kind() == Value::Kind::Callable || place->storedValue().kind() == Value::Kind::Callable ||
                      place->storedValue().kind() == Value::Kind::Array ||
                      place->storedValue().kind() == Value::Kind::Dictionary))
                 {
@@ -6005,6 +6009,7 @@ namespace wio::vm
                     (loaded.kind() == Value::Kind::Component || loaded.kind() == Value::Kind::ForeignObject ||
                      module.types[instruction.resultType].kind == TypeAny ||
                      module.types[instruction.resultType].kind == TypeArray ||
+                     module.types[instruction.resultType].kind == TypeFunction ||
                      module.types[instruction.resultType].kind == TypePackStorage ||
                      module.types[instruction.resultType].kind == TypeDictionary))
                 {

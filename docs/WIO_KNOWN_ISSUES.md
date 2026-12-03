@@ -458,8 +458,12 @@ mutation hidden behind methods, native retention and every possible loop/alias
 flow are not proven by it. A successful check is not a lifetime certificate for
 those patterns. Existing ownership/native callback restrictions still apply;
 the complete lifetime matrix remains a v1 acceptance item. No local lifetime is
-extended and no ref capture is silently promoted to ownership. Runtime/VM/SDK
-representations and ABI versions are unchanged by this patch.
+extended and no ref capture is silently promoted to ownership. Qualification
+also exposed VM callable SSA claims surviving lexical scope cleanup. Owned
+callable place writes now transfer their SSA claim, borrowed callable loads do
+not add an owning claim, and replacement releases captured resources through
+the normal destructor path. Self-assignment retains its source before release.
+Native/runtime/SDK representations and ABI versions are unchanged.
 
 Historical discovery (the following describes the pre-fix compiler):
 

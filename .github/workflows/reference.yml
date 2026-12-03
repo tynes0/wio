@@ -7,6 +7,10 @@ on:
         description: "Run reviewed local-borrow callable escape gates"
         type: boolean
         default: false
+      borrowed_capture_execution_only:
+        description: "Requalify only the VM callable ownership follow-up"
+        type: boolean
+        default: false
       nullable_flow_only:
         description: "Run reviewed 0.20.16 nullable semantic and field-place gates"
         type: boolean
@@ -52,6 +56,8 @@ jobs:
   borrowed-capture:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.borrowed_capture_only }}
     uses: ./.github/workflows/borrowed-capture.yml
+    with:
+      execution_only: ${{ inputs.borrowed_capture_execution_only }}
   nullable-flow:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.nullable_flow_only }}
     uses: ./.github/workflows/nullable-flow.yml

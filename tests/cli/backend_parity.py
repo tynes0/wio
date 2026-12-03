@@ -34,6 +34,7 @@ parser.add_argument(
         "object_return_chain",
         "field_receiver_lifetime",
         "borrowed_capture",
+        "callable_cleanup",
     ),
     required=True,
 )
