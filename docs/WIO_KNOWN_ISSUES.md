@@ -222,7 +222,9 @@ use the same scoped mechanism; after entering a native task runtime, subsequent
 native calls can also drain/join its outstanding completion work. Producer-task
 waits go through the main-executor pump rather than a bare blocking wait. Block
 copies value payloads without consuming the task and preserves fault/cancellation
-diagnostics. The original recipe and additional pre-cancel/pending/ready/void,
+diagnostics. Recursion accounting lives in the mutex itself, under its existing
+lock, with no TLS container or heap allocation; static VM owners can still shut
+down after main-thread TLS teardown. The original recipe and additional pre-cancel/pending/ready/void,
 nested Block, component/array snapshot and exactly-once cleanup cases have
 native/VM gates. This is not a Result-first API migration or a claim that every
 task member intrinsic is implemented; see KI-034.
