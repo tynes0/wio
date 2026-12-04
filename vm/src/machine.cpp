@@ -4420,7 +4420,7 @@ namespace wio::vm
                     const Value* operand = read(operandId);
                     if (!operand)
                         return fail("WVM1052", "Array creation reads an unavailable element");
-                    values.push_back(*operand);
+                    values.push_back(operand->cloneOwned());
                 }
                 if (!write(instruction.result, Value::array(std::move(values))))
                     return fail("WVM1009", "Array result register is invalid");
@@ -4436,8 +4436,24 @@ namespace wio::vm
                 ++frame.instruction;
                 continue;
             }
-            if (instruction.opcode == bytecode::Opcode::ArrayGet ||
-                instruction.opcode == bytecode::Opcode::ArrayElement)
+            if (instruction.opcode == bytecode::Opcode::ArrayElement)
+            {
+                // Pattern projections encode one array operand and an immediate
+                // index. Ordinary indexing instead reads a second SSA operand.
+                const Value* array = instruction.operands.size() == 1 ? read(instruction.operands.front()) : nullptr;
+                const Value* element = array && array->kind() == Value::Kind::Array
+                                           ? array->element(instruction.projectionIndex)
+                                           : nullptr;
+                if (!element)
+                    return fail("WVM1054", "Array index is invalid or outside the array bounds");
+                // Value bindings are snapshots; nested object handles retain
+                // identity, exactly as in variant payload destructuring.
+                if (!write(instruction.result, element->cloneOwned()))
+                    return fail("WVM1009", "Array element projection result register is invalid");
+                ++frame.instruction;
+                continue;
+            }
+            if (instruction.opcode == bytecode::Opcode::ArrayGet)
             {
                 const Value* array = instruction.operands.size() == 2 ? read(instruction.operands[0]) : nullptr;
                 const Value* rawIndex = instruction.operands.size() == 2 ? read(instruction.operands[1]) : nullptr;

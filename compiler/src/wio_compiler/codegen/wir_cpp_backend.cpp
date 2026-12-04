@@ -3018,6 +3018,18 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                                      operand(instruction.operands[0]) + "[" + operand(instruction.operands[1]) + "]");
                     break;
                 case lowered::Opcode::ArrayCreate:
+                {
+                    // Build each element exactly once. An initializer_list has
+                    // const elements and introduces an extra observable copy /
+                    // destruction for components with a Wio lifecycle hook.
+                    std::string expression = "([&]() { " + cppType(instruction.resultType) + " _array; ";
+                    expression += "_array.reserve(" + std::to_string(instruction.operands.size()) + "); ";
+                    for (const ValueId value : instruction.operands)
+                        expression += "_array.emplace_back(" + operand(value) + "); ";
+                    expression += "return _array; }())";
+                    assignResult(instruction, expression);
+                    break;
+                }
                 case lowered::Opcode::DefaultValue:
                     assignResult(instruction, cppType(instruction.resultType) + "{" + callArguments(instruction) + "}");
                     break;

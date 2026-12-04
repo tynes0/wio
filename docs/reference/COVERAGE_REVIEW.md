@@ -21,6 +21,12 @@ blocked after the follow-up material has been added.
 
 ## Three separate kinds of coverage
 
+Incremental correction in 0.20.21: KI-029's retained array-pattern recipe now
+has separate immediate-index VM projection, canonical generic binding types and
+arm/guard/temporary cleanup. Scoped parity includes component value snapshots,
+object identity and early returns. Historical 0.20.8 counts below are unchanged;
+this does not qualify all patterns, container operations or the full suite.
+
 Incremental correction in 0.20.20: the retained KI-027 cancellation recipe now
 has a VM Block execution path and scoped native/VM regression gates, including
 pending/ready cancellation and cleanup. Historical counts below retain their

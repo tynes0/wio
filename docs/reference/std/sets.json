@@ -1,6 +1,6 @@
 {
   "name": "sets",
-  "baseline": "0.20.20",
+  "baseline": "0.20.21",
   "sourcePath": "std/sets.wio",
   "sourceSha256": "443dfebe0f08ee7e9bcf73b322a5174908542d2e6d828cd291463987c48e598d",
   "overview": {

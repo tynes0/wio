@@ -260,15 +260,25 @@ checks are not relaxed. KI-031's independent Some object-return cleanup source
 remains a separate acceptance case; fixing receiver evaluation is not by itself
 a claim that every chained return cleanup path is qualified.
 
-### KI-029 — array pattern recipe raises VM bounds failure (open)
+### KI-029 — array pattern recipe raises VM bounds failure (fixed in 0.20.21)
 
 The second complete program in `docs/en/patterns.md` matches `[left, right]`
 with a guard, `[only]`, and a fallback, then tests two-element, single-element,
 empty and guard-failing inputs. Native exits 0; isolated Windows 0.20.8 VM
 execution raises **WVM1054: Array index is invalid or outside the array bounds**.
-The exact failing input/lowering cause is not yet isolated. This is not evidence
-that every array match fails. The recipe is marked VM-unqualified. Closure needs
-all those lengths and guard paths to match native without eager out-of-bounds reads.
+The VM interpreted the one-operand, immediate-index `ArrayElement` instruction
+as a two-operand dynamic `ArrayGet`. The patch separates these execution paths
+without changing bytecode encoding or removing bounds checks. The exact recipe
+is retained in `docs/reference/known-issues/array-pattern.wio`.
+
+Expanded qualification also corrected array binding types to follow the canonical
+WIR subject (including generic T), made binding copies arm-local places, and
+added guard-failure, arm-exit and early-return cleanup for owned match subjects.
+Array construction now copies component values consistently in both backends;
+the C++ backend avoids initializer-list-only extra component copies/destructors.
+Selected source parity and bytecode gates cover empty/short/exact/long inputs,
+guards, fallback, generic strings/text/components/nested arrays, shared object
+identity and cleanup. These are scoped gates, not full-suite qualification.
 
 ### KI-030 — combined behavioral pipeline is skipped in VM (open)
 

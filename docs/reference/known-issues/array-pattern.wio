@@ -1,0 +1,16 @@
+// KI-029: retained original guarded exact-length array pattern recipe.
+fn Sum(values: i32[]) -> i32
+{
+    return match (values)
+    {
+        [left, right] if left > 0: left + right;
+        [only]: only;
+        assumed: 0;
+    };
+}
+
+fn Entry() -> i32
+{
+    return Sum([20, 22]) == 42 and Sum([7]) == 7
+        and Sum([]) == 0 and Sum([0, 2]) == 0 ? 0 : 1;
+}

@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      array_pattern_only:
+        description: "Run array pattern projection, generic binding and cleanup gates"
+        type: boolean
+        default: false
       cancellation_only:
         description: "Run reviewed recoverable cancellation/task Block execution gates"
         type: boolean
@@ -61,6 +65,9 @@ permissions:
   contents: read
 
 jobs:
+  array-pattern:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.array_pattern_only }}
+    uses: ./.github/workflows/array-pattern.yml
   cancellation:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.cancellation_only }}
     uses: ./.github/workflows/cancellation.yml

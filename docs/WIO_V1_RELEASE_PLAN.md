@@ -936,6 +936,12 @@ status/control surface is KI-034 and remains in 0.20.x, not silently deferred
 to the 0.21.x language/std contract migration. No heavy performance or full-suite
 qualification is claimed.
 
+The 0.20.21 patch closes KI-029 with immediate-index array projection, canonical
+generic binding types and explicit guard/arm/subject cleanup. Array construction
+also removes backend-specific extra lifecycle copies. Selected pattern,
+container, lifecycle and native/VM parity gates qualify this patch; this is not
+a heavy optimization pass or full-suite claim. KI-030 remains the next patch.
+
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
 the consumer graph expands shared frontend/IR/runtime changes to downstream

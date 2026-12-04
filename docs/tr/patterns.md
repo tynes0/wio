@@ -45,9 +45,10 @@ fn Entry() -> i32 {
 }
 ```
 
-Bu native'de 0 ile çıkar. VM kısıtı `*` (KI-029): izole örnek şu an WVM1054
-(dizi sınırı) ile duruyor; hatayı üreten kesin uzunluk/guard yolu henüz
-belirlenmedi. [Hata kaydına](../WIO_KNOWN_ISSUES.md) bakın. Pattern'ler tam
+Bu örnek 0.20.21'deki KI-029 düzeltmesinden sonra iki backend'de de 0 ile çıkar.
+Konu bir kez değerlendirilir, binding okunmadan uzunluk kontrol edilir ve
+başarısız guard kolun binding kopyalarını sonraki kol denenmeden temizler.
+[Hata kaydına](../WIO_KNOWN_ISSUES.md) bakın. Pattern'ler tam
 uzunlukla eşleşir: `[only]`, "ilk elemanı al,
 kalanını yok say" demek değildir. Binding'ler değiştirilemez, kola yereldir;
 guard ve kol gövdesinde kullanılabilir. Component binding'i değeri kopyalar;

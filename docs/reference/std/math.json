@@ -1,6 +1,6 @@
 {
   "name": "math",
-  "baseline": "0.20.20",
+  "baseline": "0.20.21",
   "sourcePath": "std/math.wio",
   "sourceSha256": "d4f056b2130ff71b4402666fdd00789ac7daaa11424510bef2f5db0f1b056372",
   "overview": {
