@@ -1205,9 +1205,9 @@
       "section": "Async: coroutine<T> and coroutine<void>",
       "group": "",
       "signature": "IsFaulted() -> bool",
-      "description": "Whether the task completed with a failure.",
+      "description": "Whether the task completed with a non-cancellation failure.",
       "requirement": "",
-      "descriptionTr": "Task'ın hatayla tamamlanıp tamamlanmadığı."
+      "descriptionTr": "Task'ın iptal dışı bir hatayla tamamlanıp tamamlanmadığı."
     },
     {
       "section": "Async: coroutine<T> and coroutine<void>",

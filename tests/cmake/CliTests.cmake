@@ -9,7 +9,8 @@ if(Python3_Interpreter_FOUND)
         component_values application_delta movement hash numeric_fit owned_resources owned_globals
         array_get tuple_make tuple_cleanup tuple_short_pack tuple_short_repro nullable_flow nullable_fields
         nullable_compound_repro nullable_field_repro object_return_chain field_receiver_lifetime borrowed_capture
-        callable_cleanup recoverable_cancellation recoverable_cancellation_repro
+        callable_cleanup bound_methods bound_method_repro task_members task_member_repro
+        recoverable_cancellation recoverable_cancellation_repro
         array_patterns array_pattern_repro array_pattern_cleanup
         attribute_pipeline_repro attribute_around_pipeline attribute_around_result attribute_around_skip
         attribute_behavioral_pipeline attribute_behavioral_ordering attribute_behavioral_async_result

@@ -106,6 +106,29 @@ fn Entry(args: string[]) -> i32 {
 }
 ```
 
+## Bound object methods
+
+An instance method can be stored as a callable without supplying its receiver
+again. The callable retains the object, preserves its identity and dispatch
+slot, and can outlive the original local handle. Its declared callable type
+selects an overload; generic-owner methods keep their concrete argument/result
+types. Copies of the callable keep the same receiver alive until the last
+owning callable is released.
+
+```wio
+object Counter {
+    public value: i32;
+    public fn Read() -> i32 { return self.value; }
+}
+
+fn Entry() -> i32 {
+    let counter = Counter();
+    counter.value = 42;
+    let read: fn() -> i32 = counter.Read;
+    return read() == 42 ? 0 : 1;
+}
+```
+
 ## Defaults and guards
 
 Defaults are trailing in the fixed parameter list. Wio bodies, constructors and

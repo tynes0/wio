@@ -64,6 +64,16 @@ persistent language service, IDE clients and full diagnostics system.
 
 ### Immediate native and VM parity followup
 
+The owner-approved consolidated remaining patch sequence is now
+**0.20.23 callable/task parity**, **0.20.24 native module lifecycle/ABI**,
+**0.20.25 shared frontend**, **0.20.26 IR/pipeline boundaries**,
+**0.20.27 build/cache/artifact safety**, **0.20.28 CLI contracts** and
+**0.20.29 integrated acceptance/closure**. The detailed stable KI/20X mapping
+is in [the consolidated delivery table](docs/WIO_V1_RELEASE_PLAN.md#consolidated-remaining-020x-deliveries-accepted-2026-12-04).
+This supersedes the old future one-issue-per-release numbering, not published
+versions or the later heavy optimization families. Evidence-only closure does
+not require an artificial additional product release.
+
 - [ ] Maintain native/VM observable behavior parity for the full supported Wio
   contract. Identical controlled inputs must produce identical results; no
   performance-based exceptions or backend-specific numeric tolerances. Control

@@ -790,7 +790,10 @@ namespace wio::runtime
             bool Faulted() const
             {
                 std::lock_guard lock(mutex);
-                return completed && failure != nullptr;
+                // Cancellation is its own terminal outcome. A coroutine may
+                // carry AsyncCancelled internally to unwind its suspension,
+                // but that must not also expose an ordinary fault to callers.
+                return completed && !cancelled.load(std::memory_order_acquire) && failure != nullptr;
             }
 
             std::string FailureMessage() const

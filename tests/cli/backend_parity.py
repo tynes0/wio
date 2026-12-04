@@ -35,6 +35,10 @@ parser.add_argument(
         "field_receiver_lifetime",
         "borrowed_capture",
         "callable_cleanup",
+        "bound_methods",
+        "bound_method_repro",
+        "task_members",
+        "task_member_repro",
         "recoverable_cancellation",
         "recoverable_cancellation_repro",
         "array_patterns",
@@ -98,6 +102,8 @@ with tempfile.TemporaryDirectory(prefix="parity-", dir=options.scratch.resolve()
         "recoverable_cancellation_repro": "recoverable-cancellation.wio",
         "array_pattern_repro": "array-pattern.wio",
         "attribute_pipeline_repro": "attribute-pipeline.wio",
+        "bound_method_repro": "bound-method-value.wio",
+        "task_member_repro": "task-member-status.wio",
     }.get(options.fixture)
     source = (root / "docs/reference/known-issues" / reproducer if reproducer
               else root / "tests" / (options.fixture + "_run.wio") if options.fixture.startswith("attribute_")

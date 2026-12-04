@@ -32,6 +32,30 @@ An explicit blocking operation such as Block/BlockOn is a synchronous boundary
 and can block the caller. Async Entry bridges that boundary at process entry.
 Do not block the main executor while waiting for work that needs it to progress.
 
+## Task member operations
+
+`Start()` returns another handle to the same task; `Detach()` starts it without
+returning a handle. Neither restarts completed work. `IsReady()` means terminal
+completion, including failure or cancellation. `IsCancelled()` distinguishes
+cancellation; `IsFaulted()` reports a non-cancellation failure.
+
+`WaitFor(milliseconds)` is a synchronous, main-executor-pumping wait. It returns
+whether the task completed, not whether it succeeded, and does not cancel on
+timeout. `Poll()` never blocks: its status is pending/ready/failed/cancelled,
+with an optional value and failure text where applicable. Repeated `Poll()` and
+`Block()` do not consume the stored result: value payloads are snapshots and
+object handles preserve identity.
+
+`Within(milliseconds)` returns a new task. A timeout cancels the source and
+returns `None<T>` (or `false` for void); completion returns `Some<T>` (or `true`
+for void). The current void completion form reports completion, not success;
+use `Poll()`/`Block()` when the failure outcome matters. A value-task failure
+propagates through the derived task. `CancelAfter(milliseconds)` returns a
+timer task that cancels an unfinished source when its delay expires; a zero
+delay is immediate. Late cancellation cannot erase a published result.
+
+These are current APIs, not the future Result-first/duration migration.
+
 ## Structured ownership
 
 `async scope` owns spawned children; normal scope exit joins required children,

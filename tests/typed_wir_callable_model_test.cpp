@@ -48,6 +48,7 @@ int main()
         "  value: i32; "
         "  public fn OnConstruct(value: i32) { self.value = value; } "
         "  public fn Reader() -> fn() -> i32 { return () => self.value; } "
+        "  public fn Read() -> i32 { return self.value; } "
         "} "
         "fn Entry() -> i32 { "
         "  let direct: fn(i32) -> i32 = Increment; "
@@ -63,7 +64,8 @@ int main()
         "  let echoed = counter.Echo<string>(genericString); "
         "  let holder = Holder(updated); "
         "  let reader = holder.Reader(); "
-        "  return reader(); "
+        "  let bound: fn() -> i32 = holder.Read; "
+        "  return reader() + bound(); "
         "}",
         "typed_wir_callable_model_test.wio");
     Parser parser(lexer.lex());

@@ -75,6 +75,7 @@ int main()
         Require(observedFailure, "scope propagates first child failure");
         Require(failing.IsFaulted(), "failing child retains fault state");
         Require(sibling.IsCancelled(), "scope cancels siblings after failure");
+        Require(!sibling.IsFaulted(), "cancellation is not also reported as an ordinary task fault");
         wio::runtime::AsyncScopeDestroy(failureHandle);
 
         void* deadlineHandle = wio::runtime::AsyncScopeCreate();

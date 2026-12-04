@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      callable_task_only:
+        description: "Run combined bound-method and Task member parity/cleanup gates"
+        type: boolean
+        default: false
       attribute_pipeline_only:
         description: "Run behavioral pipeline, proceed capability and async cleanup gates"
         type: boolean
@@ -73,6 +77,9 @@ permissions:
   contents: read
 
 jobs:
+  callable-task:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.callable_task_only }}
+    uses: ./.github/workflows/callable-task.yml
   attribute-pipeline:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.attribute_pipeline_only }}
     uses: ./.github/workflows/attribute-pipeline.yml

@@ -149,7 +149,7 @@ raw VM tests retain bounds/readonly/shape failures and exercise scalar, array an
 nested-pack payloads. This is not full native/SDK tuple marshalling closure or a
 claim that bound instance-method values work; the latter is KI-033.
 
-### KI-033 — bound generic-owner method value is not lowered (open)
+### KI-033 — bound generic-owner method value is not lowered (0.20.23 candidate)
 
 Discovered on 2026-12-03 while qualifying KI-032. The retained
 `docs/reference/known-issues/bound-method-value.wio` assigns `single.First` to
@@ -160,6 +160,14 @@ by 0.20.18. Normal `single.First()` invocation is qualified separately. Capturin
 an instance receiver in a callable value needs its own lowering/ownership fix;
 it remains an actual 0.20.x follow-up, not a passing short-pack test or a removed
 reproducer.
+
+The 0.20.23 candidate lowers object/interface instance method values as typed
+receiver-owning closures with canonical dispatch slots, contextual overload
+signatures and concrete generic-owner identity. The retained original source
+and `tests/parity/bound_methods.wio` cover escaping/copying/replacing the callable,
+shared receiver identity, arguments/results and exactly-once object destruction.
+Release qualification is pending; this is not blanket support for every
+intrinsic/extension/native callback shape.
 
 ### KI-025 — guarded nullable callable body is rejected (fixed in 0.20.16)
 
@@ -229,7 +237,7 @@ nested Block, component/array snapshot and exactly-once cleanup cases have
 native/VM gates. This is not a Result-first API migration or a claim that every
 task member intrinsic is implemented; see KI-034.
 
-### KI-034 — VM task member status/control surface remains incomplete (open)
+### KI-034 — VM task member status/control surface remains incomplete (0.20.23 candidate)
 
 `reference/known-issues/task-member-status.wio` uses `Ready().IsReady()` after
 an immediately completing async function. Bytecode compilation succeeds, but
@@ -240,6 +248,18 @@ status/control surface. Free functions in `std::async` already have distinct
 native task-source paths. Audit all member selectors against their native
 contracts (including fault/cancellation status, deadlines and payload types)
 before claiming complete parity; accepting a source file is not runtime support.
+
+The 0.20.23 candidate implements all currently resolved AsyncTask member
+selectors: Start, Cancel, IsReady, IsCancelled, IsFaulted, WaitFor, Block, Poll,
+Within, CancelAfter and Detach. Deadline tasks use the existing shared timer
+queue, weak completion waiters and one terminal publication rather than a new
+thread per deadline. Blocking waits release the recursive execution gate and
+pump main-affine work. Poll/Within keep concrete Option/status storage and
+value snapshots. Native Faulted excludes cancellation's internal unwind
+exception so the public cancellation/fault observations agree with the VM.
+Native/VM source parity, raw bytecode malformed/terminal/race cases and affected
+ownership/coroutine consumers still require release qualification. This does
+not migrate the std API to Result or change bytecode/native ABI encoding.
 
 ### KI-028 — narrowed nullable direct field access fails WIR (fixed in 0.20.16)
 

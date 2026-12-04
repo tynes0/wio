@@ -1,0 +1,111 @@
+use std::console as console;
+use std::tuple as tuples;
+
+mut drops = 0;
+mut calls = 0;
+
+interface Readable<T>
+{
+    fn Read() -> T;
+}
+
+[From(Readable<T>)]
+object Box<T>
+{
+    public value: T;
+
+    OnConstruct(value: T)
+    {
+        self.value = value;
+    }
+
+    public fn Read() -> T
+    {
+        return self.value;
+    }
+
+    public fn Set(value: T)
+    {
+        self.value = value;
+    }
+
+    public fn Echo(value: string) -> string
+    {
+        return value;
+    }
+
+    public fn Echo(value: i32) -> i32
+    {
+        return value + 1;
+    }
+
+    OnDestruct()
+    {
+        drops += 1;
+    }
+}
+
+fn Check(value: bool)
+{
+    if (not value) std::Panic("bound method mismatch");
+}
+
+fn Make() -> Box<i32>
+{
+    calls += 1;
+    return Box<i32>(41);
+}
+
+fn Reader() -> fn() -> i32
+{
+    return Make().Read;
+}
+
+fn Scope()
+{
+    mut read: fn() -> i32 = Reader();
+    Check(calls == 1 and drops == 0 and read() == 41);
+    {
+        let alias = read;
+        read = () => 0;
+        Check(alias() == 41 and read() == 0 and drops == 0);
+    }
+
+    Check(drops == 1);
+    {
+        let box = Box<i32>(7);
+        let set: fn(i32) = box.Set;
+        let get: fn() -> i32 = box.Read;
+        let echo: fn(string) -> string = box.Echo;
+        let increment: fn(i32) -> i32 = box.Echo;
+        let readable = box fit Readable<i32>;
+        let interfaceRead: fn() -> i32 = readable.Read;
+        set(13);
+        Check(get() == 13 and interfaceRead() == 13 and echo("owned argument") == "owned argument");
+        Check(increment(6) == 7);
+        mut optional: (fn() -> i32)? = box.Read;
+        Check(optional != null);
+        if (optional != null)
+        {
+            Check(optional() == 13);
+        }
+
+        optional = null;
+    }
+
+    Check(drops == 2);
+}
+
+fn Entry() -> i32
+{
+    let single = tuples::Make<i32>(7);
+    let first: fn() -> i32 = single.First;
+    Check(first() == 7);
+    let pair = tuples::Make<i32, string>(9, "tuple");
+    let second: fn() -> string = pair.Second;
+    Check(second() == "tuple" and second() == "tuple");
+    Scope();
+    Check(drops == 2);
+    console::PrintLine("bound-methods-ok: generic-owner/arguments/void/result/identity/escape/drop=2");
+    return 0;
+}
