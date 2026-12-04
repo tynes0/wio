@@ -3019,6 +3019,13 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                     break;
                 case lowered::Opcode::ArrayCreate:
                 {
+                    const Type& arrayType = module_.types.get(instruction.resultType);
+                    if (arrayType.staticExtent && arrayType.name != "literal")
+                    {
+                        assignResult(instruction,
+                                     cppType(instruction.resultType) + "{" + callArguments(instruction) + "}");
+                        break;
+                    }
                     // Build each element exactly once. An initializer_list has
                     // const elements and introduces an extra observable copy /
                     // destruction for components with a Wio lifecycle hook.
