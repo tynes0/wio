@@ -69,7 +69,7 @@ jobs:
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
           --output-junit attribute-pipeline.xml
-          -R "^(wio_vm_(behavior_pipeline|parity_(attribute_pipeline_repro|attribute_around_pipeline|attribute_around_result|attribute_around_skip|behavior_lifecycle|behavior_skip_cleanup))|wio_reference_(inventory|links))$"
+          -R "^(wio_vm_(behavior_pipeline|parity_(attribute_pipeline_repro|attribute_around_pipeline|attribute_around_result|attribute_around_skip|behavior_lifecycle|behavior_skip_cleanup|behavior_async_suspend|behavior_async_cancel|behavior_async_failure))|wio_reference_(inventory|links))$"
       - name: Preserve scoped evidence
         if: always()
         uses: actions/upload-artifact@v4
