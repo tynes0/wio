@@ -1,0 +1,142 @@
+use std::attribute as attr;
+use std::console as console;
+
+mut trace = "";
+mut observed = 0;
+
+object Owner
+{
+    public fn OnConstruct()
+    {
+        trace += "owner-create>";
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "owner-drop>";
+    }
+}
+
+[From(attr::AroundProcessor)]
+object Outer
+{
+    public fn OnConstruct()
+    {
+        trace += "c1>";
+    }
+
+    public fn Around(proceed: fn() -> i32) -> i32
+    {
+        trace += "a>";
+        let result = proceed();
+        trace += "z>";
+        return result + 1;
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "d1>";
+    }
+}
+
+[From(attr::AroundProcessor)]
+object Inner
+{
+    public fn OnConstruct()
+    {
+        trace += "c2>";
+    }
+
+    public fn Around(proceed: fn() -> i32) -> i32
+    {
+        trace += "b>";
+        let result = proceed();
+        trace += "y>";
+        return result + 2;
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "d2>";
+    }
+}
+
+[From(attr::PreProcessor)]
+object Before
+{
+    private number: i32 = 7;
+
+    public fn OnConstruct()
+    {
+        trace += "cp>";
+    }
+
+    public fn Before()
+    {
+        trace += $"p${self.number}>";
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "dp>";
+    }
+}
+
+[From(attr::PostProcessor)]
+object After
+{
+    public fn OnConstruct()
+    {
+        trace += "co>";
+    }
+
+    public fn After(result: i32)
+    {
+        observed = result;
+        trace += $"post${result}>";
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "do>";
+    }
+}
+
+[From(attr::FinallyProcessor)]
+object Exit
+{
+    public fn OnConstruct()
+    {
+        trace += "cf>";
+    }
+
+    public fn Finally(succeeded: bool)
+    {
+        trace += succeeded ? "finally-ok>" : "finally-fail>";
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "df>";
+    }
+}
+
+[attribute::Processor(Outer), attribute::Processor(Inner), attribute::Processor(Before),
+ attribute::Processor(After), attribute::Processor(Exit)]
+attribute Pipeline() for fn;
+
+[Pipeline]
+fn Work(owner: Owner) -> i32
+{
+    trace += "body>";
+    return 39;
+}
+
+fn Entry() -> i32
+{
+    let call: fn(Owner) -> i32 = Work;
+    let result = call(Owner());
+    console::PrintLine(trace);
+    let expected = "owner-create>c1>c2>cp>co>cf>a>b>p7>body>owner-drop>post39>finally-ok>y>z>df>do>dp>d2>d1>";
+    return result == 42 and observed == 39 and trace == expected ? 0 : 1;
+}

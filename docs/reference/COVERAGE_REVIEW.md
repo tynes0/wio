@@ -21,6 +21,12 @@ blocked after the follow-up material has been added.
 
 ## Three separate kinds of coverage
 
+Incremental correction in 0.20.22: KI-030's retained behavioral recipe now runs
+its serialized processors in VM invocation. Selected gates cover direct/composed
+ordering, nested/skipped/result Around, typed receivers, processor/argument
+lifecycle, failures in body/Pre/Post, async suspension and cancellation, and VM
+resource limits. Historical counts below are not rewritten as full-suite evidence.
+
 Incremental correction in 0.20.21: KI-029's retained array-pattern recipe now
 has separate immediate-index VM projection, canonical generic binding types and
 arm/guard/temporary cleanup. Scoped parity includes component value snapshots,

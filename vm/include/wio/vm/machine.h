@@ -27,6 +27,8 @@ namespace wio::vm
 {
     namespace detail
     {
+        struct BehaviorServices;
+        struct BehaviorBudget;
         struct NativePodLayouts;
         struct NativeValueResult;
         struct NativeObjectAccess;
@@ -238,7 +240,15 @@ namespace wio::vm
         [[nodiscard]] ExecutionResult execute(std::uint32_t function, std::span<const Value> arguments,
                                               const Value* activeTask,
                                               std::shared_ptr<ExecutionState> resumedState = {},
-                                              const Value* callable = nullptr);
+                                              const Value* callable = nullptr, bool bypassBehavior = false,
+                                              std::vector<Value>* transferredArguments = nullptr,
+                                              std::shared_ptr<detail::BehaviorBudget> behaviorBudget = {});
+        [[nodiscard]] detail::BehaviorServices behaviorServices(std::shared_ptr<detail::BehaviorBudget> budget = {});
+        [[nodiscard]] ExecutionResult constructBehaviorProcessor(std::uint32_t type,
+                                                                 std::shared_ptr<detail::BehaviorBudget> budget);
+        [[nodiscard]] ExecutionResult executeBehaviorFunction(std::uint32_t function, std::vector<Value>& arguments,
+                                                              bool bypass,
+                                                              std::shared_ptr<detail::BehaviorBudget> budget);
         void cleanupValue(Value& value, ExecutionError& primaryError);
         void cleanupTaskArguments(const Value& task, ExecutionError& primaryError);
         [[nodiscard]] ExecutionError unwind(ExecutionState& state, ExecutionError error);

@@ -16,7 +16,7 @@ This is the current development-source inventory, not a promise that every code 
 Regenerate: `pwsh -File tools/Update-DiagnosticReference.ps1`.
 Check freshness: `pwsh -File tools/Update-DiagnosticReference.ps1 -Check`.
 
-Distinct diagnostic IDs: **697**.
+Distinct diagnostic IDs: **699**.
 
 ## Diagnostic families
 
@@ -27,7 +27,7 @@ Distinct diagnostic IDs: **697**.
 | [WIRN](#wirn) | 6 | Native ABI/thunk planning invariants. |
 | [WCPP](#wcpp) | 25 | Lowered WIR C++ backend validation and emission. |
 | [WBC](#wbc) | 94 | Bytecode compilation, format decoding and verification. |
-| [WVM](#wvm) | 222 | VM loading/execution, intrinsics, native transport and lifetime failures. |
+| [WVM](#wvm) | 224 | VM loading/execution, intrinsics, native transport and lifetime failures. |
 
 ## WIR
 
@@ -385,73 +385,73 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1131](../compi
 
 - Typed WIR select requires bool condition and matching result arms.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1794](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1794).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1800](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1800).
 
 ### WIR1409
 
 - Typed WIR call references an unknown function.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2048](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2048).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2054](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2054).
 
 ### WIR1410
 
 - Typed WIR call argument count does not match its callee.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2067](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2067).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2073](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2073).
 
 ### WIR1411
 
 - Typed WIR call argument type does not match its parameter (operand={dynamic context}, signature={dynamic context}, parameter={dynamic context}).
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2089](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2089).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2095](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2095).
 
 ### WIR1412
 
 - Typed WIR call result does not match its callee return type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2106](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2106).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2112](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2112).
 
 ### WIR1413
 
 - Typed WIR return value does not match its function return type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2155](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2155).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2161](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2161).
 
 ### WIR1414
 
 - Typed WIR branch requires exactly one target.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2162](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2162).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2168](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2168).
 
 ### WIR1415
 
 - Typed WIR conditional branch requires a bool condition and two targets.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2190](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2190).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2196](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2196).
 
 ### WIR1416
 
 - Typed WIR instruction references an unknown block.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2211](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2211).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2217](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2217).
 
 ### WIR1417
 
 - Typed WIR branch argument count does not match its target block.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2169](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2169).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2175](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2175).
 
 ### WIR1418
 
 - Typed WIR branch argument type does not match its target block parameter.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2178](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2178).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2184](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2184).
 
 ### WIR1419
 
 - Typed WIR conditional branch targets cannot require block arguments.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2200](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2200).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2206](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2206).
 
 ### WIR1420
 
@@ -511,91 +511,91 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1253](../compi
 
 - Typed WIR local place requires a named reference result and no operands.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1497](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1497).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1503](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1503).
 
 ### WIR1430
 
 Definition: Typed WIR place initialization requires a reference place and a matching value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1541](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1541).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1547](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1547).
 
 ### WIR1431
 
 Definition: Typed WIR store requires a mutable reference place and a matching value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1541](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1541).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1547](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1547).
 
 ### WIR1432
 
 - Typed WIR load requires a reference place and its referred result type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1573](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1573).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1579](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1579).
 
 ### WIR1433
 
 - Typed WIR field place requires a named base, field selector, and non-strengthening reference result.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1606](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1606).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1612](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1612).
 
 ### WIR1434
 
 - Typed WIR array place requires an array reference, integer index, and non-strengthening element reference.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1654](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1654).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1660](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1660).
 
 ### WIR1435
 
 - Typed WIR borrow cannot change the referred type or strengthen mutability.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1707](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1707).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1713](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1713).
 
 ### WIR1436
 
 - Typed WIR place initialization must target an uninitialized local place exactly once.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1558](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1558).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1564](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1564).
 
 ### WIR1437
 
 - Typed WIR field place must match the nominal field layout and field mutability (owner={dynamic context}, selector='{dynamic context}', expected={dynamic context}, actual={dynamic context}, field-mutable={dynamic context}true{dynamic context}false{dynamic context}, place-mutable={dynamic context}true{dynamic context}false{dynamic context}, constructor={dynamic context}true{dynamic context}false{dynamic context}).
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1621](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1621).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1627](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1627).
 
 ### WIR1438
 
 - Typed WIR construction requires a matching constructible component/object result and typed constructor signature.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1729](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1729).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1735](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1735).
 
 ### WIR1439
 
 - Typed WIR drop requires a place containing a cleanup-bearing value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1783](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1783).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1789](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1789).
 
 ### WIR1440
 
 - Typed WIR method dispatch must match its owner slot, receiver, signature, and callee (selector='{dynamic context}', slot={dynamic context}, owner={dynamic context}, receiver={dynamic context}, callee=#{dynamic context}, operands={dynamic context}, signatures={dynamic context}, dispatch-valid={dynamic context}true{dynamic context}false{dynamic context}, callee-found={dynamic context}true{dynamic context}false{dynamic context}, method-found={dynamic context}true{dynamic context}false{dynamic context}, result={dynamic context}, method-result={dynamic context}, callee-result={dynamic context}, callee-generic={dynamic context}true{dynamic context}false{dynamic context}).
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1970](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1970).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1976](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1976).
 
 ### WIR1441
 
 - Typed WIR object cast requires compatible object/interface source and target types.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2011](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2011).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2017](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2017).
 
 ### WIR1442
 
 - Typed WIR type test requires an object/interface value, target type, and bool result.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2023](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2023).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2029](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2029).
 
 ### WIR1443
 
 - Typed WIR identity equality requires two object/interface values and a bool result.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2038](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2038).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2044](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2044).
 
 ### WIR1444
 
@@ -607,25 +607,25 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1072](../compi
 
 - Typed WIR function reference must pin a known callable declaration and callable type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1809](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1809).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1815](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1815).
 
 ### WIR1446
 
 - Typed WIR closure creation must match its closure body capture layout exactly.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1838](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1838).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1844](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1844).
 
 ### WIR1447
 
 - Typed WIR indirect call must match its function value signature.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1869](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1869).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1875](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1875).
 
 ### WIR1448
 
 - Typed WIR extension call must pin its implementation, receiver, signature, and specialization.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1901](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1901).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1907](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1907).
 
 ### WIR1455
 
@@ -664,130 +664,130 @@ Definition: Intrinsic call metadata is incomplete or inconsistent: family, selec
 Detailed message: dynamically supplied by the reporting path.
 Message expression: `std::move(detail)`.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1366](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1366).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1372](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1372).
 
 ### WIR1461
 
 - Typed WIR any box requires one operand and its materialized payload type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1377](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1377).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1383](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1383).
 
 ### WIR1462
 
 - Typed WIR any test/cast requires one any operand and a valid concrete target type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1393](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1393).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1399](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1399).
 
 ### WIR1463
 
 - Typed WIR nullable wrap requires one value matching the nullable payload type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1406](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1406).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1412](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1412).
 
 ### WIR1464
 
 - Typed WIR dictionary place requires a dictionary reference, matching key, and mapped-value reference.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1677](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1677).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1683](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1683).
 
 ### WIR1465
 
 - Typed WIR load ownership must be borrowed for cleanup-bearing values in function '{dynamic context}' (expected={dynamic context}, actual={dynamic context}).
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1582](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1582).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1588](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1588).
 
 ### WIR1466
 
 - Typed WIR copy must create one owned claim for a copyable owned value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1744](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1744).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1750](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1750).
 
 ### WIR1467
 
 - Typed WIR move must transfer a cleanup-bearing place into one owned value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1758](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1758).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1764](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1764).
 
 ### WIR1468
 
 - Typed WIR release requires one cleanup-bearing owned value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1769](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1769).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1775](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1775).
 
 ### WIR1469
 
 - Cleanup-bearing place is initialized while already live.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2259](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2259).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2265](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2265).
 
 ### WIR1470
 
 - Typed WIR native calls and ordinary calls must match the callee ABI binding.
 - Cleanup-bearing place is moved or dropped more than once.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2057](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2057), [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2267](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2267).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2063](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2063), [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2273](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2273).
 
 ### WIR1471
 
 - Replace requires an initialized cleanup-bearing place.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2274](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2274).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2280](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2280).
 
 ### WIR1472
 
 - Function exit leaves cleanup-bearing local places live.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2278](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2278).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2284](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2284).
 
 ### WIR1473
 
 - Typed WIR async metadata is attached to an unsupported instruction.
 - Control-flow merge disagrees on live cleanup-bearing places.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1080](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1080), [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2292](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2292).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1080](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1080), [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2298](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2298).
 
 ### WIR1474
 
 - Typed WIR await requires an async function, one coroutine&lt;T&gt;, and its exact payload result.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2128](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2128).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2134](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2134).
 
 ### WIR1475
 
 - Typed WIR executor switch requires an async function and an explicit destination executor.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2140](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2140).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:2146](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L2146).
 
 ### WIR1477
 
 - Typed WIR iterator creation requires a canonical range/array/dictionary source.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1440](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1440).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1446](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1446).
 
 ### WIR1478
 
 - Typed WIR iterator operation requires one iterator and a canonical result shape.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1458](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1458).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1464](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1464).
 
 ### WIR1479
 
 - Typed WIR Result operation requires canonical Result&lt;T&gt; source and payload/propagation types.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1486](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1486).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1492](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1492).
 
 ### WIR1480
 
 - Typed WIR global-place must match a declared global and its mutability.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1509](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1509).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1515](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1515).
 
 ### WIR1481
 
 - Typed WIR pack expansion metadata must align with symbolic pack operands.
 - Typed WIR nullable unwrap requires one nullable value and its payload result.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1021](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1021), [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1421](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1421).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1021](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1021), [compiler/src/wio_compiler/wir/typed_ir_verifier.cpp:1427](../compiler/src/wio_compiler/wir/typed_ir_verifier.cpp#L1427).
 
 ### WIR1482
 
@@ -931,140 +931,140 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:40](../compiler
 
 - Semantic type is missing while building Typed WIR.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2203](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2203).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2205](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2205).
 
 ### WIR2002
 
 - Unsupported semantic primitive type '{dynamic context}' while mapping {dynamic context}an unknown source{dynamic context}.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2233](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2233).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2235](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2235).
 
 ### WIR2003
 
 - Semantic type '{dynamic context}' has no backend-neutral WIR representation.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2608](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2608).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2610](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2610).
 
 ### WIR2100
 
 - Function declaration is missing its resolved semantic function type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3066](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3066).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3068](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3068).
 
 ### WIR2101
 
 - Function parameter is missing its resolved semantic symbol or type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3140](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3140).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3142](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3142).
 
 ### WIR2102
 
 - Non-void function does not end with a return.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3255](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3255).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3257](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3257).
 
 ### WIR2103
 
 - Async function must have a resolved coroutine&lt;T&gt; return type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3089](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3089).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3091](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3091).
 
 ### WIR2201
 
 - Statement kind '{dynamic context}' has no Typed WIR lowering.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3461](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3461).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3463](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3463).
 
 ### WIR2202
 
 - Local variable declaration is missing its semantic symbol.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3341](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3341).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3343](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3343).
 
 ### WIR2203
 
 - Default initialization for type '{dynamic context}' is not supported by Typed WIR.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5940](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5940).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5946](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5946).
 
 ### WIR2204
 
 - Loop-carried local value is unavailable on a control-flow edge.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6825](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6825).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6930](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6930).
 
 ### WIR2205
 
 Definition: Break statement has no active Typed WIR loop target.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6838](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6838).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6943](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6943).
 
 ### WIR2206
 
 Definition: Continue statement has no active Typed WIR loop target.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6838](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6838).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6943](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6943).
 
 ### WIR2210
 
 - For-in requires a range, array, or dictionary iterator source.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:7027](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L7027).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:7132](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L7132).
 
 ### WIR2211
 
 - For-in binding is missing its semantic symbol.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:7117](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L7117).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:7222](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L7222).
 
 ### WIR2300
 
 - Integer literal has no representable WIR integer type.
 - Integer literal cannot be represented by the initial Typed WIR literal model.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3803](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3803), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3810](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3810).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3805](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3805), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3812](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3812).
 
 ### WIR2301
 
 - Identifier is not a value available in the current Typed WIR function.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4198](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4198).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4200](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4200).
 
 ### WIR2302
 
 - Unary expression could not be lowered to Typed WIR.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4527](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4527).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4529](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4529).
 
 ### WIR2303
 
 - Binary expression could not be lowered to Typed WIR.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4670](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4670).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4672](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4672).
 
 ### WIR2304
 
 - Call target has no indexed WIR function identity.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5154](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5154).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5156](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5156).
 
 ### WIR2305
 
 - Expression kind '{dynamic context}' has no Typed WIR lowering.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5259](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5259).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5261](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5261).
 
 ### WIR2306
 
 - Await requires a resolved coroutine&lt;T&gt; operand.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4439](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4439).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4441](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4441).
 
 ### WIR2308
 
 - Compound assignment operator is not supported by Typed WIR.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4397](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4397).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4399](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4399).
 
 ### WIR2309
 
@@ -1072,208 +1072,209 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4397](../compil
 - Float literal cannot be represented by the Typed WIR literal model.
 - Assignment target did not lower to a reference place.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3824](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3824), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3830](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3830), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4384](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4384).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3826](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3826), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3832](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3832), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4386](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4386).
 
 ### WIR2310
 
 - Char literal must contain exactly one byte-sized character.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3887](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3887).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3889](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3889).
 
 ### WIR2311
 
 - Byte literal is outside the u8 range.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3900](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3900).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3902](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3902).
 
 ### WIR2313
 
 - Typed WIR fit lowering requires numeric or object/interface operands.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4117](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4117).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4119](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4119).
 
 ### WIR2314
 
 - Duration literal cannot be represented by Typed WIR.
 - Expression requires a conversion that is not allowed by Wio numeric promotion.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3936](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3936), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5871](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5871).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3938](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3938), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5877](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5877).
 
 ### WIR2315
 
 - Match expression requires at least one case.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6108](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6108).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6154](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6154).
 
 ### WIR2316
 
 - Typed WIR does not recognize destructuring variant '{dynamic context}'.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5996](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5996).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6002](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6002).
 
 ### WIR2317
 
 - Value-producing Typed WIR match cases require expression bodies.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6122](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6122).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6168](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6168).
 
 ### WIR2319
 
 - Match binding is missing its semantic symbol.
+- Array match binding requires a canonical array subject.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6020](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6020).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6026](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6026), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:6039](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L6039).
 
 ### WIR2320
 
 - Array literal requires a resolved WIR array element type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3946](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3946).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3948](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3948).
 
 ### WIR2322
 
 - Typed WIR index access requires an array, dictionary, string, or text value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4346](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4346).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4348](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4348).
 
 ### WIR2323
 
 - Addressable expression did not produce a reference place.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:932](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L932).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:934](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L934).
 
 ### WIR2324
 
 - A mutable place was requested from a read-only view.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:937](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L937).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:939](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L939).
 
 ### WIR2325
 
 - Initial Typed WIR member reads currently require a resolved data field.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4296](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4296).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4298](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4298).
 
 ### WIR2326
 
 - Addressable identifier is missing its semantic symbol.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5291](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5291).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5293](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5293).
 
 ### WIR2327
 
 - Addressable identifier is not available in the current Typed WIR function.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5326](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5326).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5330](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5330).
 
 ### WIR2328
 
 - Only array and dictionary index expressions are addressable WIR places.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5385](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5385).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5389](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5389).
 
 ### WIR2329
 
 - Addressable member must resolve to a data field.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5409](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5409).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5413](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5413).
 
 ### WIR2330
 
 - Expression kind '{dynamic context}' is not an addressable Typed WIR place.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5547](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5547).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5553](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5553).
 
 ### WIR2331
 
 - 'self' is unavailable outside a receiver-aware WIR function.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4084](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4084), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5273](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5273).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4086](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4086), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5275](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5275).
 
 ### WIR2332
 
 - 'super' is unavailable outside a receiver-aware WIR function.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4091](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4091).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4093](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4093).
 
 ### WIR2333
 
 - Object/interface type test is missing a representable target type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4562](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4562).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4564](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4564).
 
 ### WIR2340
 
 - Lambda parameter is missing its resolved callable type.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2869](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2869).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2871](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2871).
 
 ### WIR2341
 
 - Non-void lambda does not end with a return.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2953](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2953).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:2955](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L2955).
 
 ### WIR2342
 
 - Lambda capture '{dynamic context}' is unavailable in the enclosing callable.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4030](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4030).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4032](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4032).
 
 ### WIR2343
 
 - Lambda requested a self capture outside a receiver-aware callable.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4056](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4056).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4058](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4058).
 
 ### WIR2344
 
 - Indirect call requires a resolved function value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5120](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5120).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5122](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5122).
 
 ### WIR2345
 
 - Dictionary literal requires resolved key and value types.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3976](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3976).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3978](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3978).
 
 ### WIR2350
 
 - Result unwrap/propagation requires a canonical std::Result&lt;T&gt; value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3645](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3645).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3647](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3647).
 
 ### WIR2351
 
 - The backend-neutral 'in' operation currently requires a range.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4579](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4579).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4581](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4581).
 
 ### WIR2352
 
 - Overloaded operator is missing its resolved callable identity.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3573](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3573).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3575](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3575).
 
 ### WIR2353
 
 - Member operator is missing its nominal owner slot.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3589](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3589).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3591](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3591).
 
 ### WIR2357
 
 - Increment/decrement operand did not lower to a mutable place.
 - Derived extension is missing its processor method layout.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4474](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4474), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4884](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4884).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4476](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4476), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4886](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4886).
 
 ### WIR2358
 
 - Increment/decrement requires a representable numeric WIR type.
 - Extension call is missing a materializable default argument.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4485](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4485), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4981](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4981).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4487](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4487), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4983](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4983).
 
 ### WIR2359
 
@@ -1283,7 +1284,7 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4485](../compil
 - Implicit self method call is missing a materializable default argument.
 - Function call is missing a materializable default argument.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4781](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4781), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4928](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4928), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5074](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5074), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5199](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5199), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5236](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5236).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4783](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4783), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4930](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4930), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5076](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5076), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5201](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5201), [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5238](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5238).
 
 ### WIR2360
 
@@ -1295,19 +1296,19 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:871](../compile
 
 - Pack array materialization requires a runtime value pack.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4252](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4252).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:4254](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L4254).
 
 ### WIR2362
 
 - Implicit self method call is missing its canonical owner slot.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5172](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5172).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:5174](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L5174).
 
 ### WIR2370
 
 - Enum/flagset member requires a canonical integer constant value.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:1369](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L1369).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:1371](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L1371).
 
 ### WIR2401
 
@@ -1331,7 +1332,7 @@ Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:659](../compile
 
 - NativeConsume is only supported on native function parameters.
 
-Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3198](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3198).
+Definitions: [compiler/src/wio_compiler/wir/typed_ir_builder.cpp:3200](../compiler/src/wio_compiler/wir/typed_ir_builder.cpp#L3200).
 
 ### WIR3001
 
@@ -1364,13 +1365,13 @@ Definition: Generic function/type materialization failed. The detailed message i
 Detailed message: dynamically supplied by the reporting path.
 Message expression: `std::move(message)`.
 
-Definitions: [compiler/src/wio_compiler/wir/generic_specializer.cpp:571](../compiler/src/wio_compiler/wir/generic_specializer.cpp#L571).
+Definitions: [compiler/src/wio_compiler/wir/generic_specializer.cpp:623](../compiler/src/wio_compiler/wir/generic_specializer.cpp#L623).
 
 ### WIR3101
 
 - Generic materialization of '{dynamic context}' exceeded its body limit ({dynamic context}); possible expanding polymorphic recursion.
 
-Definitions: [compiler/src/wio_compiler/wir/generic_specializer.cpp:1581](../compiler/src/wio_compiler/wir/generic_specializer.cpp#L1581).
+Definitions: [compiler/src/wio_compiler/wir/generic_specializer.cpp:1637](../compiler/src/wio_compiler/wir/generic_specializer.cpp#L1637).
 
 ### WIR3200
 
@@ -1657,61 +1658,61 @@ Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:952](../comp
 
 - Lowered WIR call references an unknown function.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1776](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1776).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1782](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1782).
 
 ### LIR1408
 
 - Lowered WIR call argument count does not match its callee.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1792](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1792).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1798](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1798).
 
 ### LIR1409
 
 - Lowered WIR call argument type does not match its parameter.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1816](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1816).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1822](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1822).
 
 ### LIR1410
 
 - Lowered WIR call result does not match its callee.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1828](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1828).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1834](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1834).
 
 ### LIR1411
 
 - Lowered WIR return value does not match its function.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1924](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1924).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1930](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1930).
 
 ### LIR1412
 
 - Lowered WIR jump shape is invalid.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1935](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1935).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1941](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1941).
 
 ### LIR1413
 
 - Lowered WIR conditional jump condition must be bool.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1941](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1941).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1947](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1947).
 
 ### LIR1414
 
 - Lowered WIR jump references an unknown block.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1952](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1952).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1958](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1958).
 
 ### LIR1415
 
 - Lowered WIR jump argument count does not match target block parameters.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1959](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1959).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1965](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1965).
 
 ### LIR1416
 
 - Lowered WIR jump argument type does not match target block parameter.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1967](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1967).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1973](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1973).
 
 ### LIR1417
 
@@ -1759,165 +1760,165 @@ Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1065](../com
 
 - Lowered WIR local place requires a named reference result and no operands.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1297](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1297).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1303](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1303).
 
 ### LIR1425
 
 Definition: Lowered WIR place initialization requires a reference place and a matching value.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1324](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1324).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1330](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1330).
 
 ### LIR1426
 
 Definition: Lowered WIR store requires a mutable reference place and a matching value.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1324](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1324).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1330](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1330).
 
 ### LIR1427
 
 - Lowered WIR load requires a reference place and its referred result type.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1353](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1353).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1359](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1359).
 
 ### LIR1428
 
 - Lowered WIR field place requires a named base, field selector, and non-strengthening reference result.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1373](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1373).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1379](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1379).
 
 ### LIR1429
 
 - Lowered WIR array place requires an array reference, integer index, and non-strengthening element reference.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1423](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1423).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1429](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1429).
 
 ### LIR1430
 
 - Lowered WIR borrow cannot change the referred type or strengthen mutability.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1476](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1476).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1482](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1482).
 
 ### LIR1431
 
 - Lowered WIR place initialization must target an uninitialized local place exactly once.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1338](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1338).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1344](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1344).
 
 ### LIR1432
 
 - Lowered WIR field place must match the nominal field layout and field mutability.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1398](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1398).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1404](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1404).
 
 ### LIR1433
 
 - Lowered WIR construction requires a matching constructible component/object result and typed constructor signature.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1498](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1498).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1504](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1504).
 
 ### LIR1434
 
 - Lowered WIR release/drop-place must match the stored value cleanup protocol.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1561](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1561).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1567](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1567).
 
 ### LIR1435
 
 - Lowered WIR method dispatch must match its owner slot, receiver, signature, and callee.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1722](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1722).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1728](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1728).
 
 ### LIR1436
 
 - Lowered WIR object cast requires compatible object/interface source and target types.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1744](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1744).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1750](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1750).
 
 ### LIR1437
 
 - Lowered WIR dictionary creation requires alternating key/value operands matching its concrete type.
 - Lowered WIR type test requires an object/interface value, target type, and bool result.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1086](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1086), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1754](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1754).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1086](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1086), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1760](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1760).
 
 ### LIR1438
 
 - Lowered WIR dictionary get requires matching dictionary, key, and mapped result types.
 - Lowered WIR identity equality requires object/interface operands and bool result.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1101](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1101), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1767](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1767).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1101](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1101), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1773](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1773).
 
 ### LIR1439
 
 - Lowered WIR interpolation requires string/text identity, segments, and concrete signatures.
 - Lowered WIR function reference must pin a known callable declaration.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1125](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1125), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1573](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1573).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1125](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1125), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1579](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1579).
 
 ### LIR1440
 
 - Lowered WIR enum constant requires a named enum/flagset result and stable selector.
 - Lowered WIR closure creation must match its capture layout.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1141](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1141), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1599](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1599).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1141](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1141), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1605](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1605).
 
 ### LIR1441
 
 - Lowered WIR intrinsic call requires a family, selector, receiver, target, and concrete signature.
 - Lowered WIR indirect call must match its function value signature.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1163](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1163), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1627](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1627).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1169](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1169), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1633](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1633).
 
 ### LIR1442
 
 - Lowered WIR any box requires one operand and its materialized payload type.
 - Lowered WIR extension call must pin its implementation and concrete signature.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1177](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1177), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1659](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1659).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1183](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1183), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1665](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1665).
 
 ### LIR1443
 
 - Lowered WIR any test/cast requires one any operand and a concrete target.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1193](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1193).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1199](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1199).
 
 ### LIR1444
 
 - Lowered WIR nullable wrap requires one matching payload value.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1206](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1206).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1212](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1212).
 
 ### LIR1445
 
 - Lowered WIR iterator creation requires canonical source metadata.
 - Lowered WIR dictionary place requires a dictionary reference, matching key, and mapped reference.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1241](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1241), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1446](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1446).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1247](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1247), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1452](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1452).
 
 ### LIR1446
 
 - Lowered WIR iterator operation requires one iterator and a canonical result.
 - Lowered WIR retain/copy-value must match the type cleanup protocol.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1258](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1258), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1517](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1517).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1264](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1264), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1523](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1523).
 
 ### LIR1447
 
 - Lowered WIR move-value must transfer one cleanup-bearing place.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1531](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1531).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1537](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1537).
 
 ### LIR1448
 
 - Lowered WIR release/drop-value must match the value cleanup protocol.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1544](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1544).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1550](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1550).
 
 ### LIR1450
 
 - Lowered native-invoke and ordinary call must match the callee ABI binding.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1783](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1783).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1789](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1789).
 
 ### LIR1451
 
@@ -1941,49 +1942,49 @@ Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:826](../comp
 
 - Cancellation check must immediately precede its coroutine suspension point.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1840](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1840).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1846](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1846).
 
 ### LIR1455
 
 - Coroutine suspension must match one canonical state and resume target.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1879](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1879).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1885](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1885).
 
 ### LIR1456
 
 - Coroutine resume must materialize the payload declared by its canonical state.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1893](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1893).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1899](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1899).
 
 ### LIR1457
 
 - Coroutine completion value must match the async payload type.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1908](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1908).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1914](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1914).
 
 ### LIR1458
 
 - Async Lowered WIR must use coroutine-complete instead of return.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1915](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1915).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1921](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1921).
 
 ### LIR1466
 
 - Lowered WIR nullable unwrap requires one nullable value and its payload result.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1220](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1220).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1226](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1226).
 
 ### LIR1479
 
 - Lowered WIR Result operation requires canonical Result&lt;T&gt; source and payload/propagation types.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1286](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1286).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1292](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1292).
 
 ### LIR1480
 
 - Lowered WIR global-place must match a declared global and its mutability.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1309](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1309).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1315](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1315).
 
 ### LIR1481
 
@@ -2158,7 +2159,7 @@ Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:420](../comp
 - Field projection must identify its canonical declaring subobject and storage index.
 - Field storage index does not identify the resolved declaring field.
 
-Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1388](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1388), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:432](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L432).
+Definitions: [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:1394](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L1394), [compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp:432](../compiler/src/wio_compiler/wir/lowered_ir_verifier.cpp#L432).
 
 ### LIR1533
 
@@ -2211,7 +2212,7 @@ Definitions: [compiler/src/wio_compiler/wir/native_abi_plan.cpp:140](../compiler
 - invalid Lowered WIR: {dynamic context}: {dynamic context}
 - {dynamic context}invalid Lowered WIR: {dynamic context}: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:244](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L244), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4137](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4137).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:244](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L244), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4160](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4160).
 
 ### WCPP1100
 
@@ -2359,7 +2360,7 @@ Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:594](../comp
 
 - {dynamic context}native-only bridge requires no main and native task sidecars
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4129](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4129).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4152](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4152).
 
 ## WBC
 
@@ -2937,63 +2938,66 @@ Definitions: [compiler/src/wio_compiler/bytecode/verifier.cpp:547](../compiler/s
 - The virtual machine has no loaded module
 - Timer scheduling requires a loaded VM program
 
-Definitions: [vm/src/machine.cpp:1875](../vm/src/machine.cpp#L1875), [vm/src/machine.cpp:3443](../vm/src/machine.cpp#L3443), [vm/src/machine.cpp:3824](../vm/src/machine.cpp#L3824).
+Definitions: [vm/src/machine.cpp:1945](../vm/src/machine.cpp#L1945), [vm/src/machine.cpp:3517](../vm/src/machine.cpp#L3517), [vm/src/machine.cpp:4001](../vm/src/machine.cpp#L4001).
 
 ### WVM1001
 
 - Bytecode verification failed ({dynamic context}): {dynamic context}
 
-Definitions: [vm/src/machine.cpp:1747](../vm/src/machine.cpp#L1747).
+Definitions: [vm/src/machine.cpp:1808](../vm/src/machine.cpp#L1808).
 
 ### WVM1002
 
 - Entry function id is outside the module
 
-Definitions: [vm/src/machine.cpp:1879](../vm/src/machine.cpp#L1879), [vm/src/machine.cpp:3830](../vm/src/machine.cpp#L3830).
+Definitions: [vm/src/machine.cpp:1949](../vm/src/machine.cpp#L1949), [vm/src/machine.cpp:4007](../vm/src/machine.cpp#L4007).
 
 ### WVM1003
 
 - External function has no callable native binding
 
-Definitions: [vm/src/machine.cpp:3857](../vm/src/machine.cpp#L3857).
+Definitions: [vm/src/machine.cpp:4052](../vm/src/machine.cpp#L4052).
 
 ### WVM1004
 
 - Call argument count does not match the function signature
 
-Definitions: [vm/src/machine.cpp:3897](../vm/src/machine.cpp#L3897).
+Definitions: [vm/src/machine.cpp:4092](../vm/src/machine.cpp#L4092).
 
 ### WVM1005
 
+- VM nested attribute host-entry depth limit exceeded
 - VM call depth limit exceeded
 
-Definitions: [vm/src/machine.cpp:3899](../vm/src/machine.cpp#L3899).
+Definitions: [vm/src/machine.cpp:4032](../vm/src/machine.cpp#L4032), [vm/src/machine.cpp:4094](../vm/src/machine.cpp#L4094).
 
 ### WVM1006
 
 - Function register limit exceeded
 
-Definitions: [vm/src/machine.cpp:3902](../vm/src/machine.cpp#L3902).
+Definitions: [vm/src/machine.cpp:4097](../vm/src/machine.cpp#L4097).
 
 ### WVM1007
 
 - Instruction cursor escaped its basic block
 
-Definitions: [vm/src/machine.cpp:4039](../vm/src/machine.cpp#L4039).
+Definitions: [vm/src/machine.cpp:4331](../vm/src/machine.cpp#L4331).
 
 ### WVM1008
 
 - VM instruction limit exceeded (limit {dynamic context})
 
-Definitions: [vm/src/machine.cpp:4042](../vm/src/machine.cpp#L4042).
+Definitions: [vm/src/machine.cpp:4334](../vm/src/machine.cpp#L4334).
 
 ### WVM1009
 
 - Constant result register is invalid
 - Default-value result register is invalid
 - Array result register is invalid
+- Array element projection result register is invalid
 - Dictionary result register is invalid
 - Enum constant result register is invalid
+- Task intrinsic result register is invalid
 - Pack result register is invalid
 - Enum intrinsic result register is invalid
 - Intrinsic result register is invalid
@@ -3013,206 +3017,206 @@ Definitions: [vm/src/machine.cpp:4042](../vm/src/machine.cpp#L4042).
 - Iterator value result register is invalid
 - Aggregate result register is invalid
 
-Definitions: [vm/src/machine.cpp:4157](../vm/src/machine.cpp#L4157), [vm/src/machine.cpp:4183](../vm/src/machine.cpp#L4183), [vm/src/machine.cpp:4387](../vm/src/machine.cpp#L4387), [vm/src/machine.cpp:4428](../vm/src/machine.cpp#L4428), [vm/src/machine.cpp:4519](../vm/src/machine.cpp#L4519), [vm/src/machine.cpp:4618](../vm/src/machine.cpp#L4618), [vm/src/machine.cpp:4704](../vm/src/machine.cpp#L4704), [vm/src/machine.cpp:4804](../vm/src/machine.cpp#L4804), [vm/src/machine.cpp:4822](../vm/src/machine.cpp#L4822), [vm/src/machine.cpp:5285](../vm/src/machine.cpp#L5285), [vm/src/machine.cpp:5302](../vm/src/machine.cpp#L5302), [vm/src/machine.cpp:5316](../vm/src/machine.cpp#L5316), [vm/src/machine.cpp:5369](../vm/src/machine.cpp#L5369), [vm/src/machine.cpp:5386](../vm/src/machine.cpp#L5386), [vm/src/machine.cpp:5397](../vm/src/machine.cpp#L5397), [vm/src/machine.cpp:5410](../vm/src/machine.cpp#L5410), [vm/src/machine.cpp:5431](../vm/src/machine.cpp#L5431), [vm/src/machine.cpp:5436](../vm/src/machine.cpp#L5436), [vm/src/machine.cpp:5448](../vm/src/machine.cpp#L5448), [vm/src/machine.cpp:5473](../vm/src/machine.cpp#L5473), [vm/src/machine.cpp:5494](../vm/src/machine.cpp#L5494), [vm/src/machine.cpp:5566](../vm/src/machine.cpp#L5566), [vm/src/machine.cpp:5593](../vm/src/machine.cpp#L5593), [vm/src/machine.cpp:5659](../vm/src/machine.cpp#L5659), [vm/src/machine.cpp:5662](../vm/src/machine.cpp#L5662), [vm/src/machine.cpp:6141](../vm/src/machine.cpp#L6141).
+Definitions: [vm/src/machine.cpp:4449](../vm/src/machine.cpp#L4449), [vm/src/machine.cpp:4475](../vm/src/machine.cpp#L4475), [vm/src/machine.cpp:4679](../vm/src/machine.cpp#L4679), [vm/src/machine.cpp:4705](../vm/src/machine.cpp#L4705), [vm/src/machine.cpp:4736](../vm/src/machine.cpp#L4736), [vm/src/machine.cpp:4827](../vm/src/machine.cpp#L4827), [vm/src/machine.cpp:4856](../vm/src/machine.cpp#L4856), [vm/src/machine.cpp:4970](../vm/src/machine.cpp#L4970), [vm/src/machine.cpp:5056](../vm/src/machine.cpp#L5056), [vm/src/machine.cpp:5156](../vm/src/machine.cpp#L5156), [vm/src/machine.cpp:5174](../vm/src/machine.cpp#L5174), [vm/src/machine.cpp:5637](../vm/src/machine.cpp#L5637), [vm/src/machine.cpp:5654](../vm/src/machine.cpp#L5654), [vm/src/machine.cpp:5668](../vm/src/machine.cpp#L5668), [vm/src/machine.cpp:5721](../vm/src/machine.cpp#L5721), [vm/src/machine.cpp:5738](../vm/src/machine.cpp#L5738), [vm/src/machine.cpp:5749](../vm/src/machine.cpp#L5749), [vm/src/machine.cpp:5762](../vm/src/machine.cpp#L5762), [vm/src/machine.cpp:5783](../vm/src/machine.cpp#L5783), [vm/src/machine.cpp:5788](../vm/src/machine.cpp#L5788), [vm/src/machine.cpp:5800](../vm/src/machine.cpp#L5800), [vm/src/machine.cpp:5825](../vm/src/machine.cpp#L5825), [vm/src/machine.cpp:5846](../vm/src/machine.cpp#L5846), [vm/src/machine.cpp:5918](../vm/src/machine.cpp#L5918), [vm/src/machine.cpp:5945](../vm/src/machine.cpp#L5945), [vm/src/machine.cpp:6011](../vm/src/machine.cpp#L6011), [vm/src/machine.cpp:6014](../vm/src/machine.cpp#L6014), [vm/src/machine.cpp:6498](../vm/src/machine.cpp#L6498).
 
 ### WVM1010
 
 - Default value is not implemented for this bytecode type
 
-Definitions: [vm/src/machine.cpp:4181](../vm/src/machine.cpp#L4181).
+Definitions: [vm/src/machine.cpp:4473](../vm/src/machine.cpp#L4473).
 
 ### WVM1011
 
 - Unary instruction reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:4191](../vm/src/machine.cpp#L4191).
+Definitions: [vm/src/machine.cpp:4483](../vm/src/machine.cpp#L4483).
 
 ### WVM1012
 
 - Unary operator is invalid for the runtime value kind
 
-Definitions: [vm/src/machine.cpp:4206](../vm/src/machine.cpp#L4206).
+Definitions: [vm/src/machine.cpp:4498](../vm/src/machine.cpp#L4498).
 
 ### WVM1013
 
 - Binary instruction requires two available values of the same kind
 
-Definitions: [vm/src/machine.cpp:4228](../vm/src/machine.cpp#L4228).
+Definitions: [vm/src/machine.cpp:4520](../vm/src/machine.cpp#L4520).
 
 ### WVM1014
 
 - Integer division by zero
 
-Definitions: [vm/src/machine.cpp:4248](../vm/src/machine.cpp#L4248), [vm/src/machine.cpp:4301](../vm/src/machine.cpp#L4301).
+Definitions: [vm/src/machine.cpp:4540](../vm/src/machine.cpp#L4540), [vm/src/machine.cpp:4593](../vm/src/machine.cpp#L4593).
 
 ### WVM1015
 
 - Signed integer division overflow
 
-Definitions: [vm/src/machine.cpp:4250](../vm/src/machine.cpp#L4250).
+Definitions: [vm/src/machine.cpp:4542](../vm/src/machine.cpp#L4542).
 
 ### WVM1016
 
 - Integer shift count is outside [0, 63]
 
-Definitions: [vm/src/machine.cpp:4262](../vm/src/machine.cpp#L4262), [vm/src/machine.cpp:4313](../vm/src/machine.cpp#L4313).
+Definitions: [vm/src/machine.cpp:4554](../vm/src/machine.cpp#L4554), [vm/src/machine.cpp:4605](../vm/src/machine.cpp#L4605).
 
 ### WVM1017
 
 - Signed integer binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4274](../vm/src/machine.cpp#L4274).
+Definitions: [vm/src/machine.cpp:4566](../vm/src/machine.cpp#L4566).
 
 ### WVM1018
 
 - Unsigned integer binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4317](../vm/src/machine.cpp#L4317).
+Definitions: [vm/src/machine.cpp:4609](../vm/src/machine.cpp#L4609).
 
 ### WVM1019
 
 - Floating-point binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4336](../vm/src/machine.cpp#L4336).
+Definitions: [vm/src/machine.cpp:4628](../vm/src/machine.cpp#L4628).
 
 ### WVM1020
 
 - String binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4349](../vm/src/machine.cpp#L4349).
+Definitions: [vm/src/machine.cpp:4641](../vm/src/machine.cpp#L4641).
 
 ### WVM1021
 
 - Binary operator is invalid for the runtime value kind
 
-Definitions: [vm/src/machine.cpp:4366](../vm/src/machine.cpp#L4366).
+Definitions: [vm/src/machine.cpp:4658](../vm/src/machine.cpp#L4658).
 
 ### WVM1022
 
 - Range instruction has an invalid operand shape
 
-Definitions: [vm/src/machine.cpp:5728](../vm/src/machine.cpp#L5728).
+Definitions: [vm/src/machine.cpp:6080](../vm/src/machine.cpp#L6080).
 
 ### WVM1023
 
 - Range instruction reads incompatible values
 
-Definitions: [vm/src/machine.cpp:5733](../vm/src/machine.cpp#L5733).
+Definitions: [vm/src/machine.cpp:6085](../vm/src/machine.cpp#L6085).
 
 ### WVM1024
 
 - Range containment requires numeric runtime values
 
-Definitions: [vm/src/machine.cpp:5749](../vm/src/machine.cpp#L5749).
+Definitions: [vm/src/machine.cpp:6101](../vm/src/machine.cpp#L6101).
 
 ### WVM1025
 
 - Conversion reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:5758](../vm/src/machine.cpp#L5758).
+Definitions: [vm/src/machine.cpp:6110](../vm/src/machine.cpp#L6110).
 
 ### WVM1026
 
 - Numeric conversion is out of range or invalid
 
-Definitions: [vm/src/machine.cpp:5804](../vm/src/machine.cpp#L5804), [vm/src/machine.cpp:5818](../vm/src/machine.cpp#L5818), [vm/src/machine.cpp:5832](../vm/src/machine.cpp#L5832), [vm/src/machine.cpp:5845](../vm/src/machine.cpp#L5845).
+Definitions: [vm/src/machine.cpp:6156](../vm/src/machine.cpp#L6156), [vm/src/machine.cpp:6170](../vm/src/machine.cpp#L6170), [vm/src/machine.cpp:6184](../vm/src/machine.cpp#L6184), [vm/src/machine.cpp:6197](../vm/src/machine.cpp#L6197).
 
 ### WVM1027
 
 - Conversion target is not a numeric bytecode type
 
-Definitions: [vm/src/machine.cpp:5801](../vm/src/machine.cpp#L5801), [vm/src/machine.cpp:5850](../vm/src/machine.cpp#L5850).
+Definitions: [vm/src/machine.cpp:6153](../vm/src/machine.cpp#L6153), [vm/src/machine.cpp:6202](../vm/src/machine.cpp#L6202).
 
 ### WVM1028
 
 - Call target is outside the module
 
-Definitions: [vm/src/machine.cpp:7363](../vm/src/machine.cpp#L7363).
+Definitions: [vm/src/machine.cpp:7737](../vm/src/machine.cpp#L7737).
 
 ### WVM1029
 
 - Call reads an unavailable argument value
 - Dynamic call reads an unavailable argument value
 
-Definitions: [vm/src/machine.cpp:7370](../vm/src/machine.cpp#L7370), [vm/src/machine.cpp:7418](../vm/src/machine.cpp#L7418).
+Definitions: [vm/src/machine.cpp:7744](../vm/src/machine.cpp#L7744), [vm/src/machine.cpp:7792](../vm/src/machine.cpp#L7792).
 
 ### WVM1030
 
 - Conditional jump requires an available bool value
 
-Definitions: [vm/src/machine.cpp:7609](../vm/src/machine.cpp#L7609).
+Definitions: [vm/src/machine.cpp:7983](../vm/src/machine.cpp#L7983).
 
 ### WVM1031
 
 - Branch target block does not exist
 
-Definitions: [vm/src/machine.cpp:7616](../vm/src/machine.cpp#L7616).
+Definitions: [vm/src/machine.cpp:7990](../vm/src/machine.cpp#L7990).
 
 ### WVM1032
 
 - Branch reads an unavailable argument value
 
-Definitions: [vm/src/machine.cpp:7624](../vm/src/machine.cpp#L7624).
+Definitions: [vm/src/machine.cpp:7998](../vm/src/machine.cpp#L7998).
 
 ### WVM1033
 
 - Return reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:7641](../vm/src/machine.cpp#L7641).
+Definitions: [vm/src/machine.cpp:8015](../vm/src/machine.cpp#L8015).
 
 ### WVM1034
 
 - Call result register is invalid
 
-Definitions: [vm/src/machine.cpp:3992](../vm/src/machine.cpp#L3992).
+Definitions: [vm/src/machine.cpp:4244](../vm/src/machine.cpp#L4244).
 
 ### WVM1035
 
 - Execution reached an unreachable instruction
 
-Definitions: [vm/src/machine.cpp:7649](../vm/src/machine.cpp#L7649).
+Definitions: [vm/src/machine.cpp:8023](../vm/src/machine.cpp#L8023).
 
 ### WVM1036
 
 - Opcode is not implemented by this VM runtime slice: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:7651](../vm/src/machine.cpp#L7651).
+Definitions: [vm/src/machine.cpp:8025](../vm/src/machine.cpp#L8025).
 
 ### WVM1037
 
 - VM exited without producing a result
 
-Definitions: [vm/src/machine.cpp:7654](../vm/src/machine.cpp#L7654).
+Definitions: [vm/src/machine.cpp:8028](../vm/src/machine.cpp#L8028).
 
 ### WVM1038
 
 - Local place result register is invalid
 
-Definitions: [vm/src/machine.cpp:5862](../vm/src/machine.cpp#L5862).
+Definitions: [vm/src/machine.cpp:6214](../vm/src/machine.cpp#L6214).
 
 ### WVM1039
 
 - Global place id or result register is invalid
 
-Definitions: [vm/src/machine.cpp:5870](../vm/src/machine.cpp#L5870).
+Definitions: [vm/src/machine.cpp:6222](../vm/src/machine.cpp#L6222).
 
 ### WVM1040
 
 - Place write requires an available place and source value
 
-Definitions: [vm/src/machine.cpp:5881](../vm/src/machine.cpp#L5881).
+Definitions: [vm/src/machine.cpp:6233](../vm/src/machine.cpp#L6233), [vm/src/machine.cpp:6239](../vm/src/machine.cpp#L6239).
 
 ### WVM1041
 
 - Place can only be initialized once
 
-Definitions: [vm/src/machine.cpp:5883](../vm/src/machine.cpp#L5883).
+Definitions: [vm/src/machine.cpp:6235](../vm/src/machine.cpp#L6235).
 
 ### WVM1042
 
 - Store requires an initialized mutable place
 
-Definitions: [vm/src/machine.cpp:5885](../vm/src/machine.cpp#L5885).
+Definitions: [vm/src/machine.cpp:6237](../vm/src/machine.cpp#L6237).
 
 ### WVM1043
 
@@ -3220,97 +3224,97 @@ Definitions: [vm/src/machine.cpp:5885](../vm/src/machine.cpp#L5885).
 - Load requires an initialized place
 - Dynamic dispatch requires an initialized receiver place
 
-Definitions: [vm/src/machine.cpp:3972](../vm/src/machine.cpp#L3972), [vm/src/machine.cpp:5961](../vm/src/machine.cpp#L5961), [vm/src/machine.cpp:7400](../vm/src/machine.cpp#L7400).
+Definitions: [vm/src/machine.cpp:4213](../vm/src/machine.cpp#L4213), [vm/src/machine.cpp:6317](../vm/src/machine.cpp#L6317), [vm/src/machine.cpp:7774](../vm/src/machine.cpp#L7774).
 
 ### WVM1044
 
 - Borrow requires an available place or object value
 
-Definitions: [vm/src/machine.cpp:6067](../vm/src/machine.cpp#L6067), [vm/src/machine.cpp:6073](../vm/src/machine.cpp#L6073).
+Definitions: [vm/src/machine.cpp:6424](../vm/src/machine.cpp#L6424), [vm/src/machine.cpp:6430](../vm/src/machine.cpp#L6430).
 
 ### WVM1045
 
 - Copy/retain reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6261](../vm/src/machine.cpp#L6261).
+Definitions: [vm/src/machine.cpp:6618](../vm/src/machine.cpp#L6618).
 
 ### WVM1046
 
 - Move requires an initialized place
 
-Definitions: [vm/src/machine.cpp:6273](../vm/src/machine.cpp#L6273).
+Definitions: [vm/src/machine.cpp:6630](../vm/src/machine.cpp#L6630).
 
 ### WVM1047
 
 - Value cleanup reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6325](../vm/src/machine.cpp#L6325).
+Definitions: [vm/src/machine.cpp:6682](../vm/src/machine.cpp#L6682).
 
 ### WVM1048
 
 - Place cleanup requires an initialized place
 
-Definitions: [vm/src/machine.cpp:6343](../vm/src/machine.cpp#L6343).
+Definitions: [vm/src/machine.cpp:6700](../vm/src/machine.cpp#L6700).
 
 ### WVM1049
 
 - Unicode text constant is not valid UTF-8
 
-Definitions: [vm/src/machine.cpp:4155](../vm/src/machine.cpp#L4155).
+Definitions: [vm/src/machine.cpp:4447](../vm/src/machine.cpp#L4447).
 
 ### WVM1050
 
 - Unicode text binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4363](../vm/src/machine.cpp#L4363).
+Definitions: [vm/src/machine.cpp:4655](../vm/src/machine.cpp#L4655).
 
 ### WVM1051
 
 - Array creation result type is not an array
 
-Definitions: [vm/src/machine.cpp:4376](../vm/src/machine.cpp#L4376).
+Definitions: [vm/src/machine.cpp:4668](../vm/src/machine.cpp#L4668).
 
 ### WVM1052
 
 - Array creation reads an unavailable element
 
-Definitions: [vm/src/machine.cpp:4383](../vm/src/machine.cpp#L4383).
+Definitions: [vm/src/machine.cpp:4675](../vm/src/machine.cpp#L4675).
 
 ### WVM1053
 
 - Array length requires an available array
 
-Definitions: [vm/src/machine.cpp:4395](../vm/src/machine.cpp#L4395).
+Definitions: [vm/src/machine.cpp:4687](../vm/src/machine.cpp#L4687).
 
 ### WVM1054
 
 - Array index is invalid or outside the array bounds
 
-Definitions: [vm/src/machine.cpp:4408](../vm/src/machine.cpp#L4408).
+Definitions: [vm/src/machine.cpp:4701](../vm/src/machine.cpp#L4701), [vm/src/machine.cpp:4716](../vm/src/machine.cpp#L4716).
 
 ### WVM1055
 
 - Interpolation segment shape is invalid
 
-Definitions: [vm/src/machine.cpp:4477](../vm/src/machine.cpp#L4477).
+Definitions: [vm/src/machine.cpp:4785](../vm/src/machine.cpp#L4785).
 
 ### WVM1056
 
 - Interpolation reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:4486](../vm/src/machine.cpp#L4486).
+Definitions: [vm/src/machine.cpp:4794](../vm/src/machine.cpp#L4794).
 
 ### WVM1057
 
 - Unicode interpolation produced invalid UTF-8
 
-Definitions: [vm/src/machine.cpp:4496](../vm/src/machine.cpp#L4496).
+Definitions: [vm/src/machine.cpp:4804](../vm/src/machine.cpp#L4804).
 
 ### WVM1058
 
 - Intrinsic call has no available receiver
 
-Definitions: [vm/src/machine.cpp:4715](../vm/src/machine.cpp#L4715).
+Definitions: [vm/src/machine.cpp:5067](../vm/src/machine.cpp#L5067).
 
 ### WVM1059
 
@@ -3331,25 +3335,25 @@ Definitions: [vm/src/text_intrinsics.cpp:166](../vm/src/text_intrinsics.cpp#L166
 - Text intrinsic is not implemented: {dynamic context}
 - Container or text intrinsic is not implemented: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:4799](../vm/src/machine.cpp#L4799), [vm/src/machine.cpp:4817](../vm/src/machine.cpp#L4817), [vm/src/machine.cpp:5277](../vm/src/machine.cpp#L5277).
+Definitions: [vm/src/machine.cpp:5151](../vm/src/machine.cpp#L5151), [vm/src/machine.cpp:5169](../vm/src/machine.cpp#L5169), [vm/src/machine.cpp:5629](../vm/src/machine.cpp#L5629).
 
 ### WVM1062
 
 - Interpolation value has no VM string representation
 
-Definitions: [vm/src/machine.cpp:4488](../vm/src/machine.cpp#L4488).
+Definitions: [vm/src/machine.cpp:4796](../vm/src/machine.cpp#L4796).
 
 ### WVM1063
 
 - Field place reads an unavailable base
 
-Definitions: [vm/src/machine.cpp:5995](../vm/src/machine.cpp#L5995).
+Definitions: [vm/src/machine.cpp:6352](../vm/src/machine.cpp#L6352).
 
 ### WVM1064
 
 - Field place base is not initialized
 
-Definitions: [vm/src/machine.cpp:6003](../vm/src/machine.cpp#L6003).
+Definitions: [vm/src/machine.cpp:6360](../vm/src/machine.cpp#L6360).
 
 ### WVM1065
 
@@ -3357,37 +3361,37 @@ Definitions: [vm/src/machine.cpp:6003](../vm/src/machine.cpp#L6003).
 - Field owner is outside the concrete object hierarchy
 - Field projection is outside the aggregate layout
 
-Definitions: [vm/src/machine.cpp:6014](../vm/src/machine.cpp#L6014), [vm/src/machine.cpp:6018](../vm/src/machine.cpp#L6018), [vm/src/machine.cpp:6025](../vm/src/machine.cpp#L6025).
+Definitions: [vm/src/machine.cpp:6371](../vm/src/machine.cpp#L6371), [vm/src/machine.cpp:6375](../vm/src/machine.cpp#L6375), [vm/src/machine.cpp:6382](../vm/src/machine.cpp#L6382).
 
 ### WVM1066
 
 - Array place requires an available base and non-negative index
 
-Definitions: [vm/src/machine.cpp:6038](../vm/src/machine.cpp#L6038).
+Definitions: [vm/src/machine.cpp:6395](../vm/src/machine.cpp#L6395).
 
 ### WVM1067
 
 - Array place base is not an initialized array
 
-Definitions: [vm/src/machine.cpp:6046](../vm/src/machine.cpp#L6046).
+Definitions: [vm/src/machine.cpp:6403](../vm/src/machine.cpp#L6403).
 
 ### WVM1068
 
 - Array place index is outside the array bounds
 
-Definitions: [vm/src/machine.cpp:6056](../vm/src/machine.cpp#L6056).
+Definitions: [vm/src/machine.cpp:6413](../vm/src/machine.cpp#L6413).
 
 ### WVM1069
 
 - Aggregate construction references an invalid type
 
-Definitions: [vm/src/machine.cpp:6081](../vm/src/machine.cpp#L6081).
+Definitions: [vm/src/machine.cpp:6438](../vm/src/machine.cpp#L6438).
 
 ### WVM1070
 
 - Aggregate construction kind does not match its result type
 
-Definitions: [vm/src/machine.cpp:6086](../vm/src/machine.cpp#L6086).
+Definitions: [vm/src/machine.cpp:6443](../vm/src/machine.cpp#L6443).
 
 ### WVM1071
 
@@ -3395,19 +3399,19 @@ Definitions: [vm/src/machine.cpp:6086](../vm/src/machine.cpp#L6086).
 - Component aggregate reads an unavailable field argument
 - Aggregate constructor reads an unavailable argument
 
-Definitions: [vm/src/machine.cpp:6149](../vm/src/machine.cpp#L6149), [vm/src/machine.cpp:6154](../vm/src/machine.cpp#L6154), [vm/src/machine.cpp:6181](../vm/src/machine.cpp#L6181).
+Definitions: [vm/src/machine.cpp:6506](../vm/src/machine.cpp#L6506), [vm/src/machine.cpp:6511](../vm/src/machine.cpp#L6511), [vm/src/machine.cpp:6538](../vm/src/machine.cpp#L6538).
 
 ### WVM1072
 
 - Reference release reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6298](../vm/src/machine.cpp#L6298).
+Definitions: [vm/src/machine.cpp:6655](../vm/src/machine.cpp#L6655).
 
 ### WVM1073
 
 - Reference release requires an owned object or callable handle
 
-Definitions: [vm/src/machine.cpp:6303](../vm/src/machine.cpp#L6303).
+Definitions: [vm/src/machine.cpp:6660](../vm/src/machine.cpp#L6660).
 
 ### WVM1074
 
@@ -3415,235 +3419,235 @@ Definitions: [vm/src/machine.cpp:6303](../vm/src/machine.cpp#L6303).
 - Construction continuation references an invalid function
 - Component construction references an invalid lifecycle function
 
-Definitions: [vm/src/machine.cpp:4008](../vm/src/machine.cpp#L4008), [vm/src/machine.cpp:4022](../vm/src/machine.cpp#L4022), [vm/src/machine.cpp:6189](../vm/src/machine.cpp#L6189).
+Definitions: [vm/src/machine.cpp:4260](../vm/src/machine.cpp#L4260), [vm/src/machine.cpp:4274](../vm/src/machine.cpp#L4274), [vm/src/machine.cpp:6546](../vm/src/machine.cpp#L6546).
 
 ### WVM1078
 
 - Dictionary creation has an invalid result type or entry shape
 
-Definitions: [vm/src/machine.cpp:4416](../vm/src/machine.cpp#L4416).
+Definitions: [vm/src/machine.cpp:4724](../vm/src/machine.cpp#L4724).
 
 ### WVM1079
 
 - Dictionary creation reads an unavailable key or value
 
-Definitions: [vm/src/machine.cpp:4423](../vm/src/machine.cpp#L4423).
+Definitions: [vm/src/machine.cpp:4731](../vm/src/machine.cpp#L4731).
 
 ### WVM1080
 
 - Dictionary key was not found
 
-Definitions: [vm/src/machine.cpp:4438](../vm/src/machine.cpp#L4438), [vm/src/machine.cpp:4466](../vm/src/machine.cpp#L4466), [vm/src/machine.cpp:5116](../vm/src/machine.cpp#L5116).
+Definitions: [vm/src/machine.cpp:4746](../vm/src/machine.cpp#L4746), [vm/src/machine.cpp:4774](../vm/src/machine.cpp#L4774), [vm/src/machine.cpp:5468](../vm/src/machine.cpp#L5468).
 
 ### WVM1081
 
 - Dictionary place requires an available base and key
 
-Definitions: [vm/src/machine.cpp:4448](../vm/src/machine.cpp#L4448).
+Definitions: [vm/src/machine.cpp:4756](../vm/src/machine.cpp#L4756).
 
 ### WVM1082
 
 - Dictionary place base is not an initialized dictionary
 
-Definitions: [vm/src/machine.cpp:4456](../vm/src/machine.cpp#L4456).
+Definitions: [vm/src/machine.cpp:4764](../vm/src/machine.cpp#L4764).
 
 ### WVM1083
 
 - Array Contains reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:4839](../vm/src/machine.cpp#L4839).
+Definitions: [vm/src/machine.cpp:5191](../vm/src/machine.cpp#L5191).
 
 ### WVM1084
 
 - Dictionary GetOr reads unavailable operands
 
-Definitions: [vm/src/machine.cpp:5126](../vm/src/machine.cpp#L5126).
+Definitions: [vm/src/machine.cpp:5478](../vm/src/machine.cpp#L5478).
 
 ### WVM1085
 
 - Dictionary TryGet requires a mutable initialized output place
 
-Definitions: [vm/src/machine.cpp:5138](../vm/src/machine.cpp#L5138).
+Definitions: [vm/src/machine.cpp:5490](../vm/src/machine.cpp#L5490).
 
 ### WVM1086
 
 - Dictionary Set requires a mutable receiver and available operands
 
-Definitions: [vm/src/machine.cpp:5151](../vm/src/machine.cpp#L5151).
+Definitions: [vm/src/machine.cpp:5503](../vm/src/machine.cpp#L5503).
 
 ### WVM1087
 
 - Dictionary GetOrAdd requires a mutable receiver and operands
 
-Definitions: [vm/src/machine.cpp:5161](../vm/src/machine.cpp#L5161).
+Definitions: [vm/src/machine.cpp:5513](../vm/src/machine.cpp#L5513).
 
 ### WVM1088
 
 - Dictionary Merge requires another dictionary
 
-Definitions: [vm/src/machine.cpp:5189](../vm/src/machine.cpp#L5189).
+Definitions: [vm/src/machine.cpp:5541](../vm/src/machine.cpp#L5541).
 
 ### WVM1089
 
 - Dictionary Extend requires a mutable receiver and dictionary
 
-Definitions: [vm/src/machine.cpp:5201](../vm/src/machine.cpp#L5201).
+Definitions: [vm/src/machine.cpp:5553](../vm/src/machine.cpp#L5553).
 
 ### WVM1090
 
 - Dictionary Clear requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5218](../vm/src/machine.cpp#L5218).
+Definitions: [vm/src/machine.cpp:5570](../vm/src/machine.cpp#L5570).
 
 ### WVM1091
 
 - Dictionary Remove requires a mutable receiver and key
 
-Definitions: [vm/src/machine.cpp:5238](../vm/src/machine.cpp#L5238).
+Definitions: [vm/src/machine.cpp:5590](../vm/src/machine.cpp#L5590).
 
 ### WVM1092
 
 - Ordered dictionary endpoint requires a non-empty ordered dictionary
 
-Definitions: [vm/src/machine.cpp:5259](../vm/src/machine.cpp#L5259).
+Definitions: [vm/src/machine.cpp:5611](../vm/src/machine.cpp#L5611).
 
 ### WVM1093
 
 - Ordered dictionary bound lookup has invalid operands
 
-Definitions: [vm/src/machine.cpp:5271](../vm/src/machine.cpp#L5271).
+Definitions: [vm/src/machine.cpp:5623](../vm/src/machine.cpp#L5623).
 
 ### WVM1094
 
 - Array index search reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:4853](../vm/src/machine.cpp#L4853).
+Definitions: [vm/src/machine.cpp:5205](../vm/src/machine.cpp#L5205).
 
 ### WVM1095
 
 - Array endpoint intrinsic requires a non-empty array
 
-Definitions: [vm/src/machine.cpp:4883](../vm/src/machine.cpp#L4883).
+Definitions: [vm/src/machine.cpp:5235](../vm/src/machine.cpp#L5235).
 
 ### WVM1096
 
 - Array intrinsic index is outside the array bounds
 
-Definitions: [vm/src/machine.cpp:4927](../vm/src/machine.cpp#L4927).
+Definitions: [vm/src/machine.cpp:5279](../vm/src/machine.cpp#L5279).
 
 ### WVM1097
 
 - Array GetOr reads an unavailable fallback
 
-Definitions: [vm/src/machine.cpp:4937](../vm/src/machine.cpp#L4937).
+Definitions: [vm/src/machine.cpp:5289](../vm/src/machine.cpp#L5289).
 
 ### WVM1098
 
 - Array Slice requires non-negative start and count operands
 
-Definitions: [vm/src/machine.cpp:4952](../vm/src/machine.cpp#L4952).
+Definitions: [vm/src/machine.cpp:5304](../vm/src/machine.cpp#L5304).
 
 ### WVM1099
 
 - Array Take/Skip requires a non-negative count
 
-Definitions: [vm/src/machine.cpp:4960](../vm/src/machine.cpp#L4960).
+Definitions: [vm/src/machine.cpp:5312](../vm/src/machine.cpp#L5312).
 
 ### WVM1100
 
 - Array Concat requires another array
 
-Definitions: [vm/src/machine.cpp:4969](../vm/src/machine.cpp#L4969).
+Definitions: [vm/src/machine.cpp:5321](../vm/src/machine.cpp#L5321).
 
 ### WVM1101
 
 - Array Join requires a string separator
 
-Definitions: [vm/src/machine.cpp:4983](../vm/src/machine.cpp#L4983).
+Definitions: [vm/src/machine.cpp:5335](../vm/src/machine.cpp#L5335).
 
 ### WVM1102
 
 - Array Join requires string elements
 
-Definitions: [vm/src/machine.cpp:4989](../vm/src/machine.cpp#L4989).
+Definitions: [vm/src/machine.cpp:5341](../vm/src/machine.cpp#L5341).
 
 ### WVM1103
 
 - Array Push requires a mutable receiver and available value
 
-Definitions: [vm/src/machine.cpp:5001](../vm/src/machine.cpp#L5001).
+Definitions: [vm/src/machine.cpp:5353](../vm/src/machine.cpp#L5353).
 
 ### WVM1104
 
 - Array Pop requires a mutable non-empty array
 
-Definitions: [vm/src/machine.cpp:5008](../vm/src/machine.cpp#L5008).
+Definitions: [vm/src/machine.cpp:5360](../vm/src/machine.cpp#L5360).
 
 ### WVM1105
 
 - Array Insert index is invalid or receiver is not mutable
 
-Definitions: [vm/src/machine.cpp:5016](../vm/src/machine.cpp#L5016).
+Definitions: [vm/src/machine.cpp:5368](../vm/src/machine.cpp#L5368).
 
 ### WVM1106
 
 - Array RemoveAt index is invalid or receiver is not mutable
 
-Definitions: [vm/src/machine.cpp:5023](../vm/src/machine.cpp#L5023).
+Definitions: [vm/src/machine.cpp:5375](../vm/src/machine.cpp#L5375).
 
 ### WVM1107
 
 - Array Remove requires a mutable receiver and available value
 
-Definitions: [vm/src/machine.cpp:5030](../vm/src/machine.cpp#L5030).
+Definitions: [vm/src/machine.cpp:5382](../vm/src/machine.cpp#L5382).
 
 ### WVM1108
 
 - Array Clear requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5037](../vm/src/machine.cpp#L5037).
+Definitions: [vm/src/machine.cpp:5389](../vm/src/machine.cpp#L5389).
 
 ### WVM1109
 
 - Array Extend requires a mutable receiver and another array
 
-Definitions: [vm/src/machine.cpp:5045](../vm/src/machine.cpp#L5045).
+Definitions: [vm/src/machine.cpp:5397](../vm/src/machine.cpp#L5397).
 
 ### WVM1110
 
 - Array Reserve requires a mutable receiver and valid capacity
 
-Definitions: [vm/src/machine.cpp:5052](../vm/src/machine.cpp#L5052).
+Definitions: [vm/src/machine.cpp:5404](../vm/src/machine.cpp#L5404).
 
 ### WVM1111
 
 - Array ShrinkToFit requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5058](../vm/src/machine.cpp#L5058).
+Definitions: [vm/src/machine.cpp:5410](../vm/src/machine.cpp#L5410).
 
 ### WVM1112
 
 - Array Fill requires a mutable receiver and available value
 
-Definitions: [vm/src/machine.cpp:5066](../vm/src/machine.cpp#L5066).
+Definitions: [vm/src/machine.cpp:5418](../vm/src/machine.cpp#L5418).
 
 ### WVM1113
 
 - Array Reverse requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5073](../vm/src/machine.cpp#L5073).
+Definitions: [vm/src/machine.cpp:5425](../vm/src/machine.cpp#L5425).
 
 ### WVM1114
 
 - Array Sort requires a mutable array of orderable values
 
-Definitions: [vm/src/machine.cpp:5080](../vm/src/machine.cpp#L5080).
+Definitions: [vm/src/machine.cpp:5432](../vm/src/machine.cpp#L5432).
 
 ### WVM1115
 
 - Array Sorted requires orderable values
 
-Definitions: [vm/src/machine.cpp:5087](../vm/src/machine.cpp#L5087).
+Definitions: [vm/src/machine.cpp:5439](../vm/src/machine.cpp#L5439).
 
 ### WVM1116
 
@@ -3793,159 +3797,161 @@ Definitions: [vm/src/text_intrinsics.cpp:204](../vm/src/text_intrinsics.cpp#L204
 
 - Function reference requires a known function and callable type
 
-Definitions: [vm/src/machine.cpp:6363](../vm/src/machine.cpp#L6363).
+Definitions: [vm/src/machine.cpp:6720](../vm/src/machine.cpp#L6720).
 
 ### WVM1140
 
 - Function reference result register is invalid
 
-Definitions: [vm/src/machine.cpp:6365](../vm/src/machine.cpp#L6365).
+Definitions: [vm/src/machine.cpp:6722](../vm/src/machine.cpp#L6722).
 
 ### WVM1141
 
 - Closure creation does not match a known callable capture layout
 
-Definitions: [vm/src/machine.cpp:6374](../vm/src/machine.cpp#L6374).
+Definitions: [vm/src/machine.cpp:6731](../vm/src/machine.cpp#L6731).
 
 ### WVM1142
 
 - Closure creation reads an unavailable capture value
 
-Definitions: [vm/src/machine.cpp:6382](../vm/src/machine.cpp#L6382).
+Definitions: [vm/src/machine.cpp:6739](../vm/src/machine.cpp#L6739).
 
 ### WVM1143
 
 - Reference capture requires a live borrowed place
 
-Definitions: [vm/src/machine.cpp:6391](../vm/src/machine.cpp#L6391).
+Definitions: [vm/src/machine.cpp:6748](../vm/src/machine.cpp#L6748).
 
 ### WVM1144
 
 - Retained-self capture requires a live component or object
 
-Definitions: [vm/src/machine.cpp:6409](../vm/src/machine.cpp#L6409).
+Definitions: [vm/src/machine.cpp:6766](../vm/src/machine.cpp#L6766).
 
 ### WVM1145
 
 - Closure creation contains an unknown capture kind
 
-Definitions: [vm/src/machine.cpp:6414](../vm/src/machine.cpp#L6414).
+Definitions: [vm/src/machine.cpp:6771](../vm/src/machine.cpp#L6771).
 
 ### WVM1146
 
 - Closure result register is invalid
 - Native callable result register is invalid
+- Attribute Proceed result register is invalid
 
-Definitions: [vm/src/machine.cpp:6418](../vm/src/machine.cpp#L6418), [vm/src/machine.cpp:6445](../vm/src/machine.cpp#L6445).
+Definitions: [vm/src/machine.cpp:6775](../vm/src/machine.cpp#L6775), [vm/src/machine.cpp:6802](../vm/src/machine.cpp#L6802), [vm/src/machine.cpp:6820](../vm/src/machine.cpp#L6820).
 
 ### WVM1147
 
 - Indirect call requires an available function value
 
-Definitions: [vm/src/machine.cpp:6426](../vm/src/machine.cpp#L6426).
+Definitions: [vm/src/machine.cpp:6783](../vm/src/machine.cpp#L6783).
 
 ### WVM1148
 
 - Indirect call target is outside the module
 
-Definitions: [vm/src/machine.cpp:6451](../vm/src/machine.cpp#L6451).
+Definitions: [vm/src/machine.cpp:6825](../vm/src/machine.cpp#L6825).
 
 ### WVM1149
 
 - Indirect call lost a closure capture
 
-Definitions: [vm/src/machine.cpp:6459](../vm/src/machine.cpp#L6459).
+Definitions: [vm/src/machine.cpp:6833](../vm/src/machine.cpp#L6833).
 
 ### WVM1150
 
 - Native indirect call reads an unavailable argument
 - Indirect call reads an unavailable argument value
 
-Definitions: [vm/src/machine.cpp:6437](../vm/src/machine.cpp#L6437), [vm/src/machine.cpp:6466](../vm/src/machine.cpp#L6466).
+Definitions: [vm/src/machine.cpp:6794](../vm/src/machine.cpp#L6794), [vm/src/machine.cpp:6840](../vm/src/machine.cpp#L6840).
 
 ### WVM1151
 
 - Object cast requires a live object value
 
-Definitions: [vm/src/machine.cpp:6495](../vm/src/machine.cpp#L6495).
+Definitions: [vm/src/machine.cpp:6869](../vm/src/machine.cpp#L6869).
 
 ### WVM1152
 
 Definition: Upcast target is incompatible with the concrete object type.
 
-Definitions: [vm/src/machine.cpp:6497](../vm/src/machine.cpp#L6497).
+Definitions: [vm/src/machine.cpp:6871](../vm/src/machine.cpp#L6871).
 
 ### WVM1153
 
 Definition: Checked object cast failed for the concrete object type.
 
-Definitions: [vm/src/machine.cpp:6497](../vm/src/machine.cpp#L6497).
+Definitions: [vm/src/machine.cpp:6871](../vm/src/machine.cpp#L6871).
 
 ### WVM1154
 
 - Object cast result register is invalid
 
-Definitions: [vm/src/machine.cpp:6509](../vm/src/machine.cpp#L6509).
+Definitions: [vm/src/machine.cpp:6883](../vm/src/machine.cpp#L6883).
 
 ### WVM1155
 
 - Object type-test result register is invalid
 
-Definitions: [vm/src/machine.cpp:6519](../vm/src/machine.cpp#L6519).
+Definitions: [vm/src/machine.cpp:6893](../vm/src/machine.cpp#L6893).
 
 ### WVM1156
 
 - Object identity comparison requires two operands
 
-Definitions: [vm/src/machine.cpp:6526](../vm/src/machine.cpp#L6526).
+Definitions: [vm/src/machine.cpp:6900](../vm/src/machine.cpp#L6900).
 
 ### WVM1157
 
 - Object identity comparison reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6530](../vm/src/machine.cpp#L6530).
+Definitions: [vm/src/machine.cpp:6904](../vm/src/machine.cpp#L6904).
 
 ### WVM1158
 
 - Object identity comparison requires object or null operands
 
-Definitions: [vm/src/machine.cpp:6537](../vm/src/machine.cpp#L6537).
+Definitions: [vm/src/machine.cpp:6911](../vm/src/machine.cpp#L6911).
 
 ### WVM1159
 
 - Object identity comparison has an invalid comparison operator
 
-Definitions: [vm/src/machine.cpp:6544](../vm/src/machine.cpp#L6544).
+Definitions: [vm/src/machine.cpp:6918](../vm/src/machine.cpp#L6918).
 
 ### WVM1160
 
 - Object identity comparison result register is invalid
 
-Definitions: [vm/src/machine.cpp:6546](../vm/src/machine.cpp#L6546).
+Definitions: [vm/src/machine.cpp:6920](../vm/src/machine.cpp#L6920).
 
 ### WVM1161
 
 - Dynamic dispatch requires a live object receiver
 
-Definitions: [vm/src/machine.cpp:7404](../vm/src/machine.cpp#L7404).
+Definitions: [vm/src/machine.cpp:7778](../vm/src/machine.cpp#L7778).
 
 ### WVM1162
 
 - Concrete object type has no implementation for the requested method slot
 
-Definitions: [vm/src/machine.cpp:7408](../vm/src/machine.cpp#L7408).
+Definitions: [vm/src/machine.cpp:7782](../vm/src/machine.cpp#L7782).
 
 ### WVM1163
 
 - Dynamic dispatch resolved outside the module function table
 
-Definitions: [vm/src/machine.cpp:7410](../vm/src/machine.cpp#L7410).
+Definitions: [vm/src/machine.cpp:7784](../vm/src/machine.cpp#L7784).
 
 ### WVM1164
 
 - Wait requires an async task value
+- Task intrinsic requires an available async task receiver
 
-Definitions: [vm/src/machine.cpp:3541](../vm/src/machine.cpp#L3541).
+Definitions: [vm/src/machine.cpp:3615](../vm/src/machine.cpp#L3615), [vm/src/machine.cpp:4838](../vm/src/machine.cpp#L4838).
 
 ### WVM1165
 
@@ -3953,87 +3959,88 @@ Definitions: [vm/src/machine.cpp:3541](../vm/src/machine.cpp#L3541).
 - Async task was cancelled
 - Awaited async task was cancelled
 - Async task was cancelled before its continuation resumed
+- Blocking task owner was cancelled while waiting
 - Async task was cancelled at a cooperative suspension point
 
-Definitions: [vm/src/machine.cpp:1643](../vm/src/machine.cpp#L1643), [vm/src/machine.cpp:3013](../vm/src/machine.cpp#L3013), [vm/src/machine.cpp:3044](../vm/src/machine.cpp#L3044), [vm/src/machine.cpp:3555](../vm/src/machine.cpp#L3555), [vm/src/machine.cpp:3570](../vm/src/machine.cpp#L3570), [vm/src/machine.cpp:3599](../vm/src/machine.cpp#L3599), [vm/src/machine.cpp:3611](../vm/src/machine.cpp#L3611), [vm/src/machine.cpp:3631](../vm/src/machine.cpp#L3631), [vm/src/machine.cpp:3700](../vm/src/machine.cpp#L3700), [vm/src/machine.cpp:3762](../vm/src/machine.cpp#L3762), [vm/src/machine.cpp:7442](../vm/src/machine.cpp#L7442), [vm/src/machine.cpp:7478](../vm/src/machine.cpp#L7478).
+Definitions: [vm/src/machine.cpp:1704](../vm/src/machine.cpp#L1704), [vm/src/machine.cpp:3087](../vm/src/machine.cpp#L3087), [vm/src/machine.cpp:3118](../vm/src/machine.cpp#L3118), [vm/src/machine.cpp:3629](../vm/src/machine.cpp#L3629), [vm/src/machine.cpp:3668](../vm/src/machine.cpp#L3668), [vm/src/machine.cpp:3680](../vm/src/machine.cpp#L3680), [vm/src/machine.cpp:3700](../vm/src/machine.cpp#L3700), [vm/src/machine.cpp:3769](../vm/src/machine.cpp#L3769), [vm/src/machine.cpp:3831](../vm/src/machine.cpp#L3831), [vm/src/machine.cpp:4849](../vm/src/machine.cpp#L4849), [vm/src/machine.cpp:7816](../vm/src/machine.cpp#L7816), [vm/src/machine.cpp:7852](../vm/src/machine.cpp#L7852).
 
 ### WVM1166
 
 - Async task is already running or has an invalid state
 
-Definitions: [vm/src/machine.cpp:3574](../vm/src/machine.cpp#L3574).
+Definitions: [vm/src/machine.cpp:3643](../vm/src/machine.cpp#L3643).
 
 ### WVM1167
 
 - Async task lost a captured argument
 
-Definitions: [vm/src/machine.cpp:3583](../vm/src/machine.cpp#L3583), [vm/src/machine.cpp:3585](../vm/src/machine.cpp#L3585).
+Definitions: [vm/src/machine.cpp:3652](../vm/src/machine.cpp#L3652), [vm/src/machine.cpp:3654](../vm/src/machine.cpp#L3654).
 
 ### WVM1168
 
 - Async indirect-call result register is invalid
 
-Definitions: [vm/src/machine.cpp:6477](../vm/src/machine.cpp#L6477).
+Definitions: [vm/src/machine.cpp:6851](../vm/src/machine.cpp#L6851).
 
 ### WVM1169
 
 - Async call result register is invalid
 
-Definitions: [vm/src/machine.cpp:7377](../vm/src/machine.cpp#L7377).
+Definitions: [vm/src/machine.cpp:7751](../vm/src/machine.cpp#L7751).
 
 ### WVM1170
 
 - Async dynamic-call result register is invalid
 
-Definitions: [vm/src/machine.cpp:7425](../vm/src/machine.cpp#L7425).
+Definitions: [vm/src/machine.cpp:7799](../vm/src/machine.cpp#L7799).
 
 ### WVM1171
 
 - Coroutine suspension does not match its function state table
 
-Definitions: [vm/src/machine.cpp:7451](../vm/src/machine.cpp#L7451).
+Definitions: [vm/src/machine.cpp:7825](../vm/src/machine.cpp#L7825).
 
 ### WVM1172
 
 - Coroutine suspension state does not match its resume edge
 
-Definitions: [vm/src/machine.cpp:7456](../vm/src/machine.cpp#L7456).
+Definitions: [vm/src/machine.cpp:7830](../vm/src/machine.cpp#L7830).
 
 ### WVM1173
 
 - Coroutine await requires an async task operand
 
-Definitions: [vm/src/machine.cpp:7465](../vm/src/machine.cpp#L7465).
+Definitions: [vm/src/machine.cpp:7839](../vm/src/machine.cpp#L7839).
 
 ### WVM1174
 
 - Coroutine suspension carries an unsupported async operation
 
-Definitions: [vm/src/machine.cpp:7541](../vm/src/machine.cpp#L7541).
+Definitions: [vm/src/machine.cpp:7915](../vm/src/machine.cpp#L7915).
 
 ### WVM1175
 
 - Coroutine resume block does not exist
 
-Definitions: [vm/src/machine.cpp:3727](../vm/src/machine.cpp#L3727), [vm/src/machine.cpp:7545](../vm/src/machine.cpp#L7545).
+Definitions: [vm/src/machine.cpp:3796](../vm/src/machine.cpp#L3796), [vm/src/machine.cpp:7919](../vm/src/machine.cpp#L7919).
 
 ### WVM1176
 
 - Coroutine resume has no matching suspended payload
 
-Definitions: [vm/src/machine.cpp:7569](../vm/src/machine.cpp#L7569).
+Definitions: [vm/src/machine.cpp:7943](../vm/src/machine.cpp#L7943).
 
 ### WVM1177
 
 - Coroutine resume result register is invalid
 
-Definitions: [vm/src/machine.cpp:7571](../vm/src/machine.cpp#L7571).
+Definitions: [vm/src/machine.cpp:7945](../vm/src/machine.cpp#L7945).
 
 ### WVM1178
 
 - Enum constant does not match its canonical type metadata
 
-Definitions: [vm/src/machine.cpp:4513](../vm/src/machine.cpp#L4513).
+Definitions: [vm/src/machine.cpp:4821](../vm/src/machine.cpp#L4821).
 
 ### WVM1179
 
@@ -4041,31 +4048,31 @@ Definitions: [vm/src/machine.cpp:4513](../vm/src/machine.cpp#L4513).
 - Enum intrinsic target metadata is invalid
 - Enum intrinsic receiver is not an integer value
 
-Definitions: [vm/src/machine.cpp:4628](../vm/src/machine.cpp#L4628), [vm/src/machine.cpp:4633](../vm/src/machine.cpp#L4633), [vm/src/machine.cpp:4645](../vm/src/machine.cpp#L4645).
+Definitions: [vm/src/machine.cpp:4980](../vm/src/machine.cpp#L4980), [vm/src/machine.cpp:4985](../vm/src/machine.cpp#L4985), [vm/src/machine.cpp:4997](../vm/src/machine.cpp#L4997).
 
 ### WVM1180
 
 - Flagset intrinsic requires an integer mask operand
 
-Definitions: [vm/src/machine.cpp:4680](../vm/src/machine.cpp#L4680).
+Definitions: [vm/src/machine.cpp:5032](../vm/src/machine.cpp#L5032).
 
 ### WVM1181
 
 - Enum or flagset intrinsic is not implemented: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:4696](../vm/src/machine.cpp#L4696).
+Definitions: [vm/src/machine.cpp:5048](../vm/src/machine.cpp#L5048).
 
 ### WVM1182
 
 - Any boxing requires an available payload
 
-Definitions: [vm/src/machine.cpp:5294](../vm/src/machine.cpp#L5294).
+Definitions: [vm/src/machine.cpp:5646](../vm/src/machine.cpp#L5646).
 
 ### WVM1183
 
 - Any test or cast requires a live boxed value
 
-Definitions: [vm/src/machine.cpp:5357](../vm/src/machine.cpp#L5357).
+Definitions: [vm/src/machine.cpp:5709](../vm/src/machine.cpp#L5709).
 
 ### WVM1184
 
@@ -4073,87 +4080,87 @@ Definitions: [vm/src/machine.cpp:5357](../vm/src/machine.cpp#L5357).
 - Checked any cast failed for the requested target type
 - Checked any cast cannot borrow a non-object payload
 
-Definitions: [vm/src/machine.cpp:5314](../vm/src/machine.cpp#L5314), [vm/src/machine.cpp:5374](../vm/src/machine.cpp#L5374), [vm/src/machine.cpp:5382](../vm/src/machine.cpp#L5382).
+Definitions: [vm/src/machine.cpp:5666](../vm/src/machine.cpp#L5666), [vm/src/machine.cpp:5726](../vm/src/machine.cpp#L5726), [vm/src/machine.cpp:5734](../vm/src/machine.cpp#L5734).
 
 ### WVM1185
 
 - Nullable wrapping requires an available payload
 
-Definitions: [vm/src/machine.cpp:5395](../vm/src/machine.cpp#L5395).
+Definitions: [vm/src/machine.cpp:5747](../vm/src/machine.cpp#L5747).
 
 ### WVM1186
 
 - Nullable unwrap requires an available value
 
-Definitions: [vm/src/machine.cpp:5406](../vm/src/machine.cpp#L5406).
+Definitions: [vm/src/machine.cpp:5758](../vm/src/machine.cpp#L5758).
 
 ### WVM1187
 
 - Nullable value does not contain a payload
 
-Definitions: [vm/src/machine.cpp:5408](../vm/src/machine.cpp#L5408).
+Definitions: [vm/src/machine.cpp:5760](../vm/src/machine.cpp#L5760).
 
 ### WVM1188
 
 - Array Get requires canonical Option storage
 - Variant operation requires canonical option/result storage
 
-Definitions: [vm/src/machine.cpp:4902](../vm/src/machine.cpp#L4902), [vm/src/machine.cpp:5424](../vm/src/machine.cpp#L5424).
+Definitions: [vm/src/machine.cpp:5254](../vm/src/machine.cpp#L5254), [vm/src/machine.cpp:5776](../vm/src/machine.cpp#L5776).
 
 ### WVM1189
 
 - Result does not contain a success value
 
-Definitions: [vm/src/machine.cpp:5443](../vm/src/machine.cpp#L5443).
+Definitions: [vm/src/machine.cpp:5795](../vm/src/machine.cpp#L5795).
 
 ### WVM1190
 
 - Variant payload is outside its canonical field layout
 
-Definitions: [vm/src/machine.cpp:5446](../vm/src/machine.cpp#L5446).
+Definitions: [vm/src/machine.cpp:5798](../vm/src/machine.cpp#L5798).
 
 ### WVM1191
 
 - Iterator creation result type is not an iterator
 
-Definitions: [vm/src/machine.cpp:5458](../vm/src/machine.cpp#L5458).
+Definitions: [vm/src/machine.cpp:5810](../vm/src/machine.cpp#L5810).
 
 ### WVM1192
 
 - Range iterator requires three compatible integer values
 
-Definitions: [vm/src/machine.cpp:5466](../vm/src/machine.cpp#L5466).
+Definitions: [vm/src/machine.cpp:5818](../vm/src/machine.cpp#L5818).
 
 ### WVM1193
 
 - Range iterator step cannot be zero
 
-Definitions: [vm/src/machine.cpp:5470](../vm/src/machine.cpp#L5470).
+Definitions: [vm/src/machine.cpp:5822](../vm/src/machine.cpp#L5822).
 
 ### WVM1194
 
 - Container iterator source does not match its selector
 - Container iterator has an invalid operand shape
 
-Definitions: [vm/src/machine.cpp:5481](../vm/src/machine.cpp#L5481), [vm/src/machine.cpp:5492](../vm/src/machine.cpp#L5492).
+Definitions: [vm/src/machine.cpp:5833](../vm/src/machine.cpp#L5833), [vm/src/machine.cpp:5844](../vm/src/machine.cpp#L5844).
 
 ### WVM1195
 
 - Container iterator step must be a positive integer
 
-Definitions: [vm/src/machine.cpp:5488](../vm/src/machine.cpp#L5488).
+Definitions: [vm/src/machine.cpp:5840](../vm/src/machine.cpp#L5840).
 
 ### WVM1196
 
 - Iterator selector is not implemented: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:5497](../vm/src/machine.cpp#L5497).
+Definitions: [vm/src/machine.cpp:5849](../vm/src/machine.cpp#L5849).
 
 ### WVM1197
 
 - Iterator operation requires a live iterator value
 
-Definitions: [vm/src/machine.cpp:5509](../vm/src/machine.cpp#L5509).
+Definitions: [vm/src/machine.cpp:5861](../vm/src/machine.cpp#L5861).
 
 ### WVM1198
 
@@ -4162,7 +4169,7 @@ Definitions: [vm/src/machine.cpp:5509](../vm/src/machine.cpp#L5509).
 - Range iterator state is not integer-compatible
 - Container iterator source is unavailable
 
-Definitions: [vm/src/machine.cpp:5564](../vm/src/machine.cpp#L5564), [vm/src/machine.cpp:5678](../vm/src/machine.cpp#L5678), [vm/src/machine.cpp:5705](../vm/src/machine.cpp#L5705), [vm/src/machine.cpp:5711](../vm/src/machine.cpp#L5711).
+Definitions: [vm/src/machine.cpp:5916](../vm/src/machine.cpp#L5916), [vm/src/machine.cpp:6030](../vm/src/machine.cpp#L6030), [vm/src/machine.cpp:6057](../vm/src/machine.cpp#L6057), [vm/src/machine.cpp:6063](../vm/src/machine.cpp#L6063).
 
 ### WVM1199
 
@@ -4170,19 +4177,19 @@ Definitions: [vm/src/machine.cpp:5564](../vm/src/machine.cpp#L5564), [vm/src/mac
 - Container iterator has no current value
 - Iterator current value is unavailable
 
-Definitions: [vm/src/machine.cpp:5579](../vm/src/machine.cpp#L5579), [vm/src/machine.cpp:5588](../vm/src/machine.cpp#L5588), [vm/src/machine.cpp:5643](../vm/src/machine.cpp#L5643).
+Definitions: [vm/src/machine.cpp:5931](../vm/src/machine.cpp#L5931), [vm/src/machine.cpp:5940](../vm/src/machine.cpp#L5940), [vm/src/machine.cpp:5995](../vm/src/machine.cpp#L5995).
 
 ### WVM1200
 
 - Array iterator field projection is invalid
 
-Definitions: [vm/src/machine.cpp:5615](../vm/src/machine.cpp#L5615), [vm/src/machine.cpp:5620](../vm/src/machine.cpp#L5620).
+Definitions: [vm/src/machine.cpp:5967](../vm/src/machine.cpp#L5967), [vm/src/machine.cpp:5972](../vm/src/machine.cpp#L5972).
 
 ### WVM1201
 
 - Dictionary iterator projection is invalid
 
-Definitions: [vm/src/machine.cpp:5639](../vm/src/machine.cpp#L5639).
+Definitions: [vm/src/machine.cpp:5991](../vm/src/machine.cpp#L5991).
 
 ### WVM1202
 
@@ -4190,26 +4197,26 @@ Definitions: [vm/src/machine.cpp:5639](../vm/src/machine.cpp#L5639).
 - Result propagation target has no canonical result layout
 - Result propagation target fields are unavailable
 
-Definitions: [vm/src/machine.cpp:7585](../vm/src/machine.cpp#L7585), [vm/src/machine.cpp:7590](../vm/src/machine.cpp#L7590), [vm/src/machine.cpp:7595](../vm/src/machine.cpp#L7595).
+Definitions: [vm/src/machine.cpp:7959](../vm/src/machine.cpp#L7959), [vm/src/machine.cpp:7964](../vm/src/machine.cpp#L7964), [vm/src/machine.cpp:7969](../vm/src/machine.cpp#L7969).
 
 ### WVM1204
 
 - Async task failure lost its terminal-state race
 - Async task completion lost its terminal-state race
 
-Definitions: [vm/src/machine.cpp:3614](../vm/src/machine.cpp#L3614), [vm/src/machine.cpp:3634](../vm/src/machine.cpp#L3634).
+Definitions: [vm/src/machine.cpp:3683](../vm/src/machine.cpp#L3683), [vm/src/machine.cpp:3703](../vm/src/machine.cpp#L3703).
 
 ### WVM1205
 
 - VM execution was aborted by the debug observer
 
-Definitions: [vm/src/machine.cpp:4067](../vm/src/machine.cpp#L4067).
+Definitions: [vm/src/machine.cpp:4359](../vm/src/machine.cpp#L4359).
 
 ### WVM1206
 
 - VM debug observer threw across the runtime boundary
 
-Definitions: [vm/src/machine.cpp:4060](../vm/src/machine.cpp#L4060).
+Definitions: [vm/src/machine.cpp:4352](../vm/src/machine.cpp#L4352).
 
 ### WVM1207
 
@@ -4217,7 +4224,7 @@ Definitions: [vm/src/machine.cpp:4060](../vm/src/machine.cpp#L4060).
 - VM executor owner dispatch failed
 - VM executor continuation threw across the runtime boundary
 
-Definitions: [vm/src/machine.cpp:3510](../vm/src/machine.cpp#L3510), [vm/src/machine.cpp:3675](../vm/src/machine.cpp#L3675), [vm/src/machine.cpp:3807](../vm/src/machine.cpp#L3807), [vm/src/machine.cpp:3812](../vm/src/machine.cpp#L3812).
+Definitions: [vm/src/machine.cpp:3584](../vm/src/machine.cpp#L3584), [vm/src/machine.cpp:3744](../vm/src/machine.cpp#L3744), [vm/src/machine.cpp:3876](../vm/src/machine.cpp#L3876), [vm/src/machine.cpp:3881](../vm/src/machine.cpp#L3881).
 
 ### WVM1208
 
@@ -4225,14 +4232,14 @@ Definitions: [vm/src/machine.cpp:3510](../vm/src/machine.cpp#L3510), [vm/src/mac
 - Coroutine executor switch has no runnable target
 - Coroutine executor queue rejected its continuation
 
-Definitions: [vm/src/machine.cpp:3747](../vm/src/machine.cpp#L3747), [vm/src/machine.cpp:7554](../vm/src/machine.cpp#L7554), [vm/src/machine.cpp:7558](../vm/src/machine.cpp#L7558).
+Definitions: [vm/src/machine.cpp:3816](../vm/src/machine.cpp#L3816), [vm/src/machine.cpp:7928](../vm/src/machine.cpp#L7928), [vm/src/machine.cpp:7932](../vm/src/machine.cpp#L7932).
 
 ### WVM1209
 
 - Await continuation lost its VM frame
 - Coroutine await has no owning async task
 
-Definitions: [vm/src/machine.cpp:3717](../vm/src/machine.cpp#L3717), [vm/src/machine.cpp:7493](../vm/src/machine.cpp#L7493).
+Definitions: [vm/src/machine.cpp:3786](../vm/src/machine.cpp#L3786), [vm/src/machine.cpp:7867](../vm/src/machine.cpp#L7867).
 
 ### WVM1210
 
@@ -4240,7 +4247,7 @@ Definitions: [vm/src/machine.cpp:3717](../vm/src/machine.cpp#L3717), [vm/src/mac
 - VM destructor threw a non-standard exception while unwinding
 - VM await continuation dispatch failed
 
-Definitions: [vm/src/machine.cpp:1552](../vm/src/machine.cpp#L1552), [vm/src/machine.cpp:1557](../vm/src/machine.cpp#L1557), [vm/src/machine.cpp:7523](../vm/src/machine.cpp#L7523).
+Definitions: [vm/src/machine.cpp:1588](../vm/src/machine.cpp#L1588), [vm/src/machine.cpp:1593](../vm/src/machine.cpp#L1593), [vm/src/machine.cpp:7897](../vm/src/machine.cpp#L7897).
 
 ### WVM1211
 
@@ -4251,13 +4258,13 @@ Definitions: [vm/src/machine.cpp:1552](../vm/src/machine.cpp#L1552), [vm/src/mac
 - Native callback cleanup failed while running a destructor
 - Native copy-back cleanup failed while running a destructor
 
-Definitions: [vm/src/machine.cpp:5280](../vm/src/machine.cpp#L5280), [vm/src/machine.cpp:5918](../vm/src/machine.cpp#L5918), [vm/src/machine.cpp:6309](../vm/src/machine.cpp#L6309), [vm/src/machine.cpp:6330](../vm/src/machine.cpp#L6330), [vm/src/machine.cpp:6352](../vm/src/machine.cpp#L6352), [vm/src/machine.cpp:7132](../vm/src/machine.cpp#L7132), [vm/src/machine.cpp:7224](../vm/src/machine.cpp#L7224).
+Definitions: [vm/src/machine.cpp:3901](../vm/src/machine.cpp#L3901), [vm/src/machine.cpp:4195](../vm/src/machine.cpp#L4195), [vm/src/machine.cpp:4231](../vm/src/machine.cpp#L4231), [vm/src/machine.cpp:5632](../vm/src/machine.cpp#L5632), [vm/src/machine.cpp:6274](../vm/src/machine.cpp#L6274), [vm/src/machine.cpp:6666](../vm/src/machine.cpp#L6666), [vm/src/machine.cpp:6687](../vm/src/machine.cpp#L6687), [vm/src/machine.cpp:6709](../vm/src/machine.cpp#L6709), [vm/src/machine.cpp:7506](../vm/src/machine.cpp#L7506), [vm/src/machine.cpp:7598](../vm/src/machine.cpp#L7598).
 
 ### WVM1212
 
 - Async argument cleanup failed while running a destructor
 
-Definitions: [vm/src/machine.cpp:3620](../vm/src/machine.cpp#L3620), [vm/src/machine.cpp:3796](../vm/src/machine.cpp#L3796).
+Definitions: [vm/src/machine.cpp:3689](../vm/src/machine.cpp#L3689), [vm/src/machine.cpp:3865](../vm/src/machine.cpp#L3865).
 
 ### WVM1220
 
@@ -4265,13 +4272,13 @@ Definitions: [vm/src/machine.cpp:3620](../vm/src/machine.cpp#L3620), [vm/src/mac
 - Native invocation target has no native binding metadata
 - Native function is not registered: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:6553](../vm/src/machine.cpp#L6553), [vm/src/machine.cpp:6556](../vm/src/machine.cpp#L6556), [vm/src/machine.cpp:6640](../vm/src/machine.cpp#L6640).
+Definitions: [vm/src/machine.cpp:6927](../vm/src/machine.cpp#L6927), [vm/src/machine.cpp:6930](../vm/src/machine.cpp#L6930), [vm/src/machine.cpp:7014](../vm/src/machine.cpp#L7014).
 
 ### WVM1221
 
 - Native invocation argument count does not match its ABI plan
 
-Definitions: [vm/src/machine.cpp:6558](../vm/src/machine.cpp#L6558).
+Definitions: [vm/src/machine.cpp:6932](../vm/src/machine.cpp#L6932).
 
 ### WVM1222
 
@@ -4279,7 +4286,7 @@ Definitions: [vm/src/machine.cpp:6558](../vm/src/machine.cpp#L6558).
 - Native callable failed with ABI status {dynamic context}
 - Native invocation '{dynamic context}' failed: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:2254](../vm/src/machine.cpp#L2254), [vm/src/machine.cpp:2292](../vm/src/machine.cpp#L2292), [vm/src/machine.cpp:7233](../vm/src/machine.cpp#L7233).
+Definitions: [vm/src/machine.cpp:2328](../vm/src/machine.cpp#L2328), [vm/src/machine.cpp:2366](../vm/src/machine.cpp#L2366), [vm/src/machine.cpp:7607](../vm/src/machine.cpp#L7607).
 
 ### WVM1223
 
@@ -4301,7 +4308,7 @@ Definitions: [vm/src/machine.cpp:2254](../vm/src/machine.cpp#L2254), [vm/src/mac
 - Native thunk does not advertise task-source input support; rebuild its producer
 - Native callable result requires a task-source-aware producer
 
-Definitions: [vm/src/machine.cpp:2247](../vm/src/machine.cpp#L2247), [vm/src/machine.cpp:4176](../vm/src/machine.cpp#L4176), [vm/src/machine.cpp:4915](../vm/src/machine.cpp#L4915), [vm/src/machine.cpp:6111](../vm/src/machine.cpp#L6111), [vm/src/machine.cpp:6119](../vm/src/machine.cpp#L6119), [vm/src/machine.cpp:6133](../vm/src/machine.cpp#L6133), [vm/src/machine.cpp:6745](../vm/src/machine.cpp#L6745), [vm/src/machine.cpp:6752](../vm/src/machine.cpp#L6752), [vm/src/machine.cpp:6755](../vm/src/machine.cpp#L6755), [vm/src/machine.cpp:6775](../vm/src/machine.cpp#L6775), [vm/src/machine.cpp:6790](../vm/src/machine.cpp#L6790), [vm/src/machine.cpp:6806](../vm/src/machine.cpp#L6806), [vm/src/machine.cpp:6812](../vm/src/machine.cpp#L6812), [vm/src/machine.cpp:6851](../vm/src/machine.cpp#L6851), [vm/src/machine.cpp:6910](../vm/src/machine.cpp#L6910), [vm/src/machine.cpp:6919](../vm/src/machine.cpp#L6919), [vm/src/machine.cpp:6940](../vm/src/machine.cpp#L6940), [vm/src/machine.cpp:6945](../vm/src/machine.cpp#L6945), [vm/src/machine.cpp:6969](../vm/src/machine.cpp#L6969), [vm/src/machine.cpp:6978](../vm/src/machine.cpp#L6978), [vm/src/machine.cpp:7059](../vm/src/machine.cpp#L7059), [vm/src/machine.cpp:7087](../vm/src/machine.cpp#L7087), [vm/src/machine.cpp:7112](../vm/src/machine.cpp#L7112), [vm/src/machine.cpp:7244](../vm/src/machine.cpp#L7244).
+Definitions: [vm/src/machine.cpp:2321](../vm/src/machine.cpp#L2321), [vm/src/machine.cpp:4468](../vm/src/machine.cpp#L4468), [vm/src/machine.cpp:5267](../vm/src/machine.cpp#L5267), [vm/src/machine.cpp:6468](../vm/src/machine.cpp#L6468), [vm/src/machine.cpp:6476](../vm/src/machine.cpp#L6476), [vm/src/machine.cpp:6490](../vm/src/machine.cpp#L6490), [vm/src/machine.cpp:7119](../vm/src/machine.cpp#L7119), [vm/src/machine.cpp:7126](../vm/src/machine.cpp#L7126), [vm/src/machine.cpp:7129](../vm/src/machine.cpp#L7129), [vm/src/machine.cpp:7149](../vm/src/machine.cpp#L7149), [vm/src/machine.cpp:7164](../vm/src/machine.cpp#L7164), [vm/src/machine.cpp:7180](../vm/src/machine.cpp#L7180), [vm/src/machine.cpp:7186](../vm/src/machine.cpp#L7186), [vm/src/machine.cpp:7225](../vm/src/machine.cpp#L7225), [vm/src/machine.cpp:7284](../vm/src/machine.cpp#L7284), [vm/src/machine.cpp:7293](../vm/src/machine.cpp#L7293), [vm/src/machine.cpp:7314](../vm/src/machine.cpp#L7314), [vm/src/machine.cpp:7319](../vm/src/machine.cpp#L7319), [vm/src/machine.cpp:7343](../vm/src/machine.cpp#L7343), [vm/src/machine.cpp:7352](../vm/src/machine.cpp#L7352), [vm/src/machine.cpp:7433](../vm/src/machine.cpp#L7433), [vm/src/machine.cpp:7461](../vm/src/machine.cpp#L7461), [vm/src/machine.cpp:7487](../vm/src/machine.cpp#L7487), [vm/src/machine.cpp:7618](../vm/src/machine.cpp#L7618).
 
 ### WVM1224
 
@@ -4320,7 +4327,7 @@ Definitions: [vm/src/machine.cpp:2247](../vm/src/machine.cpp#L2247), [vm/src/mac
 - Native result conversion failed: {dynamic context}
 - Native result register is invalid
 
-Definitions: [vm/src/machine.cpp:5342](../vm/src/machine.cpp#L5342), [vm/src/machine.cpp:5344](../vm/src/machine.cpp#L5344), [vm/src/machine.cpp:5348](../vm/src/machine.cpp#L5348), [vm/src/machine.cpp:6642](../vm/src/machine.cpp#L6642), [vm/src/machine.cpp:7237](../vm/src/machine.cpp#L7237), [vm/src/machine.cpp:7265](../vm/src/machine.cpp#L7265), [vm/src/machine.cpp:7270](../vm/src/machine.cpp#L7270), [vm/src/machine.cpp:7306](../vm/src/machine.cpp#L7306), [vm/src/machine.cpp:7309](../vm/src/machine.cpp#L7309), [vm/src/machine.cpp:7319](../vm/src/machine.cpp#L7319), [vm/src/machine.cpp:7322](../vm/src/machine.cpp#L7322), [vm/src/machine.cpp:7340](../vm/src/machine.cpp#L7340), [vm/src/machine.cpp:7352](../vm/src/machine.cpp#L7352), [vm/src/machine.cpp:7355](../vm/src/machine.cpp#L7355).
+Definitions: [vm/src/machine.cpp:5694](../vm/src/machine.cpp#L5694), [vm/src/machine.cpp:5696](../vm/src/machine.cpp#L5696), [vm/src/machine.cpp:5700](../vm/src/machine.cpp#L5700), [vm/src/machine.cpp:7016](../vm/src/machine.cpp#L7016), [vm/src/machine.cpp:7611](../vm/src/machine.cpp#L7611), [vm/src/machine.cpp:7639](../vm/src/machine.cpp#L7639), [vm/src/machine.cpp:7644](../vm/src/machine.cpp#L7644), [vm/src/machine.cpp:7680](../vm/src/machine.cpp#L7680), [vm/src/machine.cpp:7683](../vm/src/machine.cpp#L7683), [vm/src/machine.cpp:7693](../vm/src/machine.cpp#L7693), [vm/src/machine.cpp:7696](../vm/src/machine.cpp#L7696), [vm/src/machine.cpp:7714](../vm/src/machine.cpp#L7714), [vm/src/machine.cpp:7726](../vm/src/machine.cpp#L7726), [vm/src/machine.cpp:7729](../vm/src/machine.cpp#L7729).
 
 ### WVM1225
 
@@ -4338,7 +4345,7 @@ Definitions: [vm/src/machine.cpp:5342](../vm/src/machine.cpp#L5342), [vm/src/mac
 - Native async result requires a registered task bridge and one payload
 - Native async payload cannot be represented by the VM ABI bridge
 
-Definitions: [vm/src/machine.cpp:1263](../vm/src/machine.cpp#L1263), [vm/src/machine.cpp:6394](../vm/src/machine.cpp#L6394), [vm/src/machine.cpp:6428](../vm/src/machine.cpp#L6428), [vm/src/machine.cpp:6747](../vm/src/machine.cpp#L6747), [vm/src/machine.cpp:6825](../vm/src/machine.cpp#L6825), [vm/src/machine.cpp:6836](../vm/src/machine.cpp#L6836), [vm/src/machine.cpp:6884](../vm/src/machine.cpp#L6884), [vm/src/machine.cpp:6908](../vm/src/machine.cpp#L6908), [vm/src/machine.cpp:6964](../vm/src/machine.cpp#L6964), [vm/src/machine.cpp:6966](../vm/src/machine.cpp#L6966), [vm/src/machine.cpp:7022](../vm/src/machine.cpp#L7022), [vm/src/machine.cpp:7053](../vm/src/machine.cpp#L7053), [vm/src/machine.cpp:7329](../vm/src/machine.cpp#L7329), [vm/src/machine.cpp:7333](../vm/src/machine.cpp#L7333).
+Definitions: [vm/src/machine.cpp:1297](../vm/src/machine.cpp#L1297), [vm/src/machine.cpp:6751](../vm/src/machine.cpp#L6751), [vm/src/machine.cpp:6785](../vm/src/machine.cpp#L6785), [vm/src/machine.cpp:7121](../vm/src/machine.cpp#L7121), [vm/src/machine.cpp:7199](../vm/src/machine.cpp#L7199), [vm/src/machine.cpp:7210](../vm/src/machine.cpp#L7210), [vm/src/machine.cpp:7258](../vm/src/machine.cpp#L7258), [vm/src/machine.cpp:7282](../vm/src/machine.cpp#L7282), [vm/src/machine.cpp:7338](../vm/src/machine.cpp#L7338), [vm/src/machine.cpp:7340](../vm/src/machine.cpp#L7340), [vm/src/machine.cpp:7396](../vm/src/machine.cpp#L7396), [vm/src/machine.cpp:7427](../vm/src/machine.cpp#L7427), [vm/src/machine.cpp:7703](../vm/src/machine.cpp#L7703), [vm/src/machine.cpp:7707](../vm/src/machine.cpp#L7707).
 
 ### WVM1226
 
@@ -4349,13 +4356,13 @@ Definitions: [vm/src/machine.cpp:1263](../vm/src/machine.cpp#L1263), [vm/src/mac
 - Native task result conversion failed: {dynamic context}
 - Native task cancellation failed with ABI status {dynamic context}
 
-Definitions: [vm/src/machine.cpp:1291](../vm/src/machine.cpp#L1291), [vm/src/machine.cpp:1314](../vm/src/machine.cpp#L1314), [vm/src/machine.cpp:1349](../vm/src/machine.cpp#L1349), [vm/src/machine.cpp:1368](../vm/src/machine.cpp#L1368), [vm/src/machine.cpp:1383](../vm/src/machine.cpp#L1383), [vm/src/machine.cpp:1419](../vm/src/machine.cpp#L1419).
+Definitions: [vm/src/machine.cpp:1326](../vm/src/machine.cpp#L1326), [vm/src/machine.cpp:1349](../vm/src/machine.cpp#L1349), [vm/src/machine.cpp:1384](../vm/src/machine.cpp#L1384), [vm/src/machine.cpp:1403](../vm/src/machine.cpp#L1403), [vm/src/machine.cpp:1418](../vm/src/machine.cpp#L1418), [vm/src/machine.cpp:1454](../vm/src/machine.cpp#L1454).
 
 ### WVM1240
 
 - Generic declaration requires a concrete function specialization
 
-Definitions: [vm/src/machine.cpp:1882](../vm/src/machine.cpp#L1882), [vm/src/machine.cpp:3850](../vm/src/machine.cpp#L3850).
+Definitions: [vm/src/machine.cpp:1952](../vm/src/machine.cpp#L1952), [vm/src/machine.cpp:4045](../vm/src/machine.cpp#L4045).
 
 ### WVM1241
 
@@ -4364,14 +4371,14 @@ Definition: VM object-layout indexing failed while loading the verified bytecode
 Detailed message: dynamically supplied by the reporting path.
 Message expression: `std::move(layoutError)`.
 
-Definitions: [vm/src/machine.cpp:1756](../vm/src/machine.cpp#L1756).
+Definitions: [vm/src/machine.cpp:1817](../vm/src/machine.cpp#L1817).
 
 ### WVM1242
 
 - {dynamic context}Global initialization failed: {dynamic context}
 - Global initialization failed with an unknown host exception
 
-Definitions: [vm/src/machine.cpp:1696](../vm/src/machine.cpp#L1696), [vm/src/machine.cpp:1700](../vm/src/machine.cpp#L1700).
+Definitions: [vm/src/machine.cpp:1757](../vm/src/machine.cpp#L1757), [vm/src/machine.cpp:1761](../vm/src/machine.cpp#L1761).
 
 ### WVM1243
 
@@ -4379,21 +4386,41 @@ Definitions: [vm/src/machine.cpp:1696](../vm/src/machine.cpp#L1696), [vm/src/mac
 - Pack Array requires concrete pack storage metadata
 - Pack storage copy has an incompatible concrete shape
 - Pack Array operand count differs from its concrete storage
+- Singleton pack payload type differs from its concrete storage
 
-Definitions: [vm/src/machine.cpp:4526](../vm/src/machine.cpp#L4526), [vm/src/machine.cpp:4535](../vm/src/machine.cpp#L4535), [vm/src/machine.cpp:4545](../vm/src/machine.cpp#L4545), [vm/src/machine.cpp:4552](../vm/src/machine.cpp#L4552).
+Definitions: [vm/src/machine.cpp:4863](../vm/src/machine.cpp#L4863), [vm/src/machine.cpp:4872](../vm/src/machine.cpp#L4872), [vm/src/machine.cpp:4895](../vm/src/machine.cpp#L4895), [vm/src/machine.cpp:4902](../vm/src/machine.cpp#L4902), [vm/src/machine.cpp:4904](../vm/src/machine.cpp#L4904).
 
 ### WVM1244
 
 - Pack Array reads an unavailable operand
 - Pack intrinsic requires one initialized pack receiver
 
-Definitions: [vm/src/machine.cpp:4557](../vm/src/machine.cpp#L4557), [vm/src/machine.cpp:4584](../vm/src/machine.cpp#L4584).
+Definitions: [vm/src/machine.cpp:4909](../vm/src/machine.cpp#L4909), [vm/src/machine.cpp:4936](../vm/src/machine.cpp#L4936).
 
 ### WVM1245
 
 - Pack element projection is outside its concrete storage
 
-Definitions: [vm/src/machine.cpp:4593](../vm/src/machine.cpp#L4593).
+Definitions: [vm/src/machine.cpp:4945](../vm/src/machine.cpp#L4945).
+
+### WVM1250
+
+- Attribute processor hook is outside the module
+- Attribute processor hook argument count is invalid
+- Attribute processor hook argument type is invalid
+- Attribute precondition must return a boolean
+- Async Around processors are not supported
+- Attribute processor requires a concrete object type
+- Attribute processor has no concrete object layout
+
+Definitions: [vm/src/behavior_pipeline_internal.cpp:138](../vm/src/behavior_pipeline_internal.cpp#L138), [vm/src/behavior_pipeline_internal.cpp:85](../vm/src/behavior_pipeline_internal.cpp#L85), [vm/src/behavior_pipeline_internal.cpp:94](../vm/src/behavior_pipeline_internal.cpp#L94), [vm/src/behavior_pipeline_internal.cpp:97](../vm/src/behavior_pipeline_internal.cpp#L97), [vm/src/machine.cpp:1830](../vm/src/machine.cpp#L1830), [vm/src/machine.cpp:3950](../vm/src/machine.cpp#L3950), [vm/src/machine.cpp:3953](../vm/src/machine.cpp#L3953), [vm/src/machine.cpp:3964](../vm/src/machine.cpp#L3964).
+
+### WVM1251
+
+- Attribute Proceed may be invoked at most once
+- Attribute Proceed does not accept arguments
+
+Definitions: [vm/src/behavior_pipeline_internal.cpp:222](../vm/src/behavior_pipeline_internal.cpp#L222), [vm/src/machine.cpp:6811](../vm/src/machine.cpp#L6811).
 
 ## Native, SDK and std status/error enums
 

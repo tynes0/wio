@@ -1,0 +1,49 @@
+use std::attribute as attr;
+use std::console as console;
+
+mut trace: string = "";
+
+[From(attr::AroundProcessor)]
+object Wrapper
+{
+    public fn Around(proceed: fn())
+    {
+        trace += "around>";
+        proceed();
+        trace += "exit";
+    }
+}
+
+[From(attr::PreProcessor)]
+object Before
+{
+    public fn Before()
+    {
+        trace += "pre>";
+    }
+}
+
+[From(attr::PostProcessor)]
+object After
+{
+    public fn After()
+    {
+        trace += "post>";
+    }
+}
+
+[attribute::Processor(Wrapper), attribute::Processor(Before), attribute::Processor(After)]
+attribute Traced() for fn;
+
+[Traced]
+fn Work()
+{
+    trace += "body>";
+}
+
+fn Entry() -> i32
+{
+    Work();
+    console::PrintLine!(trace);
+    return trace == "around>pre>body>post>exit" ? 0 : 1;
+}

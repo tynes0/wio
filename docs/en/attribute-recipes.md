@@ -86,12 +86,9 @@ fn Entry() -> i32 {
 }
 ```
 
-Expected output is `around>pre>body>post>exit`, exit 0. Current VM restriction
-`*` (KI-030): this
-isolated recipe prints only `body>` and exits 1. Native produces the full trace;
-compile-time composition and checked derive examples below/above pass both
-backends. This is a pipeline qualification defect, not an alternate VM contract.
-The [issue register](../WIO_KNOWN_ISSUES.md) records the exact scope.
+Expected output on both backends is `around>pre>body>post>exit`, exit 0.
+The VM invocation defect KI-030 is corrected in 0.20.22; the
+[issue register](../WIO_KNOWN_ISSUES.md) records its retained reproducer and scope.
 
 Around encloses the pipeline and can invoke its supported
 proceed capability at most once. Skipping proceed intentionally replaces/skips
@@ -99,6 +96,11 @@ the body. It cannot store or return proceed, capture it into an escaping callabl
 or invoke it twice. A result-bearing Around must return the target's supported
 result type. Async Around is rejected; pre/post/finally run inside supported
 async invocation lifetimes rather than forcing the caller to wait.
+
+Skipping Around's proceed also skips its enclosed Pre/Post/Finally pipeline.
+A false Pre guard returns before the body and skips Post/Finally in the current
+0.20 contract. Processor objects still destruct in reverse construction order;
+unconsumed owning parameters are released afterward.
 
 Post observes successful completion; Finally covers supported completion paths
 once, including failure. Resolved entry phases execute forward and exit phases

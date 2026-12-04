@@ -5,7 +5,16 @@ include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
-    foreach(parity_fixture IN ITEMS component_values application_delta movement hash numeric_fit owned_resources owned_globals array_get tuple_make tuple_cleanup tuple_short_pack tuple_short_repro nullable_flow nullable_fields nullable_compound_repro nullable_field_repro object_return_chain field_receiver_lifetime borrowed_capture callable_cleanup recoverable_cancellation recoverable_cancellation_repro array_patterns array_pattern_repro array_pattern_cleanup)
+    foreach(parity_fixture IN ITEMS
+        component_values application_delta movement hash numeric_fit owned_resources owned_globals
+        array_get tuple_make tuple_cleanup tuple_short_pack tuple_short_repro nullable_flow nullable_fields
+        nullable_compound_repro nullable_field_repro object_return_chain field_receiver_lifetime borrowed_capture
+        callable_cleanup recoverable_cancellation recoverable_cancellation_repro
+        array_patterns array_pattern_repro array_pattern_cleanup
+        attribute_pipeline_repro attribute_around_pipeline attribute_around_result attribute_around_skip
+        attribute_behavioral_pipeline attribute_behavioral_ordering attribute_behavioral_async_result
+        attribute_typed_receiver_pre behavior_lifecycle behavior_async_suspend behavior_failure behavior_async_failure
+        behavior_skip_cleanup behavior_async_cancel behavior_post_failure behavior_pre_failure)
         add_test(NAME wio_vm_parity_${parity_fixture}
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/backend_parity.py"
                 --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"

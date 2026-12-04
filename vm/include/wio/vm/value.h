@@ -23,6 +23,7 @@ namespace wio::vm
     class ForeignStorage;
     namespace detail
     {
+        class BehaviorInvocation;
         class NativeObjectBridge;
         class NativeContainerCopyBackPlanner;
         class NativeCallbackReferences;
@@ -272,6 +273,7 @@ namespace wio::vm
         Kind kind_ = Kind::Empty;
 
         friend class Machine;
+        friend class detail::BehaviorInvocation;
         friend class detail::NativeObjectBridge;
     };
 } // namespace wio::vm

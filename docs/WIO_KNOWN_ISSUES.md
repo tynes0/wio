@@ -280,16 +280,26 @@ Selected source parity and bytecode gates cover empty/short/exact/long inputs,
 guards, fallback, generic strings/text/components/nested arrays, shared object
 identity and cleanup. These are scoped gates, not full-suite qualification.
 
-### KI-030 — combined behavioral pipeline is skipped in VM (open)
+### KI-030 — combined behavioral pipeline is skipped in VM (fixed in 0.20.22)
 
 The second complete program in `docs/en/attribute-recipes.md` combines Around,
 Pre and Post processors around a unit-returning Work function. On Windows 0.20.8
 native prints **around>pre>body>post>exit** and exits 0. The isolated VM recipe
-prints only **body>** and exits 1. Root cause and independently attached phase
-coverage are not established. The metadata-composition and typed checked-derive
-recipes in the same chapter pass both backends; do not generalize this failure
-to all attributes. Closure requires direct/composed phase ordering, successful
-and failed exits, and synchronous/async supported pipelines on both backends.
+prints only **body>** and exits 1. Bytecode already retained the processor
+metadata, but VM invocation did not execute it. The original program is retained
+in `docs/reference/known-issues/attribute-pipeline.wio` and now passes both backends.
+
+VM invocation now constructs per-call processor objects, executes ordered Pre,
+reverse Post/Finally and nested synchronous Around, and destroys processors in
+reverse construction order. Function values and typed method receivers use the
+same entry path. Proceed is invocation-local and at-most-once; malformed repeated
+calls fail with WVM1251. Async frame state preserves processors across suspension,
+completion, failure and cancellation. Async Around remains rejected, as natively.
+Skipped-body paths preserve native parameter/processor cleanup order and current
+0.20 guard semantics. Instruction and frame budgets include nested pipeline work;
+bounded emergency cleanup fuel remains available after instruction exhaustion.
+The retained recipe, existing accepted/rejected sources, expanded native/VM
+parity programs and raw bytecode safety gates qualify this patch, not the full suite.
 
 ### KI-031 — chained object-return temporary skips VM destructor (fixed in 0.20.16)
 

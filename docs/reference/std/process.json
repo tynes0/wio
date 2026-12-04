@@ -1,6 +1,6 @@
 {
   "name": "process",
-  "baseline": "0.20.21",
+  "baseline": "0.20.22",
   "sourcePath": "std/process.wio",
   "sourceSha256": "591647c38fdb43aaf1635e2da52990c48da71f7bed6ca5ff2958aa48e87ccbe9",
   "overview": {

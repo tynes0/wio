@@ -1,0 +1,75 @@
+use std::attribute as attr;
+use std::async as tasks;
+use std::concurrency as concurrency;
+use std::console as console;
+
+let step = concurrency::AtomicI64();
+let drops = concurrency::AtomicI64();
+
+fn Check(value: bool)
+{
+    if (not value) std::Panic("async pipeline state mismatch");
+}
+
+[From(attr::PreProcessor)]
+object Before
+{
+    public fn Before()
+    {
+        Check(step.Exchange(1i64) == 0i64);
+    }
+
+    public fn OnDestruct()
+    {
+        drops.Add(1i64);
+    }
+}
+
+[From(attr::PostProcessor)]
+object After
+{
+    public fn After(result: i32)
+    {
+        Check(result == 42 and step.Exchange(4i64) == 3i64);
+    }
+
+    public fn OnDestruct()
+    {
+        drops.Add(1i64);
+    }
+}
+
+[From(attr::FinallyProcessor)]
+object Exit
+{
+    public fn Finally(succeeded: bool)
+    {
+        Check(succeeded and step.Exchange(5i64) == 4i64);
+    }
+
+    public fn OnDestruct()
+    {
+        drops.Add(1i64);
+    }
+}
+
+[attribute::Processor(Before), attribute::Processor(After), attribute::Processor(Exit)]
+attribute Pipeline() for fn;
+
+[Pipeline]
+async fn Work() -> i32
+{
+    Check(step.Exchange(2i64) == 1i64);
+    await tasks::Sleep(1u64);
+    Check(step.Exchange(3i64) == 2i64);
+    return 42;
+}
+
+fn Entry() -> i32
+{
+    Check(tasks::BlockOn<i32>(Work()) == 42);
+    tasks::ShutdownRuntime();
+    Check(step.Load() == 5i64 and drops.Load() == 3i64);
+    console::PrintLine("async-pipeline-suspend-cleanup-ok");
+    return 0;
+}

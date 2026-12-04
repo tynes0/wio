@@ -49,6 +49,10 @@ when exhausted. A function number identifies the exhaustion location, not
 proof the function itself is wrong. Cancellation, call-depth and other safety
 limits are separate from instruction policy.
 
+Behavioral attribute hooks and Proceed share their invocation's VM instruction
+and call-depth budget. Error-path cleanup has a bounded fuel allowance; nested
+synchronous attribute host entries also have a 64-entry stack-safety ceiling.
+
 ## Performance and parity
 
 There is no promised native/VM speed ratio. Native is intended for optimized

@@ -1,0 +1,59 @@
+name: attribute pipeline patch validation
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  attribute-pipeline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '"C:/msys64/ucrt64/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append'
+      - name: Configure behavioral invocation gates
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build pipeline and affected callable/coroutine consumers
+        run: >
+          cmake --build build --parallel 2 --target wio_app wio_vm_runner
+          wio_vm_behavior_pipeline_test wio_vm_callable_execution_test
+          wio_vm_object_lifecycle_execution_test wio_vm_exceptional_cleanup_test
+          wio_vm_coroutine_execution_test wio_vm_async_services_test
+          wio_vm_native_async_bridge_test wio_vm_task_block_test
+          wio_vm_native_callback_callable_results_test wio_sdk_version_contract_test
+      - name: Qualify phase order, proceed, cleanup, failures and async lifetime
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit attribute-pipeline.xml
+          -R "^(wio_vm_(behavior_pipeline|callable_execution|object_lifecycle_execution|exceptional_cleanup|coroutine_execution|async_services|native_async_bridge|task_block|native_callback_callable_results|parity_(attribute_.*|behavior_.*|callable_cleanup|array_patterns|recoverable_cancellation))|wio_test_attribute_(around_(pipeline|result|skip)|behavioral_(pipeline|ordering|async_result)|typed_receiver_pre)_run|wio_invalid_attribute_(around_.*|post_result_type_mismatch|typed_receiver_pre_mismatch|behavioral_(non_callable_target|missing_hook))|wio_sdk_version_contract|wio_reference_(inventory|links))$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: attribute-pipeline-${{ matrix.os }}
+          path: |
+            build/attribute-pipeline.xml
+            build/Testing/Temporary/
