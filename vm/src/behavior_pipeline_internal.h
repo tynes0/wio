@@ -14,6 +14,7 @@ namespace wio::vm::detail
         std::uint64_t instructions = 0;
         std::size_t frames = 0;
         std::size_t hostDepth = 0;
+        std::uintptr_t stackBase = 0;
     };
 
     struct BehaviorServices

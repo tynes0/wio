@@ -52,7 +52,9 @@ Behavioral processor and Proceed sub-invocations share the enclosing instruction
 and frame budget; Around cannot reset that budget by entering another interpreter
 state. Error-path Finally hooks receive bounded emergency instruction fuel, as
 destructor cleanup does, while retaining inherited depth limits. Synchronous
-attribute nesting also has a 64-entry host-stack safety ceiling (WVM1005).
+attribute nesting also has a 64-entry / 256 KiB active host-stack-distance
+safety ceiling (WVM1005). Stack distance is rebased when a suspended invocation
+resumes without another active host entry, including on a different thread.
 Async Around remains unsupported; async Pre/Post/Finally state lives in the
 suspended frame and is finalized/cleaned once on completion or cancellation.
 

@@ -3926,6 +3926,7 @@ namespace wio::vm
             {
                 cleanupBudget->frames = budget->frames;
                 cleanupBudget->hostDepth = budget->hostDepth;
+                cleanupBudget->stackBase = budget->stackBase;
             }
             return executeBehaviorFunction(function, arguments, false, std::move(cleanupBudget));
         };
@@ -4038,9 +4039,20 @@ namespace wio::vm
                     --budget->hostDepth;
             }
         };
-        if (state->behaviorBudget && state->behaviorBudget->hostDepth >= 64)
-            return ExecutionResult::failure(
-                {"WVM1005", "VM nested attribute host-entry depth limit exceeded", functionId});
+        if (state->behaviorBudget)
+        {
+            auto& budget = *state->behaviorBudget;
+            const auto stackAddress = reinterpret_cast<std::uintptr_t>(&state);
+            // A resumed coroutine can run on another thread. Establish a fresh
+            // base only when this logical invocation has no active host entry.
+            if (budget.hostDepth == 0)
+                budget.stackBase = stackAddress;
+            const auto stackDistance =
+                budget.stackBase > stackAddress ? budget.stackBase - stackAddress : stackAddress - budget.stackBase;
+            if (budget.hostDepth >= 64 || stackDistance > 256 * 1024)
+                return ExecutionResult::failure(
+                    {"WVM1005", "VM attribute host-stack safety budget exceeded", functionId});
+        }
         HostDepthGuard hostDepth{state->behaviorBudget.get()};
         if (hostDepth.budget)
             ++hostDepth.budget->hostDepth;

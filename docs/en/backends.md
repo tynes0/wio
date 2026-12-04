@@ -51,7 +51,8 @@ limits are separate from instruction policy.
 
 Behavioral attribute hooks and Proceed share their invocation's VM instruction
 and call-depth budget. Error-path cleanup has a bounded fuel allowance; nested
-synchronous attribute host entries also have a 64-entry stack-safety ceiling.
+synchronous attribute host entries also have a 64-entry / 256 KiB active
+stack-distance safety ceiling.
 
 ## Performance and parity
 
