@@ -7,9 +7,16 @@ on:
         type: boolean
         default: false
         description: "Requalify installed shared/static SDK artifacts only"
+      windows_only:
+        type: boolean
+        default: false
+        description: "Retry only Windows without rerunning completed platforms"
   workflow_call:
     inputs:
       artifacts_only:
+        type: boolean
+        default: false
+      windows_only:
         type: boolean
         default: false
 
@@ -21,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-15-intel]
+        os: ${{ inputs.windows_only && fromJSON('["windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -39,8 +46,9 @@ jobs:
           install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
       - name: Select Windows generated-code toolchain
         if: runner.os == 'Windows'
-        shell: pwsh
-        run: '"C:/msys64/ucrt64/bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append'
+        timeout-minutes: 2
+        shell: cmd
+        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
       - name: Configure module lifecycle scope
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build compiler, VM, SDK and lifecycle consumers
