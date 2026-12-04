@@ -3,6 +3,22 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      module_lifecycle_only:
+        description: "Run native module post-load globals, SDK lifecycle and native identity gates"
+        type: boolean
+        default: false
+      module_artifacts_only:
+        description: "Requalify only installed SDK artifacts after a lifecycle CI prerequisite correction"
+        type: boolean
+        default: false
+      module_windows_only:
+        description: "Retry Windows lifecycle/artifacts without rerunning completed platforms"
+        type: boolean
+        default: false
+      callable_task_only:
+        description: "Run combined bound-method and Task member parity/cleanup gates"
+        type: boolean
+        default: false
       attribute_pipeline_only:
         description: "Run behavioral pipeline, proceed capability and async cleanup gates"
         type: boolean
@@ -73,6 +89,15 @@ permissions:
   contents: read
 
 jobs:
+  module-lifecycle:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.module_lifecycle_only }}
+    uses: ./.github/workflows/module-lifecycle.yml
+    with:
+      artifacts_only: ${{ inputs.module_artifacts_only }}
+      windows_only: ${{ inputs.module_windows_only }}
+  callable-task:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.callable_task_only }}
+    uses: ./.github/workflows/callable-task.yml
   attribute-pipeline:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.attribute_pipeline_only }}
     uses: ./.github/workflows/attribute-pipeline.yml

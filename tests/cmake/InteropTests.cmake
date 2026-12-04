@@ -1637,6 +1637,13 @@ endif()
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_module_globals_sdk_lifecycle
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/module_globals/verify.py"
+            --wio "$<TARGET_FILE:wio_app>" --cxx "${WIO_BACKEND_CXX_COMPILER}"
+            --output "${CMAKE_BINARY_DIR}/module-globals-lifecycle")
+    wio_test_labels(wio_module_globals_sdk_lifecycle native sdk module lifecycle ownership)
+    set_tests_properties(wio_module_globals_sdk_lifecycle PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE)
+
     add_test(NAME wio_release_019_semantics
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/release_019/verify.py"
             --wio "$<TARGET_FILE:wio_app>" --runtime "${WIO_BACKEND_RUNTIME_LIBRARY}"

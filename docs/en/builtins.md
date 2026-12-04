@@ -236,7 +236,7 @@ Timeout arguments are milliseconds. No mut requirement does not mean purity: han
 | `Cancel() -> void` | Requests cancellation; does not forcibly terminate a thread.  |
 | `IsReady() -> bool` | Whether the task has completed.  |
 | `IsCancelled() -> bool` | Cancellation state.  |
-| `IsFaulted() -> bool` | Whether the task completed with a failure.  |
+| `IsFaulted() -> bool` | Whether the task completed with a non-cancellation failure.  |
 | `WaitFor(milliseconds: u64) -> bool` | Timed wait on the calling thread; `true` if ready.  |
 | `Block() -> T` | Blocks the calling thread until the result is available.  |
 | `Poll() -> std::async::TaskPoll<T>` | Retrieves status, optional result and failure information without waiting.  |

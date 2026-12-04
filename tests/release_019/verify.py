@@ -50,12 +50,9 @@ def verify(args):
                 run([program, "fail"], expected=1, contains="release-probe failure")
             if name == "opaque_nullable":
                 run([program, "callback"])
-            # Full producers run their independent C++ static initializers
-            # during DLL loading. Starting/joining a thread there deadlocks
-            # under Windows loader lock (KI-011). This separate fixture tests
-            # VM initializer callback reentry, not unsupported DLL startup.
-            modes = ("pruned",) if name == "callback_globals" else ("full", "pruned")
-            for mode in modes:
+            # Full producers initialize Wio globals explicitly after OS loading;
+            # threaded callback reentry must work there as well (KI-011).
+            for mode in ("full", "pruned"):
                 # Keep the module basename identical across producer modes.
                 output = folder / (name + optimization + mode)
                 output.mkdir()
@@ -74,8 +71,7 @@ def verify(args):
                          "--", "callback"], expected=1, contains="WVM1225")
     (folder / "results.json").write_text(json.dumps(dict(passed=True, processes=rows), indent=2) + "\n")
     print("0.19 correctness: " + ", ".join(args.case or CASES) +
-          "; native O0/O2 and applicable full/pruned VM bridges passed; "
-          "threaded global callback uses pruned VM producer only (KI-011)")
+          "; native O0/O2 and full/pruned VM bridges passed")
 
 
 if __name__ == "__main__":

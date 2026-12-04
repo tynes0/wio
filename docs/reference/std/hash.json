@@ -1,6 +1,6 @@
 {
   "name": "hash",
-  "baseline": "0.20.22",
+  "baseline": "0.20.24",
   "sourcePath": "std/hash.wio",
   "sourceSha256": "133aa7a506d2773e43bf649b5fea678e1bd8c7f50ad0f3cee2d358a5bf652722",
   "overview": {

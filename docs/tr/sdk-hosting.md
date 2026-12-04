@@ -20,6 +20,39 @@ değeri bağımsızdır. Örneğin ModuleApiVersion 1 değeri uygulama sözleşm
 anlatır; SDK ABI'sinin 1 olduğunu söylemez. Ürün sürümünün her sidecar'ı sağladığını
 varsaymak yerine yeteneği ve descriptor biçimini doğrulayın.
 
+## Native shared library global başlatması
+
+Wio global'leri içeren full native C++ shared producer, isteğe bağlı
+`WioGetModuleGlobalsApi` sidecar'ını export eder. İşletim sistemi yüklemesi ve
+descriptor sorgusu bu Wio başlatıcılarını çalıştırmaz. Güncel `Module::open`,
+`NativeModule::open` ve VM native-library yükleyicisi sidecar'ı LoadLibrary/dlopen
+döndükten **sonra** acquire eder. Bu işlem uygulamanın OnLoad/start hook'undan ayrıdır.
+
+Bir native image, Wio global'lerini host handle'ları arasında paylaşır; yalıtılmış
+VM session değildir. İlk başarılı acquire global'leri tanım sırasıyla başlatır.
+Callback thread'leri tamamlanmış önceki global'leri okuyabilir. Henüz başlamamış
+global'i okumak açıkça hata verir; global özyinelemeli başlatılmaz. Eşzamanlı
+acquire çağrıları başlatmanın tamamlanmasını bekler. Aynı thread'de özyinelemeli
+acquire reddedilir. Thread'ler arasında döngüsel modül-açma bağımlılığı kurmayın.
+
+Son sahip lease, tamamlanan global'leri OS unload öncesinde ters sırayla yok eder.
+Başlatma başarısızsa tamamlanan hücreler geri alınır, asıl başlatma hatası korunur
+ve kısmen hazır modül kullanıma açılmaz. Başka bir raw OS handle image'ı tutuyorsa
+sonlandırılmış image yeniden acquire edilemez. SDK sonuçları/kod pin'leri son
+release'i erteleyebilir. Kapatmayı aktif çağrılar veya borrow'larla yarıştırmayın.
+
+Raw/özel yükleyiciler isteğe bağlı sidecar'ı bulmalı, version/size ile fonksiyon
+işaretçilerini doğrulamalı, başarılı acquire/release çağrılarını eşlemeli ve
+FreeLibrary/dlclose öncesi release etmelidir. `wio_module_globals.h`, bu eşleme
+için `ModuleGlobalLease` sağlar. Yalnızca metadata okuyan araç acquire etmemelidir.
+Sidecar'sız eski modüller mevcut davranışlarını korur; yeni ertelenmiş-global
+producer'ları doğru başlatmak için eski host'un yükleyicisi güncellenmelidir.
+
+Bu sözleşme full native **shared** producer içindir. Native executable ve static
+C++ archive başlangıcı değişmez. Yabancı DLL'in loader lock'u altında çalışan
+keyfi C/C++ dependency constructor'larını güvenli hale getirmez. VM session
+global'leri ve pruned bridge kaydı ayrı mekanizmalardır.
+
 ## Tam shared ve static session host'unu çalıştırmak
 
 [SDK session projesi](../reference/projects/sdk-session/CMakeLists.txt) bir Wio

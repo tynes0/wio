@@ -1,0 +1,116 @@
+use std::async as tasks;
+use std::console as console;
+
+mut step = 0;
+mut drops = 0;
+
+object Owner
+{
+    OnDestruct()
+    {
+        drops += 1;
+    }
+}
+
+fn Check(value: bool)
+{
+    step += 1;
+    if (not value) std::Panic($"task member parity mismatch at check ${step}");
+}
+
+async fn Ready() -> i32
+{
+    return 42;
+}
+
+async fn Failed() -> i32
+{
+    std::Panic("intentional-task-fault");
+    return 0;
+}
+
+async fn Later(milliseconds: u64) -> i32
+{
+    await tasks::Sleep(milliseconds);
+    return 17;
+}
+
+async fn LaterVoid(milliseconds: u64)
+{
+    await tasks::Sleep(milliseconds);
+}
+
+async fn OwnedPending() -> i32
+{
+    let owner = Owner();
+    await tasks::Sleep(60000u64);
+    return 1;
+}
+
+component Payload
+{
+    public value: i32;
+}
+
+async fn Data() -> Payload
+{
+    return Payload(7);
+}
+
+fn Entry() -> i32
+{
+    tasks::BindMain();
+    let ready = Ready();
+    Check(ready.IsReady() and not ready.IsCancelled() and not ready.IsFaulted());
+    Check(ready.Start().Block() == 42 and ready.WaitFor(0u64));
+    ready.Detach();
+    ready.Cancel();
+    Check(not ready.IsCancelled() and ready.Block() == 42);
+    Check(ready.Poll().IsReady() and ready.Poll().Value().Value() == 42);
+    Check(ready.Within(0u64).Block().Value() == 42);
+
+    let pending = Later(60000u64);
+    Check(not pending.IsReady() and not pending.WaitFor(0u64));
+    Check(pending.Poll().IsPending() and pending.Poll().Value().IsNone());
+    let timed = pending.Within(0u64);
+    Check(timed.Block().IsNone());
+    Check(pending.IsCancelled());
+    Check(pending.WaitFor(5000u64) and pending.IsReady() and not pending.IsFaulted());
+    Check(pending.Poll().IsCancelled() and pending.WaitFor(0u64));
+    pending.Cancel();
+    pending.CancelAfter(0u64).Block();
+
+    let cancelled = Later(60000u64);
+    let immediateDeadline = cancelled.CancelAfter(0u64);
+    Check(immediateDeadline.IsReady() and cancelled.IsCancelled());
+    immediateDeadline.Block();
+    Check(cancelled.IsCancelled());
+    let later = Later(1u64);
+    Check(later.Within(5000u64).Block().Value() == 17);
+    Check(later.IsReady() and later.WaitFor(0u64));
+    let voidTask = LaterVoid(60000u64);
+    Check(voidTask.Poll().IsPending());
+    Check(not voidTask.Within(0u64).Block());
+    Check(voidTask.Poll().IsCancelled());
+    let completedVoid = LaterVoid(0u64);
+    Check(completedVoid.Within(5000u64).Block() and completedVoid.Poll().IsReady());
+
+    let data = Data();
+    mut copy = data.Poll().Value().Value();
+    copy.value = 99;
+    Check(data.Poll().Value().Value().value == 7);
+    mut withinCopy = data.Within(0u64).Block().Value();
+    withinCopy.value = 55;
+    Check(data.Block().value == 7);
+    let failed = Failed();
+    Check(failed.IsReady() and failed.IsFaulted() and not failed.IsCancelled());
+    Check(failed.WaitFor(0u64) and failed.Poll().IsFailed() and failed.Poll().Value().IsNone());
+    let owned = OwnedPending();
+    owned.CancelAfter(0u64).Block();
+    Check(owned.IsCancelled() and owned.WaitFor(5000u64) and drops == 1);
+    owned.Cancel();
+    Check(drops == 1);
+    tasks::ShutdownRuntime();
+    console::PrintLine("task-members-ok: status/start/cancel/wait/poll/within/deadline/void/snapshot");
+    return 0;
+}

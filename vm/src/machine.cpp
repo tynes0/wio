@@ -3546,6 +3546,229 @@ namespace wio::vm
         return task;
     }
 
+    bool Machine::waitTaskFor(const Value& task, const std::uint64_t milliseconds)
+    {
+        (void)driveTask(task);
+        const auto now = std::chrono::steady_clock::now();
+        const auto maximum =
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::time_point::max() - now)
+                .count();
+        const auto deadline = now + std::chrono::milliseconds{static_cast<std::int64_t>(
+                                        (std::min)(milliseconds, static_cast<std::uint64_t>(maximum)))};
+        while (task.taskState() == AsyncTaskState::Pending || task.taskState() == AsyncTaskState::Running)
+        {
+            if (std::chrono::steady_clock::now() >= deadline)
+                return false;
+            if (drainMainExecutor() == 0)
+                (void)task.waitTaskFor(std::chrono::milliseconds{1});
+        }
+        // WaitFor reports completion, including cancellation/failure; Block
+        // (or Poll) is responsible for observing the terminal outcome.
+        return true;
+    }
+
+    ExecutionResult Machine::taskOption(const std::uint32_t type, const Value* payload)
+    {
+        const auto& module = *program_->module;
+        if (type >= module.types.size())
+            return ExecutionResult::failure({"WVM1164", "Task result requires a known Option type"});
+        const auto& option = module.types[type];
+        if (option.kind != TypeNamed || option.nominalKind != NominalObject ||
+            option.nominalValueModel != ValueModelOption || option.fields.size() != 2 || option.arguments.size() != 1 ||
+            option.fields[0].type >= module.types.size() || module.types[option.fields[0].type].kind != TypeBool ||
+            option.fields[1].type != option.arguments.front())
+            return ExecutionResult::failure({"WVM1164", "Task result requires canonical Option storage"});
+        Value value;
+        if (payload)
+            value = payload->cloneOwned();
+        else
+        {
+            std::shared_ptr<const detail::NativePodLayouts> layouts;
+            {
+                std::scoped_lock lock{program_->nativeMutex};
+                layouts = program_->nativePodLayouts;
+            }
+            auto initialized = runtimeDefaultValue(module, option.arguments.front(), *layouts);
+            if (!initialized.succeeded())
+                return ExecutionResult::failure({"WVM1223", initialized.error});
+            value = std::move(initialized.value);
+        }
+        program_->pinNativeLibraries(value);
+        std::vector<Value> fields;
+        fields.push_back(Value::boolean(payload != nullptr));
+        fields.push_back(std::move(value));
+        return ExecutionResult::success(Value::object(type, std::move(fields)));
+    }
+
+    ExecutionResult Machine::pollTask(const Value& task, const std::uint32_t type)
+    {
+        const auto& module = *program_->module;
+        if (type >= module.types.size())
+            return ExecutionResult::failure({"WVM1164", "Task Poll requires a known result type"});
+        const auto& poll = module.types[type];
+        if (poll.kind != TypeNamed || poll.nominalKind != NominalObject ||
+            (poll.fields.size() != 2 && poll.fields.size() != 3) || poll.fields[0].type >= module.types.size() ||
+            poll.fields.back().type >= module.types.size() || module.types[poll.fields.back().type].kind != TypeString)
+            return ExecutionResult::failure({"WVM1164", "Task Poll requires canonical status/value/failure storage"});
+        const auto state = task.taskState();
+        const std::string_view status = state == AsyncTaskState::Cancelled ? "cancelled"
+                                        : state == AsyncTaskState::Faulted ? "failed"
+                                        : state == AsyncTaskState::Ready   ? "ready"
+                                                                           : "pending";
+        const auto& statusType = module.types[poll.fields[0].type];
+        const auto found = std::find_if(statusType.enumCases.begin(), statusType.enumCases.end(),
+                                        [&](const auto& entry) { return module.string(entry.name) == status; });
+        if (found == statusType.enumCases.end())
+            return ExecutionResult::failure({"WVM1164", "Task Poll status enum is incomplete"});
+        std::vector<Value> fields;
+        fields.push_back(Value::signedInteger(static_cast<std::int64_t>(found->rawValue)));
+        if (poll.fields.size() == 3)
+        {
+            const Value payload = state == AsyncTaskState::Ready ? task.taskResult() : Value{};
+            auto option = taskOption(poll.fields[1].type, state == AsyncTaskState::Ready ? &payload : nullptr);
+            if (!option.succeeded())
+                return option;
+            fields.push_back(option.value());
+        }
+        fields.push_back(Value::string(state == AsyncTaskState::Faulted ? task.taskError().message : ""));
+        return ExecutionResult::success(Value::object(type, std::move(fields)));
+    }
+
+    bool Machine::scheduleTaskDeadline(const Value& task, const std::uint64_t milliseconds,
+                                       std::function<void(Machine&)> action)
+    {
+        const std::weak_ptr<Program> weak = program_;
+        std::scoped_lock lock{program_->timerMutex};
+        if (program_->asyncStopping.load())
+        {
+            (void)task.cancelTask();
+            return false;
+        }
+        if (!program_->timers)
+            program_->timers = std::make_unique<TimerScheduler>();
+        const auto now = std::chrono::steady_clock::now();
+        const auto maximum =
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::time_point::max() - now)
+                .count();
+        const auto deadline = now + std::chrono::milliseconds{static_cast<std::int64_t>(
+                                        (std::min)(milliseconds, static_cast<std::uint64_t>(maximum)))};
+        program_->timers->schedule(
+            task, deadline,
+            [weak, task, action = std::move(action)]
+            {
+                const auto program = weak.lock();
+                if (!program)
+                    return;
+                Machine* const owner = program->acquireOwner();
+                if (!owner)
+                    return;
+                const auto release = [program](Machine*) { program->releaseOwner(); };
+                const std::unique_ptr<Machine, decltype(release)> lease{owner, release};
+                std::scoped_lock execution{program->executionMutex};
+                try
+                {
+                    action(*owner);
+                }
+                catch (...)
+                {
+                    // Timer callbacks must never unwind through std::thread.
+                    (void)owner->fail(task, "WVM1207", "VM task deadline callback failed");
+                }
+            },
+            [task] { (void)task.cancelTask(); });
+        return true;
+    }
+
+    Value Machine::cancelTaskAfter(const Value& task, const std::uint64_t milliseconds)
+    {
+        Value timer = Value::externalTask();
+        if (milliseconds == 0)
+        {
+            (void)cancel(task);
+            (void)complete(timer);
+            return timer;
+        }
+        (void)scheduleTaskDeadline(timer, milliseconds,
+                                   [task, timer](Machine& owner)
+                                   {
+                                       if (task.taskState() == AsyncTaskState::Pending ||
+                                           task.taskState() == AsyncTaskState::Running)
+                                           (void)owner.cancel(task);
+                                       (void)owner.complete(timer);
+                                   });
+        return timer;
+    }
+
+    Value Machine::withinTask(const Value& task, const std::uint64_t milliseconds, const std::uint32_t payloadType)
+    {
+        struct Deadline
+        {
+            std::atomic_bool settled{false};
+            Value result = Value::externalTask();
+        };
+        const auto deadline = std::make_shared<Deadline>();
+        const Value result = deadline->result;
+        const std::weak_ptr<Deadline> weakDeadline = deadline;
+        const auto finish = [weakDeadline, payloadType](Machine& owner, const AsyncTaskState state,
+                                                        const Value& payload, const ExecutionError& error,
+                                                        const Value* timedOutTask)
+        {
+            const auto deadline = weakDeadline.lock();
+            if (!deadline || deadline->settled.exchange(true))
+                return;
+            // Source cancellation/cleanup precedes timeout publication. A raw
+            // host waiter can observe completion without the execution gate.
+            const bool timedOut = timedOutTask != nullptr;
+            if (timedOut)
+                (void)owner.cancel(*timedOutTask);
+            const auto& module = *owner.program_->module;
+            const bool option =
+                payloadType < module.types.size() && module.types[payloadType].nominalValueModel == ValueModelOption;
+            if (option && !timedOut && state != AsyncTaskState::Ready)
+            {
+                const auto failure =
+                    state == AsyncTaskState::Cancelled ? ExecutionError{"WVM1165", "Async task was cancelled"} : error;
+                (void)owner.fail(deadline->result, failure.code, failure.message);
+                return;
+            }
+            auto value = option ? owner.taskOption(payloadType, timedOut ? nullptr : &payload)
+                                : ExecutionResult::success(Value::boolean(!timedOut));
+            if (value.succeeded())
+                (void)owner.complete(deadline->result, value.value());
+            else
+                (void)owner.fail(deadline->result, value.error().code, value.error().message);
+        };
+        // A weak waiter avoids source -> waiter -> result -> timer -> source
+        // retention cycles. The timer owns the race until completion/cancel.
+        const std::weak_ptr<Program> weakProgram = program_;
+        (void)scheduleTaskDeadline(result, milliseconds,
+                                   [task, deadline, finish](Machine& owner)
+                                   {
+                                       const auto state = task.taskState();
+                                       const bool pending =
+                                           state == AsyncTaskState::Pending || state == AsyncTaskState::Running;
+                                       finish(owner, state, pending ? Value{} : task.taskResult(),
+                                              pending ? ExecutionError{} : task.taskError(), pending ? &task : nullptr);
+                                   });
+        const auto onReady =
+            [weakProgram, finish](const AsyncTaskState state, const Value& payload, const ExecutionError& error)
+        {
+            const auto program = weakProgram.lock();
+            if (!program)
+                return;
+            Machine* const owner = program->acquireOwner();
+            if (!owner)
+                return;
+            const auto release = [program](Machine*) { program->releaseOwner(); };
+            const std::unique_ptr<Machine, decltype(release)> lease{owner, release};
+            std::scoped_lock execution{program->executionMutex};
+            finish(*owner, state, payload, error, nullptr);
+        };
+        if (!task.registerTaskWaiter(onReady))
+            onReady(task.taskState(), task.taskResult(), task.taskError());
+        return result;
+    }
+
     Value Machine::runTaskCallable(const Value& callable)
     {
         Value task = Value::externalTask();
@@ -4852,11 +5075,11 @@ namespace wio::vm
                 continue;
             }
             if (instruction.opcode == bytecode::Opcode::IntrinsicCall &&
-                instruction.intrinsicFamily == IntrinsicAsyncTask &&
-                module.string(instruction.selector) == "Block")
+                instruction.intrinsicFamily == IntrinsicAsyncTask)
             {
+                const auto selector = module.string(instruction.selector);
                 const Value* receiver =
-                    instruction.operands.size() == 1 ? storedValue(read(instruction.operands[0])) : nullptr;
+                    !instruction.operands.empty() ? storedValue(read(instruction.operands[0])) : nullptr;
                 if (!receiver || receiver->kind() != Value::Kind::AsyncTask)
                     return fail("WVM1164", "Task intrinsic requires an available async task receiver");
                 const Value task = *receiver;
@@ -4867,14 +5090,72 @@ namespace wio::vm
                     detail::ExecutionMutex::Suspension release{program_->executionMutex};
                     return action();
                 };
-                auto completed = outsideExecution([&] { return wait(task); });
-                if (frames.empty())
-                    return failWithStack({"WVM1165", "Blocking task owner was cancelled while waiting"});
-                if (!completed.succeeded())
-                    return failWithStack(completed.error());
-                // Components/containers are result snapshots; object handles
-                // retain identity. Never alias the task's stored payload.
-                Value result = completed.value().cloneOwned();
+                const auto state = task.taskState();
+                const bool terminal = state != AsyncTaskState::Pending && state != AsyncTaskState::Running;
+                Value result;
+                if (selector == "Block")
+                {
+                    auto completed = outsideExecution([&] { return wait(task); });
+                    if (frames.empty())
+                        return failWithStack({"WVM1165", "Blocking task owner was cancelled while waiting"});
+                    if (!completed.succeeded())
+                        return failWithStack(completed.error());
+                    // Components/containers are snapshots; objects retain identity.
+                    result = completed.value().cloneOwned();
+                }
+                else if (selector == "Start" || selector == "Detach")
+                {
+                    (void)driveTask(task);
+                    if (selector == "Start")
+                        result = task;
+                }
+                else if (selector == "Cancel")
+                    (void)cancel(task);
+                else if (selector == "IsReady")
+                    result = Value::boolean(terminal);
+                else if (selector == "IsCancelled")
+                    result = Value::boolean(state == AsyncTaskState::Cancelled);
+                else if (selector == "IsFaulted")
+                    result = Value::boolean(state == AsyncTaskState::Faulted);
+                else if (selector == "Poll")
+                {
+                    auto polled = pollTask(task, instruction.resultType);
+                    if (!polled.succeeded())
+                        return failWithStack(polled.error());
+                    result = polled.value();
+                }
+                else if (selector == "WaitFor" || selector == "Within" || selector == "CancelAfter")
+                {
+                    const auto* timeout =
+                        instruction.operands.size() == 2 ? storedValue(read(instruction.operands[1])) : nullptr;
+                    if (!timeout || timeout->kind() != Value::Kind::UnsignedInteger)
+                        return fail("WVM1164", "Task deadline requires an unsigned millisecond timeout");
+                    const auto milliseconds = timeout->asUnsignedInteger();
+                    if (selector == "WaitFor")
+                    {
+                        const bool completed = outsideExecution([&] { return waitTaskFor(task, milliseconds); });
+                        if (frames.empty())
+                            return failWithStack({"WVM1165", "Blocking task owner was cancelled while waiting"});
+                        result = Value::boolean(completed);
+                    }
+                    else if (selector == "CancelAfter")
+                        result = cancelTaskAfter(task, milliseconds);
+                    else
+                    {
+                        if (instruction.resultType >= module.types.size() ||
+                            module.types[instruction.resultType].kind != TypeAsyncTask ||
+                            module.types[instruction.resultType].arguments.size() != 1)
+                            return fail("WVM1164", "Within requires a concrete async result type");
+                        const auto payloadType = module.types[instruction.resultType].arguments.front();
+                        if (payloadType >= module.types.size() ||
+                            (module.types[payloadType].kind != TypeBool &&
+                             module.types[payloadType].nominalValueModel != ValueModelOption))
+                            return fail("WVM1164", "Within requires a bool or Option payload");
+                        result = withinTask(task, milliseconds, payloadType);
+                    }
+                }
+                else
+                    return fail("WVM1164", "Unknown Task intrinsic selector");
                 if (instruction.result != bytecode::InvalidIndex && !write(instruction.result, std::move(result)))
                     return fail("WVM1009", "Task intrinsic result register is invalid");
                 ++frame.instruction;

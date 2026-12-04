@@ -1,6 +1,6 @@
 {
   "name": "span",
-  "baseline": "0.20.22",
+  "baseline": "0.20.24",
   "sourcePath": "std/span.wio",
   "sourceSha256": "67f881174efb2ed5b74d3c0c8598e8635f44ac0cd566d21f3eb788395ddff809",
   "overview": {

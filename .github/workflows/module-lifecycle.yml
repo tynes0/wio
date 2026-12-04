@@ -1,0 +1,90 @@
+name: native module lifecycle patch validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifacts_only:
+        type: boolean
+        default: false
+        description: "Requalify installed shared/static SDK artifacts only"
+      windows_only:
+        type: boolean
+        default: false
+        description: "Retry only Windows without rerunning completed platforms"
+  workflow_call:
+    inputs:
+      artifacts_only:
+        type: boolean
+        default: false
+      windows_only:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  module-lifecycle:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ inputs.windows_only && fromJSON('["windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-15-intel"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        timeout-minutes: 2
+        shell: cmd
+        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
+      - name: Configure module lifecycle scope
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build compiler, VM, SDK and lifecycle consumers
+        if: ${{ !inputs.artifacts_only }}
+        run: >
+          cmake --build build --parallel 2 --target wio_app wio_vm_runner wio_vm_std_native
+          wio_module_globals_lifetime_test wio_wir_cpp_backend_test
+          wio_vm_native_library_discovery_test wio_vm_native_pod_layout_test
+          wio_vm_native_pod_template_contract_test wio_sdk_invalid_api_host
+          wio_sdk_016_callback_lifetime_test wio_vm_native_async_bridge_test
+          wio_vm_native_callback_callable_results_test
+      - name: Build installed SDK prerequisites only
+        if: ${{ inputs.artifacts_only }}
+        run: cmake --build build --parallel 2 --target wio_app wio_vm_runner wio_vm_std_native
+      - name: Qualify loader-lock correction, aliases, POD discovery and opaque identities
+        if: ${{ !inputs.artifacts_only }}
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit module-lifecycle.xml
+          -R "^(wio_module_globals_(lifetime|sdk_lifecycle)|wio_release_019_semantics|wio_wir_cpp_(backend|sdk|application|reflection)|wio_vm_(native_library_discovery|native_pod_layout|native_pod_template_contract|native_pod_layout_differential|native_pod_array_differential|sdk_module_artifacts|native_async_bridge|native_callback_callable_results)|wio_test_sdk_invalid_api_contract|wio_sdk_016_callback_lifetime)$"
+      - name: Requalify installed shared/static SDK artifacts
+        if: ${{ inputs.artifacts_only }}
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit module-lifecycle.xml -R "^wio_vm_sdk_module_artifacts$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: module-lifecycle-${{ matrix.os }}
+          path: |
+            build/module-lifecycle.xml
+            build/Testing/Temporary/
+            build/module-globals-lifecycle/**/results.json
+            build/release-019-semantics/**/results.json

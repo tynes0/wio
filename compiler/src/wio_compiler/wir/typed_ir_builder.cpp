@@ -2962,6 +2962,142 @@ namespace wio::wir::typed
             return id;
         }
 
+        ValueId buildBoundMethodValue(const MemberAccessExpression& member, const TypeId callableType,
+                                      const Ref<sema::Symbol>& symbol, FunctionState& enclosing)
+        {
+            const auto target = indexedFunction(symbol);
+            const Type* callable = result_.module_.types.tryGet(callableType);
+            if (!target || !callable || callable->arguments.empty())
+                return {};
+            const std::vector<TypeId> signature = callable->arguments;
+            const auto ownerSymbol = member.object ? member.object->referencedSymbol.Lock() : nullptr;
+            if (ownerSymbol && ownerSymbol->kind == sema::SymbolKind::Namespace)
+                return {};
+
+            const TypeId rawReceiverType = mapType(member.object->refType.Lock(), member.object.Get());
+            TypeId ownerType;
+            const Type* owner = underlyingNominalType(rawReceiverType, &ownerType);
+            auto method = findMethodLayout(ownerType, symbol);
+            if (!owner || !method)
+                return {};
+
+            // Copy type-table data before receiver lowering can intern types.
+            const NominalKind ownerKind = owner->nominalKind;
+            // A member group can retain its first declaration symbol while
+            // contextual callable typing selects another overload. Pin the
+            // concrete owner slot matching that already-selected signature.
+            const std::vector<TypeId> parameters(signature.begin(), signature.end() - 1);
+            if (method->parameterTypes != parameters || method->returnType != signature.back())
+            {
+                const auto selected = std::ranges::find_if(owner->methods,
+                                                           [&](const MethodLayout& candidate)
+                                                           {
+                                                               return candidate.name == method->name &&
+                                                                      candidate.parameterTypes == parameters &&
+                                                                      candidate.returnType == signature.back();
+                                                           });
+                if (selected != owner->methods.end())
+                    method = *selected;
+            }
+            const FunctionId targetId = method->function;
+            const SourceSpan source = SourceSpan::at(member.location());
+            // An object/interface receiver is a retained handle, including
+            // when it was reached through a caller's ref/view. Never capture
+            // that caller's temporary reference cell instead of its object.
+            const TypeId captureType =
+                ownerKind == NominalKind::Object || ownerKind == NominalKind::Interface ? ownerType : rawReceiverType;
+            const ValueId receiver = buildExpressionAs(member.object, captureType, enclosing);
+            if (!receiver)
+                return {};
+
+            const Type* rawType = result_.module_.types.tryGet(captureType);
+            const bool referenceCapture = rawType && rawType->kind == TypeKind::Reference;
+            const CaptureKind captureKind = referenceCapture ? CaptureKind::Reference : CaptureKind::Value;
+            Function function;
+            function.id = FunctionId{nextFunctionId_++};
+            function.name = "$bound." + std::to_string(function.id.value());
+            function.callableType = callableType;
+            function.returnType = signature.back();
+            function.captureParameterCount = 1;
+            function.captures = {{.name = "receiver", .type = captureType, .kind = captureKind}};
+            function.source = source;
+            function.isClosureBody = true;
+            FunctionState state{.function = &function};
+            state.blockIndex = createBlock(state, "entry", source);
+            const ValueId capture{state.nextValue++};
+            function.parameters.push_back(Parameter{.id = capture,
+                                                    .name = "$capture.receiver",
+                                                    .type = referenceType(captureType, true),
+                                                    .ownership = ValueOwnership::Borrowed,
+                                                    .borrowLifetime = BorrowLifetime::Caller,
+                                                    .source = source});
+            rememberOwnership(state, capture, ValueOwnership::Borrowed);
+            const ValueId callReceiver = referenceCapture ? emitLoad(capture, captureType, &member, state) : capture;
+            Instruction call{.opcode = member.object->is<SuperExpression>() || !symbol->genericParameterTypes.empty()
+                                           ? Opcode::MethodCall
+                                       : ownerKind == NominalKind::Interface ? Opcode::InterfaceCall
+                                       : ownerKind == NominalKind::Object    ? Opcode::VirtualCall
+                                                                             : Opcode::MethodCall,
+                             .operands = {callReceiver},
+                             .callee = targetId,
+                             .selector = method->name,
+                             .projectionIndex = method->slot,
+                             .targetType = ownerType,
+                             .source = source};
+            call.signatureTypes.push_back(referenceType(ownerType, method->receiverMutable));
+            for (std::size_t index = 0; index + 1 < signature.size(); ++index)
+            {
+                const ValueId parameter{state.nextValue++};
+                const ValueOwnership ownership = ownershipForType(signature[index]);
+                function.parameters.push_back(Parameter{.id = parameter,
+                                                        .name = "$argument." + std::to_string(index),
+                                                        .type = signature[index],
+                                                        .ownership = ownership,
+                                                        .borrowLifetime = ownership == ValueOwnership::Borrowed
+                                                                              ? BorrowLifetime::Caller
+                                                                              : BorrowLifetime::None,
+                                                        .source = source});
+                rememberOwnership(state, parameter, ownership);
+                call.operands.push_back(parameter);
+                call.signatureTypes.push_back(signature[index]);
+            }
+            call.specializationKey = specializationKey(targetId, {}, call.signatureTypes, function.returnType);
+            decorateAsyncOperation(call);
+            const bool returnsValue = result_.module_.types.get(function.returnType).kind != TypeKind::Void;
+            ValueId returned;
+            if (returnsValue)
+            {
+                returned = ValueId{state.nextValue++};
+                call.result = returned;
+                call.resultType = function.returnType;
+                call.resultOwnership = ownershipForType(function.returnType);
+                if (call.resultOwnership == ValueOwnership::Borrowed)
+                    call.borrowLifetime = BorrowLifetime::Caller;
+            }
+            currentBlock(state).instructions.push_back(std::move(call));
+            Instruction result{.opcode = Opcode::Return, .source = source};
+            if (returned)
+                result.operands.push_back(returned);
+            currentBlock(state).instructions.push_back(std::move(result));
+            const FunctionId body = function.id;
+            result_.module_.functions.push_back(std::move(function));
+
+            const ValueId closure{enclosing.nextValue++};
+            currentBlock(enclosing).instructions.push_back(
+                Instruction{.opcode = Opcode::ClosureCreate,
+                            .result = closure,
+                            .resultType = callableType,
+                            .operands = {receiver},
+                            .callee = body,
+                            .signatureTypes = {captureType},
+                            .captureKinds = {captureKind},
+                            .resultOwnership = ownershipForType(callableType),
+                            .source = source});
+            rememberOwnership(enclosing, closure, ownershipForType(callableType));
+            releaseOwnedTemporary(receiver, &member, enclosing);
+            return closure;
+        }
+
         void bindLifecycleFunction(const FunctionDeclaration& declaration, const FunctionId function)
         {
             ModuleLifecycle& lifecycle = result_.module_.contract.lifecycle;
@@ -4212,6 +4348,15 @@ namespace wio::wir::typed
             }
             if (const auto* member = expression->as<MemberAccessExpression>())
             {
+                const TypeId memberType = mapType(expression->refType.Lock(), expression.Get());
+                const Type* memberTypeInfo = result_.module_.types.tryGet(memberType);
+                if (memberTypeInfo && memberTypeInfo->kind == TypeKind::Function)
+                {
+                    const auto symbol =
+                        resolveCallableSymbol(expression->referencedSymbol.Lock(), expression->refType.Lock());
+                    if (const ValueId bound = buildBoundMethodValue(*member, memberType, symbol, state))
+                        return bound;
+                }
                 const Ref<sema::Symbol> ownerSymbol =
                     member->object ? member->object->referencedSymbol.Lock() : nullptr;
                 const bool isNamespaceAccess = ownerSymbol && ownerSymbol->kind == sema::SymbolKind::Namespace;
@@ -5635,6 +5780,9 @@ namespace wio::wir::typed
             {
                 Ref<sema::Symbol> symbol = expression->referencedSymbol.Lock();
                 symbol = resolveCallableSymbol(std::move(symbol), expression->refType.Lock());
+                if (const auto* member = expression->as<MemberAccessExpression>())
+                    if (const ValueId bound = buildBoundMethodValue(*member, destinationType, symbol, state))
+                        return bound;
                 const auto function = symbol ? functionsBySymbol_.find(symbol.Get()) : functionsBySymbol_.end();
                 if (function != functionsBySymbol_.end())
                 {

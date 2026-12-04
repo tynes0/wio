@@ -277,6 +277,13 @@ namespace wio::vm
         void resumeTask(std::shared_ptr<ExecutionState> state);
         [[nodiscard]] Value startTask(std::uint32_t function, std::span<const Value> arguments);
         [[nodiscard]] Value runTaskCallable(const Value& callable);
+        [[nodiscard]] bool waitTaskFor(const Value& task, std::uint64_t milliseconds);
+        [[nodiscard]] ExecutionResult taskOption(std::uint32_t type, const Value* payload);
+        [[nodiscard]] ExecutionResult pollTask(const Value& task, std::uint32_t type);
+        bool scheduleTaskDeadline(const Value& task, std::uint64_t milliseconds,
+                                  std::function<void(Machine&)> action);
+        [[nodiscard]] Value withinTask(const Value& task, std::uint64_t milliseconds, std::uint32_t payloadType);
+        [[nodiscard]] Value cancelTaskAfter(const Value& task, std::uint64_t milliseconds);
         [[nodiscard]] ExecutionResult driveTask(const Value& task);
         [[nodiscard]] bool registerNativeRegistryImpl(
             const WioNativeAbiRegistry& registry, const WioNativeTaskApi* tasks,

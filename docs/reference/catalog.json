@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "target": "1.0",
-  "implementationBaseline": "0.20.22",
+  "implementationBaseline": "0.20.24",
   "locales": ["en", "tr"],
   "documents": [
     ["documentation-map", "overview", "Start", "Wio documentation", "Wio dokümantasyonu"],

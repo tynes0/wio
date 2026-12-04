@@ -236,7 +236,7 @@ Timeout argümanı milisaniyedir. Mut gerekmemesi saflık demek değildir; handl
 | `Cancel() -> void` | İptal ister; thread'i zorla sonlandırmaz.  |
 | `IsReady() -> bool` | Task'ın tamamlanıp tamamlanmadığı.  |
 | `IsCancelled() -> bool` | İptal durumu.  |
-| `IsFaulted() -> bool` | Task'ın hatayla tamamlanıp tamamlanmadığı.  |
+| `IsFaulted() -> bool` | Task'ın iptal dışı bir hatayla tamamlanıp tamamlanmadığı.  |
 | `WaitFor(milliseconds: u64) -> bool` | Çağıran thread'de süreli bekler; hazırsa `true`.  |
 | `Block() -> T` | Sonuç gelene kadar çağıran thread'i bloklar.  |
 | `Poll() -> std::async::TaskPoll<T>` | Beklemeden durum, isteğe bağlı sonuç ve hata bilgisini alır.  |

@@ -176,9 +176,11 @@ namespace wio::sdk
         struct SessionCode
         {
             decltype(detail::openLibrary(std::filesystem::path{})) handle{};
+            wio::native_abi::ModuleGlobalLease globals;
             std::shared_ptr<void> attachedOwner;
             ~SessionCode()
             {
+                globals.reset();
                 if (handle)
                     detail::closeLibrary(handle);
             }
@@ -306,12 +308,14 @@ namespace wio::sdk
             std::shared_ptr<SessionOwner> sessionOwner;
             std::shared_ptr<detail::BindingState> binding = std::make_shared<detail::BindingState>();
             bool started = false;
+            wio::native_abi::ModuleGlobalLease globals;
             ~State()
             {
                 if (tasks && tasks->shutdown)
                     tasks->shutdown();
                 if (started && legacy && legacy->unload)
                     legacy->unload();
+                globals.reset();
                 if (handle)
                     detail::closeLibrary(handle);
             }
@@ -390,6 +394,9 @@ namespace wio::sdk
             state->handle = detail::openLibrary(std::filesystem::absolute(path));
             if (!state->handle)
                 throw std::runtime_error("cannot open canonical Wio module");
+            if (const auto getGlobals =
+                    detail::loadSymbol<WioGetModuleGlobalsApiFn>(state->handle, "WioGetModuleGlobalsApi"))
+                state->globals.acquire(getGlobals());
             auto sessionGet =
                 detail::loadSymbol<WioGetSdkModuleSessionApiFn>(state->handle, "WioGetSdkModuleSessionApi");
             if (sessionGet)
@@ -401,6 +408,7 @@ namespace wio::sdk
                     throw std::runtime_error("invalid canonical module session API");
                 auto code = std::make_shared<SessionCode>();
                 code->handle = std::exchange(state->handle, {});
+                code->globals = std::move(state->globals);
                 const WioSdkModuleTaskApi* tasks = nullptr;
                 auto taskGet = detail::loadSymbol<WioGetSdkModuleTaskApiFn>(code->handle, "WioGetSdkModuleTaskApi");
                 if (taskGet)

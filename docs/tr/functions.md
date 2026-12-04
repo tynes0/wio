@@ -105,6 +105,28 @@ fn Entry(args: string[]) -> i32 {
 }
 ```
 
+## Nesneye bağlı metotlar
+
+Bir örnek metodu, alıcısını tekrar vermeden callable olarak saklanabilir.
+Callable nesneyi hayatta tutar, kimliğini ve dispatch slot'unu korur; ilk yerel
+handle'dan daha uzun yaşayabilir. Bildirilen callable türü overload seçimini
+belirler; generic owner metotlarında somut argüman/dönüş türleri korunur.
+Callable kopyaları, son sahip callable bırakılana kadar aynı alıcıyı tutar.
+
+```wio
+object Counter {
+    public value: i32;
+    public fn Read() -> i32 { return self.value; }
+}
+
+fn Entry() -> i32 {
+    let counter = Counter();
+    counter.value = 42;
+    let read: fn() -> i32 = counter.Read;
+    return read() == 42 ? 0 : 1;
+}
+```
+
 ## Varsayılanlar ve guard
 
 Varsayılanlar sabit parametre listesinin sonundadır. Wio gövdeleri, constructor

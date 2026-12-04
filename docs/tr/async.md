@@ -32,6 +32,28 @@ gibi açık bloklama işlemi senkron sınırdır ve çağıranı durdurabilir. A
 bu sınırı process girişinde köprüler. İlerlemek için main executor isteyen işi
 beklerken main executor'ı bloklamayın.
 
+## Task üye işlemleri
+
+`Start()` aynı task'a başka bir handle döndürür; `Detach()` handle döndürmeden
+başlatır. Tamamlanan işi yeniden başlatmazlar. `IsReady()`, hata ve iptal dahil
+terminal tamamlanmayı bildirir. `IsCancelled()` iptali ayırır; `IsFaulted()`
+iptal dışındaki hatalı tamamlanmayı bildirir.
+
+`WaitFor(milliseconds)` main executor'ı pompalayan senkron beklemedir. Başarıyı
+değil, tamamlanmayı bildirir; süre dolunca iptal etmez. `Poll()` bloklamaz:
+pending/ready/failed/cancelled durumu, uygunsa opsiyonel değer ve hata metni
+verir. Tekrarlı `Poll()` ve `Block()` saklanan sonucu tüketmez: değer payload'ı
+kopyalanır, object handle'ı nesne kimliğini korur.
+
+`Within(milliseconds)` yeni task döndürür. Süre aşımı kaynağı iptal edip
+`None<T>` (void için `false`), tamamlanma `Some<T>` (void için `true`) döndürür.
+Mevcut void biçimi başarıyı değil tamamlanmayı bildirir; hata sonucu önemliyse
+`Poll()`/`Block()` kullanın. Değer task'ının hatası türetilen task'a aktarılır.
+`CancelAfter(milliseconds)`, süre dolunca bitmemiş kaynağı iptal eden timer
+task'ı döndürür; sıfır süre hemen uygulanır. Geç iptal yayımlanan sonucu silmez.
+
+Bunlar mevcut API'lerdir; ilerideki Result-first/duration geçişi değildir.
+
 ## Yapısal sahiplik
 
 `async scope`, spawn edilen çocuklara sahip olur. Normal çıkış gerekli çocukları

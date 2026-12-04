@@ -31,6 +31,7 @@
 #include "module_api.h"
 #include "wio_module_contract.h"
 #include "wio_native_abi.h"
+#include "wio_module_globals.h"
 #include "wio_features.h"
 #include "wio_values.h"
 
@@ -7402,6 +7403,7 @@ namespace wio::sdk
             close();
             handle_ = other.handle_;
             api_ = other.api_;
+            globals_ = std::move(other.globals_);
             path_ = std::move(other.path_);
             started_ = other.started_;
             bindingState_ = std::move(other.bindingState_);
@@ -7441,6 +7443,18 @@ namespace wio::sdk
                 throw Error(ErrorCode::LibraryOpenFailed, message.str());
             }
 
+            if (const auto getGlobals =
+                    detail::loadSymbol<WioGetModuleGlobalsApiFn>(module.handle_, "WioGetModuleGlobalsApi"))
+            {
+                try
+                {
+                    module.globals_.acquire(getGlobals());
+                }
+                catch (const std::exception& error)
+                {
+                    throw Error(ErrorCode::LifecycleFailed, error.what());
+                }
+            }
             WioModuleGetApiFn getApi = detail::loadSymbol<WioModuleGetApiFn>(module.handle_, "WioModuleGetApi");
             if (getApi == nullptr)
             {
@@ -7512,6 +7526,7 @@ namespace wio::sdk
         {
             unload();
             detail::retireBindingState(bindingState_);
+            globals_.reset();
             detail::closeLibrary(handle_);
             handle_ = nullptr;
             api_ = nullptr;
@@ -7947,6 +7962,7 @@ namespace wio::sdk
         }
 
         detail::LibraryHandle handle_ = nullptr;
+        wio::native_abi::ModuleGlobalLease globals_;
         const WioModuleApi* api_ = nullptr;
         std::filesystem::path path_;
         bool started_ = false;
