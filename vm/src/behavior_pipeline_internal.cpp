@@ -222,6 +222,8 @@ namespace wio::vm::detail
                     return ExecutionResult::failure({"WVM1251", "Attribute Proceed may be invoked at most once"});
                 return aroundAt(services, index + 1, body);
             });
+        if (proceed.kind() != Value::Kind::Callable)
+            return ExecutionResult::failure({"WVM1251", "Attribute Proceed has no available invocation slot"});
         auto result = hook(services, processors_[index], &proceed);
         services.retireProceed(proceed);
         return result;

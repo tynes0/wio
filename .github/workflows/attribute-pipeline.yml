@@ -2,7 +2,15 @@ name: attribute pipeline patch validation
 
 on:
   workflow_dispatch:
+    inputs:
+      around_only:
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      around_only:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +43,7 @@ jobs:
       - name: Configure behavioral invocation gates
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build pipeline and affected callable/coroutine consumers
+        if: ${{ !inputs.around_only }}
         run: >
           cmake --build build --parallel 2 --target wio_app wio_vm_runner
           wio_vm_behavior_pipeline_test wio_vm_callable_execution_test
@@ -43,12 +52,24 @@ jobs:
           wio_vm_native_async_bridge_test wio_vm_task_block_test
           wio_vm_native_callback_callable_results_test wio_sdk_version_contract_test
       - name: Qualify phase order, proceed, cleanup, failures and async lifetime
+        if: ${{ !inputs.around_only }}
         env:
           WIO_ROOT: ${{ github.workspace }}
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
           --output-junit attribute-pipeline.xml
           -R "^(wio_vm_(behavior_pipeline|callable_execution|object_lifecycle_execution|exceptional_cleanup|coroutine_execution|async_services|native_async_bridge|task_block|native_callback_callable_results|parity_(attribute_.*|behavior_.*|callable_cleanup|array_patterns|recoverable_cancellation))|wio_test_attribute_(around_(pipeline|result|skip)|behavioral_(pipeline|ordering|async_result)|typed_receiver_pre)_run|wio_invalid_attribute_(around_.*|post_result_type_mismatch|typed_receiver_pre_mismatch|behavioral_(non_callable_target|missing_hook))|wio_sdk_version_contract|wio_reference_(inventory|links))$"
+      - name: Build only capability follow-up consumers
+        if: inputs.around_only
+        run: cmake --build build --parallel 2 --target wio_app wio_vm_runner wio_vm_behavior_pipeline_test
+      - name: Qualify reusable Proceed slots and enclosing pipelines
+        if: inputs.around_only
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit attribute-pipeline.xml
+          -R "^(wio_vm_(behavior_pipeline|parity_(attribute_pipeline_repro|attribute_around_pipeline|attribute_around_result|attribute_around_skip|behavior_lifecycle|behavior_skip_cleanup))|wio_reference_(inventory|links))$"
       - name: Preserve scoped evidence
         if: always()
         uses: actions/upload-artifact@v4

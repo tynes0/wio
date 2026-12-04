@@ -2938,56 +2938,56 @@ Definitions: [compiler/src/wio_compiler/bytecode/verifier.cpp:547](../compiler/s
 - The virtual machine has no loaded module
 - Timer scheduling requires a loaded VM program
 
-Definitions: [vm/src/machine.cpp:1945](../vm/src/machine.cpp#L1945), [vm/src/machine.cpp:3517](../vm/src/machine.cpp#L3517), [vm/src/machine.cpp:4001](../vm/src/machine.cpp#L4001).
+Definitions: [vm/src/machine.cpp:1949](../vm/src/machine.cpp#L1949), [vm/src/machine.cpp:3521](../vm/src/machine.cpp#L3521), [vm/src/machine.cpp:4012](../vm/src/machine.cpp#L4012).
 
 ### WVM1001
 
 - Bytecode verification failed ({dynamic context}): {dynamic context}
 
-Definitions: [vm/src/machine.cpp:1808](../vm/src/machine.cpp#L1808).
+Definitions: [vm/src/machine.cpp:1812](../vm/src/machine.cpp#L1812).
 
 ### WVM1002
 
 - Entry function id is outside the module
 
-Definitions: [vm/src/machine.cpp:1949](../vm/src/machine.cpp#L1949), [vm/src/machine.cpp:4007](../vm/src/machine.cpp#L4007).
+Definitions: [vm/src/machine.cpp:1953](../vm/src/machine.cpp#L1953), [vm/src/machine.cpp:4018](../vm/src/machine.cpp#L4018).
 
 ### WVM1003
 
 - External function has no callable native binding
 
-Definitions: [vm/src/machine.cpp:4052](../vm/src/machine.cpp#L4052).
+Definitions: [vm/src/machine.cpp:4063](../vm/src/machine.cpp#L4063).
 
 ### WVM1004
 
 - Call argument count does not match the function signature
 
-Definitions: [vm/src/machine.cpp:4092](../vm/src/machine.cpp#L4092).
+Definitions: [vm/src/machine.cpp:4103](../vm/src/machine.cpp#L4103).
 
 ### WVM1005
 
 - VM nested attribute host-entry depth limit exceeded
 - VM call depth limit exceeded
 
-Definitions: [vm/src/machine.cpp:4032](../vm/src/machine.cpp#L4032), [vm/src/machine.cpp:4094](../vm/src/machine.cpp#L4094).
+Definitions: [vm/src/machine.cpp:4043](../vm/src/machine.cpp#L4043), [vm/src/machine.cpp:4105](../vm/src/machine.cpp#L4105).
 
 ### WVM1006
 
 - Function register limit exceeded
 
-Definitions: [vm/src/machine.cpp:4097](../vm/src/machine.cpp#L4097).
+Definitions: [vm/src/machine.cpp:4108](../vm/src/machine.cpp#L4108).
 
 ### WVM1007
 
 - Instruction cursor escaped its basic block
 
-Definitions: [vm/src/machine.cpp:4331](../vm/src/machine.cpp#L4331).
+Definitions: [vm/src/machine.cpp:4342](../vm/src/machine.cpp#L4342).
 
 ### WVM1008
 
 - VM instruction limit exceeded (limit {dynamic context})
 
-Definitions: [vm/src/machine.cpp:4334](../vm/src/machine.cpp#L4334).
+Definitions: [vm/src/machine.cpp:4345](../vm/src/machine.cpp#L4345).
 
 ### WVM1009
 
@@ -3017,206 +3017,206 @@ Definitions: [vm/src/machine.cpp:4334](../vm/src/machine.cpp#L4334).
 - Iterator value result register is invalid
 - Aggregate result register is invalid
 
-Definitions: [vm/src/machine.cpp:4449](../vm/src/machine.cpp#L4449), [vm/src/machine.cpp:4475](../vm/src/machine.cpp#L4475), [vm/src/machine.cpp:4679](../vm/src/machine.cpp#L4679), [vm/src/machine.cpp:4705](../vm/src/machine.cpp#L4705), [vm/src/machine.cpp:4736](../vm/src/machine.cpp#L4736), [vm/src/machine.cpp:4827](../vm/src/machine.cpp#L4827), [vm/src/machine.cpp:4856](../vm/src/machine.cpp#L4856), [vm/src/machine.cpp:4970](../vm/src/machine.cpp#L4970), [vm/src/machine.cpp:5056](../vm/src/machine.cpp#L5056), [vm/src/machine.cpp:5156](../vm/src/machine.cpp#L5156), [vm/src/machine.cpp:5174](../vm/src/machine.cpp#L5174), [vm/src/machine.cpp:5637](../vm/src/machine.cpp#L5637), [vm/src/machine.cpp:5654](../vm/src/machine.cpp#L5654), [vm/src/machine.cpp:5668](../vm/src/machine.cpp#L5668), [vm/src/machine.cpp:5721](../vm/src/machine.cpp#L5721), [vm/src/machine.cpp:5738](../vm/src/machine.cpp#L5738), [vm/src/machine.cpp:5749](../vm/src/machine.cpp#L5749), [vm/src/machine.cpp:5762](../vm/src/machine.cpp#L5762), [vm/src/machine.cpp:5783](../vm/src/machine.cpp#L5783), [vm/src/machine.cpp:5788](../vm/src/machine.cpp#L5788), [vm/src/machine.cpp:5800](../vm/src/machine.cpp#L5800), [vm/src/machine.cpp:5825](../vm/src/machine.cpp#L5825), [vm/src/machine.cpp:5846](../vm/src/machine.cpp#L5846), [vm/src/machine.cpp:5918](../vm/src/machine.cpp#L5918), [vm/src/machine.cpp:5945](../vm/src/machine.cpp#L5945), [vm/src/machine.cpp:6011](../vm/src/machine.cpp#L6011), [vm/src/machine.cpp:6014](../vm/src/machine.cpp#L6014), [vm/src/machine.cpp:6498](../vm/src/machine.cpp#L6498).
+Definitions: [vm/src/machine.cpp:4460](../vm/src/machine.cpp#L4460), [vm/src/machine.cpp:4486](../vm/src/machine.cpp#L4486), [vm/src/machine.cpp:4690](../vm/src/machine.cpp#L4690), [vm/src/machine.cpp:4716](../vm/src/machine.cpp#L4716), [vm/src/machine.cpp:4747](../vm/src/machine.cpp#L4747), [vm/src/machine.cpp:4838](../vm/src/machine.cpp#L4838), [vm/src/machine.cpp:4867](../vm/src/machine.cpp#L4867), [vm/src/machine.cpp:4981](../vm/src/machine.cpp#L4981), [vm/src/machine.cpp:5067](../vm/src/machine.cpp#L5067), [vm/src/machine.cpp:5167](../vm/src/machine.cpp#L5167), [vm/src/machine.cpp:5185](../vm/src/machine.cpp#L5185), [vm/src/machine.cpp:5648](../vm/src/machine.cpp#L5648), [vm/src/machine.cpp:5665](../vm/src/machine.cpp#L5665), [vm/src/machine.cpp:5679](../vm/src/machine.cpp#L5679), [vm/src/machine.cpp:5732](../vm/src/machine.cpp#L5732), [vm/src/machine.cpp:5749](../vm/src/machine.cpp#L5749), [vm/src/machine.cpp:5760](../vm/src/machine.cpp#L5760), [vm/src/machine.cpp:5773](../vm/src/machine.cpp#L5773), [vm/src/machine.cpp:5794](../vm/src/machine.cpp#L5794), [vm/src/machine.cpp:5799](../vm/src/machine.cpp#L5799), [vm/src/machine.cpp:5811](../vm/src/machine.cpp#L5811), [vm/src/machine.cpp:5836](../vm/src/machine.cpp#L5836), [vm/src/machine.cpp:5857](../vm/src/machine.cpp#L5857), [vm/src/machine.cpp:5929](../vm/src/machine.cpp#L5929), [vm/src/machine.cpp:5956](../vm/src/machine.cpp#L5956), [vm/src/machine.cpp:6022](../vm/src/machine.cpp#L6022), [vm/src/machine.cpp:6025](../vm/src/machine.cpp#L6025), [vm/src/machine.cpp:6509](../vm/src/machine.cpp#L6509).
 
 ### WVM1010
 
 - Default value is not implemented for this bytecode type
 
-Definitions: [vm/src/machine.cpp:4473](../vm/src/machine.cpp#L4473).
+Definitions: [vm/src/machine.cpp:4484](../vm/src/machine.cpp#L4484).
 
 ### WVM1011
 
 - Unary instruction reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:4483](../vm/src/machine.cpp#L4483).
+Definitions: [vm/src/machine.cpp:4494](../vm/src/machine.cpp#L4494).
 
 ### WVM1012
 
 - Unary operator is invalid for the runtime value kind
 
-Definitions: [vm/src/machine.cpp:4498](../vm/src/machine.cpp#L4498).
+Definitions: [vm/src/machine.cpp:4509](../vm/src/machine.cpp#L4509).
 
 ### WVM1013
 
 - Binary instruction requires two available values of the same kind
 
-Definitions: [vm/src/machine.cpp:4520](../vm/src/machine.cpp#L4520).
+Definitions: [vm/src/machine.cpp:4531](../vm/src/machine.cpp#L4531).
 
 ### WVM1014
 
 - Integer division by zero
 
-Definitions: [vm/src/machine.cpp:4540](../vm/src/machine.cpp#L4540), [vm/src/machine.cpp:4593](../vm/src/machine.cpp#L4593).
+Definitions: [vm/src/machine.cpp:4551](../vm/src/machine.cpp#L4551), [vm/src/machine.cpp:4604](../vm/src/machine.cpp#L4604).
 
 ### WVM1015
 
 - Signed integer division overflow
 
-Definitions: [vm/src/machine.cpp:4542](../vm/src/machine.cpp#L4542).
+Definitions: [vm/src/machine.cpp:4553](../vm/src/machine.cpp#L4553).
 
 ### WVM1016
 
 - Integer shift count is outside [0, 63]
 
-Definitions: [vm/src/machine.cpp:4554](../vm/src/machine.cpp#L4554), [vm/src/machine.cpp:4605](../vm/src/machine.cpp#L4605).
+Definitions: [vm/src/machine.cpp:4565](../vm/src/machine.cpp#L4565), [vm/src/machine.cpp:4616](../vm/src/machine.cpp#L4616).
 
 ### WVM1017
 
 - Signed integer binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4566](../vm/src/machine.cpp#L4566).
+Definitions: [vm/src/machine.cpp:4577](../vm/src/machine.cpp#L4577).
 
 ### WVM1018
 
 - Unsigned integer binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4609](../vm/src/machine.cpp#L4609).
+Definitions: [vm/src/machine.cpp:4620](../vm/src/machine.cpp#L4620).
 
 ### WVM1019
 
 - Floating-point binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4628](../vm/src/machine.cpp#L4628).
+Definitions: [vm/src/machine.cpp:4639](../vm/src/machine.cpp#L4639).
 
 ### WVM1020
 
 - String binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4641](../vm/src/machine.cpp#L4641).
+Definitions: [vm/src/machine.cpp:4652](../vm/src/machine.cpp#L4652).
 
 ### WVM1021
 
 - Binary operator is invalid for the runtime value kind
 
-Definitions: [vm/src/machine.cpp:4658](../vm/src/machine.cpp#L4658).
+Definitions: [vm/src/machine.cpp:4669](../vm/src/machine.cpp#L4669).
 
 ### WVM1022
 
 - Range instruction has an invalid operand shape
 
-Definitions: [vm/src/machine.cpp:6080](../vm/src/machine.cpp#L6080).
+Definitions: [vm/src/machine.cpp:6091](../vm/src/machine.cpp#L6091).
 
 ### WVM1023
 
 - Range instruction reads incompatible values
 
-Definitions: [vm/src/machine.cpp:6085](../vm/src/machine.cpp#L6085).
+Definitions: [vm/src/machine.cpp:6096](../vm/src/machine.cpp#L6096).
 
 ### WVM1024
 
 - Range containment requires numeric runtime values
 
-Definitions: [vm/src/machine.cpp:6101](../vm/src/machine.cpp#L6101).
+Definitions: [vm/src/machine.cpp:6112](../vm/src/machine.cpp#L6112).
 
 ### WVM1025
 
 - Conversion reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6110](../vm/src/machine.cpp#L6110).
+Definitions: [vm/src/machine.cpp:6121](../vm/src/machine.cpp#L6121).
 
 ### WVM1026
 
 - Numeric conversion is out of range or invalid
 
-Definitions: [vm/src/machine.cpp:6156](../vm/src/machine.cpp#L6156), [vm/src/machine.cpp:6170](../vm/src/machine.cpp#L6170), [vm/src/machine.cpp:6184](../vm/src/machine.cpp#L6184), [vm/src/machine.cpp:6197](../vm/src/machine.cpp#L6197).
+Definitions: [vm/src/machine.cpp:6167](../vm/src/machine.cpp#L6167), [vm/src/machine.cpp:6181](../vm/src/machine.cpp#L6181), [vm/src/machine.cpp:6195](../vm/src/machine.cpp#L6195), [vm/src/machine.cpp:6208](../vm/src/machine.cpp#L6208).
 
 ### WVM1027
 
 - Conversion target is not a numeric bytecode type
 
-Definitions: [vm/src/machine.cpp:6153](../vm/src/machine.cpp#L6153), [vm/src/machine.cpp:6202](../vm/src/machine.cpp#L6202).
+Definitions: [vm/src/machine.cpp:6164](../vm/src/machine.cpp#L6164), [vm/src/machine.cpp:6213](../vm/src/machine.cpp#L6213).
 
 ### WVM1028
 
 - Call target is outside the module
 
-Definitions: [vm/src/machine.cpp:7737](../vm/src/machine.cpp#L7737).
+Definitions: [vm/src/machine.cpp:7752](../vm/src/machine.cpp#L7752).
 
 ### WVM1029
 
 - Call reads an unavailable argument value
 - Dynamic call reads an unavailable argument value
 
-Definitions: [vm/src/machine.cpp:7744](../vm/src/machine.cpp#L7744), [vm/src/machine.cpp:7792](../vm/src/machine.cpp#L7792).
+Definitions: [vm/src/machine.cpp:7759](../vm/src/machine.cpp#L7759), [vm/src/machine.cpp:7807](../vm/src/machine.cpp#L7807).
 
 ### WVM1030
 
 - Conditional jump requires an available bool value
 
-Definitions: [vm/src/machine.cpp:7983](../vm/src/machine.cpp#L7983).
+Definitions: [vm/src/machine.cpp:7998](../vm/src/machine.cpp#L7998).
 
 ### WVM1031
 
 - Branch target block does not exist
 
-Definitions: [vm/src/machine.cpp:7990](../vm/src/machine.cpp#L7990).
+Definitions: [vm/src/machine.cpp:8005](../vm/src/machine.cpp#L8005).
 
 ### WVM1032
 
 - Branch reads an unavailable argument value
 
-Definitions: [vm/src/machine.cpp:7998](../vm/src/machine.cpp#L7998).
+Definitions: [vm/src/machine.cpp:8013](../vm/src/machine.cpp#L8013).
 
 ### WVM1033
 
 - Return reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:8015](../vm/src/machine.cpp#L8015).
+Definitions: [vm/src/machine.cpp:8030](../vm/src/machine.cpp#L8030).
 
 ### WVM1034
 
 - Call result register is invalid
 
-Definitions: [vm/src/machine.cpp:4244](../vm/src/machine.cpp#L4244).
+Definitions: [vm/src/machine.cpp:4255](../vm/src/machine.cpp#L4255).
 
 ### WVM1035
 
 - Execution reached an unreachable instruction
 
-Definitions: [vm/src/machine.cpp:8023](../vm/src/machine.cpp#L8023).
+Definitions: [vm/src/machine.cpp:8038](../vm/src/machine.cpp#L8038).
 
 ### WVM1036
 
 - Opcode is not implemented by this VM runtime slice: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:8025](../vm/src/machine.cpp#L8025).
+Definitions: [vm/src/machine.cpp:8040](../vm/src/machine.cpp#L8040).
 
 ### WVM1037
 
 - VM exited without producing a result
 
-Definitions: [vm/src/machine.cpp:8028](../vm/src/machine.cpp#L8028).
+Definitions: [vm/src/machine.cpp:8043](../vm/src/machine.cpp#L8043).
 
 ### WVM1038
 
 - Local place result register is invalid
 
-Definitions: [vm/src/machine.cpp:6214](../vm/src/machine.cpp#L6214).
+Definitions: [vm/src/machine.cpp:6225](../vm/src/machine.cpp#L6225).
 
 ### WVM1039
 
 - Global place id or result register is invalid
 
-Definitions: [vm/src/machine.cpp:6222](../vm/src/machine.cpp#L6222).
+Definitions: [vm/src/machine.cpp:6233](../vm/src/machine.cpp#L6233).
 
 ### WVM1040
 
 - Place write requires an available place and source value
 
-Definitions: [vm/src/machine.cpp:6233](../vm/src/machine.cpp#L6233), [vm/src/machine.cpp:6239](../vm/src/machine.cpp#L6239).
+Definitions: [vm/src/machine.cpp:6244](../vm/src/machine.cpp#L6244), [vm/src/machine.cpp:6250](../vm/src/machine.cpp#L6250).
 
 ### WVM1041
 
 - Place can only be initialized once
 
-Definitions: [vm/src/machine.cpp:6235](../vm/src/machine.cpp#L6235).
+Definitions: [vm/src/machine.cpp:6246](../vm/src/machine.cpp#L6246).
 
 ### WVM1042
 
 - Store requires an initialized mutable place
 
-Definitions: [vm/src/machine.cpp:6237](../vm/src/machine.cpp#L6237).
+Definitions: [vm/src/machine.cpp:6248](../vm/src/machine.cpp#L6248).
 
 ### WVM1043
 
@@ -3224,97 +3224,97 @@ Definitions: [vm/src/machine.cpp:6237](../vm/src/machine.cpp#L6237).
 - Load requires an initialized place
 - Dynamic dispatch requires an initialized receiver place
 
-Definitions: [vm/src/machine.cpp:4213](../vm/src/machine.cpp#L4213), [vm/src/machine.cpp:6317](../vm/src/machine.cpp#L6317), [vm/src/machine.cpp:7774](../vm/src/machine.cpp#L7774).
+Definitions: [vm/src/machine.cpp:4224](../vm/src/machine.cpp#L4224), [vm/src/machine.cpp:6328](../vm/src/machine.cpp#L6328), [vm/src/machine.cpp:7789](../vm/src/machine.cpp#L7789).
 
 ### WVM1044
 
 - Borrow requires an available place or object value
 
-Definitions: [vm/src/machine.cpp:6424](../vm/src/machine.cpp#L6424), [vm/src/machine.cpp:6430](../vm/src/machine.cpp#L6430).
+Definitions: [vm/src/machine.cpp:6435](../vm/src/machine.cpp#L6435), [vm/src/machine.cpp:6441](../vm/src/machine.cpp#L6441).
 
 ### WVM1045
 
 - Copy/retain reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6618](../vm/src/machine.cpp#L6618).
+Definitions: [vm/src/machine.cpp:6629](../vm/src/machine.cpp#L6629).
 
 ### WVM1046
 
 - Move requires an initialized place
 
-Definitions: [vm/src/machine.cpp:6630](../vm/src/machine.cpp#L6630).
+Definitions: [vm/src/machine.cpp:6641](../vm/src/machine.cpp#L6641).
 
 ### WVM1047
 
 - Value cleanup reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6682](../vm/src/machine.cpp#L6682).
+Definitions: [vm/src/machine.cpp:6693](../vm/src/machine.cpp#L6693).
 
 ### WVM1048
 
 - Place cleanup requires an initialized place
 
-Definitions: [vm/src/machine.cpp:6700](../vm/src/machine.cpp#L6700).
+Definitions: [vm/src/machine.cpp:6711](../vm/src/machine.cpp#L6711).
 
 ### WVM1049
 
 - Unicode text constant is not valid UTF-8
 
-Definitions: [vm/src/machine.cpp:4447](../vm/src/machine.cpp#L4447).
+Definitions: [vm/src/machine.cpp:4458](../vm/src/machine.cpp#L4458).
 
 ### WVM1050
 
 - Unicode text binary operator is not implemented
 
-Definitions: [vm/src/machine.cpp:4655](../vm/src/machine.cpp#L4655).
+Definitions: [vm/src/machine.cpp:4666](../vm/src/machine.cpp#L4666).
 
 ### WVM1051
 
 - Array creation result type is not an array
 
-Definitions: [vm/src/machine.cpp:4668](../vm/src/machine.cpp#L4668).
+Definitions: [vm/src/machine.cpp:4679](../vm/src/machine.cpp#L4679).
 
 ### WVM1052
 
 - Array creation reads an unavailable element
 
-Definitions: [vm/src/machine.cpp:4675](../vm/src/machine.cpp#L4675).
+Definitions: [vm/src/machine.cpp:4686](../vm/src/machine.cpp#L4686).
 
 ### WVM1053
 
 - Array length requires an available array
 
-Definitions: [vm/src/machine.cpp:4687](../vm/src/machine.cpp#L4687).
+Definitions: [vm/src/machine.cpp:4698](../vm/src/machine.cpp#L4698).
 
 ### WVM1054
 
 - Array index is invalid or outside the array bounds
 
-Definitions: [vm/src/machine.cpp:4701](../vm/src/machine.cpp#L4701), [vm/src/machine.cpp:4716](../vm/src/machine.cpp#L4716).
+Definitions: [vm/src/machine.cpp:4712](../vm/src/machine.cpp#L4712), [vm/src/machine.cpp:4727](../vm/src/machine.cpp#L4727).
 
 ### WVM1055
 
 - Interpolation segment shape is invalid
 
-Definitions: [vm/src/machine.cpp:4785](../vm/src/machine.cpp#L4785).
+Definitions: [vm/src/machine.cpp:4796](../vm/src/machine.cpp#L4796).
 
 ### WVM1056
 
 - Interpolation reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:4794](../vm/src/machine.cpp#L4794).
+Definitions: [vm/src/machine.cpp:4805](../vm/src/machine.cpp#L4805).
 
 ### WVM1057
 
 - Unicode interpolation produced invalid UTF-8
 
-Definitions: [vm/src/machine.cpp:4804](../vm/src/machine.cpp#L4804).
+Definitions: [vm/src/machine.cpp:4815](../vm/src/machine.cpp#L4815).
 
 ### WVM1058
 
 - Intrinsic call has no available receiver
 
-Definitions: [vm/src/machine.cpp:5067](../vm/src/machine.cpp#L5067).
+Definitions: [vm/src/machine.cpp:5078](../vm/src/machine.cpp#L5078).
 
 ### WVM1059
 
@@ -3335,25 +3335,25 @@ Definitions: [vm/src/text_intrinsics.cpp:166](../vm/src/text_intrinsics.cpp#L166
 - Text intrinsic is not implemented: {dynamic context}
 - Container or text intrinsic is not implemented: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:5151](../vm/src/machine.cpp#L5151), [vm/src/machine.cpp:5169](../vm/src/machine.cpp#L5169), [vm/src/machine.cpp:5629](../vm/src/machine.cpp#L5629).
+Definitions: [vm/src/machine.cpp:5162](../vm/src/machine.cpp#L5162), [vm/src/machine.cpp:5180](../vm/src/machine.cpp#L5180), [vm/src/machine.cpp:5640](../vm/src/machine.cpp#L5640).
 
 ### WVM1062
 
 - Interpolation value has no VM string representation
 
-Definitions: [vm/src/machine.cpp:4796](../vm/src/machine.cpp#L4796).
+Definitions: [vm/src/machine.cpp:4807](../vm/src/machine.cpp#L4807).
 
 ### WVM1063
 
 - Field place reads an unavailable base
 
-Definitions: [vm/src/machine.cpp:6352](../vm/src/machine.cpp#L6352).
+Definitions: [vm/src/machine.cpp:6363](../vm/src/machine.cpp#L6363).
 
 ### WVM1064
 
 - Field place base is not initialized
 
-Definitions: [vm/src/machine.cpp:6360](../vm/src/machine.cpp#L6360).
+Definitions: [vm/src/machine.cpp:6371](../vm/src/machine.cpp#L6371).
 
 ### WVM1065
 
@@ -3361,37 +3361,37 @@ Definitions: [vm/src/machine.cpp:6360](../vm/src/machine.cpp#L6360).
 - Field owner is outside the concrete object hierarchy
 - Field projection is outside the aggregate layout
 
-Definitions: [vm/src/machine.cpp:6371](../vm/src/machine.cpp#L6371), [vm/src/machine.cpp:6375](../vm/src/machine.cpp#L6375), [vm/src/machine.cpp:6382](../vm/src/machine.cpp#L6382).
+Definitions: [vm/src/machine.cpp:6382](../vm/src/machine.cpp#L6382), [vm/src/machine.cpp:6386](../vm/src/machine.cpp#L6386), [vm/src/machine.cpp:6393](../vm/src/machine.cpp#L6393).
 
 ### WVM1066
 
 - Array place requires an available base and non-negative index
 
-Definitions: [vm/src/machine.cpp:6395](../vm/src/machine.cpp#L6395).
+Definitions: [vm/src/machine.cpp:6406](../vm/src/machine.cpp#L6406).
 
 ### WVM1067
 
 - Array place base is not an initialized array
 
-Definitions: [vm/src/machine.cpp:6403](../vm/src/machine.cpp#L6403).
+Definitions: [vm/src/machine.cpp:6414](../vm/src/machine.cpp#L6414).
 
 ### WVM1068
 
 - Array place index is outside the array bounds
 
-Definitions: [vm/src/machine.cpp:6413](../vm/src/machine.cpp#L6413).
+Definitions: [vm/src/machine.cpp:6424](../vm/src/machine.cpp#L6424).
 
 ### WVM1069
 
 - Aggregate construction references an invalid type
 
-Definitions: [vm/src/machine.cpp:6438](../vm/src/machine.cpp#L6438).
+Definitions: [vm/src/machine.cpp:6449](../vm/src/machine.cpp#L6449).
 
 ### WVM1070
 
 - Aggregate construction kind does not match its result type
 
-Definitions: [vm/src/machine.cpp:6443](../vm/src/machine.cpp#L6443).
+Definitions: [vm/src/machine.cpp:6454](../vm/src/machine.cpp#L6454).
 
 ### WVM1071
 
@@ -3399,19 +3399,19 @@ Definitions: [vm/src/machine.cpp:6443](../vm/src/machine.cpp#L6443).
 - Component aggregate reads an unavailable field argument
 - Aggregate constructor reads an unavailable argument
 
-Definitions: [vm/src/machine.cpp:6506](../vm/src/machine.cpp#L6506), [vm/src/machine.cpp:6511](../vm/src/machine.cpp#L6511), [vm/src/machine.cpp:6538](../vm/src/machine.cpp#L6538).
+Definitions: [vm/src/machine.cpp:6517](../vm/src/machine.cpp#L6517), [vm/src/machine.cpp:6522](../vm/src/machine.cpp#L6522), [vm/src/machine.cpp:6549](../vm/src/machine.cpp#L6549).
 
 ### WVM1072
 
 - Reference release reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6655](../vm/src/machine.cpp#L6655).
+Definitions: [vm/src/machine.cpp:6666](../vm/src/machine.cpp#L6666).
 
 ### WVM1073
 
 - Reference release requires an owned object or callable handle
 
-Definitions: [vm/src/machine.cpp:6660](../vm/src/machine.cpp#L6660).
+Definitions: [vm/src/machine.cpp:6671](../vm/src/machine.cpp#L6671).
 
 ### WVM1074
 
@@ -3419,235 +3419,235 @@ Definitions: [vm/src/machine.cpp:6660](../vm/src/machine.cpp#L6660).
 - Construction continuation references an invalid function
 - Component construction references an invalid lifecycle function
 
-Definitions: [vm/src/machine.cpp:4260](../vm/src/machine.cpp#L4260), [vm/src/machine.cpp:4274](../vm/src/machine.cpp#L4274), [vm/src/machine.cpp:6546](../vm/src/machine.cpp#L6546).
+Definitions: [vm/src/machine.cpp:4271](../vm/src/machine.cpp#L4271), [vm/src/machine.cpp:4285](../vm/src/machine.cpp#L4285), [vm/src/machine.cpp:6557](../vm/src/machine.cpp#L6557).
 
 ### WVM1078
 
 - Dictionary creation has an invalid result type or entry shape
 
-Definitions: [vm/src/machine.cpp:4724](../vm/src/machine.cpp#L4724).
+Definitions: [vm/src/machine.cpp:4735](../vm/src/machine.cpp#L4735).
 
 ### WVM1079
 
 - Dictionary creation reads an unavailable key or value
 
-Definitions: [vm/src/machine.cpp:4731](../vm/src/machine.cpp#L4731).
+Definitions: [vm/src/machine.cpp:4742](../vm/src/machine.cpp#L4742).
 
 ### WVM1080
 
 - Dictionary key was not found
 
-Definitions: [vm/src/machine.cpp:4746](../vm/src/machine.cpp#L4746), [vm/src/machine.cpp:4774](../vm/src/machine.cpp#L4774), [vm/src/machine.cpp:5468](../vm/src/machine.cpp#L5468).
+Definitions: [vm/src/machine.cpp:4757](../vm/src/machine.cpp#L4757), [vm/src/machine.cpp:4785](../vm/src/machine.cpp#L4785), [vm/src/machine.cpp:5479](../vm/src/machine.cpp#L5479).
 
 ### WVM1081
 
 - Dictionary place requires an available base and key
 
-Definitions: [vm/src/machine.cpp:4756](../vm/src/machine.cpp#L4756).
+Definitions: [vm/src/machine.cpp:4767](../vm/src/machine.cpp#L4767).
 
 ### WVM1082
 
 - Dictionary place base is not an initialized dictionary
 
-Definitions: [vm/src/machine.cpp:4764](../vm/src/machine.cpp#L4764).
+Definitions: [vm/src/machine.cpp:4775](../vm/src/machine.cpp#L4775).
 
 ### WVM1083
 
 - Array Contains reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:5191](../vm/src/machine.cpp#L5191).
+Definitions: [vm/src/machine.cpp:5202](../vm/src/machine.cpp#L5202).
 
 ### WVM1084
 
 - Dictionary GetOr reads unavailable operands
 
-Definitions: [vm/src/machine.cpp:5478](../vm/src/machine.cpp#L5478).
+Definitions: [vm/src/machine.cpp:5489](../vm/src/machine.cpp#L5489).
 
 ### WVM1085
 
 - Dictionary TryGet requires a mutable initialized output place
 
-Definitions: [vm/src/machine.cpp:5490](../vm/src/machine.cpp#L5490).
+Definitions: [vm/src/machine.cpp:5501](../vm/src/machine.cpp#L5501).
 
 ### WVM1086
 
 - Dictionary Set requires a mutable receiver and available operands
 
-Definitions: [vm/src/machine.cpp:5503](../vm/src/machine.cpp#L5503).
+Definitions: [vm/src/machine.cpp:5514](../vm/src/machine.cpp#L5514).
 
 ### WVM1087
 
 - Dictionary GetOrAdd requires a mutable receiver and operands
 
-Definitions: [vm/src/machine.cpp:5513](../vm/src/machine.cpp#L5513).
+Definitions: [vm/src/machine.cpp:5524](../vm/src/machine.cpp#L5524).
 
 ### WVM1088
 
 - Dictionary Merge requires another dictionary
 
-Definitions: [vm/src/machine.cpp:5541](../vm/src/machine.cpp#L5541).
+Definitions: [vm/src/machine.cpp:5552](../vm/src/machine.cpp#L5552).
 
 ### WVM1089
 
 - Dictionary Extend requires a mutable receiver and dictionary
 
-Definitions: [vm/src/machine.cpp:5553](../vm/src/machine.cpp#L5553).
+Definitions: [vm/src/machine.cpp:5564](../vm/src/machine.cpp#L5564).
 
 ### WVM1090
 
 - Dictionary Clear requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5570](../vm/src/machine.cpp#L5570).
+Definitions: [vm/src/machine.cpp:5581](../vm/src/machine.cpp#L5581).
 
 ### WVM1091
 
 - Dictionary Remove requires a mutable receiver and key
 
-Definitions: [vm/src/machine.cpp:5590](../vm/src/machine.cpp#L5590).
+Definitions: [vm/src/machine.cpp:5601](../vm/src/machine.cpp#L5601).
 
 ### WVM1092
 
 - Ordered dictionary endpoint requires a non-empty ordered dictionary
 
-Definitions: [vm/src/machine.cpp:5611](../vm/src/machine.cpp#L5611).
+Definitions: [vm/src/machine.cpp:5622](../vm/src/machine.cpp#L5622).
 
 ### WVM1093
 
 - Ordered dictionary bound lookup has invalid operands
 
-Definitions: [vm/src/machine.cpp:5623](../vm/src/machine.cpp#L5623).
+Definitions: [vm/src/machine.cpp:5634](../vm/src/machine.cpp#L5634).
 
 ### WVM1094
 
 - Array index search reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:5205](../vm/src/machine.cpp#L5205).
+Definitions: [vm/src/machine.cpp:5216](../vm/src/machine.cpp#L5216).
 
 ### WVM1095
 
 - Array endpoint intrinsic requires a non-empty array
 
-Definitions: [vm/src/machine.cpp:5235](../vm/src/machine.cpp#L5235).
+Definitions: [vm/src/machine.cpp:5246](../vm/src/machine.cpp#L5246).
 
 ### WVM1096
 
 - Array intrinsic index is outside the array bounds
 
-Definitions: [vm/src/machine.cpp:5279](../vm/src/machine.cpp#L5279).
+Definitions: [vm/src/machine.cpp:5290](../vm/src/machine.cpp#L5290).
 
 ### WVM1097
 
 - Array GetOr reads an unavailable fallback
 
-Definitions: [vm/src/machine.cpp:5289](../vm/src/machine.cpp#L5289).
+Definitions: [vm/src/machine.cpp:5300](../vm/src/machine.cpp#L5300).
 
 ### WVM1098
 
 - Array Slice requires non-negative start and count operands
 
-Definitions: [vm/src/machine.cpp:5304](../vm/src/machine.cpp#L5304).
+Definitions: [vm/src/machine.cpp:5315](../vm/src/machine.cpp#L5315).
 
 ### WVM1099
 
 - Array Take/Skip requires a non-negative count
 
-Definitions: [vm/src/machine.cpp:5312](../vm/src/machine.cpp#L5312).
+Definitions: [vm/src/machine.cpp:5323](../vm/src/machine.cpp#L5323).
 
 ### WVM1100
 
 - Array Concat requires another array
 
-Definitions: [vm/src/machine.cpp:5321](../vm/src/machine.cpp#L5321).
+Definitions: [vm/src/machine.cpp:5332](../vm/src/machine.cpp#L5332).
 
 ### WVM1101
 
 - Array Join requires a string separator
 
-Definitions: [vm/src/machine.cpp:5335](../vm/src/machine.cpp#L5335).
+Definitions: [vm/src/machine.cpp:5346](../vm/src/machine.cpp#L5346).
 
 ### WVM1102
 
 - Array Join requires string elements
 
-Definitions: [vm/src/machine.cpp:5341](../vm/src/machine.cpp#L5341).
+Definitions: [vm/src/machine.cpp:5352](../vm/src/machine.cpp#L5352).
 
 ### WVM1103
 
 - Array Push requires a mutable receiver and available value
 
-Definitions: [vm/src/machine.cpp:5353](../vm/src/machine.cpp#L5353).
+Definitions: [vm/src/machine.cpp:5364](../vm/src/machine.cpp#L5364).
 
 ### WVM1104
 
 - Array Pop requires a mutable non-empty array
 
-Definitions: [vm/src/machine.cpp:5360](../vm/src/machine.cpp#L5360).
+Definitions: [vm/src/machine.cpp:5371](../vm/src/machine.cpp#L5371).
 
 ### WVM1105
 
 - Array Insert index is invalid or receiver is not mutable
 
-Definitions: [vm/src/machine.cpp:5368](../vm/src/machine.cpp#L5368).
+Definitions: [vm/src/machine.cpp:5379](../vm/src/machine.cpp#L5379).
 
 ### WVM1106
 
 - Array RemoveAt index is invalid or receiver is not mutable
 
-Definitions: [vm/src/machine.cpp:5375](../vm/src/machine.cpp#L5375).
+Definitions: [vm/src/machine.cpp:5386](../vm/src/machine.cpp#L5386).
 
 ### WVM1107
 
 - Array Remove requires a mutable receiver and available value
 
-Definitions: [vm/src/machine.cpp:5382](../vm/src/machine.cpp#L5382).
+Definitions: [vm/src/machine.cpp:5393](../vm/src/machine.cpp#L5393).
 
 ### WVM1108
 
 - Array Clear requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5389](../vm/src/machine.cpp#L5389).
+Definitions: [vm/src/machine.cpp:5400](../vm/src/machine.cpp#L5400).
 
 ### WVM1109
 
 - Array Extend requires a mutable receiver and another array
 
-Definitions: [vm/src/machine.cpp:5397](../vm/src/machine.cpp#L5397).
+Definitions: [vm/src/machine.cpp:5408](../vm/src/machine.cpp#L5408).
 
 ### WVM1110
 
 - Array Reserve requires a mutable receiver and valid capacity
 
-Definitions: [vm/src/machine.cpp:5404](../vm/src/machine.cpp#L5404).
+Definitions: [vm/src/machine.cpp:5415](../vm/src/machine.cpp#L5415).
 
 ### WVM1111
 
 - Array ShrinkToFit requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5410](../vm/src/machine.cpp#L5410).
+Definitions: [vm/src/machine.cpp:5421](../vm/src/machine.cpp#L5421).
 
 ### WVM1112
 
 - Array Fill requires a mutable receiver and available value
 
-Definitions: [vm/src/machine.cpp:5418](../vm/src/machine.cpp#L5418).
+Definitions: [vm/src/machine.cpp:5429](../vm/src/machine.cpp#L5429).
 
 ### WVM1113
 
 - Array Reverse requires a mutable receiver
 
-Definitions: [vm/src/machine.cpp:5425](../vm/src/machine.cpp#L5425).
+Definitions: [vm/src/machine.cpp:5436](../vm/src/machine.cpp#L5436).
 
 ### WVM1114
 
 - Array Sort requires a mutable array of orderable values
 
-Definitions: [vm/src/machine.cpp:5432](../vm/src/machine.cpp#L5432).
+Definitions: [vm/src/machine.cpp:5443](../vm/src/machine.cpp#L5443).
 
 ### WVM1115
 
 - Array Sorted requires orderable values
 
-Definitions: [vm/src/machine.cpp:5439](../vm/src/machine.cpp#L5439).
+Definitions: [vm/src/machine.cpp:5450](../vm/src/machine.cpp#L5450).
 
 ### WVM1116
 
@@ -3797,43 +3797,43 @@ Definitions: [vm/src/text_intrinsics.cpp:204](../vm/src/text_intrinsics.cpp#L204
 
 - Function reference requires a known function and callable type
 
-Definitions: [vm/src/machine.cpp:6720](../vm/src/machine.cpp#L6720).
+Definitions: [vm/src/machine.cpp:6731](../vm/src/machine.cpp#L6731).
 
 ### WVM1140
 
 - Function reference result register is invalid
 
-Definitions: [vm/src/machine.cpp:6722](../vm/src/machine.cpp#L6722).
+Definitions: [vm/src/machine.cpp:6733](../vm/src/machine.cpp#L6733).
 
 ### WVM1141
 
 - Closure creation does not match a known callable capture layout
 
-Definitions: [vm/src/machine.cpp:6731](../vm/src/machine.cpp#L6731).
+Definitions: [vm/src/machine.cpp:6742](../vm/src/machine.cpp#L6742).
 
 ### WVM1142
 
 - Closure creation reads an unavailable capture value
 
-Definitions: [vm/src/machine.cpp:6739](../vm/src/machine.cpp#L6739).
+Definitions: [vm/src/machine.cpp:6750](../vm/src/machine.cpp#L6750).
 
 ### WVM1143
 
 - Reference capture requires a live borrowed place
 
-Definitions: [vm/src/machine.cpp:6748](../vm/src/machine.cpp#L6748).
+Definitions: [vm/src/machine.cpp:6759](../vm/src/machine.cpp#L6759).
 
 ### WVM1144
 
 - Retained-self capture requires a live component or object
 
-Definitions: [vm/src/machine.cpp:6766](../vm/src/machine.cpp#L6766).
+Definitions: [vm/src/machine.cpp:6777](../vm/src/machine.cpp#L6777).
 
 ### WVM1145
 
 - Closure creation contains an unknown capture kind
 
-Definitions: [vm/src/machine.cpp:6771](../vm/src/machine.cpp#L6771).
+Definitions: [vm/src/machine.cpp:6782](../vm/src/machine.cpp#L6782).
 
 ### WVM1146
 
@@ -3841,117 +3841,117 @@ Definitions: [vm/src/machine.cpp:6771](../vm/src/machine.cpp#L6771).
 - Native callable result register is invalid
 - Attribute Proceed result register is invalid
 
-Definitions: [vm/src/machine.cpp:6775](../vm/src/machine.cpp#L6775), [vm/src/machine.cpp:6802](../vm/src/machine.cpp#L6802), [vm/src/machine.cpp:6820](../vm/src/machine.cpp#L6820).
+Definitions: [vm/src/machine.cpp:6786](../vm/src/machine.cpp#L6786), [vm/src/machine.cpp:6813](../vm/src/machine.cpp#L6813), [vm/src/machine.cpp:6835](../vm/src/machine.cpp#L6835).
 
 ### WVM1147
 
 - Indirect call requires an available function value
 
-Definitions: [vm/src/machine.cpp:6783](../vm/src/machine.cpp#L6783).
+Definitions: [vm/src/machine.cpp:6794](../vm/src/machine.cpp#L6794).
 
 ### WVM1148
 
 - Indirect call target is outside the module
 
-Definitions: [vm/src/machine.cpp:6825](../vm/src/machine.cpp#L6825).
+Definitions: [vm/src/machine.cpp:6840](../vm/src/machine.cpp#L6840).
 
 ### WVM1149
 
 - Indirect call lost a closure capture
 
-Definitions: [vm/src/machine.cpp:6833](../vm/src/machine.cpp#L6833).
+Definitions: [vm/src/machine.cpp:6848](../vm/src/machine.cpp#L6848).
 
 ### WVM1150
 
 - Native indirect call reads an unavailable argument
 - Indirect call reads an unavailable argument value
 
-Definitions: [vm/src/machine.cpp:6794](../vm/src/machine.cpp#L6794), [vm/src/machine.cpp:6840](../vm/src/machine.cpp#L6840).
+Definitions: [vm/src/machine.cpp:6805](../vm/src/machine.cpp#L6805), [vm/src/machine.cpp:6855](../vm/src/machine.cpp#L6855).
 
 ### WVM1151
 
 - Object cast requires a live object value
 
-Definitions: [vm/src/machine.cpp:6869](../vm/src/machine.cpp#L6869).
+Definitions: [vm/src/machine.cpp:6884](../vm/src/machine.cpp#L6884).
 
 ### WVM1152
 
 Definition: Upcast target is incompatible with the concrete object type.
 
-Definitions: [vm/src/machine.cpp:6871](../vm/src/machine.cpp#L6871).
+Definitions: [vm/src/machine.cpp:6886](../vm/src/machine.cpp#L6886).
 
 ### WVM1153
 
 Definition: Checked object cast failed for the concrete object type.
 
-Definitions: [vm/src/machine.cpp:6871](../vm/src/machine.cpp#L6871).
+Definitions: [vm/src/machine.cpp:6886](../vm/src/machine.cpp#L6886).
 
 ### WVM1154
 
 - Object cast result register is invalid
 
-Definitions: [vm/src/machine.cpp:6883](../vm/src/machine.cpp#L6883).
+Definitions: [vm/src/machine.cpp:6898](../vm/src/machine.cpp#L6898).
 
 ### WVM1155
 
 - Object type-test result register is invalid
 
-Definitions: [vm/src/machine.cpp:6893](../vm/src/machine.cpp#L6893).
+Definitions: [vm/src/machine.cpp:6908](../vm/src/machine.cpp#L6908).
 
 ### WVM1156
 
 - Object identity comparison requires two operands
 
-Definitions: [vm/src/machine.cpp:6900](../vm/src/machine.cpp#L6900).
+Definitions: [vm/src/machine.cpp:6915](../vm/src/machine.cpp#L6915).
 
 ### WVM1157
 
 - Object identity comparison reads an unavailable value
 
-Definitions: [vm/src/machine.cpp:6904](../vm/src/machine.cpp#L6904).
+Definitions: [vm/src/machine.cpp:6919](../vm/src/machine.cpp#L6919).
 
 ### WVM1158
 
 - Object identity comparison requires object or null operands
 
-Definitions: [vm/src/machine.cpp:6911](../vm/src/machine.cpp#L6911).
+Definitions: [vm/src/machine.cpp:6926](../vm/src/machine.cpp#L6926).
 
 ### WVM1159
 
 - Object identity comparison has an invalid comparison operator
 
-Definitions: [vm/src/machine.cpp:6918](../vm/src/machine.cpp#L6918).
+Definitions: [vm/src/machine.cpp:6933](../vm/src/machine.cpp#L6933).
 
 ### WVM1160
 
 - Object identity comparison result register is invalid
 
-Definitions: [vm/src/machine.cpp:6920](../vm/src/machine.cpp#L6920).
+Definitions: [vm/src/machine.cpp:6935](../vm/src/machine.cpp#L6935).
 
 ### WVM1161
 
 - Dynamic dispatch requires a live object receiver
 
-Definitions: [vm/src/machine.cpp:7778](../vm/src/machine.cpp#L7778).
+Definitions: [vm/src/machine.cpp:7793](../vm/src/machine.cpp#L7793).
 
 ### WVM1162
 
 - Concrete object type has no implementation for the requested method slot
 
-Definitions: [vm/src/machine.cpp:7782](../vm/src/machine.cpp#L7782).
+Definitions: [vm/src/machine.cpp:7797](../vm/src/machine.cpp#L7797).
 
 ### WVM1163
 
 - Dynamic dispatch resolved outside the module function table
 
-Definitions: [vm/src/machine.cpp:7784](../vm/src/machine.cpp#L7784).
+Definitions: [vm/src/machine.cpp:7799](../vm/src/machine.cpp#L7799).
 
 ### WVM1164
 
 - Wait requires an async task value
 - Task intrinsic requires an available async task receiver
 
-Definitions: [vm/src/machine.cpp:3615](../vm/src/machine.cpp#L3615), [vm/src/machine.cpp:4838](../vm/src/machine.cpp#L4838).
+Definitions: [vm/src/machine.cpp:3619](../vm/src/machine.cpp#L3619), [vm/src/machine.cpp:4849](../vm/src/machine.cpp#L4849).
 
 ### WVM1165
 
@@ -3962,85 +3962,85 @@ Definitions: [vm/src/machine.cpp:3615](../vm/src/machine.cpp#L3615), [vm/src/mac
 - Blocking task owner was cancelled while waiting
 - Async task was cancelled at a cooperative suspension point
 
-Definitions: [vm/src/machine.cpp:1704](../vm/src/machine.cpp#L1704), [vm/src/machine.cpp:3087](../vm/src/machine.cpp#L3087), [vm/src/machine.cpp:3118](../vm/src/machine.cpp#L3118), [vm/src/machine.cpp:3629](../vm/src/machine.cpp#L3629), [vm/src/machine.cpp:3668](../vm/src/machine.cpp#L3668), [vm/src/machine.cpp:3680](../vm/src/machine.cpp#L3680), [vm/src/machine.cpp:3700](../vm/src/machine.cpp#L3700), [vm/src/machine.cpp:3769](../vm/src/machine.cpp#L3769), [vm/src/machine.cpp:3831](../vm/src/machine.cpp#L3831), [vm/src/machine.cpp:4849](../vm/src/machine.cpp#L4849), [vm/src/machine.cpp:7816](../vm/src/machine.cpp#L7816), [vm/src/machine.cpp:7852](../vm/src/machine.cpp#L7852).
+Definitions: [vm/src/machine.cpp:1708](../vm/src/machine.cpp#L1708), [vm/src/machine.cpp:3091](../vm/src/machine.cpp#L3091), [vm/src/machine.cpp:3122](../vm/src/machine.cpp#L3122), [vm/src/machine.cpp:3633](../vm/src/machine.cpp#L3633), [vm/src/machine.cpp:3672](../vm/src/machine.cpp#L3672), [vm/src/machine.cpp:3684](../vm/src/machine.cpp#L3684), [vm/src/machine.cpp:3704](../vm/src/machine.cpp#L3704), [vm/src/machine.cpp:3773](../vm/src/machine.cpp#L3773), [vm/src/machine.cpp:3835](../vm/src/machine.cpp#L3835), [vm/src/machine.cpp:4860](../vm/src/machine.cpp#L4860), [vm/src/machine.cpp:7831](../vm/src/machine.cpp#L7831), [vm/src/machine.cpp:7867](../vm/src/machine.cpp#L7867).
 
 ### WVM1166
 
 - Async task is already running or has an invalid state
 
-Definitions: [vm/src/machine.cpp:3643](../vm/src/machine.cpp#L3643).
+Definitions: [vm/src/machine.cpp:3647](../vm/src/machine.cpp#L3647).
 
 ### WVM1167
 
 - Async task lost a captured argument
 
-Definitions: [vm/src/machine.cpp:3652](../vm/src/machine.cpp#L3652), [vm/src/machine.cpp:3654](../vm/src/machine.cpp#L3654).
+Definitions: [vm/src/machine.cpp:3656](../vm/src/machine.cpp#L3656), [vm/src/machine.cpp:3658](../vm/src/machine.cpp#L3658).
 
 ### WVM1168
 
 - Async indirect-call result register is invalid
 
-Definitions: [vm/src/machine.cpp:6851](../vm/src/machine.cpp#L6851).
+Definitions: [vm/src/machine.cpp:6866](../vm/src/machine.cpp#L6866).
 
 ### WVM1169
 
 - Async call result register is invalid
 
-Definitions: [vm/src/machine.cpp:7751](../vm/src/machine.cpp#L7751).
+Definitions: [vm/src/machine.cpp:7766](../vm/src/machine.cpp#L7766).
 
 ### WVM1170
 
 - Async dynamic-call result register is invalid
 
-Definitions: [vm/src/machine.cpp:7799](../vm/src/machine.cpp#L7799).
+Definitions: [vm/src/machine.cpp:7814](../vm/src/machine.cpp#L7814).
 
 ### WVM1171
 
 - Coroutine suspension does not match its function state table
 
-Definitions: [vm/src/machine.cpp:7825](../vm/src/machine.cpp#L7825).
+Definitions: [vm/src/machine.cpp:7840](../vm/src/machine.cpp#L7840).
 
 ### WVM1172
 
 - Coroutine suspension state does not match its resume edge
 
-Definitions: [vm/src/machine.cpp:7830](../vm/src/machine.cpp#L7830).
+Definitions: [vm/src/machine.cpp:7845](../vm/src/machine.cpp#L7845).
 
 ### WVM1173
 
 - Coroutine await requires an async task operand
 
-Definitions: [vm/src/machine.cpp:7839](../vm/src/machine.cpp#L7839).
+Definitions: [vm/src/machine.cpp:7854](../vm/src/machine.cpp#L7854).
 
 ### WVM1174
 
 - Coroutine suspension carries an unsupported async operation
 
-Definitions: [vm/src/machine.cpp:7915](../vm/src/machine.cpp#L7915).
+Definitions: [vm/src/machine.cpp:7930](../vm/src/machine.cpp#L7930).
 
 ### WVM1175
 
 - Coroutine resume block does not exist
 
-Definitions: [vm/src/machine.cpp:3796](../vm/src/machine.cpp#L3796), [vm/src/machine.cpp:7919](../vm/src/machine.cpp#L7919).
+Definitions: [vm/src/machine.cpp:3800](../vm/src/machine.cpp#L3800), [vm/src/machine.cpp:7934](../vm/src/machine.cpp#L7934).
 
 ### WVM1176
 
 - Coroutine resume has no matching suspended payload
 
-Definitions: [vm/src/machine.cpp:7943](../vm/src/machine.cpp#L7943).
+Definitions: [vm/src/machine.cpp:7958](../vm/src/machine.cpp#L7958).
 
 ### WVM1177
 
 - Coroutine resume result register is invalid
 
-Definitions: [vm/src/machine.cpp:7945](../vm/src/machine.cpp#L7945).
+Definitions: [vm/src/machine.cpp:7960](../vm/src/machine.cpp#L7960).
 
 ### WVM1178
 
 - Enum constant does not match its canonical type metadata
 
-Definitions: [vm/src/machine.cpp:4821](../vm/src/machine.cpp#L4821).
+Definitions: [vm/src/machine.cpp:4832](../vm/src/machine.cpp#L4832).
 
 ### WVM1179
 
@@ -4048,31 +4048,31 @@ Definitions: [vm/src/machine.cpp:4821](../vm/src/machine.cpp#L4821).
 - Enum intrinsic target metadata is invalid
 - Enum intrinsic receiver is not an integer value
 
-Definitions: [vm/src/machine.cpp:4980](../vm/src/machine.cpp#L4980), [vm/src/machine.cpp:4985](../vm/src/machine.cpp#L4985), [vm/src/machine.cpp:4997](../vm/src/machine.cpp#L4997).
+Definitions: [vm/src/machine.cpp:4991](../vm/src/machine.cpp#L4991), [vm/src/machine.cpp:4996](../vm/src/machine.cpp#L4996), [vm/src/machine.cpp:5008](../vm/src/machine.cpp#L5008).
 
 ### WVM1180
 
 - Flagset intrinsic requires an integer mask operand
 
-Definitions: [vm/src/machine.cpp:5032](../vm/src/machine.cpp#L5032).
+Definitions: [vm/src/machine.cpp:5043](../vm/src/machine.cpp#L5043).
 
 ### WVM1181
 
 - Enum or flagset intrinsic is not implemented: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:5048](../vm/src/machine.cpp#L5048).
+Definitions: [vm/src/machine.cpp:5059](../vm/src/machine.cpp#L5059).
 
 ### WVM1182
 
 - Any boxing requires an available payload
 
-Definitions: [vm/src/machine.cpp:5646](../vm/src/machine.cpp#L5646).
+Definitions: [vm/src/machine.cpp:5657](../vm/src/machine.cpp#L5657).
 
 ### WVM1183
 
 - Any test or cast requires a live boxed value
 
-Definitions: [vm/src/machine.cpp:5709](../vm/src/machine.cpp#L5709).
+Definitions: [vm/src/machine.cpp:5720](../vm/src/machine.cpp#L5720).
 
 ### WVM1184
 
@@ -4080,87 +4080,87 @@ Definitions: [vm/src/machine.cpp:5709](../vm/src/machine.cpp#L5709).
 - Checked any cast failed for the requested target type
 - Checked any cast cannot borrow a non-object payload
 
-Definitions: [vm/src/machine.cpp:5666](../vm/src/machine.cpp#L5666), [vm/src/machine.cpp:5726](../vm/src/machine.cpp#L5726), [vm/src/machine.cpp:5734](../vm/src/machine.cpp#L5734).
+Definitions: [vm/src/machine.cpp:5677](../vm/src/machine.cpp#L5677), [vm/src/machine.cpp:5737](../vm/src/machine.cpp#L5737), [vm/src/machine.cpp:5745](../vm/src/machine.cpp#L5745).
 
 ### WVM1185
 
 - Nullable wrapping requires an available payload
 
-Definitions: [vm/src/machine.cpp:5747](../vm/src/machine.cpp#L5747).
+Definitions: [vm/src/machine.cpp:5758](../vm/src/machine.cpp#L5758).
 
 ### WVM1186
 
 - Nullable unwrap requires an available value
 
-Definitions: [vm/src/machine.cpp:5758](../vm/src/machine.cpp#L5758).
+Definitions: [vm/src/machine.cpp:5769](../vm/src/machine.cpp#L5769).
 
 ### WVM1187
 
 - Nullable value does not contain a payload
 
-Definitions: [vm/src/machine.cpp:5760](../vm/src/machine.cpp#L5760).
+Definitions: [vm/src/machine.cpp:5771](../vm/src/machine.cpp#L5771).
 
 ### WVM1188
 
 - Array Get requires canonical Option storage
 - Variant operation requires canonical option/result storage
 
-Definitions: [vm/src/machine.cpp:5254](../vm/src/machine.cpp#L5254), [vm/src/machine.cpp:5776](../vm/src/machine.cpp#L5776).
+Definitions: [vm/src/machine.cpp:5265](../vm/src/machine.cpp#L5265), [vm/src/machine.cpp:5787](../vm/src/machine.cpp#L5787).
 
 ### WVM1189
 
 - Result does not contain a success value
 
-Definitions: [vm/src/machine.cpp:5795](../vm/src/machine.cpp#L5795).
+Definitions: [vm/src/machine.cpp:5806](../vm/src/machine.cpp#L5806).
 
 ### WVM1190
 
 - Variant payload is outside its canonical field layout
 
-Definitions: [vm/src/machine.cpp:5798](../vm/src/machine.cpp#L5798).
+Definitions: [vm/src/machine.cpp:5809](../vm/src/machine.cpp#L5809).
 
 ### WVM1191
 
 - Iterator creation result type is not an iterator
 
-Definitions: [vm/src/machine.cpp:5810](../vm/src/machine.cpp#L5810).
+Definitions: [vm/src/machine.cpp:5821](../vm/src/machine.cpp#L5821).
 
 ### WVM1192
 
 - Range iterator requires three compatible integer values
 
-Definitions: [vm/src/machine.cpp:5818](../vm/src/machine.cpp#L5818).
+Definitions: [vm/src/machine.cpp:5829](../vm/src/machine.cpp#L5829).
 
 ### WVM1193
 
 - Range iterator step cannot be zero
 
-Definitions: [vm/src/machine.cpp:5822](../vm/src/machine.cpp#L5822).
+Definitions: [vm/src/machine.cpp:5833](../vm/src/machine.cpp#L5833).
 
 ### WVM1194
 
 - Container iterator source does not match its selector
 - Container iterator has an invalid operand shape
 
-Definitions: [vm/src/machine.cpp:5833](../vm/src/machine.cpp#L5833), [vm/src/machine.cpp:5844](../vm/src/machine.cpp#L5844).
+Definitions: [vm/src/machine.cpp:5844](../vm/src/machine.cpp#L5844), [vm/src/machine.cpp:5855](../vm/src/machine.cpp#L5855).
 
 ### WVM1195
 
 - Container iterator step must be a positive integer
 
-Definitions: [vm/src/machine.cpp:5840](../vm/src/machine.cpp#L5840).
+Definitions: [vm/src/machine.cpp:5851](../vm/src/machine.cpp#L5851).
 
 ### WVM1196
 
 - Iterator selector is not implemented: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:5849](../vm/src/machine.cpp#L5849).
+Definitions: [vm/src/machine.cpp:5860](../vm/src/machine.cpp#L5860).
 
 ### WVM1197
 
 - Iterator operation requires a live iterator value
 
-Definitions: [vm/src/machine.cpp:5861](../vm/src/machine.cpp#L5861).
+Definitions: [vm/src/machine.cpp:5872](../vm/src/machine.cpp#L5872).
 
 ### WVM1198
 
@@ -4169,7 +4169,7 @@ Definitions: [vm/src/machine.cpp:5861](../vm/src/machine.cpp#L5861).
 - Range iterator state is not integer-compatible
 - Container iterator source is unavailable
 
-Definitions: [vm/src/machine.cpp:5916](../vm/src/machine.cpp#L5916), [vm/src/machine.cpp:6030](../vm/src/machine.cpp#L6030), [vm/src/machine.cpp:6057](../vm/src/machine.cpp#L6057), [vm/src/machine.cpp:6063](../vm/src/machine.cpp#L6063).
+Definitions: [vm/src/machine.cpp:5927](../vm/src/machine.cpp#L5927), [vm/src/machine.cpp:6041](../vm/src/machine.cpp#L6041), [vm/src/machine.cpp:6068](../vm/src/machine.cpp#L6068), [vm/src/machine.cpp:6074](../vm/src/machine.cpp#L6074).
 
 ### WVM1199
 
@@ -4177,19 +4177,19 @@ Definitions: [vm/src/machine.cpp:5916](../vm/src/machine.cpp#L5916), [vm/src/mac
 - Container iterator has no current value
 - Iterator current value is unavailable
 
-Definitions: [vm/src/machine.cpp:5931](../vm/src/machine.cpp#L5931), [vm/src/machine.cpp:5940](../vm/src/machine.cpp#L5940), [vm/src/machine.cpp:5995](../vm/src/machine.cpp#L5995).
+Definitions: [vm/src/machine.cpp:5942](../vm/src/machine.cpp#L5942), [vm/src/machine.cpp:5951](../vm/src/machine.cpp#L5951), [vm/src/machine.cpp:6006](../vm/src/machine.cpp#L6006).
 
 ### WVM1200
 
 - Array iterator field projection is invalid
 
-Definitions: [vm/src/machine.cpp:5967](../vm/src/machine.cpp#L5967), [vm/src/machine.cpp:5972](../vm/src/machine.cpp#L5972).
+Definitions: [vm/src/machine.cpp:5978](../vm/src/machine.cpp#L5978), [vm/src/machine.cpp:5983](../vm/src/machine.cpp#L5983).
 
 ### WVM1201
 
 - Dictionary iterator projection is invalid
 
-Definitions: [vm/src/machine.cpp:5991](../vm/src/machine.cpp#L5991).
+Definitions: [vm/src/machine.cpp:6002](../vm/src/machine.cpp#L6002).
 
 ### WVM1202
 
@@ -4197,26 +4197,26 @@ Definitions: [vm/src/machine.cpp:5991](../vm/src/machine.cpp#L5991).
 - Result propagation target has no canonical result layout
 - Result propagation target fields are unavailable
 
-Definitions: [vm/src/machine.cpp:7959](../vm/src/machine.cpp#L7959), [vm/src/machine.cpp:7964](../vm/src/machine.cpp#L7964), [vm/src/machine.cpp:7969](../vm/src/machine.cpp#L7969).
+Definitions: [vm/src/machine.cpp:7974](../vm/src/machine.cpp#L7974), [vm/src/machine.cpp:7979](../vm/src/machine.cpp#L7979), [vm/src/machine.cpp:7984](../vm/src/machine.cpp#L7984).
 
 ### WVM1204
 
 - Async task failure lost its terminal-state race
 - Async task completion lost its terminal-state race
 
-Definitions: [vm/src/machine.cpp:3683](../vm/src/machine.cpp#L3683), [vm/src/machine.cpp:3703](../vm/src/machine.cpp#L3703).
+Definitions: [vm/src/machine.cpp:3687](../vm/src/machine.cpp#L3687), [vm/src/machine.cpp:3707](../vm/src/machine.cpp#L3707).
 
 ### WVM1205
 
 - VM execution was aborted by the debug observer
 
-Definitions: [vm/src/machine.cpp:4359](../vm/src/machine.cpp#L4359).
+Definitions: [vm/src/machine.cpp:4370](../vm/src/machine.cpp#L4370).
 
 ### WVM1206
 
 - VM debug observer threw across the runtime boundary
 
-Definitions: [vm/src/machine.cpp:4352](../vm/src/machine.cpp#L4352).
+Definitions: [vm/src/machine.cpp:4363](../vm/src/machine.cpp#L4363).
 
 ### WVM1207
 
@@ -4224,7 +4224,7 @@ Definitions: [vm/src/machine.cpp:4352](../vm/src/machine.cpp#L4352).
 - VM executor owner dispatch failed
 - VM executor continuation threw across the runtime boundary
 
-Definitions: [vm/src/machine.cpp:3584](../vm/src/machine.cpp#L3584), [vm/src/machine.cpp:3744](../vm/src/machine.cpp#L3744), [vm/src/machine.cpp:3876](../vm/src/machine.cpp#L3876), [vm/src/machine.cpp:3881](../vm/src/machine.cpp#L3881).
+Definitions: [vm/src/machine.cpp:3588](../vm/src/machine.cpp#L3588), [vm/src/machine.cpp:3748](../vm/src/machine.cpp#L3748), [vm/src/machine.cpp:3880](../vm/src/machine.cpp#L3880), [vm/src/machine.cpp:3885](../vm/src/machine.cpp#L3885).
 
 ### WVM1208
 
@@ -4232,14 +4232,14 @@ Definitions: [vm/src/machine.cpp:3584](../vm/src/machine.cpp#L3584), [vm/src/mac
 - Coroutine executor switch has no runnable target
 - Coroutine executor queue rejected its continuation
 
-Definitions: [vm/src/machine.cpp:3816](../vm/src/machine.cpp#L3816), [vm/src/machine.cpp:7928](../vm/src/machine.cpp#L7928), [vm/src/machine.cpp:7932](../vm/src/machine.cpp#L7932).
+Definitions: [vm/src/machine.cpp:3820](../vm/src/machine.cpp#L3820), [vm/src/machine.cpp:7943](../vm/src/machine.cpp#L7943), [vm/src/machine.cpp:7947](../vm/src/machine.cpp#L7947).
 
 ### WVM1209
 
 - Await continuation lost its VM frame
 - Coroutine await has no owning async task
 
-Definitions: [vm/src/machine.cpp:3786](../vm/src/machine.cpp#L3786), [vm/src/machine.cpp:7867](../vm/src/machine.cpp#L7867).
+Definitions: [vm/src/machine.cpp:3790](../vm/src/machine.cpp#L3790), [vm/src/machine.cpp:7882](../vm/src/machine.cpp#L7882).
 
 ### WVM1210
 
@@ -4247,7 +4247,7 @@ Definitions: [vm/src/machine.cpp:3786](../vm/src/machine.cpp#L3786), [vm/src/mac
 - VM destructor threw a non-standard exception while unwinding
 - VM await continuation dispatch failed
 
-Definitions: [vm/src/machine.cpp:1588](../vm/src/machine.cpp#L1588), [vm/src/machine.cpp:1593](../vm/src/machine.cpp#L1593), [vm/src/machine.cpp:7897](../vm/src/machine.cpp#L7897).
+Definitions: [vm/src/machine.cpp:1592](../vm/src/machine.cpp#L1592), [vm/src/machine.cpp:1597](../vm/src/machine.cpp#L1597), [vm/src/machine.cpp:7912](../vm/src/machine.cpp#L7912).
 
 ### WVM1211
 
@@ -4258,13 +4258,13 @@ Definitions: [vm/src/machine.cpp:1588](../vm/src/machine.cpp#L1588), [vm/src/mac
 - Native callback cleanup failed while running a destructor
 - Native copy-back cleanup failed while running a destructor
 
-Definitions: [vm/src/machine.cpp:3901](../vm/src/machine.cpp#L3901), [vm/src/machine.cpp:4195](../vm/src/machine.cpp#L4195), [vm/src/machine.cpp:4231](../vm/src/machine.cpp#L4231), [vm/src/machine.cpp:5632](../vm/src/machine.cpp#L5632), [vm/src/machine.cpp:6274](../vm/src/machine.cpp#L6274), [vm/src/machine.cpp:6666](../vm/src/machine.cpp#L6666), [vm/src/machine.cpp:6687](../vm/src/machine.cpp#L6687), [vm/src/machine.cpp:6709](../vm/src/machine.cpp#L6709), [vm/src/machine.cpp:7506](../vm/src/machine.cpp#L7506), [vm/src/machine.cpp:7598](../vm/src/machine.cpp#L7598).
+Definitions: [vm/src/machine.cpp:3905](../vm/src/machine.cpp#L3905), [vm/src/machine.cpp:4206](../vm/src/machine.cpp#L4206), [vm/src/machine.cpp:4242](../vm/src/machine.cpp#L4242), [vm/src/machine.cpp:5643](../vm/src/machine.cpp#L5643), [vm/src/machine.cpp:6285](../vm/src/machine.cpp#L6285), [vm/src/machine.cpp:6677](../vm/src/machine.cpp#L6677), [vm/src/machine.cpp:6698](../vm/src/machine.cpp#L6698), [vm/src/machine.cpp:6720](../vm/src/machine.cpp#L6720), [vm/src/machine.cpp:7521](../vm/src/machine.cpp#L7521), [vm/src/machine.cpp:7613](../vm/src/machine.cpp#L7613).
 
 ### WVM1212
 
 - Async argument cleanup failed while running a destructor
 
-Definitions: [vm/src/machine.cpp:3689](../vm/src/machine.cpp#L3689), [vm/src/machine.cpp:3865](../vm/src/machine.cpp#L3865).
+Definitions: [vm/src/machine.cpp:3693](../vm/src/machine.cpp#L3693), [vm/src/machine.cpp:3869](../vm/src/machine.cpp#L3869).
 
 ### WVM1220
 
@@ -4272,13 +4272,13 @@ Definitions: [vm/src/machine.cpp:3689](../vm/src/machine.cpp#L3689), [vm/src/mac
 - Native invocation target has no native binding metadata
 - Native function is not registered: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:6927](../vm/src/machine.cpp#L6927), [vm/src/machine.cpp:6930](../vm/src/machine.cpp#L6930), [vm/src/machine.cpp:7014](../vm/src/machine.cpp#L7014).
+Definitions: [vm/src/machine.cpp:6942](../vm/src/machine.cpp#L6942), [vm/src/machine.cpp:6945](../vm/src/machine.cpp#L6945), [vm/src/machine.cpp:7029](../vm/src/machine.cpp#L7029).
 
 ### WVM1221
 
 - Native invocation argument count does not match its ABI plan
 
-Definitions: [vm/src/machine.cpp:6932](../vm/src/machine.cpp#L6932).
+Definitions: [vm/src/machine.cpp:6947](../vm/src/machine.cpp#L6947).
 
 ### WVM1222
 
@@ -4286,7 +4286,7 @@ Definitions: [vm/src/machine.cpp:6932](../vm/src/machine.cpp#L6932).
 - Native callable failed with ABI status {dynamic context}
 - Native invocation '{dynamic context}' failed: {dynamic context}
 
-Definitions: [vm/src/machine.cpp:2328](../vm/src/machine.cpp#L2328), [vm/src/machine.cpp:2366](../vm/src/machine.cpp#L2366), [vm/src/machine.cpp:7607](../vm/src/machine.cpp#L7607).
+Definitions: [vm/src/machine.cpp:2332](../vm/src/machine.cpp#L2332), [vm/src/machine.cpp:2370](../vm/src/machine.cpp#L2370), [vm/src/machine.cpp:7622](../vm/src/machine.cpp#L7622).
 
 ### WVM1223
 
@@ -4308,7 +4308,7 @@ Definitions: [vm/src/machine.cpp:2328](../vm/src/machine.cpp#L2328), [vm/src/mac
 - Native thunk does not advertise task-source input support; rebuild its producer
 - Native callable result requires a task-source-aware producer
 
-Definitions: [vm/src/machine.cpp:2321](../vm/src/machine.cpp#L2321), [vm/src/machine.cpp:4468](../vm/src/machine.cpp#L4468), [vm/src/machine.cpp:5267](../vm/src/machine.cpp#L5267), [vm/src/machine.cpp:6468](../vm/src/machine.cpp#L6468), [vm/src/machine.cpp:6476](../vm/src/machine.cpp#L6476), [vm/src/machine.cpp:6490](../vm/src/machine.cpp#L6490), [vm/src/machine.cpp:7119](../vm/src/machine.cpp#L7119), [vm/src/machine.cpp:7126](../vm/src/machine.cpp#L7126), [vm/src/machine.cpp:7129](../vm/src/machine.cpp#L7129), [vm/src/machine.cpp:7149](../vm/src/machine.cpp#L7149), [vm/src/machine.cpp:7164](../vm/src/machine.cpp#L7164), [vm/src/machine.cpp:7180](../vm/src/machine.cpp#L7180), [vm/src/machine.cpp:7186](../vm/src/machine.cpp#L7186), [vm/src/machine.cpp:7225](../vm/src/machine.cpp#L7225), [vm/src/machine.cpp:7284](../vm/src/machine.cpp#L7284), [vm/src/machine.cpp:7293](../vm/src/machine.cpp#L7293), [vm/src/machine.cpp:7314](../vm/src/machine.cpp#L7314), [vm/src/machine.cpp:7319](../vm/src/machine.cpp#L7319), [vm/src/machine.cpp:7343](../vm/src/machine.cpp#L7343), [vm/src/machine.cpp:7352](../vm/src/machine.cpp#L7352), [vm/src/machine.cpp:7433](../vm/src/machine.cpp#L7433), [vm/src/machine.cpp:7461](../vm/src/machine.cpp#L7461), [vm/src/machine.cpp:7487](../vm/src/machine.cpp#L7487), [vm/src/machine.cpp:7618](../vm/src/machine.cpp#L7618).
+Definitions: [vm/src/machine.cpp:2325](../vm/src/machine.cpp#L2325), [vm/src/machine.cpp:4479](../vm/src/machine.cpp#L4479), [vm/src/machine.cpp:5278](../vm/src/machine.cpp#L5278), [vm/src/machine.cpp:6479](../vm/src/machine.cpp#L6479), [vm/src/machine.cpp:6487](../vm/src/machine.cpp#L6487), [vm/src/machine.cpp:6501](../vm/src/machine.cpp#L6501), [vm/src/machine.cpp:7134](../vm/src/machine.cpp#L7134), [vm/src/machine.cpp:7141](../vm/src/machine.cpp#L7141), [vm/src/machine.cpp:7144](../vm/src/machine.cpp#L7144), [vm/src/machine.cpp:7164](../vm/src/machine.cpp#L7164), [vm/src/machine.cpp:7179](../vm/src/machine.cpp#L7179), [vm/src/machine.cpp:7195](../vm/src/machine.cpp#L7195), [vm/src/machine.cpp:7201](../vm/src/machine.cpp#L7201), [vm/src/machine.cpp:7240](../vm/src/machine.cpp#L7240), [vm/src/machine.cpp:7299](../vm/src/machine.cpp#L7299), [vm/src/machine.cpp:7308](../vm/src/machine.cpp#L7308), [vm/src/machine.cpp:7329](../vm/src/machine.cpp#L7329), [vm/src/machine.cpp:7334](../vm/src/machine.cpp#L7334), [vm/src/machine.cpp:7358](../vm/src/machine.cpp#L7358), [vm/src/machine.cpp:7367](../vm/src/machine.cpp#L7367), [vm/src/machine.cpp:7448](../vm/src/machine.cpp#L7448), [vm/src/machine.cpp:7476](../vm/src/machine.cpp#L7476), [vm/src/machine.cpp:7502](../vm/src/machine.cpp#L7502), [vm/src/machine.cpp:7633](../vm/src/machine.cpp#L7633).
 
 ### WVM1224
 
@@ -4327,7 +4327,7 @@ Definitions: [vm/src/machine.cpp:2321](../vm/src/machine.cpp#L2321), [vm/src/mac
 - Native result conversion failed: {dynamic context}
 - Native result register is invalid
 
-Definitions: [vm/src/machine.cpp:5694](../vm/src/machine.cpp#L5694), [vm/src/machine.cpp:5696](../vm/src/machine.cpp#L5696), [vm/src/machine.cpp:5700](../vm/src/machine.cpp#L5700), [vm/src/machine.cpp:7016](../vm/src/machine.cpp#L7016), [vm/src/machine.cpp:7611](../vm/src/machine.cpp#L7611), [vm/src/machine.cpp:7639](../vm/src/machine.cpp#L7639), [vm/src/machine.cpp:7644](../vm/src/machine.cpp#L7644), [vm/src/machine.cpp:7680](../vm/src/machine.cpp#L7680), [vm/src/machine.cpp:7683](../vm/src/machine.cpp#L7683), [vm/src/machine.cpp:7693](../vm/src/machine.cpp#L7693), [vm/src/machine.cpp:7696](../vm/src/machine.cpp#L7696), [vm/src/machine.cpp:7714](../vm/src/machine.cpp#L7714), [vm/src/machine.cpp:7726](../vm/src/machine.cpp#L7726), [vm/src/machine.cpp:7729](../vm/src/machine.cpp#L7729).
+Definitions: [vm/src/machine.cpp:5705](../vm/src/machine.cpp#L5705), [vm/src/machine.cpp:5707](../vm/src/machine.cpp#L5707), [vm/src/machine.cpp:5711](../vm/src/machine.cpp#L5711), [vm/src/machine.cpp:7031](../vm/src/machine.cpp#L7031), [vm/src/machine.cpp:7626](../vm/src/machine.cpp#L7626), [vm/src/machine.cpp:7654](../vm/src/machine.cpp#L7654), [vm/src/machine.cpp:7659](../vm/src/machine.cpp#L7659), [vm/src/machine.cpp:7695](../vm/src/machine.cpp#L7695), [vm/src/machine.cpp:7698](../vm/src/machine.cpp#L7698), [vm/src/machine.cpp:7708](../vm/src/machine.cpp#L7708), [vm/src/machine.cpp:7711](../vm/src/machine.cpp#L7711), [vm/src/machine.cpp:7729](../vm/src/machine.cpp#L7729), [vm/src/machine.cpp:7741](../vm/src/machine.cpp#L7741), [vm/src/machine.cpp:7744](../vm/src/machine.cpp#L7744).
 
 ### WVM1225
 
@@ -4345,7 +4345,7 @@ Definitions: [vm/src/machine.cpp:5694](../vm/src/machine.cpp#L5694), [vm/src/mac
 - Native async result requires a registered task bridge and one payload
 - Native async payload cannot be represented by the VM ABI bridge
 
-Definitions: [vm/src/machine.cpp:1297](../vm/src/machine.cpp#L1297), [vm/src/machine.cpp:6751](../vm/src/machine.cpp#L6751), [vm/src/machine.cpp:6785](../vm/src/machine.cpp#L6785), [vm/src/machine.cpp:7121](../vm/src/machine.cpp#L7121), [vm/src/machine.cpp:7199](../vm/src/machine.cpp#L7199), [vm/src/machine.cpp:7210](../vm/src/machine.cpp#L7210), [vm/src/machine.cpp:7258](../vm/src/machine.cpp#L7258), [vm/src/machine.cpp:7282](../vm/src/machine.cpp#L7282), [vm/src/machine.cpp:7338](../vm/src/machine.cpp#L7338), [vm/src/machine.cpp:7340](../vm/src/machine.cpp#L7340), [vm/src/machine.cpp:7396](../vm/src/machine.cpp#L7396), [vm/src/machine.cpp:7427](../vm/src/machine.cpp#L7427), [vm/src/machine.cpp:7703](../vm/src/machine.cpp#L7703), [vm/src/machine.cpp:7707](../vm/src/machine.cpp#L7707).
+Definitions: [vm/src/machine.cpp:1301](../vm/src/machine.cpp#L1301), [vm/src/machine.cpp:6762](../vm/src/machine.cpp#L6762), [vm/src/machine.cpp:6796](../vm/src/machine.cpp#L6796), [vm/src/machine.cpp:7136](../vm/src/machine.cpp#L7136), [vm/src/machine.cpp:7214](../vm/src/machine.cpp#L7214), [vm/src/machine.cpp:7225](../vm/src/machine.cpp#L7225), [vm/src/machine.cpp:7273](../vm/src/machine.cpp#L7273), [vm/src/machine.cpp:7297](../vm/src/machine.cpp#L7297), [vm/src/machine.cpp:7353](../vm/src/machine.cpp#L7353), [vm/src/machine.cpp:7355](../vm/src/machine.cpp#L7355), [vm/src/machine.cpp:7411](../vm/src/machine.cpp#L7411), [vm/src/machine.cpp:7442](../vm/src/machine.cpp#L7442), [vm/src/machine.cpp:7718](../vm/src/machine.cpp#L7718), [vm/src/machine.cpp:7722](../vm/src/machine.cpp#L7722).
 
 ### WVM1226
 
@@ -4356,13 +4356,13 @@ Definitions: [vm/src/machine.cpp:1297](../vm/src/machine.cpp#L1297), [vm/src/mac
 - Native task result conversion failed: {dynamic context}
 - Native task cancellation failed with ABI status {dynamic context}
 
-Definitions: [vm/src/machine.cpp:1326](../vm/src/machine.cpp#L1326), [vm/src/machine.cpp:1349](../vm/src/machine.cpp#L1349), [vm/src/machine.cpp:1384](../vm/src/machine.cpp#L1384), [vm/src/machine.cpp:1403](../vm/src/machine.cpp#L1403), [vm/src/machine.cpp:1418](../vm/src/machine.cpp#L1418), [vm/src/machine.cpp:1454](../vm/src/machine.cpp#L1454).
+Definitions: [vm/src/machine.cpp:1330](../vm/src/machine.cpp#L1330), [vm/src/machine.cpp:1353](../vm/src/machine.cpp#L1353), [vm/src/machine.cpp:1388](../vm/src/machine.cpp#L1388), [vm/src/machine.cpp:1407](../vm/src/machine.cpp#L1407), [vm/src/machine.cpp:1422](../vm/src/machine.cpp#L1422), [vm/src/machine.cpp:1458](../vm/src/machine.cpp#L1458).
 
 ### WVM1240
 
 - Generic declaration requires a concrete function specialization
 
-Definitions: [vm/src/machine.cpp:1952](../vm/src/machine.cpp#L1952), [vm/src/machine.cpp:4045](../vm/src/machine.cpp#L4045).
+Definitions: [vm/src/machine.cpp:1956](../vm/src/machine.cpp#L1956), [vm/src/machine.cpp:4056](../vm/src/machine.cpp#L4056).
 
 ### WVM1241
 
@@ -4371,14 +4371,14 @@ Definition: VM object-layout indexing failed while loading the verified bytecode
 Detailed message: dynamically supplied by the reporting path.
 Message expression: `std::move(layoutError)`.
 
-Definitions: [vm/src/machine.cpp:1817](../vm/src/machine.cpp#L1817).
+Definitions: [vm/src/machine.cpp:1821](../vm/src/machine.cpp#L1821).
 
 ### WVM1242
 
 - {dynamic context}Global initialization failed: {dynamic context}
 - Global initialization failed with an unknown host exception
 
-Definitions: [vm/src/machine.cpp:1757](../vm/src/machine.cpp#L1757), [vm/src/machine.cpp:1761](../vm/src/machine.cpp#L1761).
+Definitions: [vm/src/machine.cpp:1761](../vm/src/machine.cpp#L1761), [vm/src/machine.cpp:1765](../vm/src/machine.cpp#L1765).
 
 ### WVM1243
 
@@ -4388,20 +4388,20 @@ Definitions: [vm/src/machine.cpp:1757](../vm/src/machine.cpp#L1757), [vm/src/mac
 - Pack Array operand count differs from its concrete storage
 - Singleton pack payload type differs from its concrete storage
 
-Definitions: [vm/src/machine.cpp:4863](../vm/src/machine.cpp#L4863), [vm/src/machine.cpp:4872](../vm/src/machine.cpp#L4872), [vm/src/machine.cpp:4895](../vm/src/machine.cpp#L4895), [vm/src/machine.cpp:4902](../vm/src/machine.cpp#L4902), [vm/src/machine.cpp:4904](../vm/src/machine.cpp#L4904).
+Definitions: [vm/src/machine.cpp:4874](../vm/src/machine.cpp#L4874), [vm/src/machine.cpp:4883](../vm/src/machine.cpp#L4883), [vm/src/machine.cpp:4906](../vm/src/machine.cpp#L4906), [vm/src/machine.cpp:4913](../vm/src/machine.cpp#L4913), [vm/src/machine.cpp:4915](../vm/src/machine.cpp#L4915).
 
 ### WVM1244
 
 - Pack Array reads an unavailable operand
 - Pack intrinsic requires one initialized pack receiver
 
-Definitions: [vm/src/machine.cpp:4909](../vm/src/machine.cpp#L4909), [vm/src/machine.cpp:4936](../vm/src/machine.cpp#L4936).
+Definitions: [vm/src/machine.cpp:4920](../vm/src/machine.cpp#L4920), [vm/src/machine.cpp:4947](../vm/src/machine.cpp#L4947).
 
 ### WVM1245
 
 - Pack element projection is outside its concrete storage
 
-Definitions: [vm/src/machine.cpp:4945](../vm/src/machine.cpp#L4945).
+Definitions: [vm/src/machine.cpp:4956](../vm/src/machine.cpp#L4956).
 
 ### WVM1250
 
@@ -4413,14 +4413,16 @@ Definitions: [vm/src/machine.cpp:4945](../vm/src/machine.cpp#L4945).
 - Attribute processor requires a concrete object type
 - Attribute processor has no concrete object layout
 
-Definitions: [vm/src/behavior_pipeline_internal.cpp:138](../vm/src/behavior_pipeline_internal.cpp#L138), [vm/src/behavior_pipeline_internal.cpp:85](../vm/src/behavior_pipeline_internal.cpp#L85), [vm/src/behavior_pipeline_internal.cpp:94](../vm/src/behavior_pipeline_internal.cpp#L94), [vm/src/behavior_pipeline_internal.cpp:97](../vm/src/behavior_pipeline_internal.cpp#L97), [vm/src/machine.cpp:1830](../vm/src/machine.cpp#L1830), [vm/src/machine.cpp:3950](../vm/src/machine.cpp#L3950), [vm/src/machine.cpp:3953](../vm/src/machine.cpp#L3953), [vm/src/machine.cpp:3964](../vm/src/machine.cpp#L3964).
+Definitions: [vm/src/behavior_pipeline_internal.cpp:138](../vm/src/behavior_pipeline_internal.cpp#L138), [vm/src/behavior_pipeline_internal.cpp:85](../vm/src/behavior_pipeline_internal.cpp#L85), [vm/src/behavior_pipeline_internal.cpp:94](../vm/src/behavior_pipeline_internal.cpp#L94), [vm/src/behavior_pipeline_internal.cpp:97](../vm/src/behavior_pipeline_internal.cpp#L97), [vm/src/machine.cpp:1834](../vm/src/machine.cpp#L1834), [vm/src/machine.cpp:3961](../vm/src/machine.cpp#L3961), [vm/src/machine.cpp:3964](../vm/src/machine.cpp#L3964), [vm/src/machine.cpp:3975](../vm/src/machine.cpp#L3975).
 
 ### WVM1251
 
 - Attribute Proceed may be invoked at most once
+- Attribute Proceed has no available invocation slot
+- Attribute Proceed is not active in this invocation
 - Attribute Proceed does not accept arguments
 
-Definitions: [vm/src/behavior_pipeline_internal.cpp:222](../vm/src/behavior_pipeline_internal.cpp#L222), [vm/src/machine.cpp:6811](../vm/src/machine.cpp#L6811).
+Definitions: [vm/src/behavior_pipeline_internal.cpp:222](../vm/src/behavior_pipeline_internal.cpp#L222), [vm/src/behavior_pipeline_internal.cpp:226](../vm/src/behavior_pipeline_internal.cpp#L226), [vm/src/machine.cpp:6824](../vm/src/machine.cpp#L6824), [vm/src/machine.cpp:6826](../vm/src/machine.cpp#L6826).
 
 ## Native, SDK and std status/error enums
 

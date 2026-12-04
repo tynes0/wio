@@ -1240,8 +1240,12 @@ namespace wio::vm
         std::atomic_bool asyncStopping{false};
         ExecutionError loadError;
         std::vector<FunctionPlan> functions;
-        std::unordered_map<std::uint32_t, std::function<ExecutionResult()>> attributeProceeds;
-        std::uint32_t nextAttributeProceed = bytecode::InvalidIndex - 1;
+        struct AttributeProceed
+        {
+            Value token;
+            std::function<ExecutionResult()> invoke;
+        };
+        std::unordered_map<std::uint32_t, AttributeProceed> attributeProceeds;
         bool hasBehaviors = false;
         detail::ObjectLayouts objectLayouts;
         PlaceProjectionDomain projections;
@@ -3930,11 +3934,18 @@ namespace wio::vm
         { return value.kind() == Value::Kind::Object ? Value::objectBorrow(value.scalar_.aggregate) : value; };
         services.makeProceed = [this](std::function<ExecutionResult()> invocation)
         {
-            if (program_->nextAttributeProceed <= program_->module->functions.size())
-                throw std::runtime_error("Attribute Proceed identity space exhausted");
-            const auto id = program_->nextAttributeProceed--;
-            program_->attributeProceeds.emplace(id, std::move(invocation));
-            return Value::callable(id, {});
+            auto id = bytecode::InvalidIndex - 1;
+            while (id > program_->module->functions.size() && program_->attributeProceeds.contains(id))
+                --id;
+            if (id <= program_->module->functions.size())
+                return Value{};
+            // Slots are reusable; the retained token is the invocation identity.
+            // A stale copied capability pins its old token, so even allocator
+            // address reuse cannot let it acquire a later invocation's slot.
+            Value token = Value::callable(bytecode::InvalidIndex, {});
+            Value proceed = Value::callable(id, {token});
+            program_->attributeProceeds.emplace(id, Program::AttributeProceed{std::move(token), std::move(invocation)});
+            return proceed;
         };
         services.retireProceed = [this](const Value& proceed)
         { program_->attributeProceeds.erase(proceed.callableFunction()); };
@@ -6807,11 +6818,15 @@ namespace wio::vm
                 if (const auto proceed = program_->attributeProceeds.find(target);
                     proceed != program_->attributeProceeds.end())
                 {
+                    const Value* token = callable->captureCount() == 1 ? callable->capture(0) : nullptr;
+                    if (!token || token->kind() != Value::Kind::Callable ||
+                        token->scalar_.aggregate != proceed->second.token.scalar_.aggregate)
+                        return fail("WVM1251", "Attribute Proceed is not active in this invocation");
                     if (instruction.operands.size() != 1)
                         return fail("WVM1251", "Attribute Proceed does not accept arguments");
                     // The hook may install nested Around invocations. Copy the
                     // function before invoking it so rehash cannot invalidate it.
-                    auto invoke = proceed->second;
+                    auto invoke = proceed->second.invoke;
                     auto result = invoke();
                     if (!result.succeeded())
                         return failWithStack(result.error());

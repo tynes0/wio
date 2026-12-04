@@ -293,7 +293,10 @@ VM invocation now constructs per-call processor objects, executes ordered Pre,
 reverse Post/Finally and nested synchronous Around, and destroys processors in
 reverse construction order. Function values and typed method receivers use the
 same entry path. Proceed is invocation-local and at-most-once; malformed repeated
-calls fail with WVM1251. Async frame state preserves processors across suspension,
+calls fail with WVM1251. Reusable dispatch slots carry retained invocation tokens;
+a stale copied capability cannot acquire a later invocation, and long-running
+modules do not consume a monotonically growing lifetime identity counter.
+Async frame state preserves processors across suspension,
 completion, failure and cancellation. Async Around remains rejected, as natively.
 Skipped-body paths preserve native parameter/processor cleanup order and current
 0.20 guard semantics. Instruction and frame budgets include nested pipeline work;

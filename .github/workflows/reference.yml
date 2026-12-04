@@ -7,6 +7,10 @@ on:
         description: "Run behavioral pipeline, proceed capability and async cleanup gates"
         type: boolean
         default: false
+      attribute_around_only:
+        description: "Requalify only the invocation-token/capability follow-up"
+        type: boolean
+        default: false
       array_pattern_only:
         description: "Run array pattern projection, generic binding and cleanup gates"
         type: boolean
@@ -72,6 +76,8 @@ jobs:
   attribute-pipeline:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.attribute_pipeline_only }}
     uses: ./.github/workflows/attribute-pipeline.yml
+    with:
+      around_only: ${{ inputs.attribute_around_only }}
   array-pattern:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.array_pattern_only }}
     uses: ./.github/workflows/array-pattern.yml

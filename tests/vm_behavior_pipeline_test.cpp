@@ -187,5 +187,58 @@ int main()
     ok &= expect(!exhaustedResult.succeeded() && exhaustedResult.error().code == "WVM1008" && cleaned.succeeded() &&
                      cleaned.value().asSignedInteger() == 1,
                  "Instruction exhaustion must retain bounded fuel for exactly-once Finally cleanup");
+    // Bypass source's no-escape rule: a stale copied capability must not become
+    // usable when a later invocation reuses the same internal dispatch slot.
+    auto stale = module();
+    stale.types[4].cleanup = 2;
+    stale.types.push_back(bc::Type{.kind = 29, .arguments = {4}, .flags = 1});
+    stale.globals = {{.id = 0, .type = 4, .flags = 1}};
+    auto savedPlace = instruction(bc::Opcode::GlobalPlace);
+    savedPlace.result = 2;
+    savedPlace.resultType = 5;
+    savedPlace.global = 0;
+    auto save = instruction(bc::Opcode::Store);
+    save.operands = {2, 4};
+    auto copy = instruction(bc::Opcode::Retain);
+    copy.result = 4;
+    copy.resultType = 4;
+    copy.operands = {1};
+    copy.resultOwnership = 2;
+    auto& savingHook = stale.functions[1].blocks.front().instructions;
+    savingHook.front().result = 3;
+    savingHook.back().operands = {3};
+    savingHook.insert(savingHook.begin(), {savedPlace, copy, save});
+    bc::Function expiredHook = stale.functions[1];
+    expiredHook.id = 2;
+    auto saved = instruction(bc::Opcode::Load);
+    saved.result = 3;
+    saved.resultType = 4;
+    saved.operands = {2};
+    auto oldCall = instruction(bc::Opcode::IndirectCall);
+    oldCall.result = 4;
+    oldCall.resultType = 1;
+    oldCall.operands = {3};
+    oldCall.signatureTypes = {4};
+    returned.operands = {4};
+    expiredHook.blocks.front().instructions = {savedPlace, saved, oldCall, returned};
+    stale.functions.push_back(expiredHook);
+    auto secondBody = stale.functions.front();
+    secondBody.id = 3;
+    stale.functions.push_back(secondBody);
+    auto secondAttribute = stale.contract.attributes.front();
+    secondAttribute.stableId = 3;
+    secondAttribute.targetFunction = 3;
+    secondAttribute.processors.front().hookFunction = 2;
+    stale.contract.attributes.push_back(secondAttribute);
+    vm::Machine staleMachine{stale};
+    const auto firstStored = staleMachine.invoke(0);
+    if (!firstStored.succeeded())
+        std::cerr << firstStored.error().code << ": " << firstStored.error().message << '\n';
+    ok &= expect(firstStored.succeeded(), "Store the first invocation capability in malformed bytecode");
+    const auto expired = staleMachine.invoke(3);
+    ok &= expect(!expired.succeeded() && expired.error().code == "WVM1251" &&
+                     expired.error().message.find("not active") != std::string::npos,
+                 "An old capability cannot acquire a reused invocation slot");
+    ok &= expect(staleMachine.invoke(0).succeeded(), "A rejected stale capability must not poison later calls");
     return ok ? 0 : 1;
 }
