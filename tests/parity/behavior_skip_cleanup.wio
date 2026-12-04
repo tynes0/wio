@@ -1,0 +1,74 @@
+use std::attribute as attr;
+use std::console as console;
+
+mut trace = "";
+
+object Owner
+{
+    public fn OnConstruct()
+    {
+        trace += "owner>";
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "owner-drop>";
+    }
+}
+
+[From(attr::PreProcessor)]
+object Guard
+{
+    public fn Before() -> bool
+    {
+        trace += "guard>";
+        return false;
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "guard-drop>";
+    }
+}
+
+[From(attr::AroundProcessor)]
+object Replace
+{
+    public fn Around(proceed: fn() -> i32) -> i32
+    {
+        trace += "replace>";
+        return 99;
+    }
+
+    public fn OnDestruct()
+    {
+        trace += "replace-drop>";
+    }
+}
+
+[attribute::Processor(Guard)]
+attribute Guarded() for fn;
+
+[attribute::Processor(Replace)]
+attribute Replaced() for fn;
+
+[Guarded]
+fn Skipped(owner: Owner)
+{
+    trace += "unexpected-body>";
+}
+
+[Replaced]
+fn Changed(owner: Owner) -> i32
+{
+    trace += "unexpected-body>";
+    return 0;
+}
+
+fn Entry() -> i32
+{
+    Skipped(Owner());
+    let result = Changed(Owner());
+    console::PrintLine(trace);
+    return result == 99 and trace == "owner>guard>guard-drop>owner-drop>owner>replace>replace-drop>owner-drop>" ? 0 : 1;
+}

@@ -1,0 +1,50 @@
+use std::attribute as attr;
+use std::console as console;
+
+object BodyOwner
+{
+    public fn OnDestruct()
+    {
+        console::PrintLine("body-owner-drop");
+    }
+}
+
+[From(attr::PostProcessor)]
+object After
+{
+    public fn After()
+    {
+        console::PrintLine("unexpected-post");
+    }
+}
+
+[From(attr::FinallyProcessor)]
+object Exit
+{
+    public fn Finally(succeeded: bool)
+    {
+        console::PrintLine(succeeded ? "unexpected-success" : "finally-failure");
+    }
+
+    public fn OnDestruct()
+    {
+        console::PrintLine("processor-drop");
+    }
+}
+
+[attribute::Processor(After), attribute::Processor(Exit)]
+attribute Pipeline() for fn;
+
+[Pipeline]
+fn Work()
+{
+    let owner = BodyOwner();
+    console::PrintLine("body-entered");
+    std::Panic("pipeline-intentional-failure");
+}
+
+fn Entry() -> i32
+{
+    Work();
+    return 0;
+}

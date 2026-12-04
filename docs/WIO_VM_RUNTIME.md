@@ -48,6 +48,16 @@ suspension/resumption, not the entire process or one application frame.
 Separate invocations, child execution states and native callback entries receive
 their own budgets. This is not a wall-clock timeout or a sandbox for native code.
 
+Behavioral processor and Proceed sub-invocations share the enclosing instruction
+and frame budget; Around cannot reset that budget by entering another interpreter
+state. Error-path Finally hooks receive bounded emergency instruction fuel, as
+destructor cleanup does, while retaining inherited depth limits. Synchronous
+attribute nesting also has a 64-entry / 256 KiB active host-stack-distance
+safety ceiling (WVM1005). Stack distance is rebased when a suspended invocation
+resumes without another active host entry, including on a different thread.
+Async Around remains unsupported; async Pre/Post/Finally state lives in the
+suspended frame and is finalized/cleaned once on completion or cancellation.
+
 Use `wio-vm module.wiob --instruction-limit N`, project build/run/package
 `--backend vm --vm-instruction-limit N`, or `[vm] instructionLimit = N`.
 Executable packages preserve this setting through deployment, and `--no-build`

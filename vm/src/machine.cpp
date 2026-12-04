@@ -23,6 +23,7 @@
 #include "value_format_internal.h"
 #include "numeric_conversion_internal.h"
 #include "execution_mutex_internal.h"
+#include "behavior_pipeline_internal.h"
 
 #include <algorithm>
 #include <atomic>
@@ -291,6 +292,8 @@ namespace wio::vm
             Value resumedValue;
             std::uint32_t resumedState = bytecode::InvalidIndex;
             bool hasResumedValue = false;
+            std::unique_ptr<detail::BehaviorInvocation> behavior;
+            bool behaviorStarted = false;
         };
 
         // WIR owned parameters consume their argument SSA claim. Clear the
@@ -1066,6 +1069,7 @@ namespace wio::vm
             // a native declaration. It delegates to canonical NativeInvoke,
             // never a second ABI encoder or unchecked external frame.
             std::unique_ptr<bytecode::Function> nativeEntry;
+            detail::BehaviorPipeline behavior;
         };
 
         struct NativeFunction
@@ -1236,6 +1240,13 @@ namespace wio::vm
         std::atomic_bool asyncStopping{false};
         ExecutionError loadError;
         std::vector<FunctionPlan> functions;
+        struct AttributeProceed
+        {
+            Value token;
+            std::function<ExecutionResult()> invoke;
+        };
+        std::unordered_map<std::uint32_t, AttributeProceed> attributeProceeds;
+        bool hasBehaviors = false;
         detail::ObjectLayouts objectLayouts;
         PlaceProjectionDomain projections;
         std::vector<std::unique_ptr<PlaceStorage>> globals;
@@ -1495,6 +1506,7 @@ namespace wio::vm
         Value activeTask;
         ExecutorKind executor = ExecutorKind::Inherit;
         std::uint64_t executed = 0;
+        std::shared_ptr<detail::BehaviorBudget> behaviorBudget;
         std::uint32_t awaitedState = bytecode::InvalidIndex;
         std::uint32_t awaitedResumeBlock = bytecode::InvalidIndex;
     };
@@ -1649,10 +1661,34 @@ namespace wio::vm
             {
                 if (!registerValue->initialized)
                     continue;
+                const auto id =
+                    static_cast<std::uint32_t>(std::distance(frame->registers.begin(), registerValue.base()) - 1);
+                if (frame->behavior &&
+                    std::ranges::any_of(frame->function->parameters, [&](const auto& parameter)
+                                        { return parameter.value == id && parameter.ownership == 2; }))
+                    continue;
                 cleanupValue(registerValue->value, error);
                 registerValue->initialized = false;
             }
             cleanupValue(frame->callableOwner, error);
+            if (frame->behavior)
+            {
+                auto services = behaviorServices(state.behaviorBudget);
+                frame->behavior->unwind(services, error);
+                frame->behavior->cleanup(services, error);
+                for (auto parameter = frame->function->parameters.rbegin();
+                     parameter != frame->function->parameters.rend(); ++parameter)
+                {
+                    auto& slot = frame->registers[parameter->value];
+                    if (parameter->ownership == 2 && slot.initialized)
+                    {
+                        cleanupValue(slot.value, error);
+                        slot.initialized = false;
+                    }
+                }
+            }
+            if (state.behaviorBudget)
+                --state.behaviorBudget->frames;
         }
         state.frames.clear();
         return error;
@@ -1786,9 +1822,18 @@ namespace wio::vm
             return;
         }
         program_->functions.resize(module.functions.size());
+        auto behaviorPipelines = detail::collectBehaviorPipelines(module);
         for (const bytecode::Function& function : module.functions)
         {
             Program::FunctionPlan& plan = program_->functions[function.id];
+            plan.behavior = std::move(behaviorPipelines[function.id]);
+            program_->hasBehaviors = program_->hasBehaviors || !plan.behavior.empty();
+            if ((function.flags & 0x0001u) != 0 &&
+                std::ranges::any_of(plan.behavior, [](const auto* processor) { return processor->phase == 5; }))
+            {
+                program_->loadError = {"WVM1250", "Async Around processors are not supported", function.id};
+                return;
+            }
             plan.registerCount = registerCount(function);
             plan.blocks.reserve(function.blocks.size());
             for (const bytecode::Block& block : function.blocks)
@@ -3844,9 +3889,125 @@ namespace wio::vm
         }
     }
 
+    ExecutionResult Machine::executeBehaviorFunction(const std::uint32_t function, std::vector<Value>& arguments,
+                                                     const bool bypass, std::shared_ptr<detail::BehaviorBudget> budget)
+    {
+        auto result = execute(function, arguments, nullptr, {}, nullptr, bypass, &arguments, std::move(budget));
+        ExecutionError error = result.succeeded() ? ExecutionError{} : result.error();
+        // A rejected entry has not consumed its owned argument copies yet.
+        for (auto& argument : arguments)
+            cleanupValue(argument, error);
+        arguments.clear();
+        if (!result.succeeded())
+            return ExecutionResult::failure(std::move(error));
+        if (!error.cleanupFailures.empty())
+        {
+            error.code = "WVM1211";
+            error.message = "Attribute argument cleanup failed";
+            cleanupValue(result.value_, error);
+            return ExecutionResult::failure(std::move(error));
+        }
+        return result;
+    }
+
+    detail::BehaviorServices Machine::behaviorServices(std::shared_ptr<detail::BehaviorBudget> budget)
+    {
+        detail::BehaviorServices services;
+        services.construct = [this, budget](std::uint32_t type) { return constructBehaviorProcessor(type, budget); };
+        services.invoke = [this, budget](std::uint32_t function, std::vector<Value>& arguments)
+        { return executeBehaviorFunction(function, arguments, false, budget); };
+        services.invokeCleanup = [this, budget](std::uint32_t function, std::vector<Value>& arguments)
+        {
+            // Like destructor cleanup, finally needs bounded emergency fuel
+            // after a body exhausts its instruction budget. Preserve inherited
+            // frame/host depth so throwing cleanup cannot recurse unboundedly.
+            auto cleanupBudget = std::make_shared<detail::BehaviorBudget>();
+            if (budget)
+            {
+                cleanupBudget->frames = budget->frames;
+                cleanupBudget->hostDepth = budget->hostDepth;
+                cleanupBudget->stackBase = budget->stackBase;
+            }
+            return executeBehaviorFunction(function, arguments, false, std::move(cleanupBudget));
+        };
+        services.cleanup = [this](Value& value, ExecutionError& error) { cleanupValue(value, error); };
+        services.borrowObject = [](const Value& value)
+        { return value.kind() == Value::Kind::Object ? Value::objectBorrow(value.scalar_.aggregate) : value; };
+        services.makeProceed = [this](std::function<ExecutionResult()> invocation)
+        {
+            auto id = bytecode::InvalidIndex - 1;
+            while (id > program_->module->functions.size() && program_->attributeProceeds.contains(id))
+                --id;
+            if (id <= program_->module->functions.size())
+                return Value{};
+            // Slots are reusable; the retained token is the invocation identity.
+            // A stale copied capability pins its old token, so even allocator
+            // address reuse cannot let it acquire a later invocation's slot.
+            Value token = Value::callable(bytecode::InvalidIndex, {});
+            Value proceed = Value::callable(id, {token});
+            program_->attributeProceeds.emplace(id, Program::AttributeProceed{std::move(token), std::move(invocation)});
+            return proceed;
+        };
+        services.retireProceed = [this](const Value& proceed)
+        { program_->attributeProceeds.erase(proceed.callableFunction()); };
+        return services;
+    }
+
+    ExecutionResult Machine::constructBehaviorProcessor(const std::uint32_t type,
+                                                        std::shared_ptr<detail::BehaviorBudget> budget)
+    {
+        const auto& module = *program_->module;
+        if (type >= module.types.size() || module.types[type].kind != TypeNamed ||
+            module.types[type].nominalKind != NominalObject)
+            return ExecutionResult::failure({"WVM1250", "Attribute processor requires a concrete object type"});
+        const auto* layout = program_->objectLayouts.get(type);
+        if (!layout)
+            return ExecutionResult::failure({"WVM1250", "Attribute processor has no concrete object layout"});
+        std::shared_ptr<const detail::NativePodLayouts> layouts;
+        {
+            std::scoped_lock nativeLock{program_->nativeMutex};
+            layouts = program_->nativePodLayouts;
+        }
+        std::vector<Value> fields;
+        for (const auto fieldType : layout->fieldTypes)
+        {
+            auto field = runtimeDefaultValue(module, fieldType, *layouts);
+            if (!field.succeeded())
+                return ExecutionResult::failure({"WVM1250", field.error});
+            program_->pinNativeLibraries(field.value);
+            fields.push_back(std::move(field.value));
+        }
+        Value instance = Value::object(type, std::move(fields));
+        instance.setObjectConstructionLimit(0);
+        auto steps = layout->baseInitializers;
+        const auto& declaration = module.types[type];
+        const auto initializer = declaration.fieldInitializer != bytecode::InvalidIndex
+                                     ? declaration.fieldInitializer
+                                     : declaration.defaultConstructor;
+        if (initializer != bytecode::InvalidIndex)
+            steps.push_back({initializer, layout->constructionOwners.size() - 1});
+        for (const auto& step : steps)
+        {
+            instance.setObjectConstructionLimit(step.ownerIndex);
+            Value receiver = Value::objectBorrow(instance.scalar_.aggregate);
+            auto initialized =
+                execute(step.function, std::span{&receiver, 1}, nullptr, {}, nullptr, false, nullptr, budget);
+            if (!initialized.succeeded())
+            {
+                auto error = initialized.error();
+                cleanupValue(instance, error);
+                return ExecutionResult::failure(std::move(error));
+            }
+        }
+        instance.setObjectConstructionLimit(layout->constructionOwners.size());
+        return ExecutionResult::success(std::move(instance));
+    }
+
     ExecutionResult Machine::execute(const std::uint32_t functionId, const std::span<const Value> arguments,
                                      const Value* activeTask, std::shared_ptr<ExecutionState> resumedState,
-                                     const Value* callableEnvironment)
+                                     const Value* callableEnvironment, const bool bypassBehavior,
+                                     std::vector<Value>* transferredArguments,
+                                     std::shared_ptr<detail::BehaviorBudget> behaviorBudget)
     {
         if (!program_ || !program_->module)
             return ExecutionResult::failure({"WVM1000", "The virtual machine has no loaded module"});
@@ -3865,7 +4026,36 @@ namespace wio::vm
             if (activeTask)
                 state->activeTask = *activeTask;
             state->executor = activeExecutor;
+            if (behaviorBudget || program_->hasBehaviors)
+                state->behaviorBudget =
+                    behaviorBudget ? std::move(behaviorBudget) : std::make_shared<detail::BehaviorBudget>();
         }
+        struct HostDepthGuard
+        {
+            detail::BehaviorBudget* budget;
+            ~HostDepthGuard()
+            {
+                if (budget)
+                    --budget->hostDepth;
+            }
+        };
+        if (state->behaviorBudget)
+        {
+            auto& budget = *state->behaviorBudget;
+            const auto stackAddress = reinterpret_cast<std::uintptr_t>(&state);
+            // A resumed coroutine can run on another thread. Establish a fresh
+            // base only when this logical invocation has no active host entry.
+            if (budget.hostDepth == 0)
+                budget.stackBase = stackAddress;
+            const auto stackDistance =
+                budget.stackBase > stackAddress ? budget.stackBase - stackAddress : stackAddress - budget.stackBase;
+            if (budget.hostDepth >= 64 || stackDistance > 256 * 1024)
+                return ExecutionResult::failure(
+                    {"WVM1005", "VM attribute host-stack safety budget exceeded", functionId});
+        }
+        HostDepthGuard hostDepth{state->behaviorBudget.get()};
+        if (hostDepth.budget)
+            ++hostDepth.budget->hostDepth;
         std::vector<Frame>& frames = state->frames;
         const Value* stateTask = state->activeTask.kind() == Value::Kind::AsyncTask ? &state->activeTask : nullptr;
         const auto failWithStack = [&](ExecutionError error)
@@ -3923,7 +4113,7 @@ namespace wio::vm
             if (values.size() != function.parameters.size())
                 return failWithStack(
                     {"WVM1004", "Call argument count does not match the function signature", function.id});
-            if (frames.size() >= options_.callDepthLimit)
+            if ((state->behaviorBudget ? state->behaviorBudget->frames : frames.size()) >= options_.callDepthLimit)
                 return failWithStack({"WVM1005", "VM call depth limit exceeded", function.id});
             const std::uint32_t count = program_->functions[function.id].registerCount;
             if (count > options_.registerLimitPerFrame)
@@ -3934,6 +4124,18 @@ namespace wio::vm
             frame.block = &function.blocks.front();
             frame.registers.resize(count);
             frame.continuation = std::move(continuation);
+            if (!plan.behavior.empty() && !(bypassBehavior && frames.empty() && !resuming))
+            {
+                // Only a method's borrowed receiver is retained by this state;
+                // free-function owned arguments must transfer into the body.
+                Value receiver;
+                if (!values.empty() && !function.parameters.empty() && function.parameters.front().ownership == 1)
+                    receiver = values.front().kind() == Value::Kind::Object
+                                   ? Value::objectBorrow(values.front().scalar_.aggregate)
+                                   : values.front();
+                frame.behavior =
+                    std::make_unique<detail::BehaviorInvocation>(module, plan.behavior, std::move(receiver));
+            }
             if (callable && callable->captureCount() != 0)
                 frame.callableOwner = *callable;
             for (std::size_t index = 0; index < values.size(); ++index)
@@ -3975,6 +4177,8 @@ namespace wio::vm
                 }
             }
             frames.push_back(std::move(frame));
+            if (state->behaviorBudget)
+                ++state->behaviorBudget->frames;
             return ExecutionResult::success();
         };
 
@@ -3983,10 +4187,40 @@ namespace wio::vm
             ExecutionResult initial = pushFrame(module.functions[functionId], arguments, {}, callableEnvironment);
             if (!initial.succeeded())
                 return initial;
+            if (transferredArguments)
+                transferredArguments->clear();
         }
 
         const auto completeFrame = [&](Value returned) -> std::optional<ExecutionResult>
         {
+            if (frames.back().behavior)
+            {
+                auto services = behaviorServices(state->behaviorBudget);
+                auto& completed = frames.back();
+                auto finished = completed.behavior->finish(services, returned);
+                if (!finished.succeeded())
+                {
+                    auto error = finished.error();
+                    cleanupValue(returned, error);
+                    return failWithStack(std::move(error));
+                }
+                ExecutionError cleanup;
+                completed.behavior->cleanup(services, cleanup);
+                if (completed.behavior->hasAround() || completed.behavior->skipped())
+                    for (const auto& parameter : completed.function->parameters)
+                        if (parameter.ownership == 2 && completed.registers[parameter.value].initialized)
+                        {
+                            cleanupValue(completed.registers[parameter.value].value, cleanup);
+                            completed.registers[parameter.value].initialized = false;
+                        }
+                if (!cleanup.cleanupFailures.empty())
+                {
+                    cleanup.code = "WVM1211";
+                    cleanup.message = "Attribute invocation cleanup failed";
+                    cleanupValue(returned, cleanup);
+                    return failWithStack(std::move(cleanup));
+                }
+            }
             // A callee can create a projection into a caller-owned ref argument.
             // The value stays borrowed, but its PlaceStorage metadata must not
             // disappear with the callee frame. Move only that metadata, keeping
@@ -4010,6 +4244,8 @@ namespace wio::vm
             }
             FrameContinuation continuation = std::move(frames.back().continuation);
             Value completedCallable = std::move(frames.back().callableOwner);
+            if (state->behaviorBudget)
+                --state->behaviorBudget->frames;
             frames.pop_back();
             ExecutionError callableCleanup;
             cleanupValue(completedCallable, callableCleanup);
@@ -4069,10 +4305,50 @@ namespace wio::vm
             return std::nullopt;
         };
 
-        std::uint64_t& executed = state->executed;
+        std::uint64_t& executed = state->behaviorBudget ? state->behaviorBudget->instructions : state->executed;
         while (!frames.empty())
         {
             Frame& frame = frames.back();
+            if (frame.behavior && !frame.behaviorStarted)
+            {
+                frame.behaviorStarted = true;
+                auto services = behaviorServices(state->behaviorBudget);
+                auto initialized = frame.behavior->initialize(services);
+                if (!initialized.succeeded())
+                    return failWithStack(initialized.error());
+                if (frame.behavior->hasAround())
+                {
+                    auto result = frame.behavior->around(
+                        services,
+                        [&]
+                        {
+                            std::vector<Value> bodyArguments;
+                            for (const auto& parameter : frame.function->parameters)
+                            {
+                                auto& slot = frame.registers[parameter.value];
+                                bodyArguments.push_back(parameter.ownership == 2 ? std::move(slot.value) : slot.value);
+                                if (parameter.ownership == 2)
+                                    slot.initialized = false;
+                            }
+                            return executeBehaviorFunction(frame.function->id, bodyArguments, true,
+                                                           state->behaviorBudget);
+                        });
+                    if (!result.succeeded())
+                        return failWithStack(result.error());
+                    if (auto completion = completeFrame(std::move(result.value_)))
+                        return std::move(*completion);
+                    continue;
+                }
+                auto entered = frame.behavior->enter(services);
+                if (!entered.succeeded())
+                    return failWithStack(entered.error());
+                if (frame.behavior->skipped())
+                {
+                    if (auto completion = completeFrame({}))
+                        return std::move(*completion);
+                    continue;
+                }
+            }
             if (frame.instruction >= frame.block->instructions.size())
                 return failWithStack(
                     {"WVM1007", "Instruction cursor escaped its basic block", frame.function->id, frame.block->id});
@@ -6551,6 +6827,27 @@ namespace wio::vm
                     continue;
                 }
                 const std::uint32_t target = callable->callableFunction();
+                if (const auto proceed = program_->attributeProceeds.find(target);
+                    proceed != program_->attributeProceeds.end())
+                {
+                    const Value* token = callable->captureCount() == 1 ? callable->capture(0) : nullptr;
+                    if (!token || token->kind() != Value::Kind::Callable ||
+                        token->scalar_.aggregate != proceed->second.token.scalar_.aggregate)
+                        return fail("WVM1251", "Attribute Proceed is not active in this invocation");
+                    if (instruction.operands.size() != 1)
+                        return fail("WVM1251", "Attribute Proceed does not accept arguments");
+                    // The hook may install nested Around invocations. Copy the
+                    // function before invoking it so rehash cannot invalidate it.
+                    auto invoke = proceed->second.invoke;
+                    auto result = invoke();
+                    if (!result.succeeded())
+                        return failWithStack(result.error());
+                    if (instruction.result != bytecode::InvalidIndex &&
+                        !write(instruction.result, std::move(result.value_)))
+                        return fail("WVM1146", "Attribute Proceed result register is invalid");
+                    ++frame.instruction;
+                    continue;
+                }
                 if (target >= module.functions.size())
                     return fail("WVM1148", "Indirect call target is outside the module");
 

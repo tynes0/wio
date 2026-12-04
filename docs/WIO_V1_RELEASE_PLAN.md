@@ -940,7 +940,15 @@ The 0.20.21 patch closes KI-029 with immediate-index array projection, canonical
 generic binding types and explicit guard/arm/subject cleanup. Array construction
 also removes backend-specific extra lifecycle copies. Selected pattern,
 container, lifecycle and native/VM parity gates qualify this patch; this is not
-a heavy optimization pass or full-suite claim. KI-030 remains the next patch.
+a heavy optimization pass or full-suite claim. KI-030 was kept for the following
+patch rather than folded into 0.20.21.
+
+The 0.20.22 patch closes KI-030 by executing serialized behavioral metadata in
+the VM call path, with per-invocation processor ownership, at-most-once Proceed,
+phase ordering, async frame lifetime and exceptional/cancellation cleanup.
+Scope-selected native/VM and malformed-bytecode/resource-limit gates qualify
+this correction. It does not implement the future Result-valued skip policy,
+change bytecode encoding, or close KI-034's remaining task-member intrinsics.
 
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;

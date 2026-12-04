@@ -48,6 +48,11 @@ Açık sınırlı runner/host limitini ve aşılınca WVM1008 hatasını korur. 
 numarası bütçenin bittiği yeri gösterir; fonksiyonun bozuk olduğunu kanıtlamaz.
 İptal, çağrı derinliği ve diğer güvenlik limitleri instruction politikasından ayrıdır.
 
+Davranışsal attribute hook'ları ve Proceed, çağrının VM instruction ve derinlik
+bütçesini paylaşır. Hata cleanup'ı sınırlı ek yürütme payı alır; iç içe senkron
+attribute host girişleri için ayrıca 64 giriş / 256 KiB aktif stack uzaklığı
+güvenlik sınırı vardır.
+
 ## Performans ve eşitlik
 
 Vaat edilmiş native/VM hız oranı yoktur. Native optimize makine yürütmesini;

@@ -85,12 +85,14 @@ fn Entry() -> i32 {
 }
 ```
 
-Beklenen çıktı `around>pre>body>post>exit`, çıkış 0'dır. Mevcut VM kısıtı `*`
-(KI-030): bu izole tarif yalnızca
-`body>` yazıp 1 ile çıkar. Native tam trace üretir; compile-time birleşim ve
-checked derive örnekleri iki backend'de de geçer. Bu alternatif VM sözleşmesi
-değil pipeline doğrulama hatasıdır. [Hata kaydı](../WIO_KNOWN_ISSUES.md) kesin
-kapsamı belirtir.
+İki backend'de de beklenen çıktı `around>pre>body>post>exit`, çıkış 0'dır.
+VM çağrı yolundaki KI-030 hatası 0.20.22'de düzeltilmiştir;
+[hata kaydı](../WIO_KNOWN_ISSUES.md) saklanan reproducer'ı ve kapsamı belirtir.
+
+Around proceed çağrısını atlarsa içerideki Pre/Post/Finally pipeline'ı da atlanır.
+Mevcut 0.20 sözleşmesinde false dönen Pre guard gövdeye girmeden çıkar;
+Post/Finally çalışmaz. Processor nesneleri oluşturulmalarının ters sırasında,
+tüketilmemiş sahipli parametreler ise ardından temizlenir.
 
 Around pipeline'ı sarar ve desteklenen proceed yeteneğini en
 fazla bir kez çağırabilir. Proceed'i atlamak gövdeyi bilerek değiştirir/atlar.
