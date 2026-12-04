@@ -3,6 +3,13 @@
 Status: frozen Wio 0.15 delivery contract. The implementation is complete on
 `releases/v0.15.0`; changes after this point are compatibility/correctness fixes.
 
+The owner approved a stricter **future v1** skip rule on 2026-12-04 (AT-02 in
+[the decision record](WIO_V1_DESIGN_DECISIONS.md)): void may skip, an ordinary
+non-void body may not be bypassed for a fabricated successful value, and
+Result-returning bodies may short-circuit with a typed Result. This is not yet
+an implementation change. Earlier zero-proceed typed Around examples retain
+their historical 0.15 scope, not automatic approval under the new v1 rule.
+
 Implemented foundation checkpoint:
 
 - declaration-leading stacked/grouped bracket applications;

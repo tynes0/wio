@@ -9,6 +9,17 @@ earlier only through the scope rule in
 [`WIO_V1_RELEASE_PLAN.md`](./WIO_V1_RELEASE_PLAN.md); after v1, minor-release
 compatibility rules decide whether it fits a `v1.x` release or needs `v2`.
 
+The [2026-12-04 decision record](WIO_V1_DESIGN_DECISIONS.md) adds the following
+post-v1 boundaries without assigning dates or a specific minor release:
+
+- cycle collection is desired but is a substantial native/SDK/async/ownership
+  project; under the owner's condition, route it post-v1, not to an incidental
+  RC optimization. Weak-reference v1 scope remains a separate explicit choice;
+- general outside-function precompile execution/source generation beyond the
+  bounded `const` target/evaluation core remains a candidate, not a v1 requirement;
+- Result-valued operator expansion remains a candidate; do not silently change
+  the established v1 checked/panicking builtin indexing contract in a minor release.
+
 ---
 
 ## 1. v1.1 - Language and Metadata Ergonomics
@@ -146,8 +157,9 @@ and may require a new language edition or major version:
 - a broader compile-time metaprogramming model beyond the frozen meta wave;
 - unrestricted token/AST macros or call-site rewriting beyond the bounded,
   typed Wio 0.15 behavioral processor model;
-- an independent Wio IR, interpreter, or LLVM backend, but only if measurements
-  show a concrete diagnostics, tooling, compile-time, or portability benefit.
+- additional code-generation/JIT/LLVM targets beyond the existing Typed/Lowered
+  WIR, C++ and bytecode/VM architecture, but only with a concrete measured benefit;
+  the already adopted IR and VM are not unimplemented future research.
 
 These are research candidates, not assumed commitments. Each needs a proposal,
 compatibility analysis, implementation experiment, and measurable acceptance

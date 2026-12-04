@@ -1,6 +1,6 @@
 {
   "name": "geometry",
-  "baseline": "0.20.20",
+  "baseline": "0.20.21",
   "sourcePath": "std/geometry.wio",
   "sourceSha256": "61b1e242b46e000fd92b0b54289e7a59c3ec9e1447b3958b82beeb9b2f4748e1",
   "overview": {

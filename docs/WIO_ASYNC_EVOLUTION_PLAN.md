@@ -3,6 +3,13 @@
 Status: post-0.12 evolution plan; non-normative until remaining slices move into
 a versioned specification.
 
+The [2026-12-04 owner decisions](WIO_V1_DESIGN_DECISIONS.md) govern the next
+contract review: distinguish business Result errors from task faults/cancellation,
+no implicit flattening, cancel owned children rather than another consumer's
+shared task, explicit blocking/pumping and conflict-proven parallel schedules.
+Exact Await/Block/Poll signatures remain open. Historical shipped examples
+below do not freeze the future Result-first migration or prove current VM parity.
+
 Progress: correctness, ergonomics, and structured-work slices are frozen in
 Wio `v0.12.0`. This includes the runtime `Scope`, language
 `spawn`/`async scope`, lexical cancellation/deadlines, explicit `detach`, and a

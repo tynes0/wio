@@ -1,0 +1,172 @@
+use std::console as console;
+
+mut evaluations = 0;
+mut guards = 0;
+mut drops = 0;
+mut checks = 0;
+
+fn Check(value: bool)
+{
+    checks += 1;
+    if (not value) std::Panic($"array pattern mismatch at check ${checks}; drops=${drops}; guards=${guards}");
+}
+
+fn Positive(value: i32) -> bool
+{
+    guards += 1;
+    return value > 0;
+}
+
+fn Classify(values: i32[]) -> i32
+{
+    return match (values)
+    {
+        [left, right] if Positive(left): left + right;
+        [left, right]: right - left;
+        [only] if Positive(only): only;
+        [only]: -only;
+        []: -100;
+        assumed: -200;
+    };
+}
+
+fn Subject() -> i32[]
+{
+    evaluations += 1;
+    return [20, 22];
+}
+
+fn Once() -> i32
+{
+    return match (Subject())
+    {
+        [only]: only;
+        [left, right] if Positive(left): left + right;
+        assumed: 0;
+    };
+}
+
+fn Single<T>(values: T[], fallback: T) -> T
+{
+    return match (values)
+    {
+        [value]: value;
+        assumed: fallback;
+    };
+}
+
+component Payload
+{
+    public number: i32;
+    public label: string;
+}
+
+object Owner
+{
+    public value: i32;
+
+    public fn OnConstruct(value: i32)
+    {
+        self.value = value;
+    }
+
+    public fn OnDestruct()
+    {
+        drops += 1;
+    }
+}
+
+fn Touch(owner: Owner) -> bool
+{
+    owner.value += 1;
+    guards += 1;
+    return false;
+}
+
+fn ObjectScope()
+{
+    let owner = Owner(5);
+    let answer = match ([owner])
+    {
+        [first] if Touch(first): -1;
+        [second]: second.value;
+        assumed: 0;
+    };
+    Check(answer == 6 and owner.value == 6 and drops == 0);
+}
+
+fn Statement(values: i32[]) -> i32
+{
+    mut sum = -1;
+    match (values)
+    {
+        [left, right] if Positive(left):
+        {
+            sum = left + right;
+        }
+
+        [only]:
+        {
+            sum = only;
+        }
+
+        assumed:
+        {
+            sum = 0;
+        }
+    }
+
+    return sum;
+}
+
+fn Early() -> i32
+{
+    match ([Owner(10)])
+    {
+        [first] if Touch(first):
+        {
+            return -1;
+        }
+
+        [second]:
+        {
+            return second.value;
+        }
+
+        assumed:
+        {
+            return 0;
+        }
+    }
+
+    return -2;
+}
+
+fn Entry() -> i32
+{
+    Check(Classify([]) == -100 and guards == 0);
+    Check(Classify([7]) == 7 and guards == 1);
+    Check(Classify([-3]) == 3 and guards == 2);
+    Check(Classify([20, 22]) == 42 and guards == 3);
+    Check(Classify([0, 9]) == 9 and guards == 4);
+    Check(Classify([1, 2, 3]) == -200 and guards == 4);
+    Check(Once() == 42 and evaluations == 1 and guards == 5);
+
+    Check(Single<i32>([17], 0) == 17);
+    Check(Single<i32>([], 19) == 19);
+    Check(Single<string>(["value"], "fallback") == "value");
+    Check(Single<text>([u"🌍"], u"") == u"🌍");
+    let data = Single<Payload>([Payload(7, "snapshot")], Payload(0, "fallback"));
+    Check(data.number == 7 and data.label == "snapshot");
+    let nested = Single<i32[]>([[3, 5]], []);
+    Check(nested.Count() == 2usize and nested[1] == 5);
+
+    ObjectScope();
+    Check(drops == 1 and guards == 6);
+    Check(Statement([2, 3]) == 5 and Statement([8]) == 8);
+    Check(Statement([]) == 0 and Statement([0, 2]) == 0);
+    Check(guards == 8);
+    Check(Early() == 11 and drops == 2 and guards == 9);
+    console::PrintLine("array-patterns-ok: lengths/guards/fallback/generics/values/identity/early-return/drops=2");
+    return 0;
+}

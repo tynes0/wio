@@ -37,6 +37,9 @@ parser.add_argument(
         "callable_cleanup",
         "recoverable_cancellation",
         "recoverable_cancellation_repro",
+        "array_patterns",
+        "array_pattern_repro",
+        "array_pattern_cleanup",
     ),
     required=True,
 )
@@ -65,6 +68,7 @@ with tempfile.TemporaryDirectory(prefix="parity-", dir=options.scratch.resolve()
         "object_return_chain": "object-return-chain-cleanup.wio",
         "tuple_short_repro": "tuple-short-pack.wio",
         "recoverable_cancellation_repro": "recoverable-cancellation.wio",
+        "array_pattern_repro": "array-pattern.wio",
     }.get(options.fixture)
     source = (root / "docs/reference/known-issues" / reproducer if reproducer
               else root / "tests/parity" / (options.fixture + ".wio"))

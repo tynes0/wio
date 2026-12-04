@@ -1,0 +1,42 @@
+use std::console as console;
+
+component Item
+{
+    public value: i32;
+
+    public fn OnDestruct()
+    {
+        console::PrintLine($"drop ${self.value}");
+    }
+}
+
+fn Scope()
+{
+    let values = [Item(3)];
+    match (values)
+    {
+        [first] if first.value < 0:
+        {
+            console::PrintLine("wrong guard");
+        }
+
+        [second]:
+        {
+            console::PrintLine($"picked ${second.value}");
+        }
+
+        assumed:
+        {
+            console::PrintLine("wrong fallback");
+        }
+    }
+
+    console::PrintLine("scope complete");
+}
+
+fn Entry() -> i32
+{
+    Scope();
+    console::PrintLine("array-pattern-cleanup-complete");
+    return 0;
+}

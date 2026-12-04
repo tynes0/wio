@@ -53,6 +53,13 @@ int main()
         "    [only]: only; "
         "    assumed: 0; "
         "  }; "
+        "} "
+        "fn FromGenericArray<T>(values: T[], fallback: T) -> T { "
+        "  return match (values) { [value]: value; assumed: fallback; }; "
+        "} "
+        "fn UseGenericArray() -> i32 { "
+        "  let text = FromGenericArray<string>([\"value\"], \"fallback\"); "
+        "  return FromGenericArray<i32>([7], 0); "
         "}",
         "typed_wir_data_match_test.wio");
     Parser parser(lexer.lex());
@@ -86,6 +93,7 @@ int main()
     bool sawArrayLength = false;
     bool sawArrayLeft = false;
     bool sawArrayRight = false;
+    bool sawGenericProjection = false;
     for (const typed::Function& function : build.module().functions)
     {
         for (const typed::BasicBlock& block : function.blocks)
@@ -112,6 +120,14 @@ int main()
                 {
                     sawArrayLeft = sawArrayLeft || instruction.projectionIndex == 0;
                     sawArrayRight = sawArrayRight || instruction.projectionIndex == 1;
+                    ok &= expect(instruction.operands.size() == 1,
+                                 "Array pattern projections use one subject and an immediate index");
+                    if (function.name == "FromGenericArray")
+                    {
+                        const auto& array = build.module().types.get(function.parameters.front().type);
+                        sawGenericProjection = array.arguments.size() == 1 &&
+                                               instruction.resultType == array.arguments.front();
+                    }
                 }
             }
         }
@@ -120,6 +136,8 @@ int main()
         sawSomeTest && sawNoneTest && sawOkTest && sawErrTest &&
             sawSomePayload && sawErrPayload && sawArrayLength && sawArrayLeft && sawArrayRight,
         "Typed WIR must expose variant tests, payloads, array length, and indexed projections");
+    ok &= expect(sawGenericProjection,
+                 "Generic array binding types must follow the WIR subject rather than a specialized semantic symbol");
 
     const std::string typedText = typed::Printer{}.print(build.module());
     ok &= expect(

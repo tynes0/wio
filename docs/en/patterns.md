@@ -45,9 +45,10 @@ fn Entry() -> i32 {
 }
 ```
 
-This exits 0 natively. VM restriction `*` (KI-029): the isolated example currently
-fails with WVM1054 (array bounds); the exact failing length/guard path is not yet
-established. See the [issue register](../WIO_KNOWN_ISSUES.md). These patterns
+This exits 0 on both backends after the KI-029 correction in 0.20.21.
+The subject is evaluated once, the length is checked before reading bindings,
+and a failed guard releases that arm's binding copies before trying the next arm.
+See the [issue register](../WIO_KNOWN_ISSUES.md). These patterns
 match exact lengths: `[only]` does not mean "first
 element and ignore the rest." Pattern bindings are immutable, arm-local values
 available to the guard and arm. Binding a component copies its value; binding

@@ -14,6 +14,11 @@ Release numbers are planning targets, not promises of calendar dates. A slice
 may be split or combined when implementation evidence requires it, but the
 `v1` gates in this document may not disappear silently.
 
+The [2026-12-04 owner decision record](WIO_V1_DESIGN_DECISIONS.md) refines the
+language/std, bounded compile-time, ownership, attribute, async and IDE targets.
+It is planning-only, preserves the release-family order, and keeps unresolved
+grammar/API details explicit rather than reporting them as shipped features.
+
 ---
 
 ## 1. Scope Rule
@@ -100,8 +105,9 @@ work within the existing coherence, std, migration and performance gates:
   Accepted 2026-11-30: all realms use PascalCase, including `std` -> `Std`
   (`Std::Console`, `Std::Math`, `Std::Result<T>`). Eliminate redundant std
   namespace/type qualification in a separately reviewed API-exposure migration;
-  `Std::Span::Span` is still redundant. Whether to remove wrapper realms or use
-  another std facade remains open; removing realm support is not approved.
+  `Std::Span::Span` is still redundant. The 2026-12-04 direction exposes public
+  types directly and groups function families meaningfully. Realm versus static
+  object representation of those groups remains open; realm removal is not approved.
   This belongs to `0.21.x`, not a change to the released `0.20.9` contract.
 
 These are accepted blockers, not completed work. Full scope, migration rules
@@ -315,7 +321,7 @@ closure themes below were completed.
 | Release family | Required theme |
 | --- | --- |
 | **0.20.x** | Existing KI defect closure, daily project/CLI correctness, process/artifact safety, test-selection evidence, necessary compiler-stage separation and removal of unnecessary build-path work |
-| **0.21.x** | Language/std contract closure: Result-first APIs, bracket-only attributes, std API/style cleanup and PascalCase Std realms, Unicode scalar/text ergonomics, lifetime and initialization rules |
+| **0.21.x** | Language/std contract closure: Result-first APIs, bracket-only attributes, std API/style cleanup and PascalCase Std realms, Unicode scalar/text ergonomics, lifetime/initialization and accepted bounded compile-time configuration/evaluation |
 | **0.22.x** | IDE/tooling: persistent language service on the reusable frontend, Rider-first clients, formatter and full structured diagnostics |
 | **0.23.x** | SDK/native/application/module contracts, compatibility, packaging and real-project acceptance gates |
 | **0.24.x** | Remaining heavy native optimization: generated C++, runtime and std internals; continue existing N01-N14 progress |
@@ -467,6 +473,17 @@ This planning work does not reopen the released 0.20.5 patch or interrupt the
 remaining 0.20.x build-path work.
 
 ### Language review notes for 0.21.x
+
+Core directions were accepted on 2026-12-04, including explicit deref,
+fit/cast separation, checked integer arithmetic, conditional/unconditional loop,
+Duration/seconds-literal sugar and the bounded compile-time target/evaluator
+model. See the decision record for all stable IDs and pending detailed matrices.
+V1 direct builtin indexing remains checked/panicking with recoverable Result
+retrieval; broader Result-valued operators and general outside-function
+precompile execution are post-v1 candidates. Cycle collection is routed post-v1
+under the owner's substantial-work condition, not declared unnecessary. Exact
+weak-reference scope, optional `const when`, reference-member token and async
+result table are not silently finalized by this note.
 
 The 2026-11-28 draft review adds eight pending contract/migration tasks to the
 existing language/std workstream: flag tokens versus empty components,
@@ -918,6 +935,12 @@ changes are included. The independently reproduced remaining task-member
 status/control surface is KI-034 and remains in 0.20.x, not silently deferred
 to the 0.21.x language/std contract migration. No heavy performance or full-suite
 qualification is claimed.
+
+The 0.20.21 patch closes KI-029 with immediate-index array projection, canonical
+generic binding types and explicit guard/arm/subject cleanup. Array construction
+also removes backend-specific extra lifecycle copies. Selected pattern,
+container, lifecycle and native/VM parity gates qualify this patch; this is not
+a heavy optimization pass or full-suite claim. KI-030 remains the next patch.
 
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;

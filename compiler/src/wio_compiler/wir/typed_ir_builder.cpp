@@ -899,7 +899,9 @@ namespace wio::wir::typed
                 const auto place = state.places.find(symbol);
                 if (place == state.places.end())
                     continue;
-                const TypeId valueType = mapType(symbol->type, source);
+                const TypeId valueType = state.captureTypes.contains(symbol)
+                                             ? state.captureTypes.at(symbol)
+                                             : mapType(symbol->type, source);
                 if (!typeRequiresCleanup(valueType))
                     continue;
                 currentBlock(state).instructions.push_back(
@@ -5295,7 +5297,9 @@ namespace wio::wir::typed
                 {
                     return adaptPlaceMutability(
                         place->second,
-                        referenceType(mapType(symbol->type, expression.Get()), symbol->flags.get_isMutable()),
+                        referenceType(state.captureTypes.contains(symbol.Get()) ? state.captureTypes.at(symbol.Get())
+                                                                              : mapType(symbol->type, expression.Get()),
+                                      symbol->flags.get_isMutable()),
                         needsMutable, expression.Get(), state);
                 }
                 if (const auto value = state.values.find(symbol.Get()); value != state.values.end())
@@ -6023,7 +6027,24 @@ namespace wio::wir::typed
                     return false;
                 }
 
-                const TypeId bindingType = mapType(symbol->type, binding.Get());
+                TypeId bindingType;
+                if (matchCase.variantName == "__array")
+                {
+                    // Specialization validation can refine a binding's semantic
+                    // symbol. The projection must instead follow its canonical
+                    // WIR subject, including T in a generic template body.
+                    const Type* array = result_.module_.types.tryGet(emittedValueType(subject, state));
+                    if (!array || array->kind != TypeKind::Array || array->arguments.size() != 1)
+                    {
+                        report("WIR2319", "Array match binding requires a canonical array subject.", binding.Get());
+                        return false;
+                    }
+                    bindingType = array->arguments.front();
+                }
+                else
+                {
+                    bindingType = mapType(symbol->type, binding.Get());
+                }
                 if (!bindingType)
                     return false;
                 const ValueId value{state.nextValue++};
@@ -6034,7 +6055,30 @@ namespace wio::wir::typed
                     .operands = {subject},
                     .selector = matchCase.variantName,
                     .projectionIndex = static_cast<std::uint32_t>(index),
+                    .resultOwnership = matchCase.variantName == "__array" ? ownershipForType(bindingType)
+                                                                        : ValueOwnership::Trivial,
                     .source = SourceSpan::at(binding->location())});
+                if (matchCase.variantName == "__array")
+                {
+                    rememberOwnership(state, value, ownershipForType(bindingType));
+                    const ValueId place{state.nextValue++};
+                    currentBlock(state).instructions.push_back(
+                        Instruction{.opcode = Opcode::LocalPlace,
+                                    .result = place,
+                                    .resultType = referenceType(bindingType, false),
+                                    .selector = binding->token.value,
+                                    .source = SourceSpan::at(binding->location())});
+                    currentBlock(state).instructions.push_back(
+                        Instruction{.opcode = Opcode::PlaceInit,
+                                    .operands = {place, value},
+                                    .source = SourceSpan::at(binding->location())});
+                    state.places[symbol.Get()] = place;
+                    state.placeOrder.push_back(symbol.Get());
+                    state.captureTypes[symbol.Get()] = bindingType;
+                    if (captured)
+                        (*captured)[symbol.Get()] = place;
+                    continue;
+                }
                 state.values[symbol.Get()] = value;
                 if (captured)
                     (*captured)[symbol.Get()] = value;
@@ -6128,10 +6172,31 @@ namespace wio::wir::typed
                 }
             }
 
-            const ValueId subject = buildExpression(expression.value, state);
+            const std::size_t matchTemporaryStart = state.temporaryPlaces.size();
+            ValueId subject = buildExpression(expression.value, state);
             if (!subject)
                 return {};
             const TypeId subjectType = mapType(expression.value->refType.Lock(), expression.value.Get());
+            const Type* subjectInfo = result_.module_.types.tryGet(subjectType);
+            if (subjectInfo && subjectInfo->kind == TypeKind::Array &&
+                valueOwnership(state, subject) == ValueOwnership::Owned && typeRequiresCleanup(subjectType))
+            {
+                const ValueId place{state.nextValue++};
+                currentBlock(state).instructions.push_back(
+                    Instruction{.opcode = Opcode::LocalPlace,
+                                .result = place,
+                                .resultType = referenceType(subjectType, false),
+                                .selector = "$match.subject",
+                                .source = SourceSpan::at(expression.location())});
+                currentBlock(state).instructions.push_back(
+                    Instruction{.opcode = Opcode::PlaceInit,
+                                .operands = {place, subject},
+                                .source = SourceSpan::at(expression.location())});
+                state.temporaryPlaces.emplace_back(place, subjectType);
+                subject = emitLoad(place, subjectType, &expression, state);
+            }
+            const std::size_t bindingPlaceStart = state.placeOrder.size();
+            const std::size_t bindingTemporaryStart = state.temporaryPlaces.size();
             const auto incomingValues = state.values;
             const auto incomingOrder = state.valueOrder;
             const std::size_t subjectBlockIndex = state.blockIndex;
@@ -6255,10 +6320,26 @@ namespace wio::wir::typed
                         const ValueId guard = buildExpression(matchCase.guard, testState);
                         if (!guard)
                             return {};
+                        BlockId guardFailure = nextCase;
+                        if (matchCase.variantName == "__array")
+                        {
+                            const std::size_t guardEnd = testState.blockIndex;
+                            const std::size_t cleanup = createBlock(testState, "match.guard.cleanup",
+                                                                   SourceSpan::at(matchCase.guard->location()));
+                            testState.blockIndex = cleanup;
+                            emitDropsFrom(bindingPlaceStart, testState, matchCase.guard.Get());
+                            emitTemporaryDropsFrom(bindingTemporaryStart, testState, matchCase.guard.Get());
+                            currentBlock(testState).instructions.push_back(
+                                Instruction{.opcode = Opcode::Branch,
+                                            .targets = {nextCase},
+                                            .source = SourceSpan::at(matchCase.guard->location())});
+                            guardFailure = currentBlock(testState).id;
+                            testState.blockIndex = guardEnd;
+                        }
                         currentBlock(testState).instructions.push_back(
                             Instruction{.opcode = Opcode::CondBranch,
                                         .operands = {guard},
-                                        .targets = {bodyBlock, nextCase},
+                                        .targets = {bodyBlock, guardFailure},
                                         .source = SourceSpan::at(matchCase.guard->location())});
                     }
                 }
@@ -6273,7 +6354,15 @@ namespace wio::wir::typed
                 {
                     if (matchCase.guard)
                     {
-                        bodyState.values.insert(caseBindings.begin(), caseBindings.end());
+                        if (matchCase.variantName == "__array")
+                        {
+                            bodyState.places = testState.places;
+                            bodyState.placeOrder = testState.placeOrder;
+                            bodyState.captureTypes = testState.captureTypes;
+                            bodyState.temporaryPlaces = testState.temporaryPlaces;
+                        }
+                        else
+                            bodyState.values.insert(caseBindings.begin(), caseBindings.end());
                     }
                     else if (!buildMatchBindings(matchCase, subject, bodyState))
                     {
@@ -6286,6 +6375,11 @@ namespace wio::wir::typed
                     const ValueId bodyValue = buildExpressionAs(expressionBody->expression, resultType, bodyState);
                     if (!bodyValue)
                         return {};
+                    if (matchCase.variantName == "__array")
+                    {
+                        emitDropsFrom(bindingPlaceStart, bodyState, caseSource);
+                        emitTemporaryDropsFrom(bindingTemporaryStart, bodyState, caseSource);
+                    }
                     fallthroughStates.push_back(bodyState);
                     pathResults.push_back(bodyValue);
                 }
@@ -6293,7 +6387,14 @@ namespace wio::wir::typed
                 {
                     buildStatement(matchCase.body, bodyState);
                     if (!blockIsTerminated(bodyState))
+                    {
+                        if (matchCase.variantName == "__array")
+                        {
+                            emitDropsFrom(bindingPlaceStart, bodyState, caseSource);
+                            emitTemporaryDropsFrom(bindingTemporaryStart, bodyState, caseSource);
+                        }
                         fallthroughStates.push_back(bodyState);
+                    }
                 }
                 state.nextValue = bodyState.nextValue;
                 state.nextBlock = bodyState.nextBlock;
@@ -6375,6 +6476,8 @@ namespace wio::wir::typed
             state.blockIndex = mergeBlockIndex;
             state.values = std::move(mergedValues);
             state.valueOrder = incomingOrder;
+            emitTemporaryDropsFrom(matchTemporaryStart, state, &expression);
+            state.temporaryPlaces.resize(matchTemporaryStart);
             return result;
         }
 

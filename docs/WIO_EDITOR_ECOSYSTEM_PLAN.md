@@ -3,6 +3,15 @@
 This document defines how Wio editor integrations reach and remain aligned
 with the compiler before `v1.0.0`.
 
+Owner checkpoint **2026-12-04**: VSCode is the integration currently in use,
+and the owner reports many bugs there. Re-audit actual project/single-file/
+library, native include, check/run, configuration and buffer behavior during
+the IDE work rather than treating package version alignment as feature parity.
+VS/Rider/CLion below are delivery targets, not a claim of currently complete
+clients. [Decisions E-01 through E-05](WIO_V1_DESIGN_DECISIONS.md) reaffirm the
+compiler-owned service and analysis-only default; no editor implementation is
+changed by this planning update.
+
 The product targets are:
 
 - `wio-vscode` for Visual Studio Code;
