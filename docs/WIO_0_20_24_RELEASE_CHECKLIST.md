@@ -1,6 +1,7 @@
 # 0.20.24 combined release qualification
 
-Status: development candidate, not a published or security-cleared package.
+Source/package qualification snapshot, 2026-12-05. Publication state is tracked
+by the release itself; security scan results are not a security certification.
 
 ## Product changes
 
@@ -41,13 +42,36 @@ and the recorded platform/toolchain scope; it is not fresh 0.20.24 packaging
 acceptance. The consolidated lifecycle workflow covers Windows, Linux and Intel
 macOS and retains failures/evidence separately.
 
-## Publication gates still required
+## Fresh combined qualification
 
-- Fresh 0.20.24 compiler/runner build and scoped lifecycle CI.
-- Final installed ZIP/installer checks outside the source checkout, including
-  the new SDK header, updated loaders and carried callable/task fixes.
-- Security qualification of the new binaries. The withheld 0.20.23 executable
-  must not be restored or redistributed. Its vendor review is not a confirmed
-  false positive (KI-035).
-- Main/PR/tag, package checksums, VSIX and web alignment, followed by branch
-  retention audit. The public core sequence is 0.20.22 -> 0.20.24.
+Implementation `b81d1f82` passes 16/17 tests on each of Windows, Linux and Intel
+macOS in [run 47432753869](https://github.com/tynes0/wio/actions/runs/47432753869).
+The sole failure was a missing CI prerequisite, the native std adapter needed
+by the installed-runtime component. `c9222f9e` changes only workflow setup and
+builds that target. The one affected test then passes on all three platforms
+in [run 47434645461](https://github.com/tynes0/wio/actions/runs/47434645461).
+Together this is **17 qualified gates per platform**, not two green complete
+runs or a full suite. Already-passing lifecycle gates were not rerun needlessly.
+
+`26401ae5` changes only Windows workflow setup/recovery. Its extra Windows-only
+recovery run was cancelled when the original Windows follow-up succeeded;
+cancelled work is not a pass. No compiler/runtime source changed after b81d1f82.
+
+The freshly built Windows compiler reports 0.20.24. Local scoped CTest passes
+17/17 (472.53 seconds), including the SDK version unit. The separate installed
+portable-package acceptance passes project new/check/native+VM, bound methods,
+Task members and real full shared SDK globals/rollback, outside the checkout
+with WIO_ROOT/WIO_HOME unset. Dependency manifests resolve compiler/runtime/SDK
+inputs within the package. This does not close the separate KI-017 MinGW Unicode
+installed-wrapper reproducer described above.
+
+ZIP: 194,482,120 bytes; visual installer: 108,317,945 bytes. Eleven critical ZIP
+entries match the tested loose package by SHA-256, including the new headers.
+The visual installer compiles successfully; an interactive installation that
+changes the user's environment was not performed. VSIX is 32,916 bytes.
+
+The new compiler and staged bin custom Defender scans report no new detections
+with real-time protection enabled and signatures 1.463.599.0. Final archive
+scan/publication and main/tag/companion deployment are separate remaining steps.
+The withheld 0.20.23 executable is not restored or redistributed, and its vendor
+review remains unfinished (KI-035). Public core sequence: 0.20.22 -> 0.20.24.

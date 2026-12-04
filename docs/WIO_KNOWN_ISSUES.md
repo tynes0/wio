@@ -51,8 +51,10 @@ default destination for these existing defects. No defect is fixed by this note.
 Defender detected `Trojan:Win32/Bearfoos.A!ml` in the 0.20.23 candidate compiler
 with definitions `1.463.599.0`. The affected executable's SHA-256 is
 `06f75d645004fe74655907474a477342ce89e263e420b087f16137c9498c3f73`.
-It was withheld from publication and submitted to Microsoft for review;
-the last recorded vendor status is pending. A false positive is not confirmed.
+It was withheld from publication and submitted to Microsoft for review.
+On 2026-12-05 the vendor status is In progress and final determination Pending;
+the current scan column reports No malware detected with definitions 1.463.604.0.
+This is not a final false-positive determination.
 No antivirus exclusion, quarantine restoration or protection disablement is
 part of the release procedure.
 
@@ -164,7 +166,7 @@ raw VM tests retain bounds/readonly/shape failures and exercise scalar, array an
 nested-pack payloads. This is not full native/SDK tuple marshalling closure or a
 claim that bound instance-method values work; the latter is KI-033.
 
-### KI-033 — bound generic-owner method value is not lowered (fixed in 0.20.23)
+### KI-033 — bound generic-owner method value is not lowered (0.20.24 delivery)
 
 Discovered on 2026-12-03 while qualifying KI-032. The retained
 `docs/reference/known-issues/bound-method-value.wio` assigns `single.First` to
@@ -252,7 +254,7 @@ nested Block, component/array snapshot and exactly-once cleanup cases have
 native/VM gates. This is not a Result-first API migration or a claim that every
 task member intrinsic is implemented; see KI-034.
 
-### KI-034 — VM task member status/control surface remains incomplete (fixed in 0.20.23)
+### KI-034 — VM task member status/control surface remains incomplete (0.20.24 delivery)
 
 `reference/known-issues/task-member-status.wio` uses `Ready().IsReady()` after
 an immediately completing async function. Bytecode compilation succeeds, but
@@ -717,7 +719,7 @@ tests, not a special case for this mode constant. N04 uses the explicit local
 flagset in **both** matched before/after workloads; that workaround does not
 close this issue or imply full native/VM parity.
 
-### KI-011 — Thread-dependent global startup in full C++ DLL producers (0.20.24 candidate)
+### KI-011 — Thread-dependent global startup in full C++ DLL producers (fixed in 0.20.24 scope)
 
 Release disposition (2026-11-26): the project owner accepted this documented
 limitation for the interim 0.19 release, with the explicit post-load lifecycle
@@ -750,8 +752,13 @@ both full and pruned producers, without the previous full-producer skip.
 metadata-only OS load, classic/canonical handle sharing, threaded initialization
 and destruction, and rollback on initializer failure. Unit coverage checks
 concurrent acquisition, recursive acquisition rejection and exactly-once release.
-Fresh cross-platform CI and final package acceptance are still required; this
-candidate is not a published/security-cleared release.
+The implementation is `b81d1f82`. Cross-platform source qualification is recorded
+in [the release checklist](WIO_0_20_24_RELEASE_CHECKLIST.md): 16 lifecycle/native
+gates passed on Windows/Linux/Intel macOS in run 47432753869; the one installed
+SDK artifact gate passed on all three in run 47434645461 after fixing a missing
+CI build prerequisite. Installed Windows ZIP startup/teardown/rollback also
+passed outside the checkout. This is scoped evidence, not full SDK parity or
+a claim that foreign C++ dependency initializers have been transformed.
 
 ### KI-012 — Bare Windows process names fail PATH lookup (fixed in 0.19 candidate)
 
@@ -766,7 +773,7 @@ narrow filesystem validation of a UTF-8 working directory. This does not claim
 new implicit `.cmd`/`.bat` shell execution or qualification of arbitrary Unicode
 PATH search entries. Full staged-package qualification is tracked separately.
 
-### KI-013 — Native container projections redefine aliased C++ types (candidate fix)
+### KI-013 — Native container projections redefine aliased C++ types (qualified for 0.20.24)
 
 The 0.19 candidate's broad Ubuntu freeze run found duplicate
 `NativeContainerProjectionAccess<std::vector<unsigned long>>` definitions in
@@ -779,9 +786,10 @@ dynamic arrays, fixed arrays and dictionaries, including native element-alias
 identity and mutation/copy-back in native O0/O2 and full/pruned VM producers.
 The follow-up also protects unqualified native C++ names from generated template
 parameter shadowing, with an actual `Container` POD in a dictionary/array path.
-Fresh cross-platform qualification is required before calling this published.
+The 0.20.24 gate freshly passes this fixture on Windows, Linux and Intel macOS
+(run 47432753869). No full native/VM corpus or performance claim is implied.
 
-### KI-014 — Enum reflection cycles overflow native POD projection discovery (candidate fix)
+### KI-014 — Enum reflection cycles overflow native POD projection discovery (qualified for 0.20.24)
 
 The broader native differential preflight on implementation `433898e` found
 stack overflow during C++ generation for the existing native POD layout and
@@ -791,9 +799,11 @@ which refer to the same enum. The candidate fix visits type IDs once and walks
 only physical POD component fields/fixed-array elements, not enum metadata.
 The existing runtime differential fixtures cover enum/flagset generic fields,
 enum arrays, native padding, borrows, copies and async POD results; their fresh
-results are part of the pending final native qualification.
+results pass freshly on Windows, Linux and Intel macOS in the 0.20.24 scoped
+native qualification (run 47432753869), including POD layout/array differential
+execution and the template contract unit.
 
-### KI-015 — Nullable opaque producer uses the wrong payload identity (candidate fix)
+### KI-015 — Nullable opaque producer uses the wrong payload identity (qualified for 0.20.24)
 
 The native differential preflight also found WVM1224 on `ReplaceContext(ref
 opaque?, opaque)`. The producer used the nullable declaration's identity for
@@ -808,8 +818,9 @@ results, aliased view/ref, copy-back and native function values in native O0/O2
 and full/pruned VM producer modes. Opaque callback payloads are a separate
 pre-existing VM limitation: a dedicated branch runs in native C++ and is
 required to reject with WVM1225 in the VM, not counted as positive parity.
-Final acceptance
-still requires fresh execution evidence; a code edit alone is not qualification.
+Fresh native O0/O2 and full/pruned VM fixture execution passes on Windows,
+Linux and Intel macOS in run 47432753869. This explicitly does not turn the
+opaque callback rejection branch into positive parity.
 
 ### KI-016 — Deep Windows package staging cleanup stall (open)
 
