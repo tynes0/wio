@@ -984,6 +984,17 @@ Scope-selected native/VM and malformed-bytecode/resource-limit gates qualify
 this correction. It does not implement the future Result-valued skip policy,
 change bytecode encoding, or close KI-034's remaining task-member intrinsics.
 
+The consolidated 0.20.23 patch closes KI-033's bound generic-owner method
+values and KI-034's current Task member surface together. Bound object/interface
+callables retain the receiver and canonical dispatch identity. Task members
+preserve terminal observations, snapshots, main-pumped waits and shared-timer
+deadline/cancellation cleanup; native Faulted no longer reports cancellation's
+internal unwind exception as an ordinary fault. CI run 47391973566 qualifies
+source f848ac7b with 33/33 focused tests on Windows, Linux and Intel macOS;
+the local Windows gate passed 33/33 in 779.90 seconds. This is selective
+transitive qualification, not a full-suite or optimization claim. Follow-up
+KI/20X work retains the consolidated 0.20.24-0.20.29 mapping above.
+
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
 the consumer graph expands shared frontend/IR/runtime changes to downstream
