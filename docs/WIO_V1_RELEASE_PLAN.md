@@ -432,8 +432,8 @@ packaging almost identical revisions.
 
 | Release | Combined implementation scope |
 | --- | --- |
-| **0.20.23** | Callable/task parity: KI-033 bound generic-owner method values and KI-034 VM Task status/control/deadline members. |
-| **0.20.24** | Native module lifecycle/ABI: actual KI-011 initialization/teardown correction; reproduce and qualify candidate native fixes KI-013, KI-014 and KI-015. |
+| **0.20.23** | Not published as a separate core release. Its KI-033 bound-method and KI-034 Task fixes are carried into 0.20.24; the flagged candidate is not a supported download. |
+| **0.20.24** | Combined callable/task and native module lifecycle/ABI delivery: includes 0.20.23 fixes, actual KI-011 initialization/teardown correction, and fresh qualification of KI-013/KI-014/KI-015 native candidates. |
 | **0.20.25** | Shared frontend: 20X-01 source/diagnostics/lexer/parser/AST targets and 20X-02 reusable name/type resolution and semantic frontend API. |
 | **0.20.26** | IR/pipeline boundaries: 20X-03 Typed/Lowered WIR production, verification and ownership; 20X-04 thin backend/driver orchestration with correct check/emit/build stopping points. |
 | **0.20.27** | Build/artifact safety: remaining native warm-preparation/latency gate, KI-016 long staging paths, KI-017 Unicode wrappers, and 20X-07 cancellation/process-tree/temp/lock/last-good-output lifecycle. |
@@ -445,6 +445,13 @@ slice, not another future release. Keep the accepted macOS safe cache bypass;
 it is not cache parity. The final closure row is an acceptance milestone: if it
 only adds evidence and no releasable product change, attach that evidence to
 the latest qualified patch rather than publishing an artificial empty release.
+
+Owner decision (2026-12-05): the public core version sequence skips directly
+from 0.20.22 to 0.20.24. The 0.20.23 Windows candidate remains withheld following
+a Defender detection and has been submitted for vendor review. This is not a
+confirmed false positive. Changing the version does not waive security checks:
+0.20.24 needs its own qualified binaries and packaging acceptance. Do not
+restore, redistribute or reuse the flagged executable as the new release.
 
 Build the necessary compiler/runner/unit targets during implementation, run
 focused regressions as each change lands, then qualify the combined transitive

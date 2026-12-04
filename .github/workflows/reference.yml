@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      module_lifecycle_only:
+        description: "Run native module post-load globals, SDK lifecycle and native identity gates"
+        type: boolean
+        default: false
       callable_task_only:
         description: "Run combined bound-method and Task member parity/cleanup gates"
         type: boolean
@@ -77,6 +81,9 @@ permissions:
   contents: read
 
 jobs:
+  module-lifecycle:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.module_lifecycle_only }}
+    uses: ./.github/workflows/module-lifecycle.yml
   callable-task:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.callable_task_only }}
     uses: ./.github/workflows/callable-task.yml

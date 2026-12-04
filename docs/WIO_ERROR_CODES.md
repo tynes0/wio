@@ -2212,155 +2212,155 @@ Definitions: [compiler/src/wio_compiler/wir/native_abi_plan.cpp:140](../compiler
 - invalid Lowered WIR: {dynamic context}: {dynamic context}
 - {dynamic context}invalid Lowered WIR: {dynamic context}: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:244](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L244), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4160](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4160).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:244](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L244), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4198](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4198).
 
 ### WCPP1100
 
 - unresolved type reached the C++ backend: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:474](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L474).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:475](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L475).
 
 ### WCPP1101
 
 - const-value type has no canonical value
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:481](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L481).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:482](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L482).
 
 ### WCPP1102
 
 - type {dynamic context} requires one argument
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:489](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L489).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:490](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L490).
 
 ### WCPP1103
 
 - dictionary type requires key and value arguments
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:493](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L493).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:494](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L494).
 
 ### WCPP1104
 
 - function type requires a return type
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:497](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L497).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:498](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L498).
 
 ### WCPP1105
 
 - native POD type requires a C++ type binding
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:544](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L544).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:545](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L545).
 
 ### WCPP1106
 
 - object/interface requires canonical hierarchy lowering
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:503](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L503).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:504](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L504).
 
 ### WCPP1107
 
 - enum/flagset requires canonical underlying-type and case layout metadata
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:549](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L549).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:550](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L550).
 
 ### WCPP1108
 
 - global value requires a concrete specialized type
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:559](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L559).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:560](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L560).
 
 ### WCPP1201
 
 - opcode is not implemented by the WIR C++ backend: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:691](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L691).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:692](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L692).
 
 ### WCPP1202
 
 - native invocation requires an adapter thunk not implemented by this backend
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:804](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L804).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:805](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L805).
 
 ### WCPP1203
 
 - constructor identity does not match its canonical argument signature
 - constructor '{dynamic context}' requires a callable constructor adapter; only canonical field-wise construction is enabled (operands={dynamic context}, fields={dynamic context})
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:828](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L828), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:850](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L850).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:829](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L829), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:851](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L851).
 
 ### WCPP1205
 
 - intrinsic family is not implemented by this C++ backend slice: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:761](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L761).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:762](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L762).
 
 ### WCPP1206
 
 - enum/flagset intrinsic is not recognized: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:769](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L769).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:770](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L770).
 
 ### WCPP1207
 
 - enum/flagset constant does not exist in canonical layout: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:776](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L776).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:777](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L777).
 
 ### WCPP1208
 
 - payload variants currently require canonical Option/Result layout
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:792](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L792).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:793](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L793).
 
 ### WCPP1209
 
 - generic call requires a concrete specialized function body
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:750](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L750).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:751](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L751).
 
 ### WCPP1210
 
 - iterator source or operand count is not supported
 - iterator projection is not supported: {dynamic context}
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:712](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L712), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:740](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L740).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:713](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L713), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:741](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L741).
 
 ### WCPP1211
 
 - cannot construct an object with abstract method contracts
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:816](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L816).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:817](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L817).
 
 ### WCPP1212
 
 - object lifecycle requires a concrete receiver-only body
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:530](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L530), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:539](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L539).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:531](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L531), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:540](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L540).
 
 ### WCPP1213
 
 - wire ABI requires owned results and forbids ref/view parameters on asynchronous calls
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:633](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L633).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:634](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L634).
 
 ### WCPP1214
 
 - application requires canonical exit-state fields
 - worker application stages require a thread-transfer lowering contract
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:570](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L570), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:573](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L573).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:571](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L571), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:574](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L574).
 
 ### WCPP1215
 
 - behavioral attribute requires a concrete processor object and pinned hook function
 - around processors are not valid on asynchronous functions
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:594](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L594), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:601](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L601).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:595](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L595), [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:602](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L602).
 
 ### WCPP1220
 
 - {dynamic context}native-only bridge requires no main and native task sidecars
 
-Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4152](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4152).
+Definitions: [compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp:4190](../compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp#L4190).
 
 ## WBC
 
@@ -4442,7 +4442,7 @@ Values below are current implementation values. Only explicitly ABI-versioned en
 
 ### ErrorCode — sdk/include/wio_sdk.h
 
-Source: [sdk/include/wio_sdk.h](../sdk/include/wio_sdk.h#L87).
+Source: [sdk/include/wio_sdk.h](../sdk/include/wio_sdk.h#L88).
 
 | Name | Value | Meaning / category |
 | --- | ---: | --- |

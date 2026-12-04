@@ -1,0 +1,46 @@
+using cpp::header("probe.h");
+use std::attribute as attribute;
+
+[Native, CppName(module_globals_probe::Record)]
+fn Record(value: i32) -> i32;
+
+[Native, CppName(module_globals_probe::OnThread)]
+fn OnThread([attribute::NativeCallback("retained", "any")] callback: fn() -> i32) -> i32;
+
+object Resource
+{
+    OnConstruct()
+    {
+        Record(2);
+    }
+
+    OnDestruct()
+    {
+        OnThread(Finalize);
+    }
+}
+
+let first: i32 = Record(1);
+let resource: Resource = Resource();
+let fromThread: i32 = OnThread(ReadEarlier);
+
+fn ReadEarlier() -> i32
+{
+    return first + 29;
+}
+
+fn Finalize() -> i32
+{
+    return Record(3);
+}
+
+[Export]
+fn Read() -> i32
+{
+    return fromThread;
+}
+
+fn Entry() -> i32
+{
+    return fromThread == 30 ? 0 : 1;
+}

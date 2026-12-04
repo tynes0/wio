@@ -8,6 +8,7 @@
 #include <wio_native_dictionary.h>
 #include <wio_native_any.h>
 #include <wio_native_object.h>
+#include <wio_module_globals.h>
 
 #include <system_error>
 #include <map>
@@ -106,11 +107,14 @@ namespace wio::vm::detail
         const WioNativeObjectApi* objects = nullptr;
         std::mutex machineMutex;
         std::size_t activeMachines = 0;
+        bool shutdownOnClose = false;
+        wio::native_abi::ModuleGlobalLease globals;
 
         ~State()
         {
-            if (activeMachines != 0 && tasks && tasks->shutdown)
+            if ((activeMachines != 0 || shutdownOnClose) && tasks && tasks->shutdown)
                 tasks->shutdown();
+            globals.reset();
             closeLibrary(handle);
         }
     };
@@ -123,7 +127,7 @@ namespace wio::vm::detail
         // teardown from shutting down a producer still used by another VM.
         static std::mutex cacheMutex;
         static std::map<std::filesystem::path, std::weak_ptr<NativeLibrary>> cache;
-        std::scoped_lock cacheLock{cacheMutex};
+        std::unique_lock cacheLock{cacheMutex};
         std::error_code pathError;
         std::filesystem::path path = std::filesystem::weakly_canonical(std::filesystem::absolute(input), pathError);
         if (pathError)
@@ -246,6 +250,37 @@ namespace wio::vm::detail
             if (!library->state_->objects)
                 return fail("native VM module returned a null object sidecar");
         }
+        // No arbitrary Wio initializer may run under the loader lock or our
+        // process-wide cache mutex. Metadata is already validated at this point.
+        cacheLock.unlock();
+        try
+        {
+            if (const auto getGlobals = loadSymbol<WioGetModuleGlobalsApiFn>(handle, "WioGetModuleGlobalsApi"))
+            {
+                library->state_->shutdownOnClose = true;
+                library->state_->globals.acquire(getGlobals());
+            }
+        }
+        catch (const std::exception& failure)
+        {
+            return fail("native VM module global initialization failed: " + std::string{failure.what()});
+        }
+        cacheLock.lock();
+        // A concurrent opener may have published another lease while we ran
+        // user code. Drop our duplicate OS/global lease after unlocking.
+        for (const auto& [cachedPath, cached] : cache)
+            if (auto existing = cached.lock())
+            {
+                std::error_code identityError;
+                if (cachedPath == path ||
+                    (std::filesystem::equivalent(cachedPath, path, identityError) && !identityError))
+                {
+                    library->state_->shutdownOnClose = false;
+                    error.clear();
+                    cacheLock.unlock();
+                    return existing;
+                }
+            }
         error.clear();
         cache.insert_or_assign(library->path(), library);
         return library;

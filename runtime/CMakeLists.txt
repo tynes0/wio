@@ -19,6 +19,7 @@ if(BUILD_TESTING)
 endif()
 
 set(WIO_RUNTIME_HEADERS
+    "${WIO_RUNTIME_INCLUDE_DIR}/wir_module_globals.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/detail/sha256_state.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/std_benchmark.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/benchmark_memory.h"
@@ -439,6 +440,20 @@ install(FILES "${WIO_BACKEND_RUNTIME_LIB}"
 install(FILES "${WIO_BACKEND_RUNTIME_PROFILE_FILE}" DESTINATION runtime/lib)
 
 if(BUILD_TESTING)
+    add_executable(wio_module_globals_lifetime_test
+        "${CMAKE_SOURCE_DIR}/tests/module_globals_lifetime_test.cpp"
+    )
+    target_include_directories(wio_module_globals_lifetime_test PRIVATE
+        "${WIO_RUNTIME_INCLUDE_DIR}" "${CMAKE_SOURCE_DIR}/sdk/include"
+    )
+    if(NOT WIN32)
+        target_link_libraries(wio_module_globals_lifetime_test PRIVATE pthread)
+    endif()
+    add_test(NAME wio_module_globals_lifetime COMMAND wio_module_globals_lifetime_test)
+    set_tests_properties(wio_module_globals_lifetime PROPERTIES
+        TIMEOUT 30 LABELS "runtime;interop;lifecycle;module"
+    )
+
     add_executable(wio_runtime_unicode_grapheme_test
         "${CMAKE_SOURCE_DIR}/tests/runtime_unicode_grapheme_test.cpp"
     )

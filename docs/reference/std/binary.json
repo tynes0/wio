@@ -1,6 +1,6 @@
 {
   "name": "binary",
-  "baseline": "0.20.23",
+  "baseline": "0.20.24",
   "sourcePath": "std/binary.wio",
   "sourceSha256": "05645a9450e7773f330a3bdaa0bfe92a9aaf69e8ff38aad2fac0996ca83eaec0",
   "overview": {

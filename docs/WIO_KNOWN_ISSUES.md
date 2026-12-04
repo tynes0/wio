@@ -32,7 +32,7 @@ wrapper outputs, reproduced with the published 0.20.6 compiler and the new CLI.
 ## Current delivery disposition (owner-confirmed 2026-11-30)
 
 Open actual KI implementation defects are assigned to **0.20.x**, explicitly
-including KI-021 through KI-034. Reproduce/audit older open entries before
+including KI-021 through KI-035. Reproduce/audit older open entries before
 implementation; historical snapshot labels are not a fresh failure or pass.
 Already-fixed entries remain history. Current-behavior defects must not be
 deferred merely because their fix touches frontend, std or native/module code.
@@ -45,6 +45,21 @@ process/test/installed-toolchain closure items remain mandatory alongside KI
 fixes. See the [0.20.x ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-work-ledger-reaffirmed-2026-11-30).
 0.21.x is accepted language/std/frontend contract completion and polish, not a
 default destination for these existing defects. No defect is fixed by this note.
+
+### KI-035 — Withheld 0.20.23 Windows compiler candidate (security review)
+
+Defender detected `Trojan:Win32/Bearfoos.A!ml` in the 0.20.23 candidate compiler
+with definitions `1.463.599.0`. The affected executable's SHA-256 is
+`06f75d645004fe74655907474a477342ce89e263e420b087f16137c9498c3f73`.
+It was withheld from publication and submitted to Microsoft for review;
+the last recorded vendor status is pending. A false positive is not confirmed.
+No antivirus exclusion, quarantine restoration or protection disablement is
+part of the release procedure.
+
+The owner approved carrying the source fixes into 0.20.24 and skipping a
+separate public core 0.20.23 release. This does not clear the flagged binary or
+waive fresh security and installed-package acceptance for the successor.
+Do not distribute the withheld executable under another version label.
 
 ## Reference-program findings
 
@@ -702,7 +717,7 @@ tests, not a special case for this mode constant. N04 uses the explicit local
 flagset in **both** matched before/after workloads; that workaround does not
 close this issue or imply full native/VM parity.
 
-### KI-011 — Thread-dependent global startup in full C++ DLL producers (open)
+### KI-011 — Thread-dependent global startup in full C++ DLL producers (0.20.24 candidate)
 
 Release disposition (2026-11-26): the project owner accepted this documented
 limitation for the interim 0.19 release, with the explicit post-load lifecycle
@@ -720,15 +735,23 @@ synchronization during loader-locked DLL initialization; see
 [DLL best practices](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-best-practices).
 No debugger stack capture is claimed by this bounded reproduction.
 
-The [callback global fixture](../tests/release_019/callback_globals.wio) is kept
-and qualified as a native executable and through the **pruned** VM producer,
-where Wio initialization happens after native registration and DLL loading.
-Pure/declaration-order globals still run against full and pruned producers in
-the separate fixture. Do not use thread-dependent module globals in a full
-native shared library; initialize such resources from an explicit post-load
-lifecycle/host entry instead. General post-load C++ global initialization and
-matching teardown remain open module/SDK work. Do not infer that KI-010 fixes
-the producer's independent C++ static initialization.
+The 0.20.24 implementation replaces Wio globals in full shared producers with
+constant-initialized, trivially destructible cells and an optional post-load
+`WioGetModuleGlobalsApi` sidecar. Updated classic/canonical SDK and VM loaders
+acquire it after OS loading, outside the native-library cache lock. Lease sharing,
+reverse teardown and failed-initialization rollback are explicit. Raw loaders
+must use the new sidecar; native executables/static archives keep their existing
+startup behavior. Arbitrary foreign C++ static constructors are not covered.
+
+Windows development qualification on 2026-12-05 passes the original
+[callback fixture](../tests/release_019/callback_globals.wio) at O0/O2 through
+both full and pruned producers, without the previous full-producer skip.
+[The real SDK loader fixture](../tests/module_globals/verify.py) also verifies
+metadata-only OS load, classic/canonical handle sharing, threaded initialization
+and destruction, and rollback on initializer failure. Unit coverage checks
+concurrent acquisition, recursive acquisition rejection and exactly-once release.
+Fresh cross-platform CI and final package acceptance are still required; this
+candidate is not a published/security-cleared release.
 
 ### KI-012 — Bare Windows process names fail PATH lookup (fixed in 0.19 candidate)
 

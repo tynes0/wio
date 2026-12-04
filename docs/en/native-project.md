@@ -135,6 +135,7 @@ success alone is not a VM-host qualification result.
 Keep exact producers/runtime dependencies with the packaged module, and load
 by the supplied path rather than CWD assumptions. For ordinary native resource
 wrappers, pair acquire/release and callback registration/unregistration explicitly.
-Do not start threads and wait for them from Windows DLL loader-time globals;
-start work after the module has loaded. See [SDK hosting](sdk-hosting.md) for
+Do not start threads and wait for them from foreign C++ Windows DLL loader-time
+globals. Wio globals in full shared producers use the updated SDK's post-load
+lease instead. See [SDK hosting](sdk-hosting.md) for initialization, teardown,
 session/static/task and reload contracts.

@@ -1,6 +1,6 @@
 {
   "name": "convert",
-  "baseline": "0.20.23",
+  "baseline": "0.20.24",
   "sourcePath": "std/convert.wio",
   "sourceSha256": "124376428ffdfcd571b2c70f736cb30fc69865f53ae446311c9f34d87a7095ea",
   "overview": {

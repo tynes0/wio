@@ -135,6 +135,7 @@ Native başarı tek başına VM host doğrulaması değildir.
 Paketlenen modülle tam eşleşen producer/runtime bağımlılıklarını tutun; CWD
 varsayımı yerine verilen yoldan yükleyin. Sıradan native kaynak wrapper'larında
 acquire/release ve callback kayıt/kaldırma çiftlerini açık kurun. Windows DLL
-loader-time global'larında thread başlatıp beklemeyin; işi modül yüklendikten
-sonra başlatın. Session/static/task ve reload için [SDK host](sdk-hosting.md)
-sözleşmelerine bakın.
+loader-time global'larında yabancı C++ koduyla thread başlatıp beklemeyin.
+Full shared producer'daki Wio global'leri güncel SDK'nın post-load lease'ini
+kullanır. Başlatma/kapatma, session/static/task ve reload için
+[SDK host](sdk-hosting.md) sözleşmelerine bakın.

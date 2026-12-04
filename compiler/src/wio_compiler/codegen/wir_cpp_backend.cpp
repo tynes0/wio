@@ -315,11 +315,12 @@ namespace wio::codegen
                     common::profiling::Scope scope("Backend.Cpp.EmitFunctions");
                     emitFunctions();
                 }
+                emitGlobalLifecycle();
                 {
                     common::profiling::Scope scope("Backend.Cpp.EmitModule");
                     output_ << WirModuleEmitter::emit(
                         module_, [this](TypeId id) { return cppType(id); }, options_.emitNativeTaskSidecars,
-                        dynamicPayloadTypes_);
+                        dynamicPayloadTypes_, options_.deferModuleGlobals && !module_.globals.empty());
                     output_ << WirNativeObjectEmitter::emit(
                         module_, nativeProxyTypes_, [this](TypeId id) { return cppType(id); },
                         [this](const MethodLayout& method, const lowered::Function& implementation)
@@ -1236,6 +1237,8 @@ namespace wio::codegen
 
             void emitPreamble()
             {
+                if (options_.deferModuleGlobals && !module_.globals.empty())
+                    output_ << "#include <wir_module_globals.h>\n#include <wio_module_globals.h>\n";
                 output_ << "#include <wir_application.h>\n#include <wio_native_reflection.h>\n#include "
                            "<type_reflection.h>\n";
                 output_
@@ -2068,6 +2071,12 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
             {
                 for (const lowered::Global& global : module_.globals)
                 {
+                    if (options_.deferModuleGlobals)
+                    {
+                        output_ << "static constinit wio::wir_backend::ModuleGlobalCell<" << cppType(global.type)
+                                << "> " << globalName(global.id) << ";\n";
+                        continue;
+                    }
                     output_ << (global.isConst ? "const " : "") << cppType(global.type) << ' ' << globalName(global.id);
                     if (global.initializer)
                         output_ << " = " << functionName(global.initializer) << "()";
@@ -2077,6 +2086,34 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                 }
                 if (!module_.globals.empty())
                     output_ << '\n';
+            }
+
+            void emitGlobalLifecycle()
+            {
+                if (!options_.deferModuleGlobals || module_.globals.empty())
+                    return;
+                output_ << "static wio::wir_backend::ModuleGlobalLifetime& _wio_global_lifetime() {\n"
+                           "    static wio::wir_backend::ModuleGlobalLifetime value; return value;\n}\n"
+                           "static void _wio_destroy_globals() {\n    std::exception_ptr failure;\n";
+                for (auto global = module_.globals.rbegin(); global != module_.globals.rend(); ++global)
+                    output_ << "    try { " << globalName(global->id)
+                            << ".destroy(); } catch (...) { if (!failure) failure = std::current_exception(); }\n";
+                output_ << "    if (failure) std::rethrow_exception(failure);\n}\n"
+                           "static void _wio_acquire_globals() {\n"
+                           "    _wio_global_lifetime().acquire([] {\n";
+                for (const auto& global : module_.globals)
+                {
+                    output_ << "        " << globalName(global.id) << ".construct([]() -> " << cppType(global.type)
+                            << " { return ";
+                    if (global.initializer)
+                        output_ << functionName(global.initializer) << "()";
+                    else
+                        output_ << cppType(global.type) << "{}";
+                    output_ << "; });\n";
+                }
+                output_ << "    }, _wio_destroy_globals);\n}\n"
+                           "static void _wio_release_globals() {\n"
+                           "    _wio_global_lifetime().release(_wio_destroy_globals);\n}\n";
             }
 
             void emitFunctionDeclarations()
@@ -3293,7 +3330,8 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                     const auto& placeType = module_.types.get(instruction.resultType);
                     assignResult(instruction, "wio::wir_backend::Place<" + placeValueType(instruction.resultType) +
                                                   (placeType.isMutable ? ">::borrow(" : ">::borrowView(") +
-                                                  globalName(instruction.global) + ")");
+                                                  globalName(instruction.global) +
+                                                  (options_.deferModuleGlobals ? ".get()" : "") + ")");
                     break;
                 }
                 case lowered::Opcode::LocalPlace:

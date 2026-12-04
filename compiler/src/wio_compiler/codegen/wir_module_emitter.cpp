@@ -326,7 +326,8 @@ namespace wio::codegen
 
     std::string WirModuleEmitter::emit(const wir::lowered::Module& module, const TypeSpelling& type,
                                        const bool nativeTaskSidecars,
-                                       const std::span<const wir::TypeId> dynamicPayloadTypes)
+                                       const std::span<const wir::TypeId> dynamicPayloadTypes,
+                                       const bool deferredGlobals)
     {
         std::ostringstream out;
         std::map<FunctionId, const lowered::Function*> functions;
@@ -367,6 +368,23 @@ namespace wio::codegen
         { return module.types.get(id).nominalKind == NominalKind::Object ? nominalCppType(id) : type(id); };
         out << "#if defined(_WIN32)\n#define WIO_WIR_EXPORT __declspec(dllexport)\n#else\n#define WIO_WIR_EXPORT "
                "__attribute__((visibility(\"default\")))\n#endif\n";
+        if (deferredGlobals)
+        {
+            for (const auto operation : {"acquire", "release"})
+                out << "static WioNativeAbiStatus _wio_globals_" << operation
+                    << "(WioNativeAbiFailure* failure) noexcept {\n"
+                       "    if (failure) *failure = {};\n    try { _wio_"
+                    << operation
+                    << "_globals(); return WIO_NATIVE_ABI_OK; }\n"
+                       "    catch (const std::exception& error) { return wio::wir_backend::abi::failure("
+                       "failure, WIO_NATIVE_ABI_EXCEPTION, error.what()); }\n"
+                       "    catch (...) { return wio::wir_backend::abi::failure(failure, WIO_NATIVE_ABI_EXCEPTION, "
+                       "\"unknown module global lifecycle failure\"); }\n}\n";
+            out << "static const WioModuleGlobalsApi _wio_globals_api{WIO_MODULE_GLOBALS_API_VERSION, "
+                   "sizeof(WioModuleGlobalsApi), _wio_globals_acquire, _wio_globals_release};\n"
+                   "extern \"C\" WIO_WIR_EXPORT const WioModuleGlobalsApi* WioGetModuleGlobalsApi() noexcept "
+                   "{ return &_wio_globals_api; }\n";
+        }
         out << WirNativePodEmitter::emitProjectionAccess(module, type);
         out << WirNativeContainerEmitter::emit(module, type, dynamicPayloadTypes);
         const auto thunk = [&](const lowered::Function& f, const std::string& name)

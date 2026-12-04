@@ -35,6 +35,7 @@ namespace wio::codegen
         bool verifyInput = true;
         bool emitNativeTaskSidecars = false;
         bool nativeBridgeOnly = false;
+        bool deferModuleGlobals = false;
     };
 
     class WirCppGenerationResult final

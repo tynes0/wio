@@ -15,6 +15,7 @@ namespace wio::codegen
         static std::string emitCallableCodecs(const wir::lowered::Module&, const TypeSpelling&,
                                               std::span<const wir::TypeId> dynamicPayloadTypes = {});
         static std::string emit(const wir::lowered::Module& module, const TypeSpelling& type,
-                                bool nativeTaskSidecars = false, std::span<const wir::TypeId> dynamicPayloadTypes = {});
+                                bool nativeTaskSidecars = false, std::span<const wir::TypeId> dynamicPayloadTypes = {},
+                                bool deferredGlobals = false);
     };
 } // namespace wio::codegen

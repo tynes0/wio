@@ -3543,6 +3543,7 @@ namespace wio
 
                 codegen::WirCppBackendOptions backendOptions;
                 backendOptions.emitMain = gAppData.buildTarget == BuildTarget::Executable;
+                backendOptions.deferModuleGlobals = gAppData.buildTarget == BuildTarget::SharedLibrary;
                 backendOptions.emitNativeTaskSidecars = emitsBytecodeSidecar;
                 const auto bridgeOnlyFlags = gAppData.argParser.GetValuesOf<bool>("NATIVE-BRIDGE-ONLY");
                 backendOptions.nativeBridgeOnly = !bridgeOnlyFlags.empty() && bridgeOnlyFlags.front();
@@ -3554,9 +3555,9 @@ namespace wio
                         adapterCache =
                             std::make_unique<codegen::NativeAdapterCache>(filesystem::fromUtf8(cacheDirectory.front()));
                         std::string configuration = WIO_VERSION;
-                        for (const bool option :
-                             {backendOptions.emitMain, backendOptions.emitLineDirectives, backendOptions.emitComments,
-                              backendOptions.emitNativeTaskSidecars, backendOptions.nativeBridgeOnly})
+                        for (const bool option : {backendOptions.emitMain, backendOptions.emitLineDirectives,
+                                                  backendOptions.emitComments, backendOptions.emitNativeTaskSidecars,
+                                                  backendOptions.nativeBridgeOnly, backendOptions.deferModuleGlobals})
                             configuration += option ? ":1" : ":0";
                         cppSourceKey = codegen::NativeAdapterCache::sourceKey(nativeCppSourceSha256,
                                                                               getExecutablePath(), configuration);

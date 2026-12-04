@@ -20,6 +20,40 @@ are independent. The example's ModuleApiVersion 1 describes its application
 contract; it does not claim the SDK ABI is version 1. Validate capability and
 descriptor shape instead of assuming a product version implies every sidecar.
 
+## Native shared-library global initialization
+
+Full native C++ shared producers with Wio globals export an optional
+`WioGetModuleGlobalsApi` sidecar. OS loading and descriptor lookup do not run
+these Wio initializers. The updated `Module::open`, `NativeModule::open` and VM
+native-library loader acquire the sidecar **after** LoadLibrary/dlopen returns.
+This is separate from an application's OnLoad/start hook.
+
+One loaded native image shares its Wio globals between host handles; it is not
+an isolated VM session. The first successful acquisition initializes globals in
+declaration order. Callback threads can read completed earlier globals. Reading
+an uninitialized global fails explicitly; it does not recursively initialize it.
+Concurrent acquisitions wait for initialization to finish. Same-thread recursive
+acquisition rejects. Do not create cross-thread cyclic module-open dependencies.
+
+The last owning lease destroys completed globals in reverse order before OS
+unloading. Failed initialization rolls back completed cells, preserves the
+original initialization error and does not expose a partially ready module.
+A finalized image cannot be reacquired while another raw OS handle still pins
+that image. Retained SDK results/code pins can postpone the final release.
+Do not race shutdown with active calls or borrowed values.
+
+Raw/custom loaders must resolve the optional sidecar, validate version/size and
+function pointers, pair successful acquire/release calls, and release before
+FreeLibrary/dlclose. `wio_module_globals.h` provides `ModuleGlobalLease` for this
+pairing. Metadata-only tools must not acquire it. Older modules without the
+sidecar retain their existing behavior; older hosts need the updated loader to
+initialize new deferred-global producers correctly.
+
+This contract applies to full native **shared** producers. Native executables
+and static C++ archives retain their existing startup behavior. It cannot make
+arbitrary C/C++ dependency constructors safe under a foreign DLL's loader lock.
+VM session globals and pruned bridge registration remain separate mechanisms.
+
 ## Run a complete shared and static session host
 
 [The SDK session project](../reference/projects/sdk-session/CMakeLists.txt)
