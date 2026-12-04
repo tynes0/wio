@@ -3,6 +3,10 @@
 Status: **accepted pre-v1 release blockers; scoped implementation in progress**.
 Decision recorded on **2026-10-07**. This document changes the intended v1
 contract, not the behavior of the current compiler or released std.
+Owner decisions recorded on **2026-12-04** refine the pending directions below:
+see [the stable CT/DL/ST/M/AT/AS/E decision record](WIO_V1_DESIGN_DECISIONS.md).
+That record distinguishes approved policy from open grammar/API details; none
+of those decisions is implemented by this documentation update.
 The std source-style and explicit-visibility requirements below were added on
 **2026-10-13**; they are accepted cleanup requirements, not a completed migration.
 
@@ -38,6 +42,10 @@ optimization stage.
 - This does **not** wrap every infallible operation in Result. Methods such as
   `Count()` and `Empty()` retain their direct return types when their semantic
   operation cannot fail.
+- The owner-approved v1 builtin direct-indexing boundary is checked access with
+  panic on failure; recoverable retrieval uses Result. Result-valued operator
+  overloads remain a post-v1 candidate. Do not silently change an established
+  operator's result type after v1; see ST-05 in the decision record.
 - `std::Option<T>` remains an explicitly chosen user-facing optional-value
   utility, analogous in purpose to C++ `std::optional`. It is not removed from
   the language/library, and user-authored Option fields, generic composition,
@@ -64,7 +72,8 @@ items.Get?(index) // T: propagate the error from a Result-returning caller
   cross-module generic signatures, not only intrinsic `Get`.
 - Inventory fallible operations currently returning raw values or panicking,
   including parse and strict retrieval, and give them the same checked Result
-  contract. Resolve redundant `At`/`Get`/`First`/`Last` spellings in the std API
+  contract, apart from the explicitly approved builtin-index operator boundary.
+  Resolve redundant `At`/`Get`/`First`/`Last` spellings in the std API
   audit rather than preserving conflicting failure models by accident.
 - Standardize missing-index, missing-key, missing-value and invalid-value
   error categories and their source/context details. Reuse existing error
@@ -223,12 +232,11 @@ Accepted on **2026-11-30** for the `0.21.x` language/std contract pass:
   Renaming the latter to `Std::Span::Span` does not solve the repetition.
   The current vector file already declares `std::Vector2`; distinguish a source
   module/import path from a realm-qualified symbol when auditing the surface.
-- Audit all public exported paths, not only these examples. Select a coherent
-  std exposure model: removing unnecessary wrapper realms, flattening selected
-  types, meaningful domain grouping, or another explicit module/export facade.
-  **Removing realm support from the language is not an accepted decision yet.**
-  Neither blanket flattening nor a particular replacement facade is frozen by
-  this note. Preserve useful grouping, distinct symbols and unambiguous lookup.
+- Audit all public exported paths, not only these examples. The 2026-12-04
+  direction exposes public types directly under their canonical names, with
+  meaningful grouping for function families. Realm versus static-object group
+  representation remains open; removing realm support or requiring dummy group
+  instances is not approved. Preserve distinct symbols and unambiguous lookup.
 - Settle module/import spelling and physical file layout explicitly alongside
   the exported API. PascalCase realm names do not by themselves require renaming
   every file/directory. Audit implicit std lookup, builtin signatures, generic
@@ -337,6 +345,13 @@ hotspots are addressed and reviewed budgets pass. The final pre-beta heavy
 optimization stage requalifies the combined compiler/runtime/std product.
 
 ## 4. Language contract review before optimization
+
+The owner settled the core directions on 2026-12-04; the review text below
+retains the detailed acceptance questions, not competing open defaults. The
+[decision record](WIO_V1_DESIGN_DECISIONS.md) now governs fit/cast, checked
+integer arithmetic, explicit deref, static access, empty arrays, membership,
+Duration/seconds sugar, loop spelling, flags and bounded compile-time work.
+Exact conversion, syntax and lifecycle matrices still need specification.
 
 Review notes accepted on **2026-11-28**, routed to the existing `0.21.x`
 language/std closure work. These are pending design and migration tasks, not

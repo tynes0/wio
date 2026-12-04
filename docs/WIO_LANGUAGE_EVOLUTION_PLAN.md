@@ -5,6 +5,12 @@ It is a design plan, not a normative specification. Syntax and semantics marked
 as proposed remain open until they are accepted and moved into a versioned
 language specification.
 
+Decision precedence update, **2026-12-04**: use
+[the owner decision record](WIO_V1_DESIGN_DECISIONS.md) and the current
+surface/release plans for the target contract. Earlier postfix/lowercase
+attribute and application-member DSL examples below are historical proposals,
+not alternatives to the accepted bracket/Std/function-attribute direction.
+
 The plan has two purposes:
 
 - preserve the product and language decisions discussed while building Wio;
@@ -818,25 +824,21 @@ Language maturity also requires:
 
 ---
 
-## 7. Decisions Still To Freeze
+## 7. Current decision authority
 
-The following choices should be frozen before their implementation slice:
+The old open-choice list was superseded by later owner decisions and must not
+be used to revive postfix attribute applications or the old lifecycle DSL.
+Use [the stable decision ledger](WIO_V1_DESIGN_DECISIONS.md), including its
+explicitly open grammar/API details, together with the current surface plan.
 
-1. Attribute application direction is accepted: postfix `with`, scoped
-   `using`, lowercase realm paths, and no annotation sigil/bracket wrapper.
-   Exact custom declaration, retention, validation, and derive APIs remain to
-   be frozen before coding begins.
-2. Lifecycle spelling: prefer `on start {}` plus `on start: Function;`.
-3. Exit access: prefer `self.Exit()` in application bodies and explicit
-   `ApplicationControl` injection in systems.
-4. System representation: stack component plus compile-time descriptor.
-5. Schedule behavior: sequential by default, explicit validated parallelism.
-6. Handler selection: explicit `run instance.handler`.
-7. Resource model: injection and conflict analysis through `view`/`ref`.
-8. Default loop: generated when no explicit schedule is supplied.
-9. Events: typed std event queues first, dedicated syntax only after evidence.
-10. Lifecycle errors: no return value or the standard unit-success Result
-    alias, using the existing structured `ResultError` model.
+The retained baseline is bracket-only attachment with scoped `using`,
+PascalCase `Std`, ordinary application functions/lifecycle attributes,
+component-like system state, sequential-by-default scheduling and explicit
+resource/thread contracts. The 2026-12-04 additions cover compile-time
+configuration/evaluation, explicit deref, conversions, loop/Duration/Unicode,
+indexing, attribute skip restrictions and async ownership directions.
 
-Once accepted, each decision should move into the appropriate versioned
-specification before its implementation is called stable.
+No implementation is made by this update. Accepted decisions still need an
+exact versioned specification, migration and acceptance evidence; candidates
+such as `const when`, `..` member access and general precompile execution
+must not be presented as frozen or currently supported syntax.

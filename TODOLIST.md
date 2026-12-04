@@ -73,6 +73,14 @@ persistent language service, IDE clients and full diagnostics system.
 
 ## P1 - Language Semantics and Type System
 
+Owner decision checkpoint (2026-12-04):
+[`docs/WIO_V1_DESIGN_DECISIONS.md`](docs/WIO_V1_DESIGN_DECISIONS.md) records
+accepted compile-time/language/std/ownership/attribute/async/IDE directions,
+explicitly open grammar/API details and post-v1 routing. This is planning, not
+completed work or a renumbering of existing backlog IDs. Bounded compile-time
+configuration/evaluation belongs to 0.21.x; broader precompile execution and
+cycle collection retain their separately documented future scope.
+
 1. [~] Turn the draft into a versioned normative language specification.
    Versioned 0.8–0.11 delta specifications now freeze lifetime, generics,
    native components, attributes, matching, and applications. Publish formal
