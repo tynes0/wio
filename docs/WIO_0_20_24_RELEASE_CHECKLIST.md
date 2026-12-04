@@ -70,8 +70,15 @@ entries match the tested loose package by SHA-256, including the new headers.
 The visual installer compiles successfully; an interactive installation that
 changes the user's environment was not performed. VSIX is 32,916 bytes.
 
-The new compiler and staged bin custom Defender scans report no new detections
-with real-time protection enabled and signatures 1.463.599.0. Final archive
-scan/publication and main/tag/companion deployment are separate remaining steps.
-The withheld 0.20.23 executable is not restored or redistributed, and its vendor
-review remains unfinished (KI-035). Public core sequence: 0.20.22 -> 0.20.24.
+The new compiler/staged bin and final installer/ZIP custom Defender scans
+complete with no new detections, real-time protection enabled and signatures
+1.463.599.0. Final archives finish scanning on 2026-12-05 at 01:28 Istanbul;
+the ZIP's scan-completed event is verified, not inferred from file presence.
+ZIP SHA-256: `9041843864A5FC272827F0C930E63E51831660224C15FF0ADA56C90BAF60079D`.
+Installer SHA-256: `14DB884F3CEFEDBF26A78BD2B8D3A0257AC7C78950DB3946558F9F9635112975`.
+This is not a security certification. The withheld 0.20.23 executable is not
+restored or redistributed; its vendor review remains unfinished (KI-035).
+Source PR #56 is merged. Final notes/checksums and companion publication record
+these frozen binaries; the later source differences are reviewed documentation
+and workflow records, not regenerated compiler/runtime code. Public core
+sequence: 0.20.22 -> 0.20.24.
