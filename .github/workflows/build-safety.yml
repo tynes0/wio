@@ -64,7 +64,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $line = Get-Content build/CMakeCache.txt | Where-Object { $_ -match '^CMAKE_CXX_COMPILER:FILEPATH=' }
+          $line = Get-Content build/CMakeCache.txt | Where-Object { $_ -match '^CMAKE_CXX_COMPILER:(FILEPATH|STRING)=' }
           if (-not $line) { throw 'Configured C++ compiler was not recorded' }
           $compiler = ($line -split '=', 2)[1]
           if (-not (Test-Path -LiteralPath $compiler -PathType Leaf)) { throw "Missing configured compiler: $compiler" }
