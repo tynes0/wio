@@ -88,6 +88,12 @@ if(Python3_Interpreter_FOUND)
             --scratch "${CMAKE_BINARY_DIR}/project-analysis-check-tests")
     wio_test_labels(wio_project_analysis_check cli project analysis)
     set_tests_properties(wio_project_analysis_check PROPERTIES TIMEOUT 180)
+    add_test(NAME wio_cli_pipeline_boundaries
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/pipeline_boundaries.py"
+            --wio "$<TARGET_FILE:wio_app>" --source-root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/pipeline-boundary-tests")
+    wio_test_labels(wio_cli_pipeline_boundaries cli pipeline stage-boundary native bytecode)
+    set_tests_properties(wio_cli_pipeline_boundaries PROPERTIES TIMEOUT 300)
 endif()
 
 add_test(NAME wio_playground_launcher_options

@@ -13,7 +13,36 @@ consumers of that lowered contract. The VM is an interpreter, not a JIT.
 | Shared/static library | Compiled module | Bytecode embedding wrapper and compatible VM runtime |
 | Language behavior | Same Wio contract | Same Wio contract |
 
-## Selection
+## Compiler stage boundaries
+
+Source-tree C++ consumers can link `wio::pipeline`, `wio::typed_wir`,
+`wio::lowered_wir`, `wio::cpp_backend` or `wio::bytecode_compiler` independently
+of the CLI facade. `WIO_PIPELINE_ONLY=ON` configures these without the native
+driver, VM execution engine, native runtime or generated-code toolchain.
+The value-only model/verifier, lowering and backend dependency graph excludes
+frontend/semantic targets; only the AST-to-Typed builder needs them.
+
+`CompilerPipeline::run` consumes a successful frontend analysis and stops after
+analysis, verified Typed WIR, canonical Lowered WIR, C++ text or verified bytecode.
+Its trace records actual attempted stages, not guessed work. Failed input does
+not start later stages; frontend diagnostics remain on `AnalysisResult`.
+IR owns type/symbol descriptors, source paths and metadata by value: it can
+outlive the source AST, analyzer/type context and producing thread. The frontend
+owner must remain alive only while building Typed WIR. C++/bytecode generation
+does not retain that owner's storage.
+
+The CLI uses these same APIs. A separate `NativeCompilerDriver` receives explicit
+toolchain/input/cache/publication state for compile/archive/link operations; it
+does not parse Wio or inspect global CLI flags. Native header discovery/validation
+required by a check remains frontend preparation, not native compilation.
+Bytecode emission alone does not generate C++; a VM project's foreign bindings
+or embedding wrapper may still require their own native build/cache steps.
+
+These are source-tree compiler APIs, not the installed embedding SDK or a new
+language service. Project/import discovery and CLI argument handling still use
+their existing owner; the whole CLI is not advertised as reentrant.
+
+## Backend selection
 
 ```sh
 wio project run --backend native

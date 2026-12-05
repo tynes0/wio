@@ -1,6 +1,6 @@
 {
   "name": "traits",
-  "baseline": "0.20.25",
+  "baseline": "0.20.26",
   "sourcePath": "std/traits.wio",
   "sourceSha256": "486adad7bb797a3e259da73b183cf8d52c2ae597e1b116faa2d38151f0a38b5f",
   "overview": {

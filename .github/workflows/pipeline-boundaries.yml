@@ -1,0 +1,94 @@
+name: IR and driver boundary patch validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      windows_only:
+        type: boolean
+        default: false
+        description: "Requalify Windows IR/driver integration only"
+  workflow_call:
+    inputs:
+      windows_only:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ inputs.windows_only && fromJSON('["windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-15-intel"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        timeout-minutes: 2
+        shell: cmd
+        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
+      - name: Configure external frontend-only consumer
+        run: >
+          cmake -S tests/projects/pipeline_consumer -B build-frontend -G Ninja
+          -DWIO_SOURCE_ROOT=${{ github.workspace }} -DCMAKE_BUILD_TYPE=Release
+      - name: Build without driver, IR, VM, runtime or generated-code toolchain
+        run: cmake --build build-frontend --parallel 2 --target pipeline_consumer ir_consumer
+      - name: Qualify owned analysis results and independent contexts
+        run: >
+          ctest --test-dir build-frontend -C Release --output-on-failure
+          --no-tests=error --output-junit pipeline-consumer.xml
+      - name: Configure existing compiler consumers
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build transitive frontend consumers
+        run: >
+          cmake --build build --parallel 2 --target
+          wio_app wio_vm_runner wio_selfhost_cli wio_frontend_api_test wio_pipeline_api_test
+          wio_compiler_helper_modules_test wio_const_evaluation_limiter_test
+          wio_typed_wir_core_test wio_lowered_wir_pipeline_test
+          wio_typed_wir_control_flow_test wio_typed_wir_loop_test
+          wio_typed_wir_cfor_test wio_typed_wir_short_circuit_test
+          wio_typed_wir_literals_test wio_typed_wir_conversion_test
+          wio_typed_wir_conditional_effects_test wio_typed_wir_match_test
+          wio_typed_wir_data_match_test wio_typed_wir_nominal_types_test
+          wio_typed_wir_arrays_test wio_typed_wir_places_test
+          wio_typed_wir_lifecycle_test wio_typed_wir_object_interface_test
+          wio_typed_wir_callable_model_test wio_typed_wir_short_pack_test
+          wio_typed_wir_value_container_surface_test
+          wio_typed_wir_ownership_cleanup_test wio_typed_wir_native_abi_test
+          wio_typed_wir_module_sdk_model_test wio_typed_wir_async_lowering_test
+          wio_typed_wir_application_metadata_test wio_typed_wir_language_surface_test
+          wio_wir_cpp_backend_test wio_bytecode_format_test wio_wir_canonical_optimizer_test
+          wio_native_adapter_cache_test wio_native_dependency_snapshot_test wio_native_snapshot_workspace_test
+          wio_backend_workspace_test
+      - name: Qualify CLI analysis, WIR consumers and native/VM observations
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit pipeline-consumers.xml
+          -R "^(wio_pipeline_api|wio_cli_pipeline_boundaries|wio_bytecode_format|wio_wir_canonical_optimizer|wio_native_(adapter_cache|dependency_snapshot|snapshot_workspace)|wio_backend_workspace|wio_n04_backend_diagnostics|wio_vm_bytecode_first|wio_vm_native_adapter_cache|wio_frontend_api|wio_compiler_helper_modules|wio_const_evaluation_limiter|wio_typed_wir_.*|wio_lowered_wir_pipeline|wio_wir_cpp_(backend|generics|objects|async|native|sdk|application|reflection)|wio_project_analysis_check|wio_test_file_cli_check|wio_vm_parity_(nullable_.*|bound_methods|task_members|component_values|owned_resources|tuple_make|tuple_cleanup))$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-${{ matrix.os }}
+          path: |
+            build-frontend/pipeline-consumer.xml
+            build-frontend/Testing/Temporary/
+            build/pipeline-consumers.xml
+            build/Testing/Temporary/

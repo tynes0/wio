@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <utility>
 
 namespace wio::codegen
 {
@@ -43,6 +44,10 @@ namespace wio::codegen
     public:
         [[nodiscard]] bool succeeded() const;
         [[nodiscard]] const std::string& code() const { return code_; }
+        [[nodiscard]] std::string&& takeCode() noexcept
+        {
+            return std::move(code_);
+        }
         [[nodiscard]] const std::vector<WirCppDiagnostic>& diagnostics() const { return diagnostics_; }
 
     private:

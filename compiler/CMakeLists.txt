@@ -13,6 +13,10 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/Frontend.cmake")
 if(WIO_FRONTEND_ONLY)
     return()
 endif()
+include("${CMAKE_CURRENT_SOURCE_DIR}/Pipeline.cmake")
+if(WIO_PIPELINE_ONLY)
+    return()
+endif()
 
 file(TO_CMAKE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../runtime/include" WIO_RUNTIME_INCLUDE_DIR)
 file(TO_CMAKE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../sdk/include" WIO_SDK_INCLUDE_DIR)
@@ -21,6 +25,7 @@ file(TO_CMAKE_PATH "${CMAKE_SOURCE_DIR}" WIO_DEFAULT_ROOT_DIR)
 file(TO_CMAKE_PATH "${WIO_BACKEND_CXX_COMPILER}" WIO_BACKEND_CXX_COMPILER_CPP)
 file(TO_CMAKE_PATH "${WIO_BACKEND_AR}" WIO_BACKEND_AR_CPP)
 file(TO_CMAKE_PATH "${WIO_BACKEND_RUNTIME_LIBRARY}" WIO_BACKEND_RUNTIME_LIBRARY_CPP)
+include("${CMAKE_CURRENT_SOURCE_DIR}/Driver.cmake")
 
 list(REMOVE_ITEM WIO_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/src/wio_compiler/bytecode/codec.cpp"
@@ -167,7 +172,6 @@ endif()
 
 target_include_directories(wio_compiler PUBLIC include)
 
-add_dependencies(wio_compiler wio_runtime_backend)
 
 target_sources(wio_compiler
 PRIVATE
@@ -177,6 +181,10 @@ PRIVATE
 
 target_link_libraries(wio_compiler
 PUBLIC
+    wio_pipeline
+    wio_native_driver
+    wio_native_requirements
+    wio_legacy_cpp_backend
     wio_frontend
     wio_bytecode_core
     dtlog

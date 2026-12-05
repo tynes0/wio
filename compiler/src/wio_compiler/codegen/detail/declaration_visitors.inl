@@ -224,7 +224,7 @@ void CppGenerator::visit(FunctionDeclaration& node)
     }
 
     if (funcName == "Entry" && !node.isAsync && node.genericParameters.empty() &&
-        Compiler::get().getBuildTarget() == BuildTarget::Executable && (!sym || sym->scopePath.empty()))
+        buildTarget_ == BuildTarget::Executable && (!sym || sym->scopePath.empty()))
     {
         if (!isEmittingPrototypes_)
             emitMain(node);
@@ -1471,7 +1471,7 @@ void CppGenerator::visit(FunctionDeclaration& node)
     }
 
     if (node.isAsync && funcName == "Entry" && !isEmittingPrototypes_ && node.genericParameters.empty() &&
-        Compiler::get().getBuildTarget() == BuildTarget::Executable && (!sym || sym->scopePath.empty()))
+        buildTarget_ == BuildTarget::Executable && (!sym || sym->scopePath.empty()))
     {
         emitMain(node);
     }

@@ -1,6 +1,6 @@
 #include "wio/wir/generic_specializer.h"
 #include "wio/wir/native_abi_types.h"
-#include "wio/sema/generic_support.h"
+#include "wio/common/pack_binding.h"
 #include "wio/common/profiling.h"
 
 #include <algorithm>
@@ -557,7 +557,7 @@ namespace wio::wir
                     if (!type || !visited.insert(current).second)
                         return false;
                     if (type->kind == TypeKind::GenericParameter)
-                        if (const auto element = sema::generic_support::tryParsePackElementBindingName(type->name))
+                        if (const auto element = common::pack_binding::tryParsePackElementBindingName(type->name))
                             for (const auto& [parameter, bound] : bindings)
                             {
                                 const Type& parameterType = module_.types.get(parameter);
@@ -566,8 +566,8 @@ namespace wio::wir
                                     parameterType.name == element->packName && !openType(bound) &&
                                     (pack.kind == TypeKind::TypePack || pack.kind == TypeKind::ValuePack ||
                                      pack.kind == TypeKind::PackStorage) &&
-                                    !sema::generic_support::tryResolveConcretePackElementIndex(*element,
-                                                                                               pack.arguments.size()))
+                                    !common::pack_binding::tryResolveConcretePackElementIndex(*element,
+                                                                                              pack.arguments.size()))
                                     return true;
                             }
                     return visit(type->extentParameter) || std::ranges::any_of(type->arguments, visit);
@@ -721,7 +721,7 @@ namespace wio::wir
                 Type type = module_.types.get(id);
                 if (type.kind == TypeKind::GenericParameter)
                 {
-                    if (const auto element = sema::generic_support::tryParsePackElementBindingName(type.name))
+                    if (const auto element = common::pack_binding::tryParsePackElementBindingName(type.name))
                     {
                         for (const auto& [parameter, bound] : bindings)
                         {
@@ -730,7 +730,7 @@ namespace wio::wir
                             if (parameterType.kind != TypeKind::GenericParameterPack ||
                                 parameterType.name != element->packName)
                                 continue;
-                            if (const auto index = sema::generic_support::tryResolveConcretePackElementIndex(
+                            if (const auto index = common::pack_binding::tryResolveConcretePackElementIndex(
                                     *element, pack.arguments.size()))
                                 return pack.arguments[*index];
                         }
@@ -1080,8 +1080,8 @@ namespace wio::wir
                             if (expansion)
                             {
                                 const auto element =
-                                    sema::generic_support::tryParsePackElementBindingName(instruction.selector);
-                                const auto index = element ? sema::generic_support::tryResolveConcretePackElementIndex(
+                                    common::pack_binding::tryParsePackElementBindingName(instruction.selector);
+                                const auto index = element ? common::pack_binding::tryResolveConcretePackElementIndex(
                                                                  *element, expansion->values.size())
                                                            : std::nullopt;
                                 if (!index)
@@ -1349,8 +1349,8 @@ namespace wio::wir
                         {
                             const Type& pack = module_.types.get(instruction.targetType);
                             const auto element =
-                                sema::generic_support::tryParsePackElementBindingName(instruction.selector);
-                            const auto index = element ? sema::generic_support::tryResolveConcretePackElementIndex(
+                                common::pack_binding::tryParsePackElementBindingName(instruction.selector);
+                            const auto index = element ? common::pack_binding::tryResolveConcretePackElementIndex(
                                                              *element, pack.arguments.size())
                                                        : std::nullopt;
                             if (!index)

@@ -371,11 +371,19 @@ evidence are audited. Preserve these identities when splitting delivery.
    explicit target/API boundaries and data ownership. Specify source, AST,
    symbol/type-context and IR lifetimes so downstream consumers do not retain
    expired storage. Preserve both backend observations.
+   Delivered in 0.20.26: independent WIR model/verifier, Typed bridge and canonical
+   lowering targets; source-tree `CompilerPipeline` API with value-owned IR.
+   Detached frontend/thread and pure IR-only backend link tests enforce ownership.
 4. **20X-04 — Thin compiler orchestration.** Compose the C++ backend, bytecode
    compiler and native compiler driver through a thin orchestration layer.
    Prove check/emit/build stop at their required stage; no unnecessary lowering,
    code emission, object compilation or linking. Classify any native-header
    observation needed for semantic checking separately from executable builds.
+   Delivered in 0.20.26: shared CLI stage composition, explicit request/state
+   `NativeCompilerDriver`, separated native process/diagnostic support and legacy
+   generator target policy. Real CLI traces qualify check/typed/lowered/bytecode/
+   C++/native stopping points. Project/import and CLI state remain with their
+   existing owner; this does not claim a reentrant CLI or persistent service.
 5. **20X-05 — Project/file invocation contract.** Make discovery, manifest
    selection, single-file versus library handling, configuration precedence,
    relative-path bases and application argument forwarding consistent. Cover
@@ -470,6 +478,32 @@ permission to omit affected ownership, ABI or cancellation consumers.
 
 The later **0.24.x / 0.25.x / 0.26.x** heavy optimization families do not move
 forward; they are distinct from patches **0.20.24 / 0.20.25 / 0.20.26** here.
+
+### Manifest and CLI product sugar (owner approved 2026-12-05)
+
+Track **CLI-M01**, **CLI-T01** and **CLI-U01** in TODOLIST as explicit work,
+not an ambiguous generic CLI-polish checkbox. `0.20.26` retains 20X-03/04;
+`0.20.28` remains existing command-contract hardening, not an unannounced
+test-framework/self-updater implementation sprint.
+
+- **0.22.x:** additive makewio project SemVer versus a separate toolchain
+  pin/requirement; conventional test discovery, optional inherited suites,
+  function-level `[Test]` discovery and explicit backend/timeout/filter policy.
+  Migrate to user `wio test run/list` and contributor `wio dev test` without
+  silently changing existing command meanings. Running both backends is not
+  automatically differential equality. Discovery/check never executes hooks.
+- **0.22.x:** project `version show/set/bump`, useful benchmark dispatch
+  (`wio bench ...`) and maintainer-tool dispatch (`wio tool version ...`). Reuse
+  tools/SemVer logic; project metadata is not the maintainer release registry.
+  No implicit Git/tag/publish actions and no second configuration language.
+- **0.23.x:** `wio update latest|X.Y.Z` for the installation, distinct from
+  dependency updates. Freeze platform/channel and trust policy, Windows in-use
+  handling, install permissions, atomic replacement/rollback and pin/settings
+  preservation. Integrity verification must not bypass security protections.
+
+These are accepted planning directions, not implemented commands/manifest fields
+in 0.20.26. Exact schema defaults, test signatures/async behavior, compatibility
+aliases and updater trust/install policy are implementation acceptance decisions.
 
 ### Unicode scalar/text ergonomics (accepted 2026-11-30)
 
@@ -1119,6 +1153,8 @@ v1 core and a post-v1 expansion:
 | Native/SDK 1-8 | remaining stable SDK/ABI/package/product closure in `0.23.x` | larger package catalog and importer convenience surface |
 | CLI 1-4, 7-12 | usability `0.20.x`, tooling `0.22.x`, release workflow `0.23.x` | richer generated-doc portal features |
 | CLI 5-6, 8 | correctness-critical cache/test pieces pre-v1 | REPL and advanced incremental/test UX |
+| CLI-M01, CLI-T01 | manifest/user-test/project-version and tool dispatch in `0.22.x` | advanced test/suite/benchmark UX beyond frozen contracts |
+| CLI-U01 | trustworthy toolchain self-update/install policy in `0.23.x` | broader distribution/channel convenience |
 | Editor 1, 3, 5 | shared frontend/language service and client closure in `0.22.x` | advanced language-service and templates |
 | Editor 2, 4, 6 | not a v1 gate | debugger, package intelligence, advanced refactors |
 | Performance 1, 4, 5-7 | release baselines and supported-platform safety pre-v1 | deeper optimization and broader matrices |

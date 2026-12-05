@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(wio_lang
-    VERSION 0.20.25
+    VERSION 0.20.26
     LANGUAGES C CXX
 )
 
@@ -28,11 +28,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(WIO_BACKEND_CXX_COMPILER "g++" CACHE STRING "C++ compiler used for generated Wio output.")
 set(WIO_BACKEND_AR "ar" CACHE STRING "Archiver used for generated Wio static libraries.")
 option(WIO_FRONTEND_ONLY "Build reusable syntax/semantic frontend without runtime, WIR, backends or app." OFF)
+option(WIO_PIPELINE_ONLY "Build source-to-IR/backend libraries without native driver, VM, runtime or app." OFF)
 
 if (MSVC)
     # A frontend embedded with add_subdirectory must inherit its host's CRT.
     # Forcing /MT only in this subtree breaks a default /MD consumer at link.
-    if(WIO_TOP_LEVEL_BUILD OR NOT WIO_FRONTEND_ONLY)
+    if(WIO_TOP_LEVEL_BUILD OR NOT (WIO_FRONTEND_ONLY OR WIO_PIPELINE_ONLY))
         option(WIO_MSVC_STATIC_RUNTIME "Link the MSVC runtime statically for Wio binaries." ON)
         if (WIO_MSVC_STATIC_RUNTIME)
             set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
@@ -60,6 +61,11 @@ add_subdirectory(libs/coco)
 add_subdirectory(libs/frenum)
 
 if(WIO_FRONTEND_ONLY)
+    add_subdirectory(compiler)
+    return()
+endif()
+if(WIO_PIPELINE_ONLY)
+    add_subdirectory(bytecode)
     add_subdirectory(compiler)
     return()
 endif()
