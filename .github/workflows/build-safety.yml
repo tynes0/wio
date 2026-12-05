@@ -66,7 +66,7 @@ jobs:
         if: inputs.macos_lifecycle_only
         env:
           WIO_ROOT: ${{ github.workspace }}
-        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error --output-junit build-safety.xml -R '^wio_build_lifecycle$'
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error --repeat until-fail:3 --output-junit build-safety.xml -R '^wio_build_lifecycle$'
       - name: Qualify affected build, cancellation, cache and library gates
         if: ${{ !inputs.windows_paths_only && !inputs.macos_lifecycle_only }}
         env:

@@ -159,9 +159,15 @@ class Lifecycle(unittest.TestCase):
             while not heartbeat.exists() and time.monotonic() < deadline:
                 time.sleep(.02)
             self.assertTrue(heartbeat.exists(), 'Successful handoff was killed')
-            before = heartbeat.stat().st_mtime_ns
-            time.sleep(.15)
-            self.assertGreater(heartbeat.stat().st_mtime_ns, before)
+            before = heartbeat.read_bytes()
+            deadline = time.monotonic() + 5
+            current = before
+            while time.monotonic() < deadline:
+                current = heartbeat.read_bytes()
+                if current and current != before:
+                    break
+                time.sleep(.02)
+            self.assertTrue(current and current != before, 'Successful handoff stopped making progress')
         finally:
             if pid_file.exists():
                 try:
