@@ -70,3 +70,26 @@ queries, preprocessing, link resolution and artifact checks remain enabled.
 There is no persistent timestamp-only dependency cache. The accepted macOS cache
 bypass remains a bypass, not cache parity. Timing gains require measurements;
 functional cache hits alone do not close the warm-latency gate.
+
+### Measured Windows warm preparation
+
+On 2026-12-05, the retained 0.20.26 compiler and the 0.20.27 compiler were
+measured with the same current std, SDK, runtime archive and
+`C:/mingw64/bin/g++.exe`. Both resolved input configurations were recorded.
+Each case excludes one priming compile and reports seven warm samples; every
+emitted cohort was executed and checked. These are build timings, not language
+runtime or FPS benchmarks, and not cross-platform performance promises.
+
+| Fixture | 0.20.26 median | 0.20.27 median | Change |
+| --- | ---: | ---: | ---: |
+| Header-backed native bridge, Wio body edits | 3.309 s | 2.875 s | -13.1% |
+| Existing Pacman native bridge / headless check | 3.897 s | 3.501 s | -10.2% |
+
+Sample standard deviations were 0.077/0.064 s for the header fixture and
+0.132/0.079 s for Pacman (old/new). Median compiler-process peak RSS was
+25.81/26.02 MB and 44.60/44.76 MB respectively: essentially flat, not a claimed
+memory reduction; child-tool memory is excluded. Both versions retained zero
+warm C++ generations, object compilations and links, with two preprocessing
+and eighteen toolchain queries. Fresh validation has not been removed to
+produce a faster timing. Raw traces/reports remain in ignored build evidence,
+not in the source repository. Heavy compiler/build optimization remains planned.
