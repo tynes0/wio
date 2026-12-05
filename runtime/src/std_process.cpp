@@ -1,4 +1,5 @@
 #include "std_process.h"
+#include "detail/owned_process.h"
 
 #include <bit>
 #include <algorithm>
@@ -627,112 +628,59 @@ namespace wio::runtime::std_process
         error = ProcessError::none;
         nativeError = 0;
         message.clear();
-
         if (program.empty())
         {
             error = ProcessError::empty_program;
             message = "process program cannot be empty";
             return false;
         }
-
-#if defined(_WIN32)
-        const auto application = windowsProcessApplication(program);
-        auto commandLine = joinWindowsProcessCommand(program, args);
-        const auto directory = widenProcessText(workingDirectory);
-        if (application.empty() || commandLine.empty() || (!workingDirectory.empty() && directory.empty()))
-        {
-            error = ProcessError::launch_failed;
-            message = "process command or working directory contains invalid UTF-8";
-            return false;
-        }
-        if (!workingDirectory.empty())
+        try
         {
             std::error_code pathError;
-            if (!std::filesystem::is_directory(std::filesystem::path(directory), pathError))
+            if (!workingDirectory.empty() &&
+                !std::filesystem::is_directory(std::filesystem::u8path(workingDirectory), pathError))
             {
                 error = ProcessError::invalid_working_directory;
                 nativeError = static_cast<int>(pathError.value());
                 message = "working directory does not exist: " + std::string(workingDirectory);
                 return false;
             }
-        }
-        STARTUPINFOW startup{};
-        startup.cb = sizeof(startup);
-        startup.dwFlags = STARTF_USESTDHANDLES;
-        startup.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
-        startup.hStdOutput = GetStdHandle(STD_OUTPUT_HANDLE);
-        startup.hStdError = GetStdHandle(STD_ERROR_HANDLE);
-        PROCESS_INFORMATION child{};
-        if (!CreateProcessW(application.c_str(), commandLine.data(), nullptr, nullptr, TRUE, 0, nullptr,
-                            directory.empty() ? nullptr : directory.c_str(), &startup, &child))
-        {
-            error = ProcessError::launch_failed;
-            nativeError = static_cast<int>(GetLastError());
-            message = "process launch failed for: " + std::string(program);
-            return false;
-        }
-        const auto waited = WaitForSingleObject(child.hProcess, INFINITE);
-        DWORD code = EXIT_FAILURE;
-        const bool completed = waited == WAIT_OBJECT_0 && GetExitCodeProcess(child.hProcess, &code);
-        if (!completed)
-            nativeError = static_cast<int>(GetLastError());
-        CloseHandle(child.hThread);
-        CloseHandle(child.hProcess);
-        if (!completed)
-        {
-            error = ProcessError::wait_failed;
-            message = "could not wait for process exit";
-            return false;
-        }
-        exitCode = static_cast<int>(code);
-        return true;
-#else
-        std::error_code pathError;
-        std::optional<ScopedCurrentPath> pathGuard;
-        if (!workingDirectory.empty())
-        {
-            const std::filesystem::path directoryPath = std::filesystem::path(std::string(workingDirectory));
-            if (!std::filesystem::exists(directoryPath, pathError) ||
-                !std::filesystem::is_directory(directoryPath, pathError))
-            {
-                error = ProcessError::invalid_working_directory;
-                nativeError = static_cast<int>(pathError.value());
-                message = "working directory does not exist: " + std::string(workingDirectory);
-                return false;
-            }
-
-            pathGuard.emplace(directoryPath, pathError);
-            if (pathError)
-            {
-                error = ProcessError::invalid_working_directory;
-                nativeError = static_cast<int>(pathError.value());
-                message = "could not switch to working directory: " + std::string(workingDirectory);
-                return false;
-            }
-        }
-
-        const std::string command = joinCommand(program, args);
-        errno = 0;
-        const int rawExitCode = std::system(command.c_str());
-        if (rawExitCode == -1)
-        {
-            error = ProcessError::launch_failed;
-            nativeError = errno;
-            message = "process launch failed for: " + std::string(program);
-            return false;
-        }
-
 #if defined(_WIN32)
-        exitCode = rawExitCode;
+            const auto application = windowsProcessApplication(program);
+            const auto command = joinWindowsProcessCommand(program, args);
+            const auto directory = widenProcessText(workingDirectory);
+            if (application.empty() || command.empty() || (!workingDirectory.empty() && directory.empty()))
+            {
+                error = ProcessError::launch_failed;
+                message = "process command or working directory contains invalid UTF-8";
+                return false;
+            }
+            auto result = process_control::runWindows(application, command, directory, false);
 #else
-        if (WIFEXITED(rawExitCode))
-            exitCode = WEXITSTATUS(rawExitCode);
-        else
-            exitCode = rawExitCode;
+            auto result = process_control::runPosix(std::string(program), args, std::string(workingDirectory), false);
 #endif
-
-        return true;
-#endif
+            exitCode = result.exitCode;
+            nativeError = result.nativeError;
+            if (!result.launched)
+            {
+                error = ProcessError::launch_failed;
+                message = "could not launch owned process: " + std::string(program);
+                return false;
+            }
+            if (result.nativeError != 0)
+            {
+                error = ProcessError::wait_failed;
+                message = "could not wait for owned process: " + std::string(program);
+                return false;
+            }
+            return true;
+        }
+        catch (const std::exception& exception)
+        {
+            error = ProcessError::launch_failed;
+            message = exception.what();
+            return false;
+        }
     }
 
     bool TryRunCapture(const std::string_view program, const std::vector<std::string>& args,
@@ -740,142 +688,64 @@ namespace wio::runtime::std_process
                        int& nativeError, std::string& message) noexcept
     {
         exitCode = -1;
-        output.clear();
         error = ProcessError::none;
         nativeError = 0;
         message.clear();
+        output.clear();
         if (program.empty())
         {
             error = ProcessError::empty_program;
             message = "process program cannot be empty";
             return false;
         }
-#if defined(_WIN32)
-        const auto application = windowsProcessApplication(program);
-        auto commandLine = joinWindowsProcessCommand(program, args);
-        const auto directory = widenProcessText(workingDirectory);
-        if (application.empty() || commandLine.empty() || (!workingDirectory.empty() && directory.empty()))
-        {
-            error = ProcessError::launch_failed;
-            message = "process command or working directory contains invalid UTF-8";
-            return false;
-        }
-        if (!workingDirectory.empty())
+        try
         {
             std::error_code pathError;
-            if (!std::filesystem::is_directory(std::filesystem::path(directory), pathError))
+            if (!workingDirectory.empty() &&
+                !std::filesystem::is_directory(std::filesystem::u8path(workingDirectory), pathError))
             {
                 error = ProcessError::invalid_working_directory;
                 nativeError = static_cast<int>(pathError.value());
                 message = "working directory does not exist: " + std::string(workingDirectory);
                 return false;
             }
-        }
-        SECURITY_ATTRIBUTES attributes{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
-        HANDLE reader = nullptr;
-        HANDLE writer = nullptr;
-        if (!CreatePipe(&reader, &writer, &attributes, 0))
-        {
-            error = ProcessError::pipe_failed;
-            nativeError = static_cast<int>(GetLastError());
-            message = "could not create process capture pipe";
-            return false;
-        }
-        if (!SetHandleInformation(reader, HANDLE_FLAG_INHERIT, 0))
-        {
-            nativeError = static_cast<int>(GetLastError());
-            CloseHandle(reader);
-            CloseHandle(writer);
-            error = ProcessError::pipe_failed;
-            message = "could not protect process capture pipe";
-            return false;
-        }
-        STARTUPINFOW startup{};
-        startup.cb = sizeof(startup);
-        startup.dwFlags = STARTF_USESTDHANDLES;
-        startup.hStdOutput = writer;
-        startup.hStdError = writer;
-        startup.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
-        PROCESS_INFORMATION child{};
-        const bool launched =
-            CreateProcessW(application.c_str(), commandLine.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW, nullptr,
-                           directory.empty() ? nullptr : directory.c_str(), &startup, &child);
-        const auto launchError = launched ? 0 : static_cast<int>(GetLastError());
-        CloseHandle(writer);
-        if (!launched)
-        {
-            CloseHandle(reader);
-            error = ProcessError::launch_failed;
-            nativeError = launchError;
-            message = "process capture launch failed";
-            return false;
-        }
-        std::array<char, 4096> buffer{};
-        DWORD count = 0;
-        while (ReadFile(reader, buffer.data(), static_cast<DWORD>(buffer.size()), &count, nullptr) && count != 0)
-            output.append(buffer.data(), count);
-        CloseHandle(reader);
-        const auto waited = WaitForSingleObject(child.hProcess, INFINITE);
-        DWORD code = EXIT_FAILURE;
-        const bool completed = waited == WAIT_OBJECT_0 && GetExitCodeProcess(child.hProcess, &code);
-        if (!completed)
-            nativeError = static_cast<int>(GetLastError());
-        CloseHandle(child.hThread);
-        CloseHandle(child.hProcess);
-        if (!completed)
-        {
-            error = ProcessError::wait_failed;
-            message = "could not wait for captured process exit";
-            return false;
-        }
-        exitCode = static_cast<int>(code);
-        return true;
-#else
-        std::error_code pathError;
-        std::optional<ScopedCurrentPath> pathGuard;
-        if (!workingDirectory.empty())
-        {
-            const std::filesystem::path directoryPath{std::string(workingDirectory)};
-            if (!std::filesystem::is_directory(directoryPath, pathError))
+#if defined(_WIN32)
+            const auto application = windowsProcessApplication(program);
+            const auto command = joinWindowsProcessCommand(program, args);
+            const auto directory = widenProcessText(workingDirectory);
+            if (application.empty() || command.empty() || (!workingDirectory.empty() && directory.empty()))
             {
-                error = ProcessError::invalid_working_directory;
-                nativeError = pathError.value();
-                message = "working directory does not exist";
+                error = ProcessError::launch_failed;
+                message = "process command or working directory contains invalid UTF-8";
                 return false;
             }
-            pathGuard.emplace(directoryPath, pathError);
-            if (pathError)
+            auto result = process_control::runWindows(application, command, directory, true);
+#else
+            auto result = process_control::runPosix(std::string(program), args, std::string(workingDirectory), true);
+#endif
+            exitCode = result.exitCode;
+            nativeError = result.nativeError;
+            output = std::move(result.output);
+            if (!result.launched)
             {
-                error = ProcessError::invalid_working_directory;
-                nativeError = pathError.value();
-                message = "could not switch working directory";
+                error = ProcessError::launch_failed;
+                message = "could not launch owned process: " + std::string(program);
                 return false;
             }
+            if (result.nativeError != 0)
+            {
+                error = ProcessError::wait_failed;
+                message = "could not wait for owned process: " + std::string(program);
+                return false;
+            }
+            return true;
         }
-        const std::string command = joinCommand(program, args) + " 2>&1";
-#if defined(_WIN32)
-        FILE* pipe = _popen(command.c_str(), "r");
-#else
-        FILE* pipe = popen(command.c_str(), "r");
-#endif
-        if (!pipe)
+        catch (const std::exception& exception)
         {
             error = ProcessError::launch_failed;
-            nativeError = errno;
-            message = "process capture launch failed";
+            message = exception.what();
             return false;
         }
-        char buffer[4096];
-        while (std::fgets(buffer, static_cast<int>(sizeof(buffer)), pipe) != nullptr)
-            output += buffer;
-#if defined(_WIN32)
-        exitCode = _pclose(pipe);
-#else
-        const int rawExitCode = pclose(pipe);
-        exitCode = WIFEXITED(rawExitCode) ? WEXITSTATUS(rawExitCode) : rawExitCode;
-#endif
-        return true;
-#endif
     }
 
     bool Spawn(const std::string_view program, const std::vector<std::string>& args,

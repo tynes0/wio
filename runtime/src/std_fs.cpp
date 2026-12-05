@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <cerrno>
 #include <system_error>
+#include <string_view>
+#include <utility>
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -18,7 +20,7 @@ namespace wio::runtime::std_fs
     {
         std::filesystem::path toPath(const std::string& value)
         {
-            return std::filesystem::path(value);
+            return std::filesystem::u8path(value);
         }
 
         std::filesystem::path toOperationPath(const std::filesystem::path& value)
@@ -32,7 +34,7 @@ namespace wio::runtime::std_fs
                 if (ec)
                     return value;
             }
-            std::wstring native = absolute.native();
+            std::wstring native = absolute.lexically_normal().native();
             std::replace(native.begin(), native.end(), L'/', L'\\');
             if (native.starts_with(L"\\\\?\\"))
                 return absolute;
@@ -113,21 +115,21 @@ namespace wio::runtime::std_fs
     bool Exists(const std::string& path)
     {
         std::error_code ec;
-        const bool exists = std::filesystem::exists(toPath(path), ec);
+        const bool exists = std::filesystem::exists(toOperationPath(toPath(path)), ec);
         return !ec && exists;
     }
 
     bool IsFile(const std::string& path)
     {
         std::error_code ec;
-        const bool result = std::filesystem::is_regular_file(toPath(path), ec);
+        const bool result = std::filesystem::is_regular_file(toOperationPath(toPath(path)), ec);
         return !ec && result;
     }
 
     bool IsDirectory(const std::string& path)
     {
         std::error_code ec;
-        const bool result = std::filesystem::is_directory(toPath(path), ec);
+        const bool result = std::filesystem::is_directory(toOperationPath(toPath(path)), ec);
         return !ec && result;
     }
 
@@ -169,15 +171,73 @@ namespace wio::runtime::std_fs
         return !ec && removed;
     }
 
+    namespace
+    {
+        void removeTree(const std::filesystem::path& input, std::error_code& error)
+        {
+#if defined(_WIN32)
+            // MinGW's recursive filesystem iterator can stall in deep package
+            // toolchain trees. Enumerate each directory once through wide,
+            // extended-length Win32 paths; never descend through a reparse link.
+            std::vector<std::pair<std::filesystem::path, bool>> pending{{toOperationPath(input), false}};
+            while (!pending.empty())
+            {
+                auto [current, visited] = std::move(pending.back());
+                pending.pop_back();
+                const auto attributes = GetFileAttributesW(current.c_str());
+                if (attributes == INVALID_FILE_ATTRIBUTES)
+                {
+                    const auto code = GetLastError();
+                    if (code == ERROR_FILE_NOT_FOUND || code == ERROR_PATH_NOT_FOUND) continue;
+                    error = std::error_code(static_cast<int>(code), std::system_category());
+                    return;
+                }
+                if ((attributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
+                {
+                    if (DeleteFileW(current.c_str())) continue;
+                }
+                else if (visited || (attributes & FILE_ATTRIBUTE_REPARSE_POINT))
+                {
+                    if (RemoveDirectoryW(current.c_str())) continue;
+                }
+                else
+                {
+                    pending.emplace_back(current, true);
+                    WIN32_FIND_DATAW entry{};
+                    const auto enumeration = FindFirstFileW((current / L"*").c_str(), &entry);
+                    if (enumeration == INVALID_HANDLE_VALUE)
+                    {
+                        if (GetLastError() == ERROR_FILE_NOT_FOUND) continue;
+                    }
+                    else
+                    {
+                        do
+                        {
+                            const std::wstring_view name(entry.cFileName);
+                            if (name != L"." && name != L"..")
+                                pending.emplace_back(current / entry.cFileName, false);
+                        } while (FindNextFileW(enumeration, &entry));
+                        const auto code = GetLastError();
+                        FindClose(enumeration);
+                        if (code == ERROR_NO_MORE_FILES) continue;
+                        error = std::error_code(static_cast<int>(code), std::system_category());
+                        return;
+                    }
+                }
+                error = std::error_code(static_cast<int>(GetLastError()), std::system_category());
+                return;
+            }
+#else
+            std::filesystem::remove_all(input, error);
+#endif
+        }
+    }
+
     bool RemoveAll(const std::string& path)
     {
         std::error_code ec;
-        const std::filesystem::path fsPath = toPath(path);
-        if (!std::filesystem::exists(fsPath, ec))
-            return !ec;
-
-        std::filesystem::remove_all(fsPath, ec);
-        return !ec && !std::filesystem::exists(fsPath, ec);
+        removeTree(toPath(path), ec);
+        return !ec;
     }
 
     bool CopyFile(const std::string& source, const std::string& target)
@@ -238,7 +298,7 @@ namespace wio::runtime::std_fs
 
     std::string ReadText(const std::string& path)
     {
-        std::ifstream input(toPath(path), std::ios::binary);
+        std::ifstream input(toOperationPath(toPath(path)), std::ios::binary);
         if (!input)
             throwFileError("Failed to open file for reading: " + path);
 
@@ -253,7 +313,7 @@ namespace wio::runtime::std_fs
 
     bool WriteText(const std::string& path, const std::string& text)
     {
-        std::ofstream output(toPath(path), std::ios::binary | std::ios::trunc);
+        std::ofstream output(toOperationPath(toPath(path)), std::ios::binary | std::ios::trunc);
         if (!output)
             return false;
 
@@ -263,7 +323,7 @@ namespace wio::runtime::std_fs
 
     bool AppendText(const std::string& path, const std::string& text)
     {
-        std::ofstream output(toPath(path), std::ios::binary | std::ios::app);
+        std::ofstream output(toOperationPath(toPath(path)), std::ios::binary | std::ios::app);
         if (!output)
             return false;
 
@@ -320,7 +380,7 @@ namespace wio::runtime::std_fs
     std::int64_t FileSize(const std::string& path)
     {
         std::error_code ec;
-        const auto size = std::filesystem::file_size(toPath(path), ec);
+        const auto size = std::filesystem::file_size(toOperationPath(toPath(path)), ec);
         if (ec)
             throwFileError("Failed to query file size for: " + path + " (" + ec.message() + ")");
 
@@ -510,7 +570,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
         std::error_code ec;
-        std::filesystem::remove_all(toPath(path), ec);
+        removeTree(toPath(path), ec);
         if (ec)
             return failResult("remove recursively", path, ec, error, nativeError, message);
         return true;
@@ -530,7 +590,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
         std::error_code ec;
-        const auto sourcePath = toPath(source);
+        const auto sourcePath = toOperationPath(toPath(source));
         const auto targetPath = toPath(target);
         const auto targetOperationPath = toOperationPath(targetPath);
         std::string failureSubject = source + " -> " + target;
@@ -635,7 +695,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
 #if defined(_WIN32)
-        if (!MoveFileExW(toPath(source).wstring().c_str(), toPath(target).wstring().c_str(),
+        if (!MoveFileExW(toOperationPath(toPath(source)).c_str(), toOperationPath(toPath(target)).c_str(),
                          MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
         {
             const auto ec = std::error_code(static_cast<int>(GetLastError()), std::system_category());
@@ -678,7 +738,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
         errno = 0;
-        std::ifstream input(toPath(path), std::ios::binary);
+        std::ifstream input(toOperationPath(toPath(path)), std::ios::binary);
         if (!input)
             return failResult("read text", path, streamError(), error, nativeError, message);
         std::ostringstream builder;
@@ -693,7 +753,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
         errno = 0;
-        std::ofstream output(toPath(path), std::ios::binary | std::ios::trunc);
+        std::ofstream output(toOperationPath(toPath(path)), std::ios::binary | std::ios::trunc);
         if (!output)
             return failResult("write text", path, streamError(), error, nativeError, message);
         output.write(text.data(), static_cast<std::streamsize>(text.size()));
@@ -706,7 +766,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
         errno = 0;
-        std::ofstream output(toPath(path), std::ios::binary | std::ios::app);
+        std::ofstream output(toOperationPath(toPath(path)), std::ios::binary | std::ios::app);
         if (!output)
             return failResult("append text", path, streamError(), error, nativeError, message);
         output.write(text.data(), static_cast<std::streamsize>(text.size()));
@@ -744,7 +804,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
         std::error_code ec;
-        const auto size = std::filesystem::file_size(toPath(path), ec);
+        const auto size = std::filesystem::file_size(toOperationPath(toPath(path)), ec);
         if (ec)
             return failResult("query file size", path, ec, error, nativeError, message);
         value = static_cast<std::int64_t>(size);
@@ -755,7 +815,7 @@ namespace wio::runtime::std_fs
     {
         clearResultError(error, nativeError, message);
         std::error_code ec;
-        const auto timestamp = std::filesystem::last_write_time(toPath(path), ec);
+        const auto timestamp = std::filesystem::last_write_time(toOperationPath(toPath(path)), ec);
         if (ec)
             return failResult("query last write time", path, ec, error, nativeError, message);
         value = static_cast<std::int64_t>(timestamp.time_since_epoch().count());

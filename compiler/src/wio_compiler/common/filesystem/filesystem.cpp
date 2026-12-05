@@ -4,6 +4,7 @@
 #include "wio/common/exception.h"
 
 #include <array>
+#include <algorithm>
 #include <cstdio>  // FILE, fopen, fread, fwrite, fclose
 #include <cstring> // strlen
 #include <vector>
@@ -22,6 +23,19 @@ namespace wio::common::filesystem
         return std::string(encoded.begin(), encoded.end());
     }
 
+    std::filesystem::path operationPath(const std::filesystem::path& value)
+    {
+#ifdef _WIN32
+        auto native = std::filesystem::absolute(value).lexically_normal().native();
+        std::replace(native.begin(), native.end(), L'/', L'\\');
+        if (native.starts_with(L"\\\\?\\")) return std::filesystem::path(native);
+        if (native.starts_with(L"\\\\")) return std::filesystem::path(L"\\\\?\\UNC\\" + native.substr(2));
+        return std::filesystem::path(L"\\\\?\\" + native);
+#else
+        return value;
+#endif
+    }
+
     std::string toGenericUtf8(const std::filesystem::path& value)
     {
         const auto encoded = value.generic_u8string();
@@ -34,12 +48,12 @@ namespace wio::common::filesystem
         std::wstring wmode(mode, mode + strlen(mode));
 #ifdef _MSC_VER
         FILE* f = nullptr;
-        errno_t eno = _wfopen_s(&f, path.c_str(), wmode.c_str());
+        errno_t eno = _wfopen_s(&f, operationPath(path).c_str(), wmode.c_str());
         if (eno != 0)
             return nullptr;
         return f;
 #else
-        return _wfopen(path.c_str(), wmode.c_str());
+        return _wfopen(operationPath(path).c_str(), wmode.c_str());
 #endif
 #else
         return fopen(path.c_str(), mode);

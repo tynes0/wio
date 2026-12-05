@@ -45,11 +45,53 @@ function(output_path target output)
     get_filename_component(directory "${output}" DIRECTORY)
     get_filename_component(name "${output}" NAME_WLE)
     get_filename_component(suffix "${output}" LAST_EXT)
+    # Publish only after the complete wrapper/host build succeeds. Preserve the
+    # requested basename/SONAME except where GNU Windows needs an ASCII name.
+    set(directory "${CMAKE_BINARY_DIR}/images/${target}")
+    if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        set(name image)
+    endif()
+    set_property(TARGET ${target} PROPERTY WIO_VM_PUBLIC_OUTPUT "${output}")
+    set(private_image "${directory}/${name}${suffix}")
+    wio_vm_native_inside("${CMAKE_BINARY_DIR}" "${private_image}")
+    if(EXISTS "${private_image}")
+        # A killed linker may leave a partial image with a fresh mtime.
+        set(record "${CMAKE_BINARY_DIR}/artifacts-${CMAKE_BUILD_TYPE}.json")
+        set(expected "")
+        if(EXISTS "${record}")
+            file(READ "${record}" previous)
+            if(target STREQUAL "vm_module")
+                set(role module)
+            else()
+                set(role host)
+            endif()
+            string(JSON expected ERROR_VARIABLE invalid GET "${previous}" "${role}Hash")
+            if(invalid)
+                set(expected "")
+            endif()
+        endif()
+        file(SHA256 "${private_image}" actual)
+        if(NOT actual STREQUAL expected)
+            file(REMOVE "${private_image}")
+        endif()
+    endif()
     set_target_properties(${target} PROPERTIES PREFIX "" OUTPUT_NAME "${name}" SUFFIX "${suffix}"
         RUNTIME_OUTPUT_DIRECTORY "${directory}/$<0:>" LIBRARY_OUTPUT_DIRECTORY "${directory}/$<0:>"
         ARCHIVE_OUTPUT_DIRECTORY "${directory}/$<0:>")
 endfunction()
 string(TOUPPER "${kind}" module_kind)
+set(install_host_check)
+if(host)
+    set(install_host_check "\"-DPRIVATE_HOST=$<TARGET_FILE:vm_host>\"")
+endif()
+install(CODE "execute_process(COMMAND \"${CMAKE_COMMAND}\" -DACTION=verify
+    \"-DMETADATA=${CMAKE_BINARY_DIR}/artifacts-$<CONFIG>.json\" \"-DPLAN=${WIO_VM_PLAN}\"
+    \"-DPRIVATE_MODULE=$<TARGET_FILE:vm_module>\" ${install_host_check}
+    \"-DNATIVE_MANIFEST=${CMAKE_BINARY_DIR}/vm_module.$<CONFIG>.vm-native.json\"
+    -P \"${package_dir}/ManageWioVmProject.cmake\" RESULT_VARIABLE verified)
+if(NOT verified EQUAL 0)
+    message(FATAL_ERROR \"VM project installation requires a complete published generation\")
+endif()" COMPONENT WioVmProject)
 if(kind STREQUAL "static")
     set(getter_args GETTER "${getter}")
 endif()
@@ -83,7 +125,12 @@ if(host)
         add_dependencies(vm_host vm_module)
         wio_deploy_vm_module(vm_module HOST vm_module DEPLOY_TARGET vm_repair)
         wio_install_vm_module(vm_module DESTINATION lib COMPONENT WioVmProject)
-        install(TARGETS vm_host RUNTIME DESTINATION bin COMPONENT WioVmProject)
+        if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+            get_filename_component(public_name "${host}" NAME)
+            install(FILES "$<TARGET_FILE:vm_host>" DESTINATION bin RENAME "${public_name}" COMPONENT WioVmProject)
+        else()
+            install(TARGETS vm_host RUNTIME DESTINATION bin COMPONENT WioVmProject)
+        endif()
     endif()
 elseif(kind STREQUAL "shared")
     wio_deploy_vm_module(vm_module HOST vm_module DEPLOY_TARGET vm_repair)
@@ -95,6 +142,9 @@ else()
     get_target_property(stage vm_module WIO_VM_NATIVE_STAGE)
     get_target_property(manifest vm_module WIO_VM_NATIVE_MANIFEST)
     get_filename_component(directory "${module}" DIRECTORY)
+    if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        set(directory "${CMAKE_BINARY_DIR}/images/vm_module")
+    endif()
     add_custom_target(vm_repair
         COMMAND "${CMAKE_COMMAND}" "-DMANIFEST=${manifest}" "-DSTAGE=${stage}"
             "-DDESTINATION=${directory}" -P "${package_dir}/DeployWioVmNative.cmake"
@@ -108,7 +158,12 @@ set(WIO_VM_INSTALL_STAGE ${stage_literal})
 set(WIO_VM_INSTALL_DESTINATION lib)
 set(WIO_VM_INSTALL_DEPLOY ${deploy_literal})
 include(${install_literal})" COMPONENT WioVmProject)
-    install(TARGETS vm_module ARCHIVE DESTINATION lib COMPONENT WioVmProject)
+    if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        get_filename_component(public_name "${module}" NAME)
+        install(FILES "$<TARGET_FILE:vm_module>" DESTINATION lib RENAME "${public_name}" COMPONENT WioVmProject)
+    else()
+        install(TARGETS vm_module ARCHIVE DESTINATION lib COMPONENT WioVmProject)
+    endif()
 endif()
 get_target_property(manifest vm_module WIO_VM_NATIVE_MANIFEST)
 get_target_property(stage vm_module WIO_VM_NATIVE_STAGE)
@@ -117,9 +172,20 @@ if(host)
 else()
     set(ready_dependency vm_module)
 endif()
+set(publish_host)
+if(host)
+    set(publish_host "-DHOST_INPUT=$<TARGET_FILE:vm_host>")
+endif()
+add_custom_target(vm_publish
+    COMMAND "${CMAKE_COMMAND}" "-DMODULE_INPUT=$<TARGET_FILE:vm_module>"
+        "-DPLAN=${WIO_VM_PLAN}" ${publish_host}
+        "-DMANIFEST=${manifest}" "-DSTAGE=${stage}"
+        -P "${package_dir}/PublishWioVmProject.cmake"
+    DEPENDS ${ready_dependency} vm_repair VERBATIM)
+set(ready_dependency vm_publish)
 add_custom_target(wio_vm_project_ready
     COMMAND "${CMAKE_COMMAND}" -DACTION=record "-DMETADATA=${CMAKE_BINARY_DIR}/artifacts-$<CONFIG>.json"
-        "-DEXPECTED_KIND=${kind}" "-DEXPECTED_MODULE=${module}" "-DEXPECTED_HOST=${host}"
+        "-DPLAN=${WIO_VM_PLAN}"
         "-DNATIVE_MANIFEST=${manifest}" "-DNATIVE_STAGE=${stage}"
         -P "${package_dir}/ManageWioVmProject.cmake"
     DEPENDS ${ready_dependency} vm_repair VERBATIM)

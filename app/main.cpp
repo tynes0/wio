@@ -1,6 +1,7 @@
 #include "compiler.h"
 #include "entry_args.h"
 #include "std_process.h"
+#include "detail/owned_process.h"
 #include "vm_runner.h"
 
 #include <cstdlib>
@@ -123,6 +124,7 @@ namespace
 
 int main(int argc, char* argv[])
 {
+    wio::process_control::CancellationScope cancellation;
 #if defined(_MSC_VER) && defined(_DEBUG)
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 #endif
@@ -169,5 +171,6 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
 
-    return runCompiler(argc, argv);
+    const auto exitCode = runCompiler(argc, argv);
+    return wio::process_control::cancelled() ? 130 : exitCode;
 }

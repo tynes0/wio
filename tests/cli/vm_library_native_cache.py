@@ -53,7 +53,7 @@ class CustomLibraries(common.StandardLibraries):
         for role in ("bytecode", "producer"):
             entry = plan["frozenInputs"][role]
             path = Path(entry["path"])
-            self.assertTrue(path.is_relative_to(retained.parent / "inputs-v1"))
+            self.assertTrue(path.resolve().is_relative_to((retained.parent / "inputs-v1").resolve()))
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), entry["sha256"])
             stamps[role] = (str(path), path.stat().st_mtime_ns)
         if self.phase == 0:
@@ -61,11 +61,17 @@ class CustomLibraries(common.StandardLibraries):
         elif self.phase == 1 and sys.platform != "darwin":
             self.assertEqual(stamps, self.cold_stamps, "Unchanged retained inputs must preserve mtimes")
         # Prove the persisted CMake plan no longer needs a deleted cohort.
-        result = subprocess.run(["cmake", "-S", str(self.runtime / "lib/cmake/WioVmRuntime/project"),
-                                 "-B", str(retained.parent)], env=self.environment,
+        cache = dict(line.split("=", 1) for line in (retained.parent / "CMakeCache.txt").read_text(
+            encoding="utf-8").splitlines() if line and not line.startswith(("#", "//")) and "=" in line)
+        # Re-enter the configured view. Reconfiguring via a different physical
+        # spelling would deliberately replace GNU's short ASCII build paths.
+        configured_source = cache["CMAKE_HOME_DIRECTORY:INTERNAL"]
+        configured_build = cache["CMAKE_CACHEFILE_DIR:INTERNAL"]
+        result = subprocess.run(["cmake", "-S", configured_source,
+                                 "-B", configured_build], env=self.environment,
                                 capture_output=True, text=True, timeout=90)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        command = ["cmake", "--build", str(retained.parent), "--config", common.options.config,
+        command = ["cmake", "--build", configured_build, "--config", common.options.config,
                    "--target", "wio_vm_project_ready", "--parallel", "1"]
         result = subprocess.run(command, env=self.environment, capture_output=True, text=True, timeout=90)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

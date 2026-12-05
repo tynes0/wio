@@ -2136,8 +2136,7 @@ namespace wio
             // 4. Code Generation
             const auto nativeBridgeFlags = gAppData.argParser.GetValuesOf<bool>("NATIVE-BRIDGE-ONLY");
             std::unique_ptr<codegen::NativeBuildLock> nativeBuildLock;
-            if (!nativeBridgeFlags.empty() && nativeBridgeFlags.front())
-                nativeBuildLock = std::make_unique<codegen::NativeBuildLock>(outputPath);
+            nativeBuildLock = std::make_unique<codegen::NativeBuildLock>(outputPath);
             driver::NativeBuildState nativeState;
             auto& cppCode = nativeState.cppCode;
             auto& adapterCache = nativeState.adapterCache;

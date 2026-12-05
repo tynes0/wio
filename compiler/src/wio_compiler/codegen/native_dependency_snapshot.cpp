@@ -23,6 +23,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <bcrypt.h>
 #else
 #include <sys/stat.h>
 #endif
@@ -35,6 +36,81 @@ namespace wio::codegen
         constexpr std::size_t TotalLimit = 1024 * 1024 * 1024;
         constexpr std::size_t DependencyLimit = 4 * 1024 * 1024;
         constexpr std::size_t InputLimit = 16384;
+
+        class FileDigest final
+        {
+        public:
+            FileDigest()
+            {
+#ifdef _WIN32
+                struct Provider final
+                {
+                    BCRYPT_ALG_HANDLE handle = nullptr;
+                    Provider()
+                    {
+                        if (BCryptOpenAlgorithmProvider(&handle, BCRYPT_SHA256_ALGORITHM, MS_PRIMITIVE_PROVIDER, 0) < 0)
+                            handle = nullptr;
+                    }
+                    ~Provider()
+                    {
+                        if (handle)
+                            BCryptCloseAlgorithmProvider(handle, 0);
+                    }
+                };
+                static Provider provider;
+                if (provider.handle && BCryptCreateHash(provider.handle, &hash_, nullptr, 0, nullptr, 0, 0) < 0)
+                    hash_ = nullptr;
+#endif
+            }
+
+            ~FileDigest()
+            {
+#ifdef _WIN32
+                if (hash_)
+                    BCryptDestroyHash(hash_);
+#endif
+            }
+
+            bool update(std::string_view bytes)
+            {
+#ifdef _WIN32
+                if (hash_)
+                    return BCryptHashData(hash_, reinterpret_cast<PUCHAR>(const_cast<char*>(bytes.data())),
+                                          static_cast<ULONG>(bytes.size()), 0) >= 0;
+#endif
+                portable_.update(bytes);
+                return true;
+            }
+
+            bool finish(std::string& digest)
+            {
+#ifdef _WIN32
+                if (hash_)
+                {
+                    std::array<unsigned char, 32> bytes{};
+                    if (BCryptFinishHash(hash_, bytes.data(), static_cast<ULONG>(bytes.size()), 0) < 0)
+                        return false;
+                    constexpr char hex[] = "0123456789abcdef";
+                    digest.clear();
+                    digest.reserve(64);
+                    for (const auto byte : bytes)
+                    {
+                        digest += hex[byte >> 4];
+                        digest += hex[byte & 15];
+                    }
+                    return true;
+                }
+#endif
+                digest = portable_.hexDigest();
+                return true;
+            }
+
+        private:
+            runtime::std_hash::detail::Sha256State portable_;
+#ifdef _WIN32
+            BCRYPT_HASH_HANDLE hash_ = nullptr;
+#endif
+        };
 
         bool preprocessingOptionTakesValue(std::string_view argument)
         {
@@ -196,11 +272,11 @@ namespace wio::codegen
                                                std::size_t limit) const
     {
         std::error_code error;
-        const auto size = std::filesystem::file_size(path, error);
+        const auto size = std::filesystem::file_size(common::filesystem::operationPath(path), error);
         if (error || size > limit)
             return false;
         bytes.resize(static_cast<std::size_t>(size));
-        std::ifstream stream(path, std::ios::binary);
+        std::ifstream stream(common::filesystem::operationPath(path), std::ios::binary);
         if (!stream || !stream.read(bytes.data(), static_cast<std::streamsize>(bytes.size())))
             return false;
         // A file growing during the read is not a coherent observation either.
@@ -211,13 +287,13 @@ namespace wio::codegen
                                                std::uintmax_t& bytes, std::size_t limit) const
     {
         std::error_code error;
-        const auto size = std::filesystem::file_size(path, error);
+        const auto size = std::filesystem::file_size(common::filesystem::operationPath(path), error);
         if (error || size > limit)
             return false;
-        std::ifstream stream(path, std::ios::binary);
+        std::ifstream stream(common::filesystem::operationPath(path), std::ios::binary);
         if (!stream)
             return false;
-        runtime::std_hash::detail::Sha256State state;
+        FileDigest state;
         std::array<char, 64 * 1024> buffer;
         auto remaining = size;
         while (remaining != 0)
@@ -225,14 +301,16 @@ namespace wio::codegen
             const auto count = static_cast<std::size_t>(std::min<std::uintmax_t>(remaining, buffer.size()));
             if (!stream.read(buffer.data(), static_cast<std::streamsize>(count)))
                 return false;
-            state.update(std::string_view(buffer.data(), count));
+            if (!state.update(std::string_view(buffer.data(), count)))
+                return false;
             remaining -= count;
         }
         // Preserve bounded-read behavior: a shrinking file fails a read and
         // growth beyond the initial size must not authorize an observation.
         if (stream.peek() != std::char_traits<char>::eof() || stream.bad())
             return false;
-        digest = state.hexDigest();
+        if (!state.finish(digest))
+            return false;
         bytes = size;
         return true;
     }
@@ -1253,8 +1331,9 @@ namespace wio::codegen
                ", \"linkInvocations\": " + std::to_string(buildWork_.linkInvocations) +
                ", \"compileLinkInvocations\": " + std::to_string(buildWork_.compileLinkInvocations) + '}';
         out += ",\n  \"cacheKey\": " + JsonQuote(cacheKey());
-        const auto searchPolicy = librarySearchKind_ == NativeLibrarySearchKind::GnuElf ? "gnu-elf"
-                                : librarySearchKind_ == NativeLibrarySearchKind::GnuPe ? "gnu-pe" : "conservative";
+        const auto searchPolicy = librarySearchKind_ == NativeLibrarySearchKind::GnuElf  ? "gnu-elf"
+                                  : librarySearchKind_ == NativeLibrarySearchKind::GnuPe ? "gnu-pe"
+                                                                                         : "conservative";
         out += ",\n  \"librarySearch\": {\"policy\": " + JsonQuote(searchPolicy) +
                ", \"candidateChecks\": " + std::to_string(libraryCandidateChecks_) + '}';
         out += ",\n  \"requirementsSha256\": " + JsonQuote(config_.requirementsSha256);

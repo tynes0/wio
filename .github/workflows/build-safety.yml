@@ -1,0 +1,71 @@
+name: build and artifact safety
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-safety:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select GNU Windows host and generated toolchain
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
+      - name: Configure focused product build
+        if: runner.os != 'Windows'
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Configure GNU Windows product build
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc
+      - name: Build affected CLI, process, cache and filesystem consumers
+        run: >
+          cmake --build build --parallel 2 --target wio_selfhost_cli
+          wio_build_lifecycle_driver wio_process_utf8_project_test wio_process_runtime_stress
+          wio_backend_workspace_test wio_native_snapshot_workspace_test
+          wio_native_adapter_cache_test wio_native_dependency_snapshot_test
+      - name: Qualify affected build, cancellation, cache and library gates
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit build-safety.xml
+          -R "^(wio_build_lifecycle|wio_process_(utf8_project|runtime_stress)|wio_backend_(workspace|unicode_outputs)|wio_native_(adapter_cache|dependency_snapshot|snapshot_workspace)|wio_test_std_(process_run_smoke_run|process_executable_path_run|fs_recursive_run|fs_executable_run)|wio_test_async_process(_stream)?_run|wio_vm_(library_bytecode_first|library_native_cache|native_adapter_cache|project_frozen_inputs)|wio_test_(self_hosted_cli_smoke|package_cli_smoke))$"
+      - name: Qualify deep Unicode wrapper paths and relocated packages
+        if: runner.os == 'Windows'
+        run: >
+          python tests/cli/vm_library_bytecode_first.py
+          --wio build/app/wio.exe --wio-root . --build build --scratch build/path-stress
+          --cxx C:/msys64/ucrt64/bin/g++.exe --generator Ninja --config Release
+          --mingw C:/msys64/ucrt64/bin --path-stress --keep-scratch
+          StandardLibraries.test_shared StandardLibraries.test_static
+          StandardLibraries.test_shared_without_host StandardLibraries.test_static_without_host
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-safety-${{ matrix.os }}
+          path: |
+            build/build-safety.xml
+            build/Testing/Temporary/
+            build/path-stress/**/compiler.jsonl
+            build/path-stress/**/wio.makewio
+            build/path-stress/**/artifacts-*.json

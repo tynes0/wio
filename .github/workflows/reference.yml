@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      build_safety_only:
+        description: "Qualify process trees, package transactions, native caches and Unicode VM wrapper paths"
+        type: boolean
+        default: false
       pipeline_only:
         description: "Qualify IR ownership, stop points, independent backends and native driver consumers"
         type: boolean
@@ -101,6 +105,9 @@ permissions:
   contents: read
 
 jobs:
+  build-safety:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_safety_only }}
+    uses: ./.github/workflows/build-safety.yml
   pipeline:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.pipeline_only }}
     uses: ./.github/workflows/pipeline-boundaries.yml

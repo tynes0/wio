@@ -215,9 +215,50 @@ $arguments = @(
     $issPath
 )
 
-& $compiler @arguments
-if ($LASTEXITCODE -ne 0) {
-    throw "Inno Setup compiler failed with exit code $LASTEXITCODE."
+$installerAlias = $null
+$installerStage = $null
+try {
+    # Inno's recursive source enumeration can exceed its path budget for the
+    # bundled GNU tree. Use a private junction, not a global SUBST drive and
+    # never copy or rename the original package/dependency tree.
+    $installerAlias = Join-Path ([System.IO.Path]::GetTempPath()) ("wio-inno-" + [Guid]::NewGuid().ToString("N"))
+    $aliasItem = New-Item -ItemType Junction -Path $installerAlias -Target $PackageRoot
+    if ($aliasItem.LinkType -ne 'Junction') { throw 'Installer alias is not a junction.' }
+    $arguments[2] = "/DPackageRoot=$installerAlias"
+    $installerStage = Join-Path $OutputDir (".wio-inno-" + [Guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $installerStage | Out-Null
+    $arguments[3] = "/DOutputDir=$installerStage"
+    & $compiler @arguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "Inno Setup compiler failed with exit code $LASTEXITCODE."
+    }
+    $stagedSetup = Join-Path $installerStage "WioSetup-$Version-windows-x64.exe"
+    $publishedSetup = Join-Path $OutputDir "WioSetup-$Version-windows-x64.exe"
+    if (Test-Path -LiteralPath $publishedSetup) {
+        [System.IO.File]::Replace($stagedSetup, $publishedSetup, $null)
+    } else {
+        [System.IO.File]::Move($stagedSetup, $publishedSetup)
+    }
+} finally {
+    if ($installerAlias -and (Test-Path -LiteralPath $installerAlias)) {
+        $aliasItem = Get-Item -LiteralPath $installerAlias -Force
+        if ($aliasItem.LinkType -eq 'Junction' -and $aliasItem.Name -like 'wio-inno-*' -and
+            $aliasItem.Parent.FullName -eq [System.IO.Path]::GetTempPath().TrimEnd('\')) {
+            # Non-recursive directory-link removal; never traverse PackageRoot.
+            [System.IO.Directory]::Delete($installerAlias)
+        } else {
+            throw "Refusing to clean an unexpected installer alias: $installerAlias"
+        }
+    }
+    if ($installerStage -and (Test-Path -LiteralPath $installerStage)) {
+        $stageItem = Get-Item -LiteralPath $installerStage -Force
+        if ($stageItem.Name -like '.wio-inno-*' -and $stageItem.Parent.FullName -eq $OutputDir -and
+            -not ($stageItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+            Remove-Item -LiteralPath $installerStage -Recurse -Force
+        } else {
+            throw "Refusing to clean an unexpected installer stage: $installerStage"
+        }
+    }
 }
 
 $setupExe = Join-Path $OutputDir "WioSetup-$Version-windows-x64.exe"

@@ -13,6 +13,17 @@ use perf_commands;
 use migrate_commands;
 use std::console as console;
 use std::result as result;
+use std::resource as resource;
+using cpp::header("detail/owned_process.h");
+
+[Native, CppName(wio::process_control::beginSession)]
+fn BeginCliSession() -> opaque;
+
+[Native, CppName(wio::process_control::endSession)]
+fn EndCliSession(handle: opaque);
+
+[Native, CppName(wio::process_control::cancelled)]
+fn CliCancelled() -> bool;
 
 fn AddFlag(parser: ref Argonaut::Parser, id: string, aliases: string[], description: string) -> std::UnitResult {
     mut argument = Argonaut::Argument(id);
@@ -147,7 +158,14 @@ fn ExitResult(value: std::Result<i32>) -> i32 {
     return value.Value();
 }
 
-fn Entry(args: string[]) -> i32 {
+fn Entry(args: string[]) -> i32
+{
+    let session = resource::Owned<opaque>(BeginCliSession(), EndCliSession);
+    let code = ExecuteCli(args);
+    return CliCancelled() ? 130 : code;
+}
+
+fn ExecuteCli(args: string[]) -> i32 {
     if (args.Count() == 2usize and args[1usize] == "--self-hosted-info") {
         console::PrintLine!("Wio self-hosted CLI: Argonaut-Wio bootstrap");
         return 0;

@@ -12,7 +12,7 @@ or embed Wio modules in an existing C++ application.
 
 > **Reading this README:** this is the product-oriented introduction to the
 > intended Wio 1.0 surface, not an announcement that 1.0 has shipped. The release
-> line covered here is **0.20.26**; see Downloads for published artifacts.
+> line covered here is **0.20.27**; see Downloads for published artifacts.
 > Remaining 0.20.x family goals are not all completed by this first slice.
 > **`*` means development is ongoing:** marked contracts may be absent or
 > partially implemented. Examples use implemented syntax; performance figures are

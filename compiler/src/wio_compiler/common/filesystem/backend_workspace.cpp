@@ -1,4 +1,5 @@
 #include "wio/common/filesystem/backend_workspace.h"
+#include "wio/common/filesystem/filesystem.h"
 
 #include <chrono>
 #include <stdexcept>
@@ -45,7 +46,7 @@ namespace wio::common::filesystem
             const auto leaf = ".wio-backend-" + std::to_string(nonce) + "-" + std::to_string(attempt);
             const auto candidate = parent / leaf;
             std::error_code error;
-            if (std::filesystem::create_directory(candidate, error))
+            if (std::filesystem::create_directory(operationPath(candidate), error))
             {
                 directory_ = candidate;
                 commandDirectory_ = relative ? std::filesystem::path(leaf) : candidate;
@@ -61,9 +62,9 @@ namespace wio::common::filesystem
     {
         std::error_code ignored;
         for (const auto& file : files_)
-            std::filesystem::remove(file, ignored);
+            std::filesystem::remove(operationPath(file), ignored);
         // Never recursively remove unknown files created by user tool flags.
-        std::filesystem::remove(directory_, ignored);
+        std::filesystem::remove(operationPath(directory_), ignored);
     }
 
     std::filesystem::path BackendWorkspace::file(const char* stem, std::size_t index)

@@ -824,6 +824,12 @@ opaque callback rejection branch into positive parity.
 
 ### KI-016 — Deep Windows package staging cleanup stall (open)
 
+The 0.20.27 candidate replaces recursive removal on Windows with one-pass wide
+enumeration that does not follow reparse links, and stages replacement packages
+transactionally. Local deep-tree/outside-preservation and junction tests pass;
+final platform/package qualification remains required. See
+[build safety](WIO_BUILD_ARTIFACT_SAFETY.md).
+
 **Priority/scope:** P2 defect, observed during 0.20.6 packaging on Windows in a
 deeply nested release worktree. `wio package --clean` stopped making progress
 while removing the previous generated MinGW toolchain copy: the remaining file
@@ -850,6 +856,13 @@ No compiler/runtime implementation change is included in this documentation
 followup.
 
 ### KI-017 — VM library CMake output paths with MinGW on Windows (open)
+
+The 0.20.27 candidate uses GNU-only ASCII directory views, private link images
+and Unicode publication. Local GNU Windows shared/static standard and custom
+native-provider projects pass deep Turkish/emoji paths, warm/Wio/native edits,
+retained-input rebuilds, failed-build preservation and relocated packages. This
+is candidate evidence, not final installed/platform closure; retain the original
+reproducer and do not replace the remaining qualification with a shorter path.
 
 **Priority/scope:** P2 build defect, reproduced on 2026-11-29 with GNU 15.2.0
 on Windows Release. The VM library wrapper is built by the installed runtime's

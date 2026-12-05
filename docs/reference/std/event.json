@@ -1,6 +1,6 @@
 {
   "name": "event",
-  "baseline": "0.20.26",
+  "baseline": "0.20.27",
   "sourcePath": "std/event.wio",
   "sourceSha256": "c62279a3a66327a440bcead654aaf674681122163908b9c351c470541b54756e",
   "overview": {

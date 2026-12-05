@@ -1,6 +1,6 @@
 {
   "name": "semver",
-  "baseline": "0.20.26",
+  "baseline": "0.20.27",
   "sourcePath": "std/semver.wio",
   "sourceSha256": "2fc49f9ad6a4db6819514454c6e771730e513e9696d9875ef7ceda65916bab5b",
   "overview": {

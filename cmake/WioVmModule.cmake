@@ -111,10 +111,17 @@ set(WIO_VM_INSTALL_DEPLOY ${deploy_literal})
 include(${script_literal})
 " COMPONENT "${ARG_COMPONENT}")
     endif()
-    install(TARGETS "${image}"
+    get_target_property(public_output "${image}" WIO_VM_PUBLIC_OUTPUT)
+    if(public_output)
+        get_filename_component(public_name "${public_output}" NAME)
+        install(FILES "$<TARGET_FILE:${image}>" DESTINATION "${destination}"
+            RENAME "${public_name}" COMPONENT "${ARG_COMPONENT}")
+    else()
+        install(TARGETS "${image}"
         RUNTIME DESTINATION "${destination}" COMPONENT "${ARG_COMPONENT}"
         LIBRARY DESTINATION "${destination}" COMPONENT "${ARG_COMPONENT}"
         ARCHIVE DESTINATION "${destination}" COMPONENT "${ARG_COMPONENT}Development" EXCLUDE_FROM_ALL)
+    endif()
 endfunction()
 
 # Bytecode must already exist or be produced by another target/custom command.

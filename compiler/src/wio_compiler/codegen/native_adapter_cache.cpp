@@ -1,6 +1,7 @@
 #include "wio/codegen/native_adapter_cache.h"
 
 #include "std_hash.h"
+#include "detail/owned_process.h"
 #include "std_serialization.h"
 #include "wio/common/filesystem/backend_workspace.h"
 #include "wio/common/filesystem/filesystem.h"
@@ -40,10 +41,10 @@ namespace wio::codegen
             std::error_code error;
             if (!std::filesystem::is_regular_file(std::filesystem::symlink_status(path, error)) || error)
                 return false;
-            const auto size = std::filesystem::file_size(path, error);
+            const auto size = std::filesystem::file_size(common::filesystem::operationPath(path), error);
             if (error || size > limit)
                 return false;
-            std::ifstream file(path, std::ios::binary);
+            std::ifstream file(common::filesystem::operationPath(path), std::ios::binary);
             bytes.resize(static_cast<std::size_t>(size));
             return file && file.read(bytes.data(), static_cast<std::streamsize>(size)) &&
                    file.peek() == std::char_traits<char>::eof();
@@ -54,7 +55,8 @@ namespace wio::codegen
 #ifdef _WIN32
             for (unsigned attempt = 0; attempt < 20; ++attempt)
             {
-                if (MoveFileExW(staged.c_str(), destination.c_str(),
+                if (MoveFileExW(common::filesystem::operationPath(staged).c_str(),
+                                common::filesystem::operationPath(destination).c_str(),
                                 MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
                     return;
                 const auto error = GetLastError();
@@ -78,12 +80,14 @@ namespace wio::codegen
         std::filesystem::create_directories(file.parent_path());
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::minutes(10);
 #ifdef _WIN32
-        const auto attributes = GetFileAttributesW(file.c_str());
+        const auto operationFile = common::filesystem::operationPath(file);
+        const auto attributes = GetFileAttributesW(operationFile.c_str());
         if (attributes != INVALID_FILE_ATTRIBUTES &&
             (attributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_DIRECTORY)))
             throw std::runtime_error("Native build lock must be an ordinary file");
-        auto handle = CreateFileW(file.c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
-                                  nullptr, OPEN_ALWAYS, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+        auto handle =
+            CreateFileW(operationFile.c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                        nullptr, OPEN_ALWAYS, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
         if (handle == INVALID_HANDLE_VALUE)
             throw std::runtime_error("Native build lock could not be opened");
         BY_HANDLE_FILE_INFORMATION information{};
@@ -97,6 +101,11 @@ namespace wio::codegen
         while (
             !LockFileEx(handle, LOCKFILE_EXCLUSIVE_LOCK | LOCKFILE_FAIL_IMMEDIATELY, 0, MAXDWORD, MAXDWORD, &overlap))
         {
+            if (process_control::cancelled())
+            {
+                CloseHandle(handle);
+                throw std::runtime_error("Native build cancelled while waiting for output lock");
+            }
             if (GetLastError() != ERROR_LOCK_VIOLATION || std::chrono::steady_clock::now() >= deadline)
             {
                 CloseHandle(handle);
@@ -118,6 +127,12 @@ namespace wio::codegen
         }
         while (::flock(descriptor_, LOCK_EX | LOCK_NB) != 0)
         {
+            if (process_control::cancelled())
+            {
+                ::close(descriptor_);
+                descriptor_ = -1;
+                throw std::runtime_error("Native build cancelled while waiting for output lock");
+            }
             if ((errno != EWOULDBLOCK && errno != EAGAIN && errno != EINTR) ||
                 std::chrono::steady_clock::now() >= deadline)
             {
@@ -154,12 +169,13 @@ namespace wio::codegen
         {
             common::filesystem::BackendWorkspace workspace(directory_);
             const auto staging = workspace.file("owner");
-            std::ofstream stream(staging, std::ios::binary);
+            std::ofstream stream(common::filesystem::operationPath(staging), std::ios::binary);
             stream << Marker;
             stream.close();
             if (!stream)
                 throw std::runtime_error("Native adapter cache ownership marker could not be written");
-            std::filesystem::copy_file(staging, marker);
+            std::filesystem::copy_file(common::filesystem::operationPath(staging),
+                                       common::filesystem::operationPath(marker));
         }
         std::string bytes;
         if (!read(marker, bytes, 128) || bytes != Marker)
@@ -176,7 +192,7 @@ namespace wio::codegen
         std::string bytes;
         if (!restoreBytes(key, bytes, false))
             return false;
-        std::ofstream output(destination, std::ios::binary);
+        std::ofstream output(common::filesystem::operationPath(destination), std::ios::binary);
         output.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
         output.close();
         std::string copied;
@@ -244,14 +260,14 @@ namespace wio::codegen
         const auto producer = workspace.file("producer");
         const auto entry = workspace.file("entry");
         {
-            std::ofstream output(producer, std::ios::binary);
+            std::ofstream output(common::filesystem::operationPath(producer), std::ios::binary);
             output.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
             output.close();
             if (!output)
                 throw std::runtime_error("Native adapter cache artifact could not be staged");
         }
         {
-            std::ofstream output(entry, std::ios::binary);
+            std::ofstream output(common::filesystem::operationPath(entry), std::ios::binary);
             output << "v1\n" << key << '\n' << expected << '\n';
             output.close();
             if (!output)
@@ -287,8 +303,10 @@ namespace wio::codegen
 
     void NativeBuildCohort::stage(const std::filesystem::path& producer, const std::filesystem::path& bytecode)
     {
-        std::filesystem::copy_file(producer, producer_);
-        std::filesystem::copy_file(bytecode, bytecode_);
+        std::filesystem::copy_file(common::filesystem::operationPath(producer),
+                                   common::filesystem::operationPath(producer_));
+        std::filesystem::copy_file(common::filesystem::operationPath(bytecode),
+                                   common::filesystem::operationPath(bytecode_));
     }
 
     void NativeBuildCohort::commit()
@@ -296,7 +314,7 @@ namespace wio::codegen
         using runtime::std_serialization::JsonQuote;
         common::filesystem::BackendWorkspace workspace(directory_);
         const auto staged = workspace.file("receipt");
-        std::ofstream output(staged, std::ios::binary);
+        std::ofstream output(common::filesystem::operationPath(staged), std::ios::binary);
         output << "wio-native-cohort-v1\n"
                << JsonQuote(common::filesystem::toUtf8(producer_)) << '\n'
                << JsonQuote(common::filesystem::toUtf8(bytecode_)) << '\n';
@@ -305,7 +323,8 @@ namespace wio::codegen
             throw std::runtime_error("Native build cohort receipt could not be staged");
         // Exclusive destination; a failed/crashed compiler never returns a
         // successful request receipt to the CLI consumer.
-        std::filesystem::copy_file(staged, receipt_);
+        std::filesystem::copy_file(common::filesystem::operationPath(staged),
+                                   common::filesystem::operationPath(receipt_));
         committed_ = true;
     }
 } // namespace wio::codegen
