@@ -13,7 +13,36 @@ indirgenmiş sözleşmenin ayrı tüketicileridir. VM yorumlayıcıdır; JIT de�
 | Shared/static library | Derlenmiş modül | Bytecode gömme wrapper'ı ve uyumlu VM runtime |
 | Dil davranışı | Aynı Wio sözleşmesi | Aynı Wio sözleşmesi |
 
-## Seçim
+## Derleyici aşamalarının sınırları
+
+Kaynak ağacındaki C++ tüketicileri `wio::pipeline`, `wio::typed_wir`,
+`wio::lowered_wir`, `wio::cpp_backend` veya `wio::bytecode_compiler` hedeflerini
+CLI facade'ından bağımsız bağlayabilir. `WIO_PIPELINE_ONLY=ON`, bunları native
+driver, VM yürütme motoru, native runtime ve generated-code toolchain olmadan
+yapılandırır. Değer tabanlı model/verifier, lowering ve backend bağımlılık
+grafiğinde frontend/semantic hedefi yoktur; yalnız AST→Typed builder bunları ister.
+
+`CompilerPipeline::run`, başarılı frontend analizini alır; analiz, doğrulanmış
+Typed WIR, canonical Lowered WIR, C++ metni veya doğrulanmış bytecode sonrasında
+durur. Trace, tahmini iş değil gerçekten başlatılan aşamaları kaydeder. Başarısız
+girdi sonraki aşamaları başlatmaz; frontend tanıları `AnalysisResult` üzerinde kalır.
+IR; tip/sembol tanımlarını, kaynak yollarını ve metadata'yı değer olarak sahiplenir.
+Kaynak AST, analyzer/tip bağlamı ve üreten thread sona erdikten sonra da yaşar.
+Frontend sahibi yalnız Typed WIR oluşturulurken canlı kalmalıdır; C++/bytecode
+üretimi bu sahibin depolamasına tutunmaz.
+
+CLI aynı API'leri kullanır. Ayrı `NativeCompilerDriver`, compile/archive/link
+için açık toolchain/girdi/cache/yayınlama durumunu alır; Wio parse etmez ve global
+CLI flag'lerini okumaz. Check için gereken native header keşif/doğrulaması frontend
+hazırlığıdır; native derleme değildir. Yalnız bytecode üretmek C++ üretmez; VM
+projesinin foreign binding veya embedding wrapper adımları yine kendi native
+build/cache işlemlerini gerektirebilir.
+
+Bunlar kaynak ağacı compiler API'leridir; kurulu embedding SDK'sı veya yeni dil
+servisi değildir. Proje/import keşfi ve CLI argümanları mevcut sahibinde kalır;
+CLI'ın tamamının reentrant olduğu iddia edilmez.
+
+## Backend seçimi
 
 ```sh
 wio project run --backend native

@@ -20,6 +20,7 @@ endfunction()
 
 set(frontend_src "${CMAKE_CURRENT_SOURCE_DIR}/src/wio_compiler")
 wio_frontend_stage(wio_common
+    "${frontend_src}/common/pack_binding.cpp"
     "${frontend_src}/common/utility.cpp"
     "${frontend_src}/common/filesystem/filesystem.cpp")
 target_link_libraries(wio_common PUBLIC dtlog)

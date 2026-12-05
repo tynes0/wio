@@ -1,6 +1,6 @@
 {
   "name": "encoding",
-  "baseline": "0.20.25",
+  "baseline": "0.20.26",
   "sourcePath": "std/encoding.wio",
   "sourceSha256": "239f948cfd05c0bacce1730897aed8cfe1c9b98ebc44b10c91be756294beced2",
   "overview": {

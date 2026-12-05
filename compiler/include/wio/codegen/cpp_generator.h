@@ -8,6 +8,7 @@
 #include "wio/ast/ast.h"
 #include "wio/ast/ast_visitor.h"
 #include "wio/codegen/mangler.h"
+#include "wio/common/build_target.h"
 
 namespace wio::codegen
 {
@@ -19,14 +20,15 @@ namespace wio::codegen
     class CppGenerator : public ASTVisitor
     {
     public:
-        CppGenerator();
-        
+        explicit CppGenerator(BuildTarget target = BuildTarget::Executable);
+
         std::string generate(const Ref<Program>& program);
 
 #include "../ast/visitor_overloads.def"
 
     private:
         friend class detail::ModuleApiEmitter;
+        BuildTarget buildTarget_;
 
         std::stringstream buffer_;
         std::stringstream header_;

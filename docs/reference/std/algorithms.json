@@ -1,6 +1,6 @@
 {
   "name": "algorithms",
-  "baseline": "0.20.25",
+  "baseline": "0.20.26",
   "sourcePath": "std/algorithms.wio",
   "sourceSha256": "74aa3f8326e03498a79926cd4a5c820c2012876dd44d99820d817a0cfc57e09b",
   "overview": {

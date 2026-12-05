@@ -468,7 +468,7 @@
                                   const std::unordered_map<const sema::StructType*, const ObjectDeclaration*>& objectDeclarations,
                                   const std::unordered_map<const sema::StructType*, const ComponentDeclaration*>& componentDeclarations)
         {
-            auto& typeContext = Compiler::get().getTypeContext();
+            auto& typeContext = sema::TypeContext::current();
             auto isAbiSafeType = [&](const Ref<sema::Type>& type)
             {
                 return getAbiTypeEnumName(type) != "WIO_ABI_UNKNOWN";

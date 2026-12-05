@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      pipeline_only:
+        description: "Qualify IR ownership, stop points, independent backends and native driver consumers"
+        type: boolean
+        default: false
       frontend_only:
         description: "Run independent frontend API and transitive semantic/WIR/CLI consumers"
         type: boolean
@@ -97,6 +101,9 @@ permissions:
   contents: read
 
 jobs:
+  pipeline:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.pipeline_only }}
+    uses: ./.github/workflows/pipeline-boundaries.yml
   frontend:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.frontend_only }}
     uses: ./.github/workflows/frontend-foundation.yml

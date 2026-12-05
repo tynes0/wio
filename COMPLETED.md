@@ -10,6 +10,31 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Shared compiler frontend — 0.20.25, 2026-12-05
+
+- [x] Split syntax/semantic targets and provide owning AnalysisSession/results
+  with explicit target/warning policy, scoped type contexts and diagnostics.
+- [x] Reuse the same semantic API from CLI check. Source-tree frontend consumers
+  link independently of driver/WIR/bytecode/VM/runtime; embedded MSVC consumers
+  inherit their host CRT. No installed frontend SDK or language service claim.
+- [x] Published qualification: 48 consumer gates and one external frontend gate
+  per Windows/Linux/Intel macOS; installed native/VM and SDK lifecycle acceptance.
+  See the 0.20.25 release record; these are not full-suite passes.
+
+## IR and backend/driver boundaries — 0.20.26 implementation
+
+- [x] Separate value-owned WIR model/verifier, Typed bridge, lowering, C++ and
+  bytecode targets. Extract shared pack spelling support to keep lowering free
+  of AST/sema linkage. Source-tree pipeline-only consumers need no native driver,
+  VM runtime or generated-code compiler configuration.
+- [x] Share CompilerPipeline stage composition across CLI emit/build paths;
+  an explicit NativeCompilerDriver owns native compile/archive/link/publication
+  operations, with separated process and diagnostic support. CLI/project/import
+  state remains with its existing owner; this is not a fully reentrant CLI.
+- [x] Add detached frontend/thread ownership, IR-only link and actual CLI trace
+  stop-point regressions. Final platform/package qualification belongs to the
+  release record; implementation completion is not a full-suite pass claim.
+
 ## Nullable-flow and object field places — 0.20.16, 2026-12-02
 
 - [x] Share true/false nullability facts between compound logical conditions,

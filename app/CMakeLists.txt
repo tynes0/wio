@@ -32,6 +32,7 @@ add_executable(wio_app
     vm_runner.cpp
     vm_runner.h
 )
+add_dependencies(wio_app wio_runtime_backend)
 
 set_target_properties(wio_app PROPERTIES
     OUTPUT_NAME "wio"

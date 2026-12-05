@@ -4,6 +4,7 @@
   "registrationLabels": {
     "compiler/CMakeLists.txt": ["scope:compiler"],
     "compiler/Frontend.cmake": ["scope:compiler", "frontend"],
+    "compiler/Pipeline.cmake": ["scope:compiler", "pipeline"],
     "runtime/CMakeLists.txt": ["scope:runtime"],
     "vm/CMakeLists.txt": ["scope:vm"],
     "sdk/CMakeLists.txt": ["scope:sdk"],
@@ -19,6 +20,11 @@
     "tests/cmake/WorkspaceCleanupTests.cmake": ["scope:tooling"]
   },
   "areas": {
+    "pipeline": {
+      "paths": ["compiler/Pipeline.cmake", "compiler/Driver.cmake", "compiler/include/wio/pipeline/**", "compiler/src/wio_compiler/pipeline/**", "compiler/include/wio/driver/**", "compiler/src/wio_compiler/driver/**", "tests/pipeline_api_test.cpp", "tests/pipeline_ir_consumer_test.cpp", "tests/projects/pipeline_consumer/**", "tests/cli/pipeline_boundaries.py"],
+      "selectors": [{"any": ["pipeline", "stage-boundary", "scope:compiler"]}],
+      "consumers": ["typed", "cpp", "bytecode", "cli"]
+    },
     "workspace-cleanup": {
       "paths": ["tools/workspace_cleanup.py", "tools/archive_workspace_evidence.py", "tests/tools/test_*workspace*.py", "tests/cmake/WorkspaceCleanupTests.cmake"],
       "selectors": [{"any": ["workspace"]}],

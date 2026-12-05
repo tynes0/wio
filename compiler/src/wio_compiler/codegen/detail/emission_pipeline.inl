@@ -49,7 +49,7 @@
             lockedRefType = node.returnType->refType.Lock();
 
         if (!lockedRefType)
-            lockedRefType = Compiler::get().getTypeContext().getVoid();
+            lockedRefType = sema::TypeContext::current().getVoid();
 
         if (node.isAsync)
         {

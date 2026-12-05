@@ -1,5 +1,7 @@
 #pragma once
 
+#include "wio/common/pack_binding.h"
+
 #include "wio/sema/constant_evaluator.h"
 #include "wio/sema/type.h"
 
@@ -20,11 +22,12 @@ namespace wio::sema::generic_support
         std::unordered_map<std::string, std::string> packAliases;
     };
 
-    enum class PackElementBindingKind : std::uint8_t
-    {
-        Absolute,
-        FromEnd
-    };
+    using common::pack_binding::makePackElementBindingName;
+    using common::pack_binding::makePackTailElementBindingName;
+    using common::pack_binding::PackElementBindingKind;
+    using common::pack_binding::ParsedPackElementBinding;
+    using common::pack_binding::tryParsePackElementBindingName;
+    using common::pack_binding::tryResolveConcretePackElementIndex;
 
     enum class SymbolicPackNameMode : std::uint8_t
     {
@@ -32,12 +35,6 @@ namespace wio::sema::generic_support
         Normalized
     };
 
-    struct ParsedPackElementBinding
-    {
-        std::string packName;
-        std::size_t value = 0;
-        PackElementBindingKind kind = PackElementBindingKind::Absolute;
-    };
 
     struct PackSizeReference
     {
@@ -49,13 +46,6 @@ namespace wio::sema::generic_support
         const std::vector<std::string>& parameterNames,
         const std::vector<Ref<Type>>& typeArguments);
 
-    std::string makePackElementBindingName(const std::string& packName, std::size_t index);
-    std::string makePackTailElementBindingName(const std::string& packName, std::size_t distanceFromEnd);
-    std::string makePackElementBindingName(const ParsedPackElementBinding& binding);
-    std::optional<ParsedPackElementBinding> tryParsePackElementBindingName(std::string_view name);
-    std::optional<std::size_t> tryResolveConcretePackElementIndex(
-        const ParsedPackElementBinding& binding,
-        std::size_t packSize);
     std::optional<ParsedPackElementBinding> findUnavailablePackElement(const Ref<Type>& type,
                                                                        const GenericBindingSet& bindings);
     std::optional<std::string> tryGetSymbolicPackReferenceName(const Ref<Type>& type);

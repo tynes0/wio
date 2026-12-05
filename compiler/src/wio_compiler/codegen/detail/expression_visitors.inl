@@ -1335,7 +1335,7 @@
             emit(toCppType(intrinsicFunctionType->returnType));
             emit(" { return ");
 
-            auto& typeContext = Compiler::get().getTypeContext();
+            auto& typeContext = sema::TypeContext::current();
             Ref<sema::Type> declarationTaskType = resolvedTaskType;
             std::string functionName;
             std::vector<Ref<sema::Type>> declarationParams;
@@ -1413,7 +1413,7 @@
                 valueType = resolvedReceiverType.AsFast<sema::DictionaryType>()->valueType;
             else if (resolvedReceiverType && resolvedReceiverType->kind() == sema::TypeKind::Primitive &&
                      resolvedReceiverType.AsFast<sema::PrimitiveType>()->name == "string")
-                valueType = Compiler::get().getTypeContext().getChar();
+                valueType = sema::TypeContext::current().getChar();
             if (!valueType)
                 return false;
 
@@ -1502,10 +1502,11 @@
                     auto declarationFunctionType = memberSym->type.AsFast<sema::FunctionType>();
                     if (containsGenericParameterTypeForCodegen(declarationFunctionType))
                     {
-                        funcType = Compiler::get().getTypeContext().getOrCreateFunctionType(
-                            declarationFunctionType->returnType,
-                            getLeadingParameterTypes(declarationFunctionType, funcType->paramTypes.size())
-                        ).AsFast<sema::FunctionType>();
+                        funcType = sema::TypeContext::current()
+                                       .getOrCreateFunctionType(declarationFunctionType->returnType,
+                                                                getLeadingParameterTypes(declarationFunctionType,
+                                                                                         funcType->paramTypes.size()))
+                                       .AsFast<sema::FunctionType>();
                     }
                 }
 
@@ -1539,10 +1540,12 @@
                         auto declarationFunctionType = memberSym->overloads.front()->type.AsFast<sema::FunctionType>();
                         if (containsGenericParameterTypeForCodegen(declarationFunctionType))
                         {
-                            funcType = Compiler::get().getTypeContext().getOrCreateFunctionType(
-                                declarationFunctionType->returnType,
-                                getLeadingParameterTypes(declarationFunctionType, funcType->paramTypes.size())
-                            ).AsFast<sema::FunctionType>();
+                            funcType =
+                                sema::TypeContext::current()
+                                    .getOrCreateFunctionType(
+                                        declarationFunctionType->returnType,
+                                        getLeadingParameterTypes(declarationFunctionType, funcType->paramTypes.size()))
+                                    .AsFast<sema::FunctionType>();
                         }
                     }
                     emit(Mangler::mangleFunction(memberSym->name, funcType->paramTypes));
@@ -1582,10 +1585,13 @@
                             auto declarationFunctionType = memberSym->type.AsFast<sema::FunctionType>();
                             if (containsGenericParameterTypeForCodegen(declarationFunctionType))
                             {
-                                mangledFunctionType = Compiler::get().getTypeContext().getOrCreateFunctionType(
-                                    declarationFunctionType->returnType,
-                                    getLeadingParameterTypes(declarationFunctionType, mangledFunctionType->paramTypes.size())
-                                ).AsFast<sema::FunctionType>();
+                                mangledFunctionType =
+                                    sema::TypeContext::current()
+                                        .getOrCreateFunctionType(
+                                            declarationFunctionType->returnType,
+                                            getLeadingParameterTypes(declarationFunctionType,
+                                                                     mangledFunctionType->paramTypes.size()))
+                                        .AsFast<sema::FunctionType>();
                             }
                         }
 
@@ -1615,10 +1621,13 @@
                             auto declarationFunctionType = memberSym->overloads.front()->type.AsFast<sema::FunctionType>();
                             if (containsGenericParameterTypeForCodegen(declarationFunctionType))
                             {
-                                mangledFunctionType = Compiler::get().getTypeContext().getOrCreateFunctionType(
-                                    declarationFunctionType->returnType,
-                                    getLeadingParameterTypes(declarationFunctionType, mangledFunctionType->paramTypes.size())
-                                ).AsFast<sema::FunctionType>();
+                                mangledFunctionType =
+                                    sema::TypeContext::current()
+                                        .getOrCreateFunctionType(
+                                            declarationFunctionType->returnType,
+                                            getLeadingParameterTypes(declarationFunctionType,
+                                                                     mangledFunctionType->paramTypes.size()))
+                                        .AsFast<sema::FunctionType>();
                             }
                         }
 
@@ -1967,10 +1976,11 @@
                 const size_t emittedParameterCount = std::min(
                     mangledFunctionType->paramTypes.size(),
                     node.arguments.size() + 1);
-                mangledFunctionType = Compiler::get().getTypeContext().getOrCreateFunctionType(
-                    mangledFunctionType->returnType,
-                    getLeadingParameterTypes(mangledFunctionType, emittedParameterCount)
-                ).AsFast<sema::FunctionType>();
+                mangledFunctionType =
+                    sema::TypeContext::current()
+                        .getOrCreateFunctionType(mangledFunctionType->returnType,
+                                                 getLeadingParameterTypes(mangledFunctionType, emittedParameterCount))
+                        .AsFast<sema::FunctionType>();
             }
             if (!calleeSym->genericParameterNames.empty())
             {
@@ -1993,12 +2003,13 @@
                     else
                     {
                         const size_t visibleArgumentOffset = calleeSym->flags.get_isExtension() ? 1 : 0;
-                        mangledFunctionType = Compiler::get().getTypeContext().getOrCreateFunctionType(
-                            declarationFunctionType->returnType,
-                            getLeadingParameterTypes(
-                                declarationFunctionType,
-                                node.arguments.size() + visibleArgumentOffset)
-                        ).AsFast<sema::FunctionType>();
+                        mangledFunctionType =
+                            sema::TypeContext::current()
+                                .getOrCreateFunctionType(
+                                    declarationFunctionType->returnType,
+                                    getLeadingParameterTypes(declarationFunctionType,
+                                                             node.arguments.size() + visibleArgumentOffset))
+                                .AsFast<sema::FunctionType>();
                     }
                 }
             }

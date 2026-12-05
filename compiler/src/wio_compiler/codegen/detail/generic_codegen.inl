@@ -147,12 +147,10 @@
                 explicitTypeArguments
             );
             auto instantiatedScope = structType->structScope.Lock();
-            auto instantiatedType = Compiler::get().getTypeContext().getOrCreateStructType(
-                structType->name,
-                instantiatedScope,
-                structType->isObject,
-                structType->isInterface
-            ).AsFast<sema::StructType>();
+            auto instantiatedType = sema::TypeContext::current()
+                                        .getOrCreateStructType(structType->name, instantiatedScope,
+                                                               structType->isObject, structType->isInterface)
+                                        .AsFast<sema::StructType>();
 
             instantiatedType->scopePath = structType->scopePath;
             instantiatedType->genericParameterNames = structType->genericParameterNames;
@@ -195,7 +193,7 @@
             if (!current)
                 return nullptr;
 
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = sema::TypeContext::current();
 
             // NOLINTNEXTLINE(clang-diagnostic-switch-enum)
             switch (current->kind())

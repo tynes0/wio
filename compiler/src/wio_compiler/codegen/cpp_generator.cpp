@@ -8,7 +8,7 @@
 #include "wio/common/filesystem/filesystem.h"
 #include "wio/common/operator_overload.h"
 #include "wio/common/utility.h"
-#include "compiler.h"
+#include "wio/sema/type_context.h"
 #include "wio/common/logger.h"
 #include "wio/sema/symbol.h"
 #include "wio/sema/scope_lookup.h"

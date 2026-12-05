@@ -1,7 +1,9 @@
 // Member implementation group for the owning compiler subsystem.
 // Included inside its existing wio namespace to keep one definition surface.
 
-    CppGenerator::CppGenerator() = default;
+CppGenerator::CppGenerator(BuildTarget target) : buildTarget_(target)
+{
+}
 
     bool CppGenerator::emitAnyBoxingIfNeeded(const NodePtr<Expression>& expression, const Ref<sema::Type>& expectedType)
     {
@@ -265,10 +267,10 @@
             if (declarationFunctionType->hasParameterPack)
                 return declarationFunctionType;
 
-            return Compiler::get().getTypeContext().getOrCreateFunctionType(
-                declarationFunctionType->returnType,
-                getLeadingParameterTypes(declarationFunctionType, argumentCount)
-            ).AsFast<sema::FunctionType>();
+            return sema::TypeContext::current()
+                .getOrCreateFunctionType(declarationFunctionType->returnType,
+                                         getLeadingParameterTypes(declarationFunctionType, argumentCount))
+                .AsFast<sema::FunctionType>();
         }
 
         return declarationFunctionType;
