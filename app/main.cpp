@@ -124,7 +124,6 @@ namespace
 
 int main(int argc, char* argv[])
 {
-    wio::process_control::CancellationScope cancellation;
 #if defined(_MSC_VER) && defined(_DEBUG)
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 #endif
@@ -157,6 +156,9 @@ int main(int argc, char* argv[])
         }
     }
 
+    // VM execution retains its runtime/OS signal policy. Build cancellation
+    // must not swallow Ctrl+C while an unlimited interpreter loop is running.
+    wio::process_control::CancellationScope cancellation;
     if (shouldUseSelfHostedCli(argc, argv))
     {
         const std::filesystem::path companion = selfHostedCliPath(argc > 0 ? argv[0] : nullptr);

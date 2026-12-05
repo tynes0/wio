@@ -98,3 +98,6 @@ __pycache__/
 # C# benchmark reference caches (including IDE-triggered restore).
 /tests/performance/**/obj/
 /tests/performance/**/bin/
+# OS-owned compiler/publication lease identities (deliberately retained).
+*.build-lock
+*.package-lock

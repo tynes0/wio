@@ -197,6 +197,33 @@ class Lifecycle(unittest.TestCase):
         self.assertEqual(rebuilt.returncode, 0, rebuilt.stdout + rebuilt.stderr)
         self.assertEqual(subprocess.run([str(image)]).returncode, 37)
 
+    def test_embedded_vm_keeps_interrupt_policy(self):
+        if not options.wio:
+            self.skipTest('Compiler integration requires --wio')
+        source = self.root / 'loop.wio'
+        source.write_text('fn Entry() -> i32 { while (true) {} return 0; }\n')
+        environment = os.environ.copy()
+        environment['WIO_ROOT'] = str(options.root)
+        output = self.root / 'loop.exe'
+        encoded = subprocess.run([str(options.wio), str(source), '--no-builtin', '--emit-bytecode',
+                                  '--output', str(output)], env=environment,
+                                 capture_output=True, timeout=30)
+        self.assertEqual(encoded.returncode, 0, encoded.stdout + encoded.stderr)
+        flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0
+        process = subprocess.Popen([str(options.wio), '--vm-run-bytecode', str(output.with_suffix('.wiob')),
+                                    '--instruction-limit', '0'], env=environment,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=flags)
+        try:
+            time.sleep(.3)
+            self.assertIsNone(process.poll(), 'VM loop did not start')
+            process.send_signal(signal.CTRL_BREAK_EVENT if os.name == 'nt' else signal.SIGINT)
+            process.communicate(timeout=5)
+            self.assertNotEqual(process.returncode, 0)
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.communicate()
+
 
 if __name__ == '__main__':
     os.environ['PYTHONIOENCODING'] = 'utf-8'
