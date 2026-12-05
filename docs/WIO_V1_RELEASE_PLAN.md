@@ -343,6 +343,65 @@ earlier families and fix severe correctness, scaling or performance regressions
 when found rather than waiting for `0.24.x`. Remaining lifecycle/borrow/cleanup
 and compatibility hardening belongs to the existing gates, not new feature scope.
 
+### Real-project portfolio after language/std closure (accepted 2026-12-05)
+
+After **both 0.20.x and 0.21.x close**, replace all existing projects under
+`examples/` with a deliberate real-project portfolio. This is scheduled work,
+not authorization to remove them during the current 0.20.x patches. Before
+deletion, inventory test/build/package/doc consumers, relocate necessary
+regression inputs into `tests/`, update their references, and preserve benchmark
+history and manually authored work. Preserve Git history; old demonstrations
+must not be the only copy of a correctness test.
+
+Stable backlog IDs and delivery order:
+
+1. **APP-01 - Portfolio retirement/migration.** Perform the dependency audit
+   and scoped replacement above. Publish runnable setup instructions for the
+   replacement projects; do not retain stale examples as a parallel supported
+   product surface.
+2. **APP-02 - Wio-first 3D engine with a small polished editor.** Start after
+   language/std closure, alongside the later tooling/product families. Engine
+   and editor behavior belongs in Wio. Use direct OpenGL instead of raylib or
+   another engine framework; native window/context creation, GL entry-point
+   loading, input and OS adapters remain small, documented boundaries. Start
+   with scene hierarchy, transforms, editor camera, mesh/material/light editing,
+   picking and scene serialization, plus a visually coherent sample scene.
+   This is a bounded application, not a promise to build a commercial engine
+   or expand the frozen language scope. OpenGL platform limits must be stated;
+   Windows-first prototyping does not establish full platform parity.
+3. **APP-03 - Cafe-management application with a C++ GUI host.** Wio receives
+   user requests and owns application/business rules through a typed API;
+   C++ owns the desktop UI/platform shell. Exercise tables, orders, menu/stock,
+   persistence, invalid requests, callbacks and script startup/shutdown. Use
+   fake data and explicit transactional/error behavior rather than claiming
+   production payment or fiscal compliance. A Windows-Forms-like UX is the
+   intent, not a requirement to add a .NET dependency. Choose the GUI toolkit
+   separately. Prototype after 0.21.x; final SDK hosting acceptance belongs to
+   0.23.x and must not be claimed before that kit is ready.
+4. **APP-04 - TraceLab (proposed third project), after 0.23.x.** A telemetry
+   analysis/replay and alert tool with the primary domain implementation in a
+   Wio library. A deliberately small C++ host calls it through the installed
+   Wio SDK, feeds typed batches and consumes structured reports/callbacks.
+   Exercise data ownership, error propagation, cancellation and the supported
+   module lifecycle/save-state contracts. Unlike APP-03's native application
+   dispatching scripts, this makes a reusable Wio subsystem the main product.
+   Final name, visualization toolkit and data source remain design choices.
+
+**Performance reference, not just an FPS demo:** freeze scene/assets, workload,
+replay input and correctness checks before the heavy passes. Record native and
+VM Debug/Release build/startup times, CPU/GPU frame time, p50/p95/p99 frame
+latency, memory and allocations. Report vsync, resolution, hardware and driver
+versions; separate GPU-bound rendering and native GL-call costs from Wio
+simulation/runtime costs. Compare equivalent controlled runs, never change
+scene quality to manufacture a gain, and do not substitute this application
+for focused C++/Wio/C#/Python or compute-only benchmarks. Native and VM must
+preserve observable behavior; their performance need not match. Baselines are
+established before 0.24.x, then reused through 0.24.x/0.25.x/0.26.x.
+
+The portfolio supplements existing real-project acceptance gates. It does not
+change the release-family order, reopen already closed patches, or turn a
+missing editor/engine feature into a new compiler-language v1 blocker.
+
 ### Explicit 0.20.x remaining-work ledger (reaffirmed 2026-11-30)
 
 The owner reaffirmed the following nine work items after 0.20.9. They must not
