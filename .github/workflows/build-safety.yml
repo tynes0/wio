@@ -2,7 +2,15 @@ name: build and artifact safety
 
 on:
   workflow_dispatch:
+    inputs:
+      windows_paths_only:
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      windows_paths_only:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-15-intel]
+        os: ${{ inputs.windows_paths_only && fromJSON('["windows-latest"]') || fromJSON('["windows-latest", "ubuntu-latest", "macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -28,8 +36,10 @@ jobs:
           install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
       - name: Select GNU Windows host and generated toolchain
         if: runner.os == 'Windows'
-        shell: cmd
-        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
+        shell: pwsh
+        run: |
+          $compiler = (Get-Command g++.exe -ErrorAction Stop).Source
+          Split-Path -Parent $compiler | Out-File -FilePath $env:GITHUB_PATH -Append
       - name: Configure focused product build
         if: runner.os != 'Windows'
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -43,6 +53,7 @@ jobs:
           wio_backend_workspace_test wio_native_snapshot_workspace_test
           wio_native_adapter_cache_test wio_native_dependency_snapshot_test
       - name: Qualify affected build, cancellation, cache and library gates
+        if: ${{ !inputs.windows_paths_only }}
         env:
           WIO_ROOT: ${{ github.workspace }}
         run: >
@@ -51,13 +62,19 @@ jobs:
           -R "^(wio_build_lifecycle|wio_process_(utf8_project|runtime_stress)|wio_backend_(workspace|unicode_outputs)|wio_native_(adapter_cache|dependency_snapshot|snapshot_workspace)|wio_test_std_(process_run_smoke_run|process_executable_path_run|fs_recursive_run|fs_executable_run)|wio_test_async_process(_stream)?_run|wio_vm_(library_bytecode_first|library_native_cache|native_adapter_cache|project_frozen_inputs)|wio_test_(self_hosted_cli_smoke|package_cli_smoke))$"
       - name: Qualify deep Unicode wrapper paths and relocated packages
         if: runner.os == 'Windows'
-        run: >
-          python tests/cli/vm_library_bytecode_first.py
-          --wio build/app/wio.exe --wio-root . --build build --scratch build/path-stress
-          --cxx C:/msys64/ucrt64/bin/g++.exe --generator Ninja --config Release
-          --mingw C:/msys64/ucrt64/bin --path-stress --keep-scratch
-          StandardLibraries.test_shared StandardLibraries.test_static
-          StandardLibraries.test_shared_without_host StandardLibraries.test_static_without_host
+        shell: pwsh
+        run: |
+          $line = Get-Content build/CMakeCache.txt | Where-Object { $_ -match '^CMAKE_CXX_COMPILER:FILEPATH=' }
+          if (-not $line) { throw 'Configured C++ compiler was not recorded' }
+          $compiler = ($line -split '=', 2)[1]
+          if (-not (Test-Path -LiteralPath $compiler -PathType Leaf)) { throw "Missing configured compiler: $compiler" }
+          $bin = Split-Path -Parent $compiler
+          python tests/cli/vm_library_bytecode_first.py `
+            --wio build/app/wio.exe --wio-root . --build build --scratch build/path-stress `
+            --cxx $compiler --generator Ninja --config Release `
+            --mingw $bin --path-stress --keep-scratch `
+            StandardLibraries.test_shared StandardLibraries.test_static `
+            StandardLibraries.test_shared_without_host StandardLibraries.test_static_without_host
       - name: Preserve scoped evidence
         if: always()
         uses: actions/upload-artifact@v4
