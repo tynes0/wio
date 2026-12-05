@@ -19,7 +19,7 @@ void SemanticAnalyzer::visit(ArrayAccessExpression& node)
 
     if (!resolvedObjType)
     {
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -141,7 +141,7 @@ void SemanticAnalyzer::visit(ArrayAccessExpression& node)
 
             if (!validateStructMemberAccess(currentStructType_, ownerType, candidateSymbol, node.location()))
             {
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
@@ -307,15 +307,15 @@ void SemanticAnalyzer::visit(ArrayAccessExpression& node)
         {
             WIO_LOG_ADD_ERROR(node.location(), "Ambiguous overload for operator '[]' with operand types '{}' and '{}'.",
                               objType ? objType->toString() : "<unknown>", idxType ? idxType->toString() : "<unknown>");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return true;
         }
 
         node.referencedSymbol = bestCandidate->symbol;
         node.operatorDispatchKind = bestCandidate->dispatchKind;
         node.overloadFunctionType = bestCandidate->functionType.AsFast<Type>();
-        node.refType = bestCandidate->functionType ? bestCandidate->functionType->returnType
-                                                   : Compiler::get().getTypeContext().getUnknown();
+        node.refType =
+            bestCandidate->functionType ? bestCandidate->functionType->returnType : TypeContext::current().getUnknown();
         return true;
     };
 
@@ -332,13 +332,13 @@ void SemanticAnalyzer::visit(ArrayAccessExpression& node)
         {
             WIO_LOG_ADD_ERROR(node.index->location(),
                               "Pack indexing requires a non-negative compile-time integer index.");
-            return Compiler::get().getTypeContext().getUnknown();
+            return TypeContext::current().getUnknown();
         }
 
         if (indexBinding->kind == PackElementBindingKind::FromEnd && indexBinding->value == 0)
         {
             WIO_LOG_ADD_ERROR(node.index->location(), "Pack indexing from '.size' must subtract at least 1.");
-            return Compiler::get().getTypeContext().getUnknown();
+            return TypeContext::current().getUnknown();
         }
 
         if (!elementTypes.empty())
@@ -364,7 +364,7 @@ void SemanticAnalyzer::visit(ArrayAccessExpression& node)
             }
 
             WIO_LOG_ADD_ERROR(node.index->location(), "Pack index is out of range for size {}.", elementTypes.size());
-            return Compiler::get().getTypeContext().getUnknown();
+            return TypeContext::current().getUnknown();
         }
 
         ParsedPackElementBinding reboundBinding = *indexBinding;
@@ -406,7 +406,7 @@ void SemanticAnalyzer::visit(ArrayAccessExpression& node)
         WIO_LOG_ADD_ERROR(node.object->location(),
                           "Type '{}' is not an array, dictionary, string, or text and cannot be indexed.",
                           objType->toString());
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -451,8 +451,7 @@ void SemanticAnalyzer::visit(ArrayAccessExpression& node)
         return;
     }
 
-    node.refType = isTextType(resolvedObjType) ? Compiler::get().getTypeContext().getText()
-                                               : Compiler::get().getTypeContext().getChar();
+    node.refType = isTextType(resolvedObjType) ? TypeContext::current().getText() : TypeContext::current().getChar();
 }
 
 void SemanticAnalyzer::visit(MemberAccessExpression& node)
@@ -478,7 +477,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
 
         if (!isNamespace && (!lockedType || lockedType->isUnknown()))
         {
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
         leftType = lockedType;
@@ -490,7 +489,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
         WIO_LOG_ADD_ERROR(node.object->location(),
                           "Member access requires a non-null value, but '{}' is nullable. Check it against null first.",
                           leftType ? leftType->toString() : "<unknown>");
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
     if (resolvedLeftType &&
@@ -498,7 +497,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
          resolvedLeftType->kind() == TypeKind::ValuePackView || resolvedLeftType->kind() == TypeKind::TypePackView ||
          resolvedLeftType->kind() == TypeKind::PackStorage))
     {
-        auto& typeContext = Compiler::get().getTypeContext();
+        auto& typeContext = TypeContext::current();
         const auto memberName = node.member->token.value;
 
         auto resolvePackName = [&]() -> std::string
@@ -628,7 +627,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
     auto resolveIntrinsicMemberOnType = [&](const Ref<Type>& candidateType) -> bool
     {
         auto overloads =
-            resolveIntrinsicMemberOverloads(Compiler::get().getTypeContext(), candidateType, node.member->token.value);
+            resolveIntrinsicMemberOverloads(TypeContext::current(), candidateType, node.member->token.value);
         if (!overloads.empty())
         {
             if (overloads.size() == 1)
@@ -646,7 +645,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                         optionPayloadType = resolvedCandidate.AsFast<DictionaryType>()->valueType;
                     else if (resolvedCandidate && resolvedCandidate->kind() == TypeKind::Primitive &&
                              resolvedCandidate.AsFast<PrimitiveType>()->name == "string")
-                        optionPayloadType = Compiler::get().getTypeContext().getChar();
+                        optionPayloadType = TypeContext::current().getChar();
                     Ref<Symbol> optionSymbol = resolveQualifiedSymbol(currentScope_, "std::Option");
                     auto optionStruct =
                         optionSymbol && optionSymbol->type && optionSymbol->type->kind() == TypeKind::Struct
@@ -656,13 +655,13 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     {
                         WIO_LOG_ADD_ERROR(node.member->location(),
                                           "Container Get requires the built-in std::Option<T> module.");
-                        node.refType = Compiler::get().getTypeContext().getUnknown();
+                        node.refType = TypeContext::current().getUnknown();
                         return true;
                     }
 
                     Ref<Type> optionType =
                         instantiateGenericStructType(optionStruct, {optionPayloadType}, node.location());
-                    resolution.memberType = Compiler::get().getTypeContext().getOrCreateFunctionType(
+                    resolution.memberType = TypeContext::current().getOrCreateFunctionType(
                         optionType, resolution.memberType.AsFast<FunctionType>()->paramTypes);
                 }
                 else if (resolution.member == IntrinsicMember::TaskPoll)
@@ -691,10 +690,10 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     {
                         WIO_LOG_ADD_ERROR(node.member->location(),
                                           "Task Poll requires the built-in std::async task module.");
-                        node.refType = Compiler::get().getTypeContext().getUnknown();
+                        node.refType = TypeContext::current().getUnknown();
                         return true;
                     }
-                    resolution.memberType = Compiler::get().getTypeContext().getOrCreateFunctionType(pollType, {});
+                    resolution.memberType = TypeContext::current().getOrCreateFunctionType(pollType, {});
                 }
                 else if (resolution.member == IntrinsicMember::TaskWithin)
                 {
@@ -705,8 +704,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     Ref<Type> resultType = nullptr;
                     if (taskType && taskType->valueType && taskType->valueType->isVoid())
                     {
-                        resultType = Compiler::get().getTypeContext().getOrCreateAsyncTaskType(
-                            Compiler::get().getTypeContext().getBool());
+                        resultType = TypeContext::current().getOrCreateAsyncTaskType(TypeContext::current().getBool());
                     }
                     else if (taskType)
                     {
@@ -719,18 +717,18 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                         {
                             Ref<Type> optionType =
                                 instantiateGenericStructType(optionStruct, {taskType->valueType}, node.location());
-                            resultType = Compiler::get().getTypeContext().getOrCreateAsyncTaskType(optionType);
+                            resultType = TypeContext::current().getOrCreateAsyncTaskType(optionType);
                         }
                     }
                     if (!resultType)
                     {
                         WIO_LOG_ADD_ERROR(node.member->location(),
                                           "Task Within requires the built-in std::async and std::Option modules.");
-                        node.refType = Compiler::get().getTypeContext().getUnknown();
+                        node.refType = TypeContext::current().getUnknown();
                         return true;
                     }
-                    resolution.memberType = Compiler::get().getTypeContext().getOrCreateFunctionType(
-                        resultType, {Compiler::get().getTypeContext().getU64()});
+                    resolution.memberType =
+                        TypeContext::current().getOrCreateFunctionType(resultType, {TypeContext::current().getU64()});
                 }
                 node.intrinsicMember = resolution.member;
                 node.refType = resolution.memberType;
@@ -746,7 +744,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
             }
             else
             {
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 node.intrinsicMember = IntrinsicMember::None;
                 node.intrinsicOverloadMembers.reserve(overloads.size());
                 node.intrinsicOverloadTypes.reserve(overloads.size());
@@ -758,7 +756,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                 }
 
                 if (auto memberId = node.member.Get(); memberId)
-                    memberId->refType = Compiler::get().getTypeContext().getUnknown();
+                    memberId->refType = TypeContext::current().getUnknown();
             }
 
             return true;
@@ -769,7 +767,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
             WIO_LOG_ADD_ERROR(node.member->location(),
                               "Static arrays do not support member '{}'. Use a dynamic array instead.",
                               node.member->token.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return true;
         }
 
@@ -797,7 +795,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
             WIO_LOG_ADD_ERROR(node.member->location(),
                               "Cannot access member '{}'. The left-hand side has no resolved type.",
                               node.member->token.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -849,7 +847,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                                   "Cannot access member '{}'. Reference points to '{}', which is not a struct, array, "
                                   "dictionary, or string.",
                                   node.member->token.value, referredType ? referredType->toString() : "Unknown");
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
         }
@@ -889,7 +887,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
             if (fullType && !fullType->paramTypes.empty())
             {
                 std::vector<Ref<Type>> visibleParameters(fullType->paramTypes.begin() + 1, fullType->paramTypes.end());
-                Ref<Type> visibleType = Compiler::get().getTypeContext().getOrCreateFunctionType(
+                Ref<Type> visibleType = TypeContext::current().getOrCreateFunctionType(
                     fullType->returnType, visibleParameters, fullType->hasParameterPack);
 
                 auto receiverType = fullType->paramTypes.front();
@@ -937,7 +935,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
         std::string ownerName = leftType ? leftType->toString() : (leftSymbol ? leftSymbol->name : "<unknown>");
         WIO_LOG_ADD_ERROR(node.member->location(), "Member not found: '{}' in '{}'", node.member->token.value,
                           ownerName);
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -996,7 +994,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                 WIO_LOG_ADD_ERROR(
                     node.location(), "Member '{}' is unavailable on '{}': pack element '{}' is out of range.",
                     foundMember->name, ownerTypeName, generic_support::makePackElementBindingName(*element));
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
         }
@@ -1135,7 +1133,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                 WIO_LOG_ADD_ERROR(
                     node.location(),
                     "The '?()' propagation syntax requires the enclosing function to return std::Result<T>.");
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return false;
             }
 
@@ -1153,7 +1151,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             WIO_LOG_ADD_ERROR(node.location(),
                               "The '!()' unwrap syntax requires the called function to return std::Result<T>.");
         }
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return false;
     };
 
@@ -1175,7 +1173,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         !validateGenericArgumentKinds(calleeSym->genericParameterNames, calleeSym->genericParameterTypes,
                                       explicitTypeArguments, node.location()))
     {
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -1185,7 +1183,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         if (!node.arguments.empty())
         {
             WIO_LOG_ADD_ERROR(node.location(), "Pack ToStaticArray does not accept runtime arguments.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -1193,7 +1191,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         {
             WIO_LOG_ADD_ERROR(node.location(),
                               "Pack ToStaticArray requires exactly one explicit element type argument.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -1201,7 +1199,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         if (!receiverType || receiverType->kind() == TypeKind::TypePackView)
         {
             WIO_LOG_ADD_ERROR(node.location(), "Type packs cannot be converted to runtime static arrays.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -1211,8 +1209,8 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         else if (receiverType->kind() == TypeKind::PackStorage)
             arraySize = receiverType.AsFast<PackStorageType>()->elementTypes.size();
 
-        finalizeCallResultType(Compiler::get().getTypeContext().getOrCreateArrayType(
-            explicitTypeArguments.front(), ArrayType::ArrayKind::Static, arraySize));
+        finalizeCallResultType(TypeContext::current().getOrCreateArrayType(explicitTypeArguments.front(),
+                                                                           ArrayType::ArrayKind::Static, arraySize));
         return;
     }
 
@@ -1247,7 +1245,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                         ? std::to_string(fixedArgumentCount)
                         : common::formatString("{} to {}", requiredArgumentCount, fixedArgumentCount),
                     explicitTypeArguments.size());
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
@@ -1255,7 +1253,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
 
             if (!satisfiesApplyForSymbol(calleeSym, explicitTypeArguments, "type alias"))
             {
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
@@ -1263,7 +1261,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                 calleeSym->genericParameterNames, calleeSym->hasGenericParameterPack, explicitTypeArguments);
             constructorGenericBindings = constructorGenericBindingSet.directBindings;
             resolvedAliasTargetType = instantiateGenericType(calleeSym->aliasTargetType, constructorGenericBindingSet);
-            resolvedAliasResultType = Compiler::get().getTypeContext().getOrCreateAliasType(
+            resolvedAliasResultType = TypeContext::current().getOrCreateAliasType(
                 formatAppliedTypeName(calleeSym->name, explicitTypeArguments), resolvedAliasTargetType);
         }
         else
@@ -1272,7 +1270,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             {
                 WIO_LOG_ADD_ERROR(node.location(), "Type alias '{}' does not accept generic arguments.",
                                   calleeSym->name);
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
@@ -1306,7 +1304,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             if (!calleeSym)
             {
                 WIO_LOG_ADD_ERROR(node.location(), "No constructor found for type '{}'.", constructorStructType->name);
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
         }
@@ -1341,7 +1339,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                                           ? std::to_string(fixedArgumentCount)
                                           : common::formatString("{} to {}", requiredArgumentCount, fixedArgumentCount),
                                       explicitTypeArguments.size());
-                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                    node.refType = TypeContext::current().getUnknown();
                     return;
                 }
                 explicitTypeArguments = std::move(*completedArguments);
@@ -1361,7 +1359,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                     WIO_LOG_ADD_ERROR(node.location(),
                                       "Generic type '{}' rejects type arguments {} because of @Apply constraints.",
                                       structType->name, formatConcreteInstantiationSignature(explicitTypeArguments));
-                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                    node.refType = TypeContext::current().getUnknown();
                     return;
                 }
 
@@ -1409,7 +1407,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                                     "Generic type '{}' rejects type arguments {} because of @Apply constraints.",
                                     structType->name,
                                     formatConcreteInstantiationSignature(expectedStructType->genericArguments));
-                                node.refType = Compiler::get().getTypeContext().getUnknown();
+                                node.refType = TypeContext::current().getUnknown();
                                 return;
                             }
 
@@ -1424,7 +1422,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         else if (!explicitTypeArguments.empty())
         {
             WIO_LOG_ADD_ERROR(node.location(), "Type '{}' does not accept generic arguments.", structType->name);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -1444,7 +1442,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         if (!calleeSym)
         {
             WIO_LOG_ADD_ERROR(node.location(), "No constructor found for type '{}'.", structType->name);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
     }
@@ -1461,14 +1459,14 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         {
             WIO_LOG_ADD_ERROR(node.arguments[i]->location(),
                               "Only one pack expansion argument is supported in a function call.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
         if (i + 1 != node.arguments.size())
         {
             WIO_LOG_ADD_ERROR(node.arguments[i]->location(), "Pack expansion arguments must be trailing.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -1645,8 +1643,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             for (size_t i = 0; i < surfaceArity; ++i)
                 surfaceParamTypes.push_back(functionType->paramTypes[i]);
 
-            return Compiler::get()
-                .getTypeContext()
+            return TypeContext::current()
                 .getOrCreateFunctionType(functionType->returnType, surfaceParamTypes)
                 .AsFast<FunctionType>();
         }
@@ -1660,8 +1657,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         if (usesPackExpansion)
         {
             surfaceParamTypes.push_back(functionType->paramTypes.back());
-            return Compiler::get()
-                .getTypeContext()
+            return TypeContext::current()
                 .getOrCreateFunctionType(functionType->returnType, surfaceParamTypes, true)
                 .AsFast<FunctionType>();
         }
@@ -1669,8 +1665,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         for (size_t i = fixedParameterCount; i < actualArgumentTypes.size(); ++i)
             surfaceParamTypes.push_back(actualArgumentTypes[i]);
 
-        return Compiler::get()
-            .getTypeContext()
+        return TypeContext::current()
             .getOrCreateFunctionType(functionType->returnType, surfaceParamTypes, false)
             .AsFast<FunctionType>();
     };
@@ -1792,8 +1787,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             for (const auto& argument : node.arguments)
             {
                 auto analyzedType = analyzeArgumentWithExpectedType(argument, nullptr, true);
-                argumentTypes.push_back(analyzedType.has_value() ? *analyzedType
-                                                                 : Compiler::get().getTypeContext().getUnknown());
+                argumentTypes.push_back(analyzedType.has_value() ? *analyzedType : TypeContext::current().getUnknown());
             }
 
             cachedUncontextualizedArgumentTypes = std::move(argumentTypes);
@@ -1822,7 +1816,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         }
 
         if (hasPoisonedArgument)
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
         return hasPoisonedArgument;
     };
 
@@ -1979,7 +1973,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         if (accessViolation)
         {
             callOperatorLookupFailed = true;
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return true;
         }
 
@@ -2630,7 +2624,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                 WIO_LOG_ADD_ERROR(node.location(), "Ambiguous function call to '{}' with arguments {}. Candidates: {}.",
                                   getCallableDisplayName(), formatCallArgumentTypesForDiagnostic(), candidateSummary);
             }
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
         if (!bestMatch.has_value())
@@ -2753,7 +2747,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                     }
                 }
             }
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -2768,7 +2762,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                 WIO_LOG_ADD_ERROR(node.location(),
                                   "Cannot infer generic arguments for constructor '{}'. Use explicit type arguments.",
                                   constructorStructType->name);
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
@@ -2835,7 +2829,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                                                      bestMatch->bindingSet.packBindings,
                                                      bestMatch->bindingSet.packAliases))
             {
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
         }
@@ -2866,7 +2860,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                 bestMatch->functionType.AsFast<FunctionType>(), nullptr, false, false);
             !resolvedArgumentTypes.has_value())
         {
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -2921,7 +2915,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
 
             WIO_LOG_ADD_ERROR(node.location(), "Ambiguous function call to intrinsic member '{}' with arguments {}.",
                               memberAccess->member->token.value, formatCallArgumentTypesForDiagnostic());
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -2932,7 +2926,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
 
             WIO_LOG_ADD_ERROR(node.location(), "No matching overload for intrinsic member '{}' with arguments {}.",
                               memberAccess->member->token.value, formatCallArgumentTypesForDiagnostic());
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -2945,7 +2939,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                 analyzeArgumentsForResolvedFunctionType(calleeType.AsFast<FunctionType>(), nullptr, false, false);
             !resolvedArgumentTypes.has_value())
         {
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -2960,7 +2954,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         {
             WIO_LOG_ADD_ERROR(node.location(), node.isPipelineCall ? "Pipeline target is not callable."
                                                                    : "Called expression is undefined.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -2973,13 +2967,13 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
     {
         if (calleeType && calleeType->isPoisoned())
         {
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
         WIO_LOG_ADD_ERROR(node.location(),
                           node.isPipelineCall ? "Pipeline target is not callable." : "Called expression is undefined.");
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -2992,7 +2986,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
     {
         WIO_LOG_ADD_ERROR(node.location(), node.isPipelineCall ? "Pipeline target is not callable."
                                                                : "Called expression is not a function or struct.");
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -3023,7 +3017,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
                                   : formatExpectedArgumentCountDescription(requiredArgumentCount, totalParameterCount),
                               node.arguments.size());
         }
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 

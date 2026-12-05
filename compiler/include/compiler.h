@@ -3,6 +3,7 @@
 #include "wio/ast/ast.h"
 #include "wio/sema/type_context.h"
 #include "wio/common/auto_flags.h"
+#include "wio/common/build_target.h"
 
 #define COMPILER_FLAGS(X)                                                                                              \
     X(SingleFile) X(ShowTokens) X(ShowAst) X(DryRun) X(EmitCpp) X(EmitTypedWir) X(EmitLoweredWir) X(EmitBytecode)      \
@@ -12,13 +13,6 @@
 
 namespace wio
 {
-    enum class BuildTarget : uint8_t
-    {
-        Executable,
-        StaticLibrary,
-        SharedLibrary
-    };
-
     class Compiler
     {
     public:

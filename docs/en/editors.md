@@ -21,6 +21,37 @@ Lexical highlighting, brace matching, folding, indentation and commands can ship
 before semantic completion. Do not advertise unshipped clients as downloadable;
 the tool installation page identifies actual packages.
 
+## Reusable frontend foundation
+
+The compiler and source-based C++ tools can share `wio::frontend::AnalysisSession`
+from `wio/frontend/session.h`, linked through `wio::frontend`. Source, diagnostics,
+lexer, semantic model, AST, parser and semantic passes have distinct CMake targets.
+`WIO_FRONTEND_ONLY=ON` builds these without the driver, WIR, bytecode, VM or native
+runtime; it does not need a generated-code backend toolchain.
+
+Use a fresh session for each analysis. A result retains the AST, analyzer symbols
+and type storage together. `result.activate()` temporarily restores its context
+for later compiler stages. Independent sessions have isolated diagnostic policy
+and thread-local activation; one session/AST is not a concurrently mutable workspace.
+
+```cpp
+#include <wio/frontend/session.h>
+
+int main()
+{
+    auto result = wio::frontend::analyzeSource(
+        "fn Entry() -> i32 { return 42; }", "example.wio");
+    return result.succeeded() ? 0 : 1;
+}
+```
+
+`analyzeSource` is a standalone-source convenience API, not project discovery:
+the caller supplies an already resolved/merged import closure to `analyze` for
+multi-file/std projects. The CLI keeps its manifest/import handling and uses the
+same semantic API. Native declarations are analyzed, but this API does not
+compile or validate C++ header bodies. This source-tree C++ API is not an installed
+frontend SDK or an LSP server.
+
 ## Shared language service *
 
 The production service shares lexer/parser/name/type analysis with the compiler.

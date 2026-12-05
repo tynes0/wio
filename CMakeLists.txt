@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(wio_lang
-    VERSION 0.20.24
+    VERSION 0.20.25
     LANGUAGES C CXX
 )
 
@@ -41,6 +41,7 @@ if (MSVC)
 endif()
 
 option(WIO_BUILD_APP "Build application" ON)
+option(WIO_FRONTEND_ONLY "Build reusable syntax/semantic frontend without runtime, WIR, backends or app." OFF)
 option(WIO_BUILD_FUZZERS "Build Clang libFuzzer/ASan/UBSan frontend targets" OFF)
 set(WIO_DIST_DIR "${CMAKE_BINARY_DIR}/dist" CACHE PATH "Default packaged Wio distribution directory.")
 
@@ -52,9 +53,15 @@ endif()
 # --- LIBRARIES (Internal) ---
 
 add_subdirectory(libs/dtlog)
-add_subdirectory(libs/argonaut)
 add_subdirectory(libs/coco)
 add_subdirectory(libs/frenum)
+
+if(WIO_FRONTEND_ONLY)
+    add_subdirectory(compiler)
+    return()
+endif()
+
+add_subdirectory(libs/argonaut)
 
 # --- Main Project ---
 add_subdirectory(sdk)

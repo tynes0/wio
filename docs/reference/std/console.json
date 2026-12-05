@@ -1,6 +1,6 @@
 {
   "name": "console",
-  "baseline": "0.20.24",
+  "baseline": "0.20.25",
   "sourcePath": "std/console.wio",
   "sourceSha256": "51f5e2b22b27b5bcda686646304c3010a23463421184b56ebc7ce14dd77e7912",
   "overview": {

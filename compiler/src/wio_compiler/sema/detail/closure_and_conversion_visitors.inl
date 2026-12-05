@@ -111,7 +111,7 @@
         for (size_t i = 0; i < node.parameters.size(); ++i)
         {
             auto& param = node.parameters[i];
-            Ref<Type> pType = Compiler::get().getTypeContext().getUnknown();
+            Ref<Type> pType = TypeContext::current().getUnknown();
             if (param.type)
             {
                 param.type->accept(*this);
@@ -133,7 +133,7 @@
             param.name->refType = pType;
         }
 
-        Ref<Type> retType = Compiler::get().getTypeContext().getVoid();
+        Ref<Type> retType = TypeContext::current().getVoid();
         if (node.returnType)
         {
             node.returnType->accept(*this);
@@ -144,9 +144,7 @@
             retType = expectedFunctionType->returnType;
         }
 
-        currentFunctionReturnType_ = shouldEnforceExpectedReturnType
-            ? retType
-            : Compiler::get().getTypeContext().getUnknown();
+        currentFunctionReturnType_ = shouldEnforceExpectedReturnType ? retType : TypeContext::current().getUnknown();
 
         if (node.body)
         {
@@ -206,7 +204,7 @@
         currentFunctionReturnType_ = previousFunctionReturnType;
         currentFunctionIsAsync_ = previousFunctionIsAsync;
 
-        node.refType = Compiler::get().getTypeContext().getOrCreateFunctionType(retType, paramTypes);
+        node.refType = TypeContext::current().getOrCreateFunctionType(retType, paramTypes);
     }
 
     void SemanticAnalyzer::visit(RefExpression& node)
@@ -224,7 +222,7 @@
         bool isMut = isMutableAddressableOperand(node.operand);
 
         node.isMut = isMut;
-        node.refType = Compiler::get().getTypeContext().getOrCreateReferenceType(node.operand->refType.Lock(), isMut);
+        node.refType = TypeContext::current().getOrCreateReferenceType(node.operand->refType.Lock(), isMut);
         node.borrowOrigin = classifyBorrowOrigin(node.operand);
     }
 
@@ -369,7 +367,7 @@
 
                 if (!validateStructMemberAccess(currentStructType_, ownerType, candidateSymbol, node.location()))
                 {
-                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                    node.refType = TypeContext::current().getUnknown();
                     return;
                 }
 
@@ -543,16 +541,15 @@
                     srcType ? srcType->toString() : "<unknown>",
                     destType ? destType->toString() : "<unknown>"
                 );
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return true;
             }
 
             node.referencedSymbol = bestCandidate->symbol;
             node.operatorDispatchKind = bestCandidate->dispatchKind;
             node.overloadFunctionType = bestCandidate->functionType.AsFast<Type>();
-            node.refType = bestCandidate->functionType
-                ? bestCandidate->functionType->returnType
-                : Compiler::get().getTypeContext().getUnknown();
+            node.refType = bestCandidate->functionType ? bestCandidate->functionType->returnType
+                                                       : TypeContext::current().getUnknown();
             return true;
         };
 
@@ -603,7 +600,7 @@
 
                 bool sawApplicableConstraint = false;
                 bool allConstraintsAreFitCompatible = true;
-                auto& typeContext = Compiler::get().getTypeContext();
+                auto& typeContext = TypeContext::current();
 
                 for (const auto* applyAttribute : applyAttributes)
                 {
@@ -748,7 +745,7 @@
                     node.location(),
                     "The 'fit' operator can only convert 'any' to concrete runtime-storable types or interfaces."
                 );
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
@@ -778,7 +775,7 @@
                         resolvedDestType.AsFast<GenericParameterType>()->name,
                         sourceIsNumeric ? "numeric" : "object/interface"
                     );
-                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                    node.refType = TypeContext::current().getUnknown();
                     return;
                 }
             }
@@ -789,7 +786,7 @@
             );
         }
 
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
     }
 
     void SemanticAnalyzer::visit(SelfExpression& node)
@@ -798,7 +795,7 @@
 
         if (!currentStructType_ && !currentExtensionTargetType_) {
             WIO_LOG_ADD_ERROR(node.location(), "'self' can only be used inside a component or object method.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -808,7 +805,7 @@
             if (context.node)
                 context.node->capturesSelf = true;
         }
-        node.refType = Compiler::get().getTypeContext().getOrCreateReferenceType(
+        node.refType = TypeContext::current().getOrCreateReferenceType(
             selfType, currentExtensionTargetType_ ? currentExtensionMutableReceiver_ : true);
         node.borrowOrigin = BorrowOrigin::Caller;
     }
@@ -820,11 +817,11 @@
         if (!currentStructType_ || !currentBaseStructType_)
         {
             WIO_LOG_ADD_ERROR(node.location(), "'super' can only be used inside an object method that has a base class.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
-        node.refType = Compiler::get().getTypeContext().getOrCreateReferenceType(currentBaseStructType_, true);
+        node.refType = TypeContext::current().getOrCreateReferenceType(currentBaseStructType_, true);
     }
 
     void SemanticAnalyzer::visit(RangeExpression& node)
@@ -839,7 +836,7 @@
         {
             WIO_LOG_ADD_ERROR(node.location(), "Range bounds must be numeric types.");
         }
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
     }
 
     void SemanticAnalyzer::visit(MatchExpression& node)
@@ -899,7 +896,7 @@
 
             matchCase.guard->accept(*this);
             Ref<Type> guardType = unwrapAliasType(matchCase.guard->refType.Lock());
-            Ref<Type> boolType = Compiler::get().getTypeContext().getBool();
+            Ref<Type> boolType = TypeContext::current().getBool();
             if (guardType && !guardType->isUnknown() &&
                 (!guardType->isCompatibleWith(boolType) || !boolType->isCompatibleWith(guardType)))
             {
@@ -1103,10 +1100,8 @@
                             binding->token.value);
                     }
                     Ref<Symbol> bindingSymbol = createSymbol(
-                        binding->token.value,
-                        bindingType ? bindingType : Compiler::get().getTypeContext().getUnknown(),
-                        SymbolKind::Variable,
-                        binding->location());
+                        binding->token.value, bindingType ? bindingType : TypeContext::current().getUnknown(),
+                        SymbolKind::Variable, binding->location());
                     currentScope_->define(binding->token.value, bindingSymbol);
                     binding->referencedSymbol = bindingSymbol;
                     binding->refType = bindingSymbol->type;
@@ -1160,7 +1155,7 @@
                         commonReturnType->toString(),
                         bodyType->toString()
                     );
-                    commonReturnType = Compiler::get().getTypeContext().getUnknown();
+                    commonReturnType = TypeContext::current().getUnknown();
                     continue;
                 }
 
@@ -1171,7 +1166,7 @@
 
         if (resultIsDiscarded)
         {
-            node.refType = Compiler::get().getTypeContext().getVoid();
+            node.refType = TypeContext::current().getVoid();
             return;
         }
 
@@ -1189,13 +1184,13 @@
                         ? "Value-producing enum matches must cover every member or include an 'assumed' fallback case."
                         : "Value-producing match expressions must include an 'assumed' fallback case."
                 );
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
-            node.refType = commonReturnType ? commonReturnType : Compiler::get().getTypeContext().getUnknown();
+            node.refType = commonReturnType ? commonReturnType : TypeContext::current().getUnknown();
             return;
         }
 
-        node.refType = Compiler::get().getTypeContext().getVoid();
+        node.refType = TypeContext::current().getVoid();
     }

@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "wio/ast/ast_visitor.h"
+#include "wio/common/build_target.h"
+#include "wio/sema/type_context.h"
 #include "symbol.h"
 #include "scope.h"
 #include "type.h"
@@ -19,7 +21,7 @@ namespace wio::sema
     class SemanticAnalyzer : public ASTVisitor
     {
     public:
-        SemanticAnalyzer();
+        explicit SemanticAnalyzer(BuildTarget target = BuildTarget::Executable);
         ~SemanticAnalyzer() override;
         void analyze(const Ref<Program>& program);
         void setCanonicalAbiExports(bool enabled) { canonicalAbiExports_ = enabled; }
@@ -27,6 +29,7 @@ namespace wio::sema
 #include "../ast/visitor_overloads.def"
 
     private:
+        BuildTarget buildTarget_;
         bool canonicalAbiExports_ = false;
         struct GenericConstraintCapabilities
         {

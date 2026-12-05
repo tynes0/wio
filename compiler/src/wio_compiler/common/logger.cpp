@@ -1,12 +1,17 @@
 ﻿#include "wio/common/logger.h"
 
-#include "compiler.h"
 #include "wio/common/exception.h"
+#include <utility>
 
 namespace wio
 {
-    Logger::Logger()
-            : logger_("Wio", "%V%n"), warningCount_(0), errorCount_(0)
+    namespace
+    {
+        thread_local Logger* activeLogger = nullptr;
+    }
+
+    Logger::Logger(bool emitMessages)
+        : logger_("Wio", "%V%n"), warningCount_(0), errorCount_(0), emitMessages_(emitMessages)
     {
 #if defined(_DEBUG) || defined(DEBUG)
         logger_.add_sink(std::make_shared<dtlog::debug_sink>());
@@ -15,8 +20,24 @@ namespace wio
 
     Logger& Logger::get()
     {
-        static Logger logger;
+        if (activeLogger)
+            return *activeLogger;
+        thread_local Logger logger;
         return logger;
+    }
+
+    Logger* Logger::exchangeCurrent(Logger* next) noexcept
+    {
+        return std::exchange(activeLogger, next);
+    }
+
+    DiagnosticScope::DiagnosticScope(Logger& logger) noexcept : previous_(Logger::exchangeCurrent(&logger))
+    {
+    }
+
+    DiagnosticScope::~DiagnosticScope()
+    {
+        Logger::exchangeCurrent(previous_);
     }
 
     dtlog::logger<>& Logger::getLogger()
@@ -34,7 +55,8 @@ namespace wio
         {
             if (warningCount_)
             {
-                logger_.warning("{}warning (s) found during compilation.", warningCount_);
+                if (emitMessages_)
+                    logger_.warning("{}warning (s) found during compilation.", warningCount_);
                 warningCount_ = 0;
             }
         }
@@ -55,8 +77,8 @@ namespace wio
         return errorCount;
     }
 
-    bool Logger::areTheWarningsBeingTreatedAsErrors()
+    bool Logger::areTheWarningsBeingTreatedAsErrors() const noexcept
     {
-        return Compiler::get().getFlags().get_WarnAsError();
+        return warningsAsErrors_;
     }
 }

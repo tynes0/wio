@@ -81,7 +81,7 @@
             WIO_LOG_ADD_ERROR(entrySurface.nestedApplicationLocation,
                 "An application root must be declared at module top level, not inside a realm.");
         }
-        if (entrySurface.applicationCount > 0 && Compiler::get().getBuildTarget() == BuildTarget::StaticLibrary)
+        if (entrySurface.applicationCount > 0 && buildTarget_ == BuildTarget::StaticLibrary)
         {
             WIO_LOG_ADD_ERROR(entrySurface.firstApplicationLocation,
                 "Application roots require an executable target or a shared-library target with the host application ABI.");
@@ -156,7 +156,7 @@
         bodyScope.stop();
 
         auto entrySym = currentScope_->resolveLocally("Entry");
-        if (Compiler::get().getBuildTarget() == BuildTarget::Executable &&
+        if (buildTarget_ == BuildTarget::Executable &&
             (!entrySym || (entrySym->kind != SymbolKind::Function && entrySym->kind != SymbolKind::FunctionGroup)))
         {
             WIO_LOG_ADD_ERROR(common::Location::invalid(), "No 'Entry' function found! An executable Wio program must define an 'Entry' function.");
@@ -209,10 +209,10 @@
                     "Type '{}' cannot be nullable. Only object/interface handles, ref/view, function, and opaque types support '?'.",
                     type ? type->toString() : "<unknown>"
                 );
-                return Compiler::get().getTypeContext().getUnknown();
+                return TypeContext::current().getUnknown();
             }
 
-            return Compiler::get().getTypeContext().getOrCreateNullableType(std::move(type));
+            return TypeContext::current().getOrCreateNullableType(std::move(type));
         };
 
         auto satisfiesApplyForSymbol = [&](const Ref<Symbol>& symbol,
@@ -249,18 +249,15 @@
         {
             IntegerResult parsed = common::getInteger(node.name.value);
             Ref<Type> valueType = Type::getTypeFromIntegerResult(parsed);
-            node.refType = Compiler::get().getTypeContext().getOrCreateConstValueType(node.name.value, valueType);
+            node.refType = TypeContext::current().getOrCreateConstValueType(node.name.value, valueType);
             return;
         }
 
         if (node.name.type == TokenType::stringLiteral)
         {
-            Ref<Type> valueType = node.name.isUnicodeString
-                ? Compiler::get().getTypeContext().getText()
-                : Compiler::get().getTypeContext().getString();
-            node.refType = Compiler::get().getTypeContext().getOrCreateConstValueType(
-                node.name.value,
-                valueType);
+            Ref<Type> valueType =
+                node.name.isUnicodeString ? TypeContext::current().getText() : TypeContext::current().getString();
+            node.refType = TypeContext::current().getOrCreateConstValueType(node.name.value, valueType);
             return;
         }
 
@@ -280,7 +277,7 @@
                     if (i + 1 != node.generics.size())
                     {
                         WIO_LOG_ADD_ERROR(node.generics[i]->location(), "Function type parameter packs must be trailing.");
-                        node.refType = Compiler::get().getTypeContext().getUnknown();
+                        node.refType = TypeContext::current().getUnknown();
                         return;
                     }
                     hasParameterPack = true;
@@ -291,13 +288,12 @@
             if (containsGenericParameterPackType(retType))
             {
                 WIO_LOG_ADD_ERROR(node.generics[0]->location(), "Function type return positions cannot use generic parameter packs.");
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
             node.refType = applyNullableSuffix(
-                Compiler::get().getTypeContext().getOrCreateFunctionType(retType, paramTypes, hasParameterPack)
-            );
+                TypeContext::current().getOrCreateFunctionType(retType, paramTypes, hasParameterPack));
             return;
         }
 
@@ -306,16 +302,13 @@
             if (node.generics.size() != 1)
             {
                 WIO_LOG_ADD_ERROR(node.location(), "'coroutine' requires exactly one result type argument.");
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
             node.generics[0]->accept(*this);
-            node.refType = applyNullableSuffix(
-                Compiler::get().getTypeContext().getOrCreateAsyncTaskType(
-                    node.generics[0]->refType.Lock()
-                )
-            );
+            node.refType =
+                applyNullableSuffix(TypeContext::current().getOrCreateAsyncTaskType(node.generics[0]->refType.Lock()));
             return;
         }
 
@@ -326,18 +319,15 @@
             if (node.generics.size() != 2)
             {
                 WIO_LOG_ADD_ERROR(node.location(), "'{}' requires exactly 2 generic arguments (Key, Value).", node.name.value);
-                node.refType = Compiler::get().getTypeContext().getUnknown();
+                node.refType = TypeContext::current().getUnknown();
                 return;
             }
 
             node.generics[0]->accept(*this);
             node.generics[1]->accept(*this);
 
-            node.refType = applyNullableSuffix(Compiler::get().getTypeContext().getOrCreateDictionaryType(
-                node.generics[0]->refType.Lock(),
-                node.generics[1]->refType.Lock(),
-                isOrdered
-            ));
+            node.refType = applyNullableSuffix(TypeContext::current().getOrCreateDictionaryType(
+                node.generics[0]->refType.Lock(), node.generics[1]->refType.Lock(), isOrdered));
             return;
         }
 
@@ -377,7 +367,7 @@
                         !isConstGenericIntegerType(extentValueType))
                     {
                         WIO_LOG_ADD_ERROR(node.arrayExtent->location(), "Static array extent must be an integer const generic parameter or integer literal.");
-                        extentType = Compiler::get().getTypeContext().getUnknown();
+                        extentType = TypeContext::current().getUnknown();
                     }
                 }
                 if (node.hasInferredArrayExtent && !allowInferredStaticArrayExtent_)
@@ -387,20 +377,21 @@
                         "Inferred static array extent '[T; _]' is supported only on variable declarations with an initializer."
                     );
                 }
-                type = Compiler::get().getTypeContext().getOrCreateArrayType(
-                    node.generics[0]->refType.Lock(), ArrayType::ArrayKind::Static,
-                    node.size, extentType, node.hasInferredArrayExtent);
+                type = TypeContext::current().getOrCreateArrayType(node.generics[0]->refType.Lock(),
+                                                                   ArrayType::ArrayKind::Static, node.size, extentType,
+                                                                   node.hasInferredArrayExtent);
             }
             else if (node.name.type == TokenType::DynamicArray)
             {
                 node.generics[0]->accept(*this);
-                type = Compiler::get().getTypeContext().getOrCreateArrayType(node.generics[0]->refType.Lock(), ArrayType::ArrayKind::Dynamic);
+                type = TypeContext::current().getOrCreateArrayType(node.generics[0]->refType.Lock(),
+                                                                   ArrayType::ArrayKind::Dynamic);
             }
             else if (node.name.type == TokenType::kwRef || node.name.type == TokenType::kwView)
             {
                 node.generics[0]->accept(*this);
                 bool isMut = (node.name.type == TokenType::kwRef);
-                type = Compiler::get().getTypeContext().getOrCreateReferenceType(node.generics[0]->refType.Lock(), isMut);
+                type = TypeContext::current().getOrCreateReferenceType(node.generics[0]->refType.Lock(), isMut);
             }
             else if (node.name.type == TokenType::identifier)
             {
@@ -413,7 +404,7 @@
                             !declarationIt->second || !declarationIt->second->initializer)
                         {
                             WIO_LOG_ADD_ERROR(node.location(), "Const generic argument '{}' has no evaluable initializer.", node.name.value);
-                            node.refType = Compiler::get().getTypeContext().getUnknown();
+                            node.refType = TypeContext::current().getUnknown();
                             return;
                         }
 
@@ -436,13 +427,12 @@
                                         "Const generic argument '{}' must evaluate to '{}'.",
                                         node.name.value,
                                         constTypeName);
-                                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                                    node.refType = TypeContext::current().getUnknown();
                                     return;
                                 }
 
-                                node.refType = Compiler::get().getTypeContext().getOrCreateConstValueType(
-                                    value->value,
-                                    sym->type);
+                                node.refType =
+                                    TypeContext::current().getOrCreateConstValueType(value->value, sym->type);
                                 return;
                             }
                         }
@@ -452,12 +442,12 @@
                         if (!value || *value < 0 || !isConstGenericIntegerType(sym->type))
                         {
                             WIO_LOG_ADD_ERROR(node.location(), "Const generic argument '{}' must evaluate to a non-negative integer.", node.name.value);
-                            node.refType = Compiler::get().getTypeContext().getUnknown();
+                            node.refType = TypeContext::current().getUnknown();
                             return;
                         }
 
-                        node.refType = Compiler::get().getTypeContext().getOrCreateConstValueType(
-                            std::to_string(*value), sym->type);
+                        node.refType =
+                            TypeContext::current().getOrCreateConstValueType(std::to_string(*value), sym->type);
                         return;
                     }
 
@@ -480,7 +470,7 @@
                                     explicitTypeArguments,
                                     node.location()))
                             {
-                                type = Compiler::get().getTypeContext().getUnknown();
+                                type = TypeContext::current().getUnknown();
                                 node.refType = type;
                                 return;
                             }
@@ -508,14 +498,14 @@
                                             : common::formatString("{} to {}", requiredArgumentCount, fixedArgumentCount),
                                     explicitTypeArguments.size()
                                 );
-                                type = Compiler::get().getTypeContext().getUnknown();
+                                type = TypeContext::current().getUnknown();
                             }
                             else
                             {
                                 explicitTypeArguments = std::move(*completedArguments);
                                 if (!satisfiesApplyForSymbol(sym, explicitTypeArguments, "type"))
                                 {
-                                    type = Compiler::get().getTypeContext().getUnknown();
+                                    type = TypeContext::current().getUnknown();
                                     node.refType = type;
                                     return;
                                 }
@@ -532,7 +522,7 @@
                                     "Type '{}' does not accept generic arguments.",
                                     node.name.value
                                 );
-                                type = Compiler::get().getTypeContext().getUnknown();
+                                type = TypeContext::current().getUnknown();
                             }
                             else
                             {
@@ -550,7 +540,7 @@
                                     explicitTypeArguments,
                                     node.location()))
                             {
-                                type = Compiler::get().getTypeContext().getUnknown();
+                                type = TypeContext::current().getUnknown();
                                 node.refType = type;
                                 return;
                             }
@@ -578,14 +568,14 @@
                                             : common::formatString("{} to {}", requiredArgumentCount, fixedArgumentCount),
                                     explicitTypeArguments.size()
                                 );
-                                type = Compiler::get().getTypeContext().getUnknown();
+                                type = TypeContext::current().getUnknown();
                             }
                             else
                             {
                                 explicitTypeArguments = std::move(*completedArguments);
                                 if (!satisfiesApplyForSymbol(sym, explicitTypeArguments, "type alias"))
                                 {
-                                    type = Compiler::get().getTypeContext().getUnknown();
+                                    type = TypeContext::current().getUnknown();
                                     node.refType = type;
                                     return;
                                 }
@@ -597,10 +587,9 @@
                                 );
 
                                 Ref<Type> instantiatedAliasTarget = instantiateGenericType(sym->aliasTargetType, bindings);
-                                type = Compiler::get().getTypeContext().getOrCreateAliasType(
+                                type = TypeContext::current().getOrCreateAliasType(
                                     formatAppliedTypeName(node.name.value, explicitTypeArguments),
-                                    instantiatedAliasTarget
-                                );
+                                    instantiatedAliasTarget);
                             }
                         }
                         else
@@ -612,7 +601,7 @@
                                     "Type alias '{}' does not accept generic arguments.",
                                     node.name.value
                                 );
-                                type = Compiler::get().getTypeContext().getUnknown();
+                                type = TypeContext::current().getUnknown();
                             }
                             else
                             {
@@ -631,7 +620,7 @@
         if (!type)
         {
             WIO_LOG_ADD_ERROR(node.location(), "Unknown type: '{}'", node.name.value);
-            type = Compiler::get().getTypeContext().getUnknown();
+            type = TypeContext::current().getUnknown();
         }
 
         if (node.packIndex)
@@ -645,12 +634,12 @@
             if (!indexBinding.has_value())
             {
                 WIO_LOG_ADD_ERROR(node.packIndex->location(), "Pack type indexing requires a non-negative compile-time integer index.");
-                type = Compiler::get().getTypeContext().getUnknown();
+                type = TypeContext::current().getUnknown();
             }
             else if (indexBinding->kind == PackElementBindingKind::FromEnd && indexBinding->value == 0)
             {
                 WIO_LOG_ADD_ERROR(node.packIndex->location(), "Pack type indexing from '.size' must subtract at least 1.");
-                type = Compiler::get().getTypeContext().getUnknown();
+                type = TypeContext::current().getUnknown();
             }
             else if (type && type->kind() == TypeKind::GenericParameterPack)
             {
@@ -674,7 +663,7 @@
                             "Pack type index is out of range for size {}.",
                             packViewType->elementTypes.size()
                         );
-                        type = Compiler::get().getTypeContext().getUnknown();
+                        type = TypeContext::current().getUnknown();
                     }
                 }
                 else
@@ -687,7 +676,7 @@
             else
             {
                 WIO_LOG_ADD_ERROR(node.location(), "Only generic type packs can be indexed in type position.");
-                type = Compiler::get().getTypeContext().getUnknown();
+                type = TypeContext::current().getUnknown();
             }
         }
 
@@ -696,13 +685,13 @@
             if (!type || type->kind() != TypeKind::GenericParameterPack)
             {
                 WIO_LOG_ADD_ERROR(node.location(), "Only generic parameter packs can use '...' in type position.");
-                type = Compiler::get().getTypeContext().getUnknown();
+                type = TypeContext::current().getUnknown();
             }
         }
         else if (type && type->kind() == TypeKind::GenericParameterPack)
         {
             WIO_LOG_ADD_ERROR(node.location(), "Generic parameter packs must be written with '...' in type position.");
-            type = Compiler::get().getTypeContext().getUnknown();
+            type = TypeContext::current().getUnknown();
         }
 
         node.refType = applyNullableSuffix(type);

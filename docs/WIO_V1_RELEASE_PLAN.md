@@ -356,9 +356,17 @@ evidence are audited. Preserve these identities when splitting delivery.
    diagnostics, lexer, parser and AST dependencies into appropriate CMake library
    targets. Preserve language behavior, identities and source locations; avoid
    creating target names that still drag in all backend dependencies.
+   Delivered in 0.20.25: source/common, diagnostics, lexer, semantic model, AST,
+   parser and semantic targets; the external `WIO_FRONTEND_ONLY` consumer links
+   without configuring driver, WIR, bytecode, VM or native runtime targets.
 2. **20X-02 — Reusable semantic frontend.** Expose name/type resolution and
    semantic analysis through backend-independent targets/APIs. CLI analysis-only
    check uses this same frontend. Do not duplicate semantics in editor code.
+   Delivered in 0.20.25: `wio::frontend::AnalysisSession` with owned result/type/
+   symbol lifetimes, scoped diagnostics and explicit target/warning policy.
+   CLI retains project/import discovery and calls this same semantic API.
+   This is one-shot source analysis, not the persistent language service or an
+   installed frontend SDK; those remain in their existing later families.
 3. **20X-03 — Typed/Lowered WIR boundaries.** Give production and verification
    explicit target/API boundaries and data ownership. Specify source, AST,
    symbol/type-context and IR lifetimes so downstream consumers do not retain

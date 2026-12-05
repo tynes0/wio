@@ -9,11 +9,23 @@
 
 namespace wio
 {
+    enum class DiagnosticSeverity : unsigned char
+    {
+        Warning,
+        Error
+    };
+
+    struct DiagnosticRecord
+    {
+        DiagnosticSeverity severity;
+        std::string message;
+    };
+
     // NOLINTNEXTLINE(cppcoreguidelines-special-member-functions)
     class Logger
     {
     public:
-        Logger();
+        explicit Logger(bool emitMessages = true);
 
         Logger(const Logger&) = delete;
         Logger& operator=(const Logger&) = delete;
@@ -34,7 +46,9 @@ namespace wio
             }
             else
             {
-                logger_.warning(message, std::forward<Args>(args)...);
+                diagnostics_.push_back({DiagnosticSeverity::Warning, common::formatString(message, args...)});
+                if (emitMessages_)
+                    logger_.warning(message, std::forward<Args>(args)...);
                 warningCount_++;
             }
         }
@@ -48,7 +62,9 @@ namespace wio
                 return;
             }
 
-            logger_.error(message, std::forward<Args>(args)...);
+            diagnostics_.push_back({DiagnosticSeverity::Error, common::formatString(message, args...)});
+            if (emitMessages_)
+                logger_.error(message, std::forward<Args>(args)...);
             errorCount_++;
         }
 
@@ -70,14 +86,39 @@ namespace wio
 
         int32_t getErrorCount() const  { return errorCount_; }
         int32_t getWarningCount() const { return warningCount_; }
-    
+        void setWarningsAsErrors(bool enabled) noexcept
+        {
+            warningsAsErrors_ = enabled;
+        }
+        const std::vector<DiagnosticRecord>& diagnostics() const noexcept
+        {
+            return diagnostics_;
+        }
+
     private:
-        static bool areTheWarningsBeingTreatedAsErrors();
-        
+        friend class DiagnosticScope;
+        static Logger* exchangeCurrent(Logger* next) noexcept;
+        bool areTheWarningsBeingTreatedAsErrors() const noexcept;
+
         dtlog::logger<> logger_;
         int32_t warningCount_;
         int32_t errorCount_;
         std::vector<int32_t> diagnosticProbeErrorCounts_;
+        std::vector<DiagnosticRecord> diagnostics_;
+        bool emitMessages_;
+        bool warningsAsErrors_ = false;
+    };
+
+    class DiagnosticScope final
+    {
+    public:
+        explicit DiagnosticScope(Logger& logger) noexcept;
+        ~DiagnosticScope();
+        DiagnosticScope(const DiagnosticScope&) = delete;
+        DiagnosticScope& operator=(const DiagnosticScope&) = delete;
+
+    private:
+        Logger* previous_;
     };
 }
 

@@ -3,14 +3,12 @@
 
         Ref<Type> makeSyntheticPackElementType(const std::string& packName, const size_t index)
         {
-            return Compiler::get().getTypeContext().getOrCreateGenericParameterType(makePackElementBindingName(packName, index));
+            return TypeContext::current().getOrCreateGenericParameterType(makePackElementBindingName(packName, index));
         }
 
         Ref<Type> makeSyntheticPackElementType(const ParsedPackElementBinding& binding)
         {
-            return Compiler::get().getTypeContext().getOrCreateGenericParameterType(
-                makePackElementBindingName(binding)
-            );
+            return TypeContext::current().getOrCreateGenericParameterType(makePackElementBindingName(binding));
         }
 
         std::string formatDiagnosticType(const Ref<Type>& type)
@@ -719,7 +717,7 @@
             if (primary && primary->genericPrimaryType.Lock())
             {
                 WIO_LOG_ADD_ERROR(errorLocation, "Cyclic generic primary identity for '{}'.", structType->name);
-                return Compiler::get().getTypeContext().getUnknown();
+                return TypeContext::current().getUnknown();
             }
             if (primary && primary.Get() != structType.Get())
                 return instantiateGenericStructType(primary, explicitTypeArguments, errorLocation);
@@ -816,17 +814,17 @@
                     "Ambiguous partial specialization for '{}{}'.",
                     structType->name,
                     formatDiagnosticTypeList(explicitTypeArguments));
-                return Compiler::get().getTypeContext().getUnknown();
+                return TypeContext::current().getUnknown();
             }
 
             if (selectedPartialSpecialization)
             {
-                auto instantiatedType = Compiler::get().getTypeContext().getOrCreateStructType(
-                    selectedPartialSpecialization->name,
-                    selectedPartialSpecialization->structScope.Lock(),
-                    selectedPartialSpecialization->isObject,
-                    selectedPartialSpecialization->isInterface
-                ).AsFast<StructType>();
+                auto instantiatedType = TypeContext::current()
+                                            .getOrCreateStructType(selectedPartialSpecialization->name,
+                                                                   selectedPartialSpecialization->structScope.Lock(),
+                                                                   selectedPartialSpecialization->isObject,
+                                                                   selectedPartialSpecialization->isInterface)
+                                            .AsFast<StructType>();
                 instantiatedType->scopePath = selectedPartialSpecialization->scopePath;
                 instantiatedType->genericParameterNames = selectedPartialSpecialization->genericParameterNames;
                 instantiatedType->genericParameterTypes = selectedPartialSpecialization->genericParameterTypes;
@@ -856,12 +854,10 @@
             );
 
             auto instantiatedScope = structType->structScope.Lock();
-            auto instantiatedType = Compiler::get().getTypeContext().getOrCreateStructType(
-                structType->name,
-                instantiatedScope,
-                structType->isObject,
-                structType->isInterface
-            ).AsFast<StructType>();
+            auto instantiatedType = TypeContext::current()
+                                        .getOrCreateStructType(structType->name, instantiatedScope,
+                                                               structType->isObject, structType->isInterface)
+                                        .AsFast<StructType>();
 
             instantiatedType->scopePath = structType->scopePath;
             instantiatedType->genericParameterNames = structType->genericParameterNames;
@@ -905,7 +901,7 @@
             if (!current)
                 return nullptr;
 
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = TypeContext::current();
 
             switch (current->kind())
             {
@@ -1072,8 +1068,7 @@
                     if (auto aliasIt = bindings.packAliases.find(packType->name); aliasIt != bindings.packAliases.end())
                     {
                         instantiatedParams.push_back(
-                            Compiler::get().getTypeContext().getOrCreateGenericParameterPackType(aliasIt->second)
-                        );
+                            TypeContext::current().getOrCreateGenericParameterPackType(aliasIt->second));
                     }
                     else if (auto it = bindings.packBindings.find(packType->name); it != bindings.packBindings.end())
                     {
@@ -1250,7 +1245,7 @@
                                                      std::string_view declarationKind)
         {
             if (!parameter)
-                return Compiler::get().getTypeContext().getUnknown();
+                return TypeContext::current().getUnknown();
 
             if (parameter->genericParameterTypeValidated)
             {
@@ -1262,21 +1257,20 @@
             const std::string& name = parameter->token.value;
             if (!parameter->isConstGenericParameter)
             {
-                return isPack
-                    ? Compiler::get().getTypeContext().getOrCreateGenericParameterPackType(name)
-                    : Compiler::get().getTypeContext().getOrCreateGenericParameterType(name);
+                return isPack ? TypeContext::current().getOrCreateGenericParameterPackType(name)
+                              : TypeContext::current().getOrCreateGenericParameterType(name);
             }
 
             if (isPack)
             {
                 WIO_LOG_ADD_ERROR(parameter->location(), "Const generic parameter packs are not supported.");
-                return Compiler::get().getTypeContext().getUnknown();
+                return TypeContext::current().getUnknown();
             }
 
             if (!parameter->genericValueType)
             {
                 WIO_LOG_ADD_ERROR(parameter->location(), "Const generic parameter '{}' on {} requires an integer, string, or text value type.", name, declarationKind);
-                return Compiler::get().getTypeContext().getUnknown();
+                return TypeContext::current().getUnknown();
             }
 
             parameter->genericValueType->accept(analyzer);
@@ -1288,10 +1282,10 @@
                     "Const generic parameter '{}' on {} must use an integer, string, or text type, but got '{}'.",
                     name, declarationKind, valueType ? valueType->toString() : "<unknown>"
                 );
-                return Compiler::get().getTypeContext().getUnknown();
+                return TypeContext::current().getUnknown();
             }
 
-            return Compiler::get().getTypeContext().getOrCreateConstGenericParameterType(name, valueType);
+            return TypeContext::current().getOrCreateConstGenericParameterType(name, valueType);
         }
 
         std::vector<Ref<Type>> collectGenericParameterSemanticTypes(const std::vector<NodePtr<Identifier>>& parameters)
@@ -1636,8 +1630,8 @@
                 Ref<Type> actualExtent = actualArray->extentType;
                 if (!actualExtent)
                 {
-                    actualExtent = Compiler::get().getTypeContext().getOrCreateConstValueType(
-                        std::to_string(actualArray->size), Compiler::get().getTypeContext().getUSize());
+                    actualExtent = TypeContext::current().getOrCreateConstValueType(std::to_string(actualArray->size),
+                                                                                    TypeContext::current().getUSize());
                 }
 
                 if (expectedExtent)

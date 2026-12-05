@@ -14,6 +14,10 @@ namespace wio::sema
     public:
         TypeContext();
 
+        // Compatibility/default context is thread-local. Explicit frontend
+        // sessions activate their own stable context for the entire pipeline.
+        static TypeContext& current();
+
         TypeContext(const TypeContext&) = delete;
         TypeContext& operator=(const TypeContext&) = delete;
         TypeContext(TypeContext&&) = default;
@@ -72,6 +76,8 @@ namespace wio::sema
         Ref<Type> getOrCreatePackStorageType(const std::string& packName, std::vector<Ref<Type>> elementTypes = {});
 
     private:
+        friend class TypeContextScope;
+        static TypeContext* exchangeCurrent(TypeContext* next) noexcept;
         std::vector<Ref<Type>> ownedTypes_;
 
         Ref<Type> t_void = nullptr;
@@ -109,5 +115,16 @@ namespace wio::sema
             ownedTypes_.push_back(uPtr);
             return uPtr;
         }
+    };
+    class TypeContextScope final
+    {
+    public:
+        explicit TypeContextScope(TypeContext& context) noexcept;
+        ~TypeContextScope();
+        TypeContextScope(const TypeContextScope&) = delete;
+        TypeContextScope& operator=(const TypeContextScope&) = delete;
+
+    private:
+        TypeContext* previous_;
     };
 }

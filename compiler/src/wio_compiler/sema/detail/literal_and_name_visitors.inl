@@ -36,7 +36,7 @@
                 WIO_LOG_ADD_ERROR(node.location(), "Invalid integer literal or value out of bounds: '{}'", node.token.value);
             }
 
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -78,7 +78,7 @@
                 WIO_LOG_ADD_ERROR(node.location(), "Invalid float literal or value out of bounds: '{}'", node.token.value);
             }
 
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -87,7 +87,7 @@
 
     void SemanticAnalyzer::visit(StringLiteral& node)
     {
-        auto& typeContext = Compiler::get().getTypeContext();
+        auto& typeContext = TypeContext::current();
         node.refType = node.token.isUnicodeString ? typeContext.getText() : typeContext.getString();
     }
 
@@ -97,28 +97,28 @@
         {
             part->accept(*this);
         }
-        auto& typeContext = Compiler::get().getTypeContext();
+        auto& typeContext = TypeContext::current();
         node.refType = node.isUnicode ? typeContext.getText() : typeContext.getString();
     }
 
     void SemanticAnalyzer::visit(BoolLiteral& node)
     {
-        node.refType = Compiler::get().getTypeContext().getBool();
+        node.refType = TypeContext::current().getBool();
     }
 
     void SemanticAnalyzer::visit(CharLiteral& node)
     {
-        node.refType = Compiler::get().getTypeContext().getChar();
+        node.refType = TypeContext::current().getChar();
     }
 
     void SemanticAnalyzer::visit(ByteLiteral& node)
     {
-        node.refType = Compiler::get().getTypeContext().getU8();
+        node.refType = TypeContext::current().getU8();
     }
 
     void SemanticAnalyzer::visit(DurationLiteral& node)
     {
-        node.refType = Compiler::get().getTypeContext().getF32();
+        node.refType = TypeContext::current().getF32();
     }
 
     void SemanticAnalyzer::visit(ArrayLiteral& node)
@@ -141,12 +141,10 @@
             {
                 if (containsInferredArrayExtent(expectedArrayLiteralType))
                 {
-                    node.refType = Compiler::get().getTypeContext().getOrCreateArrayType(
-                        expectedArrayType->elementType,
-                        ArrayType::ArrayKind::Static,
+                    node.refType = TypeContext::current().getOrCreateArrayType(
+                        expectedArrayType->elementType, ArrayType::ArrayKind::Static,
                         expectedArrayType->hasInferredExtent ? 0 : expectedArrayType->size,
-                        expectedArrayType->extentType
-                    );
+                        expectedArrayType->extentType);
                 }
                 else
                 {
@@ -157,11 +155,8 @@
 
             // Fall back to an empty unknown array when no surrounding context can
             // provide the intended element type.
-            node.refType = Compiler::get().getTypeContext().getOrCreateArrayType(
-                Compiler::get().getTypeContext().getUnknown(),
-                ArrayType::ArrayKind::Static,
-                0
-            );
+            node.refType = TypeContext::current().getOrCreateArrayType(TypeContext::current().getUnknown(),
+                                                                       ArrayType::ArrayKind::Static, 0);
             return;
         }
 
@@ -221,14 +216,10 @@
 
             if (containsInferredArrayExtent(expectedArrayLiteralType))
             {
-                node.refType = Compiler::get().getTypeContext().getOrCreateArrayType(
-                    baseType,
-                    ArrayType::ArrayKind::Static,
-                    expectedArrayType->hasInferredExtent
-                        ? node.elements.size()
-                        : expectedArrayType->size,
-                    expectedArrayType->extentType
-                );
+                node.refType = TypeContext::current().getOrCreateArrayType(
+                    baseType, ArrayType::ArrayKind::Static,
+                    expectedArrayType->hasInferredExtent ? node.elements.size() : expectedArrayType->size,
+                    expectedArrayType->extentType);
             }
             else
             {
@@ -237,7 +228,8 @@
             return;
         }
 
-        node.refType = Compiler::get().getTypeContext().getOrCreateArrayType(baseType, ArrayType::ArrayKind::Literal, node.elements.size());
+        node.refType =
+            TypeContext::current().getOrCreateArrayType(baseType, ArrayType::ArrayKind::Literal, node.elements.size());
     }
 
     void SemanticAnalyzer::visit(DictionaryLiteral& node)
@@ -283,7 +275,7 @@
                 return;
             }
 
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -357,7 +349,7 @@
             return;
         }
 
-        node.refType = Compiler::get().getTypeContext().getOrCreateDictionaryType(keyType, valType, node.isOrdered);
+        node.refType = TypeContext::current().getOrCreateDictionaryType(keyType, valType, node.isOrdered);
     }
 
     void SemanticAnalyzer::visit(Identifier& node)
@@ -406,7 +398,7 @@
             }
 
             WIO_LOG_ADD_ERROR(node.location(), "Undefined symbol: '{}'", node.token.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -450,7 +442,7 @@
                 node.token.value,
                 node.token.value
             );
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
         }
     }
 
@@ -465,7 +457,7 @@
         if (!referencedSymbol || !referencedSymbol->flags.get_isParameterPack())
         {
             WIO_LOG_ADD_ERROR(node.location(), "Pack expansion expressions currently support only function parameter packs.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -475,7 +467,7 @@
 
     void SemanticAnalyzer::visit(NullExpression& node)
     {
-        auto& typeContext = Compiler::get().getTypeContext();
+        auto& typeContext = TypeContext::current();
         Ref<Type> transformedType = currentExpectedExpressionType_
             ? getAutoReadableType(currentExpectedExpressionType_)
             : nullptr;

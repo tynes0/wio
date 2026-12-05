@@ -52,12 +52,12 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
             WIO_LOG_ADD_ERROR(node.location(),
                               "Range containment value and bounds must have compatible numeric types.");
         }
-        node.refType = Compiler::get().getTypeContext().getBool();
+        node.refType = TypeContext::current().getBool();
         return;
     }
     if (!initialLeftType || !initialRightType || initialLeftType->isPoisoned() || initialRightType->isPoisoned())
     {
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -75,7 +75,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
                                   "interface when the left side is 'any'.");
             }
 
-            node.refType = Compiler::get().getTypeContext().getBool();
+            node.refType = TypeContext::current().getBool();
             return;
         }
 
@@ -99,7 +99,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
                 actualType);
         }
 
-        node.refType = Compiler::get().getTypeContext().getBool();
+        node.refType = TypeContext::current().getBool();
         return;
     }
 
@@ -276,7 +276,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
             {
                 if (!validateStructMemberAccess(currentStructType_, ownerType, memberOperatorSymbol, node.location()))
                 {
-                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                    node.refType = TypeContext::current().getUnknown();
                     return true;
                 }
 
@@ -421,15 +421,15 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
             WIO_LOG_ADD_ERROR(node.location(), "Ambiguous overload for operator '{}' with operand types '{}' and '{}'.",
                               node.op.value, lhsType ? lhsType->toString() : "<unknown>",
                               rhsType ? rhsType->toString() : "<unknown>");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return true;
         }
 
         node.referencedSymbol = bestCandidate->symbol;
         node.operatorDispatchKind = bestCandidate->dispatchKind;
         node.overloadFunctionType = bestCandidate->functionType.AsFast<Type>();
-        node.refType = bestCandidate->functionType ? bestCandidate->functionType->returnType
-                                                   : Compiler::get().getTypeContext().getUnknown();
+        node.refType =
+            bestCandidate->functionType ? bestCandidate->functionType->returnType : TypeContext::current().getUnknown();
         return true;
     };
 
@@ -447,7 +447,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
         WIO_LOG_ADD_ERROR(
             node.right->location(),
             "Cannot assign a reference borrowed from a temporary value; the borrow would outlive its owner.");
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
     Ref<Type> readableLhsType = getAutoReadableType(lhsType);
@@ -455,7 +455,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
 
     if (!lhsType || !rhsType)
     {
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -478,7 +478,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
     if (lhsTextual && rhsTextual && lhsPrimitive != rhsPrimitive && node.op.type != TokenType::opAssign)
     {
         WIO_LOG_ADD_ERROR(node.op.loc, "Mixed 'string' and 'text' operations require an explicit conversion.");
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -492,7 +492,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
         if (!supported)
         {
             WIO_LOG_ADD_ERROR(node.op.loc, "Textual values do not support operator '{}'.", node.op.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
     }
@@ -525,7 +525,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
     {
         WIO_LOG_ADD_ERROR(node.op.loc, "Type mismatch in binary operation '{}': Cannot operate on '{}' and '{}'.",
                           node.op.value, lhsType->toString(), rhsType->toString());
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -538,7 +538,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
     {
         WIO_LOG_ADD_ERROR(node.op.loc, "Operator '{}' requires integer operands, but got '{}' and '{}'.", node.op.value,
                           semanticLhsType->toString(), semanticRhsType->toString());
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -555,7 +555,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
                               "Any values support only assignment, the 'is' operator, the 'fit' operator, and equality "
                               "comparisons with null. Operator '{}' is not supported.",
                               node.op.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
     }
@@ -569,7 +569,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
                 node.op.loc,
                 "Opaque values support only assignment and equality comparisons. Operator '{}' is not supported.",
                 node.op.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
     }
@@ -577,7 +577,7 @@ void SemanticAnalyzer::visit(BinaryExpression& node)
     if (isAnyComparison || node.op.type == TokenType::opLogicalAnd || node.op.type == TokenType::opLogicalOr ||
         node.op.type == TokenType::kwAnd || node.op.type == TokenType::kwOr || node.op.type == TokenType::kwIn)
     {
-        node.refType = Compiler::get().getTypeContext().getBool();
+        node.refType = TypeContext::current().getBool();
     }
     else
     {
@@ -596,12 +596,12 @@ void SemanticAnalyzer::visit(ConditionalExpression& node)
     Ref<Type> previousExpectedExpressionType = currentExpectedExpressionType_;
     bool previousAllowContextualNumericLiteralTyping = allowContextualNumericLiteralTyping_;
 
-    currentExpectedExpressionType_ = Compiler::get().getTypeContext().getBool();
+    currentExpectedExpressionType_ = TypeContext::current().getBool();
     allowContextualNumericLiteralTyping_ = false;
     node.condition->accept(*this);
 
     Ref<Type> conditionType = getAutoReadableType(node.condition->refType.Lock());
-    if (conditionType && !conditionType->isUnknown() && conditionType != Compiler::get().getTypeContext().getBool())
+    if (conditionType && !conditionType->isUnknown() && conditionType != TypeContext::current().getBool())
     {
         WIO_LOG_ADD_ERROR(node.condition->location(), "Conditional operator condition must be bool, but got '{}'.",
                           conditionType->toString());
@@ -624,7 +624,7 @@ void SemanticAnalyzer::visit(ConditionalExpression& node)
 
     if (!trueType || trueType->isUnknown())
     {
-        node.refType = falseType ? falseType : Compiler::get().getTypeContext().getUnknown();
+        node.refType = falseType ? falseType : TypeContext::current().getUnknown();
         return;
     }
     if (!falseType || falseType->isUnknown())
@@ -638,7 +638,7 @@ void SemanticAnalyzer::visit(ConditionalExpression& node)
         WIO_LOG_ADD_ERROR(node.location(),
                           "Conditional operator branches must have compatible types. Got '{}' and '{}'.",
                           trueType->toString(), falseType->toString());
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -662,7 +662,7 @@ void SemanticAnalyzer::visit(TypeExpression& node)
 {
     if (!node.type)
     {
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -680,11 +680,11 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
         if (!currentFunctionIsAsync_)
         {
             WIO_LOG_ADD_ERROR(node.location(), "'await main' can only be used inside an async function or method.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
-        node.refType = Compiler::get().getTypeContext().getVoid();
+        node.refType = TypeContext::current().getVoid();
         return;
     }
 
@@ -693,7 +693,7 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
 
     if (!opType)
     {
-        node.refType = Compiler::get().getTypeContext().getUnknown();
+        node.refType = TypeContext::current().getUnknown();
         return;
     }
 
@@ -702,7 +702,7 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
         if (!currentFunctionIsAsync_)
         {
             WIO_LOG_ADD_ERROR(node.location(), "'await' can only be used inside an async function or method.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -711,7 +711,7 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
         {
             WIO_LOG_ADD_ERROR(node.location(), "The 'await' operand must be a coroutine<T>, but got '{}'.",
                               opType->toString());
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -724,14 +724,14 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
         if (!allowsNumericSemantics(opType))
         {
             WIO_LOG_ADD_ERROR(node.location(), "The '{}' operator requires a numeric operand.", node.op.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
         if (!isAddressableRefOperand(node.operand) || !isMutableAddressableOperand(node.operand))
         {
             WIO_LOG_ADD_ERROR(node.location(), "The '{}' operator requires a mutable addressable operand.",
                               node.op.value);
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
         node.refType = opType;
@@ -805,7 +805,7 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
             {
                 if (!validateStructMemberAccess(currentStructType_, ownerType, memberOperatorSymbol, node.location()))
                 {
-                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                    node.refType = TypeContext::current().getUnknown();
                     return true;
                 }
 
@@ -943,7 +943,7 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
         {
             WIO_LOG_ADD_ERROR(node.location(), "Ambiguous overload for unary operator '{}' with operand type '{}'.",
                               node.op.value, opType ? opType->toString() : "<unknown>");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return true;
         }
 
@@ -953,8 +953,8 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
         node.referencedSymbol = bestCandidate->symbol;
         node.operatorDispatchKind = bestCandidate->dispatchKind;
         node.overloadFunctionType = bestCandidate->functionType.AsFast<Type>();
-        node.refType = bestCandidate->functionType ? bestCandidate->functionType->returnType
-                                                   : Compiler::get().getTypeContext().getUnknown();
+        node.refType =
+            bestCandidate->functionType ? bestCandidate->functionType->returnType : TypeContext::current().getUnknown();
         return true;
     };
 
@@ -967,7 +967,7 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
         if (!resolvedType || resolvedType->kind() != TypeKind::Reference)
         {
             WIO_LOG_ADD_ERROR(node.location(), "The 'deref' operator requires a readable reference.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return;
         }
 
@@ -977,11 +977,11 @@ void SemanticAnalyzer::visit(UnaryExpression& node)
 
     if (node.op.type == TokenType::kwNot || node.op.type == TokenType::opLogicalNot)
     {
-        if (opType != Compiler::get().getTypeContext().getBool())
+        if (opType != TypeContext::current().getBool())
         {
             WIO_LOG_ADD_ERROR(node.location(), "Logical NOT (!) operator requires boolean operand.");
         }
-        node.refType = Compiler::get().getTypeContext().getBool();
+        node.refType = TypeContext::current().getBool();
     }
     else if (node.op.type == TokenType::opPlus || node.op.type == TokenType::opMinus)
     {
@@ -1215,7 +1215,7 @@ void SemanticAnalyzer::visit(AssignmentExpression& node)
             {
                 if (!validateStructMemberAccess(currentStructType_, ownerType, memberOperatorSymbol, node.location()))
                 {
-                    node.refType = Compiler::get().getTypeContext().getUnknown();
+                    node.refType = TypeContext::current().getUnknown();
                     return true;
                 }
 
@@ -1355,7 +1355,7 @@ void SemanticAnalyzer::visit(AssignmentExpression& node)
         if (!isAddressableRefOperand(node.left))
         {
             WIO_LOG_ADD_ERROR(node.op.loc, "Operator-assignment requires an assignable left operand.");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return true;
         }
 
@@ -1367,15 +1367,15 @@ void SemanticAnalyzer::visit(AssignmentExpression& node)
             WIO_LOG_ADD_ERROR(node.location(), "Ambiguous overload for operator '{}' with operand types '{}' and '{}'.",
                               node.op.value, lhsType ? lhsType->toString() : "<unknown>",
                               rhsType ? rhsType->toString() : "<unknown>");
-            node.refType = Compiler::get().getTypeContext().getUnknown();
+            node.refType = TypeContext::current().getUnknown();
             return true;
         }
 
         node.referencedSymbol = bestCandidate->symbol;
         node.operatorDispatchKind = bestCandidate->dispatchKind;
         node.overloadFunctionType = bestCandidate->functionType.AsFast<Type>();
-        node.refType = bestCandidate->functionType ? bestCandidate->functionType->returnType
-                                                   : Compiler::get().getTypeContext().getUnknown();
+        node.refType =
+            bestCandidate->functionType ? bestCandidate->functionType->returnType : TypeContext::current().getUnknown();
         return true;
     };
 
@@ -1472,5 +1472,5 @@ void SemanticAnalyzer::visit(AssignmentExpression& node)
             emitWriteabilityDiagnosticsForSymbol(referSym);
     }
 
-    node.refType = Compiler::get().getTypeContext().getVoid();
+    node.refType = TypeContext::current().getVoid();
 }

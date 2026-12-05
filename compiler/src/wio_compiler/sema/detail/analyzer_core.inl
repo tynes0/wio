@@ -1,7 +1,9 @@
 // Member implementation group for the owning compiler subsystem.
 // Included inside its existing wio namespace to keep one definition surface.
 
-    SemanticAnalyzer::SemanticAnalyzer() = default;
+    SemanticAnalyzer::SemanticAnalyzer(BuildTarget target) : buildTarget_(target)
+    {
+    }
 
     SemanticAnalyzer::~SemanticAnalyzer()
     {
@@ -192,9 +194,7 @@
                 if (isGenericParameterPack)
                 {
                     ownerGenericScope.emplace(
-                        parameterName,
-                        Compiler::get().getTypeContext().getOrCreateGenericParameterPackType(parameterName)
-                    );
+                        parameterName, TypeContext::current().getOrCreateGenericParameterPackType(parameterName));
                 }
                 else if (genericIndex < concreteOwnerType->genericArguments.size() &&
                          concreteOwnerType->genericArguments[genericIndex] &&
@@ -205,10 +205,8 @@
                 }
                 else
                 {
-                    ownerGenericScope.emplace(
-                        parameterName,
-                        Compiler::get().getTypeContext().getOrCreateGenericParameterType(parameterName)
-                    );
+                    ownerGenericScope.emplace(parameterName,
+                                              TypeContext::current().getOrCreateGenericParameterType(parameterName));
                 }
             }
         }
@@ -257,8 +255,8 @@
         {
             Ref<Type> resolvedTaskType = unwrapAliasType(currentFunctionReturnType_);
             currentFunctionReturnType_ = resolvedTaskType && resolvedTaskType->kind() == TypeKind::AsyncTask
-                ? resolvedTaskType.AsFast<AsyncTaskType>()->valueType
-                : Compiler::get().getTypeContext().getUnknown();
+                                             ? resolvedTaskType.AsFast<AsyncTaskType>()->valueType
+                                             : TypeContext::current().getUnknown();
         }
         currentFunctionIsAsync_ = node.isAsync;
         currentStructType_ = concreteOwnerType;
@@ -318,7 +316,7 @@
                 std::string packName;
                 if (containsGenericParameterPackType(sourceParameterType, &packName) && !packName.empty())
                 {
-                    auto& typeContext = Compiler::get().getTypeContext();
+                    auto& typeContext = TypeContext::current();
                     if (auto aliasIt = bindingSet.packAliases.find(packName); aliasIt != bindingSet.packAliases.end())
                     {
                         instantiatedParameterType = typeContext.getOrCreateValuePackViewType(aliasIt->second);
@@ -361,9 +359,9 @@
             node.whenCondition->accept(*this);
 
             if (auto conditionType = node.whenCondition->refType.Lock();
-                !(conditionType == Compiler::get().getTypeContext().getBool() ||
-                  allowsNumericSemantics(conditionType) ||
-                  (conditionType && (conditionType->kind() == TypeKind::Reference || conditionType->kind() == TypeKind::Null))))
+                !(conditionType == TypeContext::current().getBool() || allowsNumericSemantics(conditionType) ||
+                  (conditionType &&
+                   (conditionType->kind() == TypeKind::Reference || conditionType->kind() == TypeKind::Null))))
             {
                 WIO_LOG_ADD_ERROR(
                     node.whenCondition->location(),
@@ -395,7 +393,7 @@
                     );
                 }
             }
-            else if (currentFunctionReturnType_ != Compiler::get().getTypeContext().getVoid())
+            else if (currentFunctionReturnType_ != TypeContext::current().getVoid())
             {
                 WIO_LOG_ADD_ERROR(node.location(), "Functions with a return value must provide an 'else' fallback for 'when' guards.");
             }
@@ -487,7 +485,7 @@
 
             bool sawApplicableConstraint = false;
             bool allConstraintsCompatible = true;
-            auto& typeContext = Compiler::get().getTypeContext();
+            auto& typeContext = TypeContext::current();
 
             for (const auto* applyAttribute : applyAttributes)
             {
