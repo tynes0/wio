@@ -822,12 +822,15 @@ Fresh native O0/O2 and full/pruned VM fixture execution passes on Windows,
 Linux and Intel macOS in run 47432753869. This explicitly does not turn the
 opaque callback rejection branch into positive parity.
 
-### KI-016 — Deep Windows package staging cleanup stall (open)
+### KI-016 — Deep Windows package staging cleanup stall (fixed in 0.20.27)
 
-The 0.20.27 candidate replaces recursive removal on Windows with one-pass wide
-enumeration that does not follow reparse links, and stages replacement packages
-transactionally. Local deep-tree/outside-preservation and junction tests pass;
-final platform/package qualification remains required. See
+0.20.27 replaces recursive removal on Windows with one-pass wide enumeration
+that does not follow reparse links, and stages replacement packages
+transactionally. Deep-tree/outside-preservation, junction, package abort/commit,
+output lease and last-good-image regressions pass. The affected Windows product
+gates passed in [scoped qualification](https://github.com/tynes0/wio/actions/runs/47563501502),
+with installed ZIP acceptance recorded separately; this is not a full-suite or
+universal third-party path-support claim. See
 [build safety](WIO_BUILD_ARTIFACT_SAFETY.md).
 
 **Priority/scope:** P2 defect, observed during 0.20.6 packaging on Windows in a
@@ -852,17 +855,22 @@ root or an unverified computed target.
 **Closure gate:** reproduce a deeply nested toolchain staging tree in a Windows
 cleanup regression; qualify bounded completion and correct error reporting,
 including long paths, while preserving files outside the selected owned output.
-No compiler/runtime implementation change is included in this documentation
-followup.
+These were the historical closure criteria, not a request to delete unknown
+workspace files. The old observation and safe recovery guidance are retained.
 
-### KI-017 — VM library CMake output paths with MinGW on Windows (open)
+### KI-017 — VM library CMake output paths with MinGW on Windows (fixed in 0.20.27)
 
-The 0.20.27 candidate uses GNU-only ASCII directory views, private link images
-and Unicode publication. Local GNU Windows shared/static standard and custom
-native-provider projects pass deep Turkish/emoji paths, warm/Wio/native edits,
-retained-input rebuilds, failed-build preservation and relocated packages. This
-is candidate evidence, not final installed/platform closure; retain the original
-reproducer and do not replace the remaining qualification with a shorter path.
+0.20.27 uses GNU-only ASCII directory views, private link images and Unicode
+publication. GNU Windows shared/static standard and custom native-provider
+projects pass deep Turkish/emoji paths, warm/Wio/native edits, retained-input
+rebuilds, failed-build preservation and relocated packages. Four standard
+shared/static host/hostless cases also pass the original deep-path stress under
+Ninja in [Windows follow-up qualification](https://github.com/tynes0/wio/actions/runs/47565563974).
+Local MinGW Makefiles coverage includes custom native providers. The configured
+compiler is selected from CMakeCache, not a nonexistent fixed CI installation.
+Retain the original reproducer; short ASCII paths alone are not this evidence.
+Directory-view requirements and arbitrary third-party path-bearing flags remain
+explicit support boundaries in [build safety](WIO_BUILD_ARTIFACT_SAFETY.md).
 
 **Priority/scope:** P2 build defect, reproduced on 2026-11-29 with GNU 15.2.0
 on Windows Release. The VM library wrapper is built by the installed runtime's
