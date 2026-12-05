@@ -81,6 +81,43 @@ not require an artificial additional product release.
   correctness gate, not closed merely by fixing the three 0.20.8 defects. See
   `docs/WIO_V1_RELEASE_PLAN.md`, section 2.4.
 
+### Accepted real-project portfolio (2026-12-05)
+
+- [ ] **APP-01 - Replace the examples portfolio after 0.20.x/0.21.x closure.**
+  Retire every existing project under `examples/` at that checkpoint, not now.
+  Audit CMake/CTest, scripts, docs, packaging and benchmark references first;
+  move required regression fixtures into `tests/`, preserve benchmark history
+  and manual work, and replace references before deleting the old projects.
+  Git history remains intact. Do not discard coverage with the demonstrations.
+- [ ] **APP-02 - Wio-first 3D engine and small editor.** After APP-01, build
+  engine/editor logic in Wio over direct OpenGL, not raylib or another engine
+  framework. Keep window/context creation, GL loading and OS adapters narrow
+  and explicit. Include a polished small editor, scene hierarchy, transforms,
+  camera, mesh/material/light editing, picking and scene save/load. Freeze a
+  representative scene and deterministic replay before performance work;
+  record CPU/GPU frame times, frame-time percentiles, memory/allocations and
+  build times for native/VM, not FPS alone. Distinguish GPU limits, vsync and
+  native-driver costs from Wio costs. Establish the pre-optimization baseline
+  before 0.24.x and retain focused language-level benchmarks too.
+- [ ] **APP-03 - Native cafe-management host with Wio business scripts.**
+  Use a C++ desktop GUI with Wio handling user requests/business rules through
+  an explicit API boundary. Exercise orders, tables, menu/stock, persistence,
+  errors, callbacks and script lifecycle. A Windows-Forms-like workflow does
+  not require actual .NET WinForms. Prototype after 0.21.x; qualify the final
+  installed SDK/host lifecycle with 0.23.x. Keep GUI toolkit selection open.
+- [ ] **APP-04 - TraceLab SDK acceptance project (proposed concept).**
+  After 0.23.x SDK closure, build a telemetry/replay and alert-analysis tool:
+  algorithms, domain state and rules live in Wio; a small C++ executable loads
+  and calls that Wio library through the shipped SDK. Exercise typed batches,
+  structured results, callbacks, ownership, cancellation and supported module
+  lifecycle/state contracts. This is the opposite primary boundary from the
+  C++ cafe host's script dispatch. Final project naming/UI is not frozen.
+
+These are real application acceptance/measurement projects, not new language
+feature gates or a reason to defer 0.20.x/0.21.x closure. Route SDK maturation to
+0.23.x and heavy optimization to its existing families. See the release plan's
+matching portfolio section for execution and measurement safeguards.
+
 ## P1 - Language Semantics and Type System
 
 Owner decision checkpoint (2026-12-04):
