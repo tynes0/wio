@@ -6,9 +6,15 @@ on:
       windows_paths_only:
         type: boolean
         default: false
+      macos_lifecycle_only:
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       windows_paths_only:
+        type: boolean
+        default: false
+      macos_lifecycle_only:
         type: boolean
         default: false
 
@@ -20,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ inputs.windows_paths_only && fromJSON('["windows-latest"]') || fromJSON('["windows-latest", "ubuntu-latest", "macos-15-intel"]') }}
+        os: ${{ inputs.macos_lifecycle_only && fromJSON('["macos-15-intel"]') || inputs.windows_paths_only && fromJSON('["windows-latest"]') || fromJSON('["windows-latest", "ubuntu-latest", "macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -47,13 +53,22 @@ jobs:
         if: runner.os == 'Windows'
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc
       - name: Build affected CLI, process, cache and filesystem consumers
+        if: ${{ !inputs.macos_lifecycle_only }}
         run: >
           cmake --build build --parallel 2 --target wio_selfhost_cli
           wio_build_lifecycle_driver wio_process_utf8_project_test wio_process_runtime_stress
           wio_backend_workspace_test wio_native_snapshot_workspace_test
           wio_native_adapter_cache_test wio_native_dependency_snapshot_test
+      - name: Build macOS lifecycle consumers
+        if: inputs.macos_lifecycle_only
+        run: cmake --build build --parallel 2 --target wio_app wio_runtime_backend wio_build_lifecycle_driver
+      - name: Qualify macOS lifecycle follow-up
+        if: inputs.macos_lifecycle_only
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error --output-junit build-safety.xml -R '^wio_build_lifecycle$'
       - name: Qualify affected build, cancellation, cache and library gates
-        if: ${{ !inputs.windows_paths_only }}
+        if: ${{ !inputs.windows_paths_only && !inputs.macos_lifecycle_only }}
         env:
           WIO_ROOT: ${{ github.workspace }}
         run: >

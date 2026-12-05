@@ -185,6 +185,7 @@ class Lifecycle(unittest.TestCase):
         before = hashlib.sha256(image.read_bytes()).hexdigest()
         heartbeat = self.root / 'backend.ready'
         environment['WIO_TEST_BACKEND_HEARTBEAT'] = str(heartbeat)
+        original_path = environment['PATH']
         flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0
         wrapper_arguments = ['--backend-arg=-wrapper', '--backend-arg=' + str(options.driver)]
         if sys.platform == 'darwin':
@@ -217,6 +218,7 @@ class Lifecycle(unittest.TestCase):
         self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), before)
         self.assertFalse(list(self.root.glob('.wio-backend-*')))
         environment.pop('WIO_TEST_BACKEND_HEARTBEAT')
+        environment['PATH'] = original_path
         rebuilt = subprocess.run(command, env=environment, capture_output=True, timeout=90)
         self.assertEqual(rebuilt.returncode, 0, rebuilt.stdout + rebuilt.stderr)
         self.assertEqual(subprocess.run([str(image)]).returncode, 37)
