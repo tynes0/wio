@@ -9,6 +9,11 @@ file(GLOB_RECURSE WIO_HEADERS CONFIGURE_DEPENDS
     "include/*.inl"
 )
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/Frontend.cmake")
+if(WIO_FRONTEND_ONLY)
+    return()
+endif()
+
 file(TO_CMAKE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../runtime/include" WIO_RUNTIME_INCLUDE_DIR)
 file(TO_CMAKE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../sdk/include" WIO_SDK_INCLUDE_DIR)
 file(TO_CMAKE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../std" WIO_STD_SOURCE_DIR)
@@ -172,6 +177,7 @@ PRIVATE
 
 target_link_libraries(wio_compiler
 PUBLIC
+    wio_frontend
     wio_bytecode_core
     dtlog
     frenum

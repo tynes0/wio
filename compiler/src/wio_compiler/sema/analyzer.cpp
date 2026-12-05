@@ -28,7 +28,7 @@
 #include "detail/const_evaluation_limiter.h"
 #include "detail/validation_annotation_snapshot.h"
 
-#include "compiler.h"
+#include "wio/sema/type_context.h"
 namespace wio::sema
 {
     namespace

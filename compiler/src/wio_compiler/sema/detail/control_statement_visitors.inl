@@ -35,7 +35,7 @@ void SemanticAnalyzer::visit(IfStatement& node)
             }
             else if (binExpr->op.type == TokenType::kwIs && targetStruct)
             {
-                auto refType = Compiler::get().getTypeContext().getOrCreateReferenceType(typeSym->type, false);
+                auto refType = TypeContext::current().getOrCreateReferenceType(typeSym->type, false);
                 SymbolFlags flags = SymbolFlags::createAllFalse();
                 flags.set_isMutable(true);
                 auto varSym =
@@ -93,7 +93,7 @@ void SemanticAnalyzer::visit(WhileStatement& node)
         return;
     node.condition->accept(*this);
 
-    if (auto condType = node.condition->refType.Lock(); condType != Compiler::get().getTypeContext().getBool())
+    if (auto condType = node.condition->refType.Lock(); condType != TypeContext::current().getBool())
     {
         // Todo: Check null (i.g. it's not works well)
         if (!allowsNumericSemantics(condType) && condType->kind() != TypeKind::Reference &&
@@ -152,9 +152,9 @@ void SemanticAnalyzer::visit(ForInStatement& node)
         case ForBindingMode::ValueImmutable:
             return valueType;
         case ForBindingMode::ReferenceMutable:
-            return Compiler::get().getTypeContext().getOrCreateReferenceType(valueType, true);
+            return TypeContext::current().getOrCreateReferenceType(valueType, true);
         case ForBindingMode::ReferenceView:
-            return Compiler::get().getTypeContext().getOrCreateReferenceType(valueType, false);
+            return TypeContext::current().getOrCreateReferenceType(valueType, false);
         }
 
         return valueType;
@@ -217,7 +217,7 @@ void SemanticAnalyzer::visit(ForInStatement& node)
     {
         auto arrayType = iterableType.AsFast<ArrayType>();
         Ref<Type> elementType = arrayType->elementType;
-        Ref<Type> indexType = Compiler::get().getTypeContext().getUSize();
+        Ref<Type> indexType = TypeContext::current().getUSize();
 
         if (node.step && !allowsIntegerSemantics(stepType))
         {
@@ -374,7 +374,7 @@ void SemanticAnalyzer::visit(CForStatement& node)
     {
         node.condition->accept(*this);
 
-        if (auto condType = node.condition->refType.Lock(); condType != Compiler::get().getTypeContext().getBool())
+        if (auto condType = node.condition->refType.Lock(); condType != TypeContext::current().getBool())
         {
             if (!allowsNumericSemantics(condType) && condType->kind() != TypeKind::Reference &&
                 condType->kind() != TypeKind::Null)
@@ -417,7 +417,7 @@ void SemanticAnalyzer::visit(ReturnStatement& node)
 {
     if (isDeclarationPass_)
         return;
-    Ref<Type> actualType = Compiler::get().getTypeContext().getVoid();
+    Ref<Type> actualType = TypeContext::current().getVoid();
 
     if (node.value)
     {
@@ -500,8 +500,7 @@ void SemanticAnalyzer::visit(UseStatement& node)
 
         auto nsScope = Ref<Scope>::Create(targetScope, ScopeKind::Global);
 
-        auto nsSymbol =
-            createSymbol(name, Compiler::get().getTypeContext().getUnknown(), SymbolKind::Namespace, node.location());
+        auto nsSymbol = createSymbol(name, TypeContext::current().getUnknown(), SymbolKind::Namespace, node.location());
         nsSymbol->innerScope = nsScope;
 
         targetScope->define(name, nsSymbol);

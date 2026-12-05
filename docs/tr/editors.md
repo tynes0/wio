@@ -20,6 +20,37 @@ JetBrains çekirdeğini CLion'da doğrulamayı, ardından Visual Studio entegras
 tamamlamadan önce sunulabilir. Yayımlanmamış istemciyi indirilebilir gibi
 göstermeyin; araç kurulum sayfası gerçek paketleri belirtir.
 
+## Yeniden kullanılabilir frontend temeli
+
+Derleyici ve kaynak üzerinden geliştirilen C++ araçları, `wio/frontend/session.h`
+içindeki `wio::frontend::AnalysisSession` API'sini `wio::frontend` hedefiyle paylaşır.
+Source, diagnostic, lexer, semantic model, AST, parser ve semantic pass'ler ayrı
+CMake hedefleridir. `WIO_FRONTEND_ONLY=ON`, bunları driver, WIR, bytecode, VM ve
+native runtime olmadan derler; üretilen kod için backend toolchain gerektirmez.
+
+Her analiz için yeni session kullanın. Sonuç; AST, analyzer sembolleri ve tip
+depolamasını birlikte yaşatır. `result.activate()`, sonraki compiler aşamaları için
+bağlamı geçici etkinleştirir. Bağımsız session'larda diagnostic politikası ve
+thread-local aktivasyon yalıtılmıştır; tek session/AST eşzamanlı değiştirilebilir
+bir workspace değildir.
+
+```cpp
+#include <wio/frontend/session.h>
+
+int main()
+{
+    auto result = wio::frontend::analyzeSource(
+        "fn Entry() -> i32 { return 42; }", "example.wio");
+    return result.succeeded() ? 0 : 1;
+}
+```
+
+`analyzeSource`, tek kaynak kolaylık API'sidir; proje keşfi yapmaz. Çok dosyalı/std
+projelerinde çağıran, çözülmüş/birleştirilmiş import closure'ını `analyze` metoduna
+verir. CLI mevcut manifest/import yönetimini korur ve aynı semantic API'yi kullanır.
+Native bildirimler analiz edilir; bu API C++ header gövdelerini derlemez veya
+doğrulamaz. Kaynak ağacındaki bu C++ API, kurulu frontend SDK'sı veya LSP server değildir.
+
 ## Ortak dil servisi *
 
 Üretim servisi lexer/parser/ad/tür analizini derleyiciyle paylaşır. Kayıtta C++

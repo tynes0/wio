@@ -3,6 +3,14 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      frontend_only:
+        description: "Run independent frontend API and transitive semantic/WIR/CLI consumers"
+        type: boolean
+        default: false
+      frontend_windows_only:
+        description: "Requalify Windows frontend CRT integration without rerunning unaffected platforms"
+        type: boolean
+        default: false
       module_lifecycle_only:
         description: "Run native module post-load globals, SDK lifecycle and native identity gates"
         type: boolean
@@ -89,6 +97,11 @@ permissions:
   contents: read
 
 jobs:
+  frontend:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.frontend_only }}
+    uses: ./.github/workflows/frontend-foundation.yml
+    with:
+      windows_only: ${{ inputs.frontend_windows_only }}
   module-lifecycle:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.module_lifecycle_only }}
     uses: ./.github/workflows/module-lifecycle.yml

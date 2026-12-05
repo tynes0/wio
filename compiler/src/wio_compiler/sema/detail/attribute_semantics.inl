@@ -1183,7 +1183,7 @@ void SemanticAnalyzer::visit(AttributeDeclaration& node)
                 WIO_LOG_ADD_ERROR(node.location(), "Unknown attribute retention '{}'.", retention);
         }
 
-        Ref<Symbol> symbol = createSymbol(node.name->token.value, Compiler::get().getTypeContext().getUnknown(),
+        Ref<Symbol> symbol = createSymbol(node.name->token.value, TypeContext::current().getUnknown(),
                                           SymbolKind::Attribute, node.location());
         for (const std::string& realm : currentNamespacePath_)
         {
@@ -1396,7 +1396,7 @@ void SemanticAnalyzer::visit(AttributeDeclaration& node)
             else if (validHook && phase == "finally" && hook->parameters.size() == 1)
             {
                 Ref<Type> outcomeType = unwrapAliasType(hookType->paramTypes.front());
-                validHook = outcomeType == Compiler::get().getTypeContext().getBool();
+                validHook = outcomeType == TypeContext::current().getBool();
                 hookMode = "outcome_bool";
             }
             else if (validHook && !hook->parameters.empty())
@@ -1406,7 +1406,7 @@ void SemanticAnalyzer::visit(AttributeDeclaration& node)
 
             const bool returnsVoid = validHook && hookType->returnType->isVoid();
             const bool returnsBool =
-                validHook && unwrapAliasType(hookType->returnType) == Compiler::get().getTypeContext().getBool();
+                validHook && unwrapAliasType(hookType->returnType) == TypeContext::current().getBool();
             if (phase != "pre")
                 validHook = validHook && returnsVoid;
             else

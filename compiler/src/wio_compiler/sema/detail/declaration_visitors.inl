@@ -37,13 +37,12 @@
                   if (!declaredType || declaredType->kind() != TypeKind::GenericParameterPack)
                   {
                       WIO_LOG_ADD_ERROR(node.location(), "Pack fields must declare a trailing generic pack type such as 'pack values: Args...;'.");
-                      declaredType = Compiler::get().getTypeContext().getUnknown();
+                      declaredType = TypeContext::current().getUnknown();
                   }
                   else
                   {
-                      declaredType = Compiler::get().getTypeContext().getOrCreatePackStorageType(
-                          declaredType.AsFast<GenericParameterPackType>()->name
-                      );
+                      declaredType = TypeContext::current().getOrCreatePackStorageType(
+                          declaredType.AsFast<GenericParameterPackType>()->name);
                   }
               }
 
@@ -86,13 +85,12 @@
                   if (!declaredType || declaredType->kind() != TypeKind::GenericParameterPack)
                   {
                       WIO_LOG_ADD_ERROR(node.location(), "Pack fields must declare a trailing generic pack type such as 'pack values: Args...;'.");
-                      declaredType = Compiler::get().getTypeContext().getUnknown();
+                      declaredType = TypeContext::current().getUnknown();
                   }
                   else
                   {
-                      declaredType = Compiler::get().getTypeContext().getOrCreatePackStorageType(
-                          declaredType.AsFast<GenericParameterPackType>()->name
-                      );
+                      declaredType = TypeContext::current().getOrCreatePackStorageType(
+                          declaredType.AsFast<GenericParameterPackType>()->name);
                   }
               }
 
@@ -216,7 +214,7 @@
                         node.initializer->location(),
                         "Cannot infer a variable type from null. Add an explicit nullable type."
                     );
-                    sym->type = Compiler::get().getTypeContext().getUnknown();
+                    sym->type = TypeContext::current().getUnknown();
                     node.name->refType = sym->type;
                     return;
                 }
@@ -399,7 +397,7 @@
 
         node.aliasedType->accept(*this);
         Ref<Type> aliasedType = node.aliasedType->refType.Lock();
-        Ref<Type> aliasType = Compiler::get().getTypeContext().getOrCreateAliasType(node.name->token.value, aliasedType);
+        Ref<Type> aliasType = TypeContext::current().getOrCreateAliasType(node.name->token.value, aliasedType);
         Ref<Symbol> aliasSym = createSymbol(node.name->token.value, aliasType, SymbolKind::TypeAlias, node.location());
         aliasSym->aliasTargetType = aliasedType;
         aliasSym->genericParameterNames = genericParameterNames;
@@ -625,7 +623,7 @@
             auto genericParameterDefaults = resolveGenericParameterDefaults(
                 *this, node.genericParameters, node.hasGenericParameterPack, "function");
 
-            Ref<Type> returnType = Compiler::get().getTypeContext().getVoid();
+            Ref<Type> returnType = TypeContext::current().getVoid();
             if (node.returnType)
             {
                 node.returnType->accept(*this);
@@ -636,7 +634,7 @@
             bool hasParameterPack = false;
             for (auto& param : node.parameters)
             {
-                Ref<Type> pType = Compiler::get().getTypeContext().getUnknown();
+                Ref<Type> pType = TypeContext::current().getUnknown();
                 if (param.type)
                 {
                     param.type->accept(*this);
@@ -646,10 +644,10 @@
                 paramTypes.push_back(pType);
             }
 
-            Ref<Type> callableReturnType = node.isAsync
-                ? Compiler::get().getTypeContext().getOrCreateAsyncTaskType(returnType)
-                : returnType;
-            auto funcType = Compiler::get().getTypeContext().getOrCreateFunctionType(callableReturnType, paramTypes, hasParameterPack);
+            Ref<Type> callableReturnType =
+                node.isAsync ? TypeContext::current().getOrCreateAsyncTaskType(returnType) : returnType;
+            auto funcType =
+                TypeContext::current().getOrCreateFunctionType(callableReturnType, paramTypes, hasParameterPack);
 
             Ref<Symbol> funcSym = createSymbol(node.name->token.value, funcType, SymbolKind::Function, node.location());
             if (node.isExtensionMethod)
@@ -729,8 +727,8 @@
         {
             Ref<Type> resolvedTaskType = unwrapAliasType(funcType->returnType);
             declaredResultType = resolvedTaskType && resolvedTaskType->kind() == TypeKind::AsyncTask
-                ? resolvedTaskType.AsFast<AsyncTaskType>()->valueType
-                : Compiler::get().getTypeContext().getUnknown();
+                                     ? resolvedTaskType.AsFast<AsyncTaskType>()->valueType
+                                     : TypeContext::current().getUnknown();
         }
 
         if (node.isAsync && isLifecycleMethod)
@@ -899,7 +897,7 @@
                 }
             }
 
-            if (!funcType->returnType || isExactType(funcType->returnType, Compiler::get().getTypeContext().getVoid()))
+            if (!funcType->returnType || isExactType(funcType->returnType, TypeContext::current().getVoid()))
             {
                 WIO_LOG_ADD_ERROR(node.location(), "Operator overloads must return a value.");
             }
@@ -912,8 +910,7 @@
                 node.name->token.value == "__op_greater" ||
                 node.name->token.value == "__op_greater_equal" ||
                 node.name->token.value == "__op_logical_not";
-            if (requiresBoolReturn &&
-                !isExactType(funcType->returnType, Compiler::get().getTypeContext().getBool()))
+            if (requiresBoolReturn && !isExactType(funcType->returnType, TypeContext::current().getBool()))
             {
                 auto operatorDisplay = common::getOperatorDisplayText(node.name->token.value);
                 WIO_LOG_ADD_ERROR(
@@ -992,7 +989,8 @@
                 for (size_t i = 0; i < node.parameters.size(); ++i)
                 {
                     auto& parameter = node.parameters[i];
-                    Ref<Type> parameterType = i < funcType->paramTypes.size() ? funcType->paramTypes[i] : Compiler::get().getTypeContext().getUnknown();
+                    Ref<Type> parameterType =
+                        i < funcType->paramTypes.size() ? funcType->paramTypes[i] : TypeContext::current().getUnknown();
                     std::string containedPackName;
                     const bool containsPack = containsGenericParameterPackType(parameterType, &containedPackName);
                     if (parameter.isParameterPack && containsPack)
@@ -1047,7 +1045,8 @@
                 for (size_t i = 0; i < node.parameters.size(); ++i)
                 {
                     auto& parameter = node.parameters[i];
-                    Ref<Type> parameterType = i < funcType->paramTypes.size() ? funcType->paramTypes[i] : Compiler::get().getTypeContext().getUnknown();
+                    Ref<Type> parameterType =
+                        i < funcType->paramTypes.size() ? funcType->paramTypes[i] : TypeContext::current().getUnknown();
                     std::string containedPackName;
                     const bool containsPack = containsGenericParameterPackType(parameterType, &containedPackName);
 
@@ -1098,7 +1097,7 @@
 
         if (node.name->token.value == "Entry")
         {
-            auto& typeContext = Compiler::get().getTypeContext();
+            auto& typeContext = TypeContext::current();
             const Ref<Type> expectedArgsType = typeContext.getOrCreateArrayType(typeContext.getString(), ArrayType::ArrayKind::Dynamic);
 
             if (isStructMethod)
@@ -1164,7 +1163,7 @@
                 WIO_LOG_ADD_ERROR(node.location(), "@Event expects an identifier path or a string literal event name.");
             }
 
-            if (!isExactType(funcType->returnType, Compiler::get().getTypeContext().getVoid()))
+            if (!isExactType(funcType->returnType, TypeContext::current().getVoid()))
             {
                 WIO_LOG_ADD_ERROR(node.location(), "@Event hooks must return void.");
             }
@@ -1361,7 +1360,7 @@
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleApiVersion must not declare parameters.");
                 }
-                if (!isExactType(funcType->returnType, Compiler::get().getTypeContext().getU32()))
+                if (!isExactType(funcType->returnType, TypeContext::current().getU32()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleApiVersion must return u32.");
                 }
@@ -1371,18 +1370,18 @@
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleLoad must not declare parameters.");
                 }
-                if (!isExactType(funcType->returnType, Compiler::get().getTypeContext().getI32()))
+                if (!isExactType(funcType->returnType, TypeContext::current().getI32()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleLoad must return i32.");
                 }
                 break;
             case Attribute::ModuleUpdate:
                 if (node.parameters.size() != 1 ||
-                    !isExactType(funcType->paramTypes[0], Compiler::get().getTypeContext().getF32()))
+                    !isExactType(funcType->paramTypes[0], TypeContext::current().getF32()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleUpdate must declare exactly one f32 parameter.");
                 }
-                if (!isExactType(funcType->returnType, Compiler::get().getTypeContext().getVoid()))
+                if (!isExactType(funcType->returnType, TypeContext::current().getVoid()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleUpdate must return void.");
                 }
@@ -1392,7 +1391,7 @@
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleUnload must not declare parameters.");
                 }
-                if (!isExactType(funcType->returnType, Compiler::get().getTypeContext().getVoid()))
+                if (!isExactType(funcType->returnType, TypeContext::current().getVoid()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleUnload must return void.");
                 }
@@ -1402,18 +1401,18 @@
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleSaveState must not declare parameters.");
                 }
-                if (!isExactType(funcType->returnType, Compiler::get().getTypeContext().getI32()))
+                if (!isExactType(funcType->returnType, TypeContext::current().getI32()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleSaveState must return i32.");
                 }
                 break;
             case Attribute::ModuleRestoreState:
                 if (node.parameters.size() != 1 ||
-                    !isExactType(funcType->paramTypes[0], Compiler::get().getTypeContext().getI32()))
+                    !isExactType(funcType->paramTypes[0], TypeContext::current().getI32()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleRestoreState must declare exactly one i32 parameter.");
                 }
-                if (!isExactType(funcType->returnType, Compiler::get().getTypeContext().getI32()))
+                if (!isExactType(funcType->returnType, TypeContext::current().getI32()))
                 {
                     WIO_LOG_ADD_ERROR(node.location(), "@ModuleRestoreState must return i32.");
                 }
@@ -1696,8 +1695,8 @@
                     {
                         Ref<Type> resolvedTask = unwrapAliasType(instantiatedExportResult);
                         instantiatedExportResult = resolvedTask && resolvedTask->kind() == TypeKind::AsyncTask
-                            ? resolvedTask.AsFast<AsyncTaskType>()->valueType
-                            : Compiler::get().getTypeContext().getUnknown();
+                                                       ? resolvedTask.AsFast<AsyncTaskType>()->valueType
+                                                       : TypeContext::current().getUnknown();
                     }
                     if (!canonicalAbiExports_ && !isCAbiSafeExportType(instantiatedExportResult))
                     {
@@ -1775,9 +1774,9 @@
             node.whenCondition->accept(*this);
 
             if (auto conditionType = node.whenCondition->refType.Lock();
-                !(conditionType == Compiler::get().getTypeContext().getBool() ||
-                  allowsNumericSemantics(conditionType) ||
-                  (conditionType && (conditionType->kind() == TypeKind::Reference || conditionType->kind() == TypeKind::Null))))
+                !(conditionType == TypeContext::current().getBool() || allowsNumericSemantics(conditionType) ||
+                  (conditionType &&
+                   (conditionType->kind() == TypeKind::Reference || conditionType->kind() == TypeKind::Null))))
             {
                 WIO_LOG_ADD_ERROR(
                     node.whenCondition->location(),
@@ -1811,7 +1810,7 @@
                     );
                 }
             }
-            else if (currentFunctionReturnType_ != Compiler::get().getTypeContext().getVoid())
+            else if (currentFunctionReturnType_ != TypeContext::current().getVoid())
             {
                 WIO_LOG_ADD_ERROR(node.location(), "Functions with a return value must provide an 'else' fallback for 'when' guards.");
             }
@@ -1869,7 +1868,8 @@
                 auto realmScope = Ref<Scope>::Create(currentScope_, ScopeKind::Global);
                 scopes_.push_back(realmScope);
 
-                realmSym = createSymbol(node.name->token.value, Compiler::get().getTypeContext().getUnknown(), SymbolKind::Namespace, node.location());
+                realmSym = createSymbol(node.name->token.value, TypeContext::current().getUnknown(),
+                                        SymbolKind::Namespace, node.location());
                 realmSym->innerScope = realmScope;
                 currentScope_->define(node.name->token.value, realmSym);
             }
@@ -2619,23 +2619,23 @@
             // PASS 3: Generate Constructors
             if ((!hasCustomCtor && !hasNoDefaultCtor) || forceGenerateCtors)
             {
-                auto voidType = Compiler::get().getTypeContext().getVoid();
+                auto voidType = TypeContext::current().getVoid();
 
                 if (!hasEmptyCtor) {
-                    auto defaultCtorType = Compiler::get().getTypeContext().getOrCreateFunctionType(voidType, {});
+                    auto defaultCtorType = TypeContext::current().getOrCreateFunctionType(voidType, {});
                     Ref<Symbol> defaultSym = createSymbol("OnConstruct", defaultCtorType, SymbolKind::Function, node.location());
                     currentScope_->define("OnConstruct", defaultSym);
                 }
 
                 if (!hasMemberCtor && !memberTypes.empty()) {
-                    auto memberCtorType = Compiler::get().getTypeContext().getOrCreateFunctionType(voidType, memberTypes);
+                    auto memberCtorType = TypeContext::current().getOrCreateFunctionType(voidType, memberTypes);
                     Ref<Symbol> memberSym = createSymbol("OnConstruct", memberCtorType, SymbolKind::Function, node.location());
                     currentScope_->define("OnConstruct", memberSym);
                 }
 
                 if (!hasCopyCtor) {
-                    auto copyParamType = Compiler::get().getTypeContext().getOrCreateReferenceType(generatedSelfType, false);
-                    auto copyCtorType = Compiler::get().getTypeContext().getOrCreateFunctionType(voidType, { copyParamType });
+                    auto copyParamType = TypeContext::current().getOrCreateReferenceType(generatedSelfType, false);
+                    auto copyCtorType = TypeContext::current().getOrCreateFunctionType(voidType, {copyParamType});
                     Ref<Symbol> copySym = createSymbol("OnConstruct", copyCtorType, SymbolKind::Function, node.location());
                     currentScope_->define("OnConstruct", copySym);
                 }
@@ -3166,7 +3166,7 @@
             }
 
             if (structBaseCount == 0)
-                structType->baseTypes.push_back(Compiler::get().getTypeContext().getObject());
+                structType->baseTypes.push_back(TypeContext::current().getObject());
 
             structType->fieldNames.clear();
             structType->fieldTypes.clear();
@@ -3325,23 +3325,23 @@
             // PASS 3: Generate Constructors
             if ((!hasCustomCtor && !hasNoDefaultCtor) || forceGenerateCtors)
             {
-                auto voidType = Compiler::get().getTypeContext().getVoid();
+                auto voidType = TypeContext::current().getVoid();
 
                 if (!hasEmptyCtor) {
-                    auto defaultCtorType = Compiler::get().getTypeContext().getOrCreateFunctionType(voidType, {});
+                    auto defaultCtorType = TypeContext::current().getOrCreateFunctionType(voidType, {});
                     Ref<Symbol> defaultSym = createSymbol("OnConstruct", defaultCtorType, SymbolKind::Function, node.location());
                     currentScope_->define("OnConstruct", defaultSym);
                 }
 
                 if (!hasMemberCtor && !memberTypes.empty()) {
-                    auto memberCtorType = Compiler::get().getTypeContext().getOrCreateFunctionType(voidType, memberTypes);
+                    auto memberCtorType = TypeContext::current().getOrCreateFunctionType(voidType, memberTypes);
                     Ref<Symbol> memberSym = createSymbol("OnConstruct", memberCtorType, SymbolKind::Function, node.location());
                     currentScope_->define("OnConstruct", memberSym);
                 }
 
                 if (!hasCopyCtor) {
-                    auto copyParamType = Compiler::get().getTypeContext().getOrCreateReferenceType(generatedSelfType, false);
-                    auto copyCtorType = Compiler::get().getTypeContext().getOrCreateFunctionType(voidType, { copyParamType });
+                    auto copyParamType = TypeContext::current().getOrCreateReferenceType(generatedSelfType, false);
+                    auto copyCtorType = TypeContext::current().getOrCreateFunctionType(voidType, {copyParamType});
                     Ref<Symbol> copySym = createSymbol("OnConstruct", copyCtorType, SymbolKind::Function, node.location());
                     currentScope_->define("OnConstruct", copySym);
                 }
@@ -3585,8 +3585,8 @@
             auto prevScope = currentScope_;
             currentScope_ = sym->innerScope;
 
-            auto voidType = Compiler::get().getTypeContext().getVoid();
-            auto defaultCtorType = Compiler::get().getTypeContext().getOrCreateFunctionType(voidType, {});
+            auto voidType = TypeContext::current().getVoid();
+            auto defaultCtorType = TypeContext::current().getOrCreateFunctionType(voidType, {});
             Ref<Symbol> defaultSym = createSymbol("OnConstruct", defaultCtorType, SymbolKind::Function, node.location());
             currentScope_->define("OnConstruct", defaultSym);
 
@@ -3683,11 +3683,11 @@
             auto prevScope = currentScope_;
             currentScope_ = sym->innerScope;
 
-            auto targetType = Compiler::get().getTypeContext().getI32();
+            auto targetType = TypeContext::current().getI32();
 
             if (auto typeArgs = getAllAttributeArgs(node.attributes, Attribute::Type); !typeArgs.empty())
             {
-                auto& ctx = Compiler::get().getTypeContext();
+                auto& ctx = TypeContext::current();
                 // NOLINTNEXTLINE(clang-diagnostic-switch-enum)
                 switch (typeArgs[0].type){
                 case TokenType::kwI8:  targetType = ctx.getI8(); break;
@@ -3808,11 +3808,11 @@
             auto prevScope = currentScope_;
             currentScope_ = sym->innerScope;
 
-            auto targetType = Compiler::get().getTypeContext().getU32();
+            auto targetType = TypeContext::current().getU32();
 
             if (auto typeArgs = getAllAttributeArgs(node.attributes, Attribute::Type); !typeArgs.empty())
             {
-                auto& ctx = Compiler::get().getTypeContext();
+                auto& ctx = TypeContext::current();
                 // NOLINTNEXTLINE(clang-diagnostic-switch-enum)
                 switch (typeArgs[0].type){
                 case TokenType::kwI8:  targetType = ctx.getI8(); break;

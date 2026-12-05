@@ -48,6 +48,7 @@ function(wio_add_solution_catalogs)
         "${CMAKE_SOURCE_DIR}/app/CMakeLists.txt"
         "${CMAKE_SOURCE_DIR}/bytecode/CMakeLists.txt"
         "${CMAKE_SOURCE_DIR}/compiler/CMakeLists.txt"
+        "${CMAKE_SOURCE_DIR}/compiler/*.cmake"
         "${CMAKE_SOURCE_DIR}/examples/CMakeLists.txt"
         "${CMAKE_SOURCE_DIR}/libs/CMakeLists.txt"
         "${CMAKE_SOURCE_DIR}/runtime/CMakeLists.txt"
@@ -166,6 +167,8 @@ function(wio_apply_solution_layout)
             set(folder "Distribution")
         elseif(target MATCHES "^wio_tests($|_)|_test$|_stress$|_fuzzer$|^argonaut_parser_smoke$|^wio_sdk_invalid_api_host$|^wio_fuzz$")
             _wio_test_folder(${target} folder)
+        elseif(target MATCHES "^wio_(source|common|diagnostics|lexer|semantic_model|ast|parser|sema|frontend)$")
+            set(folder "Wio/Compiler/Frontend")
         elseif(target STREQUAL "wio_compiler")
             set(folder "Wio/Compiler")
         elseif(target STREQUAL "wio_vm" OR target STREQUAL "wio_bytecode_core")

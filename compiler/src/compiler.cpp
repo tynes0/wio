@@ -52,6 +52,7 @@
 #include "wio/lexer/lexer.h"
 #include "wio/parser/parser.h"
 #include "wio/sema/analyzer.h"
+#include "wio/frontend/session.h"
 #include "wio/wir/lowered_ir_printer.h"
 #include "wio/wir/lowering_pipeline.h"
 #include "wio/wir/typed_ir_builder.h"
@@ -74,7 +75,6 @@ namespace wio
         std::filesystem::path executablePath;
         CompilerFlags flags;
         Argonaut::Parser argParser;
-        sema::TypeContext typeContext_;
         std::unordered_set<std::string> loadedModules;
         std::unordered_map<std::string, std::optional<std::filesystem::path>> resolvedModulePaths;
         std::unordered_map<std::string, std::vector<std::string>> moduleExportedSymbols;
@@ -3125,6 +3125,8 @@ namespace wio
 
 #undef DEFINE_FLAG_VALUE
 
+            Logger::get().setWarningsAsErrors(gAppData.flags.get_WarnAsError());
+
             std::vector<std::string> buildTargetValues = gAppData.argParser.GetValuesOf<std::string>("TARGET");
             std::string buildTargetValue = buildTargetValues.empty() ? "exe" : buildTargetValues.front();
             gAppData.buildTarget = parseBuildTarget(buildTargetValue);
@@ -3145,6 +3147,11 @@ namespace wio
     {
         try
         {
+            frontend::AnalysisSession frontendSession({.target = gAppData.buildTarget,
+                                                       .canonicalAbiExports = gAppData.cppBackend == "wir",
+                                                       .warningsAsErrors = gAppData.flags.get_WarnAsError(),
+                                                       .emitDiagnostics = true});
+            auto frontendScope = frontendSession.activate();
             std::vector<std::string> filePaths = gAppData.argParser.GetValuesOf<std::string>("FILE");
             std::string filePathStr = filePaths.at(0);
             std::filesystem::path sourcePath =
@@ -3347,9 +3354,7 @@ namespace wio
 
             // 3. Semantic Analysis
             common::profiling::Scope semanticScope("Semantic.Total");
-            sema::SemanticAnalyzer analyzer;
-            analyzer.setCanonicalAbiExports(gAppData.cppBackend == "wir");
-            analyzer.analyze(program);
+            const auto frontendAnalysis = frontendSession.analyze(program);
             semanticScope.stop();
 
             if (!validateWirEmitOptions())
@@ -4096,7 +4101,7 @@ namespace wio
     // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
     sema::TypeContext& Compiler::getTypeContext() const
     {
-        return gAppData.typeContext_;
+        return sema::TypeContext::current();
     }
 
     // NOLINTNEXTLINE(readability-convert-member-functions-to-static)

@@ -1,6 +1,6 @@
-﻿#include "wio/sema/type.h"
+#include "wio/sema/type.h"
 
-#include "compiler.h"
+#include "wio/sema/type_context.h"
 #include "wio/codegen/mangler.h"
 #include "wio/sema/symbol.h"
 #include "wio/sema/scope.h"
@@ -542,12 +542,12 @@ namespace wio::sema
 
     bool Type::isVoid() const
     {
-        return this == Compiler::get().getTypeContext().getVoid().Get();
+        return kind() == TypeKind::Primitive && static_cast<const PrimitiveType*>(this)->name == "void";
     }
 
     bool Type::isUnknown() const
     {
-        return this == Compiler::get().getTypeContext().getUnknown().Get();
+        return kind() == TypeKind::Primitive && static_cast<const PrimitiveType*>(this)->name == "<unknown>";
     }
 
     bool Type::isPoisoned() const
@@ -626,24 +626,36 @@ namespace wio::sema
 
     Ref<Type> Type::getTypeFromIntegerResult(const IntegerResult& result)
     {
-        if (result.type == IntegerType::i8) return Compiler::get().getTypeContext().getI8();
-        if (result.type == IntegerType::i16) return Compiler::get().getTypeContext().getI16();
-        if (result.type == IntegerType::i32) return Compiler::get().getTypeContext().getI32();
-        if (result.type == IntegerType::i64) return Compiler::get().getTypeContext().getI64();
-        if (result.type == IntegerType::u8) return Compiler::get().getTypeContext().getU8();
-        if (result.type == IntegerType::u16) return Compiler::get().getTypeContext().getU16();
-        if (result.type == IntegerType::u32) return Compiler::get().getTypeContext().getU32();
-        if (result.type == IntegerType::u64) return Compiler::get().getTypeContext().getU64();
-        if (result.type == IntegerType::isize) return Compiler::get().getTypeContext().getISize();
-        if (result.type == IntegerType::usize) return Compiler::get().getTypeContext().getUSize();
-        return Compiler::get().getTypeContext().getI32();
+        if (result.type == IntegerType::i8)
+            return TypeContext::current().getI8();
+        if (result.type == IntegerType::i16)
+            return TypeContext::current().getI16();
+        if (result.type == IntegerType::i32)
+            return TypeContext::current().getI32();
+        if (result.type == IntegerType::i64)
+            return TypeContext::current().getI64();
+        if (result.type == IntegerType::u8)
+            return TypeContext::current().getU8();
+        if (result.type == IntegerType::u16)
+            return TypeContext::current().getU16();
+        if (result.type == IntegerType::u32)
+            return TypeContext::current().getU32();
+        if (result.type == IntegerType::u64)
+            return TypeContext::current().getU64();
+        if (result.type == IntegerType::isize)
+            return TypeContext::current().getISize();
+        if (result.type == IntegerType::usize)
+            return TypeContext::current().getUSize();
+        return TypeContext::current().getI32();
     }
 
     Ref<Type> Type::getTypeFromFloatResult(const FloatResult& result)
     {
-        if (result.type == FloatType::f32) return Compiler::get().getTypeContext().getF32();
-        if (result.type == FloatType::f64) return Compiler::get().getTypeContext().getF64();
-        return Compiler::get().getTypeContext().getF32();
+        if (result.type == FloatType::f32)
+            return TypeContext::current().getF32();
+        if (result.type == FloatType::f64)
+            return TypeContext::current().getF64();
+        return TypeContext::current().getF32();
     }
 
     PrimitiveType::PrimitiveType(std::string name)

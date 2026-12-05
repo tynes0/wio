@@ -228,6 +228,11 @@ The three clients must provide the same baseline capabilities:
 Advanced refactors and debugger support remain post-v1 unless they become
 release blockers. The baseline above is mandatory before `v1.0.0`.
 
+Owner checkpoint (2026-12-05): discuss a small source-level debugger before v1
+when the IDE/debugging stage is reached; full debugging remains a post-v1 goal.
+This is an undecided scope checkpoint, not approval to add a complete debugger
+to 0.20.25 or to make C#-level debugging a new v1 blocker automatically.
+
 ---
 
 ## 4. Repository and Naming Rule

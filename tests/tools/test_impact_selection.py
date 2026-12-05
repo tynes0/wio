@@ -67,6 +67,17 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue({"typed", "lowered", "cpp", "bytecode", "vm", "cli"} <= set(plan["affectedAreas"]))
         self.assertTrue({"front", "cpp", "vm"} <= {item["name"] for item in plan["selected"]})
 
+    def test_reusable_frontend_files_and_registration_keep_impact_coverage(self):
+        tests = [*self.tests, test_record("frontend-api", "frontend")]
+        for path in ("compiler/Frontend.cmake", "compiler/src/wio_compiler/sema/type.cpp",
+                     "compiler/include/wio/frontend/session.h", "tests/frontend_api_test.cpp",
+                     "tests/projects/frontend_consumer/CMakeLists.txt"):
+            with self.subTest(path=path):
+                plan = IMPACT.select(POLICY, tests, [{"path": path}], "patch")
+                self.assertEqual(plan["directAreas"], ["frontend"])
+                self.assertTrue({"frontend-api", "cpp", "vm"} <= {row["name"] for row in plan["selected"]})
+        self.assertIn("scope:compiler", POLICY["registrationLabels"]["compiler/Frontend.cmake"])
+
     def test_shared_sdk_runtime_and_std_reach_native_vm_and_cli(self):
         for path in ("runtime/src/std_string.cpp", "sdk/include/wio_module_api.h", "std/filesystem.wio"):
             with self.subTest(path=path):

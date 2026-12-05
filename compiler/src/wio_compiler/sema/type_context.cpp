@@ -1,7 +1,37 @@
 ﻿#include "wio/sema/type_context.h"
 
+#include <utility>
+
 namespace wio::sema
 {
+    namespace
+    {
+        thread_local TypeContext* activeContext = nullptr;
+    }
+
+    TypeContext& TypeContext::current()
+    {
+        if (activeContext)
+            return *activeContext;
+        thread_local TypeContext fallback;
+        return fallback;
+    }
+
+    TypeContext* TypeContext::exchangeCurrent(TypeContext* next) noexcept
+    {
+        return std::exchange(activeContext, next);
+    }
+
+    TypeContextScope::TypeContextScope(TypeContext& context) noexcept
+        : previous_(TypeContext::exchangeCurrent(&context))
+    {
+    }
+
+    TypeContextScope::~TypeContextScope()
+    {
+        TypeContext::exchangeCurrent(previous_);
+    }
+
     TypeContext::TypeContext()
     {
         t_void   = makeType<PrimitiveType>("void");

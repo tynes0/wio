@@ -3,7 +3,7 @@
 
         Ref<Type> resolvePrimitiveType(const std::string& name)
         {
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = TypeContext::current();
 
             if (name == "i8") return ctx.getI8();
             if (name == "i16") return ctx.getI16();
@@ -267,7 +267,7 @@
                         specializationAttribute->location(),
                         "@Specialize arguments must be concrete types or compile-time integer values."
                     );
-                    arguments.push_back(Compiler::get().getTypeContext().getUnknown());
+                    arguments.push_back(TypeContext::current().getUnknown());
                     continue;
                 }
 
@@ -280,7 +280,7 @@
                         typeSpecifier->location(),
                         "@Specialize arguments must be fully concrete types or compile-time integer values."
                     );
-                    argumentType = Compiler::get().getTypeContext().getUnknown();
+                    argumentType = TypeContext::current().getUnknown();
                 }
                 arguments.push_back(argumentType);
             }
@@ -479,7 +479,7 @@
 
         std::vector<Ref<Type>> getIntegerConstraintCandidateTypes()
         {
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = TypeContext::current();
             return {
                 ctx.getI8(), ctx.getI16(), ctx.getI32(), ctx.getI64(),
                 ctx.getU8(), ctx.getU16(), ctx.getU32(), ctx.getU64(),
@@ -490,7 +490,7 @@
         std::vector<Ref<Type>> getNumericConstraintCandidateTypes()
         {
             auto candidates = getIntegerConstraintCandidateTypes();
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = TypeContext::current();
             candidates.push_back(ctx.getF32());
             candidates.push_back(ctx.getF64());
             return candidates;
@@ -498,13 +498,13 @@
 
         std::vector<Ref<Type>> getFloatingConstraintCandidateTypes()
         {
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = TypeContext::current();
             return { ctx.getF32(), ctx.getF64() };
         }
 
         std::vector<Ref<Type>> getSignedConstraintCandidateTypes()
         {
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = TypeContext::current();
             return {
                 ctx.getI8(), ctx.getI16(), ctx.getI32(), ctx.getI64(),
                 ctx.getISize(), ctx.getF32(), ctx.getF64()
@@ -513,7 +513,7 @@
 
         std::vector<Ref<Type>> getUnsignedConstraintCandidateTypes()
         {
-            auto& ctx = Compiler::get().getTypeContext();
+            auto& ctx = TypeContext::current();
             return {
                 ctx.getU8(), ctx.getU16(), ctx.getU32(), ctx.getU64(), ctx.getUSize()
             };

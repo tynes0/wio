@@ -298,7 +298,7 @@
 
             const NumericInfo lhsInfo = describe(lhs);
             const NumericInfo rhsInfo = describe(rhs);
-            auto& types = Compiler::get().getTypeContext();
+            auto& types = TypeContext::current();
 
             if (lhsInfo.isFloat || rhsInfo.isFloat)
             {
@@ -624,10 +624,8 @@
             if (!type || type->isUnknown())
                 return true;
 
-            return type == Compiler::get().getTypeContext().getBool() ||
-                   type->isNumeric() ||
-                   type->kind() == TypeKind::Reference ||
-                   type->kind() == TypeKind::Null;
+            return type == TypeContext::current().getBool() || type->isNumeric() ||
+                   type->kind() == TypeKind::Reference || type->kind() == TypeKind::Null;
         }
 
         bool isVariableLikeSymbol(const Ref<Symbol>& symbol)
