@@ -141,10 +141,9 @@ else()
     # same relative bundle beside its final executable/shared image.
     get_target_property(stage vm_module WIO_VM_NATIVE_STAGE)
     get_target_property(manifest vm_module WIO_VM_NATIVE_MANIFEST)
-    get_filename_component(directory "${module}" DIRECTORY)
-    if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-        set(directory "${CMAKE_BINARY_DIR}/images/vm_module")
-    endif()
+    # The public directory is intentionally not created until publication.
+    # Repair the private generation on every platform, not only GNU Windows.
+    set(directory "${CMAKE_BINARY_DIR}/images/vm_module")
     add_custom_target(vm_repair
         COMMAND "${CMAKE_COMMAND}" "-DMANIFEST=${manifest}" "-DSTAGE=${stage}"
             "-DDESTINATION=${directory}" -P "${package_dir}/DeployWioVmNative.cmake"

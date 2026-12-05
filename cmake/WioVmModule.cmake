@@ -114,8 +114,13 @@ include(${script_literal})
     get_target_property(public_output "${image}" WIO_VM_PUBLIC_OUTPUT)
     if(public_output)
         get_filename_component(public_name "${public_output}" NAME)
-        install(FILES "$<TARGET_FILE:${image}>" DESTINATION "${destination}"
-            RENAME "${public_name}" COMPONENT "${ARG_COMPONENT}")
+        if(image_kind STREQUAL "EXECUTABLE")
+            install(PROGRAMS "$<TARGET_FILE:${image}>" DESTINATION "${destination}"
+                RENAME "${public_name}" COMPONENT "${ARG_COMPONENT}")
+        else()
+            install(FILES "$<TARGET_FILE:${image}>" DESTINATION "${destination}"
+                RENAME "${public_name}" COMPONENT "${ARG_COMPONENT}")
+        endif()
     else()
         install(TARGETS "${image}"
         RUNTIME DESTINATION "${destination}" COMPONENT "${ARG_COMPONENT}"

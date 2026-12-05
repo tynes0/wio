@@ -26,6 +26,8 @@ namespace wio::runtime::std_fs
         std::filesystem::path toOperationPath(const std::filesystem::path& value)
         {
 #if defined(_WIN32)
+            if (value.native().starts_with(L"\\\\?\\"))
+                return value;
             auto absolute = value;
             if (!absolute.is_absolute())
             {
@@ -49,6 +51,33 @@ namespace wio::runtime::std_fs
         std::string toGenericString(const std::filesystem::path& value)
         {
             return value.generic_string();
+        }
+
+        std::filesystem::path relativeTreePath(const std::filesystem::path& child,
+                                               const std::filesystem::path& root)
+        {
+#if defined(_WIN32)
+            // libstdc++ treats the drive component inside \\?\ paths as a
+            // second root during lexically_relative. Walk the iterator's
+            // existing prefix instead; never infer traversal from a failure.
+            auto part = child.begin();
+            for (const auto& base : root)
+            {
+                if (base.empty()) continue;
+                if (part == child.end() || *part != base)
+                    return {};
+                ++part;
+            }
+            std::filesystem::path relative;
+            for (; part != child.end(); ++part)
+            {
+                if (*part == "..") return {};
+                relative /= *part;
+            }
+            return relative;
+#else
+            return child.lexically_relative(root);
+#endif
         }
 
         [[noreturn]] void throwFileError(const std::string& message)
@@ -610,9 +639,13 @@ namespace wio::runtime::std_fs
                 while (!ec && iterator != end)
                 {
                     const auto& entry = *iterator;
-                    failureSubject = entry.path().string() + " -> " +
-                        (targetPath / entry.path().lexically_relative(sourcePath)).string();
-                    const auto relativePath = entry.path().lexically_relative(sourcePath);
+                    const auto relativePath = relativeTreePath(entry.path(), sourcePath);
+                    if (relativePath.empty())
+                    {
+                        ec = std::make_error_code(std::errc::invalid_argument);
+                        break;
+                    }
+                    failureSubject = entry.path().string() + " -> " + (targetPath / relativePath).string();
                     const auto destination = targetOperationPath / relativePath;
                     const auto status = entry.symlink_status(ec);
                     if (ec)

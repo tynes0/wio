@@ -45,6 +45,15 @@ int main(int argc, char** argv)
             return 1;
         }
     }
+    if (arguments[1] == "copy" && arguments.size() == 4)
+    {
+        std::int32_t error = 0;
+        std::int64_t nativeError = 0;
+        std::string message;
+        const bool copied = wio::runtime::std_fs::TryCopyRecursiveResult(arguments[2], arguments[3], error, nativeError, message);
+        if (!copied) std::cerr << message;
+        return copied ? 0 : 1;
+    }
     if (arguments[1] == "remove")
     {
         std::int32_t error = 0;

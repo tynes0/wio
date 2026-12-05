@@ -26,6 +26,7 @@ namespace wio::common::filesystem
     std::filesystem::path operationPath(const std::filesystem::path& value)
     {
 #ifdef _WIN32
+        if (value.native().starts_with(L"\\\\?\\")) return value;
         auto native = std::filesystem::absolute(value).lexically_normal().native();
         std::replace(native.begin(), native.end(), L'/', L'\\');
         if (native.starts_with(L"\\\\?\\")) return std::filesystem::path(native);

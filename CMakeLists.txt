@@ -119,7 +119,7 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/std/"
 
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/docs/"
     DESTINATION docs
-    FILES_MATCHING PATTERN "*.md"
+    FILES_MATCHING PATTERN "*.md" PATTERN "*.json"
 )
 
 if (WIO_BUILD_APP)

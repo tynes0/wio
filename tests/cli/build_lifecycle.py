@@ -5,6 +5,8 @@ import hashlib
 import os
 from pathlib import Path
 import signal
+import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -60,6 +62,16 @@ class Lifecycle(unittest.TestCase):
             (owned / 'link').symlink_to(outside, target_is_directory=True)
         self.assertEqual(self.run_driver('remove', owned).returncode, 0)
         self.assertEqual((outside / 'manual.txt').read_text(), 'keep')
+
+    def test_recursive_copy_keeps_nested_relative_paths(self):
+        source = self.root / 'source'
+        nested = source / 'nested/deeper'
+        nested.mkdir(parents=True)
+        (nested / 'value.txt').write_text('preserve contents')
+        destination = self.root / 'copy'
+        result = self.run_driver('copy', source, destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((destination / 'nested/deeper/value.txt').read_text(), 'preserve contents')
 
     def test_capture_and_exit(self):
         result = self.run_driver('capture', sys.executable, '-c',
@@ -174,8 +186,20 @@ class Lifecycle(unittest.TestCase):
         heartbeat = self.root / 'backend.ready'
         environment['WIO_TEST_BACKEND_HEARTBEAT'] = str(heartbeat)
         flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0
-        process = subprocess.Popen(command + ['--backend-arg=-wrapper',
-                                   '--backend-arg=' + str(options.driver)], env=environment,
+        wrapper_arguments = ['--backend-arg=-wrapper', '--backend-arg=' + str(options.driver)]
+        if sys.platform == 'darwin':
+            # Apple's g++ is Clang and does not implement GCC's -wrapper.
+            # Keep real identity probes; replace only the actual compilation.
+            real_compiler = shutil.which('g++')
+            self.assertIsNotNone(real_compiler)
+            shim = self.root / 'g++'
+            shim.write_text('#!/bin/sh\ncase "$*" in\n'
+                            '  *".wio.cpp"*) exec ' + shlex.quote(str(options.driver)) + ' "$@" ;;\n'
+                            'esac\nexec ' + shlex.quote(real_compiler) + ' "$@"\n')
+            shim.chmod(0o755)
+            environment['PATH'] = str(self.root) + os.pathsep + environment['PATH']
+            wrapper_arguments = []
+        process = subprocess.Popen(command + wrapper_arguments, env=environment,
                                    cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    creationflags=flags)
         try:
