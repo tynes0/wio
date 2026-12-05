@@ -3,6 +3,7 @@
   "broadPatchBudget": 100,
   "registrationLabels": {
     "compiler/CMakeLists.txt": ["scope:compiler"],
+    "compiler/Frontend.cmake": ["scope:compiler", "frontend"],
     "runtime/CMakeLists.txt": ["scope:runtime"],
     "vm/CMakeLists.txt": ["scope:vm"],
     "sdk/CMakeLists.txt": ["scope:sdk"],
@@ -44,8 +45,8 @@
       "consumers": []
     },
     "frontend": {
-      "paths": ["compiler/src/wio_compiler/lexer/**", "compiler/src/wio_compiler/parser/**", "compiler/src/wio_compiler/ast/**", "compiler/src/wio_compiler/analysis/**", "compiler/src/wio_compiler/analyzer/**", "compiler/include/wio/lexer/**", "compiler/include/wio/parser/**", "compiler/include/wio/ast/**", "compiler/include/wio/analysis/**", "compiler/include/wio/analyzer/**"],
-      "selectors": [{"any": ["scope:compiler", "scope:language"]}],
+      "paths": ["compiler/Frontend.cmake", "compiler/src/wio_compiler/lexer/**", "compiler/src/wio_compiler/parser/**", "compiler/src/wio_compiler/ast/**", "compiler/src/wio_compiler/analysis/**", "compiler/src/wio_compiler/analyzer/**", "compiler/src/wio_compiler/sema/**", "compiler/src/wio_compiler/frontend/**", "compiler/include/wio/lexer/**", "compiler/include/wio/parser/**", "compiler/include/wio/ast/**", "compiler/include/wio/analysis/**", "compiler/include/wio/analyzer/**", "compiler/include/wio/sema/**", "compiler/include/wio/frontend/**", "tests/frontend_api_test.cpp", "tests/projects/frontend_consumer/**"],
+      "selectors": [{"any": ["frontend", "scope:compiler", "scope:language"]}],
       "consumers": ["typed", "cli"]
     },
     "typed": {
