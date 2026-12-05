@@ -526,6 +526,9 @@ if(BUILD_TESTING)
     add_test(NAME wio_wir_inferred_array_copy_verifier COMMAND wio_wir_inferred_array_calls_test)
     set_tests_properties(wio_wir_inferred_array_copy_verifier PROPERTIES LABELS "wir;bytecode;array;generic;release-gate")
     target_link_libraries(wio_wir_cpp_backend_test PRIVATE wio_compiler)
+    # This consumer actually compiles generated native programs. Keep its
+    # runtime prerequisite here, not on reusable compiler/IR library targets.
+    add_dependencies(wio_wir_cpp_backend_test wio_runtime_backend)
     target_compile_definitions(wio_wir_cpp_backend_test PRIVATE
         WIO_TEST_CXX_COMPILER="${WIO_BACKEND_CXX_COMPILER_CPP}"
         WIO_TEST_CXX_COMPILER_ID="GNU"
