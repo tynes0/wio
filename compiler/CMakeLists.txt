@@ -166,6 +166,7 @@ if(BUILD_TESTING)
         "${CMAKE_SOURCE_DIR}/tests/backend_workspace_test.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/wio_compiler/common/filesystem/backend_workspace.cpp")
     target_include_directories(wio_backend_workspace_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+    target_link_libraries(wio_backend_workspace_test PRIVATE wio_common)
     add_test(NAME wio_backend_workspace COMMAND wio_backend_workspace_test "${CMAKE_BINARY_DIR}/backend-workspace")
     set_tests_properties(wio_backend_workspace PROPERTIES LABELS "native;platform;unicode;publication;backend-closure")
 endif()
