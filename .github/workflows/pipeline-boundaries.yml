@@ -46,9 +46,9 @@ jobs:
         run: >
           cmake -S tests/projects/pipeline_consumer -B build-frontend -G Ninja
           -DWIO_SOURCE_ROOT=${{ github.workspace }} -DCMAKE_BUILD_TYPE=Release
-      - name: Build without driver, IR, VM, runtime or generated-code toolchain
+      - name: Build pipeline and IR-only consumers without native driver, VM or runtime
         run: cmake --build build-frontend --parallel 2 --target pipeline_consumer ir_consumer
-      - name: Qualify owned analysis results and independent contexts
+      - name: Qualify detached IR ownership and frontend-free backend links
         run: >
           ctest --test-dir build-frontend -C Release --output-on-failure
           --no-tests=error --output-junit pipeline-consumer.xml

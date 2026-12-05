@@ -78,6 +78,16 @@ class SelectionTests(unittest.TestCase):
                 self.assertTrue({"frontend-api", "cpp", "vm"} <= {row["name"] for row in plan["selected"]})
         self.assertIn("scope:compiler", POLICY["registrationLabels"]["compiler/Frontend.cmake"])
 
+    def test_pipeline_stage_and_driver_files_keep_transitive_coverage(self):
+        for path in ("compiler/Pipeline.cmake", "compiler/Driver.cmake",
+                     "compiler/include/wio/pipeline/compiler_pipeline.h",
+                     "compiler/src/wio_compiler/driver/native_compiler.cpp",
+                     "tests/cli/pipeline_boundaries.py"):
+            with self.subTest(path=path):
+                plan = self.select(path)
+                self.assertEqual(plan["directAreas"], ["pipeline"])
+                self.assertTrue({"typed", "lowered", "cpp", "bytecode", "vm", "cli"} <= set(plan["affectedAreas"]))
+
     def test_shared_sdk_runtime_and_std_reach_native_vm_and_cli(self):
         for path in ("runtime/src/std_string.cpp", "sdk/include/wio_module_api.h", "std/filesystem.wio"):
             with self.subTest(path=path):
