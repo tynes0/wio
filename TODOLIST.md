@@ -66,8 +66,9 @@ persistent language service, IDE clients and full diagnostics system.
 
 The public 0.20.24 includes the withheld 0.20.23 callable/task fixes and native
 module lifecycle/ABI delivery. The shared frontend foundation shipped in 0.20.25.
-IR/pipeline boundaries shipped in **0.20.26**. The remaining sequence is
-**0.20.27 build/cache/artifact safety** (qualification in progress), **0.20.28 CLI contracts** and
+IR/pipeline boundaries shipped in **0.20.26**. Build/cache/artifact safety is
+implemented and qualified for **0.20.27** (distribution publication has its own
+receipts). The remaining sequence is **0.20.28 CLI contracts** and
 **0.20.29 integrated acceptance/closure**. The detailed stable KI/20X mapping
 is in [the consolidated delivery table](docs/WIO_V1_RELEASE_PLAN.md#consolidated-remaining-020x-deliveries-accepted-2026-12-04).
 This supersedes the old future one-issue-per-release numbering, not published
