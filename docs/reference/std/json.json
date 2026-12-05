@@ -1,6 +1,6 @@
 {
   "name": "json",
-  "baseline": "0.20.26",
+  "baseline": "0.20.27",
   "sourcePath": "std/json.wio",
   "sourceSha256": "ce56ac5f977c10d40ff5f41fad197093540be3156ac5ba4c66c048775a44f8bf",
   "overview": {

@@ -5,6 +5,19 @@ include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
+    add_executable(wio_build_lifecycle_driver
+        "${CMAKE_SOURCE_DIR}/tests/build_lifecycle_driver.cpp"
+        "${CMAKE_SOURCE_DIR}/runtime/src/std_fs.cpp")
+    target_link_libraries(wio_build_lifecycle_driver PRIVATE wio_runtime_host wio_hash_support)
+    set_target_properties(wio_build_lifecycle_driver PROPERTIES FOLDER "tests/cli")
+    add_test(NAME wio_build_lifecycle
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/build_lifecycle.py"
+            --driver "$<TARGET_FILE:wio_build_lifecycle_driver>"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}")
+    wio_test_labels(wio_build_lifecycle cli build process packaging filesystem cancellation)
+    set_tests_properties(wio_build_lifecycle PROPERTIES TIMEOUT 60)
+endif()
+if(Python3_Interpreter_FOUND)
     foreach(parity_fixture IN ITEMS
         component_values application_delta movement hash numeric_fit owned_resources owned_globals
         array_get tuple_make tuple_cleanup tuple_short_pack tuple_short_repro nullable_flow nullable_fields

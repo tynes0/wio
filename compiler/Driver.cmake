@@ -9,6 +9,9 @@ set(WIO_DRIVER_SOURCES
     "${driver_src}/codegen/native_dependency_snapshot.cpp")
 add_library(wio_native_driver STATIC ${WIO_DRIVER_SOURCES})
 target_link_libraries(wio_native_driver PUBLIC wio_common wio_hash_support coco)
+if(WIN32)
+    target_link_libraries(wio_native_driver PUBLIC bcrypt)
+endif()
 target_compile_definitions(wio_native_driver PRIVATE WIO_BUILD _CRT_SECURE_NO_WARNINGS)
 add_library(wio::native_driver ALIAS wio_native_driver)
 

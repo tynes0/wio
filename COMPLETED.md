@@ -10,6 +10,35 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Build, cache and artifact safety — 0.20.27, 2026-12-05
+
+- [x] Own synchronous build children with Windows jobs/POSIX process groups,
+  bounded cancellation and exit 130; preserve ordinary successful handoff and
+  embedded VM interrupt handling. Output/package leases are OS-owned and
+  cancellable rather than stale-file deletion protocols.
+- [x] Stage native/VM images, verify private/public generation identities before
+  installation, preserve last-good outputs on failure and transact replacement
+  distributions. Installer creation uses an owned source view/output stage,
+  without manually mapped global drives.
+- [x] Close KI-016 wide deep-tree cleanup and KI-017 GNU Windows shared/static
+  Unicode wrapper/host paths; retain their original observations and explicit
+  directory-view/third-party-path support boundaries.
+- [x] Accelerate Windows dependency content hashing with CNG SHA-256 plus the
+  portable fallback. Same-input seven-sample warm medians improved 13.1% for
+  header-backed body edits and 10.2% for Pacman check; compiler RSS stayed
+  essentially flat. Fresh dependency verification and zero warm C++/object/link
+  work remain intact. See `docs/WIO_BUILD_ARTIFACT_SAFETY.md`.
+- [x] Qualify 20 affected gates on Windows/Linux; reuse 19 unaffected macOS gates
+  and requalify its lifecycle gate three consecutive times after test-fixture
+  corrections. Four deep/Unicode standard wrapper cases passed the separate
+  Windows follow-up, with local custom-provider/MinGW Makefiles coverage too.
+  Installed ZIP acceptance passed 19 process steps: library analysis, native/VM
+  console execution, callable/Task parity and SDK initialization/rollback.
+- [x] Keep product source qualification separate from distribution security and
+  publication receipts. This was impact-selected verification, not a full-suite
+  pass. VSCode changes were metadata-only (33 tests; 9 opt-in cases skipped);
+  web checks passed 44 tests. SDK ABI 2 / descriptor 11 are unchanged.
+
 ## Shared compiler frontend — 0.20.25, 2026-12-05
 
 - [x] Split syntax/semantic targets and provide owning AnalysisSession/results

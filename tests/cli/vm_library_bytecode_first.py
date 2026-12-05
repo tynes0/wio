@@ -20,6 +20,8 @@ parser.add_argument("--generator", required=True)
 parser.add_argument("--platform", default="")
 parser.add_argument("--config", default="Release")
 parser.add_argument("--mingw", default="")
+parser.add_argument("--path-stress", action="store_true")
+parser.add_argument("--keep-scratch", action="store_true")
 options, test_args = parser.parse_known_args()
 WIO = options.wio.resolve()
 ROOT = options.wio_root.resolve()
@@ -31,10 +33,10 @@ class StandardLibraries(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         options.scratch.mkdir(parents=True, exist_ok=True)
-        cls.temporary = tempfile.TemporaryDirectory(prefix="libs-", dir=options.scratch.resolve())
-        cls.addClassCleanup(cls.temporary.cleanup)
-        cls.base = Path(cls.temporary.name)
-        cls.runtime = cls.base / "runtime"
+        cls.base = Path(tempfile.mkdtemp(prefix="libs-", dir=options.scratch.resolve()))
+        if not options.keep_scratch:
+            cls.addClassCleanup(shutil.rmtree, cls.base)
+        cls.runtime = cls.base / ("Runtime Türkçe 🦀" if options.path_stress else "runtime")
         result = subprocess.run(["cmake", "--install", str(BUILD), "--config", options.config,
                                  "--component", "WioVmRuntime", "--prefix", str(cls.runtime)],
                                 capture_output=True, text=True, timeout=90)
@@ -105,8 +107,8 @@ fn Echo(value: string) -> string
         self.missing_runner = missing_runner
         case = self.base / (kind + ("-no-runner" if missing_runner else
                                    "-bare" if not host_enabled else "-native" if native else ""))
-        self.project = case / "Library Project"
-        self.build = case / "build"
+        self.project = case / ("Library Türkçe 🦀" if options.path_stress else "Library Project")
+        self.build = case / ("nested-build-" * 6) / "Build Türkçe 🦀" if options.path_stress else case / "build"
         (self.project / "wio").mkdir(parents=True)
         (self.project / "host").mkdir()
         (self.project / "native").mkdir()
@@ -124,6 +126,8 @@ fn Echo(value: string) -> string
         extension = ".lib" if os.name == "nt" and not options.mingw else ".a"
         if not static:
             extension = ".dll" if os.name == "nt" else ".dylib" if sys.platform == "darwin" else ".so"
+        module_leaf = ("modül-🦀" if options.path_stress else "module") + extension
+        host_leaf = ("host-🦀" if options.path_stress else "host") + SUFFIX
         manifest = f'''name = "StandardLibrary"
 [wio]
 entry = "wio/module.wio"
@@ -137,13 +141,13 @@ sources = ["host/main.cpp"]
 compilerArgs = {json.dumps(["-DWIO_TEST_STATIC"] if static else [])}
 linkerArgs = {json.dumps(["-municode"] if options.mingw else [])}
 [vm]
-runtimePrefix = {json.dumps(str(self.runtime))}
+runtimePrefix = {json.dumps(str(self.runtime), ensure_ascii=False)}
 generator = {json.dumps(options.generator)}
 generatorPlatform = {json.dumps(options.platform)}
 cxxCompiler = {json.dumps(options.cxx)}
 getter = "WioCliStaticContract"
-moduleOutput = "deploy/{kind}/module{extension}"
-hostOutput = "deploy/{kind}/host{SUFFIX}"
+moduleOutput = "deploy/{kind}/{module_leaf}"
+hostOutput = "deploy/{kind}/{host_leaf}"
 [run]
 args = ["manifest-arg"]
 '''
@@ -168,7 +172,7 @@ args = ["manifest-arg"]
         self.assertTrue(initial_objects, "No compiled embedding wrapper was found")
         info = json.loads(self.command("describe"))
         bytecode = Path(info["vm"]["bytecode"])
-        image = self.project / f"deploy/{kind}/module{extension}"
+        image = self.project / f"deploy/{kind}/{module_leaf}"
         initial_stamp = bytecode.stat().st_mtime_ns
         initial_bytecode_hash = hashlib.sha256(bytecode.read_bytes()).hexdigest()
         initial_image = hashlib.sha256(image.read_bytes()).hexdigest()
@@ -195,6 +199,20 @@ args = ["manifest-arg"]
         self.command("build", "--backend", "vm", success=False)
         self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), valid_image)
         self.command("run", "--backend", "vm", "--no-build", "--arg", "two words", success=host_enabled)
+        if host_enabled:
+            self.write_module(3)
+            host_path = self.project / "host/main.cpp"
+            good_host = host_path.read_text(encoding="utf-8")
+            host_image = self.project / f"deploy/{kind}/{host_leaf}"
+            previous_host = hashlib.sha256(host_image.read_bytes()).hexdigest()
+            host_path.write_text("#error deliberate host compilation failure\n", encoding="utf-8")
+            try:
+                self.command("build", "--backend", "vm", success=False)
+                self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), valid_image)
+                self.assertEqual(hashlib.sha256(host_image.read_bytes()).hexdigest(), previous_host)
+                self.command("run", "--backend", "vm", "--no-build", "--arg", "two words")
+            finally:
+                host_path.write_text(good_host, encoding="utf-8")
         self.command("package", "--backend", "vm", "--no-build", "--output-dir", case / "packages")
         package = case / "packages/standardlibrary"
         metadata = json.loads((package / "wio-package.json").read_text(encoding="utf-8"))
@@ -203,11 +221,11 @@ args = ["manifest-arg"]
         shutil.move(str(package), relocated)
         if not host_enabled:
             self.assertIsNone(metadata["entrypoint"])
-            self.assertTrue((relocated / f"lib/module{extension}").is_file())
+            self.assertTrue((relocated / f"lib/{module_leaf}").is_file())
             return
         args = [str(relocated / metadata["entrypoint"])]
         if not static:
-            args.append(str(relocated / f"lib/module{extension}"))
+            args.append(str(relocated / f"lib/{module_leaf}"))
         args.extend(["manifest-arg", "two words"])
         environment = self.environment.copy()
         environment.pop("WIO_ROOT", None)

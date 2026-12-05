@@ -126,6 +126,9 @@ if(EXISTS "${WIO_SELFHOST_CLI_SOURCE}" AND EXISTS "${WIO_SELFHOST_ARGONAUT_SOURC
         "${WIO_SELFHOST_PERF_COMMANDS_SOURCE}"
         "${WIO_SELFHOST_MIGRATE_COMMANDS_SOURCE}"
         "${WIO_SELFHOST_ARGONAUT_SOURCE}"
+        "${CMAKE_SOURCE_DIR}/runtime/include/wio_build_paths.h"
+        "${CMAKE_SOURCE_DIR}/runtime/include/wio_package_transaction.h"
+        "${CMAKE_SOURCE_DIR}/runtime/include/detail/owned_process.h"
     )
     if(CMAKE_CONFIGURATION_TYPES)
         set(WIO_SELFHOST_CLI_OUTPUT

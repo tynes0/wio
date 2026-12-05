@@ -89,6 +89,7 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/WioVmRuntimeConfig.cmake"
     "${CMAKE_SOURCE_DIR}/cmake/DeployWioVmNative.cmake"
     "${CMAKE_SOURCE_DIR}/cmake/InstallWioVmNative.cmake"
     "${CMAKE_SOURCE_DIR}/cmake/ManageWioVmProject.cmake"
+    "${CMAKE_SOURCE_DIR}/cmake/PublishWioVmProject.cmake"
     "${CMAKE_SOURCE_DIR}/cmake/FreezeWioVmProjectInputs.cmake"
     "${CMAKE_SOURCE_DIR}/cmake/WioVmNativePaths.cmake"
     DESTINATION lib/cmake/WioVmRuntime COMPONENT WioVmRuntime)

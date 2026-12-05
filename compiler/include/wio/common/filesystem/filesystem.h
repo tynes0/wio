@@ -10,6 +10,9 @@ namespace wio::common::filesystem
 
     FILE* openFile(const std::filesystem::path& path, const char* mode);
     std::filesystem::path fromUtf8(std::string_view value);
+    // Windows extended-length spelling for OS I/O only. Keep semantic/source
+    // identities and command-line paths in their original spelling.
+    std::filesystem::path operationPath(const std::filesystem::path& value);
     std::string toUtf8(const std::filesystem::path& value);
     std::string toGenericUtf8(const std::filesystem::path& value);
     std::filesystem::path getAbsPath(const std::filesystem::path& filepath);

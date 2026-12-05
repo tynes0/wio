@@ -3,6 +3,18 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      build_safety_only:
+        description: "Qualify process trees, package transactions, native caches and Unicode VM wrapper paths"
+        type: boolean
+        default: false
+      build_safety_windows_paths_only:
+        description: "Requalify Windows Unicode paths using the configured compiler; reuse unchanged product gates"
+        type: boolean
+        default: false
+      build_safety_macos_lifecycle_only:
+        description: "Requalify the macOS compiler-cancellation fixture; reuse unaffected product gates"
+        type: boolean
+        default: false
       pipeline_only:
         description: "Qualify IR ownership, stop points, independent backends and native driver consumers"
         type: boolean
@@ -101,6 +113,12 @@ permissions:
   contents: read
 
 jobs:
+  build-safety:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_safety_only }}
+    uses: ./.github/workflows/build-safety.yml
+    with:
+      windows_paths_only: ${{ inputs.build_safety_windows_paths_only }}
+      macos_lifecycle_only: ${{ inputs.build_safety_macos_lifecycle_only }}
   pipeline:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.pipeline_only }}
     uses: ./.github/workflows/pipeline-boundaries.yml

@@ -1,5 +1,6 @@
 #include "wio/driver/native_compiler.h"
 #include "native_support.h"
+#include "detail/owned_process.h"
 #include "wio/common/filesystem/filesystem.h"
 #include "wio/common/filesystem/backend_workspace.h"
 #include "wio/common/logger.h"
@@ -410,6 +411,9 @@ namespace wio::driver
             }
         }
 
+        if (process_control::cancelled())
+            return 130;
+
         if (nativeCohort)
             nativeCohort->stage(nativeArtifact, state.bytecodeStagingPath);
 
@@ -419,7 +423,8 @@ namespace wio::driver
         filesystem::BackendWorkspace publicationWorkspace(outputPath.parent_path());
         const auto stagingOutputPath = publicationWorkspace.file("artifact");
         std::error_code copyError;
-        std::filesystem::copy_file(nativeArtifact, stagingOutputPath, copyError);
+        std::filesystem::copy_file(filesystem::operationPath(nativeArtifact),
+                                   filesystem::operationPath(stagingOutputPath), copyError);
         if (copyError)
         {
             WIO_LOG_FATAL("Generated backend output could not be staged for '{}': {}", filesystem::toUtf8(outputPath),
@@ -427,6 +432,8 @@ namespace wio::driver
             return EXIT_FAILURE;
         }
         std::string replaceError;
+        if (process_control::cancelled())
+            return 130;
         if (!replaceBackendOutputWithRetry(stagingOutputPath, outputPath, replaceError))
         {
             std::error_code cleanupError;

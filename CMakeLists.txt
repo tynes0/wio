@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(wio_lang
-    VERSION 0.20.26
+    VERSION 0.20.27
     LANGUAGES C CXX
 )
 
@@ -119,7 +119,7 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/std/"
 
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/docs/"
     DESTINATION docs
-    FILES_MATCHING PATTERN "*.md"
+    FILES_MATCHING PATTERN "*.md" PATTERN "*.json"
 )
 
 if (WIO_BUILD_APP)

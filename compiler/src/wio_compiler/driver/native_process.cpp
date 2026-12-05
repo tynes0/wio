@@ -1,4 +1,5 @@
 #include "native_support.h"
+#include "detail/owned_process.h"
 #include "wio/common/filesystem/filesystem.h"
 #include "wio/common/logger.h"
 #include <algorithm>
@@ -41,7 +42,8 @@ namespace wio::driver::detail
         for (int attempt = 0; attempt < attemptCount; ++attempt)
         {
 #if defined(_WIN32)
-            if (MoveFileExW(stagingPath.c_str(), outputPath.c_str(),
+            if (MoveFileExW(filesystem::operationPath(stagingPath).c_str(),
+                            filesystem::operationPath(outputPath).c_str(),
                             MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
             {
                 return true;
@@ -186,83 +188,14 @@ namespace wio::driver::detail
     int runExecutable(const std::filesystem::path& executablePath, const std::vector<std::string>& arguments)
     {
 #if defined(_WIN32)
-        std::string commandLineText = quoteRunArgument(filesystem::toUtf8(executablePath));
+        std::string line = quoteRunArgument(filesystem::toUtf8(executablePath));
         for (const auto& argument : arguments)
-        {
-            commandLineText.push_back(' ');
-            commandLineText += quoteRunArgument(argument);
-        }
-
-        const auto wideCommand = widenUtf8(commandLineText);
-        std::vector<wchar_t> commandLine(wideCommand.begin(), wideCommand.end());
-        commandLine.push_back(L'\0');
-
-        STARTUPINFOW startupInfo{};
-        startupInfo.cb = sizeof(startupInfo);
-        PROCESS_INFORMATION processInfo{};
-        const BOOL created = CreateProcessW(executablePath.c_str(), commandLine.data(), nullptr, nullptr, TRUE, 0,
-                                            nullptr, nullptr, &startupInfo, &processInfo);
-
-        if (created == FALSE)
-        {
-            WIO_LOG_ERROR("Could not launch generated executable '{}'. Windows error: {}",
-                          filesystem::toUtf8(executablePath), static_cast<unsigned long>(GetLastError()));
-            return EXIT_FAILURE;
-        }
-
-        WaitForSingleObject(processInfo.hProcess, INFINITE);
-        DWORD exitCode = EXIT_FAILURE;
-        GetExitCodeProcess(processInfo.hProcess, &exitCode);
-
-        CloseHandle(processInfo.hThread);
-        CloseHandle(processInfo.hProcess);
-        return static_cast<int>(exitCode);
+            line += " " + quoteRunArgument(argument);
+        const auto result = process_control::runWindows(executablePath.native(), widenUtf8(line), {}, false);
 #else
-        const pid_t processId = fork();
-        if (processId < 0)
-        {
-            WIO_LOG_ERROR("Could not fork generated executable '{}': {}", filesystem::toUtf8(executablePath),
-                          std::strerror(errno));
-            return EXIT_FAILURE;
-        }
-
-        if (processId == 0)
-        {
-            const std::string executable = filesystem::toUtf8(executablePath);
-            std::vector<std::string> ownedArguments;
-            ownedArguments.reserve(arguments.size() + 1);
-            ownedArguments.push_back(executable);
-            ownedArguments.insert(ownedArguments.end(), arguments.begin(), arguments.end());
-
-            std::vector<char*> argvView;
-            argvView.reserve(ownedArguments.size() + 1);
-            for (std::string& argument : ownedArguments)
-                argvView.push_back(argument.data());
-            argvView.push_back(nullptr);
-
-            execv(executable.c_str(), argvView.data());
-            std::fprintf(stderr, "Could not launch generated executable '%s': %s\n", executable.c_str(),
-                         std::strerror(errno));
-            _exit(errno == ENOENT ? 127 : 126);
-        }
-
-        int status = 0;
-        while (waitpid(processId, &status, 0) < 0)
-        {
-            if (errno == EINTR)
-                continue;
-
-            WIO_LOG_ERROR("Could not wait for generated executable '{}': {}", filesystem::toUtf8(executablePath),
-                          std::strerror(errno));
-            return EXIT_FAILURE;
-        }
-
-        if (WIFEXITED(status))
-            return WEXITSTATUS(status);
-        if (WIFSIGNALED(status))
-            return 128 + WTERMSIG(status);
-        return EXIT_FAILURE;
+        const auto result = process_control::runPosix(filesystem::toUtf8(executablePath), arguments, {}, false);
 #endif
+        return result.launched && result.nativeError == 0 ? result.exitCode : EXIT_FAILURE;
     }
 
     bool isLibraryFilePath(std::string_view libraryValue)
@@ -475,88 +408,16 @@ namespace wio::driver::detail
     {
         CommandResult result;
         result.command = command;
-
 #if defined(_WIN32)
-        const auto wideCommand = widenUtf8(command);
-        SECURITY_ATTRIBUTES securityAttributes{};
-        securityAttributes.nLength = sizeof(securityAttributes);
-        securityAttributes.bInheritHandle = TRUE;
-
-        HANDLE readPipe = nullptr;
-        HANDLE writePipe = nullptr;
-        if (CreatePipe(&readPipe, &writePipe, &securityAttributes, 0) == FALSE)
-        {
-            result.output = "Failed to create backend output pipe.\n"
-                            "Command: " +
-                            command;
-            return result;
-        }
-
-        SetHandleInformation(readPipe, HANDLE_FLAG_INHERIT, 0);
-
-        STARTUPINFOW startupInfo{};
-        startupInfo.cb = sizeof(startupInfo);
-        startupInfo.dwFlags = STARTF_USESTDHANDLES;
-        startupInfo.hStdOutput = writePipe;
-        startupInfo.hStdError = writePipe;
-        startupInfo.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
-
-        PROCESS_INFORMATION processInfo{};
-        std::vector<wchar_t> commandLine(wideCommand.begin(), wideCommand.end());
-        commandLine.push_back(L'\0');
         ScopedWindowsPathOverride scopedPathOverride(extraPathEntries);
-
-        const BOOL created = CreateProcessW(nullptr, commandLine.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW,
-                                            nullptr, nullptr, &startupInfo, &processInfo);
-
-        CloseHandle(writePipe);
-
-        if (created == FALSE)
-        {
-            CloseHandle(readPipe);
-            result.output = "Failed to start backend command. Verify that the backend tool exists on PATH or is "
-                            "configured correctly.\n"
-                            "Command: " +
-                            command;
-            return result;
-        }
-
-        std::array<char, 4096> buffer{};
-        DWORD bytesRead = 0;
-        while (ReadFile(readPipe, buffer.data(), static_cast<DWORD>(buffer.size()), &bytesRead, nullptr) == TRUE &&
-               bytesRead > 0)
-            result.output.append(buffer.data(), bytesRead);
-
-        WaitForSingleObject(processInfo.hProcess, INFINITE);
-        DWORD exitCode = EXIT_FAILURE;
-        GetExitCodeProcess(processInfo.hProcess, &exitCode);
-        result.exitCode = static_cast<int>(exitCode);
-
-        CloseHandle(readPipe);
-        CloseHandle(processInfo.hThread);
-        CloseHandle(processInfo.hProcess);
+        auto process = process_control::runWindows({}, widenUtf8(command), {}, true, true);
 #else
-        const std::string redirectedCommand = command + " 2>&1";
-        FILE* pipe = popen(redirectedCommand.c_str(), "r");
-        if (pipe == nullptr)
-        {
-            result.output = "Failed to start backend command. Verify that the backend tool exists on PATH or is "
-                            "configured correctly.\n"
-                            "Command: " +
-                            command;
-            return result;
-        }
-
-        std::string buffer(4096, '\0');
-        while (std::fgets(buffer.data(), static_cast<int>(buffer.size()), pipe) != nullptr)
-            result.output += buffer.data();
-
-        const int closeResult = pclose(pipe);
-        result.exitCode = closeResult;
-        if (closeResult != -1 && WIFEXITED(closeResult))
-            result.exitCode = WEXITSTATUS(closeResult);
+        auto process = process_control::runPosix("/bin/sh", {"-c", command}, {}, true, true);
 #endif
-
+        result.exitCode = process.launched ? process.exitCode : EXIT_FAILURE;
+        result.output = std::move(process.output);
+        if (!process.launched)
+            result.output += "Failed to launch owned backend command: " + command + "\n";
         return result;
     }
 

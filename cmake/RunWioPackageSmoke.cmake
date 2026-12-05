@@ -16,10 +16,11 @@ endif()
 
 file(MAKE_DIRECTORY "${WIO_OUTPUT_DIR}")
 
-file(GLOB existing_entries LIST_DIRECTORIES true "${WIO_OUTPUT_DIR}/wio-*")
-foreach(existing_entry IN LISTS existing_entries)
-    file(REMOVE_RECURSE "${existing_entry}")
-endforeach()
+execute_process(COMMAND "${WIO_EXE}" --compiler-version
+    OUTPUT_VARIABLE package_version OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE version_result)
+if(NOT version_result EQUAL 0 OR NOT package_version MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+    message(FATAL_ERROR "Could not resolve package smoke version")
+endif()
 
 execute_process(
     COMMAND "${WIO_EXE}" package --build-dir "${WIO_BUILD_DIR}" --config "${WIO_CONFIG}" --output-dir "${WIO_OUTPUT_DIR}" --no-zip --no-visual-installer --clean
@@ -38,7 +39,8 @@ if(NOT wio_result EQUAL 0)
     )
 endif()
 
-file(GLOB package_roots LIST_DIRECTORIES true "${WIO_OUTPUT_DIR}/wio-*")
+string(TOLOWER "${WIO_CONFIG}" package_config)
+file(GLOB package_roots LIST_DIRECTORIES true "${WIO_OUTPUT_DIR}/wio-${package_version}-*-${package_config}")
 set(package_directories)
 foreach(package_entry IN LISTS package_roots)
     if(IS_DIRECTORY "${package_entry}")
@@ -69,37 +71,24 @@ set(required_files
     "${package_root}/sdk/include/wio_values.h"
     "${package_root}/sdk/include/wio_version.h"
     "${package_root}/docs/README.md"
-    "${package_root}/docs/WIO_ASYNC_EVOLUTION_PLAN.md"
-    "${package_root}/docs/WIO_ASYNC_MODEL.md"
-    "${package_root}/docs/WIO_LANGUAGE_DRAFT.md"
-    "${package_root}/docs/WIO_STD.md"
-    "${package_root}/docs/WIO_SDK.md"
-    "${package_root}/docs/WIO_SDK_0_13_PARITY_MATRIX.md"
-    "${package_root}/docs/WIO_SDK_0_14_PARITY_MATRIX.md"
-    "${package_root}/docs/WIO_SDK_EVOLUTION_PLAN.md"
-    "${package_root}/docs/WIO_0_14_RELEASE_NOTES.md"
-    "${package_root}/docs/WIO_0_15_RELEASE_NOTES.md"
-    "${package_root}/docs/WIO_0_16_ACCEPTANCE.md"
-    "${package_root}/docs/WIO_0_16_RELEASE_NOTES.md"
-    "${package_root}/docs/WIO_0_17_ACCEPTANCE.md"
-    "${package_root}/docs/WIO_0_17_APPLICATION_MODEL.md"
-    "${package_root}/docs/WIO_0_17_RELEASE_NOTES.md"
-    "${package_root}/docs/WIO_V1_RELEASE_PLAN.md"
-    "${package_root}/docs/WIO_V1_FREEZE.md"
-    "${package_root}/docs/spec/WIO_LANGUAGE_SPEC_0_8.md"
-    "${package_root}/docs/spec/WIO_LANGUAGE_SPEC_0_9.md"
-    "${package_root}/docs/spec/WIO_LANGUAGE_SPEC_0_10.md"
-    "${package_root}/docs/spec/WIO_LANGUAGE_SPEC_0_11.md"
-    "${package_root}/docs/spec/WIO_LANGUAGE_SPEC_0_15.md"
-    "${package_root}/docs/spec/WIO_LANGUAGE_SPEC_0_16.md"
-    "${package_root}/docs/spec/WIO_LANGUAGE_SPEC_0_17.md"
-    "${package_root}/docs/spec/WIO_STD_SPEC_0_11.md"
+    "${package_root}/docs/en/getting-started.md"
+    "${package_root}/docs/tr/getting-started.md"
+    "${package_root}/docs/en/backends.md"
+    "${package_root}/docs/tr/backends.md"
+    "${package_root}/docs/en/stdlib.md"
+    "${package_root}/docs/tr/stdlib.md"
+    "${package_root}/docs/en/sdk.md"
+    "${package_root}/docs/tr/sdk.md"
+    "${package_root}/docs/reference/catalog.json"
+    "${package_root}/docs/reference/std/index.json"
 )
 
 if(WIN32)
     list(APPEND required_files "${package_root}/bin/wio.exe")
+    list(APPEND required_files "${package_root}/bin/wio-version.exe")
 else()
     list(APPEND required_files "${package_root}/bin/wio")
+    list(APPEND required_files "${package_root}/bin/wio-version")
 endif()
 
 foreach(required_file IN LISTS required_files)
@@ -112,6 +101,17 @@ foreach(required_file IN LISTS required_files)
 endforeach()
 
 file(READ "${package_root}/release-manifest.json" release_manifest_text)
+file(READ "${package_root}/WIO_PACKAGE_INFO.json" package_info_text)
+string(JSON published_root GET "${package_info_text}" packageRoot)
+file(REAL_PATH "${published_root}" published_root)
+file(REAL_PATH "${package_root}" expected_root)
+if(NOT published_root STREQUAL expected_root)
+    message(FATAL_ERROR "Package metadata retained a private staging directory")
+endif()
+file(GLOB pending_packages LIST_DIRECTORIES true "${WIO_OUTPUT_DIR}/.wio-package-*")
+if(pending_packages)
+    message(FATAL_ERROR "Successful package command left transaction directories: ${pending_packages}")
+endif()
 string(JSON manifest_abi_version ERROR_VARIABLE manifest_abi_error
     GET "${release_manifest_text}" moduleAbiDescriptorVersion)
 if(NOT manifest_abi_error STREQUAL "NOTFOUND")

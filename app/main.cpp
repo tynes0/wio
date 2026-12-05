@@ -1,6 +1,7 @@
 #include "compiler.h"
 #include "entry_args.h"
 #include "std_process.h"
+#include "detail/owned_process.h"
 #include "vm_runner.h"
 
 #include <cstdlib>
@@ -155,6 +156,9 @@ int main(int argc, char* argv[])
         }
     }
 
+    // VM execution retains its runtime/OS signal policy. Build cancellation
+    // must not swallow Ctrl+C while an unlimited interpreter loop is running.
+    wio::process_control::CancellationScope cancellation;
     if (shouldUseSelfHostedCli(argc, argv))
     {
         const std::filesystem::path companion = selfHostedCliPath(argc > 0 ? argv[0] : nullptr);
@@ -169,5 +173,6 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
 
-    return runCompiler(argc, argv);
+    const auto exitCode = runCompiler(argc, argv);
+    return wio::process_control::cancelled() ? 130 : exitCode;
 }

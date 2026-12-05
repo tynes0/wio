@@ -19,6 +19,9 @@ if(BUILD_TESTING)
 endif()
 
 set(WIO_RUNTIME_HEADERS
+    "${WIO_RUNTIME_INCLUDE_DIR}/wio_build_paths.h"
+    "${WIO_RUNTIME_INCLUDE_DIR}/wio_package_transaction.h"
+    "${WIO_RUNTIME_INCLUDE_DIR}/detail/owned_process.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/wir_module_globals.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/detail/sha256_state.h"
     "${WIO_RUNTIME_INCLUDE_DIR}/std_benchmark.h"
@@ -307,6 +310,7 @@ add_custom_command(
         "${WIO_BACKEND_RUNTIME_PROFILE_FILE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/std_process.cpp"
         "${WIO_RUNTIME_INCLUDE_DIR}/std_process.h"
+        "${WIO_RUNTIME_INCLUDE_DIR}/detail/owned_process.h"
         "${WIO_RUNTIME_INCLUDE_DIR}/exception.h"
     VERBATIM
 )
