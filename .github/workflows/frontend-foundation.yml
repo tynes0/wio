@@ -2,7 +2,16 @@ name: reusable frontend patch validation
 
 on:
   workflow_dispatch:
+    inputs:
+      windows_only:
+        type: boolean
+        default: false
+        description: "Requalify Windows frontend host CRT integration only"
   workflow_call:
+    inputs:
+      windows_only:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-15-intel]
+        os: ${{ inputs.windows_only && fromJSON('["windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:

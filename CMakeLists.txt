@@ -27,21 +27,24 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(WIO_BACKEND_CXX_COMPILER "g++" CACHE STRING "C++ compiler used for generated Wio output.")
 set(WIO_BACKEND_AR "ar" CACHE STRING "Archiver used for generated Wio static libraries.")
+option(WIO_FRONTEND_ONLY "Build reusable syntax/semantic frontend without runtime, WIR, backends or app." OFF)
 
 if (MSVC)
-    option(WIO_MSVC_STATIC_RUNTIME "Link the MSVC runtime statically for Wio binaries." ON)
-
-    if (WIO_MSVC_STATIC_RUNTIME)
-        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-    else()
-        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+    # A frontend embedded with add_subdirectory must inherit its host's CRT.
+    # Forcing /MT only in this subtree breaks a default /MD consumer at link.
+    if(WIO_TOP_LEVEL_BUILD OR NOT WIO_FRONTEND_ONLY)
+        option(WIO_MSVC_STATIC_RUNTIME "Link the MSVC runtime statically for Wio binaries." ON)
+        if (WIO_MSVC_STATIC_RUNTIME)
+            set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+        else()
+            set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+        endif()
     endif()
 
     add_compile_options(/Zc:__cplusplus)
 endif()
 
 option(WIO_BUILD_APP "Build application" ON)
-option(WIO_FRONTEND_ONLY "Build reusable syntax/semantic frontend without runtime, WIR, backends or app." OFF)
 option(WIO_BUILD_FUZZERS "Build Clang libFuzzer/ASan/UBSan frontend targets" OFF)
 set(WIO_DIST_DIR "${CMAKE_BINARY_DIR}/dist" CACHE PATH "Default packaged Wio distribution directory.")
 
