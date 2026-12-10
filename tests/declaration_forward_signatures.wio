@@ -1,5 +1,12 @@
 realm ForwardSignatures
 {
+    type Cardinal = u64;
+
+    component AliasedConst<const N: Cardinal = 4>
+    {
+        public data: [i32; N];
+    }
+
     fn Echo(value: Later) -> Later
     {
         return value;
@@ -43,6 +50,9 @@ realm ForwardSignatures
 
 fn Entry() -> i32
 {
+    let aliased: ForwardSignatures::AliasedConst = ForwardSignatures::AliasedConst();
+    if (aliased.data.Count() != 4) return 34;
+
     let fixed: ForwardSignatures::Fixed = ForwardSignatures::Fixed();
     if (fixed.data.Count() != 4) return 33;
 

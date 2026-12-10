@@ -161,6 +161,11 @@ fn Entry() -> i32 { return Read(); }
     {
         auto result = frontend::analyzeSource(R"WIO(
 realm Forward {
+    type Cardinal = u64;
+    component AliasedConst<const N: Cardinal = 4> { data: [i32; N]; }
+    type Scalar = i32;
+    component Specialized<T> { public value: T; }
+    [Specialize(Scalar)] component Specialized { public value: i32; public selected: bool; }
     fn Echo(value: Later) -> Later { return value; }
     object First { public field: Later?; public fn Echo(value: Later) -> Later { return value; } }
     type Alias = Later;

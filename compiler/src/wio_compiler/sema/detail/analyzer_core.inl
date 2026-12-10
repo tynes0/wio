@@ -106,7 +106,7 @@
 
     void SemanticAnalyzer::resolveTypeHeader(const Ref<Symbol>& symbol)
     {
-        if (collectingDeclarationNames_ || !symbol)
+        if (!symbol || (collectingDeclarationNames_ && symbol->kind != SymbolKind::TypeAlias))
             return;
         auto found = pendingTypeHeaders_.find(symbol.Get());
         if (found == pendingTypeHeaders_.end() || found->second.resolved)
@@ -123,6 +123,7 @@
         const auto previousScope = currentScope_;
         const auto previousNamespace = currentNamespacePath_;
         const auto previousGenerics = genericTypeParameterScopes_;
+        const bool previousCollection = collectingDeclarationNames_;
         currentScope_ = header.context.scope;
         currentNamespacePath_ = header.context.namespacePath;
         genericTypeParameterScopes_ = header.context.genericScopes;
@@ -140,8 +141,13 @@
         }
         else
         {
+            // Generic value-type annotations and explicit specialization keys
+            // may need an earlier alias while nominal headers are registered.
+            // Resolve that header in its own context without redeclaring it.
+            collectingDeclarationNames_ = false;
             header.context.declaration->accept(*this);
         }
+        collectingDeclarationNames_ = previousCollection;
         currentScope_ = previousScope;
         currentNamespacePath_ = previousNamespace;
         genericTypeParameterScopes_ = previousGenerics;
