@@ -353,7 +353,7 @@ realm SelfHostedBind {
                 message.Append($"\nDid you mean 'wio bind ${suggestion}'?");
             }
             message.Append("\nRun 'wio bind --help' to list available binding commands.");
-            return SelfHostedCli::Failure<i32>(message);
+            return SelfHostedCli::UsageFailure<i32>(message);
         }
 
         mut parser = Parser?(action);

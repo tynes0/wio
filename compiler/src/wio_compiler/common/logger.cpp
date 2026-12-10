@@ -1,10 +1,18 @@
 ﻿#include "wio/common/logger.h"
 
 #include "wio/common/exception.h"
+#include <cstdio>
 #include <utility>
 
 namespace wio
 {
+    void DiagnosticSink::log(const std::string& message, dtlog::log_level)
+    {
+        const std::lock_guard<std::mutex> lock(m_mutex);
+        std::fwrite(message.data(), 1, message.size(), stderr);
+        std::fflush(stderr);
+    }
+
     namespace
     {
         thread_local Logger* activeLogger = nullptr;
@@ -40,7 +48,7 @@ namespace wio
         Logger::exchangeCurrent(previous_);
     }
 
-    dtlog::logger<>& Logger::getLogger()
+    DiagnosticLogger& Logger::getLogger()
     {
         return logger_;
     }

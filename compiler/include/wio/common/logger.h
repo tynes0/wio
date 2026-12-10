@@ -9,6 +9,16 @@
 
 namespace wio
 {
+    // Compiler progress/diagnostics must not contaminate source dumps or program
+    // stdout. Color is applied by the CLI presentation layer, not this sink.
+    class DiagnosticSink final : public dtlog::isink
+    {
+    public:
+        void log(const std::string& message, dtlog::log_level level) override;
+    };
+
+    using DiagnosticLogger = dtlog::logger<DiagnosticSink>;
+
     enum class DiagnosticSeverity : unsigned char
     {
         Warning,
@@ -31,7 +41,7 @@ namespace wio
         Logger& operator=(const Logger&) = delete;
         
         static Logger& get();
-        dtlog::logger<>& getLogger();
+        DiagnosticLogger& getLogger();
 
         template <class ...Args>
         void addWarning(const std::string& message, Args&&... args)
@@ -100,7 +110,7 @@ namespace wio
         static Logger* exchangeCurrent(Logger* next) noexcept;
         bool areTheWarningsBeingTreatedAsErrors() const noexcept;
 
-        dtlog::logger<> logger_;
+        DiagnosticLogger logger_;
         int32_t warningCount_;
         int32_t errorCount_;
         std::vector<int32_t> diagnosticProbeErrorCounts_;

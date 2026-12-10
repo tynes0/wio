@@ -46,6 +46,20 @@ fixes. See the [0.20.x ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-wo
 0.21.x is accepted language/std/frontend contract completion and polish, not a
 default destination for these existing defects. No defect is fixed by this note.
 
+### KI-037 — Windows redirected PrintLine emits an extra carriage return (open)
+
+Observed on Windows during 0.20.29 CLI qualification, 2026-12-11.
+`tests/parity/console_line_endings.wio` writes one `PrintLine!("line")` and
+one `Print!("raw\n")`. Direct native executables built with both the published
+0.20.28 compiler and the 0.20.29 candidate, using the same unchanged runtime,
+produce `b"line\r\r\nraw\r\n"` under redirected stdout. This comparison
+isolates the observation from CLI capture/argument forwarding but does not
+establish the exact runtime root cause or qualify VM/other platforms.
+
+Preserve the reproducer. Do not normalize away the extra byte in application
+payload assertions or claim native/VM newline parity. This remains a 0.20.30
+integrated correctness/closure item; no fix is claimed in the CLI patch.
+
 ### KI-036 — VM borrowed nullable opaque result rejects its ABI value (open)
 
 Observed during 0.20.28 qualification on Windows, 2026-12-10. The existing

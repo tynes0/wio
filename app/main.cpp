@@ -32,7 +32,9 @@ namespace
             return false;
 
         const std::string_view command = argv[1];
-        if (command == "--self-hosted-info" || command == "--help" ||
+        if (command == "--quiet" || command == "-q" || command == "--verbose" ||
+            command == "--color" || command.starts_with("--color=") || command == "--no-color" ||
+            command == "--self-hosted-info" || command == "--help" ||
             command == "-h" || command == "--version" || command == "-v")
         {
             return true;

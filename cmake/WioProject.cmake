@@ -1,22 +1,51 @@
 include_guard(GLOBAL)
 
-function(_wio_find_powershell out_var)
+function(_wio_find_cli out_var wio_root)
+    set(_wio_executable_suffix "")
     if(WIN32)
-        find_program(_wio_powershell NAMES powershell pwsh REQUIRED)
-    else()
-        find_program(_wio_powershell NAMES pwsh powershell REQUIRED)
+        set(_wio_executable_suffix ".exe")
+    endif()
+    if(WIO_EXECUTABLE)
+        if(NOT EXISTS "${WIO_EXECUTABLE}")
+            message(FATAL_ERROR "WIO_EXECUTABLE does not exist: ${WIO_EXECUTABLE}")
+        endif()
+        set(${out_var} "${WIO_EXECUTABLE}" PARENT_SCOPE)
+        return()
     endif()
 
-    set(${out_var} "${_wio_powershell}" PARENT_SCOPE)
-endfunction()
-
-function(_wio_default_manifest out_var base_dir)
-    foreach(_wio_candidate IN ITEMS "wio.makewio" "makewio" "wio.project.json")
-        if(EXISTS "${base_dir}/${_wio_candidate}")
-            set(${out_var} "${base_dir}/${_wio_candidate}" PARENT_SCOPE)
+    foreach(_wio_candidate IN ITEMS
+        "${wio_root}/bin/wio${_wio_executable_suffix}"
+        "${wio_root}/build/current/app/wio${_wio_executable_suffix}"
+        "${wio_root}/build/current/app/Release/wio${_wio_executable_suffix}"
+        "${wio_root}/build/current/app/Debug/wio${_wio_executable_suffix}"
+        "${wio_root}/build/app/wio${_wio_executable_suffix}"
+        "${wio_root}/build/app/Release/wio${_wio_executable_suffix}"
+        "${wio_root}/build/app/Debug/wio${_wio_executable_suffix}")
+        if(EXISTS "${_wio_candidate}")
+            set(${out_var} "${_wio_candidate}" PARENT_SCOPE)
             return()
         endif()
     endforeach()
+
+    message(FATAL_ERROR "No built Wio CLI was found under '${wio_root}'. Install/build Wio first or set WIO_EXECUTABLE. Project configuration never bootstraps the compiler.")
+endfunction()
+
+function(_wio_default_manifest out_var base_dir)
+    set(_wio_manifests "")
+    foreach(_wio_candidate IN ITEMS "wio.makewio" "makewio" "wio.project.json")
+        if(EXISTS "${base_dir}/${_wio_candidate}")
+            list(APPEND _wio_manifests "${base_dir}/${_wio_candidate}")
+        endif()
+    endforeach()
+
+    list(LENGTH _wio_manifests _wio_manifest_count)
+    if(_wio_manifest_count GREATER 1)
+        message(FATAL_ERROR "Ambiguous Wio manifests under '${base_dir}'. Pass MANIFEST with the exact selected file.")
+    elseif(_wio_manifest_count EQUAL 1)
+        list(GET _wio_manifests 0 _wio_manifest)
+        set(${out_var} "${_wio_manifest}" PARENT_SCOPE)
+        return()
+    endif()
 
     message(FATAL_ERROR "No Wio project manifest was found under '${base_dir}'. Expected one of: wio.makewio, makewio, wio.project.json.")
 endfunction()
@@ -34,18 +63,15 @@ function(_wio_read_project_info out_var)
         message(FATAL_ERROR "_wio_read_project_info requires WIO_ROOT.")
     endif()
 
-    _wio_find_powershell(_wio_powershell)
+    _wio_find_cli(_wio_cli "${WIO_WIO_ROOT}")
 
     set(_wio_command
-        "${_wio_powershell}"
-        -ExecutionPolicy Bypass
-        -File "${WIO_WIO_ROOT}/scripts/Invoke-WioProject.ps1"
-        -Project "${WIO_MANIFEST}"
-        -Describe
+        "${CMAKE_COMMAND}" -E env "WIO_ROOT=${WIO_WIO_ROOT}"
+        "${_wio_cli}" project describe --project "${WIO_MANIFEST}"
     )
 
     if(WIO_CONFIG)
-        list(APPEND _wio_command -Config "${WIO_CONFIG}")
+        list(APPEND _wio_command --config "${WIO_CONFIG}")
     endif()
 
     if(WIO_WORKING_DIRECTORY)
@@ -110,16 +136,13 @@ function(wio_add_project_targets name)
 
     get_filename_component(_wio_manifest "${WIO_MANIFEST}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
     get_filename_component(_wio_root "${WIO_WIO_ROOT}" ABSOLUTE)
-    _wio_find_powershell(_wio_powershell)
-
-    if(NOT EXISTS "${_wio_root}/scripts/Invoke-WioProject.ps1")
-        message(FATAL_ERROR "Invoke-WioProject.ps1 was not found under WIO_ROOT='${_wio_root}'.")
-    endif()
+    _wio_find_cli(_wio_cli "${_wio_root}")
 
     if(WIO_CONFIG)
         set(_wio_config "${WIO_CONFIG}")
         set(_wio_metadata_config "${WIO_CONFIG}")
     elseif(CMAKE_BUILD_TYPE)
+        set(_wio_config "${CMAKE_BUILD_TYPE}")
         set(_wio_metadata_config "${CMAKE_BUILD_TYPE}")
     else()
         set(_wio_config "$<IF:$<BOOL:$<CONFIG>>,$<CONFIG>,Debug>")
@@ -148,21 +171,26 @@ function(wio_add_project_targets name)
 
     _wio_ensure_sdk_targets("${_wio_root}" "${_wio_runtime_static}")
 
+    add_custom_target(${name}_check
+        COMMAND ${CMAKE_COMMAND} -E env "WIO_ROOT=${_wio_root}"
+                "${_wio_cli}" project check --project "${_wio_manifest}"
+                --config "${_wio_config}"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        VERBATIM
+    )
+
     add_custom_target(${name}_build
-        COMMAND ${CMAKE_COMMAND} -E env WIO_ROOT=${_wio_root}
-                ${_wio_powershell} -ExecutionPolicy Bypass -File "${_wio_root}/scripts/Invoke-WioProject.ps1"
-                -Project "${_wio_manifest}"
-                -NoRun
-                -Config "${_wio_config}"
+        COMMAND ${CMAKE_COMMAND} -E env "WIO_ROOT=${_wio_root}"
+                "${_wio_cli}" project build --project "${_wio_manifest}"
+                --config "${_wio_config}"
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
         VERBATIM
     )
 
     add_custom_target(${name}_run
-        COMMAND ${CMAKE_COMMAND} -E env WIO_ROOT=${_wio_root}
-                ${_wio_powershell} -ExecutionPolicy Bypass -File "${_wio_root}/scripts/Invoke-WioProject.ps1"
-                -Project "${_wio_manifest}"
-                -Config "${_wio_config}"
+        COMMAND ${CMAKE_COMMAND} -E env "WIO_ROOT=${_wio_root}"
+                "${_wio_cli}" project run --project "${_wio_manifest}"
+                --no-build --config "${_wio_config}"
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
         DEPENDS ${name}_build
         VERBATIM

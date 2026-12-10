@@ -144,6 +144,6 @@ realm SelfHostedDev {
             message.Append($"\nDid you mean 'wio dev ${suggestion}'?");
         }
         message.Append("\nRun 'wio dev --help' to list available development commands.");
-        return SelfHostedCli::Failure<i32>(message);
+        return SelfHostedCli::UsageFailure<i32>(message);
     }
 }

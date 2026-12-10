@@ -2,83 +2,53 @@ param(
     [string]$Project = ".",
     [string]$Config,
     [string]$BuildDir,
+    [string]$WioExecutable,
     [switch]$Configure,
     [switch]$NoRun,
     [switch]$Describe
 )
 
 $ErrorActionPreference = "Stop"
-
 $repoRoot = Split-Path $PSScriptRoot -Parent
-$buildScript = Join-Path $PSScriptRoot "Build-Wio.ps1"
 
-$toolchainBuildDir = if ([string]::IsNullOrWhiteSpace($BuildDir)) { "build" } else { $BuildDir }
-$toolchainConfig = if ([string]::IsNullOrWhiteSpace($Config)) { "Debug" } else { $Config }
-
-$buildArgs = @(
-    "-ExecutionPolicy", "Bypass",
-    "-File", $buildScript,
-    "-BuildDir", $toolchainBuildDir,
-    "-Config", $toolchainConfig
-)
-
-$defaultExe = Join-Path $repoRoot "$toolchainBuildDir\\app\\$toolchainConfig\\wio.exe"
-$fallbackExe = Join-Path $repoRoot "$toolchainBuildDir\\app\\wio.exe"
-$legacyDefaultExe = Join-Path $repoRoot "$toolchainBuildDir\\app\\$toolchainConfig\\wio_app.exe"
-$legacyFallbackExe = Join-Path $repoRoot "$toolchainBuildDir\\app\\wio_app.exe"
-$shouldConfigure = $Configure -or (
-    -not (Test-Path -LiteralPath $defaultExe) -and
-    -not (Test-Path -LiteralPath $fallbackExe) -and
-    -not (Test-Path -LiteralPath $legacyDefaultExe) -and
-    -not (Test-Path -LiteralPath $legacyFallbackExe)
-)
-
-if ($shouldConfigure) {
-    $buildArgs += "-Configure"
+# Project operations never build the toolchain. Bootstrap explicitly before
+# invoking this compatibility wrapper when no built compiler is available.
+if ($Describe -and $Configure) {
+    [Console]::Error.WriteLine("-Describe cannot be combined with -Configure.")
+    exit 2
 }
 
-& powershell @buildArgs
-if ($LASTEXITCODE -ne 0) {
-    exit $LASTEXITCODE
+$candidates = @()
+if (-not [string]::IsNullOrWhiteSpace($WioExecutable)) {
+    $candidates += [IO.Path]::GetFullPath($WioExecutable)
+} else {
+    foreach ($relative in @(
+        "bin/wio.exe", "bin/wio",
+        "build/current/app/wio.exe", "build/current/app/wio",
+        "build/current/app/Release/wio.exe", "build/current/app/Debug/wio.exe",
+        "build/app/wio.exe", "build/app/wio",
+        "build/app/Release/wio.exe", "build/app/Debug/wio.exe"
+    )) {
+        $candidates += Join-Path $repoRoot $relative
+    }
 }
 
-$wioExe = $defaultExe
-if (-not (Test-Path -LiteralPath $wioExe)) {
-    $wioExe = $fallbackExe
-}
-if (-not (Test-Path -LiteralPath $wioExe)) {
-    $wioExe = $legacyDefaultExe
-}
-if (-not (Test-Path -LiteralPath $wioExe)) {
-    $wioExe = $legacyFallbackExe
+$wioExe = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+if (-not $wioExe) {
+    [Console]::Error.WriteLine("No built Wio CLI was found. Install/build Wio first or pass -WioExecutable. Project operations do not bootstrap the compiler.")
+    exit 1
 }
 
-if (-not (Test-Path -LiteralPath $wioExe)) {
-    throw "Compiled wio executable was not found under '$toolchainBuildDir'."
-}
-
-$subcommand = if ($Describe) {
-    "describe"
-}
-elseif ($NoRun) {
-    "build"
-}
-else {
-    "run"
-}
-
+$subcommand = if ($Describe) { "describe" } elseif ($NoRun) { "build" } else { "run" }
 $toolArgs = @("project", $subcommand, "--project", $Project)
-
 if (-not [string]::IsNullOrWhiteSpace($Config)) {
     $toolArgs += @("--config", $Config)
 }
-
 if (-not [string]::IsNullOrWhiteSpace($BuildDir)) {
     $toolArgs += @("--build-dir", $BuildDir)
 }
-
 if ($Configure) {
-    $toolArgs += "--configure"
+    $toolArgs += "--rebuild"
 }
 
 & $wioExe @toolArgs

@@ -18,10 +18,14 @@ WioIDE already ships. Existing WIR/binary module contracts remain in
 | WioIDE | `F:\Projects\wio-ide` | Independent Wio-native IDE application |
 
 The five `wio-*` ecosystem products have independent repositories, not nested
-checkouts or mandatory compiler dependencies. Their planned GitHub names are
-`tynes0/wio-window`, `tynes0/wio-graphics`, `tynes0/wio-gui`,
-`tynes0/wio-audio` and `tynes0/wio-ide`. Repository visibility/publication is a
-separate explicit owner choice. Do not publish local Myro edits implicitly.
+checkouts or mandatory compiler dependencies. With explicit owner approval,
+their existing source history was published publicly on 2026-12-11:
+[Window](https://github.com/tynes0/wio-window),
+[Graphics](https://github.com/tynes0/wio-graphics),
+[GUI](https://github.com/tynes0/wio-gui),
+[Audio](https://github.com/tynes0/wio-audio) and
+[IDE](https://github.com/tynes0/wio-ide).
+Local Myro edits were not committed or published.
 
 Window/Graphics were moved from Desktop with file-hash verification; their
 native dependencies and generated files were preserved. GUI/Audio are empty

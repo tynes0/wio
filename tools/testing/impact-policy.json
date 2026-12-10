@@ -111,7 +111,7 @@
       "consumers": []
     },
     "cli": {
-      "paths": ["cli/**", "libs/argonaut/**"],
+      "paths": ["cli/**", "libs/argonaut/**", "app/main.cpp", "cmake/WioProject.cmake", "scripts/Invoke-WioProject.ps1", "tests/cli/daily_contracts.py", "compiler/include/wio/common/logger.h", "compiler/src/wio_compiler/common/logger.cpp"],
       "selectors": [{"any": ["cli", "project", "scope:cli"]}],
       "consumers": []
     },

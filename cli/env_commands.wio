@@ -174,7 +174,7 @@ realm SelfHostedEnv {
             }
             return std::Ok<string>(lines.Join("\n"));
         }
-        return SelfHostedCli::Failure<string>($"Unsupported shell '${shell}'. Expected powershell, cmd, or sh.");
+        return SelfHostedCli::UsageFailure<string>($"Unsupported shell '${shell}'. Expected powershell, cmd, or sh.");
     }
 
     fn RenderRemove(bin: string, shell: string, removePath: bool) -> std::Result<string> {
@@ -206,7 +206,7 @@ realm SelfHostedEnv {
             }
             return std::Ok<string>(lines.Join("\n"));
         }
-        return SelfHostedCli::Failure<string>($"Unsupported shell '${shell}'. Expected powershell, cmd, or sh.");
+        return SelfHostedCli::UsageFailure<string>($"Unsupported shell '${shell}'. Expected powershell, cmd, or sh.");
     }
 
     fn ExecutePreview(action: string, args: string[], parser: ref Argonaut::Parser) -> std::Result<i32> {
@@ -501,7 +501,7 @@ realm SelfHostedEnv {
                 message.Append($"\nDid you mean 'wio env ${suggestion}'?");
             }
             message.Append("\nRun 'wio env --help' to list available environment commands.");
-            return SelfHostedCli::Failure<i32>(message);
+            return SelfHostedCli::UsageFailure<i32>(message);
         }
 
         mut parser = Parser?(action);

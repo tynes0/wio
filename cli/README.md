@@ -29,3 +29,23 @@ Current ownership:
   metadata, archives, and installer orchestration, is fully Wio-owned;
 - raw Wio compilation is deliberately delegated to the native stage-0
   compiler.
+
+## Daily command contracts
+
+Discovery is nearest-ancestor only when PROJECT/`--project` is omitted. Explicit
+directories are strict and ambiguous manifests require an exact file. JSON
+manifests are detected but require conversion. Configuration precedence is
+CLI, `build.config`, `toolchain.config`, then Debug.
+
+Library file checks do not require Entry and inherit a manifest's frontend
+paths only for owned sources. CMake and the PowerShell compatibility wrapper
+call the existing CLI; neither bootstraps the compiler implicitly.
+
+Wio diagnostics/progress use stderr; help, JSON, dumps and application payload
+use stdout. Usage errors exit 2, operational failures 1, successful commands 0;
+launched applications retain their exit status. Leading `--quiet`, `--verbose`,
+`--color auto|always|never` and `--no-color` configure CLI presentation. Project
+commands also accept quiet/verbose/color among their options. Quiet does not
+discard warnings, unknown external-tool output or application output. Raw
+compiler/file-run modes inherit child streams rather than capturing/recoloring
+application output; presentation policy does not rewrite their payload.

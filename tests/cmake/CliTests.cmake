@@ -5,6 +5,15 @@ include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_cli_daily_contracts
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/daily_contracts.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/daily-cli-contracts"
+            --cmake "${CMAKE_COMMAND}" --generator "${CMAKE_GENERATOR}"
+            --make-program "${CMAKE_MAKE_PROGRAM}")
+    wio_test_labels(wio_cli_daily_contracts cli project discovery output cmake)
+    set_tests_properties(wio_cli_daily_contracts PROPERTIES TIMEOUT 480)
+
     add_executable(wio_build_lifecycle_driver
         "${CMAKE_SOURCE_DIR}/tests/build_lifecycle_driver.cpp"
         "${CMAKE_SOURCE_DIR}/runtime/src/std_fs.cpp")

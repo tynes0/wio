@@ -258,7 +258,7 @@ realm SelfHostedMigrate {
             return std::Ok<i32>(0);
         }
         if (args[2usize] != "attributes" and args[2usize] != "applications") {
-            return SelfHostedCli::Failure<i32>($"Unknown migration: ${args[2usize]}");
+            return SelfHostedCli::UsageFailure<i32>($"Unknown migration: ${args[2usize]}");
         }
         if (SelfHostedCli::Has(args, "--help") or SelfHostedCli::Has(args, "-h")) {
             console::Print(Help());

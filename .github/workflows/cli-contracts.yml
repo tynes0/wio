@@ -1,0 +1,65 @@
+name: Daily CLI contract validation
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+    paths:
+      - 'cli/**'
+      - 'app/main.cpp'
+      - 'compiler/include/wio/common/logger.h'
+      - 'compiler/src/wio_compiler/common/logger.cpp'
+      - 'cmake/WioProject.cmake'
+      - 'scripts/Invoke-WioProject.ps1'
+      - 'tests/cli/daily_contracts.py'
+      - '.github/workflows/cli-contracts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build CLI and direct diagnostic consumers
+        run: >
+          cmake --build build --parallel 2 --target
+          wio_selfhost_cli wio_vm_runner wio_frontend_api_test
+      - name: Qualify daily contracts and unchanged compiler boundaries
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit cli-contracts.xml
+          -R "^(wio_cli_daily_contracts|wio_project_analysis_check|wio_cli_pipeline_boundaries|wio_frontend_api|wio_test_file_cli_(check|tokens|run_args_forwarding|run_exit_code|run_uses_hidden_output)|wio_test_(cli_help_smoke|self_hosted_cli_smoke|project_cli_smoke|project_emit_cpp_smoke|project_test_package_smoke|hybrid_project_cli_smoke)|wio_vm_native_project_cli)$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-cli-${{ matrix.os }}
+          path: |
+            build/cli-contracts.xml
+            build/Testing/Temporary/
