@@ -111,6 +111,7 @@ namespace wio::sema
         void deferDeclaration(Statement& declaration, bool typeAlias = false);
         void resolvePendingDeclarations();
         void resolveApplications(Program& program);
+        [[nodiscard]] static bool participatesInTypeResolution(const Statement& declaration);
         bool isStructResolutionPass_ = false;
         bool isAttributeContractPass_ = false;
         bool isDeriveExpansionPass_ = false;

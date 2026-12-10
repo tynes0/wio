@@ -178,6 +178,24 @@ fn Entry() -> i32 { return 0; }
                 std::cerr << diagnostic.message << '\n';
         }
         require(result.succeeded(), "forward declarations/defaults did not resolve independently of order");
+
+        frontend::AnalysisSession session;
+        auto active = session.activate();
+        Lexer groupedLexer(R"WIO(
+fn Make() -> Later { return Later(7); }
+component Later { public value: i32; }
+fn Entry() -> i32 { return Make().value - 7; }
+)WIO", "grouped-forward-constructor.wio");
+        Parser groupedParser(groupedLexer.lex());
+        auto groupedProgram = groupedParser.parseProgram();
+        std::vector<NodePtr<Statement>> declarations;
+        declarations.push_back(std::move(groupedProgram->statements.front()));
+        groupedProgram->statements.front() = makeNodePtr<DeclarationGroup>(std::move(declarations));
+        auto grouped = session.analyze(groupedProgram);
+        if (!grouped.succeeded())
+            for (const auto& diagnostic : grouped.diagnostics())
+                std::cerr << diagnostic.message << '\n';
+        require(grouped.succeeded(), "declaration groups analyzed a function body before later layouts/constructors");
     }
 } // namespace
 

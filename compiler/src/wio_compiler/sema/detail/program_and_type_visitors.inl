@@ -110,15 +110,7 @@
         common::profiling::Scope typeResolutionScope("Semantic.TypeResolution");
         for (auto& stmt : node.statements)
         {
-            if (stmt->is<ComponentDeclaration>() ||
-                stmt->is<ExtensionDeclaration>() ||
-                stmt->is<ObjectDeclaration>() ||
-                stmt->is<EnumDeclaration>() ||
-                stmt->is<FlagsetDeclaration>() ||
-                stmt->is<FlagDeclaration>() ||
-                stmt->is<DeclarationGroup>() ||
-                stmt->is<UsingAttributeStatement>() ||
-                stmt->is<RealmDeclaration>())
+            if (participatesInTypeResolution(*stmt))
             {
                 stmt->accept(*this);
             }

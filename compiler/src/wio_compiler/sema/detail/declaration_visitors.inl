@@ -1961,15 +1961,7 @@
             }
             else if (isStructResolutionPass_)
             {
-                if (statement->is<ComponentDeclaration>() ||
-                    statement->is<ExtensionDeclaration>() ||
-                    statement->is<ObjectDeclaration>() ||
-                    statement->is<EnumDeclaration>() ||
-                    statement->is<FlagsetDeclaration>() ||
-                    statement->is<FlagDeclaration>() ||
-                    statement->is<DeclarationGroup>() ||
-                    statement->is<UsingAttributeStatement>() ||
-                    statement->is<RealmDeclaration>())
+                if (participatesInTypeResolution(*statement))
                 {
                     statement->accept(*this);
                 }

@@ -174,6 +174,15 @@
         genericTypeParameterScopes_ = previousGenerics;
     }
 
+    bool SemanticAnalyzer::participatesInTypeResolution(const Statement& declaration)
+    {
+        return declaration.is<ComponentDeclaration>() || declaration.is<ExtensionDeclaration>() ||
+               declaration.is<ObjectDeclaration>() || declaration.is<EnumDeclaration>() ||
+               declaration.is<FlagsetDeclaration>() || declaration.is<FlagDeclaration>() ||
+               declaration.is<DeclarationGroup>() || declaration.is<UsingAttributeStatement>() ||
+               declaration.is<RealmDeclaration>();
+    }
+
     void SemanticAnalyzer::enterScope(ScopeKind kind)
     {
         auto scope = Ref<Scope>::Create(currentScope_, kind);
