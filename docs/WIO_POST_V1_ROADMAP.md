@@ -28,7 +28,8 @@ New Visual Studio and shared Rider/CLion clients are post-v1 work, not v1
 blockers. The earlier Rider-first pre-v1 schedule is superseded. The 0.22.x
 slot instead prioritizes our own IDE written in Wio native, alongside the
 compiler-owned language service, formatter and diagnostics; existing VS Code
-support is maintained. This is a planning decision, not a claim that the IDE
+support is maintained; its new language-service/feature rollout is also post-v1.
+This is a planning decision, not a claim that the IDE
 exists. Later external clients reuse the same semantic authority, versioned
 protocol and conformance fixtures rather than implementing their own rules.
 

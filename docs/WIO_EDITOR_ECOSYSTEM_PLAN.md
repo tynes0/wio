@@ -6,8 +6,10 @@ editor clients. It distinguishes pre-v1 work from post-v1 integrations.
 Owner decision **2026-12-10** supersedes the earlier Rider-first delivery order:
 use the `0.22.x` IDE/tooling slot for **our own IDE, written in Wio native**.
 New Visual Studio and Rider/CLion integrations move **after v1** and are no
-longer v1 blockers. Maintain the existing VS Code integration; a matching
-package version alone does not mean its feature set has improved. This patch
+longer v1 blockers. Maintain the existing VS Code integration without making
+its new feature/service rollout a v1 gate; external-client expansion, including
+that rollout, is post-v1. A matching package version alone does not mean its
+feature set has improved. This patch
 records the decision only; it does not implement an IDE.
 
 Owner checkpoint **2026-12-04**: VSCode is the integration currently in use,
@@ -178,7 +180,8 @@ is not silently added as a v1 blocker. The detailed MVP/acceptance scope is
 settled when this family starts. There is no calendar deadline imposed by this
 decision and no IDE implementation hidden in the current compiler patch.
 
-This is a delivery-scope change: external IDE clients no longer block v1.
+This is a delivery-scope change: new external clients and VS Code feature
+expansion no longer block v1; existing shipped behavior remains supported.
 Shared compiler authority, analysis-only checks, and conformance fixtures remain.
 
 ### v0.13.0 - Alignment Baseline

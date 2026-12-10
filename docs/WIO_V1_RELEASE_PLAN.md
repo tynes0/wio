@@ -859,9 +859,11 @@ Required scope:
 - packaged install, upgrade, uninstall, and compatibility checks for the
   shipped Wio-native IDE and VS Code scope; deferred clients are not v1 gates.
 
-Exit gate: the VS Code extension no longer needs an independent approximation
-of Wio semantics for the baseline feature set, and each maintained template is
-continuously smoke-tested from an installed toolchain.
+Exit gate (updated 2026-12-10): the Wio-native IDE baseline uses compiler-owned
+semantics rather than an independent approximation, and each maintained template
+is continuously smoke-tested from an installed toolchain. Preserve existing
+VS Code support, but its new semantic-service/feature rollout is post-v1, like
+new Visual Studio/Rider/CLion integrations; it is not an additional v1 gate.
 
 ### Final Pre-Beta Stage - Heavy Optimization And Performance Acceptance
 
