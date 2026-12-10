@@ -41,6 +41,8 @@
         currentNamespacePath_.clear();
         pendingTypeHeaders_.clear();
         pendingSignatures_.clear();
+        pendingVariableTypes_.clear();
+        resolvingVariableTypes_.clear();
         collectingDeclarationNames_ = false;
         seenModuleApiVersion_ = false;
         seenModuleLoad_ = false;
@@ -63,6 +65,35 @@
         }
         pendingSignatures_.push_back(PendingDeclaration{
             &declaration, currentScope_, currentNamespacePath_, genericTypeParameterScopes_});
+        if (auto* variable = declaration.as<VariableDeclaration>())
+            if (auto symbol = variable->name->referencedSymbol.Lock())
+                pendingVariableTypes_.emplace(symbol.Get(), pendingSignatures_.back());
+    }
+
+    void SemanticAnalyzer::resolvePendingVariableType(const Ref<Symbol>& symbol)
+    {
+        if (!symbol || symbol->type)
+            return;
+        const auto found = pendingVariableTypes_.find(symbol.Get());
+        if (found == pendingVariableTypes_.end())
+            return;
+        if (!resolvingVariableTypes_.insert(symbol.Get()).second)
+        {
+            WIO_LOG_ADD_ERROR(symbol->definitionLoc, "Cyclic declared type involving '{}'.", symbol->name);
+            symbol->type = TypeContext::current().getUnknown();
+            return;
+        }
+        const auto previousScope = currentScope_;
+        const auto previousNamespace = currentNamespacePath_;
+        const auto previousGenerics = genericTypeParameterScopes_;
+        currentScope_ = found->second.scope;
+        currentNamespacePath_ = found->second.namespacePath;
+        genericTypeParameterScopes_ = found->second.genericScopes;
+        found->second.declaration->accept(*this);
+        currentScope_ = previousScope;
+        currentNamespacePath_ = previousNamespace;
+        genericTypeParameterScopes_ = previousGenerics;
+        resolvingVariableTypes_.erase(symbol.Get());
     }
 
     void SemanticAnalyzer::deferTypeHeader(const Ref<Symbol>& symbol, Statement& declaration,
@@ -137,6 +168,7 @@
         for (const auto& symbol : symbols_)
             resolveTypeHeader(symbol);
         resolve(pendingSignatures_);
+        pendingVariableTypes_.clear();
         currentScope_ = previousScope;
         currentNamespacePath_ = previousNamespace;
         genericTypeParameterScopes_ = previousGenerics;

@@ -410,6 +410,7 @@
                     resolveTypeHeader(sym);
                     if (sym->kind == SymbolKind::Variable && sym->flags.get_isConst())
                     {
+                        resolvePendingVariableType(sym);
                         auto declarationIt = variableDeclarationsBySymbol_.find(sym.Get());
                         if (declarationIt == variableDeclarationsBySymbol_.end() ||
                             !declarationIt->second || !declarationIt->second->initializer)

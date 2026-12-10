@@ -165,6 +165,9 @@ realm Forward {
     object First { public field: Later?; public fn Echo(value: Later) -> Later { return value; } }
     type Alias = Later;
     object Box<T = Alias> { public field: T; }
+    component Fixed<const N: u64 = Length> { data: [i32; N]; }
+    const Length: Count = 4;
+    type Count = u64;
     object Later {}
 }
 fn Entry() -> i32 { return 0; }

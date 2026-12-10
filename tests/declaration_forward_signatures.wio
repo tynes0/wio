@@ -17,6 +17,14 @@ realm ForwardSignatures
 
     type LaterAlias = Later;
 
+    component Fixed<const N: u64 = Length>
+    {
+        public data: [i32; N];
+    }
+
+    const Length: Count = 4;
+    type Count = u64;
+
     object Box<T = LaterAlias>
     {
         public value: T;
@@ -35,6 +43,9 @@ realm ForwardSignatures
 
 fn Entry() -> i32
 {
+    let fixed: ForwardSignatures::Fixed = ForwardSignatures::Fixed();
+    if (fixed.data.Count() != 4) return 33;
+
     let value = ForwardSignatures::Later(42);
     let owner = ForwardSignatures::First();
     return owner.Read(value).value - 42;

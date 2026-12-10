@@ -92,6 +92,9 @@ namespace wio::sema
             std::vector<std::unordered_map<std::string, Ref<Type>>> genericScopes;
         };
         std::vector<PendingDeclaration> pendingSignatures_;
+        std::unordered_map<const Symbol*, PendingDeclaration> pendingVariableTypes_;
+        std::unordered_set<const Symbol*> resolvingVariableTypes_;
+        void resolvePendingVariableType(const Ref<Symbol>& symbol);
         struct PendingTypeHeader
         {
             PendingDeclaration context;

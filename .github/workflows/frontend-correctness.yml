@@ -42,7 +42,7 @@ jobs:
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error --parallel 2
           --output-junit frontend-correctness.xml
-          -R '(wio_frontend_api|wio_declaration_forward_signatures|wio_typed_wir_application_metadata|wio_wir_cpp_application|wio_.*application.*|wio_invalid_system.*|wio_test_generic_.*specializ.*|wio_test_generic_.*alias.*|wio_test_type_alias_constructor_run|wio_invalid_generic_.*default.*|wio_invalid_generic_.*specializ.*|wio_invalid_native_generic_component_non_pod_specialization_not_supported|wio_test_workspace_cleanup)'
+          -R '(wio_frontend_api|wio_declaration_forward_signatures|wio_typed_wir_application_metadata|wio_wir_cpp_application|wio_.*application.*|wio_invalid_system.*|wio_test_generic_.*specializ.*|wio_test_generic_.*alias.*|wio_test_(generic_(default_type_arguments|const_parameters)|const_global_type_visibility|default_parameters|extension_default_parameters|function_parameter_pack_defaults)_run|wio_test_type_alias_constructor_run|wio_invalid_.*type_alias.*|wio_invalid_generic_.*default.*|wio_invalid_generic_.*specializ.*|wio_invalid_native_generic_component_non_pod_specialization_not_supported|wio_test_workspace_cleanup)'
           -E 'sdk_|cli_migrate'
       - name: Preserve scoped evidence
         if: always()
