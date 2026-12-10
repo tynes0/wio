@@ -3,10 +3,6 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
-      cli_contracts_only:
-        description: "Qualify daily CLI discovery, argv, streams and direct CMake integration"
-        type: boolean
-        default: false
       frontend_correctness_only:
         description: "Qualify declaration/signature ordering and shared imported-system lifecycle"
         type: boolean
@@ -121,9 +117,6 @@ permissions:
   contents: read
 
 jobs:
-  cli-contracts:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.cli_contracts_only }}
-    uses: ./.github/workflows/cli-contracts.yml
   frontend-correctness:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.frontend_correctness_only }}
     uses: ./.github/workflows/frontend-correctness.yml
