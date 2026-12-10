@@ -4,6 +4,13 @@ Declare a function with `fn`, typed parameters and an optional return arrow.
 Omitting the arrow means no returned payload, not an inferred arbitrary type.
 Arguments and return expressions must satisfy their declared contracts.
 
+Global/realm function signatures, method signatures and field types can refer
+to nominal types declared later in the same merged import closure. The frontend
+first records stable names, resolves type headers/aliases/defaults and callable
+signatures, then checks layouts/contracts and bodies. This does not make local
+variables visible before their declaration or remove the rule that explicit
+generic specializations require an earlier primary declaration.
+
 ```wio
 fn Twice(value: i32) -> i32 {
     return value * 2;

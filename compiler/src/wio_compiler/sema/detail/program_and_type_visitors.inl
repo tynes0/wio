@@ -60,6 +60,23 @@
                     entrySurface.ordinaryEntryLocation = function->location();
             }
         };
+
+        isDeclarationPass_ = true;
+        collectingDeclarationNames_ = true;
+        activeScopedAttributes_.clear();
+        common::profiling::Scope declarationScope("Semantic.Declarations");
+        for (auto& stmt : node.statements)
+            stmt->accept(*this);
+        declarationScope.stop();
+
+        collectingDeclarationNames_ = false;
+        activeScopedAttributes_.clear();
+        common::profiling::Scope signatureScope("Semantic.Signatures");
+        resolvePendingDeclarations();
+        signatureScope.stop();
+
+        resolveApplications(node);
+
         common::profiling::Scope entrySurfaceScope("Semantic.EntrySurface");
         for (const auto& statement : node.statements)
             collectEntrySurface(collectEntrySurface, statement, false);
@@ -86,13 +103,6 @@
             WIO_LOG_ADD_ERROR(entrySurface.firstApplicationLocation,
                 "Application roots require an executable target or a shared-library target with the host application ABI.");
         }
-
-        isDeclarationPass_ = true;
-        activeScopedAttributes_.clear();
-        common::profiling::Scope declarationScope("Semantic.Declarations");
-        for (auto& stmt : node.statements)
-            stmt->accept(*this);
-        declarationScope.stop();
 
         isDeclarationPass_ = false;
         isStructResolutionPass_ = true;
@@ -397,6 +407,7 @@
             {
                 if (auto sym = resolveQualifiedSymbol(currentScope_, node.name.value))
                 {
+                    resolveTypeHeader(sym);
                     if (sym->kind == SymbolKind::Variable && sym->flags.get_isConst())
                     {
                         auto declarationIt = variableDeclarationsBySymbol_.find(sym.Get());

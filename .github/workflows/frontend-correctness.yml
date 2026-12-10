@@ -1,0 +1,54 @@
+name: frontend declaration and application correctness
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  focused:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Configure GNU Windows build
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc
+      - name: Configure Unix build
+        if: runner.os != 'Windows'
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build affected compiler and runtime consumers
+        run: >
+          cmake --build build --parallel 2 --target wio_app wio_vm_runner wio_vm_std_native
+          wio_frontend_api_test wio_typed_wir_application_metadata_test wio_wir_cpp_backend_test
+      - name: Verify declaration, generic and lifecycle consumers
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error --parallel 2
+          --output-junit frontend-correctness.xml
+          -R '(wio_frontend_api|wio_declaration_forward_signatures|wio_typed_wir_application_metadata|wio_wir_cpp_application|wio_.*application.*|wio_invalid_system.*|wio_test_generic_.*specializ.*|wio_test_generic_.*alias.*|wio_test_type_alias_constructor_run|wio_invalid_generic_.*default.*|wio_invalid_generic_.*specializ.*|wio_invalid_native_generic_component_non_pod_specialization_not_supported|wio_test_workspace_cleanup)'
+          -E 'sdk_|cli_migrate'
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-correctness-${{ matrix.os }}
+          path: |
+            build/frontend-correctness.xml
+            build/Testing/Temporary/

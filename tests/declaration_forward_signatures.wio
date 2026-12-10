@@ -1,0 +1,41 @@
+realm ForwardSignatures
+{
+    fn Echo(value: Later) -> Later
+    {
+        return value;
+    }
+
+    object First
+    {
+        public peer: Later?;
+
+        public fn Read(value: Later) -> Later
+        {
+            return Echo(value);
+        }
+    }
+
+    type LaterAlias = Later;
+
+    object Box<T = LaterAlias>
+    {
+        public value: T;
+    }
+
+    object Later
+    {
+        public value: i32;
+
+        OnConstruct(value: i32)
+        {
+            self.value = value;
+        }
+    }
+}
+
+fn Entry() -> i32
+{
+    let value = ForwardSignatures::Later(42);
+    let owner = ForwardSignatures::First();
+    return owner.Read(value).value - 42;
+}

@@ -68,8 +68,10 @@ The public 0.20.24 includes the withheld 0.20.23 callable/task fixes and native
 module lifecycle/ABI delivery. The shared frontend foundation shipped in 0.20.25.
 IR/pipeline boundaries shipped in **0.20.26**. Build/cache/artifact safety is
 implemented and qualified for **0.20.27** (distribution publication has its own
-receipts). The remaining sequence is **0.20.28 CLI contracts** and
-**0.20.29 integrated acceptance/closure**. The detailed stable KI/20X mapping
+receipts). The inserted **0.20.28 declaration/signature + system parity, safe
+clean rebuild and web crawlability** patch precedes **0.20.29 CLI contracts** and
+**0.20.30 integrated acceptance/closure**. External module implementation remains
+deferred. The detailed stable KI/20X mapping
 is in [the consolidated delivery table](docs/WIO_V1_RELEASE_PLAN.md#consolidated-remaining-020x-deliveries-accepted-2026-12-04).
 This supersedes the old future one-issue-per-release numbering, not published
 versions or the later heavy optimization families. Evidence-only closure does
@@ -630,7 +632,7 @@ cycle collection retain their separately documented future scope.
 
 13. [ ] **CLI-M01 — Manifest-driven user tests and project versions** (owner
     approved 2026-12-05; `0.22.x` tooling, separate from 0.20.26 IR boundaries
-    and the existing 0.20.28 command-contract fixes).
+    and the existing 0.20.29 command-contract fixes).
     Add root project `version` versus a separate Wio toolchain requirement/pin,
     conventional `tests/` discovery, optional inherited named suites, explicit
     backend selection, timeouts and working directories. Common build/native

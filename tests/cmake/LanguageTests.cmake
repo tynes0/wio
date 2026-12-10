@@ -1,5 +1,13 @@
 # Language test registrations. Included in the app directory scope.
 
+add_wio_success_test(wio_declaration_forward_signatures
+    "${CMAKE_SOURCE_DIR}/tests/declaration_forward_signatures.wio")
+wio_test_labels(wio_declaration_forward_signatures language semantic generic)
+
+add_wio_success_test(wio_application_imported_systems
+    "${CMAKE_SOURCE_DIR}/tests/application_imported_systems.wio")
+wio_test_labels(wio_application_imported_systems language application semantic)
+
 add_test(
     NAME wio_wir_cpp_packs_differential
     COMMAND

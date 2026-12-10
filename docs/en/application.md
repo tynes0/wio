@@ -47,6 +47,15 @@ resource accesses must diagnose rather than become nondeterministic ordering.
 Conventional Start/Update/Close names and explicit lifecycle attributes feed the
 same model, not separate runtime systems.
 
+Ordinary fields whose resolved type is a `system` participate automatically,
+including system types declared later, imported from another source file, inside
+a realm, or reached through a type alias. Classification uses the actual type,
+not its short spelling: a component named `Pulse` does not become a system just
+because another realm has a system with that name. `resource field: Type;`
+explicitly keeps a field out of automatic lifecycle/scheduling; `system field:
+Type;` requires an actual system type. Both backends consume the same resolved
+schedule and lifecycle.
+
 Lifecycle handlers are synchronous, non-generic and unit-returning. Start/Close
 take no parameters; Update takes none or one f64 delta. An application has one
 update role; duplicate roles reject. Ordinary fields are mutable by default.

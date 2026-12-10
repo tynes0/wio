@@ -81,6 +81,33 @@ namespace wio::sema
         std::vector<NodePtr<AttributeStatement>> activeScopedAttributes_;
         uint32_t loopDepth_ = 0;
         bool isDeclarationPass_ = true;
+        // Name collection owns stable symbols. Type/signature resolution runs
+        // only after every imported declaration has contributed its names.
+        bool collectingDeclarationNames_ = false;
+        struct PendingDeclaration
+        {
+            Statement* declaration = nullptr;
+            Ref<Scope> scope;
+            std::vector<std::string> namespacePath;
+            std::vector<std::unordered_map<std::string, Ref<Type>>> genericScopes;
+        };
+        std::vector<PendingDeclaration> pendingSignatures_;
+        struct PendingTypeHeader
+        {
+            PendingDeclaration context;
+            const std::vector<NodePtr<Identifier>>* genericParameters = nullptr;
+            std::string kind;
+            bool resolving = false;
+            bool resolved = false;
+        };
+        std::unordered_map<const Symbol*, PendingTypeHeader> pendingTypeHeaders_;
+        void deferTypeHeader(const Ref<Symbol>& symbol, Statement& declaration,
+                             const std::vector<NodePtr<Identifier>>* parameters = nullptr,
+                             std::string kind = {});
+        void resolveTypeHeader(const Ref<Symbol>& symbol);
+        void deferDeclaration(Statement& declaration, bool typeAlias = false);
+        void resolvePendingDeclarations();
+        void resolveApplications(Program& program);
         bool isStructResolutionPass_ = false;
         bool isAttributeContractPass_ = false;
         bool isDeriveExpansionPass_ = false;

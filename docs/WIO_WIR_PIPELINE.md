@@ -52,6 +52,13 @@ and deterministic dispatch slots. These properties are copied unchanged into
 Lowered WIR so each backend receives the same ownership, layout, and dispatch
 contract.
 
+Application syntax is retained until the semantic frontend has collected the
+merged import closure and resolved source field types. System ownership is
+classified by nominal type identity (including aliases and realm-qualified
+imports), not by names seen earlier by an individual parser. The frontend then
+creates one shared lifecycle/schedule AST before layout and body validation;
+both backends receive that same resolved model.
+
 The initial builder supports top-level functions plus component/object/
 interface methods, explicit receiver parameters, parameters, primitive and
 reference-family types, contextually typed integer and floating-point constants,

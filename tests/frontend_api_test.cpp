@@ -157,6 +157,25 @@ fn Entry() -> i32 { return Read(); }
                                               "native-declarations.wio");
         require(native.succeeded(), "native declaration analysis tried to require a C++ backend");
     }
+    void declarationOrder()
+    {
+        auto result = frontend::analyzeSource(R"WIO(
+realm Forward {
+    fn Echo(value: Later) -> Later { return value; }
+    object First { public field: Later?; public fn Echo(value: Later) -> Later { return value; } }
+    type Alias = Later;
+    object Box<T = Alias> { public field: T; }
+    object Later {}
+}
+fn Entry() -> i32 { return 0; }
+)WIO", "forward-signatures.wio");
+        if (!result.succeeded())
+        {
+            for (const auto& diagnostic : result.diagnostics())
+                std::cerr << diagnostic.message << '\n';
+        }
+        require(result.succeeded(), "forward declarations/defaults did not resolve independently of order");
+    }
 } // namespace
 
 int main()
@@ -168,6 +187,7 @@ int main()
         warningPolicy();
         concurrentRequests();
         mergedClosureAndGenerics();
+        declarationOrder();
         std::cout << "frontend-api: independent link, owned semantic lifetime, diagnostics and isolation passed\n";
         return 0;
     }

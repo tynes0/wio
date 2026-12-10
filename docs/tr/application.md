@@ -46,6 +46,14 @@ Aşama sırası normalize attribute kullanır: `[After(Physics)]` bağımlılık
 kaynak erişimi belirsiz sıralama yerine tanı üretmelidir. Geleneksel
 Start/Update/Close isimleri ve açık attribute'lar aynı modeli besler.
 
+Çözümlenen türü `system` olan normal alanlar otomatik katılır. Türün daha sonra
+bildirilmesi, başka dosyadan import edilmesi, realm içinde olması veya tür alias'ı
+üzerinden kullanılması bunu değiştirmez. Sınıflandırma kısa ada değil gerçek türe
+bakacaktır: başka realm'de aynı adlı system bulunması `Pulse` adlı component'i
+system yapmaz. `resource alan: Tür;` alanı otomatik yaşam döngüsü/zamanlamanın
+dışında tutar; `system alan: Tür;` gerçek bir system türü ister. İki backend aynı
+çözümlenmiş zamanlama ve yaşam döngüsünü kullanır.
+
 Yaşam döngüsü handler'ları senkron, generic olmayan ve unit döndüren fonksiyonlardır.
 Start/Close parametresizdir; Update parametresiz veya tek f64 delta alır.
 Application tek update rolü taşır; tekrar rol hatadır. Normal alanlar varsayılan

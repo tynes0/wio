@@ -39,6 +39,9 @@
         currentExpectedExpressionType_ = nullptr;
         discardedExpression_ = nullptr;
         currentNamespacePath_.clear();
+        pendingTypeHeaders_.clear();
+        pendingSignatures_.clear();
+        collectingDeclarationNames_ = false;
         seenModuleApiVersion_ = false;
         seenModuleLoad_ = false;
         seenModuleUpdate_ = false;
@@ -48,6 +51,95 @@
 
         program->accept(*this);
         validateBorrowedCaptureEscapes(*program);
+    }
+
+    void SemanticAnalyzer::deferDeclaration(Statement& declaration, bool typeAlias)
+    {
+        if (typeAlias)
+        {
+            auto& alias = *declaration.as<TypeAliasDeclaration>();
+            deferTypeHeader(alias.name->referencedSymbol.Lock(), declaration);
+            return;
+        }
+        pendingSignatures_.push_back(PendingDeclaration{
+            &declaration, currentScope_, currentNamespacePath_, genericTypeParameterScopes_});
+    }
+
+    void SemanticAnalyzer::deferTypeHeader(const Ref<Symbol>& symbol, Statement& declaration,
+                                         const std::vector<NodePtr<Identifier>>* parameters, std::string kind)
+    {
+        pendingTypeHeaders_.emplace(symbol.Get(), PendingTypeHeader{
+            PendingDeclaration{&declaration, currentScope_, currentNamespacePath_, genericTypeParameterScopes_},
+            parameters, std::move(kind)});
+    }
+
+    void SemanticAnalyzer::resolveTypeHeader(const Ref<Symbol>& symbol)
+    {
+        if (collectingDeclarationNames_ || !symbol)
+            return;
+        auto found = pendingTypeHeaders_.find(symbol.Get());
+        if (found == pendingTypeHeaders_.end() || found->second.resolved)
+            return;
+        auto& header = found->second;
+        if (header.resolving)
+        {
+            WIO_LOG_ADD_ERROR(symbol->definitionLoc, "Cyclic type alias or generic default involving '{}'.", symbol->name);
+            if (symbol->kind == SymbolKind::TypeAlias)
+                symbol->type = TypeContext::current().getUnknown();
+            return;
+        }
+        header.resolving = true;
+        const auto previousScope = currentScope_;
+        const auto previousNamespace = currentNamespacePath_;
+        const auto previousGenerics = genericTypeParameterScopes_;
+        currentScope_ = header.context.scope;
+        currentNamespacePath_ = header.context.namespacePath;
+        genericTypeParameterScopes_ = header.context.genericScopes;
+        if (header.genericParameters)
+        {
+            std::unordered_map<std::string, Ref<Type>> parameters;
+            for (const auto& parameter : *header.genericParameters)
+                if (parameter)
+                    parameters.emplace(parameter->token.value, parameter->refType.Lock());
+            genericTypeParameterScopes_.push_back(std::move(parameters));
+            auto defaults = resolveGenericParameterDefaults(
+                *this, *header.genericParameters, symbol->hasGenericParameterPack, header.kind);
+            symbol->genericParameterDefaults = defaults;
+            symbol->type.AsFast<StructType>()->genericParameterDefaults = std::move(defaults);
+        }
+        else
+        {
+            header.context.declaration->accept(*this);
+        }
+        currentScope_ = previousScope;
+        currentNamespacePath_ = previousNamespace;
+        genericTypeParameterScopes_ = previousGenerics;
+        header.resolving = false;
+        header.resolved = true;
+    }
+
+    void SemanticAnalyzer::resolvePendingDeclarations()
+    {
+        const auto previousScope = currentScope_;
+        const auto previousNamespace = currentNamespacePath_;
+        const auto previousGenerics = genericTypeParameterScopes_;
+        auto resolve = [&](std::vector<PendingDeclaration>& pending)
+        {
+            for (const auto& item : pending)
+            {
+                currentScope_ = item.scope;
+                currentNamespacePath_ = item.namespacePath;
+                genericTypeParameterScopes_ = item.genericScopes;
+                item.declaration->accept(*this);
+            }
+            pending.clear();
+        };
+        for (const auto& symbol : symbols_)
+            resolveTypeHeader(symbol);
+        resolve(pendingSignatures_);
+        currentScope_ = previousScope;
+        currentNamespacePath_ = previousNamespace;
+        genericTypeParameterScopes_ = previousGenerics;
     }
 
     void SemanticAnalyzer::enterScope(ScopeKind kind)

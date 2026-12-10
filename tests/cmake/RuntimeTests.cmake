@@ -8,6 +8,15 @@ set_tests_properties(wio_n04_runtime_profile PROPERTIES TIMEOUT 30)
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 
+if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_application_system_parity
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/application_system_parity_test.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --work "${CMAKE_BINARY_DIR}/application-system-parity")
+    wio_test_labels(wio_application_system_parity runtime semantic application vm native parity)
+    set_tests_properties(wio_application_system_parity PROPERTIES TIMEOUT 600)
+endif()
+
 if(BUILD_TESTING AND Python3_Interpreter_FOUND)
     set(WIO_FUZZ_WORK_DIR "${CMAKE_BINARY_DIR}/fuzz-smoke")
     add_test(
