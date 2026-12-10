@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      frontend_correctness_only:
+        description: "Qualify declaration/signature ordering and shared imported-system lifecycle"
+        type: boolean
+        default: false
       build_safety_only:
         description: "Qualify process trees, package transactions, native caches and Unicode VM wrapper paths"
         type: boolean
@@ -113,6 +117,9 @@ permissions:
   contents: read
 
 jobs:
+  frontend-correctness:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.frontend_correctness_only }}
+    uses: ./.github/workflows/frontend-correctness.yml
   build-safety:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_safety_only }}
     uses: ./.github/workflows/build-safety.yml
