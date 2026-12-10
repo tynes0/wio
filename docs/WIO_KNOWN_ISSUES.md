@@ -46,6 +46,24 @@ fixes. See the [0.20.x ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-wo
 0.21.x is accepted language/std/frontend contract completion and polish, not a
 default destination for these existing defects. No defect is fixed by this note.
 
+### KI-036 — VM borrowed nullable opaque result rejects its ABI value (open)
+
+Observed during 0.20.28 qualification on Windows, 2026-12-10. The existing
+`tests/vm_native_free_borrow.wio` fixture succeeds as native C++ but its VM
+`PointerBorrow(ref opaque?) -> ref opaque?` call fails with WVM1222:
+`wio.native: Wio ABI value contract mismatch`. The identical fixture also fails
+with the published 0.20.27 compiler and current unchanged runtime headers, so
+this is not evidence of a declaration/system regression introduced in 0.20.28.
+This comparison does not qualify other platforms or an older installed SDK.
+
+Keep the failing CTest `wio_vm_native_free_borrow` and its source; do not relax
+ABI checks, count it as passing, or claim full native/VM parity. The affected
+borrowed nullable-opaque path is not qualified by this release. Native execution
+prints `native-free-borrow-ok:30`; the VM fails at function 109 on this fixture.
+This remains a 0.20.x correctness/closure item, separate from the already
+qualified KI-015 nullable opaque argument/copy-back paths. Reproduce and fix it
+before the integrated 0.20.x closure; no implementation fix is claimed here.
+
 ### KI-035 — Withheld 0.20.23 Windows compiler candidate (security review)
 
 Defender detected `Trojan:Win32/Bearfoos.A!ml` in the 0.20.23 candidate compiler

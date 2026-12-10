@@ -180,6 +180,30 @@ def cmake_products(root: Path, inventory: list[dict], summary: dict, retired=Non
                 intermediates.append((intermediate, record["path"]))
                 if is_core:
                     core_dirs.append(intermediate)
+    # Makefile generators enumerate owned outputs in generated clean manifests.
+    # Parse only the literal remove list; never execute CMake or interpret code.
+    for record in inventory:
+        path = root / record["path"]
+        if path.name != "cmake_clean.cmake" or fixed_keep(record["path"]):
+            continue
+        owners = [build for build in caches if inside(path, build)]
+        if not owners or not path.parent.name.endswith(".dir"):
+            continue
+        owner = max(owners, key=lambda build: len(build.parts))
+        directory = path.parent.parent.parent
+        manifest = path.read_text(encoding="utf-8", errors="strict")
+        remove = re.search(r'file\(REMOVE_RECURSE\s+(.*?)\n\)', manifest, re.DOTALL)
+        if not remove:
+            continue
+        for value in re.findall(r'^\s*"([^"\r\n]+)"\s*$', remove[1], re.MULTILINE):
+            if "$" in value or ";" in value:
+                continue
+            output = Path(os.path.abspath(directory / value))
+            if not inside(output, owner) or output.suffix.lower() not in COMPILED:
+                continue
+            products[key(output)] = {"kind": "cmake-product", "producer": record["path"]}
+            if key(owner) not in (retired or set()) and owner == root / "build/current":
+                core.add(key(output))
     # Ninja build statements explicitly enumerate their own generated outputs.
     for record in inventory:
         path = root / record["path"]
@@ -445,11 +469,18 @@ def apply_plan(root: Path, plan_file: Path, confirm: str | None, yes: bool) -> d
     return result
 
 
-def review_plan(root: Path, plan_path: Path, inventory_dir: Path) -> None:
+def review_plan(root: Path, plan_path: Path, inventory_dir: Path, only_prefixes=()) -> None:
     """Only tighten a previously computed plan; never add deletion candidates."""
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     if key(root) != key(Path(plan["root"])) or digest_plan(plan) != plan["digest"]:
         raise ValueError("Untrusted plan")
+    prefixes = []
+    for value in only_prefixes:
+        relative = Path(value).as_posix().rstrip("/")
+        if not generated_scope(relative) or "." in Path(relative).parts or ".." in Path(relative).parts:
+            raise ValueError("Review prefixes must be explicit generated workspace directories")
+        checked_path(root, relative)
+        prefixes.append(relative + "/")
     inventory = json.loads((inventory_dir / "inventory.json").read_text(encoding="utf-8"))
     summary = json.loads((inventory_dir / "summary.json").read_text(encoding="utf-8"))
     retired = retired_builds(root, plan["policy"].get("retired_builds", []))
@@ -459,10 +490,12 @@ def review_plan(root: Path, plan_path: Path, inventory_dir: Path) -> None:
     plan["retained_core_dirs"] = sorted(os.path.relpath(p, root).replace("\\", "/").lower() for p in core_dirs)
     plan["retained_evidence_dirs"] = sorted(evidence)
     old = plan["entries"]
-    plan["entries"] = [e for e in old if not fixed_keep(e["path"]) and key(root / e["path"]) not in core
+    plan["entries"] = [e for e in old if (not prefixes or any(e["path"].startswith(p) for p in prefixes))
+                       and not fixed_keep(e["path"]) and key(root / e["path"]) not in core
                        and not prefix_match(e["path"], set(plan["retained_core_dirs"]))
                        and not prefix_match(e["path"], evidence)]
     plan["additional_protected_files"] = len(old) - len(plan["entries"])
+    plan["review_only_prefixes"] = prefixes
     plan["totals"] = {"files": len(plan["entries"]), "bytes": sum(e["bytes"] for e in plan["entries"]),
                       "allocated": sum(e["allocated"] for e in plan["entries"])}
     plan["by_reason"] = {reason: sum(e["bytes"] for e in plan["entries"] if e["proof"]["kind"] == reason)
@@ -784,6 +817,8 @@ def main() -> None:
     parser.add_argument("--min-age-hours", type=float, default=24)
     parser.add_argument("--retire-build", action="append", default=[],
                         help="Explicitly retire one old CMake build's compiled products, retaining its configuration")
+    parser.add_argument("--only-prefix", action="append", default=[],
+                        help="Review only: narrow deletion candidates to this generated directory")
     parser.add_argument("--yes", action="store_true")
     parser.add_argument("--confirm")
     args = parser.parse_args()
@@ -805,7 +840,7 @@ def main() -> None:
     elif args.command == "review":
         if not args.plan or not args.inventory_dir:
             parser.error("review requires --plan and --inventory-dir")
-        review_plan(root, args.plan.resolve(), args.inventory_dir.resolve())
+        review_plan(root, args.plan.resolve(), args.inventory_dir.resolve(), args.only_prefix)
     elif args.command == "report":
         if not args.report_dir or not args.inventory_dir or not args.plan:
             parser.error("report requires --inventory-dir (before), --report-dir (after), --plan")

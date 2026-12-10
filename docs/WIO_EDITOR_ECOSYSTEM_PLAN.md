@@ -1,21 +1,29 @@
 # Wio Editor Ecosystem Plan
 
-This document defines how Wio editor integrations reach and remain aligned
-with the compiler before `v1.0.0`.
+This document defines Wio's own IDE and the compiler-owned tooling shared by
+editor clients. It distinguishes pre-v1 work from post-v1 integrations.
+
+Owner decision **2026-12-10** supersedes the earlier Rider-first delivery order:
+use the `0.22.x` IDE/tooling slot for **our own IDE, written in Wio native**.
+New Visual Studio and Rider/CLion integrations move **after v1** and are no
+longer v1 blockers. Maintain the existing VS Code integration; a matching
+package version alone does not mean its feature set has improved. This patch
+records the decision only; it does not implement an IDE.
 
 Owner checkpoint **2026-12-04**: VSCode is the integration currently in use,
 and the owner reports many bugs there. Re-audit actual project/single-file/
 library, native include, check/run, configuration and buffer behavior during
 the IDE work rather than treating package version alignment as feature parity.
-VS/Rider/CLion below are delivery targets, not a claim of currently complete
+VS/Rider/CLion below are post-v1 targets, not a claim of currently complete
 clients. [Decisions E-01 through E-05](WIO_V1_DESIGN_DECISIONS.md) reaffirm the
 compiler-owned service and analysis-only default; no editor implementation is
 changed by this planning update.
 
 The product targets are:
 
-- `wio-vscode` for Visual Studio Code;
-- `wio-vs` for Visual Studio 2022 and later supported versions;
+- a Wio-native IDE, using WioWindow/WioGraphics/WioGUI as those modules mature;
+- maintained `wio-vscode` for Visual Studio Code;
+- post-v1 `wio-vs` for Visual Studio 2022 and later supported versions;
 - one IntelliJ Platform plugin, provisionally named `wio-jetbrains`, tested and
   distributed for both JetBrains Rider and CLion.
 
@@ -82,7 +90,7 @@ Owner reaffirmation on 2026-11-30: the source/AST, semantic API, Typed/Lowered W
 ownership and thin backend/native-driver boundaries are **0.20.x** acceptance
 items 20X-01 through 20X-04, not work silently postponed until the IDE sprint.
 CLI check uses that reusable frontend. Persistent workspace/language-service
-state and IDE clients remain 0.22.x; the complete diagnostic-code system also
+state and the Wio-native IDE remain 0.22.x; the complete diagnostic-code system also
 remains there, while existing CLI streams/exits/machine-output consistency is
 20X-06. See the [full nine-item ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-work-ledger-reaffirmed-2026-11-30).
 
@@ -117,14 +125,14 @@ the already self-hosted CLI; see [the roadmap](WIO_POST_V1_ROADMAP.md).
 
 ## 2. Version and Compatibility Contract
 
-Official editor artifacts use the same product version as Wio:
+Official shipped editor artifacts use the same product version as Wio.
+Unimplemented clients do not need placeholder packages or release artifacts:
 
 | Wio | VS Code | Visual Studio | Rider/CLion | Website docs |
 | --- | --- | --- | --- | --- |
 | `0.13.0` | `0.13.0` | planned | planned | `0.13.0` |
-| `0.16.0` | `0.16.0` | preview | preview | `0.16.0` |
-| `0.18.0` | `0.18.0` | release gate | release gate | `0.18.0` |
-| `1.0.0` | `1.0.0` | `1.0.0` | `1.0.0` | `1.0.0` |
+| current pre-v1 | version-aligned | post-v1 | post-v1 | version-aligned |
+| `1.0.0` | `1.0.0` | post-v1 | post-v1 | `1.0.0` |
 
 The product version and language-service protocol version are independent.
 Clients perform a handshake and report an actionable compatibility diagnostic
@@ -138,40 +146,40 @@ same major/minor compatibility line, but the next Wio patch realigns it.
 
 ## 3. Delivery Plan
 
-Scheduling decision accepted 2026-11-27: necessary compiler-stage separation
+Scheduling decision updated 2026-12-10: necessary compiler-stage separation
 and analysis-only project-check preparation belong to `0.20.x`; shared
-frontend/language-service, Rider-first clients, formatter and diagnostics
-close in `0.22.x`, followed by product/SDK qualification in `0.23.x`. This is
+frontend/language-service, the Wio-native IDE, formatter and diagnostics
+belong to `0.22.x`, followed by product/SDK qualification in `0.23.x`. This is
 the current [release train](WIO_V1_RELEASE_PLAN.md#approved-remaining-order-2026-11-27).
-The v0.13-v0.18 targets below are historical planning scopes, not claims of
-completed delivery. The Rider -> CLion -> Visual Studio preview priority and
-compiler-owned semantics remain unchanged.
+The v0.13-v0.18 scopes below are historical planning notes, not completed
+deliveries or current deadlines. Their external-client work is now post-v1;
+compiler-owned semantics remain mandatory.
 
-### 0.22.x - Rider-first Readability and Shared Service
+### 0.22.x - Wio-native IDE and Shared Service
 
 This slice runs in `0.22.x`, after daily usability and language/std contract
-closure and before `0.23.x` SDK/product qualification. The Rider-first lexical
-preview remains an independently usable delivery within that family instead
-of waiting for every semantic language-service feature to finish.
+closure and before `0.23.x` SDK/product qualification. Build the IDE in usable
+increments rather than requiring a complete Rider/C#-level feature set upfront.
 
 Delivery order is intentionally user-driven:
 
-1. ship a Rider-first `wio-jetbrains` preview;
-2. verify the same core in CLion;
-3. ship the first `wio-vs` preview;
-4. continue the shared compiler-owned language-service rollout in all clients.
+1. audit the existing VS Code command/project behavior and retain its support;
+2. establish the compiler-owned service, diagnostics and formatting boundaries;
+3. build a Wio-native editor shell: project tree, tabs, text buffers, clear
+   Rider-inspired semantic colors, settings, and build/check/run output;
+4. connect manifest-aware Wio/native C/C++ projects to the shared service;
+5. qualify an installable baseline and decide the small debugger scope then;
+6. after v1, add Visual Studio and a shared Rider/CLion client using that service.
 
-The first JetBrains preview does not pretend to provide independent Wio
-semantics. It provides `.wio` file recognition, a lightweight lexical highlighter
-for keywords/types/comments/strings/numbers/attributes, brace matching,
-folding, indentation, manifest/project discovery, toolchain selection, and
-build/run/check/test commands. It is packaged and installable in Rider before
-semantic completion, navigation, and diagnostics are ready. The lexical layer
-remains as startup/failure fallback once semantic tokens arrive.
+The IDE should be conventional and modern, with good Wio/C/C++ integration,
+not a new parser or build system. Generic files can initially open as text.
+Native/VM debug surfaces should share compiler source mappings; full debugging
+is not silently added as a v1 blocker. The detailed MVP/acceptance scope is
+settled when this family starts. There is no calendar deadline imposed by this
+decision and no IDE implementation hidden in the current compiler patch.
 
-This intermission is an ordering change, not a weakening of the v1 editor gate:
-the final Rider/CLion, Visual Studio, and VS Code releases must still converge
-on the compiler-owned protocol and shared conformance fixtures.
+This is a delivery-scope change: external IDE clients no longer block v1.
+Shared compiler authority, analysis-only checks, and conformance fixtures remain.
 
 ### v0.13.0 - Alignment Baseline
 
@@ -214,7 +222,8 @@ on the compiler-owned protocol and shared conformance fixtures.
 
 ### v0.18.0 - v1 Editor Parity Gate
 
-The three clients must provide the same baseline capabilities:
+Historical capability inventory (applied to the shipped client scope, not a
+requirement to ship all external clients before v1):
 
 - diagnostics and fix information;
 - completion and signature help;
@@ -226,7 +235,8 @@ The three clients must provide the same baseline capabilities:
 - install, upgrade, uninstall, and smoke-test automation.
 
 Advanced refactors and debugger support remain post-v1 unless they become
-release blockers. The baseline above is mandatory before `v1.0.0`.
+release blockers. The current pre-v1 scope is the Wio-native IDE baseline and
+maintained VS Code support; new external clients are post-v1.
 
 Owner checkpoint (2026-12-05): discuss a small source-level debugger before v1
 when the IDE/debugging stage is reached; full debugging remains a post-v1 goal.
@@ -253,7 +263,7 @@ decision, not an architectural fork.
 
 ## 5. Release Gate
 
-For each supported client and platform:
+For each actually shipped client and supported platform (not deferred clients):
 
 1. install the packaged matching Wio toolchain;
 2. install the packaged editor extension/plugin;

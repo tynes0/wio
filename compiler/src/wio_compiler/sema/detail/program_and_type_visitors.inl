@@ -60,6 +60,23 @@
                     entrySurface.ordinaryEntryLocation = function->location();
             }
         };
+
+        isDeclarationPass_ = true;
+        collectingDeclarationNames_ = true;
+        activeScopedAttributes_.clear();
+        common::profiling::Scope declarationScope("Semantic.Declarations");
+        for (auto& stmt : node.statements)
+            stmt->accept(*this);
+        declarationScope.stop();
+
+        collectingDeclarationNames_ = false;
+        activeScopedAttributes_.clear();
+        common::profiling::Scope signatureScope("Semantic.Signatures");
+        resolvePendingDeclarations();
+        signatureScope.stop();
+
+        resolveApplications(node);
+
         common::profiling::Scope entrySurfaceScope("Semantic.EntrySurface");
         for (const auto& statement : node.statements)
             collectEntrySurface(collectEntrySurface, statement, false);
@@ -87,28 +104,13 @@
                 "Application roots require an executable target or a shared-library target with the host application ABI.");
         }
 
-        isDeclarationPass_ = true;
-        activeScopedAttributes_.clear();
-        common::profiling::Scope declarationScope("Semantic.Declarations");
-        for (auto& stmt : node.statements)
-            stmt->accept(*this);
-        declarationScope.stop();
-
         isDeclarationPass_ = false;
         isStructResolutionPass_ = true;
         activeScopedAttributes_.clear();
         common::profiling::Scope typeResolutionScope("Semantic.TypeResolution");
         for (auto& stmt : node.statements)
         {
-            if (stmt->is<ComponentDeclaration>() ||
-                stmt->is<ExtensionDeclaration>() ||
-                stmt->is<ObjectDeclaration>() ||
-                stmt->is<EnumDeclaration>() ||
-                stmt->is<FlagsetDeclaration>() ||
-                stmt->is<FlagDeclaration>() ||
-                stmt->is<DeclarationGroup>() ||
-                stmt->is<UsingAttributeStatement>() ||
-                stmt->is<RealmDeclaration>())
+            if (participatesInTypeResolution(*stmt))
             {
                 stmt->accept(*this);
             }
@@ -397,8 +399,10 @@
             {
                 if (auto sym = resolveQualifiedSymbol(currentScope_, node.name.value))
                 {
+                    resolveTypeHeader(sym);
                     if (sym->kind == SymbolKind::Variable && sym->flags.get_isConst())
                     {
+                        resolvePendingVariableType(sym);
                         auto declarationIt = variableDeclarationsBySymbol_.find(sym.Get());
                         if (declarationIt == variableDeclarationsBySymbol_.end() ||
                             !declarationIt->second || !declarationIt->second->initializer)

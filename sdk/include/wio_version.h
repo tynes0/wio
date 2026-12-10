@@ -5,8 +5,8 @@
 
 #define WIO_SDK_VERSION_MAJOR 0
 #define WIO_SDK_VERSION_MINOR 20
-#define WIO_SDK_VERSION_PATCH 27
-#define WIO_SDK_VERSION_STRING "0.20.27"
+#define WIO_SDK_VERSION_PATCH 28
+#define WIO_SDK_VERSION_STRING "0.20.28"
 
 namespace wio::sdk
 {

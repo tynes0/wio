@@ -22,6 +22,20 @@
             if (currentScope_->getKind() == ScopeKind::Function || currentScope_->getKind() == ScopeKind::Block)
                 return;
 
+            if (collectingDeclarationNames_)
+            {
+                SymbolFlags flags = SymbolFlags::createAllFalse();
+                flags.set_isMutable(node.mutability == Mutability::Mutable);
+                flags.set_isConst(node.mutability == Mutability::Const);
+                flags.set_isGlobal(currentScope_->getKind() == ScopeKind::Global);
+                auto symbol = createSymbol(node.name->token.value, nullptr, SymbolKind::Variable, node.location(), flags);
+                currentScope_->define(node.name->token.value, symbol);
+                node.name->referencedSymbol = symbol;
+                variableDeclarationsBySymbol_[symbol.Get()] = &node;
+                deferDeclaration(node);
+                return;
+            }
+
               Ref<Type> declaredType = nullptr;
               if (node.type)
               {
@@ -51,8 +65,13 @@
             if (node.mutability == Mutability::Const) flags.set_isConst(true);
             if (currentScope_->getKind() == ScopeKind::Global) flags.set_isGlobal(true);
 
-              Ref<Symbol> sym = createSymbol(node.name->token.value, declaredType, SymbolKind::Variable, node.location(), flags);
-              currentScope_->define(node.name->token.value, sym);
+              Ref<Symbol> sym = node.name->referencedSymbol.Lock();
+              if (!sym)
+              {
+                  sym = createSymbol(node.name->token.value, declaredType, SymbolKind::Variable, node.location(), flags);
+                  currentScope_->define(node.name->token.value, sym);
+              }
+              sym->type = declaredType;
               node.name->referencedSymbol = sym;
               variableDeclarationsBySymbol_[sym.Get()] = &node;
 
@@ -379,6 +398,16 @@
             return;
         }
 
+        if (collectingDeclarationNames_)
+        {
+            auto symbol = createSymbol(node.name->token.value, nullptr, SymbolKind::TypeAlias, node.location());
+            currentScope_->define(node.name->token.value, symbol);
+            node.name->referencedSymbol = symbol;
+            attributeListsBySymbol_[symbol.Get()] = &node.attributes;
+            deferDeclaration(node, true);
+            return;
+        }
+
         auto genericScope = buildGenericTypeParameterScope();
         genericTypeParameterScopes_.push_back(genericScope);
 
@@ -398,14 +427,19 @@
         node.aliasedType->accept(*this);
         Ref<Type> aliasedType = node.aliasedType->refType.Lock();
         Ref<Type> aliasType = TypeContext::current().getOrCreateAliasType(node.name->token.value, aliasedType);
-        Ref<Symbol> aliasSym = createSymbol(node.name->token.value, aliasType, SymbolKind::TypeAlias, node.location());
+        Ref<Symbol> aliasSym = node.name->referencedSymbol.Lock();
+        if (!aliasSym)
+        {
+            aliasSym = createSymbol(node.name->token.value, aliasType, SymbolKind::TypeAlias, node.location());
+            currentScope_->define(node.name->token.value, aliasSym);
+        }
+        aliasSym->type = aliasType;
         aliasSym->aliasTargetType = aliasedType;
         aliasSym->genericParameterNames = genericParameterNames;
         aliasSym->genericParameterTypes = collectGenericParameterSemanticTypes(node.genericParameters);
         aliasSym->genericParameterDefaults = std::move(genericParameterDefaults);
         aliasSym->hasGenericParameterPack = node.hasGenericParameterPack;
 
-        currentScope_->define(node.name->token.value, aliasSym);
         attributeListsBySymbol_[aliasSym.Get()] = &node.attributes;
         node.name->referencedSymbol = aliasSym;
         node.name->refType = aliasType;
@@ -617,6 +651,18 @@
                 );
             }
 
+            if (collectingDeclarationNames_)
+            {
+                auto symbol = createSymbol(node.name->token.value, nullptr, SymbolKind::Function, node.location());
+                symbol->innerScope = currentScope_;
+                currentScope_->define(node.name->token.value, symbol);
+                node.name->referencedSymbol = symbol;
+                functionDeclarationsBySymbol_[symbol.Get()] = &node;
+                attributeListsBySymbol_[symbol.Get()] = &node.attributes;
+                deferDeclaration(node);
+                return;
+            }
+
             auto genericScope = buildGenericTypeParameterScope();
             genericTypeParameterScopes_.push_back(genericScope);
 
@@ -649,7 +695,13 @@
             auto funcType =
                 TypeContext::current().getOrCreateFunctionType(callableReturnType, paramTypes, hasParameterPack);
 
-            Ref<Symbol> funcSym = createSymbol(node.name->token.value, funcType, SymbolKind::Function, node.location());
+            Ref<Symbol> funcSym = node.name->referencedSymbol.Lock();
+            if (!funcSym)
+            {
+                funcSym = createSymbol(node.name->token.value, funcType, SymbolKind::Function, node.location());
+                currentScope_->define(node.name->token.value, funcSym);
+            }
+            funcSym->type = funcType;
             if (node.isExtensionMethod)
             {
                 funcSym->flags.set_isExtension(true);
@@ -667,7 +719,6 @@
             funcSym->genericParameterTypes = collectGenericParameterSemanticTypes(node.genericParameters);
             funcSym->hasGenericParameterPack = node.hasGenericParameterPack;
             funcSym->genericParameterDefaults = std::move(genericParameterDefaults);
-            currentScope_->define(node.name->token.value, funcSym);
             functionDeclarationsBySymbol_[funcSym.Get()] = &node;
             attributeListsBySymbol_[funcSym.Get()] = &node.attributes;
             if (!funcSym->genericParameterNames.empty())
@@ -1910,13 +1961,7 @@
             }
             else if (isStructResolutionPass_)
             {
-                if (statement->is<ComponentDeclaration>() ||
-                    statement->is<ExtensionDeclaration>() ||
-                    statement->is<ObjectDeclaration>() ||
-                    statement->is<EnumDeclaration>() ||
-                    statement->is<FlagsetDeclaration>() ||
-                    statement->is<FlagDeclaration>() ||
-                    statement->is<RealmDeclaration>())
+                if (participatesInTypeResolution(*statement))
                 {
                     statement->accept(*this);
                 }
@@ -1991,8 +2036,8 @@
             interfaceType.AsFast<StructType>()->hasGenericParameterPack = node.hasGenericParameterPack;
             auto genericScope = buildGenericTypeParameterScope();
             genericTypeParameterScopes_.push_back(genericScope);
-            auto genericParameterDefaults = resolveGenericParameterDefaults(
-                *this, node.genericParameters, node.hasGenericParameterPack, "interface");
+            auto genericParameterDefaults = collectingDeclarationNames_ ? std::vector<Ref<Type>>{}
+                : resolveGenericParameterDefaults(*this, node.genericParameters, node.hasGenericParameterPack, "interface");
             validateApplyAttributes(*this, node.attributes, interfaceType.AsFast<StructType>()->genericParameterNames, "interface", node.location());
             genericTypeParameterScopes_.pop_back();
             Ref<Symbol> interfaceSym = createSymbol(node.name->token.value, interfaceType, SymbolKind::Struct, node.location());
@@ -2004,6 +2049,8 @@
             interfaceType.AsFast<StructType>()->genericParameterDefaults = genericParameterDefaults;
             interfaceSym->genericParameterDefaults = std::move(genericParameterDefaults);
             interfaceSym->hasGenericParameterPack = node.hasGenericParameterPack;
+            if (collectingDeclarationNames_)
+                deferTypeHeader(interfaceSym, node, &node.genericParameters, "interface");
             currentScope_->define(node.name->token.value, interfaceSym);
             attributeListsBySymbol_[interfaceSym.Get()] = &node.attributes;
 
@@ -2366,8 +2413,8 @@
 
             auto genericScope = buildGenericTypeParameterScope();
             genericTypeParameterScopes_.push_back(genericScope);
-            auto genericParameterDefaults = resolveGenericParameterDefaults(
-                *this, node.genericParameters, node.hasGenericParameterPack, "component");
+            auto genericParameterDefaults = collectingDeclarationNames_ ? std::vector<Ref<Type>>{}
+                : resolveGenericParameterDefaults(*this, node.genericParameters, node.hasGenericParameterPack, "component");
             if (!isExplicitSpecialization)
                 validateApplyAttributes(*this, node.attributes, structType.AsFast<StructType>()->genericParameterNames, "component", node.location());
             else if (hasAttribute(node.attributes, Attribute::Apply))
@@ -2395,6 +2442,8 @@
             structType.AsFast<StructType>()->genericParameterDefaults = genericParameterDefaults;
             compSym->genericParameterDefaults = std::move(genericParameterDefaults);
             compSym->hasGenericParameterPack = structType.AsFast<StructType>()->hasGenericParameterPack;
+            if (collectingDeclarationNames_)
+                deferTypeHeader(compSym, node, &node.genericParameters, "component");
             if (isExplicitSpecialization)
             {
                 if (specializationCanRegister && genericPrimaryType)
@@ -2944,8 +2993,8 @@
 
             auto genericScope = buildGenericTypeParameterScope();
             genericTypeParameterScopes_.push_back(genericScope);
-            auto genericParameterDefaults = resolveGenericParameterDefaults(
-                *this, node.genericParameters, node.hasGenericParameterPack, "object");
+            auto genericParameterDefaults = collectingDeclarationNames_ ? std::vector<Ref<Type>>{}
+                : resolveGenericParameterDefaults(*this, node.genericParameters, node.hasGenericParameterPack, "object");
             if (!isExplicitSpecialization)
                 validateApplyAttributes(*this, node.attributes, structType.AsFast<StructType>()->genericParameterNames, "object", node.location());
             else if (hasAttribute(node.attributes, Attribute::Apply))
@@ -2959,6 +3008,8 @@
             structType.AsFast<StructType>()->genericParameterDefaults = genericParameterDefaults;
             objSym->genericParameterDefaults = std::move(genericParameterDefaults);
             objSym->hasGenericParameterPack = structType.AsFast<StructType>()->hasGenericParameterPack;
+            if (collectingDeclarationNames_)
+                deferTypeHeader(objSym, node, &node.genericParameters, "object");
             if (isExplicitSpecialization)
             {
                 if (specializationCanRegister && genericPrimaryType)

@@ -25,6 +25,8 @@ void SemanticAnalyzer::visit(DeclarationGroup& node)
     {
         if (!declaration)
             continue;
+        if (isStructResolutionPass_ && !participatesInTypeResolution(*declaration))
+            continue;
         if (isAttributeContractPass_ && !declaration->is<AttributeDeclaration>() &&
             !declaration->is<DeclarationGroup>() && !declaration->is<RealmDeclaration>())
         {

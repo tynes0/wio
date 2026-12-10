@@ -1801,7 +1801,7 @@ wio_test_labels(wio_invalid_native_component_dynamic_array_field_not_supported i
 add_wio_failure_test(
     wio_invalid_native_generic_component_non_pod_specialization_not_supported
     "${CMAKE_SOURCE_DIR}/tests/invalid/native_generic_component_non_pod_specialization_not_supported.wio"
-    "Declaration-level @Native component 'Pair<string>' field 'first' resolves to type 'string' which is not POD-native-compatible yet"
+    "component 'Pair<string>' field 'first' resolves to type 'string' which is not POD-native-compatible yet"
 )
 wio_test_labels(wio_invalid_native_generic_component_non_pod_specialization_not_supported invalid)
 

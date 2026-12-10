@@ -34,7 +34,7 @@ expansion. The release plan routes those parts explicitly; an unchecked item
 here does not by itself mean that v1 cannot ship.
 
 Approved remaining order (2026-11-27): `0.20.x` daily usability/correctness ->
-`0.21.x` language/std contracts -> `0.22.x` IDE/tooling -> `0.23.x`
+`0.21.x` language/std contracts -> `0.22.x` Wio-native IDE/tooling -> `0.23.x`
 SDK/native/application/module/product closure -> `0.24.x` remaining heavy native
 optimization -> `0.25.x` non-JIT VM optimization -> `0.26.x` compiler/build
 optimization -> beta/RC/stable. Use small single-purpose releases and the
@@ -60,7 +60,9 @@ including KI-021 through KI-030, to 0.20.x. Audit older states; do not reopen
 fixed entries, call an unverified limitation fixed, or move a current behavior
 bug into 0.21.x polishing. Heavy performance work keeps its existing families.
 0.21.x closes the accepted language/std/frontend contracts; 0.22.x adds the
-persistent language service, IDE clients and full diagnostics system.
+persistent language service, our Wio-native IDE and full diagnostics system.
+Owner decision 2026-12-10: new Visual Studio/Rider/CLion integrations move
+post-v1; maintain existing VS Code support. This is planning, not an implemented IDE.
 
 ### Immediate native and VM parity followup
 
@@ -68,8 +70,10 @@ The public 0.20.24 includes the withheld 0.20.23 callable/task fixes and native
 module lifecycle/ABI delivery. The shared frontend foundation shipped in 0.20.25.
 IR/pipeline boundaries shipped in **0.20.26**. Build/cache/artifact safety is
 implemented and qualified for **0.20.27** (distribution publication has its own
-receipts). The remaining sequence is **0.20.28 CLI contracts** and
-**0.20.29 integrated acceptance/closure**. The detailed stable KI/20X mapping
+receipts). The inserted **0.20.28 declaration/signature + system parity, safe
+clean rebuild and web crawlability** patch precedes **0.20.29 CLI contracts** and
+**0.20.30 integrated acceptance/closure**. External module implementation remains
+deferred. The detailed stable KI/20X mapping
 is in [the consolidated delivery table](docs/WIO_V1_RELEASE_PLAN.md#consolidated-remaining-020x-deliveries-accepted-2026-12-04).
 This supersedes the old future one-issue-per-release numbering, not published
 versions or the later heavy optimization families. Evidence-only closure does
@@ -630,7 +634,7 @@ cycle collection retain their separately documented future scope.
 
 13. [ ] **CLI-M01 — Manifest-driven user tests and project versions** (owner
     approved 2026-12-05; `0.22.x` tooling, separate from 0.20.26 IR boundaries
-    and the existing 0.20.28 command-contract fixes).
+    and the existing 0.20.29 command-contract fixes).
     Add root project `version` versus a separate Wio toolchain requirement/pin,
     conventional `tests/` discovery, optional inherited named suites, explicit
     backend selection, timeouts and working directories. Common build/native
@@ -664,8 +668,8 @@ cycle collection retain their separately documented future scope.
 
 ## P2 - Editor and Developer Experience
 
-The shared architecture and pre-v1 delivery gates for VS Code, Visual Studio,
-Rider, and CLion are defined in
+The shared architecture, Wio-native IDE baseline, maintained VS Code support,
+and post-v1 Visual Studio/Rider/CLion scope are defined in
 [`docs/WIO_EDITOR_ECOSYSTEM_PLAN.md`](docs/WIO_EDITOR_ECOSYSTEM_PLAN.md).
 
 1. [ ] Build a production Language Server.
@@ -713,18 +717,16 @@ Rider, and CLion are defined in
    generate interface implementation, wrap with Option/Result handling, and
    convert free functions to extensions.
 
-7. [ ] Ship version-aligned Visual Studio and JetBrains clients before v1.
-   Build `wio-vs` for Visual Studio and one shared IntelliJ Platform plugin for
-   Rider and CLion. Both must use the compiler-owned language service, share
-   conformance fixtures with `wio-vscode`, and pass packaged install, upgrade,
-   compatibility, and daily command-flow gates before v1. Do not defer basic
-   editor readability until the full language service is complete: immediately
-   after the dual-backend runtime/bridge core closes, ship a Rider-first
-   `wio-jetbrains` preview with `.wio` recognition, lexical syntax coloring,
-   comments/strings/numbers/attributes, braces, folding, indentation, manifest
-   discovery, and build/run/check/test commands. Reuse the same plugin core for
-   CLion, then deliver the Visual Studio preview. Replace lexical fallbacks with
-   compiler semantic tokens and language-service results as those stabilize.
+7. [ ] Build our own IDE in Wio native in the 0.22.x tooling slot.
+   Owner decision 2026-12-10 replaces the Rider-first pre-v1 client plan.
+   Use WioWindow/WioGraphics/WioGUI as they mature; start with a modern
+   conventional shell, project tree/tabs/text buffers, Rider-inspired clear
+   semantic colors and manifest-aware check/build/run output. Wio/C/C++ project
+   integration and compiler-owned semantics are the direction; settle the MVP
+   and small native/VM debugger scope when this family starts, without making
+   full C#-level debugging a new blocker. Maintain existing VS Code support.
+   New `wio-vs` and shared Rider/CLion clients move post-v1 and must later reuse
+   the same compiler service, conformance and package-compatibility contracts.
 
 8. [ ] Unify compiler, tooling, and runtime diagnostics after the C++ backend,
    Unicode, VM, and SDK milestones are complete. Introduce one structured

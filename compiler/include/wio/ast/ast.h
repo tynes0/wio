@@ -884,10 +884,13 @@ namespace wio
         ~AttributeDeclaration() override;
     };
 
+    struct ParsedApplication;
+
     struct DeclarationGroup : Statement
     {
         WIO_STMT_NODE_BODY(DeclarationGroup)
         std::vector<NodePtr<Statement>> declarations;
+        std::shared_ptr<ParsedApplication> application;
         explicit DeclarationGroup(std::vector<NodePtr<Statement>> _declarations,
                                   common::Location _loc = common::Location::invalid());
         ~DeclarationGroup() override;

@@ -30,7 +30,6 @@ namespace wio
         std::vector<std::string> asyncScopeNames_;
         bool requiresAsyncModule_ = false;
         bool requiresApplicationClock_ = false;
-        std::unordered_set<std::string> declaredSystemTypeNames_;
         struct ParserAttributeComposition
         {
             std::vector<std::string> parameterNames;

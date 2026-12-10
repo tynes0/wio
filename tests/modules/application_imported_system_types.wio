@@ -1,0 +1,35 @@
+use std::console as console;
+
+realm ImportedSystems
+{
+    realm Nested
+    {
+        system Pulse
+        {
+            ticks: i32;
+
+            fn Start()
+            {
+                console::Print("pulse-start ");
+            }
+
+            fn Update(delta: f64)
+            {
+                self.ticks += 1;
+            }
+
+            fn Close()
+            {
+                console::Print("pulse-close ");
+            }
+        }
+    }
+}
+
+realm NotSystems
+{
+    component Pulse
+    {
+        value: i32;
+    }
+}

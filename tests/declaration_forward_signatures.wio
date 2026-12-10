@@ -1,0 +1,62 @@
+realm ForwardSignatures
+{
+    type Cardinal = u64;
+
+    component AliasedConst<const N: Cardinal = 4>
+    {
+        public data: [i32; N];
+    }
+
+    fn Echo(value: Later) -> Later
+    {
+        return value;
+    }
+
+    object First
+    {
+        public peer: Later?;
+
+        public fn Read(value: Later) -> Later
+        {
+            return Echo(value);
+        }
+    }
+
+    type LaterAlias = Later;
+
+    component Fixed<const N: u64 = Length>
+    {
+        public data: [i32; N];
+    }
+
+    const Length: Count = 4;
+    type Count = u64;
+
+    object Box<T = LaterAlias>
+    {
+        public value: T;
+    }
+
+    object Later
+    {
+        public value: i32;
+
+        OnConstruct(value: i32)
+        {
+            self.value = value;
+        }
+    }
+}
+
+fn Entry() -> i32
+{
+    let aliased: ForwardSignatures::AliasedConst = ForwardSignatures::AliasedConst();
+    if (aliased.data.Count() != 4) return 34;
+
+    let fixed: ForwardSignatures::Fixed = ForwardSignatures::Fixed();
+    if (fixed.data.Count() != 4) return 33;
+
+    let value = ForwardSignatures::Later(42);
+    let owner = ForwardSignatures::First();
+    return owner.Read(value).value - 42;
+}

@@ -1,0 +1,27 @@
+use std::console as console;
+
+application ForwardApplication
+{
+    pulse: LaterSystem;
+
+    fn Update(delta: f64)
+    {
+        if (self.pulse.ticks == 1)
+        {
+            console::Print("forward-system-ok");
+            self.Exit(0);
+        }
+
+        else self.Exit(32);
+    }
+}
+
+system LaterSystem
+{
+    ticks: i32;
+
+    fn Update(delta: f64)
+    {
+        self.ticks += 1;
+    }
+}

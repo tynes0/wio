@@ -65,9 +65,10 @@ The following are mandatory before `v1.0.0`:
 - bounded generated-C++ size, native compile time, and runtime overhead, with
   trivial programs free of duplicated backend helpers and unnecessary dynamic
   place/optional/callable machinery;
-- version alignment across compiler, runtime, std, CLI, SDK, VS Code extension,
-  Visual Studio extension, Rider/CLion plugin, documentation, and release
-  metadata;
+- version alignment across compiler, runtime, std, CLI, SDK, shipped IDE/editor
+  products, documentation, and release metadata. The 2026-12-10 owner decision
+  prioritizes our Wio-native IDE in 0.22.x; new Visual Studio and Rider/CLion
+  clients are post-v1, not release blockers. Existing VS Code support remains;
 - substantial console, native GUI, SDK-host, library, async/network, and package
   consumer projects passing as release gates;
 - migration, compatibility, security, and release-process documentation.
@@ -322,7 +323,7 @@ closure themes below were completed.
 | --- | --- |
 | **0.20.x** | Existing KI defect closure, daily project/CLI correctness, process/artifact safety, test-selection evidence, necessary compiler-stage separation and removal of unnecessary build-path work |
 | **0.21.x** | Language/std contract closure: Result-first APIs, bracket-only attributes, std API/style cleanup and PascalCase Std realms, Unicode scalar/text ergonomics, lifetime/initialization and accepted bounded compile-time configuration/evaluation |
-| **0.22.x** | IDE/tooling: persistent language service on the reusable frontend, Rider-first clients, formatter and full structured diagnostics |
+| **0.22.x** | Wio-native IDE and tooling: persistent compiler-owned language service, maintained VS Code support, formatter and full structured diagnostics. New Visual Studio/Rider/CLion clients move post-v1 (owner decision 2026-12-10). |
 | **0.23.x** | SDK/native/application/module contracts, compatibility, packaging and real-project acceptance gates |
 | **0.24.x** | Remaining heavy native optimization: generated C++, runtime and std internals; continue existing N01-N14 progress |
 | **0.25.x** | Heavy non-JIT VM optimization |
@@ -512,8 +513,9 @@ packaging almost identical revisions.
 | **0.20.25** | Shared frontend: 20X-01 source/diagnostics/lexer/parser/AST targets and 20X-02 reusable name/type resolution and semantic frontend API. |
 | **0.20.26** | IR/pipeline boundaries: 20X-03 Typed/Lowered WIR production, verification and ownership; 20X-04 thin backend/driver orchestration with correct check/emit/build stopping points. |
 | **0.20.27** | Build/artifact safety: remaining native warm-preparation/latency gate, KI-016 long staging paths, KI-017 Unicode wrappers, and 20X-07 cancellation/process-tree/temp/lock/last-good-output lifecycle. |
-| **0.20.28** | Daily CLI contract: 20X-05 discovery/manifest/config/file-library/path/argv behavior and 20X-06 exit/stdout/stderr/quiet/verbose/color/machine output. Full diagnostic redesign stays in 0.22.x. |
-| **0.20.29** | Installed acceptance/closure: KI-005 docs/register consistency and 20X-09 installed native/VM console/library/GUI check/build/run/test/package matrix; remaining regressions and product-version alignment. |
+| **0.20.28** | Correctness insertion: separate declaration/name collection from callable and field signatures; resolve application system ownership after the import closure, with native/VM lifecycle parity. Audit and safely clean reproducible build outputs, rebuild from clean outputs, and repair crawlable web documentation/AI-reader entry points. External module implementation remains deferred. |
+| **0.20.29** | Daily CLI contract: 20X-05 discovery/manifest/config/file-library/path/argv behavior and 20X-06 exit/stdout/stderr/quiet/verbose/color/machine output. Full diagnostic redesign stays in 0.22.x. |
+| **0.20.30** | Installed acceptance/closure: KI-005 docs/register consistency and 20X-09 installed native/VM console/library/GUI check/build/run/test/package matrix; remaining regressions including open KI-036 borrowed nullable opaque ABI failure, and product-version alignment. |
 
 20X-08 impact-based test selection was delivered in 0.20.11 and applies to every
 slice, not another future release. Keep the accepted macOS safe cache bypass;
@@ -542,7 +544,7 @@ forward; they are distinct from patches **0.20.24 / 0.20.25 / 0.20.26** here.
 
 Track **CLI-M01**, **CLI-T01** and **CLI-U01** in TODOLIST as explicit work,
 not an ambiguous generic CLI-polish checkbox. `0.20.26` retains 20X-03/04;
-`0.20.28` remains existing command-contract hardening, not an unannounced
+`0.20.29` remains existing command-contract hardening, not an unannounced
 test-framework/self-updater implementation sprint.
 
 - **0.22.x:** additive makewio project SemVer versus a separate toolchain
@@ -845,16 +847,17 @@ Required scope:
 - compiler-owned language-service support sufficient for diagnostics,
   completion, hover, navigation, symbols, semantic tokens, formatting, and
   workspace imports;
-- release-gate Visual Studio and shared Rider/CLion clients using that same
-  language service rather than independent semantic implementations;
+- qualify our Wio-native IDE baseline using that same language service rather
+  than independent semantic implementations; maintain VS Code support, with
+  new Visual Studio and shared Rider/CLion clients deferred post-v1;
 - consistent CLI exits, quiet/verbose/color policy, cancellation, help, config
   precedence, and machine output;
 - maintained templates for console, library, native library, desktop app,
   service, tests, bindings, and SDK hosts;
 - versioned documentation navigation and migration guides on `wio-web`;
 - product-version alignment across all shipped repositories and artifacts;
-- packaged extension/plugin install, upgrade, uninstall, and compatibility
-  checks for VS Code, Visual Studio, Rider, and CLion.
+- packaged install, upgrade, uninstall, and compatibility checks for the
+  shipped Wio-native IDE and VS Code scope; deferred clients are not v1 gates.
 
 Exit gate: the VS Code extension no longer needs an independent approximation
 of Wio semantics for the baseline feature set, and each maintained template is
@@ -1101,7 +1104,7 @@ internal unwind exception as an ordinary fault. CI run 47391973566 qualifies
 source f848ac7b with 33/33 focused tests on Windows, Linux and Intel macOS;
 the local Windows gate passed 33/33 in 779.90 seconds. This is selective
 transitive qualification, not a full-suite or optimization claim. Follow-up
-KI/20X work retains the consolidated 0.20.24-0.20.29 mapping above.
+KI/20X work retains the consolidated 0.20.24-0.20.30 mapping above.
 
 `tools/testing/impact.py` reads the real configured CTest JSON inventory and
 `tools/testing/impact-policy.json`. Ordered path rules identify changed areas;
@@ -1214,7 +1217,7 @@ v1 core and a post-v1 expansion:
 | CLI 5-6, 8 | correctness-critical cache/test pieces pre-v1 | REPL and advanced incremental/test UX |
 | CLI-M01, CLI-T01 | manifest/user-test/project-version and tool dispatch in `0.22.x` | advanced test/suite/benchmark UX beyond frozen contracts |
 | CLI-U01 | trustworthy toolchain self-update/install policy in `0.23.x` | broader distribution/channel convenience |
-| Editor 1, 3, 5 | shared frontend/language service and client closure in `0.22.x` | advanced language-service and templates |
+| Editor 1, 3, 5, 7 | shared frontend/language service, Wio-native IDE baseline and maintained VS Code in `0.22.x` | new Visual Studio/Rider/CLion clients, advanced language-service and templates |
 | Editor 2, 4, 6 | not a v1 gate | debugger, package intelligence, advanced refactors |
 | Performance 1, 4, 5-7 | release baselines and supported-platform safety pre-v1 | deeper optimization and broader matrices |
 | Performance 2, 3, 8-9 | dual-backend parity plus bounded generated-code, native compile-time, and runtime costs are pre-v1 gates | JIT, deeper tiering, and optimization beyond the frozen budgets |

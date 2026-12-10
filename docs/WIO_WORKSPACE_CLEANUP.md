@@ -55,6 +55,18 @@ is used: retiring an outer build does not retire a nested active configuration.
 Source/dependency/benchmark protections, producer evidence and age checks still
 apply; this is not permission to recursively remove a build tree.
 
+Makefile/MinGW outputs are recognized from the literal compiled-output lists
+in generated `cmake_clean.cmake` manifests. These manifests are parsed, never
+executed. Source files, symbolic expressions and paths outside the nearest
+owning build are rejected. `build/current` products stay protected unless that
+exact configuration is explicitly retired for a clean rebuild. Its CMake cache,
+toolchain selection and dependency sources remain intact.
+
+`review --only-prefix build` can narrow a workspace-wide audit/plan to build
+outputs only. Review never adds deletion candidates. Once a plan has captured
+source fingerprints, finish source edits before generating a fresh final plan;
+apply refuses changed protected sources or changed producer recipes.
+
 After a completed session, `compact --root . --report-dir
 artifacts/workspace-cleanup/SESSION` can compress the large generated inventory,
 plan and deletion journals into a SHA-256-verified proof ZIP. Summaries, the

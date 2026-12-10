@@ -225,6 +225,47 @@ class CleanupSafety(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises((ValueError, FileNotFoundError)):
                 cleanup.retired_builds(self.root, [name])
 
+    def test_makefile_manifest_owns_only_literal_compiled_outputs(self):
+        (self.root / "CMakeLists.txt").write_text("# retained source\n")
+        build = self.root / "build/current"
+        producer = build / "compiler/CMakeFiles/wio_sema.dir/cmake_clean.cmake"
+        producer.parent.mkdir(parents=True)
+        producer.write_text('file(REMOVE_RECURSE\n'
+                            '  "CMakeFiles/wio_sema.dir/sema.cpp.obj"\n'
+                            '  "libwio_sema.a"\n'
+                            '  "manual.wio"\n'
+                            '  "../../../manual.exe"\n'
+                            '  "${UNTRUSTED}.dll"\n)\n')
+        (build / "CMakeCache.txt").write_text(f"CMAKE_HOME_DIRECTORY:INTERNAL={self.root}\n")
+        inventory = [{"path": producer.relative_to(self.root).as_posix()}]
+        summary = {"cmake_caches": [{"path": "build/current/CMakeCache.txt",
+                                    "CMAKE_HOME_DIRECTORY": str(self.root)}]}
+        products, _, active, _ = cleanup.cmake_products(self.root, inventory, summary)
+        expected = {cleanup.key(producer.parent / "sema.cpp.obj"),
+                    cleanup.key(build / "compiler/libwio_sema.a")}
+        self.assertEqual(set(products), expected)
+        self.assertEqual(active, expected)
+        retired = cleanup.retired_builds(self.root, ["build/current"])
+        products, _, active, _ = cleanup.cmake_products(self.root, inventory, summary, retired)
+        self.assertEqual(set(products), expected)
+        self.assertFalse(active)
+
+    def test_review_prefix_only_narrows_candidates(self):
+        target, plan = self.make_plan()
+        inventory_dir = self.root / "inventory"
+        inventory_dir.mkdir()
+        (self.root / "artifacts").mkdir()
+        cleanup.write_json(inventory_dir / "inventory.json", [{"path": "build/test.obj"}])
+        cleanup.write_json(inventory_dir / "summary.json", {"cmake_caches": []})
+        with contextlib.redirect_stdout(io.StringIO()):
+            cleanup.review_plan(self.root, target, inventory_dir, ["artifacts"])
+        reviewed = json.loads(target.with_name("plan.reviewed.json").read_text())
+        self.assertFalse(reviewed["entries"])
+        self.assertEqual(reviewed["review_only_prefixes"], ["artifacts/"])
+        self.assertTrue(self.output.exists())
+        with self.assertRaises(ValueError):
+            cleanup.review_plan(self.root, target, inventory_dir, ["../outside"])
+
 
 if __name__ == "__main__":
     unittest.main()

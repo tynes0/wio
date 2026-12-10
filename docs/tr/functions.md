@@ -4,6 +4,13 @@ Fonksiyon `fn`, türü yazılmış parametreler ve isteğe bağlı dönüş oku 
 Okun bulunmaması rastgele tür çıkarımı değil, dönüş payload'ı bulunmaması demektir.
 Argüman ve dönüş ifadeleri bildirilen sözleşmeyi sağlamalıdır.
 
+Global/realm fonksiyonlarının ve metotların imzaları ile alan türleri, aynı
+birleştirilmiş import kümesinde daha sonra bildirilen nominal türleri kullanabilir.
+Frontend önce sabit isimleri toplar; tür başlıklarını, alias/default'ları ve
+çağrı imzalarını çözümler, ardından yerleşim/sözleşme ve gövdeleri denetler. Bu,
+yerel değişkenleri bildirim öncesinde görünür yapmaz; açık generic özelleştirme
+için ana bildirimin daha önce bulunması kuralını da kaldırmaz.
+
 ```wio
 fn Twice(value: i32) -> i32 {
     return value * 2;

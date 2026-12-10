@@ -84,27 +84,28 @@ int main()
                 "typed_wir_application_metadata_test.wio");
     Parser parser(lexer.lex());
     const Ref<Program> program = parser.parseProgram();
-    // The focused unit builder does not run Compiler::parseAndMerge, which is
-    // responsible for std::async/std::time. Remove those synthetic imports and keep the
-    // parser-produced application metadata while replacing the generated host
-    // loop with a self-contained entry.
+    // The focused unit builder does not run Compiler::parseAndMerge. Keep
+    // application syntax unresolved until semantic classification and supply
+    // only the tiny std surface used by its synthesized host loop.
     std::erase_if(program->statements,
                   [](const NodePtr<Statement>& statement)
                   {
                       const auto* use = statement ? statement->as<UseStatement>() : nullptr;
                       return use && use->isStdLib && (use->modulePath == "async" || use->modulePath == "time");
                   });
-    if (FunctionDeclaration* entry = findApplicationEntry(program))
-    {
-        const common::Location location = entry->location();
-        std::vector<NodePtr<Statement>> statements;
-        statements.push_back(makeNodePtr<ReturnStatement>(
-            makeNodePtr<IntegerLiteral>(Token{.type = TokenType::integerLiteral, .value = "0", .loc = location}),
-            location));
-        entry->body = makeNodePtr<BlockStatement>(std::move(statements), location);
-    }
+    ok &= expect(findApplicationEntry(program) == nullptr,
+                 "Parser must not freeze an application lifecycle before imported types resolve");
+    Lexer stdLexer("realm std { realm async { fn BindMain() {} fn DrainMain() {} } "
+                   "realm time { fn MonotonicNanoseconds() -> u64 { return 0; } } }",
+                   "application_metadata_std_fixture.wio");
+    Parser stdParser(stdLexer.lex());
+    auto stdProgram = stdParser.parseProgram();
+    for (auto& statement : stdProgram->statements)
+        program->statements.push_back(std::move(statement));
     sema::SemanticAnalyzer analyzer;
     analyzer.analyze(program);
+    ok &= expect(findApplicationEntry(program) != nullptr,
+                 "Semantic resolution must produce the shared application lifecycle");
 
     ComponentDeclaration* applicationAst = findApplication(program);
     ok &= expect(applicationAst && !applicationAst->attributes.empty(),

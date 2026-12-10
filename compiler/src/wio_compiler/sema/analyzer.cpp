@@ -3,6 +3,7 @@
 
 #include <array>
 #include "wio/ast/attribute_contract.h"
+#include "wio/ast/application_syntax.h"
 #include "wio/ast/attribute_queries.h"
 #include "wio/ast/declaration_queries.h"
 #include <cctype>

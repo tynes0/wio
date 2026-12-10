@@ -1,0 +1,34 @@
+use modules::application_imported_system_types;
+use std::console as console;
+
+type ImportedPulse = ImportedSystems::Nested::Pulse;
+
+application ImportedLifecycle
+{
+    pulse: ImportedPulse;
+    plain: NotSystems::Pulse;
+    resource secondary: ImportedPulse;
+    frames: i32;
+
+    fn Start()
+    {
+        console::Print("app-start ");
+    }
+
+    fn Update(delta: f64)
+    {
+        self.frames += 1;
+        if (self.pulse.ticks == 1 && self.secondary.ticks == 1)
+        {
+            console::Print("system-updated ");
+            self.Exit(0);
+        }
+
+        if (self.frames > 3) self.Exit(31);
+    }
+
+    fn Close()
+    {
+        console::Print("app-close");
+    }
+}
