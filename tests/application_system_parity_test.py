@@ -29,7 +29,7 @@ def main():
     provider = args.wio.parent / provider_name
     cases = {
         "declaration_forward_signatures": "",
-        "application_imported_systems": "app-start pulse-start system-updated pulse-close app-close",
+        "application_imported_systems": "app-start pulse-start pulse-start system-updated pulse-close pulse-close app-close",
         "application_forward_system": "forward-system-ok",
     }
     for name, expected in cases.items():

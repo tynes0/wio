@@ -52,9 +52,10 @@ including system types declared later, imported from another source file, inside
 a realm, or reached through a type alias. Classification uses the actual type,
 not its short spelling: a component named `Pulse` does not become a system just
 because another realm has a system with that name. `resource field: Type;`
-explicitly keeps a field out of automatic lifecycle/scheduling; `system field:
+makes a field available for explicit resource borrowing; if its type is also a
+system, it retains automatic system lifecycle participation. `system field:
 Type;` requires an actual system type. Both backends consume the same resolved
-schedule and lifecycle.
+schedule and lifecycle. This preserves the existing resource/system dual role.
 
 Lifecycle handlers are synchronous, non-generic and unit-returning. Start/Close
 take no parameters; Update takes none or one f64 delta. An application has one

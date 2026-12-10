@@ -7,7 +7,7 @@ application ImportedLifecycle
 {
     pulse: ImportedPulse;
     plain: NotSystems::Pulse;
-    resource unmanaged: ImportedPulse;
+    resource secondary: ImportedPulse;
     frames: i32;
 
     fn Start()
@@ -18,7 +18,7 @@ application ImportedLifecycle
     fn Update(delta: f64)
     {
         self.frames += 1;
-        if (self.pulse.ticks == 1 && self.unmanaged.ticks == 0)
+        if (self.pulse.ticks == 1 && self.secondary.ticks == 1)
         {
             console::Print("system-updated ");
             self.Exit(0);

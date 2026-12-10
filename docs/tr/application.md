@@ -50,9 +50,11 @@ Start/Update/Close isimleri ve açık attribute'lar aynı modeli besler.
 bildirilmesi, başka dosyadan import edilmesi, realm içinde olması veya tür alias'ı
 üzerinden kullanılması bunu değiştirmez. Sınıflandırma kısa ada değil gerçek türe
 bakacaktır: başka realm'de aynı adlı system bulunması `Pulse` adlı component'i
-system yapmaz. `resource alan: Tür;` alanı otomatik yaşam döngüsü/zamanlamanın
-dışında tutar; `system alan: Tür;` gerçek bir system türü ister. İki backend aynı
-çözümlenmiş zamanlama ve yaşam döngüsünü kullanır.
+system yapmaz. `resource alan: Tür;` alanı açık kaynak ödünç alma için görünür
+yapar; alanın türü aynı zamanda system ise otomatik yaşam döngüsüne katılmayı
+sürdürür. `system alan: Tür;` gerçek bir system türü ister. İki backend aynı
+çözümlenmiş zamanlama ve yaşam döngüsünü kullanır; mevcut resource/system çift
+rolü korunur.
 
 Yaşam döngüsü handler'ları senkron, generic olmayan ve unit döndüren fonksiyonlardır.
 Start/Close parametresizdir; Update parametresiz veya tek f64 delta alır.

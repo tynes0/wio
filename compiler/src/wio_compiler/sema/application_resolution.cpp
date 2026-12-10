@@ -63,9 +63,13 @@ namespace wio::sema
                             WIO_LOG_ADD_ERROR(field->location(),
                                               "Application system field '{}' must have a system type.", name);
                         }
-                        if (isSystem && ownership != ApplicationFieldOwnership::Resource)
+                        if (isSystem)
                             ownedSystems.push_back(name);
                         else
+                            resources.insert(name);
+                        // Preserve the existing dual role: an explicitly
+                        // borrowable resource can also be an owned system.
+                        if (ownership == ApplicationFieldOwnership::Resource)
                             resources.insert(name);
                     }
                     syntax->lower(*group, ownedSystems, resources);
