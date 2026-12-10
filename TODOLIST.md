@@ -679,8 +679,10 @@ and post-v1 Visual Studio/Rider/CLion scope are defined in
    must share compiler logic rather than reimplement it. The version-aligned
    `wio-vscode 0.12.0` extension now provides a tested editor-side baseline
    for diagnostics, completion, navigation, symbols, commands, grammar, and
-   snippets; replace its lightweight source index with this compiler-owned
-   language service instead of growing a second semantic implementation.
+   snippets. The Wio-native IDE is the pre-v1 consumer of the compiler-owned
+   language service; replacing the existing VS Code source index and expanding
+   external-client features is post-v1, not an extra gate. Maintain its shipped
+   behavior rather than growing a second semantic implementation.
 
    Accepted 2026-11-27: prepare compiler-stage library targets in the same
    repository for frontend reuse and future lexer-first self-hosting. Start
