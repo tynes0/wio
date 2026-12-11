@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(wio_lang
-    VERSION 0.20.29
+    VERSION 0.20.30
     LANGUAGES C CXX
 )
 

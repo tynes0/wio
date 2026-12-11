@@ -1,0 +1,60 @@
+name: 0.20 closure qualification
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  closure:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build affected compiler runtime and CLI gates
+        run: >
+          cmake --build build --parallel 2 --target wio_selfhost_cli wio_vm_runner
+          wio_console_exact_bytes_test wio_nullable_opaque_borrow_wire_test
+          wio_native_driver_quoting_test wio_typed_wir_language_surface_test
+          wio_typed_wir_ownership_cleanup_test wio_frontend_api_test
+          wio_vm_native_free_borrow_test wio_vm_exceptional_cleanup_test
+          wio_vm_value_model_execution_test wio_vm_object_lifecycle_execution_test
+          wio_sdk_version_contract_test
+      - name: Qualify actual changes and nearby contracts
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          --output-junit closure.xml
+          -R "^(wio_console_(exact_bytes|byte_parity_vm|byte_parity_native)|wio_nullable_opaque_borrow_wire|wio_window_found_regressions_(vm|native)|wio_native_driver_quoting|wio_typed_wir_(language_surface|ownership_cleanup)|wio_vm_(native_free_borrow|exceptional_cleanup|value_model_execution|object_lifecycle_execution)|wio_sdk_version_contract|wio_reference_(inventory|links)|wio_cli_daily_contracts|wio_project_analysis_check|wio_cli_pipeline_boundaries|wio_frontend_api)$"
+      - name: Preserve scoped evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: closure-${{ matrix.os }}
+          path: |
+            build/closure.xml
+            build/Testing/Temporary/

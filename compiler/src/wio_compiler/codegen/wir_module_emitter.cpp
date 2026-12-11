@@ -489,7 +489,12 @@ namespace wio::codegen
                         continue;
                     out << "    if (value.borrowIdentity() && value.borrowIdentity() == p" << i
                         << ".borrowIdentity() && frame.aliasesLiveBorrow<" << type(base) << ", " << wireId(base)
-                        << "ULL>(args[" << i << "], value.borrowIdentity())"
+                        << "ULL";
+                    const auto& placeType = module.types.get(base);
+                    if (placeType.kind == TypeKind::Nullable && placeType.arguments.size() == 1 &&
+                        module.types.get(placeType.arguments.front()).kind == TypeKind::Opaque)
+                        out << ", " << wireId(placeType.arguments.front()) << "ULL";
+                    out << ">(args[" << i << "], value.borrowIdentity())"
                         << (r.isMutable ? " && value.canRebind()" : "") << ") {\n"
                         << "      result->kind = WIO_NATIVE_ABI_REFERENCE; result->typeId = " << wireId(base)
                         << "ULL;\n      result->flags = WIO_NATIVE_ABI_VALUE_BORROWED"

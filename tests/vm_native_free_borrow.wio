@@ -87,6 +87,8 @@ fn TextView(value: view text) -> view text;
 fn StringView(value: view string) -> view string;
 [Native, CppName(vm_free_borrow::Borrow)]
 fn PointerBorrow(value: ref opaque?) -> ref opaque?;
+[Native, CppName(vm_free_borrow::Observe)]
+fn PointerView(value: view opaque?) -> view opaque?;
 [Native, CppName(vm_free_borrow::PointerSeed)]
 fn PointerSeed() -> opaque;
 [Native, CppName(vm_free_borrow::Set)]
@@ -220,12 +222,19 @@ fn Entry() -> i32 {
             }
             mut pointer: opaque? = PointerSeed();
             let pointerAlias: ref opaque? = PointerBorrow(ref pointer);
+            let pointerView: view opaque? = PointerView(ref pointer);
             pointer = null;
-            if (deref pointerAlias != null) {
+            if (deref pointerAlias != null or deref pointerView != null) {
                 return 17;
             }
+            let nullAlias: ref opaque? = PointerBorrow(ref pointer);
+            let nullView: view opaque? = PointerView(ref pointer);
+            if (deref nullAlias != null or deref nullView != null) {
+                return 19;
+            }
             pointer = PointerSeed();
-            if (deref pointerAlias != pointer) {
+            if (deref pointerAlias != pointer or deref pointerView != pointer or
+                deref nullAlias != pointer or deref nullView != pointer) {
                 return 18;
             }
         }
