@@ -1580,25 +1580,102 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
 
             std::vector<TypeId> nominalOrder() const
             {
-                std::vector<TypeId> order;
-                std::set<TypeId> seen;
-                std::function<void(TypeId)> visit = [&](TypeId id)
+                // Inline constructors/destructors instantiate container element
+                // operations on libc++. A forward declaration is not sufficient
+                // even though GCC may postpone that instantiation.
+                const auto count = module_.types.size();
+                std::vector<bool> eligible(count), emitted(count);
+                std::vector<std::set<TypeId>> hard(count), soft(count), hardUsers(count), softUsers(count);
+                std::size_t nominalCount = 0;
+                for (std::size_t index = 0; index < count; ++index)
                 {
-                    if (!seen.insert(id).second || typeIsOpen(id))
-                        return;
+                    const TypeId id{static_cast<TypeId::ValueType>(index)};
                     const auto& type = module_.types.get(id);
-                    if (type.kind != TypeKind::Named || type.nominalRepresentation != NominalRepresentation::Wio ||
-                        type.nominalKind == NominalKind::Enum || type.nominalKind == NominalKind::Flagset)
-                        return;
-                    for (TypeId base : type.baseTypes)
-                        visit(base);
-                    for (const auto& field : type.fields)
-                        if (module_.types.get(field.type).nominalKind == NominalKind::Component)
-                            visit(field.type);
+                    eligible[index] = !typeIsOpen(id) && type.kind == TypeKind::Named &&
+                        type.nominalRepresentation == NominalRepresentation::Wio &&
+                        type.nominalKind != NominalKind::Enum && type.nominalKind != NominalKind::Flagset;
+                    if (eligible[index]) ++nominalCount;
+                }
+                for (std::size_t index = 0; index < count; ++index)
+                {
+                    if (!eligible[index]) continue;
+                    const auto& type = module_.types.types()[index];
+                    for (const auto base : type.baseTypes)
+                        if (eligible[base.value()]) hard[index].insert(base);
+                    std::set<std::pair<TypeId, bool>> visited;
+                    auto dependency = [&](auto&& self, TypeId id, bool layout) -> void
+                    {
+                        if (!visited.emplace(id, layout).second) return;
+                        const auto& field = module_.types.get(id);
+                        if (field.kind == TypeKind::Named)
+                        {
+                            // Ref<Object> fields do not require the pointee body.
+                            if (eligible[id.value()] && field.nominalKind == NominalKind::Component)
+                                (layout ? hard[index] : soft[index]).insert(id);
+                            return;
+                        }
+                        if (field.kind == TypeKind::Array)
+                        {
+                            const bool fixed = field.staticExtent && field.name != "literal";
+                            for (const auto argument : field.arguments) self(self, argument, layout && fixed);
+                        }
+                        else if (field.kind == TypeKind::Dictionary)
+                        {
+                            for (const auto argument : field.arguments) self(self, argument, false);
+                        }
+                        else if (field.kind == TypeKind::PackStorage || field.kind == TypeKind::Nullable)
+                        {
+                            for (const auto argument : field.arguments) self(self, argument, layout);
+                        }
+                    };
+                    for (const auto& field : type.fields) dependency(dependency, field.type, true);
+                    for (const auto id : hard[index]) soft[index].erase(id);
+                    const TypeId owner{static_cast<TypeId::ValueType>(index)};
+                    for (const auto id : hard[index]) hardUsers[id.value()].insert(owner);
+                    for (const auto id : soft[index]) softUsers[id.value()].insert(owner);
+                }
+
+                std::vector<TypeId> order;
+                std::set<TypeId> ready, complete;
+                for (std::size_t index = 0; index < count; ++index)
+                {
+                    if (!eligible[index] || !hard[index].empty()) continue;
+                    const TypeId id{static_cast<TypeId::ValueType>(index)};
+                    ready.insert(id);
+                    if (soft[index].empty()) complete.insert(id);
+                }
+                while (!ready.empty())
+                {
+                    // Recursive dynamic containers are weak dependencies. Break
+                    // only such a cycle, never an inheritance/by-value edge.
+                    const auto id = complete.empty() ? *ready.begin() : *complete.begin();
+                    ready.erase(id);
+                    complete.erase(id);
+                    emitted[id.value()] = true;
                     order.push_back(id);
-                };
-                for (std::size_t i = 0; i < module_.types.size(); ++i)
-                    visit(TypeId{static_cast<TypeId::ValueType>(i)});
+                    auto release = [&](TypeId user)
+                    {
+                        if (emitted[user.value()] || !hard[user.value()].empty()) return;
+                        ready.insert(user);
+                        if (soft[user.value()].empty()) complete.insert(user);
+                    };
+                    for (const auto user : hardUsers[id.value()])
+                    {
+                        hard[user.value()].erase(id);
+                        release(user);
+                    }
+                    for (const auto user : softUsers[id.value()])
+                    {
+                        soft[user.value()].erase(id);
+                        release(user);
+                    }
+                }
+                // Malformed strong layout cycles retain a deterministic native
+                // diagnostic; they must not hang the ordering pass.
+                if (order.size() != nominalCount)
+                    for (std::size_t index = 0; index < count; ++index)
+                        if (eligible[index] && !emitted[index])
+                            order.push_back(TypeId{static_cast<TypeId::ValueType>(index)});
                 return order;
             }
 

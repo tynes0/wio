@@ -1,6 +1,9 @@
 # Cli test registrations. Included in the app directory scope.
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
+add_wio_output_test(wio_cpp_forward_container_layout
+    "${CMAKE_SOURCE_DIR}/tests/wir_cpp_forward_container_layout_run.wio" "forward-layout:168" --run)
+wio_test_labels(wio_cpp_forward_container_layout native codegen layout containers regression)
 include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")

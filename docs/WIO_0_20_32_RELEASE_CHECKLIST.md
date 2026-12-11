@@ -30,6 +30,11 @@ publication after qualification; the 0.21.x scope remains unchanged.
 - AST, Typed WIR and Lowered WIR retain source-module ownership, root-relative
   canonical identity, physical provenance and public/internal status. This is
   source/IR metadata, not a binary SDK/bytecode format change.
+- macOS qualification exposed libc++ instantiation of a vector element before
+  its component definition. Native declaration ordering now follows nested
+  component storage in arrays/maps/tuples/nullable layouts as well as direct
+  fields. Strong layout edges are never broken; dynamic-container cycle edges
+  remain weak. The forward component/container native regression passes locally.
 
 ## Verification and evidence boundaries
 
@@ -52,6 +57,12 @@ publication after qualification; the 0.21.x scope remains unchanged.
   versions are unchanged. VS Code receives metadata alignment, not new features.
 - [ ] Latest native acceptance and affected local gate receipt.
 - [ ] Windows/Ubuntu/Intel macOS: 14 affected CTests + 2 standalone consumers.
+- Windows and Ubuntu passed the original 14 gates + 2 standalone consumers at
+  `259e3966`. macOS failed during bootstrap on the incomplete component type;
+  that failure is preserved, not a platform pass. Follow-up qualification runs
+  the expanded 16-gate closure on macOS and the four affected backend/native gates
+  on Windows/Ubuntu. The earlier `325504d6` run was cancelled because the root
+  CMake version edit was omitted from staging; it is not a qualification pass.
 - [ ] Isolated installed package: parser and source-package acceptance with the
   bundled native toolchain; exact archive contents and remote asset digests.
 - [ ] Antivirus scans, PR/main merge, tag and public assets.
