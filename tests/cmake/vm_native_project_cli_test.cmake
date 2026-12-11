@@ -36,12 +36,45 @@ endif()
 
 run_checked("VM incremental run" 0 project run --backend vm --build-dir "${WIO_OUTPUT_DIR}"
     -- "two words" "--literal")
-if(NOT command_output MATCHES "up to date" OR NOT command_output MATCHES "vm-native:42")
-    message(FATAL_ERROR "VM project did not reuse both outputs: ${command_output}\n${command_error}")
+if(NOT command_output MATCHES "vm-native:42" OR command_output MATCHES "(Generated|Reused|Native adapter cache)")
+    message(FATAL_ERROR "VM payload/progress streams were mixed: ${command_output}\n${command_error}")
 endif()
 
-run_checked("Unknown backend rejection" 1 project run --backend invalid --build-dir "${WIO_OUTPUT_DIR}" --no-build)
-run_checked("Legacy VM rejection" 1 project build --backend vm --cpp-backend legacy --build-dir "${WIO_OUTPUT_DIR}")
+# Custom-native projects intentionally revalidate native dependencies and produce
+# current bytecode. Their cache contract does not promise a whole-compiler skip. Inspect
+# actual work instead of the obsolete "up to date" message (also absent in 0.20.28).
+file(GLOB dependency_reports "${WIO_OUTPUT_DIR}/interop/vm_native_cli.vm-native.*.dependencies.json")
+list(LENGTH dependency_reports dependency_count)
+if(NOT dependency_count EQUAL 1)
+    message(FATAL_ERROR "Expected one native dependency report: ${dependency_reports}")
+endif()
+list(GET dependency_reports 0 dependency_report)
+file(READ "${dependency_report}" dependency_json)
+string(JSON source_work GET "${dependency_json}" buildWork cppGenerationInvocations)
+string(JSON cache_status GET "${dependency_json}" cacheStatus)
+if(NOT source_work EQUAL 0)
+    message(FATAL_ERROR "Unchanged native adapter C++ was regenerated: ${dependency_report}")
+endif()
+if(cache_status STREQUAL "hit")
+    foreach(counter objectCompilationInvocations linkInvocations compileLinkInvocations)
+        string(JSON work GET "${dependency_json}" buildWork "${counter}")
+        if(NOT work EQUAL 0)
+            message(FATAL_ERROR "Native cache hit unexpectedly performed ${counter}: ${work}")
+        endif()
+    endforeach()
+elseif(cache_status STREQUAL "bypass")
+    string(JSON reasons GET "${dependency_json}" incompleteReasons)
+    if(NOT (APPLE AND reasons MATCHES "apple-toolchain-cache-reuse-pending") AND
+       NOT reasons MATCHES "tool-loader-environment-unclassified")
+        message(FATAL_ERROR "Unexpected cache bypass for the warm fixture: ${reasons}")
+    endif()
+    message(STATUS "Warm native artifact reuse not qualified: documented safe bypass (${reasons})")
+else()
+    message(FATAL_ERROR "Unexpected warm native cache result: ${cache_status}")
+endif()
+
+run_checked("Unknown backend rejection" 2 project run --backend invalid --build-dir "${WIO_OUTPUT_DIR}" --no-build)
+run_checked("Legacy VM rejection" 2 project build --backend vm --cpp-backend legacy --build-dir "${WIO_OUTPUT_DIR}")
 
 set(bytecode "${WIO_OUTPUT_DIR}/interop/vm_native_cli.wiob")
 file(GLOB bridge "${WIO_OUTPUT_DIR}/interop/vm_native_cli.vm-native.dll"

@@ -12,12 +12,18 @@ Doğrudan derleyici anahtarları kaynak dosya adından sonra gelir. File komutla
 | `--force` | Mevcut dizine üretir. | — |
 | `--template <value>` | Proje şablonu. | — |
 | `--output-dir <value>` | Üretilecek projenin üst dizini. | — |
+| `--verbose` | Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir. | — |
+| `--color <value>` | Tanı renk politikası: auto, always veya never. | — |
+| `--quiet, -q` | Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur. | — |
 
 ## wio project describe
 
 | Seçenek | Anlamı | Tekrarlanır |
 | --- | --- | --- |
-| `--cpp-backend <value>` | C++ üretim girdisini seçer: legacy veya wir; yardımın uyumluluk/deneysel etiketidir. | — |
+| `--verbose` | Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir. | — |
+| `--color <value>` | Tanı renk politikası: auto, always veya never. | — |
+| `--quiet, -q` | Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur. | — |
+| `--cpp-backend <value>` | C++ üretim girdisini seçer: varsayılan wir veya legacy uyumluluk yolu. | — |
 | `--build-dir <value>` | İsteğe bağlı proje derleme dizini seçimi. | — |
 | `--help, -h` | Bu yardım menüsünü gösterir. | — |
 | `--vm-runner <value>` | Executable paketlemede kullanılan VM runner'ı seçer. | — |
@@ -30,7 +36,10 @@ Doğrudan derleyici anahtarları kaynak dosya adından sonra gelir. File komutla
 | Seçenek | Anlamı | Tekrarlanır |
 | --- | --- | --- |
 | `--backend <value>` | Proje çalıştırma backend'ini seçer: native veya vm. | — |
-| `--cpp-backend <value>` | C++ üretim girdisini seçer: legacy veya wir; yardımın uyumluluk/deneysel etiketidir. | — |
+| `--verbose` | Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir. | — |
+| `--color <value>` | Tanı renk politikası: auto, always veya never. | — |
+| `--quiet, -q` | Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur. | — |
+| `--cpp-backend <value>` | C++ üretim girdisini seçer: varsayılan wir veya legacy uyumluluk yolu. | — |
 | `--build-dir <value>` | İsteğe bağlı proje derleme dizini seçimi. | — |
 | `--help, -h` | Bu yardım menüsünü gösterir. | — |
 | `--vm-runner <value>` | Executable paketlemede kullanılan VM runner'ı seçer. | — |
@@ -46,16 +55,19 @@ Doğrudan derleyici anahtarları kaynak dosya adından sonra gelir. File komutla
 | `--bytecode-output <value>` | Üretilen .wiob çıktı yolunu değiştirir. | — |
 | `--ir-output <value>` | Üretilen WIR çıktı yolunu değiştirir. | — |
 | `--emit-bytecode` | Doğrulanmış taşınabilir .wiob modülü üretir. | — |
-| `--no-builtin, -B` | İncelenen programa yerleşik Wio modüllerini birleştirmez. | — |
-| `--emit-typed-wir` | Analiz edilmiş Typed WIR üretir; lowering öncesi durur. | — |
-| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
 | `--vm-instruction-limit <value>` | Her VM executable çağrısının instruction bütçesi; 0 sınırsızdır ve varsayılandır. | — |
-| `--emit-lowered-wir` | Canonical Lowered WIR üretir; backend kod üretiminden önce durur. | — |
-| `--emit-cpp` | Üretilen C++'ı tutar; backend derlemesinden önce durur. | — |
+| `--no-builtin, -B` | İncelenen programa yerleşik Wio modüllerini birleştirmez. | — |
+| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
 | `--vm-runner <value>` | Executable paketlemede kullanılan VM runner'ı seçer. | — |
-| `--cpp-backend <value>` | C++ üretim girdisini seçer: legacy veya wir; yardımın uyumluluk/deneysel etiketidir. | — |
+| `--cpp-backend <value>` | C++ üretim girdisini seçer: varsayılan wir veya legacy uyumluluk yolu. | — |
 | `--project <value>` | Proje dizini veya makewio manifest yolu. | — |
 | `--rebuild, --configure` | Yeniden derlemeyi zorlar. | — |
+| `--quiet, -q` | Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur. | — |
+| `--emit-typed-wir` | Analiz edilmiş Typed WIR üretir; lowering öncesi durur. | — |
+| `--color <value>` | Tanı renk politikası: auto, always veya never. | — |
+| `--emit-lowered-wir` | Canonical Lowered WIR üretir; backend kod üretiminden önce durur. | — |
+| `--emit-cpp` | Üretilen C++'ı tutar; backend derlemesinden önce durur. | — |
+| `--verbose` | Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir. | — |
 | `--config <value>` | İsteğe bağlı proje derleme yapılandırması seçimi. | — |
 | `--help, -h` | Bu yardım menüsünü gösterir. | — |
 | `--build-dir <value>` | İsteğe bağlı proje derleme dizini seçimi. | — |
@@ -67,53 +79,62 @@ Doğrudan derleyici anahtarları kaynak dosya adından sonra gelir. File komutla
 | --- | --- | --- |
 | `--arg <value>` | Bir uygulama argümanı ekler. | Evet |
 | `--no-manifest-args` | Manifest argümanlarını başa eklemez. | — |
-| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
+| `--cwd, --working-directory <value>` | Çalıştırma çalışma dizinini değiştirir. | — |
+| `--no-build` | Mevcut proje çıktılarını çalıştırır. | — |
 | `--vm-instruction-limit <value>` | Her VM executable çağrısının instruction bütçesi; 0 sınırsızdır ve varsayılandır. | — |
+| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
 | `--vm-runner <value>` | Executable paketlemede kullanılan VM runner'ı seçer. | — |
 | `--print-command` | Çözümlenmiş çalıştırma komutunu yazdırır. | — |
-| `--cpp-backend <value>` | C++ üretim girdisini seçer: legacy veya wir; yardımın uyumluluk/deneysel etiketidir. | — |
+| `--cpp-backend <value>` | C++ üretim girdisini seçer: varsayılan wir veya legacy uyumluluk yolu. | — |
 | `--project <value>` | Proje dizini veya makewio manifest yolu. | — |
 | `--rebuild, --configure` | Yeniden derlemeyi zorlar. | — |
+| `--quiet, -q` | Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur. | — |
+| `--color <value>` | Tanı renk politikası: auto, always veya never. | — |
+| `--verbose` | Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir. | — |
 | `--config <value>` | İsteğe bağlı proje derleme yapılandırması seçimi. | — |
 | `--help, -h` | Bu yardım menüsünü gösterir. | — |
 | `--build-dir <value>` | İsteğe bağlı proje derleme dizini seçimi. | — |
 | `--backend <value>` | Proje çalıştırma backend'ini seçer: native veya vm. | — |
-| `--cwd, --working-directory <value>` | Çalıştırma çalışma dizinini değiştirir. | — |
-| `--no-build` | Mevcut proje çıktılarını çalıştırır. | — |
 
 ## wio project test
 
 | Seçenek | Anlamı | Tekrarlanır |
 | --- | --- | --- |
 | `--no-build` | Mevcut test executable'larını çalıştırır. | — |
-| `--filter <value>` | Projeye göreli test yollarıyla eşleşen regex. | — |
-| `--rebuild, --configure` | Yeniden derlemeyi zorlar. | — |
-| `--cpp-backend <value>` | C++ üretim girdisini seçer: legacy veya wir; yardımın uyumluluk/deneysel etiketidir. | — |
-| `--build-dir <value>` | İsteğe bağlı proje derleme dizini seçimi. | — |
-| `--help, -h` | Bu yardım menüsünü gösterir. | — |
 | `--vm-runner <value>` | Executable paketlemede kullanılan VM runner'ı seçer. | — |
-| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
 | `--config <value>` | İsteğe bağlı proje derleme yapılandırması seçimi. | — |
-| `--list` | Eşleşen testleri çalıştırmadan listeler. | — |
+| `--help, -h` | Bu yardım menüsünü gösterir. | — |
+| `--build-dir <value>` | İsteğe bağlı proje derleme dizini seçimi. | — |
+| `--cpp-backend <value>` | C++ üretim girdisini seçer: varsayılan wir veya legacy uyumluluk yolu. | — |
 | `--project <value>` | Proje dizini veya makewio manifest yolu. | — |
+| `--rebuild, --configure` | Yeniden derlemeyi zorlar. | — |
+| `--quiet, -q` | Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur. | — |
+| `--color <value>` | Tanı renk politikası: auto, always veya never. | — |
+| `--list` | Eşleşen testleri çalıştırmadan listeler. | — |
+| `--verbose` | Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir. | — |
+| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
+| `--filter <value>` | Projeye göreli test yollarıyla eşleşen regex. | — |
 
 ## wio project package
 
 | Seçenek | Anlamı | Tekrarlanır |
 | --- | --- | --- |
 | `--no-build` | Mevcut proje çıktılarını paketler. | — |
-| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
+| `--clean` | Mevcut paket dizinini değiştirir. | — |
 | `--vm-instruction-limit <value>` | Her VM executable çağrısının instruction bütçesi; 0 sınırsızdır ve varsayılandır. | — |
+| `--backend-arg <value>` | Bir native C++ derleyici argümanı ekler; tekrarlanabilir. | Evet |
 | `--vm-runner <value>` | Executable paketlemede kullanılan VM runner'ı seçer. | — |
-| `--cpp-backend <value>` | C++ üretim girdisini seçer: legacy veya wir; yardımın uyumluluk/deneysel etiketidir. | — |
+| `--cpp-backend <value>` | C++ üretim girdisini seçer: varsayılan wir veya legacy uyumluluk yolu. | — |
 | `--project <value>` | Proje dizini veya makewio manifest yolu. | — |
 | `--rebuild, --configure` | Yeniden derlemeyi zorlar. | — |
+| `--quiet, -q` | Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur. | — |
+| `--color <value>` | Tanı renk politikası: auto, always veya never. | — |
+| `--verbose` | Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir. | — |
+| `--output-dir <value>` | Paket üst dizini. | — |
 | `--config <value>` | İsteğe bağlı proje derleme yapılandırması seçimi. | — |
 | `--help, -h` | Bu yardım menüsünü gösterir. | — |
 | `--build-dir <value>` | İsteğe bağlı proje derleme dizini seçimi. | — |
-| `--output-dir <value>` | Paket üst dizini. | — |
 | `--backend <value>` | Proje çalıştırma backend'ini seçer: native veya vm. | — |
-| `--clean` | Mevcut paket dizinini değiştirir. | — |
 
 ## wio build
 

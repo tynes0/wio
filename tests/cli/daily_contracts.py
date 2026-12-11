@@ -269,6 +269,21 @@ wio_add_project_targets(Daily MANIFEST "{(self.project / 'wio.makewio').as_posix
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertFalse((self.project / ".wio-build").exists())
 
+    @unittest.skipUnless(os.name == "nt", "Windows compatibility adapter")
+    def test_powershell_wrapper_delegates_without_bootstrap(self):
+        command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                   str(ROOT / "scripts/Invoke-WioProject.ps1"), "-Project", str(self.project),
+                   "-WioExecutable", str(WIO), "-Describe"]
+        result = subprocess.run(command, env=self.environment, cwd=self.other, capture_output=True,
+                                text=True, encoding="utf-8", errors="replace", timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(Path(json.loads(result.stdout)["projectRoot"]), self.project)
+        conflict = subprocess.run([*command, "-Configure"], env=self.environment,
+                                  capture_output=True, text=True, timeout=30)
+        self.assertEqual(conflict.returncode, 2, conflict.stdout + conflict.stderr)
+        self.assertEqual(conflict.stdout, "")
+        self.assertFalse((self.project / ".wio-build").exists())
+
 
 if __name__ == "__main__":
     unittest.main(argv=[__file__, *remaining])

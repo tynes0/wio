@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.20.28",
+  "baseline": "0.20.29",
   "commands": [
     {
       "name": "project new",
@@ -24,6 +24,21 @@
           "spelling": "--output-dir <value>",
           "description": "Generated project parent directory.",
           "repeatable": false
+        },
+        {
+          "spelling": "--verbose",
+          "description": "Show Wio tool invocation details on stderr.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--color <value>",
+          "description": "Diagnostic color policy: auto, always, or never.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--quiet, -q",
+          "description": "Suppress Wio progress; retain diagnostics and program output.",
+          "repeatable": false
         }
       ]
     },
@@ -31,8 +46,23 @@
       "name": "project describe",
       "options": [
         {
+          "spelling": "--verbose",
+          "description": "Show Wio tool invocation details on stderr.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--color <value>",
+          "description": "Diagnostic color policy: auto, always, or never.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--quiet, -q",
+          "description": "Suppress Wio progress; retain diagnostics and program output.",
+          "repeatable": false
+        },
+        {
           "spelling": "--cpp-backend <value>",
-          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "description": "Select C++ generation input: wir (default) or legacy compatibility.",
           "repeatable": false
         },
         {
@@ -76,8 +106,23 @@
           "repeatable": false
         },
         {
+          "spelling": "--verbose",
+          "description": "Show Wio tool invocation details on stderr.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--color <value>",
+          "description": "Diagnostic color policy: auto, always, or never.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--quiet, -q",
+          "description": "Suppress Wio progress; retain diagnostics and program output.",
+          "repeatable": false
+        },
+        {
           "spelling": "--cpp-backend <value>",
-          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "description": "Select C++ generation input: wir (default) or legacy compatibility.",
           "repeatable": false
         },
         {
@@ -136,13 +181,13 @@
           "repeatable": false
         },
         {
-          "spelling": "--no-builtin, -B",
-          "description": "Do not merge built-in Wio modules into the inspected program.",
+          "spelling": "--vm-instruction-limit <value>",
+          "description": "VM executable instruction budget per invocation; 0 = unlimited (default).",
           "repeatable": false
         },
         {
-          "spelling": "--emit-typed-wir",
-          "description": "Emit analyzed Typed WIR and stop before lowering.",
+          "spelling": "--no-builtin, -B",
+          "description": "Do not merge built-in Wio modules into the inspected program.",
           "repeatable": false
         },
         {
@@ -151,8 +196,38 @@
           "repeatable": true
         },
         {
-          "spelling": "--vm-instruction-limit <value>",
-          "description": "VM executable instruction budget per invocation; 0 = unlimited (default).",
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: wir (default) or legacy compatibility.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--rebuild, --configure",
+          "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--quiet, -q",
+          "description": "Suppress Wio progress; retain diagnostics and program output.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--emit-typed-wir",
+          "description": "Emit analyzed Typed WIR and stop before lowering.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--color <value>",
+          "description": "Diagnostic color policy: auto, always, or never.",
           "repeatable": false
         },
         {
@@ -166,23 +241,8 @@
           "repeatable": false
         },
         {
-          "spelling": "--vm-runner <value>",
-          "description": "Override the VM runner used for executable packaging.",
-          "repeatable": false
-        },
-        {
-          "spelling": "--cpp-backend <value>",
-          "description": "Select C++ generation input: legacy or wir (experimental).",
-          "repeatable": false
-        },
-        {
-          "spelling": "--project <value>",
-          "description": "Project directory or makewio manifest path.",
-          "repeatable": false
-        },
-        {
-          "spelling": "--rebuild, --configure",
-          "description": "Force recompilation.",
+          "spelling": "--verbose",
+          "description": "Show Wio tool invocation details on stderr.",
           "repeatable": false
         },
         {
@@ -221,14 +281,24 @@
           "repeatable": false
         },
         {
-          "spelling": "--backend-arg <value>",
-          "description": "Append one native C++ compiler argument (repeatable).",
-          "repeatable": true
+          "spelling": "--cwd, --working-directory <value>",
+          "description": "Override the run working directory.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--no-build",
+          "description": "Run existing project outputs.",
+          "repeatable": false
         },
         {
           "spelling": "--vm-instruction-limit <value>",
           "description": "VM executable instruction budget per invocation; 0 = unlimited (default).",
           "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
         },
         {
           "spelling": "--vm-runner <value>",
@@ -242,7 +312,7 @@
         },
         {
           "spelling": "--cpp-backend <value>",
-          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "description": "Select C++ generation input: wir (default) or legacy compatibility.",
           "repeatable": false
         },
         {
@@ -253,6 +323,21 @@
         {
           "spelling": "--rebuild, --configure",
           "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--quiet, -q",
+          "description": "Suppress Wio progress; retain diagnostics and program output.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--color <value>",
+          "description": "Diagnostic color policy: auto, always, or never.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--verbose",
+          "description": "Show Wio tool invocation details on stderr.",
           "repeatable": false
         },
         {
@@ -273,16 +358,6 @@
         {
           "spelling": "--backend <value>",
           "description": "Select project execution backend: native or vm.",
-          "repeatable": false
-        },
-        {
-          "spelling": "--cwd, --working-directory <value>",
-          "description": "Override the run working directory.",
-          "repeatable": false
-        },
-        {
-          "spelling": "--no-build",
-          "description": "Run existing project outputs.",
           "repeatable": false
         }
       ]
@@ -296,23 +371,13 @@
           "repeatable": false
         },
         {
-          "spelling": "--filter <value>",
-          "description": "Regex matched against project-relative test paths.",
+          "spelling": "--vm-runner <value>",
+          "description": "Override the VM runner used for executable packaging.",
           "repeatable": false
         },
         {
-          "spelling": "--rebuild, --configure",
-          "description": "Force recompilation.",
-          "repeatable": false
-        },
-        {
-          "spelling": "--cpp-backend <value>",
-          "description": "Select C++ generation input: legacy or wir (experimental).",
-          "repeatable": false
-        },
-        {
-          "spelling": "--build-dir <value>",
-          "description": "Optional project build directory override.",
+          "spelling": "--config <value>",
+          "description": "Optional project build configuration override.",
           "repeatable": false
         },
         {
@@ -321,18 +386,33 @@
           "repeatable": false
         },
         {
-          "spelling": "--vm-runner <value>",
-          "description": "Override the VM runner used for executable packaging.",
+          "spelling": "--build-dir <value>",
+          "description": "Optional project build directory override.",
           "repeatable": false
         },
         {
-          "spelling": "--backend-arg <value>",
-          "description": "Append one native C++ compiler argument (repeatable).",
-          "repeatable": true
+          "spelling": "--cpp-backend <value>",
+          "description": "Select C++ generation input: wir (default) or legacy compatibility.",
+          "repeatable": false
         },
         {
-          "spelling": "--config <value>",
-          "description": "Optional project build configuration override.",
+          "spelling": "--project <value>",
+          "description": "Project directory or makewio manifest path.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--rebuild, --configure",
+          "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--quiet, -q",
+          "description": "Suppress Wio progress; retain diagnostics and program output.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--color <value>",
+          "description": "Diagnostic color policy: auto, always, or never.",
           "repeatable": false
         },
         {
@@ -341,8 +421,18 @@
           "repeatable": false
         },
         {
-          "spelling": "--project <value>",
-          "description": "Project directory or makewio manifest path.",
+          "spelling": "--verbose",
+          "description": "Show Wio tool invocation details on stderr.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
+        },
+        {
+          "spelling": "--filter <value>",
+          "description": "Regex matched against project-relative test paths.",
           "repeatable": false
         }
       ]
@@ -356,14 +446,19 @@
           "repeatable": false
         },
         {
-          "spelling": "--backend-arg <value>",
-          "description": "Append one native C++ compiler argument (repeatable).",
-          "repeatable": true
+          "spelling": "--clean",
+          "description": "Replace an existing package directory.",
+          "repeatable": false
         },
         {
           "spelling": "--vm-instruction-limit <value>",
           "description": "VM executable instruction budget per invocation; 0 = unlimited (default).",
           "repeatable": false
+        },
+        {
+          "spelling": "--backend-arg <value>",
+          "description": "Append one native C++ compiler argument (repeatable).",
+          "repeatable": true
         },
         {
           "spelling": "--vm-runner <value>",
@@ -372,7 +467,7 @@
         },
         {
           "spelling": "--cpp-backend <value>",
-          "description": "Select C++ generation input: legacy or wir (experimental).",
+          "description": "Select C++ generation input: wir (default) or legacy compatibility.",
           "repeatable": false
         },
         {
@@ -383,6 +478,26 @@
         {
           "spelling": "--rebuild, --configure",
           "description": "Force recompilation.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--quiet, -q",
+          "description": "Suppress Wio progress; retain diagnostics and program output.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--color <value>",
+          "description": "Diagnostic color policy: auto, always, or never.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--verbose",
+          "description": "Show Wio tool invocation details on stderr.",
+          "repeatable": false
+        },
+        {
+          "spelling": "--output-dir <value>",
+          "description": "Package parent directory.",
           "repeatable": false
         },
         {
@@ -401,18 +516,8 @@
           "repeatable": false
         },
         {
-          "spelling": "--output-dir <value>",
-          "description": "Package parent directory.",
-          "repeatable": false
-        },
-        {
           "spelling": "--backend <value>",
           "description": "Select project execution backend: native or vm.",
-          "repeatable": false
-        },
-        {
-          "spelling": "--clean",
-          "description": "Replace an existing package directory.",
           "repeatable": false
         }
       ]
