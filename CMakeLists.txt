@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(wio_lang
-    VERSION 0.20.30
+    VERSION 0.20.31
     LANGUAGES C CXX
 )
 
@@ -120,6 +120,11 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/std/"
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/docs/"
     DESTINATION docs
     FILES_MATCHING PATTERN "*.md" PATTERN "*.json"
+)
+install(DIRECTORY "${CMAKE_SOURCE_DIR}/docs/reference/projects/source-packages/"
+    DESTINATION docs/reference/projects/source-packages
+    COMPONENT WioPackageExamples
+    FILES_MATCHING PATTERN "*.wio" PATTERN "wio.makewio"
 )
 
 if (WIO_BUILD_APP)

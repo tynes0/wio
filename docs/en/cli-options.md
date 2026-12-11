@@ -353,6 +353,9 @@ Uses the [file-command syntax](cli.md) and supported compiler arguments below.
 | `--native-requirements-output <value>` | Writes a native bridge requirements identity report; this does not enable cache reuse. | — |
 | `-B, --no-builtin` | Wio built-in library imports are ignored. | — |
 | `-o <value>, --output <value>` | Overrides the backend output path. | — |
+| `--package-facade <value>` | Binds NAME=FACADE_FILE for a source package; normally supplied by the project CLI. | Yes |
+| `--package-project <value>` | Identifies the registered source package owning the current project. | — |
+| `--package-source <value>` | Binds NAME=SOURCE_ROOT in an explicit source-package import context. | Yes |
 | `--profile-compiler <value>` | Writes a Chrome/Perfetto compiler phase trace to the selected JSON file. | — |
 | `-r, --run` | Compiles and then runs the output executable. | — |
 | `--run-arg <value>` | Adds a runtime argument when --run launches the output executable. | Yes |

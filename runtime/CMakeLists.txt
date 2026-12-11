@@ -447,6 +447,8 @@ add_custom_target(wio_runtime_backend ALL
 
 set(WIO_BACKEND_RUNTIME_LIBRARY "${WIO_BACKEND_RUNTIME_LIB}" CACHE INTERNAL "Backend-compatible Wio runtime library")
 
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../libs/wio-paths/include/wio/physical_path.h"
+    DESTINATION runtime/include/wio)
 install(DIRECTORY "${WIO_RUNTIME_INCLUDE_DIR}/"
     DESTINATION runtime/include
 )

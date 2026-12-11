@@ -78,7 +78,7 @@ clean rebuild and web crawlability** patch precedes **0.20.29 CLI contracts** an
 **0.20.30 integrated acceptance/closure**, now scoped-qualified with KI-036
 through KI-040 fixed. See the [qualification boundaries](docs/WIO_0_20_30_RELEASE_CHECKLIST.md).
 Accepted 2026-12-11: the bounded
-source-package core moves next to **0.20.31+**, preserving that clean baseline
+source-package core moves next through **0.20.31–0.20.34**, preserving that clean baseline
 and the existing 0.21.x language/std plan. Full distribution/binary module and
 SDK qualification stays in 0.23.x. The detailed stable KI/20X mapping
 is in [the consolidated delivery table](docs/WIO_V1_RELEASE_PLAN.md#consolidated-remaining-020x-deliveries-accepted-2026-12-04).

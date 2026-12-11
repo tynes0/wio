@@ -1,0 +1,11 @@
+name = "LocalPackagesApp"
+
+[wio]
+entry = "wio/main.wio"
+target = "exe"
+
+[build]
+config = "Release"
+
+[dependencies.Geometry]
+path = "../geometry"

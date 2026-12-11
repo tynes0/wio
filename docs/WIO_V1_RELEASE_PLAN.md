@@ -524,7 +524,10 @@ packaging almost identical revisions.
 | **0.20.28** | Correctness insertion: separate declaration/name collection from callable and field signatures; resolve application system ownership after the import closure, with native/VM lifecycle parity. Audit and safely clean reproducible build outputs, rebuild from clean outputs, and repair crawlable web documentation/AI-reader entry points. External module implementation remains deferred. |
 | **0.20.29** | Daily CLI contract: 20X-05 discovery/manifest/config/file-library/path/argv behavior and 20X-06 exit/stdout/stderr/quiet/verbose/color/machine output. Full diagnostic redesign stays in 0.22.x. |
 | **0.20.30** | Completed scoped acceptance/closure: KI-005 docs/register consistency; installed Windows check/build/run/test/package, console, native interop, VM/native OpenGL and static libraries; KI-036 nullable opaque ABI identity, KI-037 exact console bytes, KI-038 prefix Result calls, KI-039 temporary Result cleanup and KI-040 Windows argv quoting. Three-platform closure gates pass at 52445f13. Installer extraction uses owned staging. See the closure checklist for receipts and unsupported platform/hardware boundaries. |
-| **0.20.31+** | Accepted 2026-12-11: bounded early source-package core after the 0.20.30 baseline: package-owned imports/public boundaries, local/transitive dependencies and native build inputs. Preserve the closed baseline and existing 0.21.x language/std scope; full distribution/binary SDK acceptance remains 0.23.x. |
+| **0.20.31** | Direct local source packages: manifest identity/version/source root/facade, path dependencies and owning-package import resolution. |
+| **0.20.32** | Public/internal module and symbol boundaries; canonical module identity and frontend/IR ownership metadata. |
+| **0.20.33** | Transitive dependency graph, diamond deduplication, cycles/conflicts, single-version and graph relocation/CWD behavior. |
+| **0.20.34** | Native build input/configuration/cache composition, real Window/Graphics consumers and installed native/VM acceptance. Early source-package core closes here, not in an additional evidence-only release. |
 
 20X-08 impact-based test selection was delivered in 0.20.11 and applies to every
 slice, not another future release. Keep the accepted macOS safe cache bypass;

@@ -1,0 +1,8 @@
+use Geometry;
+use std::console as console;
+
+fn Entry() -> i32
+{
+    console::PrintLine!($"package-reference:${Geometry::Answer()}");
+    return 0;
+}

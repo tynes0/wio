@@ -55,6 +55,7 @@
 #include "wio/parser/parser.h"
 #include "wio/sema/analyzer.h"
 #include "wio/frontend/session.h"
+#include "wio/frontend/source_packages.h"
 #include "wio/pipeline/compiler_pipeline.h"
 #include "wio/wir/lowered_ir_printer.h"
 #include "wio/wir/lowering_pipeline.h"
@@ -82,6 +83,7 @@ namespace wio
         std::unordered_map<std::string, std::optional<std::filesystem::path>> resolvedModulePaths;
         std::unordered_map<std::string, std::vector<std::string>> moduleExportedSymbols;
         std::unordered_map<std::string, bool> moduleDeclaresTopLevelRealms;
+        frontend::SourcePackages sourcePackages;
         std::vector<RequiredCppHeader> requiredCppHeaders;
         BuildTarget buildTarget = BuildTarget::Executable;
         std::string cppBackend = "wir";
@@ -1539,6 +1541,59 @@ namespace wio
             return roots;
         }
 
+        void configureSourcePackages()
+        {
+            const auto roots = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-SOURCE");
+            const auto facades = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-FACADE");
+            const auto projects = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-PROJECT");
+            if (projects.size() > 1)
+            {
+                throw frontend::SourcePackageError("--package-project may only be specified once.");
+            }
+
+            const auto binding = [](const std::string& value)
+            {
+                const auto equals = value.find('=');
+                if (equals == std::string::npos || equals == 0 || equals + 1 == value.size())
+                {
+                    throw frontend::SourcePackageError("Source package bindings require NAME=PATH.");
+                }
+
+                return std::pair{value.substr(0, equals), filesystem::fromUtf8(value.substr(equals + 1))};
+            };
+            std::unordered_map<std::string, std::filesystem::path> entries;
+            for (const auto& value : facades)
+            {
+                const auto [name, path] = binding(value);
+                if (!entries.emplace(name, path).second)
+                {
+                    throw frontend::SourcePackageError("Duplicate facade binding: " + name);
+                }
+            }
+
+            gAppData.sourcePackages = {};
+            bool foundProject = projects.empty();
+            for (const auto& value : roots)
+            {
+                const auto [name, path] = binding(value);
+                const auto entry = entries.find(name);
+                if (entry == entries.end())
+                {
+                    throw frontend::SourcePackageError("Missing facade binding: " + name);
+                }
+
+                const bool project = !projects.empty() && projects.front() == name;
+                foundProject = foundProject || project;
+                gAppData.sourcePackages.add({name, path, entry->second, project});
+                entries.erase(entry);
+            }
+
+            if (!entries.empty() || !foundProject)
+            {
+                throw frontend::SourcePackageError("Facade/project binding has no matching source package root.");
+            }
+        }
+
         std::optional<std::filesystem::path> resolveModuleSourcePath(const std::string& modulePath, bool isStdLib,
                                                                      const std::filesystem::path& currentDir)
         {
@@ -1556,6 +1611,15 @@ namespace wio
             if (const auto cached = gAppData.resolvedModulePaths.find(cacheKey);
                 cached != gAppData.resolvedModulePaths.end())
                 return cached->second;
+
+            if (!isStdLib)
+            {
+                if (auto packagePath = gAppData.sourcePackages.resolve(modulePath, currentDir))
+                {
+                    gAppData.resolvedModulePaths.emplace(std::move(cacheKey), *packagePath);
+                    return packagePath;
+                }
+            }
 
             const std::filesystem::path relativeModulePath = filesystem::fromUtf8(modulePath + ".wio").make_preferred();
 
@@ -1719,6 +1783,17 @@ namespace wio
                      .AddAlias("--module-dir")
                      .MultiValue()
                      .SetDescription("Adds an extra Wio module search directory for user imports."))
+            .Add(Argonaut::Argument("PACKAGE-SOURCE")
+                     .AddAlias("--package-source")
+                     .MultiValue()
+                     .SetDescription("Binds NAME=SOURCE_ROOT in an explicit source-package import context."))
+            .Add(Argonaut::Argument("PACKAGE-FACADE")
+                     .AddAlias("--package-facade")
+                     .MultiValue()
+                     .SetDescription("Binds NAME=FACADE_FILE for a source package; normally supplied by the project CLI."))
+            .Add(Argonaut::Argument("PACKAGE-PROJECT")
+                     .AddAlias("--package-project")
+                     .SetDescription("Identifies the registered source package owning the current project."))
             .Add(Argonaut::Argument("LINK-DIR")
                      .AddAlias("--link-dir")
                      .MultiValue()
@@ -1841,6 +1916,7 @@ namespace wio
             std::filesystem::path sourcePath =
                 std::filesystem::absolute(filesystem::fromUtf8(filePathStr)).make_preferred();
             gAppData.basePath = sourcePath.parent_path();
+            configureSourcePackages();
 
             const std::vector<std::string> profilePaths =
                 gAppData.argParser.GetValuesOf<std::string>("PROFILE-COMPILER");
@@ -2368,6 +2444,11 @@ namespace wio
         catch (const common::Exception& e)
         {
             logCompilerExceptionDiagnostic(e);
+            return EXIT_FAILURE;
+        }
+        catch (const frontend::SourcePackageError& e)
+        {
+            logPlainDiagnosticError("package", e.what());
             return EXIT_FAILURE;
         }
         catch (const std::exception& e)

@@ -22,6 +22,10 @@ fn Entry() -> i32 {
 
 ## Project resolution
 
+Direct editable [source packages](source-packages.md) have manifest-owned
+facades and import roots in 0.20.31. This is separate from realm qualification
+and from later binary/SDK distribution. The package guide lists current limits.
+
 Project imports use manifest/module-root settings. A standalone file check may
 need explicit import/include roots; an imported library source is not necessarily
 an executable entry. Use the manifest-aware project check for a project, rather

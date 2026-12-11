@@ -20,6 +20,11 @@
     "tests/cmake/WorkspaceCleanupTests.cmake": ["scope:tooling"]
   },
   "areas": {
+    "source-packages": {
+      "paths": ["compiler/include/wio/frontend/source_packages.h", "compiler/src/wio_compiler/frontend/source_packages.cpp", "libs/wio-paths/**", "runtime/include/wio_source_package_paths.h", "tests/cli/source_packages.py", "tests/source_packages_api_test.cpp", "docs/WIO_SOURCE_PACKAGES.md"],
+      "selectors": [{"any": ["packages"]}],
+      "consumers": ["frontend", "cli"]
+    },
     "pipeline": {
       "paths": ["compiler/Pipeline.cmake", "compiler/Driver.cmake", "compiler/include/wio/pipeline/**", "compiler/src/wio_compiler/pipeline/**", "compiler/include/wio/driver/**", "compiler/src/wio_compiler/driver/**", "tests/pipeline_api_test.cpp", "tests/pipeline_ir_consumer_test.cpp", "tests/projects/pipeline_consumer/**", "tests/cli/pipeline_boundaries.py"],
       "selectors": [{"any": ["pipeline", "stage-boundary", "scope:compiler"]}],

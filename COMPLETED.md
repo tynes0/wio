@@ -10,6 +10,29 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Direct local source-package core — 0.20.31, 2026-12-11
+
+- [x] Add opt-in manifest identity/version/sourceRoot/facade and direct editable
+  path dependencies. Keep package loading separate from realms and binary SDK
+  modules; do not implicitly initialize platform runtimes or fetch dependencies.
+- [x] Resolve short imports inside their owning package, with no global-root
+  fallthrough. Share one physical-path implementation between the standalone
+  frontend resolver and private Wio CLI adapter, including Windows file symlinks.
+- [x] Preserve old package.assets/files deployment settings and empty legacy
+  packaging sections; allow identity and deployment settings together.
+- [x] Propagate context through project/file analysis/emit/build/run/test and
+  report it in describe. Track package content even when mtimes are preserved;
+  reject source-overlapping package destinations and unsupported future inputs.
+- [x] Qualify source 2aec5145 with 12 affected CTests and two backend-free
+  consumers on each Windows/Ubuntu/Intel macOS platform. Local 12/12 in 87.43s,
+  26 VM-first scenarios and native final differential. No full-suite claim.
+- [x] Provide EN/TR guides and a runnable Geometry/consumer project; add a
+  data-only install component/test for its five exact source/manifest files.
+
+See `docs/WIO_0_20_31_RELEASE_CHECKLIST.md` for publication/installed receipts.
+Public/internal symbol isolation, transitive graphs and native composition
+remain 0.20.32/33/34 respectively. The 0.21.x plan is unchanged.
+
 ## Existing 0.20.x scope closure — 0.20.30, 2026-12-11
 
 - [x] Close KI-036 borrowed nullable opaque ABI identity without weakening
