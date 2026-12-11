@@ -22,6 +22,10 @@ fn Entry() -> i32 {
 
 ## Projede çözümleme
 
+Doğrudan düzenlenebilir [kaynak paketleri](source-packages.md), 0.20.31 ile
+manifestin belirlediği facade ve import köklerini kullanır. Realm adlandırması
+ve sonraki binary/SDK dağıtımı ayrı konulardır; mevcut sınırlar paket rehberindedir.
+
 Proje import'ları manifest ve modül kökü ayarlarını kullanır. Tek dosya kontrolü
 açık import/include kökleri isteyebilir; içe aktarılan kütüphane kaynağı
 yürütülebilir entry olmak zorunda değildir. Her kütüphane dosyasına geçici Entry

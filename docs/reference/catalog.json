@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "target": "1.0",
-  "implementationBaseline": "0.20.30",
+  "implementationBaseline": "0.20.31",
   "locales": ["en", "tr"],
   "documents": [
     ["documentation-map", "overview", "Start", "Wio documentation", "Wio dokümantasyonu"],
@@ -29,6 +29,7 @@
     ["text", "text", "Language", "Strings and Unicode text", "String ve Unicode text"],
     ["containers", "containers", "Language", "Arrays and containers", "Diziler ve koleksiyonlar"],
     ["modules", "modules", "Language", "Imports and realms", "Import ve realm yapıları"],
+    ["source-packages", "source-packages", "Integration", "Local source packages", "Yerel kaynak paketleri"],
     ["attributes", "attributes", "Language", "Attributes and processors", "Attribute ve işlemciler"],
     ["attribute-recipes", "attribute-recipes", "Language", "Write attribute processors and compositions", "Attribute işlemcisi ve birleşimi yazmak"],
     ["reflection", "reflection", "Language", "Reflection and type traits", "Reflection ve tür özellikleri"],

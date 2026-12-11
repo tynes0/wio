@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.20.30",
+  "baseline": "0.20.31",
   "commands": [
     {
       "name": "project new",
@@ -1200,6 +1200,21 @@
       "spelling": "-o <value>, --output <value>",
       "description": "Overrides the backend output path.",
       "repeatable": false
+    },
+    {
+      "spelling": "--package-facade <value>",
+      "description": "Binds NAME=FACADE_FILE for a source package; normally supplied by the project CLI.",
+      "repeatable": true
+    },
+    {
+      "spelling": "--package-project <value>",
+      "description": "Identifies the registered source package owning the current project.",
+      "repeatable": false
+    },
+    {
+      "spelling": "--package-source <value>",
+      "description": "Binds NAME=SOURCE_ROOT in an explicit source-package import context.",
+      "repeatable": true
     },
     {
       "spelling": "--profile-compiler <value>",

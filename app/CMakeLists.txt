@@ -128,6 +128,8 @@ if(EXISTS "${WIO_SELFHOST_CLI_SOURCE}" AND EXISTS "${WIO_SELFHOST_ARGONAUT_SOURC
         "${WIO_SELFHOST_ARGONAUT_SOURCE}"
         "${CMAKE_SOURCE_DIR}/runtime/include/wio_build_paths.h"
         "${CMAKE_SOURCE_DIR}/runtime/include/wio_package_transaction.h"
+        "${CMAKE_SOURCE_DIR}/runtime/include/wio_source_package_paths.h"
+        "${CMAKE_SOURCE_DIR}/libs/wio-paths/include/wio/physical_path.h"
         "${CMAKE_SOURCE_DIR}/runtime/include/detail/owned_process.h"
     )
     if(CMAKE_CONFIGURATION_TYPES)
@@ -151,6 +153,7 @@ if(EXISTS "${WIO_SELFHOST_CLI_SOURCE}" AND EXISTS "${WIO_SELFHOST_ARGONAUT_SOURC
             --output "${WIO_SELFHOST_CLI_OUTPUT}"
             --module-dir "${CMAKE_SOURCE_DIR}/cli"
             --module-dir "${CMAKE_SOURCE_DIR}/cli/vendor"
+            --include-dir "${CMAKE_SOURCE_DIR}/libs/wio-paths/include"
         DEPENDS
             wio_app
             "${WIO_BACKEND_RUNTIME_LIBRARY}"

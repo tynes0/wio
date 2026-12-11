@@ -137,6 +137,23 @@ Myro fixes are a separate workstream; do not make Audio an IDE prerequisite.
 
 ## Delivery order and acceptance
 
+### Accepted source-package patch train (2026-12-11)
+
+The owner approved four implementation releases after the 0.20.30 baseline.
+This numbering replaces the previously unallocated `0.20.31+` range, without
+changing 0.21.x language/std scope. Do not add an evidence-only closure release.
+
+| Release | Implementation boundary |
+| --- | --- |
+| **0.20.31** | Manifest identity/version/source root/facade, direct editable local path dependencies and package-owned import resolution. External consumers import the facade by dependency name; package authors keep short local imports. No cross-package global search-root fallthrough. |
+| **0.20.32** | Explicit exported submodules and public/internal symbol boundaries, including already-loaded symbol leakage; canonical short/qualified/alias identity and frontend/IR ownership metadata. |
+| **0.20.33** | Transitive dependency graph, diamond deduplication, cycles/missing dependencies/version conflicts, one version per package and manifest-relative relocation/CWD behavior across the graph. |
+| **0.20.34** | Package-owned native source/header/library/configuration inputs, target constraints and safe cache composition; native/VM Window/Graphics consumers, installed acceptance and documentation close the early core in this same implementation release. |
+
+Registry/Git restore and broader binary distribution/SDK contracts remain in
+0.23.x. Optional libraries keep independent versions; these four compiler
+patches do not claim complete Graphics/GUI/Audio implementations.
+
 1. Complete the existing **0.20.29 CLI** and **0.20.30 integrated baseline**
    scope, including open correctness/qualification requirements. A version
    number or workaround does not close a known defect.

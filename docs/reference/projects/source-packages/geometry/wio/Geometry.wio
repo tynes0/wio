@@ -1,0 +1,9 @@
+use Core;
+
+realm Geometry
+{
+    fn Answer() -> i32
+    {
+        return Geometry::CoreAnswer();
+    }
+}

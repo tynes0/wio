@@ -34,6 +34,19 @@ realm SelfHostedProject {
     }
 
     fn AppendFrontendArguments(command: ref string[], info: ProjectInfo, extraModuleDirectory: string) {
+        for package in info.sourcePackages
+        {
+            command.Push("--package-source");
+            command.Push(package.name + "=" + package.sourceRoot);
+            command.Push("--package-facade");
+            command.Push(package.name + "=" + package.facade);
+            if (package.project)
+            {
+                command.Push("--package-project");
+                command.Push(package.name);
+            }
+        }
+
         if (extraModuleDirectory != "") {
             command.Push("--module-dir");
             command.Push(extraModuleDirectory);
@@ -93,6 +106,11 @@ realm SelfHostedProject {
             info.sdkIncludeDirectory
         ];
         for value in info.wioSourceRoots { inputs.Push(value); }
+        for package in info.sourcePackages
+        {
+            inputs.Push(package.manifestFile);
+            inputs.Push(package.sourceRoot);
+        }
         for value in info.wioIncludeDirs { inputs.Push(value); }
         for value in info.wioNativeSources { inputs.Push(value); }
         // LastWriteTimeRaw already scans directory contents recursively.
@@ -102,6 +120,25 @@ realm SelfHostedProject {
         }
         if (info.runtimeStaticLibrary != "") { inputs.Push(info.runtimeStaticLibrary); }
         return inputs;
+    }
+
+    fn SourcePackageContentSignature(info: ProjectInfo) -> string
+    {
+        mut signature = "";
+        for package in info.sourcePackages
+        {
+            signature += serialization::QuoteJson(package.manifestFile) + "\n";
+            signature += hash::Sha256(fs::ReadTextRaw(package.manifestFile)) + "\n";
+            mut sources = FilesWithExtensions([package.sourceRoot], [".wio"]);
+            sources.Sort();
+            for source in sources
+            {
+                signature += serialization::QuoteJson(source) + "\n";
+                signature += hash::Sha256(fs::ReadTextRaw(source)) + "\n";
+            }
+        }
+
+        return signature;
     }
 
     fn SameOutputPath(left: string, right: string) -> bool
@@ -184,6 +221,15 @@ realm SelfHostedProject {
         for source in FilesWithExtensions([path::ParentPath(info.wioEntry)], [".wio"])
         {
             if (not inputs.Contains(source)) inputs.Push(source);
+        }
+
+        for package in info.sourcePackages
+        {
+            inputs.Push(package.manifestFile);
+            for source in FilesWithExtensions([package.sourceRoot], [".wio"])
+            {
+                if (not inputs.Contains(source)) inputs.Push(source);
+            }
         }
 
         return inputs;
@@ -509,6 +555,7 @@ realm SelfHostedProject {
             signature += serialization::QuoteJson(argument) + "\n";
         }
 
+        signature += SourcePackageContentSignature(info);
         let signatureFile = compileOutput + ".build-args";
         outputCurrent = outputCurrent and fs::IsFile(signatureFile) and fs::ReadTextRaw(signatureFile) == signature;
         if (nativeCache or emitMode != "" or cppBackend != "" or noBuiltin or forceRebuild or not outputCurrent) {
@@ -793,11 +840,16 @@ realm SelfHostedProject {
         let forceRebuild = HasFlag(args, "--rebuild") or HasFlag(args, "--configure");
         let cppBackend = OptionValue(args, "--cpp-backend", "");
         mut passed = 0usize;
+        let packageSignature = SourcePackageContentSignature(info);
         for file in selected {
             let display = ProjectRelative(info, file);
             let output = TestOutput(info, file);
+            let packageSignatureFile = output + ".packages";
+            let packageInputsCurrent = packageSignature == "" or
+                (fs::IsFile(packageSignatureFile) and fs::ReadTextRaw(packageSignatureFile) == packageSignature);
             if (not noBuild and
-                (cppBackend != "" or forceRebuild or not OutputUpToDate(output, ProjectCompilerInputs(info, file)))) {
+                (cppBackend != "" or forceRebuild or not packageInputsCurrent or
+                 not OutputUpToDate(output, ProjectCompilerInputs(info, file)))) {
                 fs::TryEnsureParentDirectory(output);
                 mut compileArgs: string[] = [file, "--target", "exe", "--output", output];
                 AppendCompilerArguments(ref compileArgs, info, path::ParentPath(file));
@@ -811,6 +863,8 @@ realm SelfHostedProject {
                     SelfHostedCli::ReportError($"[ FAIL  ] ${display} (compile)");
                     return std::Ok<i32>(compileResult);
                 }
+
+                if (packageSignature != "") fs::WriteTextEnsured?(packageSignatureFile, packageSignature);
             }
             if (not fs::IsFile(output)) {
                 return Failure<i32>($"Expected project test executable does not exist: ${output}");
@@ -865,6 +919,16 @@ realm SelfHostedProject {
         let parentValue = OptionValue(args, "--output-dir", path::Join(info.buildDirectory, "packages"));
         let packageParent = path::AbsoluteFromRaw(info.projectRoot, parentValue);
         let packageRoot = path::Join(packageParent, SafeName(info.name));
+        let packageDestination = info.sourcePackages.Empty() ? packageRoot : PackageCanonical?(packageRoot, true);
+        for package in info.sourcePackages
+        {
+            if (PackagePathInside(packageDestination, package.sourceRoot) or PackagePathInside(package.sourceRoot, packageDestination) or
+                PackagePathInside(package.manifestFile, packageDestination))
+            {
+                return Failure<i32>($"Package output overlaps source package '${package.name}': ${packageRoot}");
+            }
+        }
+
         if (path::Equivalent(packageRoot, info.projectRoot) or packageRoot == path::RootPath(packageRoot)) {
             return Failure<i32>($"Refusing to use unsafe package directory: ${packageRoot}");
         }

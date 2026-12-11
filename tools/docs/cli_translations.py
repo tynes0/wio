@@ -1,5 +1,8 @@
 """Reviewed Turkish explanations for actual current CLI option descriptions."""
 TURKISH = dict(line.split('|', 1) for line in '''
+Binds NAME=SOURCE_ROOT in an explicit source-package import context.|Açık kaynak-paket import bağlamında NAME=SOURCE_ROOT eşlemesini tanımlar.
+Binds NAME=FACADE_FILE for a source package; normally supplied by the project CLI.|Kaynak paketi için NAME=FACADE_FILE eşlemesini tanımlar; normalde proje CLI sağlar.
+Identifies the registered source package owning the current project.|Geçerli projenin sahibi olan kayıtlı kaynak paketini belirtir.
 Adds a runtime argument when --run launches the output executable.|--run çıktıyı başlatırken bir uygulama argümanı ekler.
 Adds an extra Wio module search directory for user imports.|Kullanıcı importları için Wio modül arama dizini ekler.
 Adds an extra include directory for the backend C++ compiler.|Backend C++ derleyicisine include dizini ekler.

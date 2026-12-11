@@ -8,8 +8,23 @@ use std::path as path;
 use std::process as process;
 use std::result as result;
 use std::serialization as serialization;
+use std::semver as semver;
+using cpp::header("wio_source_package_paths.h");
+
+[Native, CppName(wio::source_package_paths::Canonical)]
+fn SourcePackageCanonicalNative(value: string, allowMissing: bool, output: ref string, error: ref string) -> bool;
 
 realm SelfHostedProject {
+    component SourcePackageInfo
+    {
+        name: string;
+        version: string;
+        manifestFile: string;
+        sourceRoot: string;
+        facade: string;
+        project: bool;
+    }
+
     component ProjectInfo {
         manifestFile: string;
         projectRoot: string;
@@ -26,6 +41,7 @@ realm SelfHostedProject {
         sdkIncludeDirectory: string;
         runtimeStaticLibrary: string;
         wioSourceRoots: string[];
+        sourcePackages: SourcePackageInfo[];
         wioIncludeDirs: string[];
         wioLinkDirs: string[];
         wioNativeSources: string[];
@@ -85,6 +101,8 @@ realm SelfHostedProject {
         }
         mut values: Dict<string, string> = ({});
         mut section = "";
+        mut dependencySections: string[] = [];
+        mut declaredPackage = false;
         for rawLine in fs::ReadLinesRaw(filePath) {
             let line = rawLine.Trim();
             if (line == "" or line.StartsWith("#") or line.StartsWith("//")) {
@@ -92,6 +110,18 @@ realm SelfHostedProject {
             }
             if (line.StartsWith("[") and line.EndsWith("]")) {
                 section = line.Slice(1usize, line.Count() - 2usize).Trim();
+                if (section == "package") declaredPackage = true;
+
+                if (section.StartsWith("dependencies."))
+                {
+                    if (dependencySections.Contains(section))
+                    {
+                        return Failure<Dict<string, string> >($"Duplicate dependency section '${section}' in ${filePath}");
+                    }
+
+                    dependencySections.Push(section);
+                }
+
                 continue;
             }
             if (not line.ContainsChar('=')) {
@@ -101,8 +131,26 @@ realm SelfHostedProject {
             let key = line.Take(equals).Trim();
             let value = line.Skip(equals + 1usize).Trim();
             let fullKey = section == "" ? key : section + "." + key;
+            if (values.ContainsKey(fullKey))
+            {
+                return Failure<Dict<string, string> >($"Duplicate makewio key '${fullKey}' in ${filePath}");
+            }
+
             values.Set(fullKey, value);
         }
+        if (declaredPackage and not values.ContainsKey("package.name"))
+        {
+            return Failure<Dict<string, string> >($"[package] requires package.name in ${filePath}");
+        }
+
+        for dependency in dependencySections
+        {
+            if (not values.ContainsKey(dependency + ".path"))
+            {
+                return Failure<Dict<string, string> >($"Missing dependency path for '${dependency}' in ${filePath}");
+            }
+        }
+
         return std::Ok<Dict<string, string> >(values);
     }
 
@@ -140,6 +188,178 @@ realm SelfHostedProject {
             }
         }
         return items;
+    }
+
+    fn ValidPackageName(name: string) -> bool
+    {
+        if (name == "" or name == "std" or name == "Std" or name == "cpp" or name == "Cpp") return false;
+
+        let letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_";
+        if (not letters.ContainsChar(name[0usize])) return false;
+
+        mut index = 0usize;
+        while (index < name.Count())
+        {
+            let character = name[index];
+            if (not letters.ContainsChar(character) and (character < '0' or character > '9')) return false;
+
+            index += 1usize;
+        }
+
+        return true;
+    }
+
+    fn PackagePathInside(candidate: string, root: string) -> bool
+    {
+        let relative = path::RelativeRaw(candidate, root).Replace("\\", "/");
+        return relative != ".." and not relative.StartsWith("../") and not path::IsAbsolute(relative);
+    }
+
+    fn PackageCanonical(value: string, allowMissing: bool = false) -> std::Result<string>
+    {
+        mut output = "";
+        mut error = "";
+        if (not SourcePackageCanonicalNative(value, allowMissing, ref output, ref error))
+        {
+            return Failure<string>($"Cannot resolve package path '${value}': ${error}");
+        }
+
+        return std::Ok(output);
+    }
+
+    fn ReadSourcePackage(manifestFile: string, values: Dict<string, string>) -> std::Result<SourcePackageInfo>
+    {
+        mut package = SourcePackageInfo();
+        package.manifestFile = PackageCanonical?(manifestFile);
+        package.name = ManifestValue(values, "package.name", "");
+        package.version = ManifestValue(values, "package.version", "");
+        if (not ValidPackageName(package.name))
+        {
+            return Failure<SourcePackageInfo>($"Invalid or reserved package.name in ${manifestFile}: ${package.name}");
+        }
+
+        if (package.version == "" or semver::ParseSemantic(package.version).IsNone())
+        {
+            return Failure<SourcePackageInfo>($"package.version must be a valid SemVer in ${manifestFile}");
+        }
+
+        for key in values.Keys()
+        {
+            if (key.StartsWith("package.") and key != "package.name" and key != "package.version" and
+                key != "package.sourceRoot" and key != "package.entry")
+            {
+                return Failure<SourcePackageInfo>($"Unsupported source package field '${key}' in ${manifestFile}");
+            }
+        }
+
+        let rootValue = ManifestValue(values, "package.sourceRoot", "wio");
+        let entryValue = ManifestValue(values, "package.entry", "");
+        if (rootValue == "" or entryValue == "")
+        {
+            return Failure<SourcePackageInfo>($"package.sourceRoot and package.entry must not be empty in ${manifestFile}");
+        }
+
+        let sourceRoot = path::AbsoluteFromRaw(path::ParentPath(package.manifestFile), rootValue);
+        if (not fs::IsDirectory(sourceRoot))
+        {
+            return Failure<SourcePackageInfo>($"Package source root was not found: ${sourceRoot}");
+        }
+
+        package.sourceRoot = PackageCanonical?(sourceRoot);
+        let facade = path::AbsoluteFromRaw(package.sourceRoot, entryValue);
+        if (not fs::IsFile(facade) or path::Extension(facade) != ".wio")
+        {
+            return Failure<SourcePackageInfo>($"Package facade must be an existing .wio file: ${facade}");
+        }
+
+        package.facade = PackageCanonical?(facade);
+        if (not PackagePathInside(package.facade, package.sourceRoot))
+        {
+            return Failure<SourcePackageInfo>($"Package facade escapes its source root: ${facade}");
+        }
+
+        return std::Ok(package);
+    }
+
+    fn ReadSourcePackages(manifestFile: string, values: Dict<string, string>) -> std::Result<SourcePackageInfo[]>
+    {
+        mut packages: SourcePackageInfo[] = [];
+        if (values.ContainsKey("package") or values.ContainsKey("dependencies"))
+        {
+            return Failure<SourcePackageInfo[]>("Use [package] and [dependencies.NAME] sections, not inline package/dependency tables.");
+        }
+
+        mut keys = values.Keys();
+        keys.Sort();
+        mut hasPackage = false;
+        mut hasDependencies = false;
+        for key in keys
+        {
+            if (key.StartsWith("package.")) hasPackage = true;
+            if (key.StartsWith("dependencies.")) hasDependencies = true;
+        }
+
+        if (not hasPackage and not hasDependencies) return std::Ok(packages);
+
+        let canonicalManifest = PackageCanonical?(manifestFile);
+        if (hasPackage)
+        {
+            mut own = ReadSourcePackage?(manifestFile, values);
+            own.project = true;
+            packages.Push(own);
+        }
+
+        for key in keys
+        {
+            if (not key.StartsWith("dependencies.")) continue;
+
+            let parts = key.Split(".");
+            if (parts.Count() != 3usize or parts[2usize] != "path" or not ValidPackageName(parts[1usize]))
+            {
+                return Failure<SourcePackageInfo[]>("Only [dependencies.NAME] path entries are supported in 0.20.31.");
+            }
+
+            let dependencyPath = ManifestValue(values, key, "");
+            if (dependencyPath == "") return Failure<SourcePackageInfo[]>("A dependency path must not be empty.");
+
+            let selected = path::AbsoluteFromRaw(path::ParentPath(canonicalManifest), dependencyPath);
+            let dependencyManifest = ResolveManifest?(selected);
+            let dependencyValues = ParseManifest?(dependencyManifest);
+            let package = ReadSourcePackage?(dependencyManifest, dependencyValues);
+            if (package.name != parts[1usize])
+            {
+                return Failure<SourcePackageInfo[]>($"Dependency '${parts[1usize]}' does not match package.name '${package.name}'. Dependency aliases are not supported in this patch.");
+            }
+
+            for dependencyKey in dependencyValues.Keys()
+            {
+                if (dependencyKey.StartsWith("dependencies."))
+                {
+                    return Failure<SourcePackageInfo[]>($"Package '${package.name}' declares transitive dependencies; graph resolution is scheduled for 0.20.33.");
+                }
+            }
+
+            for nativeKey in ["wio.includeDirs", "wio.linkDirs", "wio.nativeSources", "wio.linkLibraries", "wio.backendArgs",
+                "vm.nativeLibraries", "vm.runtimeLibraries"]
+            {
+                if (ManifestArray(dependencyValues, nativeKey).Count() != 0usize)
+                {
+                    return Failure<SourcePackageInfo[]>($"Package '${package.name}' declares native build inputs; package-owned native composition is scheduled for 0.20.34.");
+                }
+            }
+
+            for existing in packages
+            {
+                if (existing.name == package.name or path::Equivalent(existing.sourceRoot, package.sourceRoot))
+                {
+                    return Failure<SourcePackageInfo[]>($"Duplicate package identity or source root: ${package.name}");
+                }
+            }
+
+            packages.Push(package);
+        }
+
+        return std::Ok(packages);
     }
 
     fn ResolvePaths(root: string, values: string[]) -> string[] {
@@ -388,7 +608,8 @@ realm SelfHostedProject {
         info.manifestFile = ResolveManifest?(ProjectValue?(args));
         info.projectRoot = path::ParentPath(info.manifestFile);
         let manifest = ParseManifest?(info.manifestFile);
-        info.name = ManifestValue(manifest, "name", "");
+        info.sourcePackages = ReadSourcePackages?(info.manifestFile, manifest);
+        info.name = ManifestValue(manifest, "name", ManifestValue(manifest, "package.name", ""));
         if (info.name == "") {
             return Failure<ProjectInfo>("Project manifest is missing a non-empty 'name'.");
         }
@@ -409,6 +630,18 @@ realm SelfHostedProject {
             info.projectRoot,
             ManifestValue(manifest, "wio.entry", "wio/module.wio")
         );
+        for package in info.sourcePackages
+        {
+            if (package.project)
+            {
+                if (not manifest.ContainsKey("wio.entry")) info.wioEntry = package.facade;
+
+                if (not fs::IsFile(info.wioEntry) or not PackagePathInside(PackageCanonical?(info.wioEntry), package.sourceRoot))
+                {
+                    return Failure<ProjectInfo>("wio.entry must belong to the project's package.sourceRoot.");
+                }
+            }
+        }
         info.wioTarget = ManifestValue(manifest, "wio.target", "shared");
         let budgetOverrides = OptionValues(args, "--vm-instruction-limit");
         if (budgetOverrides.Count() > 1usize) return Failure<ProjectInfo>("--vm-instruction-limit may only be specified once.");
@@ -469,6 +702,14 @@ realm SelfHostedProject {
         else {
             info.wioSourceRoots = ExistingPaths(info.projectRoot, ["wio", "src"]);
             info.wioSourceRoots.Push(path::ParentPath(info.wioEntry));
+        }
+
+        for package in info.sourcePackages
+        {
+            if (package.project and not info.wioSourceRoots.Contains(package.sourceRoot))
+            {
+                info.wioSourceRoots.Push(package.sourceRoot);
+            }
         }
 
         if (manifest.ContainsKey("wio.includeDirs")) {
@@ -618,6 +859,22 @@ realm SelfHostedProject {
         description += "  \"manifest\": " + serialization::QuoteJson(info.manifestFile) + ",\n";
         description += "  \"projectRoot\": " + serialization::QuoteJson(info.projectRoot) + ",\n";
         description += "  \"name\": " + serialization::QuoteJson(info.name) + ",\n";
+        description += "  \"sourcePackages\": [";
+        mut firstPackage = true;
+        for package in info.sourcePackages
+        {
+            if (not firstPackage) description += ", ";
+
+            firstPackage = false;
+            description += "{\"name\":" + serialization::QuoteJson(package.name);
+            description += ",\"version\":" + serialization::QuoteJson(package.version);
+            description += ",\"manifest\":" + serialization::QuoteJson(package.manifestFile);
+            description += ",\"sourceRoot\":" + serialization::QuoteJson(package.sourceRoot);
+            description += ",\"facade\":" + serialization::QuoteJson(package.facade);
+            description += ",\"project\":" + (package.project ? "true" : "false") + "}";
+        }
+
+        description += "],\n";
         description += "  \"template\": " + serialization::QuoteJson(info.templateName) + ",\n";
         description += "  \"config\": " + serialization::QuoteJson(info.config) + ",\n";
         description += "  \"buildDirectory\": " + serialization::QuoteJson(info.buildDirectory) + ",\n";

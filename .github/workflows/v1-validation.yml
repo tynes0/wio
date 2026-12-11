@@ -3,6 +3,10 @@ name: release validation
 on:
   workflow_dispatch:
     inputs:
+      source_packages_only:
+        description: "Scoped local source-package imports, manifest and adjacent CLI/frontend contracts"
+        type: boolean
+        default: false
       closure_only:
         description: "Scoped 0.20.30 correctness and closure validation; not the full suite"
         type: boolean
@@ -224,8 +228,12 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.closure_only }}
     uses: ./.github/workflows/closure-validation.yml
 
+  source-packages-follow-up:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.source_packages_only }}
+    uses: ./.github/workflows/source-packages.yml
+
   validate:
-    if: ${{ !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
+    if: ${{ !inputs.source_packages_only && !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
     strategy:
       fail-fast: false
       matrix:
@@ -301,7 +309,7 @@ jobs:
           -R "^(wio_vm_(artifact_codec|artifact_generation|artifact_cohort|executable_cohort|executable_artifact|project_artifact|sdk_module_adapter|sdk_module_artifacts|sdk_session_lifecycle|sdk_session_artifacts|task_source_shutdown|task_source_import|sdk_async_artifacts|sdk_task_inputs_artifacts|module_native_paths|sdk_native_dependencies|native_bundle_policy|sdk_native_install|project_library_cli|project_record_policy)|wio_process_utf8_project)$"
 
   sanitizers:
-    if: ${{ !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
+    if: ${{ !inputs.source_packages_only && !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
     runs-on: ubuntu-latest
 
     steps:

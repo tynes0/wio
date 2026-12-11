@@ -1,0 +1,7 @@
+name = "Geometry"
+
+[package]
+name = "Geometry"
+version = "0.1.0"
+sourceRoot = "wio"
+entry = "Geometry.wio"

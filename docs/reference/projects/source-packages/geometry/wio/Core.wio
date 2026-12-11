@@ -1,0 +1,7 @@
+realm Geometry
+{
+    fn CoreAnswer() -> i32
+    {
+        return 42;
+    }
+}

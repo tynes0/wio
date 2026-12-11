@@ -5,6 +5,30 @@ include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_source_package_cli
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_packages.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/source-package-cli")
+    wio_test_labels(wio_source_package_cli cli frontend packages imports vm cache)
+    set_tests_properties(wio_source_package_cli PROPERTIES TIMEOUT 300)
+    add_test(NAME wio_source_package_native_final
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_packages.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/source-package-native" --backend native
+            SourcePackages.test_project_run_and_warm_edit)
+    wio_test_labels(wio_source_package_native_final cli frontend packages imports native parity cache)
+    set_tests_properties(wio_source_package_native_final PROPERTIES TIMEOUT 300)
+    add_test(NAME wio_source_package_reference
+        COMMAND "$<TARGET_FILE:wio_app>" project run
+            --project "${CMAKE_SOURCE_DIR}/docs/reference/projects/source-packages/app"
+            --build-dir "${CMAKE_BINARY_DIR}/source-package-reference" --backend vm)
+    wio_test_labels(wio_source_package_reference packages reference cli vm)
+    set_tests_properties(wio_source_package_reference PROPERTIES
+        TIMEOUT 120 PASS_REGULAR_EXPRESSION "package-reference:42"
+        ENVIRONMENT "WIO_ROOT=${CMAKE_SOURCE_DIR}")
+endif()
+
+if(Python3_Interpreter_FOUND)
     add_test(NAME wio_cli_daily_contracts
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/daily_contracts.py"
             --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"

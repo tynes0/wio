@@ -53,14 +53,20 @@ list(REMOVE_ITEM frontend_sema "${frontend_src}/sema/type.cpp"
 wio_frontend_stage(wio_sema ${frontend_sema})
 target_link_libraries(wio_sema PUBLIC wio_ast wio_diagnostics coco)
 
+add_library(wio_path_support INTERFACE)
+target_include_directories(wio_path_support INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/../libs/wio-paths/include")
+target_sources(wio_path_support INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/../libs/wio-paths/include/wio/physical_path.h")
+wio_frontend_stage(wio_source_packages "${frontend_src}/frontend/source_packages.cpp")
+target_link_libraries(wio_source_packages PUBLIC wio_common wio_path_support)
+
 wio_frontend_stage(wio_frontend "${frontend_src}/frontend/session.cpp")
-target_link_libraries(wio_frontend PUBLIC wio_parser wio_sema)
+target_link_libraries(wio_frontend PUBLIC wio_parser wio_sema wio_source_packages)
 add_library(wio::frontend ALIAS wio_frontend)
 
 # Keep this graph closed. A later accidental PUBLIC driver/backend dependency
 # must fail configure, not silently make analysis-only consumers link the VM.
 set(frontend_allowed wio_source wio_common wio_diagnostics wio_lexer wio_semantic_model
-    wio_ast wio_parser wio_sema wio_frontend dtlog frenum coco)
+    wio_ast wio_parser wio_sema wio_path_support wio_source_packages wio_frontend dtlog frenum coco)
 foreach(frontend_target IN LISTS frontend_allowed)
     foreach(frontend_property IN ITEMS LINK_LIBRARIES INTERFACE_LINK_LIBRARIES)
         get_target_property(frontend_dependencies ${frontend_target} ${frontend_property})
@@ -86,6 +92,12 @@ list(REMOVE_ITEM WIO_SOURCES ${WIO_FRONTEND_SOURCES})
 list(FILTER WIO_HEADERS EXCLUDE REGEX "/wio/(ast|lexer|parser|sema|frontend)/")
 
 if(BUILD_TESTING)
+    add_executable(wio_source_packages_api_test "${CMAKE_SOURCE_DIR}/tests/source_packages_api_test.cpp")
+    target_link_libraries(wio_source_packages_api_test PRIVATE wio_source_packages)
+    set_target_properties(wio_source_packages_api_test PROPERTIES FOLDER "tests/frontend")
+    add_test(NAME wio_source_packages_api COMMAND wio_source_packages_api_test "${CMAKE_BINARY_DIR}/package-api")
+    set_tests_properties(wio_source_packages_api PROPERTIES TIMEOUT 30 LABELS "frontend;packages;imports;isolation")
+
     add_executable(wio_frontend_api_test "${CMAKE_SOURCE_DIR}/tests/frontend_api_test.cpp")
     target_link_libraries(wio_frontend_api_test PRIVATE wio_frontend)
     if(NOT WIN32)
