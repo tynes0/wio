@@ -23,8 +23,12 @@ and build suffixes are allowed. `sourceRoot` defaults to `wio` and is relative
 to this manifest. `entry` is required and relative to `sourceRoot`.
 
 The facade must be an existing `.wio` file inside the canonical source root.
-Path traversal and symlink escapes are rejected. Duplicate keys, empty package
-declarations and dependency declarations without a path are errors.
+Path traversal and symlink escapes are rejected. Duplicate keys, incomplete
+source identities and dependency declarations without a path are errors.
+The existing `[package] assets/files` deployment settings remain valid without
+source identity; an empty legacy packaging section does not opt into packages.
+Identity and deployment settings can coexist. Dependency deployment settings
+are not automatically inherited or copied into a consumer.
 For the package's own project, its facade becomes the default `wio.entry`;
 an explicit `wio.entry` must belong to the same source root. Existing target
 settings remain independent of package identity.

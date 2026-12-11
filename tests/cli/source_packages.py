@@ -244,14 +244,39 @@ realm {name}
         _, output = self.check(success=False)
         self.assertIn("Duplicate makewio key", output)
 
-    def test_empty_package_or_missing_dependency_path_is_rejected(self):
+    def test_partial_package_or_missing_dependency_path_is_rejected(self):
         original = (self.alpha / "wio.makewio").read_text(encoding="utf-8")
-        for source, expected in [('name = "Empty"\n[package]\n', "package.name"),
+        for source, expected in [('name = "Partial"\n[package]\nversion = "0.1.0"\n', "package.name"),
                                  (original + '[dependencies.Other]\n', "Missing dependency path")]:
             with self.subTest(source=source):
                 self.put(self.alpha / "wio.makewio", source)
                 _, output = self.check(success=False)
                 self.assertIn(expected, output)
+
+    def test_existing_package_assets_and_files_are_not_source_identity(self):
+        legacy = self.root / "legacy"
+        self.put(legacy / "main.wio", "fn Entry() -> i32 { return 0; }\n")
+        self.put(legacy / "extra.txt", "preserve deployment file\n")
+        self.put(legacy / "assets/data.txt", "preserve deployment asset\n")
+        self.put(legacy / "wio.makewio", '''name = "Legacy"
+[wio]
+entry = "main.wio"
+target = "exe"
+[package]
+assets = ["assets"]
+files = ["extra.txt"]
+''')
+        result, _ = self.run_cli("project", "describe", "--project", legacy)
+        self.assertEqual(json.loads(result.stdout)["sourcePackages"], [])
+        self.run_cli("project", "check", "--project", legacy)
+        self.edit(legacy / "wio.makewio", 'assets = ["assets"]\nfiles = ["extra.txt"]\n', "")
+        self.run_cli("project", "check", "--project", legacy)
+
+    def test_source_identity_can_coexist_with_own_deployment_settings(self):
+        with (self.alpha / "wio.makewio").open("a", encoding="utf-8") as stream:
+            stream.write('assets = []\nfiles = []\n')
+        self.run_cli("project", "check", "--project", self.alpha)
+        self.check()
 
     def test_facade_escape_is_rejected(self):
         self.put(self.alpha / "outside.wio", "realm AlphaPkg {}\n")

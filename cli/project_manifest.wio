@@ -102,7 +102,6 @@ realm SelfHostedProject {
         mut values: Dict<string, string> = ({});
         mut section = "";
         mut dependencySections: string[] = [];
-        mut declaredPackage = false;
         for rawLine in fs::ReadLinesRaw(filePath) {
             let line = rawLine.Trim();
             if (line == "" or line.StartsWith("#") or line.StartsWith("//")) {
@@ -110,8 +109,6 @@ realm SelfHostedProject {
             }
             if (line.StartsWith("[") and line.EndsWith("]")) {
                 section = line.Slice(1usize, line.Count() - 2usize).Trim();
-                if (section == "package") declaredPackage = true;
-
                 if (section.StartsWith("dependencies."))
                 {
                     if (dependencySections.Contains(section))
@@ -138,11 +135,6 @@ realm SelfHostedProject {
 
             values.Set(fullKey, value);
         }
-        if (declaredPackage and not values.ContainsKey("package.name"))
-        {
-            return Failure<Dict<string, string> >($"[package] requires package.name in ${filePath}");
-        }
-
         for dependency in dependencySections
         {
             if (not values.ContainsKey(dependency + ".path"))
@@ -246,7 +238,8 @@ realm SelfHostedProject {
         for key in values.Keys()
         {
             if (key.StartsWith("package.") and key != "package.name" and key != "package.version" and
-                key != "package.sourceRoot" and key != "package.entry")
+                key != "package.sourceRoot" and key != "package.entry" and
+                key != "package.assets" and key != "package.files")
             {
                 return Failure<SourcePackageInfo>($"Unsupported source package field '${key}' in ${manifestFile}");
             }
@@ -295,7 +288,10 @@ realm SelfHostedProject {
         mut hasDependencies = false;
         for key in keys
         {
-            if (key.StartsWith("package.")) hasPackage = true;
+            if (key == "package.name" or key == "package.version" or key == "package.sourceRoot" or key == "package.entry")
+            {
+                hasPackage = true;
+            }
             if (key.StartsWith("dependencies.")) hasDependencies = true;
         }
 

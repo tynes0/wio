@@ -24,6 +24,9 @@ entry = "Geometry.wio"
 `entry` is required and relative to that source root, not the caller's directory.
 The facade must be an existing `.wio` file inside the canonical source root.
 Escaping through `..` or a symlink is rejected. Duplicate manifest keys are errors.
+Existing `[package] assets/files` deployment settings do not activate source
+identity; an empty legacy packaging section also remains valid. Identity and
+deployment fields can coexist. Dependency deployment settings are not inherited.
 
 For a project's own `[package]`, the facade is also the default `wio.entry` if
 none was supplied. An explicit `wio.entry` must belong to the package source root.

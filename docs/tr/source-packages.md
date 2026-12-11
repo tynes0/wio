@@ -23,8 +23,11 @@ build ekleri kullanılabilir. `sourceRoot` varsayılan olarak `wio` olur ve bu
 manifestin dizinine göredir. Zorunlu `entry`, `sourceRoot` dizinine göredir.
 
 Facade, kanonik kaynak kökünün içindeki mevcut bir `.wio` dosyası olmalıdır.
-`..` veya symlink ile kök dışına çıkmak reddedilir. Yinelenen key'ler, boş paket
-bildirimi ve path içermeyen bağımlılık bildirimleri hatadır. Paketin kendi
+`..` veya symlink ile kök dışına çıkmak reddedilir. Yinelenen key'ler, eksik kaynak
+kimliği ve path içermeyen bağımlılık bildirimleri hatadır. Eski `[package]`
+assets/files dağıtım ayarları kimlik olmadan da geçerlidir; boş eski paketleme
+bölümü kaynak paketi bildirmez. Kimlik ve dağıtım ayarları birlikte bulunabilir.
+Bağımlılığın dağıtım ayarları kullanıcıya otomatik devralınmaz veya kopyalanmaz. Paketin kendi
 projesinde facade varsayılan `wio.entry` olur; açıkça yazılan `wio.entry` de aynı
 kaynak kökünde olmalıdır. Build target ayarı paket kimliğinden bağımsız kalır.
 
