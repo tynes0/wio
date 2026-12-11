@@ -1,0 +1,36 @@
+use std::result;
+
+fn Truth() -> std::Result<bool> {
+    return std::Ok<bool>(true);
+}
+
+fn Number() -> std::Result<i32> {
+    return std::Ok<i32>(7);
+}
+
+fn Echo<T>(value: T) -> std::Result<T> {
+    return std::Ok<T>(value);
+}
+
+object Check {
+    public fn Truth() -> std::Result<bool> {
+        return std::Ok<bool>(true);
+    }
+}
+
+fn Propagate() -> std::Result<bool> {
+    return std::Ok<bool>(not Truth?());
+}
+
+fn Entry() -> i32 {
+    if (not Truth!()) return 1;
+    if (!Truth!()) return 2;
+    if (-Number!() != -7) return 3;
+    if (not Echo<bool>!(true)) return 4;
+    let check = Check();
+    if (not check.Truth!()) return 5;
+    if (not not Truth!() != true) return 6;
+    if (Propagate!()) return 7;
+    if (not Truth!() or -Number!() + 8 != 1) return 8;
+    return 0;
+}

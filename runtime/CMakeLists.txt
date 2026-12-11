@@ -134,6 +134,20 @@ add_library(wio_runtime_host STATIC
     "${CMAKE_CURRENT_SOURCE_DIR}/src/std_process.cpp"
 )
 target_include_directories(wio_runtime_host PUBLIC "${WIO_RUNTIME_INCLUDE_DIR}")
+
+if(BUILD_TESTING)
+    add_executable(wio_console_exact_bytes_test "${CMAKE_SOURCE_DIR}/tests/console_exact_bytes_test.cpp")
+    target_include_directories(wio_console_exact_bytes_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_link_libraries(wio_console_exact_bytes_test PRIVATE wio_runtime_host)
+    add_test(NAME wio_console_exact_bytes COMMAND wio_console_exact_bytes_test)
+    set_tests_properties(wio_console_exact_bytes PROPERTIES LABELS "runtime;console;correctness" TIMEOUT 30)
+
+    add_executable(wio_nullable_opaque_borrow_wire_test "${CMAKE_SOURCE_DIR}/tests/nullable_opaque_borrow_wire_test.cpp")
+    target_include_directories(wio_nullable_opaque_borrow_wire_test PRIVATE "${CMAKE_SOURCE_DIR}/sdk/include")
+    target_link_libraries(wio_nullable_opaque_borrow_wire_test PRIVATE wio_runtime_host)
+    add_test(NAME wio_nullable_opaque_borrow_wire COMMAND wio_nullable_opaque_borrow_wire_test)
+    set_tests_properties(wio_nullable_opaque_borrow_wire PROPERTIES LABELS "runtime;native;abi;nullable;borrow" TIMEOUT 30)
+endif()
 if(WIN32)
     target_link_libraries(wio_runtime_host PUBLIC advapi32 shell32)
 endif()
@@ -189,6 +203,9 @@ add_custom_command(
     VERBATIM
 )
 
+file(GLOB_RECURSE WIO_CONSOLE_DETAIL_HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/detail/io_detail/*.h")
+
 add_custom_command(
     OUTPUT
         "${WIO_BACKEND_RUNTIME_OBJ_STD_CONSOLE}"
@@ -203,6 +220,7 @@ add_custom_command(
         "${WIO_BACKEND_RUNTIME_PROFILE_FILE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/std_console.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/detail/io_detail/io_helpers.h"
+        ${WIO_CONSOLE_DETAIL_HEADERS}
         "${WIO_RUNTIME_INCLUDE_DIR}/std_console.h"
     VERBATIM
 )

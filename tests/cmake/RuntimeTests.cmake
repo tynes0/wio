@@ -9,6 +9,23 @@ set_tests_properties(wio_n04_runtime_profile PROPERTIES TIMEOUT 30)
 find_package(Python3 COMPONENTS Interpreter QUIET)
 
 if(Python3_Interpreter_FOUND)
+    foreach(backend vm native)
+        add_test(NAME wio_console_byte_parity_${backend}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/console_byte_parity_test.py"
+                --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+                --work "${CMAKE_BINARY_DIR}/console-byte-parity/${backend}" --backend "${backend}")
+        wio_test_labels(wio_console_byte_parity_${backend} runtime console parity ${backend})
+        set_tests_properties(wio_console_byte_parity_${backend} PROPERTIES TIMEOUT 600)
+        add_test(NAME wio_window_found_regressions_${backend}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/window_found_compiler_regressions.py"
+                --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+                --work "${CMAKE_BINARY_DIR}/window-found-regressions/${backend}" --backend "${backend}")
+        wio_test_labels(wio_window_found_regressions_${backend} runtime semantic ownership parser ${backend})
+        set_tests_properties(wio_window_found_regressions_${backend} PROPERTIES TIMEOUT 600)
+    endforeach()
+endif()
+
+if(Python3_Interpreter_FOUND)
     add_test(NAME wio_application_system_parity
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/application_system_parity_test.py"
             --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"

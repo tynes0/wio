@@ -3,6 +3,13 @@
 This document is the short, practical freeze snapshot for the planned Wio
 `v1.0.0` language surface.
 
+**Status at 0.20.30:** this is a target contract, not a claim that v1 has
+shipped. The current implementation/reference is indexed by
+[`reference/catalog.json`](reference/catalog.json). Pending language/std changes
+belong to 0.21.x; IDE/language-service, SDK/ecosystem and optimization gates
+remain in the later release families. The accepted
+[design decisions](WIO_V1_DESIGN_DECISIONS.md) take precedence over older drafts.
+
 It is intentionally smaller than the full language reference. The goal is not
 to restate every rule, but to answer four questions quickly:
 
@@ -71,6 +78,7 @@ contract.
 - `object`
 - `interface`
 - `enum`
+- `flag`
 - `flagset`
 - typed user-defined attributes, including compact declarations, named
   application arguments, retention, repetition, inheritance, scoping, and
@@ -89,8 +97,9 @@ contract.
 - lambdas with value capture
 - `async fn`, async object/interface methods, `await`, and `coroutine<T>`
 - constructors through `OnConstruct`
-- postfix `with`, scoped `using`, and the typed native bridge attributes
-- readable `where` constraints and compatibility `@Apply(...)`
+- bracket-only attributes, scoped `using`, and typed native bridge attributes
+  (legacy `@`/postfix `with` retirement is pending in 0.21.x)
+- readable `where` constraints and typed constraint attributes
 - explicit generic calls such as `Foo<T>(...)`
 - result sugars `Foo!()` and `Foo?()`
 
@@ -110,7 +119,7 @@ contract:
 - `ref`
 - `view`
 - `deref`
-- auto-read in value contexts for readable references
+- explicit reading of source-level references (pending 0.21.x migration)
 - `std::Box<T>`
 - `any`
 - `opaque`
@@ -120,15 +129,18 @@ The intended `v1` reading model is:
 - `ref` creates a readable/writable reference,
 - `view` creates a readable reference,
 - `deref` removes exactly one reference layer,
-- value contexts may auto-read a readable reference when that matches the
-  expected type.
+- source-level reference layers require explicit dereference, not recursive
+  auto-read; the distinct reference-member token is still an open grammar
+  decision (DL-03). Current automatic reads are legacy implementation behavior,
+  not the intended v1 rule. Managed object handles are not extra ref layers.
 
 ### 2.4 Expressions and Control Flow
 
 - arithmetic and logical expressions
 - assignment
 - conditional `?:` and ordinary-call pipelines `|>` / `<|`
-- `if`, `while`, `for`, `match`
+- `if`, `loop`, `for`, `match`; `loop {}` is unconditional and
+  `loop (condition) {}` replaces ordinary `while` (pending 0.21.x migration)
 - boolean guards on non-fallback match arms and exhaustive Option, Result, and
   enum value matches
 - sequential application/system lifecycle and orderly exit
@@ -157,14 +169,14 @@ The following generic slice is intended to be in `v1`:
 - generic `object`, `component`, and `interface` declarations
 - trailing/dependent generic defaults
 - full explicit `object` and `component` specialization through
-  `@Specialize(...)`
+  `[Specialize(...)]`
 - structural deterministic partial object/component specialization, including
   repeated generic-parameter relationships and ambiguity for incomparable
   matches
 - contextual nested generic closers without whitespace
 - explicit generic argument passing
 - constructor deduction for generic `object` and `component` declarations
-- `@Apply(...)`-based constraint checking
+- typed bracket-attribute constraint checking
 - the current variadic/pack slice
 - the `v1`-scoped const-generic pack/meta slice:
   - top-level `const` integer declarations used in pack index positions
@@ -200,6 +212,13 @@ surface. Further const value categories remain outside v1.
 
 This is a deliberate `v1` boundary, not an accident.
 
+The accepted bounded compile-time extension is still pending: typed target and
+backend/capability queries, pure budgeted `const fn` and `const if`, with only the
+selected branch contributing native/import dependencies. `const when` is a
+suggested optional form, not frozen grammar. Arbitrary top-level execution,
+filesystem/network/process effects and unbounded metaprogramming are not implied.
+See CT-01 through CT-12 in the decision record for the exact remaining choices.
+
 ### 3.2 `Result`
 
 `std::Result<T>` plus `!` / `?` is the intended official fallible-flow model.
@@ -213,10 +232,16 @@ That should now be treated as the sealed `v1` direction:
 - and a second competing `v1` source-level error model is not part of the
   current contract.
 
-`std::Option<T>` is the complementary expected-absence model. Container
-`Get`, `First`, and `Last` use `Option`; strict `At` remains the explicit
-failure-on-missing operation. `Option` does not replace `Result` when an
-actionable error must be preserved.
+`std::Option<T>` remains an explicitly selected user utility, not the automatic
+standard retrieval/error model. Current Option-returning container retrieval is
+legacy behavior awaiting the 0.21.x Result-first migration. Recoverable missing
+keys/indices use Result; direct indexing retains checked panic behavior. This
+does not make infallible Count/Empty queries fallible. Result-valued operators
+are not silently introduced as part of this migration.
+
+Examples here retain the current `std` spelling. Canonical `Std`/PascalCase
+groups and direct type names are accepted pending std changes, not aliases
+that this document claims are already available.
 
 ### 3.3 `any / Box / opaque`
 
@@ -238,7 +263,8 @@ intended `v1` contract:
 - nested chains such as `ref bag.values[i]`, `ref values[i].field`, and
   `ref grid[i][j]` are expected to preserve writable-reference behavior when
   the underlying storage is mutable,
-- readable reference results may auto-read in value contexts,
+- readable reference results use explicit dereference in the v1 target;
+  current automatic reads remain pending migration,
 - and write-through behavior still requires a writable reference source.
 
 ### 3.4 Enum / Flagset
@@ -275,17 +301,17 @@ search for a different model.
 
 The intended `v1` native bridge contract is:
 
-- declaration-only functions with `with native` are the canonical import form,
-- `using cpp::header(...)` and `with cpp::name(...)` define the public bridge
-  boundary; legacy `@Native`/`@CppHeader`/`@CppName` remain compatibility input,
+- declaration-only `[Native]` functions are the canonical import form,
+- `using cpp::header(...)` and `[CppName(...)]` define the public bridge
+  boundary; current `@`/postfix `with` compatibility is to be retired before v1,
 - POD-like `component` values are the structural native bridge category,
 - `object` values cross as handles / bridge wrappers rather than shared POD
   layout,
 - `opaque` is the foreign pass-through payload category,
 - `any` and `std::Box<T>` are runtime wrapper concepts rather than POD layout
   promises,
-- `with export::c` is the canonical narrow C-facing export bridge and legacy
-  `@Export` remains compatibility input.
+- bracket export attributes define the narrow export bridge; legacy `@Export`
+  is current compatibility input, not a second v1 attachment syntax.
 
 The remaining work here is documentation tightening and cross-platform ABI
 validation, not a search for a different interop direction.
@@ -309,9 +335,11 @@ install model.
 Hot shared `coroutine<T>` tasks, worker/timer scheduling, structured task
 groups, cooperative cancellation, explicit dispatcher handoff, and typed
 recoverable timeout are in the intended v1 contract. Continuations do not
-inherit main-thread affinity. Async generators, suspension through borrowed
-component/extension receivers, and true operating-system async I/O remain
-outside this freeze. The normative details are in `WIO_ASYNC_MODEL.md`.
+inherit main-thread affinity. Bounded executor-backed I/O exists; native OS
+completion backends are separate unfinished work, not an assertion that all
+asynchronous I/O is absent or excluded. Async generators and suspension through
+borrowed component/extension receivers remain outside this freeze. The normative
+details are in `WIO_ASYNC_MODEL.md` and the accepted AS decisions.
 
 ---
 

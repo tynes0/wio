@@ -46,7 +46,55 @@ fixes. See the [0.20.x ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-wo
 0.21.x is accepted language/std/frontend contract completion and polish, not a
 default destination for these existing defects. No defect is fixed by this note.
 
-### KI-037 — Windows redirected PrintLine emits an extra carriage return (open)
+### KI-040 — Native directory quoting absorbs following arguments (fixed in 0.20.30)
+
+Found during WioWindow qualification on Windows, 2026-12-11, using 0.20.29.
+A manifest include directory `"."` resolves to a native path ending in `\\`.
+Naively wrapping it in quotes escapes the closing quote in Windows argv parsing,
+silently swallowing subsequent linker arguments. The OpenGL VM adapter then
+reports many undefined GLFW/runtime references despite valid libraries.
+`releases/0.20.30` reuses the existing Windows argv quoting routine for backend
+paths and arguments. The quoting round-trip unit test and real hidden-window
+OpenGL native/VM shared-texture fixture pass locally. Cross-platform compiler
+gates also pass on Windows, Linux and Intel macOS at 52445f13. See the
+[0.20.30 qualification record](WIO_0_20_30_RELEASE_CHECKLIST.md).
+
+The external [WioWindow candidate](https://github.com/tynes0/wio-window/pull/1)
+qualified four hidden real-desktop programs and static library production on
+both backends using an isolated installed development toolchain. Raw application
+stdout/stderr and exit codes matched. That earlier development receipt included
+the then-open KI-037 suffix; the final 0.20.30 package separately passes exact
+console-byte checks and installed OpenGL/static-library acceptance on both
+backends. Portable mocks do not qualify desktop hardware on other platforms.
+
+### KI-039 — Temporary Result retains object payload past lexical release (fixed in 0.20.30)
+
+Found during WioWindow qualification on Windows, 2026-12-11, using 0.20.29.
+An object returned by `Result<Object>` factory and extracted with `?()` or `!()`
+was retained by the temporary wrapper, which had no explicit WIR release.
+Its last physical VM storage release skipped the Wio destructor. Direct object
+construction worked; a window factory therefore appeared to leak its native
+record while the isolated object factory also reported zero destructor calls.
+`releases/0.20.30` emits an explicit wrapper release after acquiring the payload.
+`tests/result_factory_cleanup.wio` covers unwrap, propagation, retained aliases,
+error cleanup and repeated creation. The regression passes locally in native
+and VM; the real WioWindow lifecycle fixture also passes in native and VM.
+The closure set passes on Windows, Linux and Intel macOS at 52445f13. This
+fix is not part of the older published 0.20.29 toolchain.
+
+### KI-038 — Prefix unary expression misparses forced Result call (fixed in 0.20.30)
+
+Found during WioWindow qualification on Windows, 2026-12-11, using 0.20.29.
+`not Truth!()` incorrectly parsed as a call on a negated callable. Generic and
+propagating postfix calls already took precedence, but non-generic `!()` did not.
+`releases/0.20.30` treats both Result call suffixes as postfix operations before
+binary precedence. `tests/result_call_prefix_precedence.wio` covers keyword and
+symbol logical-not, numeric negation, member/generic calls, nested prefixes,
+propagation and surrounding binary expressions. The native and VM regressions pass
+locally and in the three-platform 0.20.30 closure set. This is scoped
+qualification, not a full-suite pass.
+
+### KI-037 — Windows redirected PrintLine emits an extra carriage return (fixed in 0.20.30)
 
 Observed on Windows during 0.20.29 CLI qualification, 2026-12-11.
 `tests/parity/console_line_endings.wio` writes one `PrintLine!("line")` and
@@ -56,11 +104,21 @@ produce `b"line\r\r\nraw\r\n"` under redirected stdout. This comparison
 isolates the observation from CLI capture/argument forwarding but does not
 establish the exact runtime root cause or qualify VM/other platforms.
 
-Preserve the reproducer. Do not normalize away the extra byte in application
-payload assertions or claim native/VM newline parity. This remains a 0.20.30
-integrated correctness/closure item; no fix is claimed in the CLI patch.
+The 0.20.30 candidate writes exact UTF-8 bytes for redirected Windows FILE-backed
+console output without changing the host CRT descriptor mode, flushing earlier
+buffered host stdio under its FILE lock. The default newline remains CR-LF on
+Windows; an explicit raw LF stays LF. This removes the duplicate CR rather than
+normalizing captured output. The original reproducer and stderr/custom-byte/
+host-mode tests remain required. Console private-header dependencies are also
+tracked by the backend archive so a warm build cannot retain an old writer.
+Heavy output batching/throughput work remains in the native optimization pass;
+correctness is not a claim that the console transport is fully optimized.
 
-### KI-036 — VM borrowed nullable opaque result rejects its ABI value (open)
+Exact stdout/stderr gates pass in native and VM on Windows/Linux/Intel macOS
+at 52445f13. The isolated installed Windows package also preserves the raw
+bytes on both backends. See the closure checklist for qualification boundaries.
+
+### KI-036 — VM borrowed nullable opaque result rejects its ABI value (fixed in 0.20.30)
 
 Observed during 0.20.28 qualification on Windows, 2026-12-10. The existing
 `tests/vm_native_free_borrow.wio` fixture succeeds as native C++ but its VM
@@ -70,13 +128,15 @@ with the published 0.20.27 compiler and current unchanged runtime headers, so
 this is not evidence of a declaration/system regression introduced in 0.20.28.
 This comparison does not qualify other platforms or an older installed SDK.
 
-Keep the failing CTest `wio_vm_native_free_borrow` and its source; do not relax
-ABI checks, count it as passing, or claim full native/VM parity. The affected
-borrowed nullable-opaque path is not qualified by this release. Native execution
-prints `native-free-borrow-ok:30`; the VM fails at function 109 on this fixture.
-This remains a 0.20.x correctness/closure item, separate from the already
-qualified KI-015 nullable opaque argument/copy-back paths. Reproduce and fix it
-before the integrated 0.20.x closure; no implementation fix is claimed here.
+The 0.20.30 candidate preserves the separate declared-place and opaque payload
+IDs when revalidating returned aliases against the live frame. It does not relax
+wire identity, mutability, expiry or caller-root checks. The original fixture
+now prints `native-free-borrow-ok:30` in VM, extended with ref/view, initial null
+and later rebind cases. Its existing forged-result and expired-root host gates
+remain unchanged. Cross-platform/native final qualification is recorded in the
+0.20.30 checklist: the original native/VM/forged/expired-root gate and the
+new distinct-wire-ID unit pass on all three closure platforms at 52445f13.
+This evidence must not be inferred from the earlier KI-015 acceptance.
 
 ### KI-035 — Withheld 0.20.23 Windows compiler candidate (security review)
 
@@ -541,20 +601,24 @@ See [backend item 9](../TODOLIST.md) and [performance requirements](WIO_PERFORMA
 Close when trivial programs and real workloads have enforced generated-size,
 cold/warm/incremental build, binary-size and runtime budgets on supported hosts.
 
-### KI-005 — Older normative-looking docs contradict accepted v1 decisions (P1)
+### KI-005 — Older normative-looking docs contradict accepted v1 decisions (0.20.30 documentation correction)
 
-[WIO_V1_FREEZE.md](WIO_V1_FREEZE.md) still describes automatic Option-returning
-retrieval and postfix `with` as canonical native attachment. The newer
+The original [WIO_V1_FREEZE.md](WIO_V1_FREEZE.md) snapshot described automatic
+Option-returning retrieval and postfix `with` as canonical native attachment. The newer
 [surface-consolidation plan](WIO_V1_SURFACE_CONSOLIDATION_PLAN.md) explicitly
 requires Result-first standard retrieval and bracket-only attachment before v1.
-The freeze document also excludes true OS async I/O, while later backlog slices
-record bounded-executor I/O and leave native completion backends open.
+0.20.30 correction aligns those intended-v1 claims, explicit dereference,
+loop/while migration and bounded compile-time policy with the accepted decision
+record. Executor-backed I/O is distinguished from pending native completion
+backends. These are documentation corrections, not completed 0.21.x migrations.
 
 Some plans still describe old release states/version examples. Historical
 versioned notes should remain history, but current guides must distinguish
 implemented behavior, accepted pending migration and deferred capabilities.
-Use the later consolidation decision for intent; it is not implemented merely
-because it is approved. Close with a versioned contract/docs consistency pass.
+Use the later consolidation/decision record for intent; it is not implemented
+merely because it is approved. Current source/reference metadata and the intended
+v1 snapshot are now explicitly separated. Performance KI-002/003/004 and later
+SDK/tooling qualification stay in their accepted release families.
 
 ### KI-006 — Escaping local ref capture reaches an expired cell (source escape boundary fixed in 0.20.19)
 

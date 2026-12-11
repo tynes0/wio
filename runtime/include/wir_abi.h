@@ -760,9 +760,10 @@ namespace wio::wir_backend::abi
         // Resolve against the live producer container again after the native call.
         // Only compare addresses: the original/returned pointer may be invalidated
         // by native structural mutation and must never be dereferenced here.
-        template <class T, std::uint64_t Id> bool aliasesLiveBorrow(const WioNativeAbiValue& wire, const void* address)
+        template <class T, std::uint64_t Id, std::uint64_t WireId = Id>
+        bool aliasesLiveBorrow(const WioNativeAbiValue& wire, const void* address)
         {
-            return address && std::addressof(borrow<T, Id>(wire, false)) == address;
+            return address && std::addressof(borrow<T, Id, WireId>(wire, false)) == address;
         }
 
         void commit()

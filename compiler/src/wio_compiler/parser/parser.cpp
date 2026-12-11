@@ -524,12 +524,16 @@ namespace wio
                 continue;
             }
 
-            if (match(TokenType::opQuestion) && peek(1).type == TokenType::leftParen)
+            // Result calls are postfix operations, including when the same
+            // '!' token is also a prefix logical-not operator. Keep both forms
+            // attached to a prefix operand before testing binary precedence.
+            if (matchOneOf({TokenType::opQuestion, TokenType::opLogicalNot}) &&
+                peek(1).type == TokenType::leftParen)
             {
-                advance();
+                const bool unwrapResult = advance().type == TokenType::opLogicalNot;
                 auto args = parseCallArguments();
                 left = makeNodePtr<FunctionCallExpression>(std::move(left), std::vector<NodePtr<TypeSpecifier>>{},
-                                                           std::move(args), false, true);
+                                                           std::move(args), unwrapResult, !unwrapResult);
                 continue;
             }
 
@@ -585,15 +589,6 @@ namespace wio
                 auto targetType = parseType();
                 auto right = makeNodePtr<TypeExpression>(std::move(targetType), op.loc);
                 left = makeNodePtr<BinaryExpression>(std::move(left), std::move(op), std::move(right), op.loc);
-                continue;
-            }
-
-            if (match(TokenType::opLogicalNot) && peek(1).type == TokenType::leftParen)
-            {
-                advance();
-                auto args = parseCallArguments();
-                left = makeNodePtr<FunctionCallExpression>(std::move(left), std::vector<NodePtr<TypeSpecifier>>{},
-                                                           std::move(args), true, false);
                 continue;
             }
 

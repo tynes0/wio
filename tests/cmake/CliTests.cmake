@@ -553,6 +553,13 @@ if(WIN32 AND wio_qualification_compiler_name MATCHES "^g\\+\\+(\\.exe)?$")
     get_filename_component(WIO_QUALIFICATION_BACKEND_ROOT "${wio_qualification_compiler_bin}" DIRECTORY)
 endif()
 
+if(WIN32 AND Python3_Interpreter_FOUND)
+    add_test(NAME wio_installer_staging
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/tools/test_installer_staging.py" -v)
+    wio_test_labels(wio_installer_staging cli packaging lifecycle windows)
+    set_tests_properties(wio_installer_staging PROPERTIES TIMEOUT 90)
+endif()
+
 add_test(
     NAME wio_test_installed_package_qualification
     COMMAND
