@@ -146,7 +146,7 @@ changing 0.21.x language/std scope. Do not add an evidence-only closure release.
 | Release | Implementation boundary |
 | --- | --- |
 | **0.20.31** | Manifest identity/version/source root/facade, direct editable local path dependencies and package-owned import resolution. External consumers import the facade by dependency name; package authors keep short local imports. No cross-package global search-root fallthrough. |
-| **0.20.32** | Explicit exported submodules and public/internal symbol boundaries, including already-loaded symbol leakage; canonical short/qualified/alias identity and frontend/IR ownership metadata. |
+| **0.20.32** | Wio-written position-aware makewio parser and validated typed manifest model, separated from project/path resolution; explicit exported submodules and public/internal symbol boundaries, including already-loaded symbol leakage; canonical short/qualified/alias identity and frontend/IR ownership metadata. |
 | **0.20.33** | Transitive dependency graph, diamond deduplication, cycles/missing dependencies/version conflicts, one version per package and manifest-relative relocation/CWD behavior across the graph. |
 | **0.20.34** | Package-owned native source/header/library/configuration inputs, target constraints and safe cache composition; native/VM Window/Graphics consumers, installed acceptance and documentation close the early core in this same implementation release. |
 

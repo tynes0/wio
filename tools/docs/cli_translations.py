@@ -110,4 +110,5 @@ Writes a Chrome/Perfetto compiler phase trace to the selected JSON file.|Seçili
 Writes a native bridge requirements identity report; this does not enable cache reuse.|Native bridge gereksinim kimliği raporu yazar; cache kullanımını açmaz.
 Report legacy syntax without modifying source.|Kaynağı değiştirmeden eski sözdizimini raporlar.
 Rewrite supported legacy syntax in place; review the diff.|Desteklenen eski sözdizimini yerinde dönüştürür; diff'i inceleyin.
+Exports NAME=SUBMODULE from its package source root (slash-separated).|Paketin kaynak kökünden NAME=SUBMODULE alt modülünü dışa açar (yol ayıracı /).
 '''.strip().splitlines())

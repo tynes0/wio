@@ -40,6 +40,37 @@ Use `project new` templates for the fuller host/library/test configuration and
 directory serve different resolvers. Native source/link settings belong in the
 manifest, not an ad-hoc terminal command that an editor cannot reproduce.
 
+## Manifest grammar and validation
+
+makewio uses a bounded TOML-like grammar, not full TOML. Strings, boolean fields,
+unsigned decimal integer fields and string arrays are typed and validated before
+project resolution or build. Unknown fields/sections, duplicate keys/sections,
+wrong types, integer overflow and missing dependency paths are errors with
+`file:line:column` locations; a misspelled boolean no longer becomes false.
+
+Both quote styles are supported. Double quotes decode `\"`, `\\`, `\n`, `\r`,
+`\t`, `\b`, `\f`, `\uXXXX` and `\UXXXXXXXX`; single quotes preserve literal
+Windows paths. `#` and legacy `//` comments work outside quotes, including after
+values. Quoted commas, equals signs and comment markers are ordinary string data.
+
+```toml
+[run]
+args = [
+    "one, two", # one argument, not two
+    'C:\Users\wio',
+    "\u00E7\U0001F680",
+    "", # empty arguments are retained
+]
+```
+
+Arrays may span lines and have a trailing comma, but contain quoted strings only.
+Legacy simple bare string tokens and boolean `1/0`, `yes/no`, `on/off` remain
+accepted. Prefer quoted strings and `true`/`false` in new manifests. A leading
+UTF-8 BOM and LF/CRLF/CR line endings are accepted; diagnostic columns count bytes.
+Limits are 8 MiB of source, 65,536 keys and 65,536 elements per array.
+Quoted keys, multiline strings, inline tables, nested arrays, array tables,
+date/time literals and implicit environment expansion are not supported.
+
 ## Check, build and run
 
 Check follows the entry's import closure and validates Wio syntax/types and

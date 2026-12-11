@@ -567,6 +567,10 @@ namespace wio::wir::typed
     {
         std::ostringstream stream;
         stream << "typed-wir module " << std::quoted(module.name) << " {\n";
+        for (const auto& source : module.sourceModules)
+            stream << "  source-module " << std::quoted(source.identity) << " package=" << std::quoted(source.package)
+                   << " external=" << (source.externallyVisible ? "true" : "false")
+                   << " file=" << std::quoted(source.physicalPath) << '\n';
 
         stream << "  contract kind=" << moduleKindName(module.contract.kind)
                << " logical-name=" << std::quoted(module.contract.logicalName)

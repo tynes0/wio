@@ -48,6 +48,7 @@ namespace wio::wir::typed
                 if (const std::size_t slash = logicalName.find_last_of('/'); slash != std::string::npos)
                     logicalName.erase(0, slash + 1);
             result_.module_.contract.logicalName = logicalName;
+            result_.module_.sourceModules = program->sourceModules;
             if (options_.moduleKind)
                 result_.module_.contract.kind = *options_.moduleKind;
             result_.module_.contract.lifecycle.stateSchemaVersion = options_.stateSchemaVersion;

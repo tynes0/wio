@@ -87,6 +87,7 @@ namespace wio::frontend
             return AnalysisResult{state_};
         state_->analyzer = std::make_unique<sema::SemanticAnalyzer>(state_->options.target);
         state_->analyzer->setCanonicalAbiExports(state_->options.canonicalAbiExports);
+        state_->analyzer->setSymbolVisibility(state_->options.symbolVisibility);
         state_->analyzer->analyze(state_->program);
         state_->successful = state_->diagnostics.getErrorCount() == 0;
         return AnalysisResult{state_};

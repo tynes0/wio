@@ -399,6 +399,7 @@
             {
                 if (auto sym = resolveQualifiedSymbol(currentScope_, node.name.value))
                 {
+                    validateSymbolVisibility(node.location(), sym);
                     resolveTypeHeader(sym);
                     if (sym->kind == SymbolKind::Variable && sym->flags.get_isConst())
                     {

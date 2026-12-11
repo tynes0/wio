@@ -565,6 +565,8 @@ void SemanticAnalyzer::visit(UseStatement& node)
         {
             if (!importedSymbol)
                 continue;
+            if (!isSymbolVisible(node.location(), importedSymbol))
+                continue;
 
             if (auto existingSymbol = currentScope_->resolveLocally(symbolName))
             {
@@ -606,7 +608,8 @@ void SemanticAnalyzer::visit(UseStatement& node)
             continue;
         }
 
-        importedSymbols.push_back(importedSymbol);
+        if (isSymbolVisible(node.location(), importedSymbol))
+            importedSymbols.push_back(importedSymbol);
     }
 
     if (!node.aliasName.empty())

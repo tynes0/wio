@@ -604,6 +604,10 @@ namespace wio::wir::lowered
     {
         std::ostringstream stream;
         stream << "lowered-wir module " << std::quoted(module.name) << " {\n";
+        for (const auto& source : module.sourceModules)
+            stream << "  source-module " << std::quoted(source.identity) << " package=" << std::quoted(source.package)
+                   << " external=" << (source.externallyVisible ? "true" : "false")
+                   << " file=" << std::quoted(source.physicalPath) << '\n';
         stream << "  contract kind=" << moduleKindName(module.contract.kind)
                << " logical-name=" << std::quoted(module.contract.logicalName)
                << " stable-key=" << std::quoted(module.contract.stableKey) << " stable-id=" << module.contract.stableId

@@ -102,6 +102,7 @@ void SemanticAnalyzer::validateAttributeApplications(std::vector<NodePtr<Attribu
             continue;
 
         Ref<Symbol> symbol = resolveQualifiedSymbol(currentScope_, attribute->qualifiedName);
+        validateSymbolVisibility(attribute->location(), symbol);
         if (!symbol || symbol->kind != SymbolKind::Attribute)
         {
             WIO_LOG_ADD_ERROR(attribute->location(),
@@ -209,6 +210,7 @@ void SemanticAnalyzer::validateAttributeApplications(std::vector<NodePtr<Attribu
                 continue;
 
             Ref<Symbol> argumentSymbol = resolveQualifiedSymbol(currentScope_, argument.value);
+            validateSymbolVisibility(attribute->location(), argumentSymbol);
             if (!argumentSymbol || !argumentSymbol->flags.get_isConst())
                 continue;
 

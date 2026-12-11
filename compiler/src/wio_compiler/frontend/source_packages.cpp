@@ -58,6 +58,24 @@ namespace wio::frontend
             }
         }
 
+        bool validModulePath(const std::string& module)
+        {
+            if (module.empty()) return false;
+            std::size_t start = 0;
+            while (start < module.size())
+            {
+                const auto end = module.find('/', start);
+                const auto part = module.substr(start, end == std::string::npos ? end : end - start);
+                if (part.empty() || !std::all_of(part.begin(), part.end(), [](unsigned char c)
+                    { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                             (c >= '0' && c <= '9') || c == '_'; })) return false;
+                if (part.front() >= '0' && part.front() <= '9') return false;
+                if (end == std::string::npos) return true;
+                start = end + 1;
+            }
+            return false;
+        }
+
         std::optional<std::filesystem::path> sourceFile(const std::filesystem::path& candidate,
                                                         const SourcePackage& owner)
         {
@@ -111,6 +129,17 @@ namespace wio::frontend
             throw SourcePackageError("Package '" + package.name + "' requires a .wio facade inside its source root.");
         }
 
+        std::vector<std::filesystem::path> exportedFiles;
+        for (const auto& module : package.exportedModules)
+        {
+            if (!validModulePath(module))
+                throw SourcePackageError("Invalid exported module path in package '" + package.name + "': " + module);
+            const auto path = sourceFile(package.sourceRoot / filesystem::fromUtf8(module + ".wio"), package);
+            if (!path)
+                throw SourcePackageError("Exported module was not found in package '" + package.name + "': " + module);
+            exportedFiles.push_back(*path);
+        }
+
         for (const auto& existing : packages_)
         {
             if (existing.name == package.name || std::filesystem::equivalent(existing.sourceRoot, package.sourceRoot))
@@ -125,6 +154,8 @@ namespace wio::frontend
         }
 
         packages_.push_back(std::move(package));
+        exportedFiles_.push_back(std::move(exportedFiles));
+        files_.clear();
     }
 
     std::optional<std::filesystem::path> SourcePackages::resolve(const std::string& module,
@@ -166,9 +197,15 @@ namespace wio::frontend
                 return package.facade;
             }
 
-            if (owner != &package)
+            const auto submodule = module.substr(separator + 1);
+            if (!validModulePath(submodule))
             {
-                throw SourcePackageError("Only facade imports are supported externally in 0.20.31: " + prefix);
+                throw SourcePackageError("Invalid source module path: " + module);
+            }
+
+            if (owner != &package && std::ranges::find(package.exportedModules, submodule) == package.exportedModules.end())
+            {
+                throw SourcePackageError("Module is internal to package '" + prefix + "': " + submodule);
             }
 
             const auto relative = filesystem::fromUtf8(module.substr(separator + 1) + ".wio");
@@ -196,5 +233,61 @@ namespace wio::frontend
 
         throw SourcePackageError("Module was not found in owning package '" + owner->name + "': " + module +
                                  " (global module directories are not searched)");
+    }
+
+    std::optional<SourcePackages::FileOwner> SourcePackages::fileOwner(const std::string& file) const
+    {
+        if (const auto cached = files_.find(file); cached != files_.end()) return cached->second;
+        std::optional<FileOwner> result;
+        if (!file.empty())
+        {
+            const auto canonical = canonicalPackagePath(filesystem::fromUtf8(file));
+            for (std::size_t index = 0; index < packages_.size(); ++index)
+            {
+                const auto& package = packages_[index];
+                if (!inside(canonical, package.sourceRoot)) continue;
+                if (result && packages_[result->package].sourceRoot.native().size() >= package.sourceRoot.native().size()) continue;
+                bool external = canonical == package.facade;
+                external = external || std::ranges::find(exportedFiles_[index], canonical) != exportedFiles_[index].end();
+                result = FileOwner{index, canonical, external};
+            }
+        }
+        files_.emplace(file, result);
+        return result;
+    }
+
+    bool SourcePackages::canAccess(const std::string& useFile, const std::string& declarationFile) const
+    {
+        if (packages_.empty() || useFile.empty() || declarationFile.empty() || useFile == declarationFile) return true;
+        const auto declaration = fileOwner(declarationFile);
+        if (!declaration) return true;
+        const auto use = fileOwner(useFile);
+        if (use && use->package == declaration->package) return true;
+        if (use && !packages_[use->package].project) return false;
+        return declaration->external;
+    }
+
+    std::optional<std::filesystem::path> SourcePackages::canonicalSource(const std::string& file) const
+    {
+        if (empty()) return std::nullopt;
+        const auto owner = fileOwner(file);
+        return owner ? std::optional{owner->canonicalPath} : std::nullopt;
+    }
+
+    std::vector<common::SourceModule> SourcePackages::modules() const
+    {
+        std::vector<common::SourceModule> result;
+        for (const auto& [file, owner] : files_)
+        {
+            if (!owner) continue;
+            const auto& package = packages_[owner->package];
+            auto relative = owner->canonicalPath.lexically_relative(package.sourceRoot);
+            relative.replace_extension();
+            const auto identity = package.name + ":" + filesystem::toGenericUtf8(relative);
+            if (std::ranges::any_of(result, [&](const auto& module) { return module.identity == identity; })) continue;
+            result.push_back({package.name, identity, filesystem::toUtf8(owner->canonicalPath), owner->external});
+        }
+        std::ranges::sort(result, {}, &common::SourceModule::identity);
+        return result;
     }
 } // namespace wio::frontend

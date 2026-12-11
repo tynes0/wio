@@ -76,11 +76,19 @@ version = "0.1.0-alpha.1+local"
 sourceRoot = "sources"
 entry = "Facade.wio"
 ''')
-        self.put(root / "sources/Facade.wio", "use Internal::Bridge;\n")
-        self.put(root / "sources/Internal/Bridge.wio", f'''use Core;
+        self.put(root / "sources/Facade.wio", f'''use Internal::Bridge;
 realm {name}
 {{
     fn Value() -> i32
+    {{
+        return {name}::InternalValue();
+    }}
+}}
+''')
+        self.put(root / "sources/Internal/Bridge.wio", f'''use Core;
+realm {name}
+{{
+    fn InternalValue() -> i32
     {{
         return {name}::CoreValue();
     }}
@@ -289,10 +297,134 @@ files = ["extra.txt"]
         _, output = self.check(success=False)
         self.assertIn("has no declared dependency", output)
 
-    def test_external_submodule_waits_for_public_boundary_patch(self):
+    def test_external_internal_submodule_is_rejected(self):
         self.put(self.app / "wio/main.wio", "use AlphaPkg::Core; fn Entry() -> i32 { return 0; }\n")
         _, output = self.check(success=False)
-        self.assertIn("Only facade imports", output)
+        self.assertIn("internal to package", output)
+
+    def test_loaded_internal_symbols_cannot_be_named_from_consumer(self):
+        for declaration, expression in [
+            ("", "AlphaPkg::CoreValue()"),
+            ("", "AlphaPkg::InternalValue()"),
+            ("let callback: fn() -> i32 = AlphaPkg::CoreValue;", "callback()"),
+            ("let callback: fn() -> i32 = () => AlphaPkg::CoreValue();", "callback()"),
+        ]:
+            with self.subTest(expression=expression, declaration=declaration):
+                self.put(self.app / "wio/main.wio", f'''use AlphaPkg;
+fn Entry() -> i32 {{ {declaration} return {expression}; }}
+''')
+                _, output = self.check(success=False)
+                self.assertIn("internal to its source package", output)
+
+    def test_loaded_internal_types_and_constants_cannot_be_named(self):
+        self.put(self.alpha / "sources/Core.wio", '''realm AlphaPkg {
+    component Hidden { value: i32; }
+    const Secret: i32 = 17;
+    fn CoreValue() -> i32 { return Secret; }
+}
+''')
+        for body in ["let value: AlphaPkg::Hidden; return 0;", "return AlphaPkg::Secret;"]:
+            with self.subTest(body=body):
+                self.put(self.app / "wio/main.wio", "use AlphaPkg; fn Entry() -> i32 { " + body + " }\n")
+                _, output = self.check(success=False)
+                self.assertIn("internal to its source package", output)
+
+    def add_exported_input(self, source=None):
+        self.edit(self.alpha / "wio.makewio", 'entry = "Facade.wio"',
+                  'entry = "Facade.wio"\nexports = ["Input"]')
+        self.put(self.alpha / "sources/Input.wio", source or '''use Core;
+realm AlphaPkg { realm Input { fn Read() -> i32 { return AlphaPkg::CoreValue(); } } }
+''')
+
+    def test_internal_overloads_and_type_aliases_stay_internal(self):
+        original = (self.alpha / "sources/Core.wio").read_text(encoding="utf-8")
+        self.put(self.alpha / "sources/Core.wio", original + '''realm AlphaPkg {
+    type HiddenAlias = i32;
+    fn HiddenOverload(value: i32) -> i32 { return value; }
+    fn HiddenOverload(value: string) -> i32 { return value.Count() fit i32; }
+}
+''')
+        for body in ["return AlphaPkg::HiddenOverload(1);", "let x: AlphaPkg::HiddenAlias = 0; return x;"]:
+            with self.subTest(body=body):
+                self.put(self.app / "wio/main.wio", "use AlphaPkg; fn Entry() -> i32 { " + body + " }\n")
+                _, output = self.check(success=False)
+                self.assertIn("internal to its source package", output)
+
+    def test_explicit_exported_submodule_and_alias_run(self):
+        self.add_exported_input()
+        self.put(self.app / "wio/main.wio", '''use AlphaPkg::Input as input;
+use AlphaPkg::Input;
+use std::console as console;
+fn Entry() -> i32 { console::PrintLine!($"public:${input::Read() + AlphaPkg::Input::Read()}"); return 0; }
+''')
+        result, _ = self.run_cli("project", "run", "--project", self.app, "--backend", options.backend)
+        self.assertIn(b"public:34", result.stdout)
+
+    def test_private_wildcard_members_do_not_shadow_consumer_declarations(self):
+        self.put(self.app / "wio/main.wio", '''use AlphaPkg::*;
+fn CoreValue() -> i32 { return 1; }
+fn Entry() -> i32 { return CoreValue() + Value(); }
+''')
+        self.check()
+
+    def test_private_exact_overload_does_not_hide_public_generic(self):
+        original = (self.alpha / "sources/Core.wio").read_text(encoding="utf-8")
+        self.put(self.alpha / "sources/Core.wio", original + '''realm AlphaPkg {
+    fn Select(value: i32) -> i32 { return -100; }
+}
+''')
+        facade = (self.alpha / "sources/Facade.wio").read_text(encoding="utf-8")
+        self.put(self.alpha / "sources/Facade.wio", facade + '''realm AlphaPkg {
+    fn Select<T>(value: T) -> i32 { return 100; }
+}
+''')
+        self.put(self.app / "wio/main.wio", '''use AlphaPkg;
+use std::console as console;
+fn Entry() -> i32 { console::PrintLine!($"selection:${AlphaPkg::Select(1)}"); return 0; }
+''')
+        result, _ = self.run_cli("project", "run", "--project", self.app, "--backend", options.backend)
+        self.assertIn(b"selection:100", result.stdout)
+
+    def test_realm_less_module_aliases_share_one_declaration_and_initialization(self):
+        self.add_exported_input('''mut counter: i32 = 0;
+fn Next() -> i32 { counter += 1; return counter; }
+''')
+        self.put(self.app / "wio/main.wio", '''use AlphaPkg::Input as first;
+use AlphaPkg::Input as second;
+use AlphaPkg::Input;
+use std::console as console;
+fn Entry() -> i32 { console::PrintLine!($"aliases:${first::Next()},${second::Next()},${Next()}"); return 0; }
+''')
+        result, _ = self.run_cli("project", "run", "--project", self.app, "--backend", options.backend)
+        self.assertIn(b"aliases:1,2,3", result.stdout)
+
+    def test_short_qualified_and_alias_imports_have_one_ir_identity(self):
+        self.add_exported_input()
+        self.put(self.alpha / "sources/Facade.wio", '''use Input;
+use AlphaPkg::Input as inner;
+realm AlphaPkg { fn Value() -> i32 { return inner::Read(); } }
+''')
+        self.put(self.app / "wio/main.wio", '''use AlphaPkg;
+use AlphaPkg::Input as input;
+fn Entry() -> i32 { return AlphaPkg::Value() + input::Read(); }
+''')
+        for mode in ("typed-wir", "lowered-wir"):
+            with self.subTest(mode=mode):
+                output = self.root / (mode + ".txt")
+                self.run_cli("file", mode, self.app / "wio/main.wio", "--ir-output", output)
+                ir = output.read_text(encoding="utf-8")
+                self.assertEqual(ir.count('source-module "AlphaPkg:Input"'), 1)
+                self.assertIn('source-module "AlphaPkg:Core" package="AlphaPkg" external=false', ir)
+                self.assertIn('source-module "AlphaPkg:Input" package="AlphaPkg" external=true', ir)
+
+    def test_bad_export_metadata_is_rejected(self):
+        original = (self.alpha / "wio.makewio").read_text(encoding="utf-8")
+        for exports, expected in [('"Missing"', "not found"), ('"../Core"', "Invalid exported"),
+                                  ('"Core::"', "Invalid exported"), ('"Core", "Core"', "Duplicate exported")]:
+            with self.subTest(exports=exports):
+                self.put(self.alpha / "wio.makewio", original + "exports = [" + exports + "]\n")
+                _, output = self.check(success=False)
+                self.assertIn(expected, output)
 
     def test_transitive_and_native_inputs_are_explicitly_not_silently_inherited(self):
         original = (self.alpha / "wio.makewio").read_text(encoding="utf-8")
@@ -312,6 +444,16 @@ files = ["extra.txt"]
             self.skipTest(f"Host does not permit file symlinks: {error}")
         _, output = self.check(success=False)
         self.assertIn("escapes source root", output)
+
+    def test_symlinked_primary_file_and_self_import_share_identity(self):
+        facade = self.alpha / "sources/Facade.wio"
+        self.put(facade, "use AlphaPkg;\n" + facade.read_text(encoding="utf-8"))
+        alias = self.alpha / "sources/FacadeAlias.wio"
+        try:
+            alias.symlink_to(facade)
+        except OSError as error:
+            self.skipTest(f"Host does not permit file symlinks: {error}")
+        self.run_cli("file", "check", alias)
 
 
 if __name__ == "__main__":

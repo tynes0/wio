@@ -5,6 +5,7 @@
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <algorithm>
 
 namespace
 {
@@ -74,7 +75,13 @@ int main(int argc, char** argv)
         require(!packages.resolve("Legacy", root), "Legacy caller was incorrectly package-owned");
         rejects([&] { packages.resolve("Missing", alpha); }, "owning package");
         rejects([&] { packages.resolve("Beta", alpha); }, "no declared dependency");
-        rejects([&] { packages.resolve("Alpha/Core", root); }, "Only facade imports");
+        rejects([&] { packages.resolve("Alpha/Core", root); }, "internal to package");
+        require(!packages.canAccess((root / "Core.wio").string(), (alpha / "Core.wio").string()),
+                "Loaded internal symbol leaked to the caller");
+        require(packages.canAccess((root / "Core.wio").string(), (alpha / "Facade.wio").string()),
+                "Facade symbol was not public");
+        require(packages.canAccess((alpha / "Nested/Leaf.wio").string(), (alpha / "Core.wio").string()),
+                "Owning package lost internal symbol access");
         rejects([&] { packages.add({"Again", alpha, alpha / "Facade.wio"}); }, "Duplicate");
         rejects([&] { packages.add({"std", beta, beta / "Facade.wio"}); }, "reserved");
 
@@ -89,6 +96,20 @@ int main(int argc, char** argv)
         project.add({"Alpha", alpha, alpha / "Facade.wio", true});
         project.add({"Beta", beta, beta / "Facade.wio"});
         require(project.resolve("Beta", alpha) == fs::canonical(beta / "Facade.wio"), "Project dependency rejected");
+
+        SourcePackages exports;
+        exports.add({"Alpha", alpha, alpha / "Facade.wio", false, {"Nested/Leaf"}});
+        require(exports.resolve("Alpha/Nested/Leaf", root) == fs::canonical(alpha / "Nested/Leaf.wio"),
+                "Explicit public submodule rejected");
+        require(exports.canAccess((root / "Core.wio").string(), (alpha / "Nested/Leaf.wio").string()),
+                "Exported symbol rejected");
+        rejects([&] { exports.resolve("Alpha/Core", root); }, "internal to package");
+        rejects([&] { exports.resolve("Alpha/../Core", root); }, "Invalid source module");
+        require(exports.owns((alpha / "Nested/Leaf.wio").string()), "Owned module metadata missing");
+        const auto metadata = exports.modules();
+        require(std::ranges::any_of(metadata, [](const auto& module)
+                                   { return module.identity == "Alpha:Nested/Leaf" && module.externallyVisible; }),
+                "Canonical module ownership identity missing");
 
         // Only our exclusively created temporary directory is recoverable output.
         fs::remove_all(root);

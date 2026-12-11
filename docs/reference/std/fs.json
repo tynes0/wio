@@ -1,6 +1,6 @@
 {
   "name": "fs",
-  "baseline": "0.20.31",
+  "baseline": "0.20.32",
   "sourcePath": "std/fs.wio",
   "sourceSha256": "bfdac7cecee1d11c6824235413fab43d2260547d08b139735706c3e2777a9865",
   "overview": {

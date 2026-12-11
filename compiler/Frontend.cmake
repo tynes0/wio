@@ -5,7 +5,8 @@ target_compile_features(wio_source INTERFACE cxx_std_20)
 target_include_directories(wio_source INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_sources(wio_source INTERFACE
     "${CMAKE_CURRENT_SOURCE_DIR}/include/wio/common/location.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/include/wio/common/build_target.h")
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/wio/common/build_target.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/wio/common/source_module.h")
 
 function(wio_frontend_stage target)
     add_library(${target} STATIC ${ARGN})

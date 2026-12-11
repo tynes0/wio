@@ -1,4 +1,5 @@
 #pragma once
+#include "wio/common/source_module.h"
 
 #include "wio/wir/id.h"
 #include "wio/wir/type.h"

@@ -1,0 +1,445 @@
+use std::result;
+use std::unicode as unicode;
+use std::chars as chars;
+
+// makewio syntax, not a general TOML implementation. No filesystem/build work.
+realm Makewio
+{
+    enum ValueKind
+    {
+        String,
+        Bare,
+        Boolean,
+        Integer,
+        StringArray
+    };
+
+    component Position
+    {
+        offset: usize;
+        line: usize;
+        column: usize;
+    }
+
+    component Value
+    {
+        kind: ValueKind;
+        scalar: string;
+        items: string[];
+        start: Position;
+        end: Position;
+    }
+
+    object Document
+    {
+        public file: string;
+        public entries: Dict<string, Value>;
+        public sections: Dict<string, Position>;
+        public orderedKeys: string[];
+        public orderedSections: string[];
+
+        public OnConstruct()
+        {
+            self.entries = {};
+            self.sections = {};
+            self.orderedKeys = [];
+            self.orderedSections = [];
+        }
+
+        public fn Location(position: Position) -> string
+        {
+            return $"${self.file}:${position.line}:${position.column}";
+        }
+    }
+
+    object Parser
+    {
+        private source: string;
+        private cursor: usize;
+        private line: usize;
+        private column: usize;
+        private error: string;
+        private document: Document;
+        private tables: Dict<string, bool>;
+
+        public OnConstruct(source: string, file: string)
+        {
+            self.source = source;
+            self.cursor = 0;
+            self.line = 1;
+            self.column = 1;
+            self.error = "";
+            self.document = Document();
+            self.document.file = file;
+            self.tables = {};
+        }
+
+        private fn AtEnd() -> bool
+        {
+            return self.cursor >= self.source.Count();
+        }
+
+        private fn Peek() -> char
+        {
+            return self.AtEnd() ? '\0' : self.source[self.cursor];
+        }
+
+        private fn Here() -> Position
+        {
+            mut position = Position();
+            position.offset = self.cursor;
+            position.line = self.line;
+            position.column = self.column;
+            return position;
+        }
+
+        private fn Advance()
+        {
+            if (self.AtEnd()) return;
+
+            if (self.Peek() == '\n' or self.Peek() == '\r')
+            {
+                if (self.Peek() == '\r' and self.cursor + 1 < self.source.Count() and self.source[self.cursor + 1] == '\n')
+                {
+                    self.cursor += 1;
+                }
+
+                self.line += 1;
+                self.column = 1;
+            }
+            else
+            {
+                self.column += 1;
+            }
+
+            self.cursor += 1;
+        }
+
+        private fn Fail(message: string)
+        {
+            if (self.error != "") return;
+
+            self.error = self.document.Location(self.Here()) + ": " + message;
+        }
+
+        private fn Comment() -> bool
+        {
+            return self.Peek() == '#' or (self.Peek() == '/' and
+                self.cursor + 1 < self.source.Count() and self.source[self.cursor + 1] == '/');
+        }
+
+        private fn Space(multiline: bool)
+        {
+            while (not self.AtEnd())
+            {
+                let current = self.Peek();
+                if (current == ' ' or current == '\t' or (multiline and (current == '\n' or current == '\r')))
+                {
+                    self.Advance();
+                }
+                else if (self.Comment())
+                {
+                    while (not self.AtEnd() and self.Peek() != '\n' and self.Peek() != '\r')
+                    {
+                        self.Advance();
+                    }
+
+                    if (not multiline) return;
+                }
+                else
+                {
+                    return;
+                }
+            }
+        }
+
+        private fn KeyCharacter(value: char) -> bool
+        {
+            return (value >= 'a' and value <= 'z') or (value >= 'A' and value <= 'Z') or
+                (value >= '0' and value <= '9') or value == '_' or value == '-';
+        }
+
+        private fn Key() -> string
+        {
+            mut parts: string[] = [];
+            while (self.error == "")
+            {
+                self.Space(false);
+                let start = self.cursor;
+                while (not self.AtEnd() and self.KeyCharacter(self.Peek()))
+                {
+                    self.Advance();
+                }
+
+                if (self.cursor == start)
+                {
+                    self.Fail("Expected a non-empty bare key segment (letters, digits, '_' or '-').");
+                    break;
+                }
+
+                parts.Push(self.source.Slice(start, self.cursor - start));
+                self.Space(false);
+                if (self.Peek() != '.') break;
+
+                self.Advance();
+            }
+
+            return parts.Join(".");
+        }
+
+        private fn Hex(value: char) -> i32
+        {
+            if (value >= '0' and value <= '9') return (value fit i32) - ('0' fit i32);
+            if (value >= 'a' and value <= 'f') return (value fit i32) - ('a' fit i32) + 10;
+            if (value >= 'A' and value <= 'F') return (value fit i32) - ('A' fit i32) + 10;
+
+            return -1;
+        }
+
+        private fn Quoted() -> string
+        {
+            let quote = self.Peek();
+            self.Advance();
+            mut output = "";
+            while (not self.AtEnd() and self.error == "")
+            {
+                let current = self.Peek();
+                self.Advance();
+                if (current == quote) return output;
+
+                if (chars::IsControl(current) and current != '\t')
+                {
+                    self.Fail("Control characters and newlines are not allowed in quoted strings.");
+                    break;
+                }
+
+                if (quote == '\'' or current != '\\')
+                {
+                    output.Push(current);
+                    continue;
+                }
+
+                if (self.AtEnd()) break;
+
+                let escape = self.Peek();
+                self.Advance();
+                if (escape == '"' or escape == '\\') output.Push(escape);
+                else if (escape == 'n') output.Push('\n');
+                else if (escape == 'r') output.Push('\r');
+                else if (escape == 't') output.Push('\t');
+                else if (escape == 'b') unicode::TryAppendCodePoint(ref output, 8);
+                else if (escape == 'f') unicode::TryAppendCodePoint(ref output, 12);
+                else if (escape == 'u' or escape == 'U')
+                {
+                    let count: usize = escape == 'u' ? 4 : 8;
+                    mut code: u32 = 0;
+                    mut digit: usize = 0;
+                    while (digit < count and self.error == "")
+                    {
+                        let value = self.Hex(self.Peek());
+                        if (self.AtEnd() or value < 0)
+                        {
+                            self.Fail("Expected hexadecimal digits in Unicode escape.");
+                            break;
+                        }
+
+                        code = code * 16 + (value fit u32);
+                        self.Advance();
+                        digit += 1;
+                    }
+
+                    if (self.error == "" and not unicode::TryAppendCodePoint(ref output, code))
+                    {
+                        self.Fail("Unicode escape is not a valid scalar value.");
+                    }
+                }
+                else
+                {
+                    self.Fail("Unknown string escape; use a single-quoted literal for Windows paths.");
+                }
+            }
+
+            self.Fail("Unterminated quoted string.");
+            return output;
+        }
+
+        private fn ReadValue() -> Value
+        {
+            mut value = Value();
+            value.start = self.Here();
+            value.kind = ValueKind::String;
+            if (self.Peek() == '"' or self.Peek() == '\'')
+            {
+                value.scalar = self.Quoted();
+            }
+            else if (self.Peek() == '[')
+            {
+                value.kind = ValueKind::StringArray;
+                value.items = [];
+                self.Advance();
+                self.Space(true);
+                while (self.Peek() != ']' and self.error == "")
+                {
+                    if (self.AtEnd())
+                    {
+                        self.Fail("Unterminated array.");
+                        break;
+                    }
+
+                    if (self.Peek() != '"' and self.Peek() != '\'')
+                    {
+                        self.Fail("Manifest arrays contain quoted strings only.");
+                        break;
+                    }
+
+                    value.items.Push(self.Quoted());
+                    if (value.items.Count() > 65536)
+                    {
+                        self.Fail("Manifest array exceeds 65536 elements.");
+                        break;
+                    }
+
+                    self.Space(true);
+                    if (self.Peek() == ']') break;
+                    if (self.Peek() != ',')
+                    {
+                        self.Fail("Expected ',' or ']' after array element.");
+                        break;
+                    }
+
+                    self.Advance();
+                    self.Space(true);
+                }
+
+                if (self.Peek() == ']') self.Advance();
+            }
+            else
+            {
+                let start = self.cursor;
+                while (not self.AtEnd() and self.Peek() != '\n' and self.Peek() != '\r' and not self.Comment())
+                {
+                    self.Advance();
+                }
+
+                value.scalar = self.source.Slice(start, self.cursor - start).Trim();
+                value.kind = ValueKind::Bare;
+                if (value.scalar == "") self.Fail("Expected a value after '='.");
+                else if (value.scalar == "true" or value.scalar == "false") value.kind = ValueKind::Boolean;
+                else
+                {
+                    mut integer = true;
+                    mut index: usize = 0;
+                    while (index < value.scalar.Count())
+                    {
+                        let character = value.scalar[index];
+                        if (character < '0' or character > '9') integer = false;
+                        index += 1;
+                    }
+
+                    if (integer) value.kind = ValueKind::Integer;
+                    else
+                    {
+                        index = 0;
+                        while (index < value.scalar.Count())
+                        {
+                            let character = value.scalar[index];
+                            if (not self.KeyCharacter(character)) self.Fail("Unquoted string must be a bare token; quote this value.");
+                            index += 1;
+                        }
+                    }
+                }
+            }
+
+            value.end = self.Here();
+            return value;
+        }
+
+        private fn EndLine()
+        {
+            self.Space(false);
+            if (not self.AtEnd() and self.Peek() != '\n' and self.Peek() != '\r') self.Fail("Unexpected content after value or section header.");
+        }
+
+        private fn RegisterPath(key: string, table: bool)
+        {
+            let parts = key.Split(".");
+            mut prefix = "";
+            mut index: usize = 0;
+            while (index < parts.Count())
+            {
+                prefix = prefix == "" ? parts[index] : prefix + "." + parts[index];
+                index += 1;
+                if (index == parts.Count() and not table)
+                {
+                    if (self.tables.ContainsKey(prefix)) self.Fail("Key conflicts with a table: '" + prefix + "'.");
+                    break;
+                }
+
+                if (self.document.entries.ContainsKey(prefix)) self.Fail("Table conflicts with a value: '" + prefix + "'.");
+
+                self.tables.Set(prefix, true);
+            }
+        }
+
+        public fn Parse() -> std::Result<Document>
+        {
+            if (self.source.Count() > 8388608) self.Fail("Manifest exceeds the 8 MiB source limit.");
+            if (not unicode::IsValidUtf8(self.source)) self.Fail("Manifest must contain valid UTF-8.");
+
+            // A UTF-8 BOM is accepted only at the beginning.
+            if (self.source.StartsWith("﻿")) self.cursor = 3;
+
+            mut section = "";
+            while (not self.AtEnd() and self.error == "")
+            {
+                self.Space(true);
+                if (self.AtEnd()) break;
+
+                let position = self.Here();
+                if (self.Peek() == '[')
+                {
+                    self.Advance();
+                    section = self.Key();
+                    if (self.Peek() != ']') self.Fail("Expected ']' after section name; array tables are not supported.");
+                    else self.Advance();
+
+                    if (self.document.sections.ContainsKey(section)) self.Fail("Duplicate section '" + section + "'.");
+                    self.RegisterPath(section, true);
+                    self.document.sections.Set(section, position);
+                    self.document.orderedSections.Push(section);
+                    self.EndLine();
+                    continue;
+                }
+
+                let key = self.Key();
+                if (self.Peek() != '=') self.Fail("Expected '=' after manifest key.");
+                if (self.error != "") break;
+
+                self.Advance();
+                self.Space(false);
+                let qualified = section == "" ? key : section + "." + key;
+                let value = self.ReadValue();
+                if (self.document.entries.ContainsKey(qualified)) self.Fail("Duplicate makewio key '" + qualified + "'.");
+                self.RegisterPath(qualified, false);
+                self.document.entries.Set(qualified, value);
+                self.document.orderedKeys.Push(qualified);
+                if (self.document.entries.Count() > 65536) self.Fail("Manifest exceeds 65536 keys.");
+
+                self.EndLine();
+            }
+
+            if (self.error != "")
+            {
+                return std::Err<Document>(std::MakeResultError(std::ResultDomain::custom, 1, self.error));
+            }
+
+            return std::Ok(self.document);
+        }
+    }
+
+    fn Parse(source: string, file: string) -> std::Result<Document>
+    {
+        let parser = Parser(source, file);
+        return parser.Parse();
+    }
+}

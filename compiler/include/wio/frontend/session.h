@@ -7,6 +7,7 @@
 
 #include <memory>
 #include <string>
+#include <functional>
 
 namespace wio::frontend
 {
@@ -16,6 +17,9 @@ namespace wio::frontend
         bool canonicalAbiExports = true;
         bool warningsAsErrors = false;
         bool emitDiagnostics = false;
+        // Value-owned callback (e.g. a captured immutable package context),
+        // retained by the session/result. No driver/backend dependency.
+        std::function<bool(const common::Location&, const common::Location&)> symbolVisibility;
     };
 
     namespace detail

@@ -234,6 +234,7 @@ namespace wio::wir::typed
     {
         std::string name;
         ModuleContract contract;
+        std::vector<common::SourceModule> sourceModules;
         TypeTable types;
         std::vector<Global> globals;
         std::vector<Function> functions;

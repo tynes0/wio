@@ -52,7 +52,7 @@ jobs:
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
           --output-junit source-packages.xml
-          -R "^(wio_source_package(s_api|_cli|_native_final|_reference)|wio_frontend_api|wio_pipeline_api|wio_cli_daily_contracts|wio_project_analysis_check|wio_cli_pipeline_boundaries|wio_reference_(inventory|links)|wio_sdk_version_contract)$"
+          -R "^(wio_makewio_manifest_(parser|native_final)|wio_source_package(s_api|_cli|_native_final|_reference)|wio_frontend_api|wio_pipeline_api|wio_cli_daily_contracts|wio_project_analysis_check|wio_cli_pipeline_boundaries|wio_reference_(inventory|links)|wio_sdk_version_contract)$"
       - name: Preserve scoped evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -63,4 +63,6 @@ jobs:
             build/Testing/Temporary/
             build/source-package-cli/
             build/source-package-native/
+            build/makewio-parser/
+            build/makewio-native/
             build-frontend/Testing/Temporary/
