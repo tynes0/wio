@@ -121,6 +121,11 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/docs/"
     DESTINATION docs
     FILES_MATCHING PATTERN "*.md" PATTERN "*.json"
 )
+install(DIRECTORY "${CMAKE_SOURCE_DIR}/docs/reference/projects/source-packages/"
+    DESTINATION docs/reference/projects/source-packages
+    COMPONENT WioPackageExamples
+    FILES_MATCHING PATTERN "*.wio" PATTERN "wio.makewio"
+)
 
 if (WIO_BUILD_APP)
     set(WIO_DIST_DEPENDENCIES wio_app wio_runtime_backend wio_vm_runner)

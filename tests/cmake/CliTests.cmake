@@ -5,6 +5,13 @@ include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_source_package_install
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/tools/test_source_package_install.py"
+            --build "${CMAKE_BINARY_DIR}" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/source-package-install" --cmake "${CMAKE_COMMAND}")
+    wio_test_labels(wio_source_package_install packages packaging reference cmake)
+    set_tests_properties(wio_source_package_install PROPERTIES TIMEOUT 30)
+
     add_test(NAME wio_source_package_cli
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_packages.py"
             --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
