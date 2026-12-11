@@ -55,8 +55,14 @@ silently swallowing subsequent linker arguments. The OpenGL VM adapter then
 reports many undefined GLFW/runtime references despite valid libraries.
 `releases/0.20.30` reuses the existing Windows argv quoting routine for backend
 paths and arguments. The quoting round-trip unit test and real hidden-window
-OpenGL VM shared-texture fixture pass locally. Native final qualification and
-cross-platform gates are separate; this is not a published fix yet.
+OpenGL native/VM shared-texture fixture pass locally. Cross-platform compiler
+gates are separate; this is not a published fix yet.
+
+The external [WioWindow candidate](https://github.com/tynes0/wio-window/pull/1)
+qualified four hidden real-desktop programs and static library production on
+both backends using an isolated installed development toolchain. Raw application
+stdout/stderr and exit codes matched, including the still-open KI-037 newline
+suffix. Its portable mock CI does not qualify this compiler on other platforms.
 
 ### KI-039 — Temporary Result retains object payload past lexical release (candidate fix)
 
@@ -69,7 +75,7 @@ record while the isolated object factory also reported zero destructor calls.
 `releases/0.20.30` emits an explicit wrapper release after acquiring the payload.
 `tests/result_factory_cleanup.wio` covers unwrap, propagation, retained aliases,
 error cleanup and repeated creation. The regression passes locally in native
-and VM; the real WioWindow lifecycle fixture also passes in VM. Broader
+and VM; the real WioWindow lifecycle fixture also passes in native and VM. Broader
 qualification remains separate;
 do not claim this candidate is in the published 0.20.29 toolchain.
 
