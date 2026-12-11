@@ -1,6 +1,6 @@
 {
   "name": "collections",
-  "baseline": "0.20.28",
+  "baseline": "0.20.29",
   "sourcePath": "std/collections.wio",
   "sourceSha256": "119d6d4f609f61ad1603341094409c34150879e8c4757918c6d9cf1d38d5c80f",
   "overview": {

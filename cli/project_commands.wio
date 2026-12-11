@@ -13,24 +13,21 @@ use std::uuid as uuid;
 
 realm SelfHostedProject {
     fn HasFlag(args: string[], name: string) -> bool {
-        for value in args {
-            if (value == "--") { break; }
-            if (value == name) { return true; }
+        mut index = 3usize;
+        while (index < args.Count()) {
+            let value = args[index];
+            if (value == "--") break;
+            if (value == name) return true;
+            index += ProjectOptionHasValue(value) ? 2usize : 1usize;
         }
         return false;
     }
 
     fn ArgumentsAfterSeparator(args: string[]) -> string[] {
         mut values: string[] = [];
-        mut afterSeparator = false;
-        mut index = 3usize;
+        mut index = SeparatorIndex(args) + 1usize;
         while (index < args.Count()) {
-            if (afterSeparator) {
-                values.Push(args[index]);
-            }
-            else if (args[index] == "--") {
-                afterSeparator = true;
-            }
+            values.Push(args[index]);
             index += 1usize;
         }
         return values;
@@ -74,11 +71,7 @@ realm SelfHostedProject {
     }
 
     fn RunProcess(command: string, args: string[], workingDirectory: string) -> std::Result<i32> {
-        let launched = process::Run(command, args, workingDirectory);
-        if (launched.IsError()) {
-            return std::Err<i32>(launched.ErrorValue());
-        }
-        return std::Ok<i32>(launched.Value());
+        return SelfHostedCli::RunTool(command, args, workingDirectory);
     }
 
     fn OutputUpToDate(output: string, inputs: string[]) -> bool {
@@ -243,7 +236,7 @@ realm SelfHostedProject {
                 metadata.Value() == signature + "bytecode:" + hash::Sha256(cached.Value()))
             {
                 fs::WriteText?(working, cached.Value());
-                console::PrintLine!("Project VM bytecode: up to date, skipping compiler invocation.");
+                SelfHostedCli::Progress("Project VM bytecode: up to date, skipping compiler invocation.");
                 return std::Ok<i32>(0);
             }
         }
@@ -302,16 +295,16 @@ realm SelfHostedProject {
             PublishVmBytecode?(info, working);
             if (info.wioTarget == "exe")
             {
-                console::PrintLine!("Project VM native support: reusing the standard adapter; no project C++ build.");
+                SelfHostedCli::Progress("Project VM native support: reusing the standard adapter; no project C++ build.");
                 return PackageVmExecutable(info, forceRebuild, info.vmStandardNativeLibrary, working);
             }
 
-            console::PrintLine!("Project VM native support: reusing the standard adapter; no project C++ adapter build.");
-            console::PrintLine!($"Project VM ${info.wioTarget} wrapper: building the embedded-bytecode module and host incrementally.");
+            SelfHostedCli::Progress("Project VM native support: reusing the standard adapter; no project C++ adapter build.");
+            SelfHostedCli::Progress($"Project VM ${info.wioTarget} wrapper: building the embedded-bytecode module and host incrementally.");
             return BuildVmLibrary(info, forceRebuild, info.vmStandardNativeLibrary);
         }
 
-        console::PrintLine!(supported.text.Trim());
+        SelfHostedCli::ToolOutput(supported.text, supported.exitCode != 0);
         return std::Ok<i32>(supported.exitCode);
     }
 
@@ -359,11 +352,11 @@ realm SelfHostedProject {
             let verified = process::Capture?(info.vmRunner, verification, info.projectRoot);
             if (verified.exitCode == 0)
             {
-                console::PrintLine!("Project VM executable: up to date, skipping package invocation.");
+                SelfHostedCli::Progress("Project VM executable: up to date, skipping package invocation.");
                 return std::Ok<i32>(0);
             }
 
-            console::PrintLine!("Project VM executable needs repair; packaging the current build outputs.");
+            SelfHostedCli::Progress("Project VM executable needs repair; packaging the current build outputs.");
         }
 
         mut arguments: string[] = [
@@ -448,7 +441,7 @@ realm SelfHostedProject {
         {
             let standard = BuildVmStandard?(info, forceRebuild, noBuiltin);
             if (standard != 3) return std::Ok<i32>(standard);
-            console::PrintLine!("Project VM native support: building a project-specific adapter.");
+            SelfHostedCli::Progress("Project VM native support: building a project-specific adapter.");
         }
         let compileTarget = backend == "vm" ? "shared" : info.wioTarget;
         let nativeCache = backend == "vm";
@@ -532,7 +525,7 @@ realm SelfHostedProject {
             }
         }
         else {
-            console::PrintLine!("Project Wio compile: up to date, skipping compiler invocation.");
+            SelfHostedCli::Progress("Project Wio compile: up to date, skipping compiler invocation.");
         }
         if (emitMode != "") { return std::Ok<i32>(0); }
         if (backend == "vm")
@@ -600,7 +593,7 @@ realm SelfHostedProject {
         if (forceRebuild or not OutputUpToDate(info.hostOutput, hostInputs)) {
             return RunProcess(info.hostCompiler, hostArgs, info.projectRoot);
         }
-        console::PrintLine!("Project host compile: up to date, skipping host compiler invocation.");
+        SelfHostedCli::Progress("Project host compile: up to date, skipping host compiler invocation.");
         return std::Ok<i32>(0);
     }
 
@@ -755,10 +748,10 @@ realm SelfHostedProject {
         }
         if (HasFlag(args, "--print-command")) {
             let formattedCommand = FormatCommand(executable, runArgs);
-            console::PrintLine!($"Working directory: ${workingDirectory}");
-            console::PrintLine!($"Command: ${formattedCommand}");
+            SelfHostedCli::Progress($"Working directory: ${workingDirectory}");
+            SelfHostedCli::Progress($"Command: ${formattedCommand}");
         }
-        return RunProcess(executable, runArgs, workingDirectory);
+        return SelfHostedCli::Run(executable, runArgs, workingDirectory);
     }
 
     fn ProjectRelative(info: ProjectInfo, file: string) -> string {
@@ -812,24 +805,24 @@ realm SelfHostedProject {
                     compileArgs.Push("--cpp-backend");
                     compileArgs.Push(cppBackend);
                 }
-                console::PrintLine!($"[ BUILD ] ${display}");
+                SelfHostedCli::Progress($"[ BUILD ] ${display}");
                 let compileResult = RunProcess?(info.nativeCore, compileArgs, info.projectRoot);
                 if (compileResult != 0) {
-                    console::PrintLine!($"[ FAIL  ] ${display} (compile)");
+                    SelfHostedCli::ReportError($"[ FAIL  ] ${display} (compile)");
                     return std::Ok<i32>(compileResult);
                 }
             }
             if (not fs::IsFile(output)) {
                 return Failure<i32>($"Expected project test executable does not exist: ${output}");
             }
-            console::PrintLine!($"[ RUN   ] ${display}");
-            let testResult = RunProcess?(output, [], info.testWorkingDirectory);
+            SelfHostedCli::Progress($"[ RUN   ] ${display}");
+            let testResult = SelfHostedCli::Run?(output, [], info.testWorkingDirectory);
             if (testResult != 0) {
-                console::PrintLine!($"[ FAIL  ] ${display} (exit ${testResult})");
+                SelfHostedCli::ReportError($"[ FAIL  ] ${display} (exit ${testResult})");
                 return std::Ok<i32>(testResult);
             }
             passed += 1usize;
-            console::PrintLine!($"[ PASS  ] ${display}");
+            SelfHostedCli::Progress($"[ PASS  ] ${display}");
         }
         let selectedCount = selected.Count();
         console::PrintLine!($"${passed}/${selectedCount} project test(s) passed.");

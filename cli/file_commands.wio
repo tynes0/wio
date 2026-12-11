@@ -1,4 +1,5 @@
 use common;
+use project_commands;
 use std::console as console;
 use std::environment as environment;
 use std::fs as fs;
@@ -20,8 +21,10 @@ realm SelfHostedFile {
             "  wio file lowered-wir [FILE] [--ir-output FILE] [extra compiler args...]\n",
             "  wio file bytecode    [FILE] [--bytecode-output FILE] [extra compiler args...]\n\n",
             "  wio file disassemble BYTECODE_FILE\n\n",
-            "When FILE is omitted, Wio looks for a conventional project entry file and\n",
-            "then falls back to the repository playground entry when available.\n"
+            "When FILE is omitted, Wio uses the discovered manifest entry, or a conventional\n",
+            "entry in the current directory. It never silently selects the repository playground.\n",
+            "File checks inherit an owning project's frontend paths; standalone library files\n",
+            "do not require Entry unless --target exe is selected explicitly.\n"
         ];
         return lines.Join("");
     }
@@ -61,28 +64,19 @@ realm SelfHostedFile {
         return "";
     }
 
-    fn DefaultSource(selfPath: string) -> string {
+    fn DefaultSource(selfPath: string) -> std::Result<string> {
         let projectRoot = FindProjectRoot(fs::CurrentPathRaw());
         if (projectRoot != "") {
-            let entry = ConventionalEntry(projectRoot);
-            if (entry != "") { return entry; }
+            let info = SelfHostedProject::ResolveInfo?(
+                [selfPath, "project", "describe", "--project", projectRoot]);
+            return std::Ok<string>(info.wioEntry);
         }
         let currentEntry = ConventionalEntry(fs::CurrentPathRaw());
-        if (currentEntry != "") { return currentEntry; }
-
-        let repositoryRoot = SelfHostedCli::FindRepositoryRoot(selfPath);
-        if (repositoryRoot != "") {
-            let playground = path::Join3(repositoryRoot, "playground", "main.wio");
-            if (fs::IsFile(playground)) { return playground; }
-        }
-        return path::AbsoluteRaw("main.wio");
+        if (currentEntry != "") { return std::Ok<string>(currentEntry); }
+        return SelfHostedCli::Failure<string>("No Wio source was selected. Specify FILE or run inside a project with a valid manifest entry.");
     }
 
     fn RunOutputRoot(selfPath: string, source: string) -> string {
-        let repositoryRoot = SelfHostedCli::FindRepositoryRoot(selfPath);
-        if (repositoryRoot != "") {
-            return path::Join3(repositoryRoot, ".wio-build", "file-run");
-        }
         let projectRoot = FindProjectRoot(path::ParentPath(source));
         if (projectRoot != "") {
             return path::Join3(projectRoot, ".wio-build", "file-run");
@@ -90,6 +84,43 @@ realm SelfHostedFile {
         return path::JoinAll([
             environment::CacheDirectory(), "Wio", "cache", "file-run"
         ]);
+    }
+
+    fn InSourceRoot(source: string, root: string) -> bool {
+        let relative = path::RelativeRaw(source, root).Replace("\\", "/");
+        return relative != ".." and not relative.StartsWith("../") and not path::IsAbsolute(relative);
+    }
+
+    fn AppendProjectContext(command: ref string[], selfPath: string, source: string, mode: string)
+        -> std::Result<string> {
+        let root = FindProjectRoot(path::ParentPath(source));
+        if (root == "") return std::Ok<string>("");
+        let info = SelfHostedProject::ResolveInfo?([selfPath, "project", "describe", "--project", root]);
+        let isEntry = path::Equivalent(source, info.wioEntry);
+        mut owned = isEntry;
+        for sourceRoot in info.wioSourceRoots {
+            if (InSourceRoot(source, sourceRoot)) { owned = true; }
+        }
+        if (not owned) return std::Ok<string>("");
+        if (mode == "run") {
+            SelfHostedProject::AppendCompilerArguments(command, info, "");
+        }
+        else {
+            SelfHostedProject::AppendFrontendArguments(command, info, "");
+        }
+
+        return std::Ok<string>(isEntry ? info.wioTarget : "static");
+    }
+
+    fn HasTargetOverride(args: string[]) -> bool {
+        mut index = 0usize;
+        while (index < args.Count()) {
+            if (args[index] == "--backend-arg") { index += 2usize; continue; }
+            if (args[index] == "--target" or args[index].StartsWith("--target=")) return true;
+            index += 1usize;
+        }
+
+        return false;
     }
 
     fn SafeStem(source: string) -> string {
@@ -112,11 +143,14 @@ realm SelfHostedFile {
     }
 
     fn ExecuteMode(mode: string, args: string[]) -> std::Result<i32> {
-        mut source = DefaultSource(args[0usize]);
+        mut source = "";
         mut nextIndex = 3usize;
         if (args.Count() > 3usize and not args[3usize].StartsWith("-")) {
             source = path::AbsoluteRaw(args[3usize]);
             nextIndex = 4usize;
+        }
+        else {
+            source = DefaultSource?(args[0usize]);
         }
         if (not fs::IsFile(source)) {
             return SelfHostedCli::Failure<i32>($"Wio source file not found: ${source}");
@@ -141,6 +175,11 @@ realm SelfHostedFile {
         }
 
         mut finalArgs: string[] = [source];
+        let contextTarget = AppendProjectContext?(ref finalArgs, args[0usize], source, mode);
+        if (mode == "check" and not HasTargetOverride(compilerArgs)) {
+            finalArgs.Push("--target");
+            finalArgs.Push(contextTarget == "" ? "static" : contextTarget);
+        }
         if (mode == "run") {
             finalArgs.Push("--run");
         }
@@ -190,6 +229,11 @@ realm SelfHostedFile {
                 finalArgs.Push(argument);
             }
         }
+        if (mode == "check") {
+            return SelfHostedCli::RunTool(
+                SelfHostedCli::NativeCore(args[0usize]), finalArgs, fs::CurrentPathRaw());
+        }
+
         return SelfHostedCli::Run(
             SelfHostedCli::NativeCore(args[0usize]),
             finalArgs,
@@ -220,6 +264,6 @@ realm SelfHostedFile {
             message.Append($"\nDid you mean 'wio file ${suggestion}'?");
         }
         message.Append("\nRun 'wio file --help' to list available file commands.");
-        return SelfHostedCli::Failure<i32>(message);
+        return Argonaut::Fail<i32>(Argonaut::ErrorKind::Parse, message);
     }
 }

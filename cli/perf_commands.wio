@@ -120,7 +120,7 @@ realm SelfHostedPerf {
 
         let iterations = convert::ParseI32?(parser.GetStringOr("ITERATIONS", "1"));
         if (iterations <= 0) {
-            return SelfHostedCli::Failure<i32>("Perf iterations must be at least 1.");
+            return SelfHostedCli::UsageFailure<i32>("Perf iterations must be at least 1.");
         }
         let configuredScratch = parser.GetStringOr("SCRATCH-DIR", "");
         let scratch = configuredScratch == ""
@@ -234,6 +234,6 @@ realm SelfHostedPerf {
             message.Append($"\nDid you mean 'wio perf ${suggestion}'?");
         }
         message.Append("\nRun 'wio perf --help' to list available performance commands.");
-        return SelfHostedCli::Failure<i32>(message);
+        return SelfHostedCli::UsageFailure<i32>(message);
     }
 }

@@ -40,6 +40,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Qualify selection logic independently of patch scope
+        run: python -m unittest discover -s tests/tools -p test_impact_selection.py -v
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
       - name: Configure registered test inventory
@@ -47,11 +49,22 @@ jobs:
       - name: Build only the affected SDK version contract
         run: cmake --build build --target wio_sdk_version_contract_test --config Release
       - name: Explain this patch from labels and transitive area mappings
+        id: plan
+        continue-on-error: true
         run: >
           python tools/testing/impact.py plan --base-env IMPACT_BASE
           --build build --config Release --platform "${{ matrix.os }}"
           --output build/impact/plan.json
+      - name: Preserve explicit review requests without executing a truncated plan
+        if: steps.plan.outcome == 'failure'
+        run: >
+          python -c "import json,pathlib,subprocess;
+          p=json.loads(pathlib.Path('build/impact/plan.json').read_text(encoding='utf-8'));
+          assert p['schemaVersion']==1 and p['kind']=='wio-test-impact-plan' and p['requiresReview'] is True;
+          assert p['headCommit']==subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();
+          print('::warning::Automatic selection requires explicit scope review. No selected tests were executed here; this is NOT compiler qualification. See plan.json and the independent scoped product workflow.')"
       - name: Execute the exact selected gates and save evidence
+        if: steps.plan.outcome == 'success'
         run: >
           python tools/testing/impact.py run --plan build/impact/plan.json
           --output build/impact/evidence.json

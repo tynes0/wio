@@ -72,8 +72,10 @@ IR/pipeline boundaries shipped in **0.20.26**. Build/cache/artifact safety is
 implemented and qualified for **0.20.27** (distribution publication has its own
 receipts). The inserted **0.20.28 declaration/signature + system parity, safe
 clean rebuild and web crawlability** patch precedes **0.20.29 CLI contracts** and
-**0.20.30 integrated acceptance/closure**. External module implementation remains
-deferred. The detailed stable KI/20X mapping
+**0.20.30 integrated acceptance/closure**. Accepted 2026-12-11: the bounded
+source-package core moves next to **0.20.31+**, preserving that clean baseline
+and the existing 0.21.x language/std plan. Full distribution/binary module and
+SDK qualification stays in 0.23.x. The detailed stable KI/20X mapping
 is in [the consolidated delivery table](docs/WIO_V1_RELEASE_PLAN.md#consolidated-remaining-020x-deliveries-accepted-2026-12-04).
 This supersedes the old future one-issue-per-release numbering, not published
 versions or the later heavy optimization families. Evidence-only closure does
@@ -446,6 +448,14 @@ cycle collection retain their separately documented future scope.
    Implement `wio add/remove/update/restore`, lockfiles, semantic version
    resolution, checksums, registries, Git/path dependencies, offline cache,
    transitive native assets, platform variants, and reproducible builds.
+
+   Accepted 2026-12-11: first deliver package-owned imports, public/internal
+   boundaries, local/transitive source dependencies and native inputs in
+   0.20.31+. Keep short imports ergonomic inside the package and qualified
+   imports outside. Registry/binary distribution and full SDK acceptance remain
+   later. The accepted decisions, optional independent repositories, versions,
+   Myro preparation and library/IDE schedule are in
+   `docs/WIO_PACKAGE_ECOSYSTEM_PLAN.md`.
 
 2. [ ] Publish official native packages.
    Start with `wio-raylib`, SDL, ImGui, SQLite, HTTP/TLS, and a C ABI helper.

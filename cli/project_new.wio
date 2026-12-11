@@ -1,4 +1,5 @@
 use argonaut;
+use common;
 use std::console as console;
 use std::fs as fs;
 use std::path as path;
@@ -19,7 +20,7 @@ realm SelfHostedProject {
     }
 
     fn Failure<T>(message: string) -> std::Result<T> {
-        return Argonaut::Fail<T>(Argonaut::ErrorKind::Parse, message);
+        return SelfHostedCli::Failure<T>(message);
     }
 
     fn JoinLines(lines: string[]) -> string {
@@ -368,6 +369,7 @@ realm SelfHostedProject {
 
     fn RunNew(args: string[]) -> std::Result<i32> {
         mut parser = Argonaut::Parser();
+        SelfHostedCli::AddOutputOptions?(ref parser);
         mut name = Argonaut::Argument("NAME");
         name.SetDescription("Project name and generated directory name.");
         parser.Add?(name.Required?());
@@ -396,6 +398,7 @@ realm SelfHostedProject {
         }
 
         parser.Parse?(commandArgs);
+        SelfHostedCli::ApplyOutputOptions?(parser);
         if (parser.GetFlag("HELP")) {
             console::Print(parser.Help());
             return std::Ok<i32>(0);

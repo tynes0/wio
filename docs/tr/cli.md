@@ -20,9 +20,10 @@ derleyici geliştirme, proje build'i ve dağıtım paketlemesini ayırır.
 | `wio file bytecode FILE` | Bytecode üretmek |
 | `wio file disassemble FILE` | Bytecode çıktısını incelemek |
 
-Kütüphane dosyası Entry içermek zorunda değildir. Kontrolde kütüphane hedefi/
-bağlamı seçin; her `.wio` dosyasını executable saymayın. Import/native include
-yolları manifest'ten geliyorsa proje kontrolünü tercih edin.
+Kütüphane dosyası Entry içermek zorunda değildir: bağımsız `file check`
+varsayılan olarak kütüphane hedefi kullanır. Projeye ait dosyalar manifest'in
+frontend yollarını devralır; `--target exe` açıkça Entry ister. Proje entry
+kontrolünde manifest hedefi korunur. [Bulma ve yol kurallarına](projects.md#bulma-ve-açık-ayarlar) bakın.
 
 ## Projeler
 
@@ -72,11 +73,27 @@ editör/build sisteminden başlatırken birleştirilmiş shell string'i yerine a
 
 ## Tanılar ve çıkış durumu
 
-Sıfır olmayan çıkış istenen işlemin başarısız olduğunu belirtir. Araçlarda
-compiler/backend stderr'ini ve kaynak konumlarını koruyun. Analysis-only başarı
+Wio tanı ve ilerleme mesajlarını stderr'e; yardım, JSON açıklama, kaynak/IR
+dökümü ve uygulama çıktısını stdout'a yazar. Başarı 0, CLI kullanım hatası 2,
+işlemsel hata 1 döndürür. Başlatılan uygulamanın çıkış kodu aynen korunur.
+Analysis-only başarı
 C++ template veya link girdisini doğrulamaz. Frontend hatası, native build
 hatası ve VM çalışma zamanı hatasını ayırmak için `project describe` ve
 [sorun giderme](troubleshooting.md) bölümünü kullanın.
+
+Komuttan önceki `--quiet`/`-q`, `--verbose`, `--color auto|always|never` CLI
+sunumunu ayarlar; proje komutları bunları kendi seçenekleri arasında da kabul
+eder. Baştaki `--no-color`, `--color never` eşdeğeridir. Quiet ve verbose
+birlikte kullanılamaz. Otomatik renk `NO_COLOR` ve yönlendirilmiş stderr'i
+dikkate alır; açık always bu otomatik politikayı geçersiz kılar. Quiet yalnızca
+bilinen Wio ilerlemesini bastırır; tanıları, sınıflandırılamayan harici araç
+çıktısını veya uygulama I/O'sunu silmez. Verbose, hassas olabilecek argüman
+değerleri yerine araç yolu, argüman sayısı ve çalışma dizinini gösterir.
+Ham compiler/file-run alt süreçleri stream'leri devralır: CLI renk/quiet
+politikası bunların dökümlerini veya uygulama çıktısını yakalayıp değiştirmez.
+
+CMake proje adaptörü ve `scripts/Invoke-WioProject.ps1`, hazır/kurulu CLI ister.
+Hiçbiri derleyiciyi örtülü olarak yeniden derlemez/bootstrap etmez.
 
 ## Run argümanları ve çıktı inceleme
 

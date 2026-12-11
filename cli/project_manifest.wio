@@ -208,6 +208,7 @@ realm SelfHostedProject {
     fn FindRuntimeStaticLibrary(root: string) -> string {
         let candidates = [
             path::JoinAll([root, "runtime", "lib", "libwio_runtime.a"]),
+            path::JoinAll([root, "build", "current", "runtime", "backend", "libwio_runtime.a"]),
             path::JoinAll([root, "build", "runtime", "backend", "libwio_runtime.a"]),
             path::JoinAll([root, "build-codex-learn-mingw", "runtime", "backend", "libwio_runtime.a"])
         ];
@@ -236,6 +237,10 @@ realm SelfHostedProject {
     fn ResolveManifest(projectValue: string) -> std::Result<string> {
         mut current = projectValue == "" ? fs::CurrentPathRaw() : path::AbsoluteRaw(projectValue);
         if (fs::IsFile(current)) {
+            if (path::Extension(current).ToLower() == ".json") {
+                return Failure<string>("Legacy JSON project manifests are not supported by this CLI. Convert the selected file to wio.makewio; it will not be guessed or ignored.");
+            }
+
             return std::Ok<string>(current);
         }
         if (not fs::IsDirectory(current)) {
@@ -244,13 +249,27 @@ realm SelfHostedProject {
 
         while (current != "") {
             let primary = path::Join(current, "wio.makewio");
+            let compatibility = path::Join(current, "makewio");
+            let legacy = path::Join(current, "wio.project.json");
+            let manifests = (fs::IsFile(primary) ? 1 : 0) +
+                (fs::IsFile(compatibility) ? 1 : 0) + (fs::IsFile(legacy) ? 1 : 0);
+            if (manifests > 1) {
+                return Failure<string>($"Ambiguous project manifests in ${current}. Select the exact manifest file with --project.");
+            }
+
             if (fs::IsFile(primary)) {
                 return std::Ok<string>(primary);
             }
-            let compatibility = path::Join(current, "makewio");
             if (fs::IsFile(compatibility)) {
                 return std::Ok<string>(compatibility);
             }
+            if (fs::IsFile(legacy)) {
+                return Failure<string>($"Legacy JSON project manifest found at ${legacy}. Convert it to wio.makewio; parent projects will not be selected instead.");
+            }
+            if (projectValue != "") {
+                return Failure<string>($"No project manifest was found in the explicitly selected directory: ${current}");
+            }
+
             let parent = path::ParentPath(current);
             if (parent == current) {
                 break;
@@ -272,7 +291,18 @@ realm SelfHostedProject {
             value == "--working-directory" or value == "--arg" or value == "--filter" or
             value == "--output-dir" or value == "--backend" or value == "--cpp-backend" or
             value == "--ir-output" or value == "--bytecode-output" or
-            value == "--backend-arg" or value == "--vm-runner" or value == "--vm-instruction-limit";
+            value == "--backend-arg" or value == "--vm-runner" or value == "--vm-instruction-limit" or
+            value == "--color";
+    }
+
+    fn SeparatorIndex(args: string[]) -> usize {
+        mut index = 3usize;
+        while (index < args.Count()) {
+            if (args[index] == "--") return index;
+            index += ProjectOptionHasValue(args[index]) ? 2usize : 1usize;
+        }
+
+        return args.Count();
     }
 
     fn OptionValues(args: string[], name: string) -> string[]
@@ -300,11 +330,9 @@ realm SelfHostedProject {
         return values;
     }
 
-    fn ProjectValue(args: string[]) -> string {
-        let explicitProject = OptionValue(args, "--project", "");
-        if (explicitProject != "") {
-            return explicitProject;
-        }
+    fn ProjectValue(args: string[]) -> std::Result<string> {
+        let explicitProjects = OptionValues(args, "--project");
+        mut positional = "";
         mut index = 3usize;
         while (index < args.Count()) {
             let value = args[index];
@@ -316,11 +344,29 @@ realm SelfHostedProject {
                 continue;
             }
             if (not value.StartsWith("-")) {
-                return value;
+                if (value == "") {
+                    return Argonaut::Fail<string>(Argonaut::ErrorKind::Parse,
+                        "A positional project path must not be empty.");
+                }
+                positional = value;
+                break;
             }
             index += 1usize;
         }
-        return ".";
+        if (explicitProjects.Count() != 0usize and positional != "") {
+            return Argonaut::Fail<string>(Argonaut::ErrorKind::Parse,
+                "Choose a positional project path or --project, not both.");
+        }
+
+        if (explicitProjects.Count() != 0usize) {
+            if (explicitProjects[0usize] == "") {
+                return Argonaut::Fail<string>(Argonaut::ErrorKind::Parse, "--project requires a non-empty path.");
+            }
+
+            return std::Ok<string>(explicitProjects[0usize]);
+        }
+
+        return std::Ok<string>(positional);
     }
 
     fn VmInstructionLimit(value: string) -> std::Result<u64>
@@ -339,7 +385,7 @@ realm SelfHostedProject {
 
     fn ResolveInfo(args: string[]) -> std::Result<ProjectInfo> {
         mut info = ProjectInfo();
-        info.manifestFile = ResolveManifest?(ProjectValue(args));
+        info.manifestFile = ResolveManifest?(ProjectValue?(args));
         info.projectRoot = path::ParentPath(info.manifestFile);
         let manifest = ParseManifest?(info.manifestFile);
         info.name = ManifestValue(manifest, "name", "");
@@ -347,7 +393,11 @@ realm SelfHostedProject {
             return Failure<ProjectInfo>("Project manifest is missing a non-empty 'name'.");
         }
         info.templateName = ManifestValue(manifest, "template", "");
-        info.config = OptionValue(args, "--config", ManifestValue(manifest, "build.config", "Debug"));
+        info.config = OptionValue(args, "--config",
+            ManifestValue(manifest, "build.config", ManifestValue(manifest, "toolchain.config", "Debug")));
+        if (info.config.Trim() == "") {
+            return Argonaut::Fail<ProjectInfo>(Argonaut::ErrorKind::Parse, "Build configuration must not be empty.");
+        }
         let buildOverride = OptionValue(args, "--build-dir", "");
         let buildValue = buildOverride == "" ? ManifestValue(manifest, "build.buildDir", ".wio-build") : buildOverride;
         info.buildDirectory = path::AbsoluteFromRaw(info.projectRoot, buildValue);
@@ -591,6 +641,8 @@ realm SelfHostedProject {
         description += ", \"getter\": " + serialization::QuoteJson(info.vmGetter) + "},\n";
         description += "  \"host\": {\"enabled\": " + hostEnabled;
         description += ", \"output\": " + serialization::QuoteJson(info.hostOutput) + "},\n";
+        description += "  \"runtime\": {\"staticLibrary\": " + serialization::QuoteJson(info.runtimeStaticLibrary) + "},\n";
+        description += "  \"sdk\": {\"includeDirectory\": " + serialization::QuoteJson(info.sdkIncludeDirectory) + "},\n";
         description += "  \"run\": {\"workingDirectory\": ";
         description += serialization::QuoteJson(info.runWorkingDirectory) + "}\n";
         description += "}";

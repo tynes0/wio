@@ -91,11 +91,18 @@ namespace wio
     {
         AppData gAppData;
         using namespace driver::detail;
+
+        template <class... Args>
+        void writeCliData(const std::string& format, Args&&... args)
+        {
+            filesystem::writeStdout(common::formatString(format, std::forward<Args>(args)...) + "\n");
+        }
+
         [[noreturn]] void exitWithCliError(std::string_view message)
         {
             logPlainDiagnosticError("cli", message);
             // NOLINTNEXTLINE(concurrency-mt-unsafe)
-            exit(EXIT_FAILURE);
+            exit(2);
         }
 
         std::filesystem::path getCompileTimeDefaultRootDir()
@@ -941,34 +948,34 @@ namespace wio
                                const std::vector<std::string>& linkLibraries,
                                const std::vector<std::string>& backendArgs)
         {
-            WIO_LOG_INFO("Resolved backend configuration:");
-            WIO_LOG_INFO("  Target: {}", buildTargetToString(gAppData.buildTarget));
-            WIO_LOG_INFO("  C++ generator: {}", gAppData.cppBackend == "wir" ? "Lowered WIR" : "legacy AST");
-            WIO_LOG_INFO("  Source: {}", pathToDisplayString(sourcePath));
-            WIO_LOG_INFO("  Generated C++: {}", pathToDisplayString(cppPath));
-            WIO_LOG_INFO("  Backend output: {}", pathToDisplayString(outputPath));
-            WIO_LOG_INFO("  Toolchain roots: {}", formatPathValuesForDisplay(getToolchainRootCandidates()));
-            WIO_LOG_INFO("  Backend compiler: {}", getBackendCompiler());
+            writeCliData("Resolved backend configuration:");
+            writeCliData("  Target: {}", buildTargetToString(gAppData.buildTarget));
+            writeCliData("  C++ generator: {}", gAppData.cppBackend == "wir" ? "Lowered WIR" : "legacy AST");
+            writeCliData("  Source: {}", pathToDisplayString(sourcePath));
+            writeCliData("  Generated C++: {}", pathToDisplayString(cppPath));
+            writeCliData("  Backend output: {}", pathToDisplayString(outputPath));
+            writeCliData("  Toolchain roots: {}", formatPathValuesForDisplay(getToolchainRootCandidates()));
+            writeCliData("  Backend compiler: {}", getBackendCompiler());
 
             if (gAppData.buildTarget == BuildTarget::StaticLibrary)
-                WIO_LOG_INFO("  Backend archiver: {}", getBackendArchiver());
+                writeCliData("  Backend archiver: {}", getBackendArchiver());
 
-            WIO_LOG_INFO("  Runtime include dir: {}", pathToDisplayString(runtimeIncludeDir));
-            WIO_LOG_INFO("  SDK include dir: {}", pathToDisplayString(sdkIncludeDir));
-            WIO_LOG_INFO("  Std source dir: {}", pathToDisplayString(stdSourceDir));
-            WIO_LOG_INFO("  Runtime library: {}", pathToDisplayString(runtimeLibraryPath));
-            WIO_LOG_INFO("  Backend system include dirs: {}", formatPathValuesForDisplay(systemIncludeDirs));
-            WIO_LOG_INFO("  User include dirs: {}", formatStringValuesForDisplay(includeDirs));
-            WIO_LOG_INFO("  User link dirs: {}", formatStringValuesForDisplay(linkDirs));
-            WIO_LOG_INFO("  Link libraries: {}", formatStringValuesForDisplay(linkLibraries));
-            WIO_LOG_INFO("  Backend args: {}", formatStringValuesForDisplay(backendArgs));
+            writeCliData("  Runtime include dir: {}", pathToDisplayString(runtimeIncludeDir));
+            writeCliData("  SDK include dir: {}", pathToDisplayString(sdkIncludeDir));
+            writeCliData("  Std source dir: {}", pathToDisplayString(stdSourceDir));
+            writeCliData("  Runtime library: {}", pathToDisplayString(runtimeLibraryPath));
+            writeCliData("  Backend system include dirs: {}", formatPathValuesForDisplay(systemIncludeDirs));
+            writeCliData("  User include dirs: {}", formatStringValuesForDisplay(includeDirs));
+            writeCliData("  User link dirs: {}", formatStringValuesForDisplay(linkDirs));
+            writeCliData("  Link libraries: {}", formatStringValuesForDisplay(linkLibraries));
+            writeCliData("  Backend args: {}", formatStringValuesForDisplay(backendArgs));
         }
 
         void dumpTokens(const std::vector<Token>& tokens)
         {
             for (const auto& token : tokens)
             {
-                WIO_LOG_INFO("[{}:{}] {:<24} '{}'", token.loc.line, token.loc.column, tokenTypeToString(token.type),
+                writeCliData("[{}:{}] {:<24} '{}'", token.loc.line, token.loc.column, tokenTypeToString(token.type),
                              escapeTokenValueForDisplay(token.value));
             }
         }
@@ -1751,13 +1758,13 @@ namespace wio
         }
         catch (const Argonaut::HelpRequestedException& e)
         {
-            WIO_LOG_INFO("{}", e.what());
+            writeCliData("{}", e.what());
             // NOLINTNEXTLINE(concurrency-mt-unsafe)
             exit(EXIT_SUCCESS);
         }
         catch (const Argonaut::VersionRequestedException& e)
         {
-            WIO_LOG_INFO("{}", e.what());
+            writeCliData("{}", e.what());
             // NOLINTNEXTLINE(concurrency-mt-unsafe)
             exit(EXIT_SUCCESS);
         }

@@ -515,13 +515,21 @@ packaging almost identical revisions.
 | **0.20.27** | Build/artifact safety: remaining native warm-preparation/latency gate, KI-016 long staging paths, KI-017 Unicode wrappers, and 20X-07 cancellation/process-tree/temp/lock/last-good-output lifecycle. |
 | **0.20.28** | Correctness insertion: separate declaration/name collection from callable and field signatures; resolve application system ownership after the import closure, with native/VM lifecycle parity. Audit and safely clean reproducible build outputs, rebuild from clean outputs, and repair crawlable web documentation/AI-reader entry points. External module implementation remains deferred. |
 | **0.20.29** | Daily CLI contract: 20X-05 discovery/manifest/config/file-library/path/argv behavior and 20X-06 exit/stdout/stderr/quiet/verbose/color/machine output. Full diagnostic redesign stays in 0.22.x. |
-| **0.20.30** | Installed acceptance/closure: KI-005 docs/register consistency and 20X-09 installed native/VM console/library/GUI check/build/run/test/package matrix; remaining regressions including open KI-036 borrowed nullable opaque ABI failure, and product-version alignment. |
+| **0.20.30** | Installed acceptance/closure: KI-005 docs/register consistency and 20X-09 installed native/VM console/library/GUI check/build/run/test/package matrix; remaining regressions including open KI-036 borrowed nullable opaque ABI failure and KI-037 Windows redirected newline mismatch, and product-version alignment. |
+| **0.20.31+** | Accepted 2026-12-11: bounded early source-package core after the 0.20.30 baseline: package-owned imports/public boundaries, local/transitive dependencies and native build inputs. Preserve the closed baseline and existing 0.21.x language/std scope; full distribution/binary SDK acceptance remains 0.23.x. |
 
 20X-08 impact-based test selection was delivered in 0.20.11 and applies to every
 slice, not another future release. Keep the accepted macOS safe cache bypass;
 it is not cache parity. The final closure row is an acceptance milestone: if it
 only adds evidence and no releasable product change, attach that evidence to
 the latest qualified patch rather than publishing an artificial empty release.
+
+The 2026-12-11 owner decision keeps 0.20.30 as the existing scope's clean baseline,
+then permits source-package work in 0.20.31+ without reopening its accepted
+correctness gates or changing the 0.21.x plan. Window/Graphics/GUI/Audio are
+independently versioned optional repositories; WioIDE is a separate application.
+See [the package/ecosystem contract](WIO_PACKAGE_ECOSYSTEM_PLAN.md) for accepted
+import ergonomics, native-state ownership, directory layout and delivery order.
 
 Owner decision (2026-12-05): the public core version sequence skips directly
 from 0.20.22 to 0.20.24. The 0.20.23 Windows candidate remains withheld following

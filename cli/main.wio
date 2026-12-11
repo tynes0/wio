@@ -67,11 +67,12 @@ fn AddProjectBase(parser: ref Argonaut::Parser, rebuild: bool) -> std::UnitResul
     AddMultiOption?(parser, "BACKEND-ARG", ["--backend-arg"], "Append one native C++ compiler argument (repeatable).");
     AddOption?(parser, "VM-RUNNER", ["--vm-runner"], "Override the VM runner used for executable packaging.");
     AddOption?(parser, "BUILD-DIR", ["--build-dir"], "Optional project build directory override.");
-    AddOption?(parser, "CPP-BACKEND", ["--cpp-backend"], "Select C++ generation input: legacy or wir (experimental).");
+    AddOption?(parser, "CPP-BACKEND", ["--cpp-backend"], "Select C++ generation input: wir (default) or legacy compatibility.");
     if (rebuild) {
         AddFlag?(parser, "REBUILD", ["--rebuild", "--configure"], "Force recompilation.");
     }
     AddFlag?(parser, "HELP", ["--help", "-h"], "Show this help menu.");
+    SelfHostedCli::AddOutputOptions?(parser);
     return std::OkUnit();
 }
 
@@ -132,10 +133,14 @@ fn ValidateProjectCommand(args: string[]) -> std::Result<bool> {
     mut commandArgs: string[] = [$"wio project ${command}"];
     mut index = 3usize;
     while (index < args.Count()) {
-        if (command == "run" and args[index] == "--") {
+        if (command == "run" and index == SelfHostedProject::SeparatorIndex(args)) {
             break;
         }
         commandArgs.Push(args[index]);
+        if (SelfHostedProject::ProjectOptionHasValue(args[index]) and index + 1usize < args.Count()) {
+            index += 1usize;
+            commandArgs.Push(args[index]);
+        }
         index += 1usize;
     }
 
@@ -143,17 +148,60 @@ fn ValidateProjectCommand(args: string[]) -> std::Result<bool> {
     if (parsed.IsError()) {
         return std::Err<bool>(parsed.ErrorValue());
     }
+    SelfHostedCli::ApplyOutputOptions?(parser);
     if (parser.GetFlag("HELP")) {
         console::Print(parser.Help());
         return std::Ok<bool>(true);
     }
+
+    let backend = SelfHostedProject::OptionValue(args, "--backend", "native");
+    let cppBackend = SelfHostedProject::OptionValue(args, "--cpp-backend", "wir");
+    if (backend != "native" and backend != "vm") {
+        return Argonaut::Fail<bool>(Argonaut::ErrorKind::Parse,
+            "--backend must be native or vm.");
+    }
+    if (cppBackend != "wir" and cppBackend != "legacy") {
+        return Argonaut::Fail<bool>(Argonaut::ErrorKind::Parse,
+            "--cpp-backend must be wir or legacy.");
+    }
+    mut emitCount = 0;
+    for option in ["--emit-cpp", "--emit-typed-wir", "--emit-lowered-wir", "--emit-bytecode"] {
+        if (SelfHostedProject::HasFlag(args, option)) { emitCount += 1; }
+    }
+    if (emitCount > 1 or (backend == "vm" and emitCount != 0)) {
+        return Argonaut::Fail<bool>(Argonaut::ErrorKind::Parse,
+            "Choose one emission mode with --backend native, or --backend vm without an explicit emission mode.");
+    }
+    if (backend == "vm" and cppBackend == "legacy") {
+        return Argonaut::Fail<bool>(Argonaut::ErrorKind::Parse,
+            "--backend vm requires canonical WIR; --cpp-backend legacy is unsupported.");
+    }
+    if (SelfHostedProject::HasFlag(args, "--no-build") and
+        (SelfHostedProject::HasFlag(args, "--rebuild") or SelfHostedProject::HasFlag(args, "--configure"))) {
+        return Argonaut::Fail<bool>(Argonaut::ErrorKind::Parse,
+            "--no-build cannot be combined with --rebuild or --configure.");
+    }
+    if ((SelfHostedProject::OptionValues(args, "--ir-output").Count() != 0usize and
+         not SelfHostedProject::HasFlag(args, "--emit-typed-wir") and
+         not SelfHostedProject::HasFlag(args, "--emit-lowered-wir")) or
+        (SelfHostedProject::OptionValues(args, "--bytecode-output").Count() != 0usize and
+         not SelfHostedProject::HasFlag(args, "--emit-bytecode"))) {
+        return Argonaut::Fail<bool>(Argonaut::ErrorKind::Parse,
+            "Output overrides require their matching WIR/bytecode emission mode.");
+    }
+    let budgets = SelfHostedProject::OptionValues(args, "--vm-instruction-limit");
+    if (budgets.Count() > 1usize or (budgets.Count() != 0usize and backend != "vm")) {
+        return Argonaut::Fail<bool>(Argonaut::ErrorKind::Parse,
+            "Specify --vm-instruction-limit once and only with --backend vm.");
+    }
+    if (budgets.Count() != 0usize) { SelfHostedProject::VmInstructionLimit?(budgets[0usize]); }
     return std::Ok<bool>(false);
 }
 
 fn ExitResult(value: std::Result<i32>) -> i32 {
     if (value.IsError()) {
-        console::PrintLine!(value.ErrorValue().message);
-        return 1;
+        SelfHostedCli::ReportError(value.ErrorValue().message);
+        return SelfHostedCli::ErrorExitCode(value.ErrorValue());
     }
     return value.Value();
 }
@@ -166,6 +214,16 @@ fn Entry(args: string[]) -> i32
 }
 
 fn ExecuteCli(args: string[]) -> i32 {
+    let normalized = SelfHostedCli::LeadingOutputOptions(args);
+    if (normalized.IsError()) {
+        SelfHostedCli::ReportError(normalized.ErrorValue().message);
+        return 2;
+    }
+
+    return DispatchCli(normalized.Value());
+}
+
+fn DispatchCli(args: string[]) -> i32 {
     if (args.Count() == 2usize and args[1usize] == "--self-hosted-info") {
         console::PrintLine!("Wio self-hosted CLI: Argonaut-Wio bootstrap");
         return 0;
@@ -183,6 +241,10 @@ fn ExecuteCli(args: string[]) -> i32 {
     if (args[1usize] == "--help" or args[1usize] == "-h") {
         console::Print(SelfHostedGlobal::Help());
         return 0;
+    }
+
+    if (SelfHostedCli::IsCompilerInput(args[1usize])) {
+        return ExitResult(SelfHostedCli::RunCompiler(args));
     }
 
     mut cliArgs = args[1usize] == "help"
@@ -217,12 +279,7 @@ fn ExecuteCli(args: string[]) -> i32 {
     }
 
     if (cliArgs.Count() >= 3usize and cliArgs[1usize] == "project" and cliArgs[2usize] == "new") {
-        let generated = SelfHostedProject::RunNew(cliArgs);
-        if (generated.IsError()) {
-            console::PrintLine!(generated.ErrorValue().message);
-            return 1;
-        }
-        return generated.Value();
+        return ExitResult(SelfHostedProject::RunNew(cliArgs));
     }
 
     if (cliArgs.Count() >= 2usize and cliArgs[1usize] == "file") {
@@ -273,17 +330,12 @@ fn ExecuteCli(args: string[]) -> i32 {
 
     let validation = ValidateProjectCommand(cliArgs);
     if (validation.IsError()) {
-        console::PrintLine!(validation.ErrorValue().message);
+        SelfHostedCli::ReportError(validation.ErrorValue().message);
         return 2;
     }
     if (validation.Value()) {
         return 0;
     }
 
-    let run = SelfHostedProject::Execute(command, cliArgs);
-    if (run.IsError()) {
-        console::PrintLine!(run.ErrorValue().message);
-        return 1;
-    }
-    return run.Value();
+    return ExitResult(SelfHostedProject::Execute(command, cliArgs));
 }

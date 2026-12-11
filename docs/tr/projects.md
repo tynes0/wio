@@ -76,11 +76,30 @@ yeni paket çıktı dizini seçin.
 
 ## Bulma ve açık ayarlar
 
-Manifest bulmada `wio.makewio`, sonra `makewio` tercih edilir; eski JSON yalnız
-uyumluluk girdisidir. Entry sırası `wio/module.wio`, `wio/main.wio`,
-`src/module.wio`, `src/main.wio`, `main.wio` şeklindedir. Normal kaynak kökünde
-tek `.wio` bulunması eksik entry'yi çözebilir; belirsiz projede açık yazılmalıdır.
-Klasördeki her dosya değil, entry ve import kapanımı derlenir.
+Seçici verilmezse çalışma dizininden başlayıp `wio.makewio` veya `makewio`
+içeren en yakın üst dizine doğru aranır. Açıkça seçilen dizin kesindir: üst
+dizinden manifest ödünç alınmaz. Aynı dizinde birden fazla tanınan manifest
+varsa `--project DOSYA` ile tam dosyayı seçin. Eski `wio.project.json` algılanır
+ama dönüştürme önerisiyle reddedilir; okunmaz veya sessizce atlanmaz.
+PROJECT ile `--project` birlikte verilmez.
+
+`wio.entry` açıkça yazılmalıdır (uyumluluk varsayılanı `wio/module.wio`).
+Klasördeki her dosya değil, bu entry ve import kapanımı derlenir. Yapılandırma
+önceliği CLI `--config`, `build.config`, `toolchain.config`, ardından `Debug`
+şeklindedir. Proje seçicileri çağıranın çalışma dizinine; `--build-dir` ve
+`--cwd` dahil projeye ait yollar seçilen proje köküne göredir.
+
+`file check DOSYA`, yalnızca sahip manifest'in entry dosyası veya tanımlı
+kaynak köklerindeki dosyalar için frontend yollarını devralır. Diğer dosyalar
+varsayılan olarak bağımsız kütüphanedir; `--target exe` açıkça Entry ister.
+DOSYA atlanırsa önce bulunan manifest'in entry'si; proje dışında yalnızca
+mevcut dizindeki geleneksel giriş yolları denenir. Derleyici deposunun
+playground dosyasına sessizce geçilmez.
+
+`cmake/WioProject.cmake` hazır bir CLI kullanır (`WIO_EXECUTABLE` ile seçilebilir).
+Configure/describe ve `_check`, `_build`, `_run` hedefleri Wio'yu bootstrap
+etmez ve PowerShell gerektirmez. `_run` bir kez build edip `--no-build` kullanır.
+`project describe`, çözülmüş runtime/static-library ve SDK include yollarını sunar.
 
 | Ayar | Varsayılan veya rol |
 | --- | --- |

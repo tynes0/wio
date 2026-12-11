@@ -12,12 +12,18 @@ Direct compiler switches belong after a source filename. File commands forward s
 | `--force` | Generate into an existing directory. | — |
 | `--template <value>` | Project template. | — |
 | `--output-dir <value>` | Generated project parent directory. | — |
+| `--verbose` | Show Wio tool invocation details on stderr. | — |
+| `--color <value>` | Diagnostic color policy: auto, always, or never. | — |
+| `--quiet, -q` | Suppress Wio progress; retain diagnostics and program output. | — |
 
 ## wio project describe
 
 | Option | Meaning | Repeatable |
 | --- | --- | --- |
-| `--cpp-backend <value>` | Select C++ generation input: legacy or wir (experimental). | — |
+| `--verbose` | Show Wio tool invocation details on stderr. | — |
+| `--color <value>` | Diagnostic color policy: auto, always, or never. | — |
+| `--quiet, -q` | Suppress Wio progress; retain diagnostics and program output. | — |
+| `--cpp-backend <value>` | Select C++ generation input: wir (default) or legacy compatibility. | — |
 | `--build-dir <value>` | Optional project build directory override. | — |
 | `--help, -h` | Show this help menu. | — |
 | `--vm-runner <value>` | Override the VM runner used for executable packaging. | — |
@@ -30,7 +36,10 @@ Direct compiler switches belong after a source filename. File commands forward s
 | Option | Meaning | Repeatable |
 | --- | --- | --- |
 | `--backend <value>` | Select project execution backend: native or vm. | — |
-| `--cpp-backend <value>` | Select C++ generation input: legacy or wir (experimental). | — |
+| `--verbose` | Show Wio tool invocation details on stderr. | — |
+| `--color <value>` | Diagnostic color policy: auto, always, or never. | — |
+| `--quiet, -q` | Suppress Wio progress; retain diagnostics and program output. | — |
+| `--cpp-backend <value>` | Select C++ generation input: wir (default) or legacy compatibility. | — |
 | `--build-dir <value>` | Optional project build directory override. | — |
 | `--help, -h` | Show this help menu. | — |
 | `--vm-runner <value>` | Override the VM runner used for executable packaging. | — |
@@ -46,16 +55,19 @@ Direct compiler switches belong after a source filename. File commands forward s
 | `--bytecode-output <value>` | Override the emitted .wiob output path. | — |
 | `--ir-output <value>` | Override the emitted WIR output path. | — |
 | `--emit-bytecode` | Emit a verified portable .wiob module. | — |
-| `--no-builtin, -B` | Do not merge built-in Wio modules into the inspected program. | — |
-| `--emit-typed-wir` | Emit analyzed Typed WIR and stop before lowering. | — |
-| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
 | `--vm-instruction-limit <value>` | VM executable instruction budget per invocation; 0 = unlimited (default). | — |
-| `--emit-lowered-wir` | Emit canonical Lowered WIR and stop before backend code generation. | — |
-| `--emit-cpp` | Keep generated C++ and stop before backend compilation. | — |
+| `--no-builtin, -B` | Do not merge built-in Wio modules into the inspected program. | — |
+| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
 | `--vm-runner <value>` | Override the VM runner used for executable packaging. | — |
-| `--cpp-backend <value>` | Select C++ generation input: legacy or wir (experimental). | — |
+| `--cpp-backend <value>` | Select C++ generation input: wir (default) or legacy compatibility. | — |
 | `--project <value>` | Project directory or makewio manifest path. | — |
 | `--rebuild, --configure` | Force recompilation. | — |
+| `--quiet, -q` | Suppress Wio progress; retain diagnostics and program output. | — |
+| `--emit-typed-wir` | Emit analyzed Typed WIR and stop before lowering. | — |
+| `--color <value>` | Diagnostic color policy: auto, always, or never. | — |
+| `--emit-lowered-wir` | Emit canonical Lowered WIR and stop before backend code generation. | — |
+| `--emit-cpp` | Keep generated C++ and stop before backend compilation. | — |
+| `--verbose` | Show Wio tool invocation details on stderr. | — |
 | `--config <value>` | Optional project build configuration override. | — |
 | `--help, -h` | Show this help menu. | — |
 | `--build-dir <value>` | Optional project build directory override. | — |
@@ -67,53 +79,62 @@ Direct compiler switches belong after a source filename. File commands forward s
 | --- | --- | --- |
 | `--arg <value>` | Append one application argument. | Yes |
 | `--no-manifest-args` | Do not prepend manifest arguments. | — |
-| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
+| `--cwd, --working-directory <value>` | Override the run working directory. | — |
+| `--no-build` | Run existing project outputs. | — |
 | `--vm-instruction-limit <value>` | VM executable instruction budget per invocation; 0 = unlimited (default). | — |
+| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
 | `--vm-runner <value>` | Override the VM runner used for executable packaging. | — |
 | `--print-command` | Print the resolved invocation. | — |
-| `--cpp-backend <value>` | Select C++ generation input: legacy or wir (experimental). | — |
+| `--cpp-backend <value>` | Select C++ generation input: wir (default) or legacy compatibility. | — |
 | `--project <value>` | Project directory or makewio manifest path. | — |
 | `--rebuild, --configure` | Force recompilation. | — |
+| `--quiet, -q` | Suppress Wio progress; retain diagnostics and program output. | — |
+| `--color <value>` | Diagnostic color policy: auto, always, or never. | — |
+| `--verbose` | Show Wio tool invocation details on stderr. | — |
 | `--config <value>` | Optional project build configuration override. | — |
 | `--help, -h` | Show this help menu. | — |
 | `--build-dir <value>` | Optional project build directory override. | — |
 | `--backend <value>` | Select project execution backend: native or vm. | — |
-| `--cwd, --working-directory <value>` | Override the run working directory. | — |
-| `--no-build` | Run existing project outputs. | — |
 
 ## wio project test
 
 | Option | Meaning | Repeatable |
 | --- | --- | --- |
 | `--no-build` | Run existing test executables. | — |
-| `--filter <value>` | Regex matched against project-relative test paths. | — |
-| `--rebuild, --configure` | Force recompilation. | — |
-| `--cpp-backend <value>` | Select C++ generation input: legacy or wir (experimental). | — |
-| `--build-dir <value>` | Optional project build directory override. | — |
-| `--help, -h` | Show this help menu. | — |
 | `--vm-runner <value>` | Override the VM runner used for executable packaging. | — |
-| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
 | `--config <value>` | Optional project build configuration override. | — |
-| `--list` | List matching tests without running them. | — |
+| `--help, -h` | Show this help menu. | — |
+| `--build-dir <value>` | Optional project build directory override. | — |
+| `--cpp-backend <value>` | Select C++ generation input: wir (default) or legacy compatibility. | — |
 | `--project <value>` | Project directory or makewio manifest path. | — |
+| `--rebuild, --configure` | Force recompilation. | — |
+| `--quiet, -q` | Suppress Wio progress; retain diagnostics and program output. | — |
+| `--color <value>` | Diagnostic color policy: auto, always, or never. | — |
+| `--list` | List matching tests without running them. | — |
+| `--verbose` | Show Wio tool invocation details on stderr. | — |
+| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
+| `--filter <value>` | Regex matched against project-relative test paths. | — |
 
 ## wio project package
 
 | Option | Meaning | Repeatable |
 | --- | --- | --- |
 | `--no-build` | Package existing project outputs. | — |
-| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
+| `--clean` | Replace an existing package directory. | — |
 | `--vm-instruction-limit <value>` | VM executable instruction budget per invocation; 0 = unlimited (default). | — |
+| `--backend-arg <value>` | Append one native C++ compiler argument (repeatable). | Yes |
 | `--vm-runner <value>` | Override the VM runner used for executable packaging. | — |
-| `--cpp-backend <value>` | Select C++ generation input: legacy or wir (experimental). | — |
+| `--cpp-backend <value>` | Select C++ generation input: wir (default) or legacy compatibility. | — |
 | `--project <value>` | Project directory or makewio manifest path. | — |
 | `--rebuild, --configure` | Force recompilation. | — |
+| `--quiet, -q` | Suppress Wio progress; retain diagnostics and program output. | — |
+| `--color <value>` | Diagnostic color policy: auto, always, or never. | — |
+| `--verbose` | Show Wio tool invocation details on stderr. | — |
+| `--output-dir <value>` | Package parent directory. | — |
 | `--config <value>` | Optional project build configuration override. | — |
 | `--help, -h` | Show this help menu. | — |
 | `--build-dir <value>` | Optional project build directory override. | — |
-| `--output-dir <value>` | Package parent directory. | — |
 | `--backend <value>` | Select project execution backend: native or vm. | — |
-| `--clean` | Replace an existing package directory. | — |
 
 ## wio build
 

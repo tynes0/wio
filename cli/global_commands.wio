@@ -45,6 +45,12 @@ realm SelfHostedGlobal {
             "  wio dev test  [--build-dir DIR] [--config CFG] [--filter REGEX] [--list] [--configure]\n",
             "\n",
             "Project commands discover wio.makewio in the current directory or its ancestors.\n",
+            "An explicit project directory never falls back to a parent; ambiguous manifests\n",
+            "require an exact --project FILE selection.\n\n",
+            "Output policy (before COMMAND, or among project command options):\n",
+            "  --quiet, -q       Suppress Wio progress, not diagnostics or application output\n",
+            "  --verbose         Show tool invocation details on stderr\n",
+            "  --color POLICY    auto, always, or never; --no-color is a leading alias\n\n",
             "Use '<command> --help' for command-specific options.\n"
         ];
         return lines.Join("");
@@ -98,8 +104,8 @@ realm SelfHostedGlobal {
             message.Append($"\nDid you mean 'wio ${suggestion}'?");
         }
         message.Append("\nRun 'wio --help' to list available commands.");
-        console::PrintLine!(message);
-        return 1;
+        SelfHostedCli::ReportError(message);
+        return 2;
     }
 
     fn PrintUnknownProject(command: string) -> i32 {
@@ -112,7 +118,7 @@ realm SelfHostedGlobal {
             message.Append($"\nDid you mean 'wio project ${suggestion}'?");
         }
         message.Append("\nRun 'wio project --help' to list available project commands.");
-        console::PrintLine!(message);
-        return 1;
+        SelfHostedCli::ReportError(message);
+        return 2;
     }
 }

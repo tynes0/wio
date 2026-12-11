@@ -12,6 +12,14 @@ that rollout, is post-v1. A matching package version alone does not mean its
 feature set has improved. This patch
 records the decision only; it does not implement an IDE.
 
+Owner ecosystem decision **2026-12-11**: WioIDE lives independently at
+`F:\Projects\wio-ide` and consumes optional WioWindow, OpenGL-first WioGraphics
+and ImGui-first WioGUI repositories. WioAudio uses a separately hardened Myro
+library and does not block the IDE. Independent package versions and the early
+0.20.31+ source-package core are specified in the
+[package/ecosystem plan](WIO_PACKAGE_ECOSYSTEM_PLAN.md); the existing 0.21.x
+language/std and 0.22.x compiler-service/IDE order remains.
+
 Owner checkpoint **2026-12-04**: VSCode is the integration currently in use,
 and the owner reports many bugs there. Re-audit actual project/single-file/
 library, native include, check/run, configuration and buffer behavior during

@@ -79,7 +79,11 @@ Run ctest after a successful build.|Başarılı derlemeden sonra ctest çalışt
 Run existing project outputs.|Mevcut proje çıktılarını çalıştırır.
 Run existing test executables.|Mevcut test executable'larını çalıştırır.
 Scratch directory for generated performance inputs.|Üretilen performans girdileri için geçici çalışma dizini.
-Select C++ generation input: legacy or wir (experimental).|C++ üretim girdisini seçer: legacy veya wir; yardımın uyumluluk/deneysel etiketidir.
+Select C++ generation input: wir (default) or legacy compatibility.|C++ üretim girdisini seçer: varsayılan wir veya legacy uyumluluk yolu.
+Select C++ generation input: legacy or wir (experimental).|C++ üretim girdisini seçer: legacy veya wir; eski yardımın uyumluluk/deneysel etiketidir.
+Suppress Wio progress; retain diagnostics and program output.|Wio ilerleme mesajlarını bastırır; tanılar ve program çıktısı korunur.
+Show Wio tool invocation details on stderr.|Wio araç çağrısının ayrıntılarını stderr üzerinde gösterir.
+Diagnostic color policy: auto, always, or never.|Tanı renk politikası: auto, always veya never.
 Select project execution backend: native or vm.|Proje çalıştırma backend'ini seçer: native veya vm.
 Selects C++ generation input: wir (default) or legacy (compatibility).|C++ üretim girdisini seçer: varsayılan wir veya uyumluluk legacy.
 Selects backend output kind: exe, static, or shared.|Backend çıktı türünü seçer: exe, static veya shared.

@@ -75,11 +75,31 @@ output directory instead of deleting source/dependency directories.
 
 ## Discovery and explicit overrides
 
-Manifest discovery prefers `wio.makewio`, then `makewio`; legacy JSON input is
-compatibility-only. Entry discovery checks `wio/module.wio`, `wio/main.wio`,
-`src/module.wio`, `src/main.wio`, then `main.wio`. A unique `.wio` under the
-usual source roots can resolve a missing entry; ambiguous projects must set it.
-Only the entry and its import closure are compiled, not every file in a folder.
+With no selector, discovery walks from the current directory to the nearest
+ancestor containing `wio.makewio` or `makewio`. An explicitly selected directory
+is strict: it never borrows a parent's manifest. If multiple recognized
+manifests exist in one directory, select the exact file with `--project FILE`.
+Legacy `wio.project.json` is detected but rejected with a conversion hint; it
+is not parsed or silently skipped. Do not supply both PROJECT and `--project`.
+
+Set `wio.entry` explicitly (the compatibility default is `wio/module.wio`).
+Only that entry and its import closure are compiled, not every source in a
+folder. Configuration precedence is command-line `--config`, `build.config`,
+`toolchain.config`, then `Debug`. Project selectors are relative to the caller's
+CWD; project-owned paths, including `--build-dir` and `--cwd`, are relative to
+the selected project root.
+
+`file check FILE` inherits frontend paths only when FILE is the owning manifest's
+entry or lies under its declared source roots. Other files are checked as
+standalone libraries by default; `--target exe` explicitly requires Entry.
+With FILE omitted, file commands prefer the discovered manifest entry; outside
+a project they try conventional entry paths in the current directory only.
+They never silently fall back to the compiler repository's playground.
+
+`cmake/WioProject.cmake` uses an existing CLI (`WIO_EXECUTABLE` can select it).
+Configure/describe and the generated `_check`, `_build`, `_run` targets do not
+bootstrap Wio or require PowerShell. `_run` builds once then uses `--no-build`.
+`project describe` exposes resolved runtime/static-library and SDK include paths.
 
 | Setting | Default or role |
 | --- | --- |

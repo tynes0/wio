@@ -19,9 +19,10 @@ and direct compiler switch with its current description.
 | `wio file bytecode FILE` | Emit bytecode |
 | `wio file disassemble FILE` | Inspect a bytecode artifact |
 
-A library file need not define Entry. Select a library target/context when
-checking it; do not assume every `.wio` file is an executable. Project checks
-are preferable when imports/native include paths come from a manifest.
+A library file need not define Entry: standalone `file check` uses a library
+target by default. Owned project sources inherit manifest frontend paths;
+`--target exe` explicitly requires Entry. Project entry checks retain the
+manifest target. See [discovery and path rules](projects.md#discovery-and-explicit-overrides).
 
 ## Projects
 
@@ -73,10 +74,25 @@ launching Wio from an editor or build system.
 
 ## Diagnostics and exit status
 
-Nonzero exit means the requested operation failed. Preserve compiler/backend
-stderr and source spans in tools. Analysis-only success does not verify C++
+Wio-owned diagnostics and progress go to stderr. Help, JSON descriptions,
+source/IR dumps and application payload go to stdout. Successful commands exit
+0, CLI usage errors 2, and operational failures 1. Launched application exit
+codes pass through unchanged. Analysis-only success does not verify C++
 templates or linker inputs. Use `project describe` and [troubleshooting](troubleshooting.md)
 to distinguish frontend errors, native build failures and VM runtime failures.
+
+Leading `--quiet`/`-q`, `--verbose`, `--color auto|always|never` apply CLI
+presentation policy; project commands also accept them among project options.
+Leading `--no-color` aliases `--color never`. Quiet and verbose conflict.
+Auto color respects `NO_COLOR` and redirected stderr; explicit always overrides
+that auto policy. Quiet suppresses known Wio progress, not diagnostics,
+unclassified external-tool output or application I/O. Verbose reports tool path,
+argument count and CWD without echoing potentially sensitive argument values.
+Raw compiler/file-run children inherit streams: CLI color/quiet does not
+capture, recolor or discard their dumps/application payload.
+
+The CMake project adapter and `scripts/Invoke-WioProject.ps1` require a built
+or installed CLI. Neither implicitly rebuilds/bootstrap the compiler.
 
 ## Run arguments and artifact inspection
 
