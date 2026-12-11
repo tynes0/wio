@@ -93,6 +93,7 @@ int main()
     bool sawGlobalPlace = false;
     bool sawResultUnwrap = false;
     bool sawResultPropagate = false;
+    std::size_t resultWrapperReleases = 0;
     bool sawPackExpansion = false;
     bool sawRangeContains = false;
     bool sawOperatorDispatch = false;
@@ -113,6 +114,15 @@ int main()
                 sawGlobalPlace |= instruction.opcode == typed::Opcode::GlobalPlace;
                 sawResultUnwrap |= instruction.opcode == typed::Opcode::ResultUnwrap;
                 sawResultPropagate |= instruction.opcode == typed::Opcode::ResultPropagate;
+                if (instruction.opcode == typed::Opcode::ResultUnwrap ||
+                    instruction.opcode == typed::Opcode::ResultValue)
+                {
+                    const auto next = &instruction + 1;
+                    const bool releasesWrapper = next != block.instructions.data() + block.instructions.size() &&
+                        next->opcode == typed::Opcode::Release && next->operands == instruction.operands;
+                    ok &= expect(releasesWrapper, "Result extraction must release its temporary wrapper after acquiring the payload");
+                    resultWrapperReleases += releasesWrapper ? 1 : 0;
+                }
                 if (!instruction.expandedOperands.empty())
                     for (const bool expanded : instruction.expandedOperands)
                         sawPackExpansion |= expanded;
@@ -128,6 +138,7 @@ int main()
     ok &= expect(sawGlobalPlace, "Global reads and writes must use global-place");
     ok &= expect(sawResultUnwrap && sawResultPropagate,
         "Result unwrap and propagation must be explicit WIR operations");
+    ok &= expect(resultWrapperReleases == 2, "Both forced and propagating calls must release their Result wrapper");
     ok &= expect(sawPackExpansion, "Parameter-pack expansion must survive in call metadata");
     ok &= expect(sawRangeContains, "Range containment must be an explicit WIR operation");
     ok &= expect(sawOperatorDispatch, "Resolved operator overloads must lower to pinned callable dispatch");

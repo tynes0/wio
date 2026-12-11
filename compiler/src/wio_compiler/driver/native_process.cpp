@@ -98,9 +98,19 @@ namespace wio::driver::detail
                lower.find("mingw") != std::string::npos;
     }
 
+#if defined(_WIN32)
+    std::string quoteRunArgument(const std::string& value);
+#endif
+
     std::string quotePath(const std::filesystem::path& path)
     {
+#if defined(_WIN32)
+        // A quoted directory ending in '\\' otherwise escapes its closing
+        // quote and silently absorbs subsequent include/library arguments.
+        return quoteRunArgument(filesystem::toUtf8(path));
+#else
         return "\"" + filesystem::toUtf8(path) + "\"";
+#endif
     }
 
     std::string pathToDisplayString(const std::filesystem::path& path)
@@ -113,10 +123,14 @@ namespace wio::driver::detail
 
     std::string quoteCommand(const std::string& value)
     {
+#if defined(_WIN32)
+        return quoteRunArgument(value);
+#else
         if (value.find_first_of(" \t") == std::string::npos)
             return value;
 
         return "\"" + value + "\"";
+#endif
     }
 
 #if defined(_WIN32)

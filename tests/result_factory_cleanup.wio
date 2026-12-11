@@ -1,0 +1,64 @@
+use std::result;
+
+mut drops: i32 = 0;
+
+object Resource {
+    private id: i32 = 17;
+
+    OnDestruct() {
+        drops += 1;
+    }
+
+    public fn Identity() -> i32 {
+        return self.id;
+    }
+}
+
+fn Create() -> std::Result<Resource> {
+    let resource = Resource();
+    return std::Ok<Resource>(resource);
+}
+
+fn Propagate() -> std::Result<i32> {
+    let resource = Create?();
+    return std::Ok<i32>(resource.Identity());
+}
+
+fn Unwrap() -> i32 {
+    let resource = Create!();
+    return resource.Identity();
+}
+
+fn PreserveAlias() -> i32 {
+    let wrapped = Create();
+    {
+        let alias = wrapped.Value();
+        if (alias.Identity() != 17 or drops != 2) return 1;
+    }
+
+    if (drops != 2) return 2;
+    return 0;
+}
+
+fn FailAfterCreate() -> std::Result<i32> {
+    let resource = Create?();
+    let value = Failure?();
+    return std::Ok<i32>(value);
+}
+
+fn Failure() -> std::Result<i32> {
+    return std::Err<i32>(std::MakeResultError(std::ResultDomain::custom, 42, "expected"));
+}
+
+fn Entry() -> i32 {
+    if (Propagate!() != 17 or drops != 1) return 1;
+    if (Unwrap() != 17 or drops != 2) return 2;
+    if (PreserveAlias() != 0 or drops != 3) return 3;
+    let error = FailAfterCreate();
+    if (not error.IsError() or error.ErrorValue().code != 42 or drops != 4) return 4;
+    for index in 0..<8 {
+        if (Propagate!() != 17 or drops != 5 + index) return 5;
+    }
+
+    return 0;
+}

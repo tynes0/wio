@@ -3794,6 +3794,10 @@ namespace wio::wir::typed
                                                                        .resultOwnership = ownershipForType(payloadType),
                                                                        .source = SourceSpan::at(call.location())});
                 rememberOwnership(state, payload, ownershipForType(payloadType));
+                // The payload has acquired its own value/handle. The temporary
+                // Result wrapper is not a lexical local and must be released
+                // explicitly, otherwise it keeps object payloads alive.
+                releaseOwnedTemporary(resultValue, &call, state);
                 return payload;
             }
 
@@ -3837,6 +3841,7 @@ namespace wio::wir::typed
                                                                    .resultOwnership = ownershipForType(payloadType),
                                                                    .source = SourceSpan::at(call.location())});
             rememberOwnership(state, payload, ownershipForType(payloadType));
+            releaseOwnedTemporary(resultValue, &call, state);
             return payload;
         }
 

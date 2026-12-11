@@ -46,6 +46,44 @@ fixes. See the [0.20.x ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-wo
 0.21.x is accepted language/std/frontend contract completion and polish, not a
 default destination for these existing defects. No defect is fixed by this note.
 
+### KI-040 — Native directory quoting absorbs following arguments (candidate fix)
+
+Found during WioWindow qualification on Windows, 2026-12-11, using 0.20.29.
+A manifest include directory `"."` resolves to a native path ending in `\\`.
+Naively wrapping it in quotes escapes the closing quote in Windows argv parsing,
+silently swallowing subsequent linker arguments. The OpenGL VM adapter then
+reports many undefined GLFW/runtime references despite valid libraries.
+`releases/0.20.30` reuses the existing Windows argv quoting routine for backend
+paths and arguments. The quoting round-trip unit test and real hidden-window
+OpenGL VM shared-texture fixture pass locally. Native final qualification and
+cross-platform gates are separate; this is not a published fix yet.
+
+### KI-039 — Temporary Result retains object payload past lexical release (candidate fix)
+
+Found during WioWindow qualification on Windows, 2026-12-11, using 0.20.29.
+An object returned by `Result<Object>` factory and extracted with `?()` or `!()`
+was retained by the temporary wrapper, which had no explicit WIR release.
+Its last physical VM storage release skipped the Wio destructor. Direct object
+construction worked; a window factory therefore appeared to leak its native
+record while the isolated object factory also reported zero destructor calls.
+`releases/0.20.30` emits an explicit wrapper release after acquiring the payload.
+`tests/result_factory_cleanup.wio` covers unwrap, propagation, retained aliases,
+error cleanup and repeated creation. The regression passes locally in native
+and VM; the real WioWindow lifecycle fixture also passes in VM. Broader
+qualification remains separate;
+do not claim this candidate is in the published 0.20.29 toolchain.
+
+### KI-038 — Prefix unary expression misparses forced Result call (candidate fix)
+
+Found during WioWindow qualification on Windows, 2026-12-11, using 0.20.29.
+`not Truth!()` incorrectly parsed as a call on a negated callable. Generic and
+propagating postfix calls already took precedence, but non-generic `!()` did not.
+`releases/0.20.30` treats both Result call suffixes as postfix operations before
+binary precedence. `tests/result_call_prefix_precedence.wio` covers keyword and
+symbol logical-not, numeric negation, member/generic calls, nested prefixes,
+propagation and surrounding binary expressions. The native and VM regressions pass
+locally; this candidate is not yet published or a full-suite qualification.
+
 ### KI-037 — Windows redirected PrintLine emits an extra carriage return (open)
 
 Observed on Windows during 0.20.29 CLI qualification, 2026-12-11.
