@@ -10,6 +10,32 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Existing 0.20.x scope closure — 0.20.30, 2026-12-11
+
+- [x] Close KI-036 borrowed nullable opaque ABI identity without weakening
+  alias, mutability or expiry checks; fix KI-037 redirected console bytes
+  without changing host CRT mode, including incremental runtime dependencies.
+- [x] Close WioWindow-found KI-038 prefix Result-call precedence, KI-039
+  temporary Result wrapper release and KI-040 Windows native directory quoting.
+- [x] Qualify 20 affected CTests locally and 20 each on Windows/Linux/Intel
+  macOS at 52445f13 ([CI receipt](https://github.com/tynes0/wio/actions/runs/48786261230)).
+  This is impact-selected coverage, not a full-suite or desktop hardware pass.
+- [x] Install the final Windows package in isolation: 60 independent public std
+  imports and their union, external project build/run/test/package and native
+  interop pass. Installed native and VM console bytes match exactly. The same
+  distribution passes real hidden OpenGL shared-context/texture and static
+  library acceptance in both backends; physical input/DPI/hotplug remain
+  external WioWindow candidate gates.
+- [x] Replace fixed installer ZIP extraction with a unique finally-cleaned
+  stage; five Python failure/success/replacement/traversal tests pass. Preserve
+  the last-good installer and unrelated manual `.build/package` files.
+- [x] Align the intended-v1 freeze document with accepted pending migrations,
+  not a claim that 0.21.x language/std, 0.22.x IDE, 0.23.x SDK or heavy
+  optimization have shipped. Preserve the accepted macOS safe cache bypass.
+
+See `docs/WIO_0_20_30_RELEASE_CHECKLIST.md` for distribution/publication gates.
+The accepted next source-package core is separate 0.20.31+ work.
+
 ## Build, cache and artifact safety — 0.20.27, 2026-12-05
 
 - [x] Own synchronous build children with Windows jobs/POSIX process groups,

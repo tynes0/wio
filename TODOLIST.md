@@ -51,10 +51,13 @@ Typed/Lowered WIR ownership/boundaries; thin backend/driver orchestration;
 project/file invocation; existing CLI output/exit policy; cancellation/child/
 temporary/lock safety; automated label/area test selection with evidence reuse;
 and installed native/VM console/library/native-GUI lifecycle acceptance.
-These are open closure criteria, not nine promised patch versions or claims
-that no foundations exist. Keep every item visible when reporting progress.
+These stable criteria are not nine promised patch versions. Their existing
+0.20.x scope is closed by the 0.20.30 audit; delivery mapping and exact receipts
+remain in that ledger and `COMPLETED.md`. Later contracts and ongoing parity
+maintenance below remain open, not silently completed by this audit.
 
-Native warm-preparation and platform/distribution follow-ups remain open too.
+The 0.20.27 receipts close native warm-preparation and the assigned platform/
+distribution defects; heavy latency and performance budgets remain later work.
 The owner also assigns open actual KI implementation defects, explicitly
 including KI-021 through KI-030, to 0.20.x. Audit older states; do not reopen
 fixed entries, call an unverified limitation fixed, or move a current behavior
@@ -72,7 +75,9 @@ IR/pipeline boundaries shipped in **0.20.26**. Build/cache/artifact safety is
 implemented and qualified for **0.20.27** (distribution publication has its own
 receipts). The inserted **0.20.28 declaration/signature + system parity, safe
 clean rebuild and web crawlability** patch precedes **0.20.29 CLI contracts** and
-**0.20.30 integrated acceptance/closure**. Accepted 2026-12-11: the bounded
+**0.20.30 integrated acceptance/closure**, now scoped-qualified with KI-036
+through KI-040 fixed. See the [qualification boundaries](docs/WIO_0_20_30_RELEASE_CHECKLIST.md).
+Accepted 2026-12-11: the bounded
 source-package core moves next to **0.20.31+**, preserving that clean baseline
 and the existing 0.21.x language/std plan. Full distribution/binary module and
 SDK qualification stays in 0.23.x. The detailed stable KI/20X mapping
