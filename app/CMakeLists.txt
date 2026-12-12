@@ -117,6 +117,7 @@ if(EXISTS "${WIO_SELFHOST_CLI_SOURCE}" AND EXISTS "${WIO_SELFHOST_ARGONAUT_SOURC
         "${CMAKE_SOURCE_DIR}/cli/makewio_parser.wio"
         "${CMAKE_SOURCE_DIR}/cli/project_schema.wio"
         "${CMAKE_SOURCE_DIR}/cli/project_package_graph.wio"
+        "${CMAKE_SOURCE_DIR}/cli/project_native_inputs.wio"
         "${WIO_SELFHOST_PROJECT_COMMANDS_SOURCE}"
         "${WIO_SELFHOST_PROJECT_VM_SOURCE}"
         "${WIO_SELFHOST_COMMON_SOURCE}"

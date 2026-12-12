@@ -1,13 +1,10 @@
 use project_new;
 use project_schema;
+use project_native_inputs;
 use std::fs as fs;
 use std::path as path;
 use std::result;
 use std::semver as semver;
-using cpp::header("wio_source_package_paths.h");
-
-[Native, CppName(wio::source_package_paths::Canonical)]
-fn SourcePackageCanonicalNative(value: string, allowMissing: bool, output: ref string, error: ref string) -> bool;
 
 realm SelfHostedProject
 {
@@ -22,6 +19,7 @@ realm SelfHostedProject
         exports: string[];
         dependencies: string[];
         direct: bool;
+        native: PackageNativeInputs;
     }
 
     fn ParseManifest(filePath: string) -> std::Result<Makewio::ProjectManifest>
@@ -58,30 +56,13 @@ realm SelfHostedProject
         return name != "std" and name != "Std" and name != "cpp" and name != "Cpp" and ValidModuleIdentifier(name);
     }
 
-    fn PackagePathInside(candidate: string, root: string) -> bool
-    {
-        let relative = path::RelativeRaw(candidate, root).Replace("\\", "/");
-        return relative != ".." and not relative.StartsWith("../") and not path::IsAbsolute(relative);
-    }
-
-    fn PackageCanonical(value: string, allowMissing: bool = false) -> std::Result<string>
-    {
-        mut output = "";
-        mut error = "";
-        if (not SourcePackageCanonicalNative(value, allowMissing, ref output, ref error))
-        {
-            return Failure<string>($"Cannot resolve package path '${value}': ${error}");
-        }
-
-        return std::Ok(output);
-    }
-
-    fn ReadSourcePackage(manifestFile: string, values: Makewio::ProjectManifest) -> std::Result<SourcePackageInfo>
+    fn ReadSourcePackage(manifestFile: string, values: Makewio::ProjectManifest, dependency: bool = true) -> std::Result<SourcePackageInfo>
     {
         mut package = SourcePackageInfo();
         package.manifestFile = PackageCanonical?(manifestFile);
         package.name = Makewio::Or(values.package.name, "");
         package.version = Makewio::Or(values.package.version, "");
+        package.native = ReadPackageNativeInputs?(package.manifestFile, values, dependency);
         if (not ValidPackageName(package.name))
         {
             return Failure<SourcePackageInfo>($"Invalid or reserved package.name in ${manifestFile}: ${package.name}");
@@ -289,16 +270,6 @@ realm SelfHostedProject
                         $"Dependency '${dependency.name}' does not match package.name '${package.name}'. Dependency aliases are not supported."));
                 }
 
-                let nativeInputs = values.wio.includeDirs.value.Count() + values.wio.linkDirs.value.Count() +
-                    values.wio.nativeSources.value.Count() + values.wio.linkLibraries.value.Count() +
-                    values.wio.backendArgs.value.Count() + values.vm.nativeLibraries.value.Count() +
-                    values.vm.runtimeLibraries.value.Count();
-                if (nativeInputs != 0usize)
-                {
-                    return Failure<usize>(self.Context(dependency.name,
-                        $"Package '${package.name}' declares native build inputs; package-owned native composition is scheduled for 0.20.34."));
-                }
-
                 if (self.byName.ContainsKey(package.name))
                 {
                     let previous = self.nodes[self.byName.At(package.name)];
@@ -359,7 +330,7 @@ realm SelfHostedProject
             let hasPackage = values.package.name.present or values.package.version.present or values.package.sourceRoot.present or
                 values.package.entry.present or values.package.exports.present;
             mut root = SourcePackageInfo();
-            if (hasPackage) root = ReadSourcePackage?(canonical, values);
+            if (hasPackage) root = ReadSourcePackage?(canonical, values, false);
 
             root.manifestFile = canonical;
             root.project = true;
@@ -446,5 +417,47 @@ realm SelfHostedProject
         }
 
         return SourcePackageGraph().Resolve(manifestFile, values);
+    }
+
+    fn NativePackageOrder(packages: SourcePackageInfo[]) -> std::Result<SourcePackageInfo[]>
+    {
+        // Static archives must follow their users, not alphabetical graph order.
+        mut remaining: Dict<string, usize> = {};
+        for package in packages
+        {
+            remaining.Set(package.name, 0usize);
+        }
+
+        for package in packages
+        {
+            for dependency in package.dependencies
+            {
+                remaining.Set(dependency, remaining.At(dependency) + 1usize);
+            }
+        }
+
+        mut ordered: SourcePackageInfo[] = [];
+        while (ordered.Count() < packages.Count())
+        {
+            mut selected = false;
+            for package in packages
+            {
+                if (not remaining.ContainsKey(package.name) or remaining.At(package.name) != 0usize) continue;
+
+                ordered.Push(package);
+                remaining.Remove(package.name);
+                for dependency in package.dependencies
+                {
+                    remaining.Set(dependency, remaining.At(dependency) - 1usize);
+                }
+
+                selected = true;
+                break;
+            }
+
+            if (not selected) return Failure<SourcePackageInfo[]>("Native package order contains a cycle.");
+        }
+
+        return std::Ok(ordered);
     }
 }

@@ -154,6 +154,82 @@ Resolution is iterative and bounded to 1,024 nodes including the project and
 and source trees participate in native/VM content invalidation, including the
 non-package consumer's manifest and edits whose timestamps were preserved.
 
+## Package-owned native inputs
+
+Source packages may declare their native inputs explicitly. Paths belong to the
+declaring manifest, never to the application's current directory:
+
+```toml
+[wio]
+includeDirs = ["native/include"]
+nativeSources = ["native/bridge.cpp"]
+linkDirs = ["native/lib"]
+linkLibraries = ["example", "native/lib/support.a"]
+backendArgs = ["-DEXAMPLE_FEATURE=1"]
+
+[native]
+platforms = ["windows"]
+architectures = ["x64"]
+toolchains = ["gcc"]
+targets = ["x86_64-w64-mingw32"]
+configurations = ["Debug", "Release"]
+backends = ["native", "vm"]
+```
+
+These arrays are requirements, not platform selectors or cross-compilation
+instructions. Omitted/empty requirement arrays impose no restriction. Values
+are exact and case-sensitive. Platforms are `windows`, `linux`, `macos`;
+architectures include `x86`, `x64`, `arm32`, `arm64`; toolchain families are `gcc`
+and `clang`. `targets` matches the actual compiler's `-dumpmachine` triple.
+The read-only `wio --native-toolchain-info` query reports the selected compiler,
+target, platform, architecture and family as schema-versioned JSON. It does not
+parse Wio or create outputs. Unknown targets cannot satisfy a specific constraint.
+
+All packages share **one selected native producer**. This is not one DLL per
+source package. A diamond contributes its native sources once. Static libraries
+are ordered after their users, using dependency edges rather than package-name
+order. Symbolic libraries use the composed search paths; explicit library files
+are canonical manifest-relative paths. Include/source/library paths are checked
+before output creation. The consumer retains its own entry, target, configuration,
+host and run settings. Dependency source roots do not become global import paths.
+
+Package `backendArgs` are self-contained global requirements of that producer:
+`-D`, `-U`, `-O`, `-g`, `-W` (not linker fragments), path-free `-f` switches,
+`-std=` and `-pthread`. Use the dedicated fields for paths/sources/libraries;
+relative `-I...`, response files, shell fragments and output/target overrides are
+rejected. Conflicting macro definitions/undefinitions are rejected rather than
+silently picking a package by traversal order. Conflicting C++ standards,
+optimization levels and positive/negative feature requirements are also errors.
+The supported `-f` set is PIC/pic, PIE/pie, exceptions/no-exceptions, rtti/no-rtti,
+omit-frame-pointer/no-omit-frame-pointer, fast-math/no-fast-math, wrapv,
+strict-aliasing/no-strict-aliasing, function-sections and data-sections. This is
+not permission to pass arbitrary profile/plugin/path-taking `-f` options.
+Per-source compiler options and
+mixed-ABI producers are not introduced. Target-changing consumer arguments such
+as `-m32`, `--target`, `-arch` and sysroot overrides are unsupported with packages.
+For a native static-library project, dependency link requirements also reach its
+enabled C++ host, after the generated archive/runtime in link order.
+
+`vm.nativeLibraries` and `vm.runtimeLibraries` are also owner-relative. They
+retain their existing registered-producer/runtime-library meanings, are composed
+only for the VM backend, and must exist when that backend is selected. They do
+not magically convert an arbitrary C++ DLL into a Wio VM import provider.
+
+`project describe` exposes effective `nativeInputs` and the selected backend.
+Check/describe remain non-mutating; native target constraints may make read-only
+compiler identity probes, but do not run a C++ compilation or linker. Build/emit
+keep their explicit stopping points. Output paths may not replace package native
+inputs or write into their include/library directories.
+
+Native invalidation includes package headers (including non-`.h` includes),
+sources, library-directory contents and explicit library files, including edits
+with preserved mtimes. VM adapter reuse still validates actual binding surface,
+toolchain, flags and native dependencies: a Wio-only body edit can reuse unchanged
+native C++/binary code. Native changes must miss the cache. macOS retains its
+documented safe adapter-cache bypass; this is not cache parity. Failed native
+builds do not replace the previous working executable/cohort. Importing a package
+never initializes a window/graphics/audio runtime.
+
 ## Supported boundary
 
 The [complete consumer manifest](../reference/projects/source-packages/app/wio.makewio)
@@ -161,8 +237,10 @@ and its sibling Geometry package are included with the reference sources.
 Run `wio project run --project docs/reference/projects/source-packages/app --backend vm`
 from a Wio source checkout; it prints `package-reference:42`.
 
-Package-owned native input/cache composition remains `*` for 0.20.34; nonempty
-dependency native-input declarations are rejected, not silently inherited.
+The optional WioWindow/WioGraphics repositories are real source-package consumers.
+Their native target restrictions remain their own contracts; the supplied Window
+GLFW archive is Windows x64 MinGW, not a portable Linux/macOS or MSVC binary.
+Third-party dependency setup remains explicit; package resolution downloads nothing.
 
 Git/registry restore, lock/distribution policies and full binary/SDK package
 contracts remain `*` for the later integration family. No automatic fetch occurs.

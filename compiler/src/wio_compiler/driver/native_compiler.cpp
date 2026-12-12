@@ -5,12 +5,87 @@
 #include "wio/common/filesystem/backend_workspace.h"
 #include "wio/common/logger.h"
 #include "wio/common/profiling.h"
+#include "std_serialization.h"
 #include <algorithm>
+#include <cctype>
 #include <sstream>
 
 namespace wio::driver
 {
     using namespace detail;
+
+    std::string NativeCompilerDriver::describeToolchain(const std::filesystem::path& compiler)
+    {
+        const auto target = runCommandCaptureOutput(quotePath(compiler) + " -dumpmachine");
+        const auto version = runCommandCaptureOutput(quotePath(compiler) + " --version");
+        if (target.exitCode != 0 || version.exitCode != 0)
+        {
+            throw std::runtime_error("Cannot query the selected native backend compiler: " +
+                                     filesystem::toUtf8(compiler));
+        }
+
+        auto triple = normalizeLowercase(target.output);
+        while (!triple.empty() && std::isspace(static_cast<unsigned char>(triple.back())))
+        {
+            triple.pop_back();
+        }
+
+        if (triple.empty() || triple.find_first_of("\r\n\t ") != std::string::npos)
+        {
+            throw std::runtime_error("Native backend returned an invalid target triple.");
+        }
+
+        const auto banner = normalizeLowercase(version.output);
+        std::string family = "unknown";
+        if (banner.find("clang") != std::string::npos)
+        {
+            family = "clang";
+        }
+        else if (banner.find("gcc") != std::string::npos || banner.find("g++") != std::string::npos ||
+                 banner.find("free software foundation") != std::string::npos)
+        {
+            family = "gcc";
+        }
+
+        std::string platform = "unknown";
+        if (triple.find("mingw") != std::string::npos || triple.find("windows") != std::string::npos)
+        {
+            platform = "windows";
+        }
+        else if (triple.find("darwin") != std::string::npos || triple.find("apple") != std::string::npos)
+        {
+            platform = "macos";
+        }
+        else if (triple.find("linux") != std::string::npos)
+        {
+            platform = "linux";
+        }
+
+        std::string architecture = "unknown";
+        if (triple.starts_with("x86_64") || triple.starts_with("amd64"))
+        {
+            architecture = "x64";
+        }
+        else if (triple.starts_with("aarch64") || triple.starts_with("arm64"))
+        {
+            architecture = "arm64";
+        }
+        else if (triple.starts_with("i386") || triple.starts_with("i486") ||
+                 triple.starts_with("i586") || triple.starts_with("i686"))
+        {
+            architecture = "x86";
+        }
+        else if (triple.starts_with("arm"))
+        {
+            architecture = "arm32";
+        }
+
+        using runtime::std_serialization::JsonQuote;
+        return "{\"schemaVersion\":1,\"compiler\":" + JsonQuote(filesystem::toUtf8(compiler)) +
+               ",\"target\":" + JsonQuote(triple) + ",\"toolchain\":" + JsonQuote(family) +
+               ",\"platform\":" + JsonQuote(platform) + ",\"architecture\":" + JsonQuote(architecture) + "}";
+    }
+
     int NativeCompilerDriver::build(const NativeBuildRequest& request, NativeBuildState& state) const
     {
 

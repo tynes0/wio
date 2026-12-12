@@ -149,6 +149,82 @@ Check/describe restore cache'i yazmaz. Paket olmayan kullanıcı manifesti dahil
 bütün closure manifest/kaynak ağaçları native/VM içerik invalidation'ına katılır;
 değiştirilme zamanını koruyan düzenlemeler de buna dahildir.
 
+## Pakete ait native girdiler
+
+Kaynak paket native girdilerini açıkça bildirir. Yollar kullanıcının çalışma
+dizinine değil, bildirimi yapan manifest dosyasına aittir:
+
+```toml
+[wio]
+includeDirs = ["native/include"]
+nativeSources = ["native/bridge.cpp"]
+linkDirs = ["native/lib"]
+linkLibraries = ["example", "native/lib/support.a"]
+backendArgs = ["-DEXAMPLE_FEATURE=1"]
+
+[native]
+platforms = ["windows"]
+architectures = ["x64"]
+toolchains = ["gcc"]
+targets = ["x86_64-w64-mingw32"]
+configurations = ["Debug", "Release"]
+backends = ["native", "vm"]
+```
+
+Bu diziler koşuldur; platform seçmez veya cross-compile başlatmaz. Eksik/boş
+koşul dizisi kısıtlama getirmez. Değerler tam eşleşir, büyük/küçük harfe duyarlıdır.
+Platform adları `windows`, `linux`, `macos`; mimariler arasında `x86`, `x64`,
+`arm32`, `arm64`; toolchain aileleri `gcc`, `clang` bulunur. `targets`, gerçekten
+seçilen C++ derleyicisinin `-dumpmachine` üçlüsüyle eşleşir.
+`wio --native-toolchain-info` salt okunur sorgusu seçilen derleyiciyi, target'ı,
+platformu, mimariyi ve aileyi sürümlü JSON olarak verir. Wio analizi veya çıktı
+oluşturma yapmaz. Bilinmeyen hedef, belirli bir koşulu sağlamış sayılmaz.
+
+Bütün paketler **tek native üreticiyi** paylaşır; her kaynak paket ayrı DLL
+değildir. Diamond içindeki native kaynak bir kez eklenir. Statik kütüphaneler
+isim sırasına göre değil bağımlılık edge'lerine göre, kullananlarından sonra
+linklenir. Sembolik adlar birleşen link dizinlerinde aranır; açık kütüphane
+dosyaları manifest-relative kanonik yollardır. Kaynak/include/library yolları
+çıktı oluşturmadan kontrol edilir. Tüketicinin entry/target/configuration/host/run
+ayarları kendisinde kalır; bağımlılıktan devralınmaz. Paket kaynak kökleri global
+import yollarına dönüştürülmez.
+
+Paket `backendArgs` değerleri ortak üreticinin kendi içinde tam koşullarıdır:
+`-D`, `-U`, `-O`, `-g`, `-W` (linker parçaları hariç), yol içermeyen `-f`
+anahtarları, `-std=` ve `-pthread`. Dosya/dizin/kütüphane için ilgili alanları
+kullanın. Göreli `-I...`, response dosyaları, shell parçaları ve çıktı/target
+override'ları reddedilir. Çatışan macro tanım/undefine işlemleri sıra ile son
+değeri seçmez; hata verir. Çatışan C++ standardı, optimizasyon seviyesi ve
+pozitif/negatif feature koşulları da hatadır. Desteklenen `-f` kümesi PIC/pic,
+PIE/pie, exceptions/no-exceptions, rtti/no-rtti,
+omit-frame-pointer/no-omit-frame-pointer, fast-math/no-fast-math, wrapv,
+strict-aliasing/no-strict-aliasing, function-sections ve data-sections içerir;
+keyfî profile/plugin/yol alan `-f` seçenekleri kabul edilmez.
+Dosyaya özel seçenekler veya karışık ABI üreticileri
+eklenmez. Paketli tüketicide `-m32`, `--target`, `-arch`, sysroot gibi hedef
+değiştiren argümanlar desteklenmez. Native statik kütüphane projesinin bağımlı
+link girdileri, etkin C++ host'a da generated arşiv/runtime'dan sonra aktarılır.
+
+`vm.nativeLibraries` ve `vm.runtimeLibraries` de sahibine göre çözülür. Mevcut
+kayıtlı üretici/runtime-library anlamlarını korurlar; yalnız VM backend seçilince
+birleşirler ve o sırada var olmalıdırlar. Rastgele bir C++ DLL'ini kendiliğinden
+Wio VM import sağlayıcısına dönüştürmezler.
+
+`project describe`, seçilen backend'i ve etkin `nativeInputs` alanlarını gösterir.
+Check/describe çıktı değiştirmez. Native hedef koşulları salt okunur derleyici
+kimliği sorgusu yapabilir; C++ derlemesi veya link çalıştırmaz. Build/emit kendi
+durma sınırlarını korur. Çıktılar paket native girdilerinin üzerine veya onların
+include/library dizinlerine yazılamaz.
+
+Native invalidation, paket header'larını (`.h` olmayan include'lar dahil),
+kaynaklarını, link dizini içeriğini ve açık kütüphane dosyalarını kapsar; mtime
+korunsa da içerik denetlenir. VM adapter cache'i gerçek binding yüzeyi, toolchain,
+flag ve native bağımlılıkları doğrulamaya devam eder. Yalnız Wio gövdesi değişirse
+aynı native C++/binary yeniden kullanılabilir; native değişiklik cache miss üretir.
+macOS'un belgelenmiş güvenli bypass'ı sürer; cache parity sağlandı denmez.
+Başarısız native build önceki çalışan executable/cohort'u değiştirmez. Import,
+pencere/graphics/audio runtime'ını kendiliğinden başlatmaz.
+
 ## Destek sınırı
 
 [Tam kullanıcı manifesti](../reference/projects/source-packages/app/wio.makewio)
@@ -156,8 +232,10 @@ ve yanındaki Geometry paketi referans kaynaklarına dahildir. Wio kaynak kökü
 `wio project run --project docs/reference/projects/source-packages/app --backend vm`
 komutu `package-reference:42` yazdırır.
 
-Pakete ait native girdi/cache bileşimi 0.20.34 için
-`*` durumundadır; boş olmayan native girdi bildirimleri sessizce devralınmaz.
+Opsiyonel WioWindow/WioGraphics depoları gerçek kaynak paket tüketicileridir.
+Native hedef sınırları kendi sözleşmeleridir: Window'un sağlanan GLFW arşivi
+Windows x64 MinGW içindir; Linux/macOS veya MSVC binary'si değildir. Üçüncü parti
+kurulum açıktır; paket çözümlemesi kendiliğinden indirme yapmaz.
 
 Git/registry restore, lock/dağıtım politikaları ve tam binary/SDK paket
 sözleşmeleri sonraki entegrasyon ailesinde `*` olarak sürer. Otomatik indirme

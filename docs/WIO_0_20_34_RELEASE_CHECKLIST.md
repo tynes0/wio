@@ -1,0 +1,91 @@
+# Wio 0.20.34 — package-owned native composition
+
+Implementation/qualification record, not a full-suite or publication claim.
+The owner authorized PR/main merge and release after scoped qualification.
+
+## Implementation boundary
+
+- Wio `project_native_inputs.wio` owns canonical manifest-relative include,
+  source, library and VM provider/runtime inputs. Declaration/schema binding
+  stays in `project_schema.wio`; no C++ manifest parser was added.
+- Typed `NativeSettings` constrains platform, architecture, compiler family,
+  exact target triple, configuration and selected backend. A read-only driver
+  query uses the same compiler selected by the native build path; it does not
+  compile C++, parse Wio or create outputs. Target-changing package/consumer
+  switches are outside this host-toolchain composition contract.
+- Source-package diamonds contribute sources once. Libraries follow dependent
+  users before dependencies in a deterministic topological order. Package entry,
+  build config, host and run settings do not leak into a consumer.
+- Package backend arguments are bounded self-contained producer requirements,
+  not consumer-relative path fragments. Macro, C++ standard, optimization and
+  supported positive/negative feature conflicts are explicit diagnostics.
+- The effective native closure is content-hashed once, including owner project
+  auto-discovered inputs, headers with arbitrary include extensions, sources,
+  explicit archives and library-directory contents. Actual native adapter cache
+  dependencies/flags/toolchain/binding-surface validation remains authoritative.
+  Wio-only body edits can reuse both generated adapter C++ and binary.
+- VM providers/runtime libraries retain existing meanings and are resolved in
+  their owner's context. Only selected VM inputs must exist and are composed.
+  Native-only builds do not require unused VM libraries. No arbitrary DLL-to-VM
+  ABI conversion, registry fetch or mixed-ABI producer is introduced.
+- Native inputs/output overlap is rejected before mutation. Native static
+  dependencies reach an enabled C++ host in link order. Native host linking now
+  stages a unique executable and atomically replaces it only after success;
+  cleanup removes the request-owned staging file on failure.
+- Describe exposes selected backend and effective `nativeInputs`; check remains
+  non-mutating and IR emission must not start native compilation/linking.
+- Window/Graphics sibling manifests migrate to real package dependencies rather
+  than copied source/include/link lists. Their independent versions are retained;
+  their existing native implementations and third-party sources are preserved.
+  Graphics gains an in-root facade without deleting its legacy source shim.
+- SDK product metadata aligns to 0.20.34; ABI 2/descriptor 11 remain unchanged.
+
+## Development receipts
+
+- [x] Wio CLI analysis passes with the new typed input/requirement helpers.
+- [x] Initial corrected native-package baseline: 12/12 VM-first scenarios pass
+  in 118.564s, including content edits, flags, direct ownership, relocation,
+  output protection and adapter reuse. This is not final production qualification.
+- [x] Real Window desktop and Graphics Triangle manifests pass package-aware
+  check using the development VM CLI. The GLFW setup script verifies its pinned
+  3.4 archive/member hashes. Both actual Windows desktop/OpenGL VM smoke runs
+  succeed (`WioWindow smoke: OK`, `WioGraphics: OK`). This is not cross-platform
+  desktop/GPU qualification.
+- [x] Additional development cases: matching read-only target constraints,
+  dependency-ordered prebuilt archives with preserved-mtime edits and unused
+  VM-only libraries pass. IR fixture correction is qualified separately below.
+- [x] Expanded VM-development run: 17 discovered, 16 passed and the one
+  native-only static SDK-host case explicitly skipped, in 141.764s. Corrected
+  Typed/Lowered WIR and bytecode emission stops before native compilation.
+- [x] Native static SDK-host final scenario through the development CLI passes
+  in 10.445s, including failed-host preservation and request-owned staging
+  cleanup. This is not yet a receipt for the rebuilt shipped CLI.
+- [x] Two further cases pass in 18.905s: conflicting non-macro producer
+  requirements and preserved-mtime edits to owner auto-discovered native sources.
+- Earlier failures remain in ignored artifacts/reproducers: a path-separator
+  assertion and missing ToString import in the first synthetic fixture; a
+  concurrent SDK version bump correctly rejected by the native dependency
+  stability guard; a Windows linker permission denial when the development CLI
+  still had the producer executable running; and an IR test using --ir-output
+  instead of the required --bytecode-output for bytecode emission. No dependency
+  check was weakened to hide these failed invocations.
+
+## Final gates (fill with actual receipts, never infer passes)
+
+- [ ] Final VM-first native-package scenarios (one native-only host case is
+  intentionally reserved for final native acceptance).
+- [ ] Rebuilt native production CLI, native archive/SDK-host final cases and
+  previous source-package/graph/parser/frontend/pipeline gates.
+- [ ] Windows/Ubuntu/Intel macOS impact-scoped CI and independent frontend
+  consumers. macOS adapter caching remains a documented safe bypass.
+- [ ] Real Windows Window/Graphics native final, then isolated installed
+  native/VM package acceptance and relocated/deployed application checks.
+- [ ] EN/TR guides, manifest/CLI reference, aligned version tool/web/VSIX checks.
+- [ ] Final ZIP/staged/installed hashes, protected distribution scans and assets.
+- [ ] PR → main, tag, public release, companion deploy/download checks.
+- [ ] Core branch retention: main plus 0.20.30–0.20.34, only after unique-work
+  and active-worktree audit. Preserve historical worktrees and saved stashes.
+
+No full suite, heavy optimization benchmark, universal graphics/platform support
+or new SDK binary-package ABI is claimed. Final publication/security receipts
+belong to the published release notes after this checklist is frozen.
