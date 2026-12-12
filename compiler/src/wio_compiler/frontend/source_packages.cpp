@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <set>
 #include <system_error>
 
 #ifdef _WIN32
@@ -158,6 +159,98 @@ namespace wio::frontend
         files_.clear();
     }
 
+    void SourcePackages::addDependency(const std::string& owner, const std::string& dependency)
+    {
+        const auto registered = [&](const std::string& name)
+        {
+            return std::ranges::any_of(packages_, [&](const auto& package) { return package.name == name; });
+        };
+        if ((owner != "." && !registered(owner)) || !registered(dependency))
+        {
+            throw SourcePackageError("Dependency binding refers to an unknown source package: " + owner + "=" + dependency);
+        }
+
+        auto& targets = dependencies_[owner];
+        if (std::ranges::find(targets, dependency) != targets.end())
+        {
+            throw SourcePackageError("Duplicate declared package dependency: " + owner + "=" + dependency);
+        }
+
+        targets.push_back(dependency);
+        explicitGraph_ = true;
+    }
+
+    void SourcePackages::validate() const
+    {
+        if (!explicitGraph_)
+        {
+            return;
+        }
+
+        std::unordered_map<std::string, std::size_t> pending;
+        pending.emplace(".", 0);
+        for (const auto& package : packages_) pending.emplace(package.name, 0);
+        for (const auto& [owner, targets] : dependencies_)
+        {
+            for (const auto& target : targets)
+            {
+                ++pending.at(target);
+            }
+        }
+
+        std::set<std::string> ready;
+        for (const auto& [name, count] : pending)
+        {
+            if (count == 0)
+            {
+                ready.insert(name);
+            }
+        }
+
+        std::size_t visited = 0;
+        while (!ready.empty())
+        {
+            const auto name = *ready.begin();
+            ready.erase(ready.begin());
+            ++visited;
+            const auto found = dependencies_.find(name);
+            if (found == dependencies_.end())
+            {
+                continue;
+            }
+
+            for (const auto& target : found->second)
+            {
+                if (--pending.at(target) == 0)
+                {
+                    ready.insert(target);
+                }
+            }
+        }
+
+        if (visited != pending.size())
+        {
+            throw SourcePackageError("Source package dependency cycle detected.");
+        }
+    }
+
+    bool SourcePackages::mayUse(const SourcePackage* owner, const SourcePackage& dependency) const
+    {
+        if (owner == &dependency)
+        {
+            return true;
+        }
+
+        if (!explicitGraph_)
+        {
+            return !owner || owner->project;
+        }
+
+        const auto found = dependencies_.find(owner ? owner->name : ".");
+        return found != dependencies_.end() &&
+            std::ranges::find(found->second, dependency.name) != found->second.end();
+    }
+
     std::optional<std::filesystem::path> SourcePackages::resolve(const std::string& module,
                                                                  const std::filesystem::path& importingDirectory) const
     {
@@ -186,10 +279,22 @@ namespace wio::frontend
                 continue;
             }
 
-            if (owner && owner != &package && !owner->project)
+            if (!mayUse(owner, package))
             {
-                throw SourcePackageError("Package '" + owner->name + "' has no declared dependency on '" + prefix +
-                                         "'. Transitive package dependencies are not supported in this patch.");
+                // A globally registered transitive package must not steal an
+                // author's identically named local source module.
+                if (owner)
+                {
+                    for (const auto& root : {directory, owner->sourceRoot})
+                    {
+                        if (auto local = sourceFile(root / filesystem::fromUtf8(module + ".wio"), *owner))
+                        {
+                            return local;
+                        }
+                    }
+                }
+                throw SourcePackageError("Package '" + (owner ? owner->name : std::string("<project>")) +
+                                         "' has no declared dependency on '" + prefix + "'.");
             }
 
             if (separator == std::string::npos)
@@ -263,8 +368,7 @@ namespace wio::frontend
         if (!declaration) return true;
         const auto use = fileOwner(useFile);
         if (use && use->package == declaration->package) return true;
-        if (use && !packages_[use->package].project) return false;
-        return declaration->external;
+        return declaration->external && mayUse(use ? &packages_[use->package] : nullptr, packages_[declaration->package]);
     }
 
     std::optional<std::filesystem::path> SourcePackages::canonicalSource(const std::string& file) const

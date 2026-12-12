@@ -50,6 +50,16 @@ realm SelfHostedProject {
                 command.Push("--package-project");
                 command.Push(package.name);
             }
+            if (package.direct)
+            {
+                command.Push("--package-dependency");
+                command.Push(".=" + package.name);
+            }
+            for dependency in package.dependencies
+            {
+                command.Push("--package-dependency");
+                command.Push(package.name + "=" + dependency);
+            }
         }
 
         if (extraModuleDirectory != "") {
@@ -130,6 +140,11 @@ realm SelfHostedProject {
     fn SourcePackageContentSignature(info: ProjectInfo) -> string
     {
         mut signature = "";
+        if (not info.sourcePackages.Empty())
+        {
+            signature += serialization::QuoteJson(info.manifestFile) + "\n";
+            signature += hash::Sha256(fs::ReadTextRaw(info.manifestFile)) + "\n";
+        }
         for package in info.sourcePackages
         {
             signature += serialization::QuoteJson(package.manifestFile) + "\n";

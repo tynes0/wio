@@ -10,6 +10,27 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Transitive local source-package graphs — 0.20.33, 2026-12-12
+
+- [x] Resolve manifest-relative transitive dependencies with iterative Wio DFS,
+  canonical diamond deduplication, cycle chains, missing/ambiguous manifests and
+  single-version/single-source identity conflict diagnostics.
+- [x] Bind optional exact SemVer requirements in the typed manifest model and
+  validate every incoming edge, including cached diamond nodes. No registry/range
+  solver or automatic fetching is introduced.
+- [x] Carry explicit dependency edges into the value-owned frontend context.
+  Direct-owner access, local short imports and public/internal boundaries remain
+  separate; already-loaded transitive symbols do not become root dependencies.
+- [x] Describe the deterministic graph and include every manifest/source plus
+  the root consumer in safe content invalidation. Preserve existing outputs on
+  invalid graphs and check without writing build artifacts.
+- [x] Local native-production CLI: 23 graph scenarios and the reviewed 18-CTest
+  closure pass. Development-CLI stress timeout and the corrected private-fixture
+  failure are retained honestly in `docs/WIO_0_20_33_RELEASE_CHECKLIST.md`.
+
+Platform/installed/distribution publication receipts are tracked separately in
+that checklist and the release notes. Package-native composition remains 0.20.34.
+
 ## Typed makewio and source-package boundaries — 0.20.32, 2026-12-12
 
 - [x] Replace line-based manifest extraction with a bounded, position-aware

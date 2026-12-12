@@ -32,6 +32,11 @@ namespace wio::frontend
     {
     public:
         void add(SourcePackage package);
+        // A dependency edge enables strict per-owner lookup. "." denotes
+        // consumer files outside registered source packages. Add all packages
+        // first, then edges, then validate before frontend analysis.
+        void addDependency(const std::string& owner, const std::string& dependency);
+        void validate() const;
         [[nodiscard]] bool empty() const { return packages_.empty(); }
 
         // nullopt permits legacy resolution only for files outside registered
@@ -52,6 +57,9 @@ namespace wio::frontend
     private:
         std::vector<SourcePackage> packages_;
         std::vector<std::vector<std::filesystem::path>> exportedFiles_;
+        bool explicitGraph_ = false;
+        std::unordered_map<std::string, std::vector<std::string>> dependencies_;
+        [[nodiscard]] bool mayUse(const SourcePackage* owner, const SourcePackage& dependency) const;
         struct FileOwner
         {
             std::size_t package;

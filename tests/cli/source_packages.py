@@ -426,9 +426,9 @@ fn Entry() -> i32 { return AlphaPkg::Value() + input::Read(); }
                 _, output = self.check(success=False)
                 self.assertIn(expected, output)
 
-    def test_transitive_and_native_inputs_are_explicitly_not_silently_inherited(self):
+    def test_mismatched_transitive_identity_and_native_inputs_are_rejected(self):
         original = (self.alpha / "wio.makewio").read_text(encoding="utf-8")
-        for extension, expected in [('[dependencies.Other]\npath = "../beta"\n', "0.20.33"),
+        for extension, expected in [('[dependencies.Other]\npath = "../beta"\n', "does not match package.name"),
                                     ('[wio]\nincludeDirs = ["native/include"]\n', "0.20.34")]:
             with self.subTest(extension=extension):
                 self.put(self.alpha / "wio.makewio", original + extension)

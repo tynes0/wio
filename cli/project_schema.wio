@@ -116,6 +116,7 @@ realm Makewio
     {
         name: string;
         path: string;
+        version: Setting<string>;
     }
 
     // Validated, typed input. ProjectInfo remains the separate resolved build
@@ -232,8 +233,9 @@ realm Makewio
                     if (item.ContainsChar('\0')) return self.Invalid(key, "NUL is not allowed in manifest array elements.");
                 }
 
-                let dependencyPath = key.StartsWith("dependencies.") and key.EndsWith(".path") and key.Split(".").Count() == 3;
-                if (stringKeys.Contains(key) or dependencyPath)
+                let dependencyField = key.StartsWith("dependencies.") and key.Split(".").Count() == 3 and
+                    (key.EndsWith(".path") or key.EndsWith(".version"));
+                if (stringKeys.Contains(key) or dependencyField)
                 {
                     if (value.kind != ValueKind::String and value.kind != ValueKind::Bare)
                     {
@@ -241,6 +243,10 @@ realm Makewio
                     }
 
                     self.strings.Set(key, value.scalar);
+                    if (dependencyField and not self.syntax.entries.ContainsKey("dependencies." + key.Split(".")[1usize] + ".path"))
+                    {
+                        return self.Invalid(key, "Missing dependency path.");
+                    }
                 }
                 else if (arrayKeys.Contains(key))
                 {
@@ -371,11 +377,12 @@ realm Makewio
             keys.Sort();
             for key in keys
             {
-                if (not key.StartsWith("dependencies.")) continue;
+                if (not key.StartsWith("dependencies.") or not key.EndsWith(".path")) continue;
 
                 mut dependency = DependencyManifest();
                 dependency.name = key.Split(".")[1usize];
                 dependency.path = self.strings.At(key);
+                dependency.version = self.StringSetting("dependencies." + dependency.name + ".version");
                 self.dependencies.Push(dependency);
             }
 

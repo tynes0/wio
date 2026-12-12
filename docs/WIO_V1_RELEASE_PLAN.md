@@ -526,7 +526,7 @@ packaging almost identical revisions.
 | **0.20.30** | Completed scoped acceptance/closure: KI-005 docs/register consistency; installed Windows check/build/run/test/package, console, native interop, VM/native OpenGL and static libraries; KI-036 nullable opaque ABI identity, KI-037 exact console bytes, KI-038 prefix Result calls, KI-039 temporary Result cleanup and KI-040 Windows argv quoting. Three-platform closure gates pass at 52445f13. Installer extraction uses owned staging. See the closure checklist for receipts and unsupported platform/hardware boundaries. |
 | **0.20.31** | Direct local source packages: manifest identity/version/source root/facade, path dependencies and owning-package import resolution. |
 | **0.20.32** | Wio-written position-aware manifest parser and validated typed manifest model; public/internal module and symbol boundaries; canonical module identity and frontend/IR ownership metadata. |
-| **0.20.33** | Transitive dependency graph, diamond deduplication, cycles/conflicts, single-version and graph relocation/CWD behavior. |
+| **0.20.33** | Transitive dependency graph, diamond deduplication, cycles/version/source conflicts, optional exact SemVer edge requirements, direct-owner access and graph relocation/CWD behavior. |
 | **0.20.34** | Native build input/configuration/cache composition, real Window/Graphics consumers and installed native/VM acceptance. Early source-package core closes here, not in an additional evidence-only release. |
 
 20X-08 impact-based test selection was delivered in 0.20.11 and applies to every

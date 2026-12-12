@@ -155,6 +155,17 @@ fn TestAllFieldBindings()
     assert::ExpectEqual(probe.vm.runtimeLibraries.value[1usize], "two, three", "vm.runtimeLibraries value");
 }
 
+fn TestDependencyVersions()
+{
+    let model = Makewio::ParseProject!("[dependencies.One]\npath = '../one'\nversion = '1.2.3-rc.1+build.2'\n[dependencies.Two]\npath = '../two'\n", "dependency-fields");
+    assert::ExpectEqual(model.dependencies.Count(), 2usize, "one record per dependency, not per field");
+    assert::ExpectTrue(model.dependencies[0usize].version.present, "version presence");
+    assert::ExpectEqual(model.dependencies[0usize].version.value, "1.2.3-rc.1+build.2", "exact requirement retained");
+    assert::ExpectTrue(not model.dependencies[1usize].version.present, "version may be omitted");
+    Reject("dependencies.One.version = '1.0.0'", "Missing dependency path");
+    Reject("[dependencies.One]\npath = '../one'\nversion = []", "Expected a string");
+}
+
 fn Entry() -> i32
 {
     TestAllFieldBindings();
@@ -228,6 +239,7 @@ fn Entry() -> i32
     invalidUtf8.Append("'");
     Reject(invalidUtf8, "valid UTF-8");
 
+    TestDependencyVersions();
     console::PrintLine!("makewio-parser-ok");
     return 0;
 }

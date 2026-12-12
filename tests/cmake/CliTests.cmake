@@ -35,6 +35,22 @@ if(Python3_Interpreter_FOUND)
             --scratch "${CMAKE_BINARY_DIR}/source-package-cli")
     wio_test_labels(wio_source_package_cli cli frontend packages imports vm cache)
     set_tests_properties(wio_source_package_cli PROPERTIES TIMEOUT 300)
+    add_test(NAME wio_source_package_graph_cli
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_package_graph.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/source-package-graph")
+    wio_test_labels(wio_source_package_graph_cli cli frontend packages imports vm graph)
+    set_tests_properties(wio_source_package_graph_cli PROPERTIES TIMEOUT 360)
+    add_test(NAME wio_source_package_graph_native_final
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_package_graph.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/source-package-graph-native" --backend native
+            PackageGraph.test_diamond_has_one_instance_and_explicit_edges
+            PackageGraph.test_project_package_has_the_same_graph_and_visibility
+            PackageGraph.test_transitive_edit_with_preserved_mtime_invalidates_warm_output
+            PackageGraph.test_bad_graph_preserves_previous_working_outputs)
+    wio_test_labels(wio_source_package_graph_native_final cli frontend packages imports native parity graph cache)
+    set_tests_properties(wio_source_package_graph_native_final PROPERTIES TIMEOUT 360)
     add_test(NAME wio_source_package_native_final
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_packages.py"
             --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"

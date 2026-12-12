@@ -1,6 +1,6 @@
 # Yerel kaynak paketleri
 
-Doğrudan ve düzenlenebilir yerel paketler desteklenir. Paketin
+Doğrudan ve transitif düzenlenebilir yerel paketler desteklenir. Paketin
 manifest kimliği, sürümü, kaynak kökü ve giriş facade dosyası vardır. Kaynak
 modülü bunun içindeki bir dosyadır; realm ise bildirimleri adlandırır. Paketi
 yüklemek kendiliğinden realm oluşturmaz veya pencere, renderer, ses başlatmaz.
@@ -42,12 +42,17 @@ target = "exe"
 
 [dependencies.Geometry]
 path = "../geometry"
+# İsteğe bağlı tam sürüm koşulu; kaynağı yine yerel path seçer.
+version = "0.1.0"
 ```
 
 Bağımlılığın adı bu yamada hedef `package.name` ile aynı olmalıdır. Path doğrudan
 manifest dosyasını veya tek bir `wio.makewio` ya da `makewio` içeren dizini
 seçebilir. Terminalin çalışma dizinine değil, kullanıcı manifestine göredir.
 Eksik veya belirsiz bağımlılık manifesti için üst projelerde tahmin yapılmaz.
+İsteğe bağlı bağımlılık `version` değeri prerelease/build ekleri dahil tam
+SemVer metnidir ve seçilen paketin sürümüyle eşleşmelidir. `^0.1.0` gibi
+aralıklar, wildcard veya registry üzerinden sürüm seçimi desteklenmez.
 
 ```wio-project
 use Geometry;
@@ -112,6 +117,38 @@ Typed ve Lowered WIR paket sahipliği, köke göre kanonik kimlik, fiziksel kayn
 ve public/internal durumunu kaynak modülü tablosunda taşır. Alias ve checkout yolu
 kanonik kimliği değiştirmez. Bu frontend/IR bilgisidir; yeni runtime SDK/paket ABI'ı değildir.
 
+## Transitif bağımlılık grafı
+
+Her paket kendi `[dependencies.AD]` girdilerini bildirebilir. Her path, en derin
+bağımlılıklarda bile onu bildiren manifestin dizinine göredir. Göreli yolları
+koruyarak bütün graph taşınabilir; terminalin çalışma dizini sonucu değiştirmez.
+
+Örneğin uygulama `Left` ve `Right` paketlerini; bu iki paket de aynı yerel
+`Shared` paketini kullanabilir. Kanonik manifest bir kez parse edilir. Shared,
+her dal için ayrı kopya değil tek bildirim ve initialization üretir.
+`project describe`, deterministik closure içinde her paketin `direct` bilgisini
+ve adlı `dependencies` edge'lerini gösterir. Typed/Lowered WIR da ortak kaynak
+dosyası için tek kanonik kaynak-modülü kimliğini korur.
+
+Bağımlılık erişimi **her sahip için doğrudandır**, graph'ın tamamına global
+erişim vermez. Left bildirdiği için Shared'i import edebilir. Uygulamanın Shared'i
+import etmesi veya Shared'in sembollerini ve ona ait üyeleri doğrudan kullanması
+için kendi bağımlılığını bildirmesi gerekir; Left üzerinden yüklenmesi re-export
+değildir. Left'te bildirilen public wrapper'lar normal kullanılabilir. Public alt
+modül/internal sembol kuralları her edge'de sürer. İlgisiz transitif paket, yazarın
+aynı adlı yerel kısa import'unu ele geçiremez.
+
+Döngü, eksik/belirsiz manifest ve ad uyuşmazlıkları build çıktısı değişmeden önce
+bağımlılık zinciriyle raporlanır. Her paket adı için tek kanonik kaynak ve tek
+sürüm gerekir. Aynı ad/sürümlü farklı checkout'lar, arama sırasıyla seçilen bir
+kazanan değil kaynak kimliği çatışmasıdır. Farklı sürümler sürüm çatışmasıdır.
+Diamond düğümü önceden çözülmüş olsa da gelen her tam sürüm koşulu denetlenir.
+
+Çözümleme iteratiftir; proje dahil 1.024 düğüm ve 65.536 edge sınırı vardır.
+Check/describe restore cache'i yazmaz. Paket olmayan kullanıcı manifesti dahil
+bütün closure manifest/kaynak ağaçları native/VM içerik invalidation'ına katılır;
+değiştirilme zamanını koruyan düzenlemeler de buna dahildir.
+
 ## Destek sınırı
 
 [Tam kullanıcı manifesti](../reference/projects/source-packages/app/wio.makewio)
@@ -119,9 +156,7 @@ ve yanındaki Geometry paketi referans kaynaklarına dahildir. Wio kaynak kökü
 `wio project run --project docs/reference/projects/source-packages/app --backend vm`
 komutu `package-reference:42` yazdırır.
 
-Transitif bağımlılıklar, döngü/çatışma ve diamond
-grafı 0.20.33 için `*` durumundadır; bağımlılık bildiren bağımlılık paketleri
-şimdilik açıkça reddedilir. Pakete ait native girdi/cache bileşimi 0.20.34 için
+Pakete ait native girdi/cache bileşimi 0.20.34 için
 `*` durumundadır; boş olmayan native girdi bildirimleri sessizce devralınmaz.
 
 Git/registry restore, lock/dağıtım politikaları ve tam binary/SDK paket

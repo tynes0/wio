@@ -1,6 +1,6 @@
 # Local source packages
 
-Direct editable local packages are supported. A package has a
+Direct and transitive editable local packages are supported. A package has a
 manifest identity, version, source root and facade. A source module is a file
 inside it; a realm names declarations. Loading a package does not create a realm
 or initialize a window, renderer or audio runtime.
@@ -44,12 +44,17 @@ target = "exe"
 
 [dependencies.Geometry]
 path = "../geometry"
+# Optional exact requirement; the local path still selects the source.
+version = "0.1.0"
 ```
 
 The dependency key must match its `package.name` in this patch. The path may
 name the exact manifest or a directory with one `wio.makewio` or `makewio`.
 It is relative to the consumer manifest, not the shell's working directory.
 Missing or ambiguous dependency manifests are not guessed from parent projects.
+The optional dependency `version` is an exact SemVer string, including prerelease
+and build suffixes. It must equal the selected package's version. Ranges such as
+`^0.1.0`, wildcards and registry selection are not supported or silently guessed.
 
 ```wio-project
 use Geometry;
@@ -115,6 +120,40 @@ root-relative canonical identity, physical provenance and public/internal status
 Import aliases and checkout paths do not change the canonical module identity.
 This is frontend/IR metadata, not a new runtime SDK/package ABI.
 
+## Transitive graphs
+
+Each package may declare its own `[dependencies.NAME]` entries. Every path is
+relative to the manifest declaring it, including deep dependencies. A graph may
+be relocated as a whole without rewriting relative paths, independently of the
+shell's launch directory.
+
+For example, an application may depend on `Left` and `Right`, both of which
+declare the same local `Shared` package. The canonical manifest is parsed once;
+`Shared` contributes one declaration and initialization, not a copy per branch.
+`project describe` lists the deterministic closure with each package's `direct`
+flag and named `dependencies` edges. Typed/Lowered WIR likewise retain one
+canonical source-module identity for a shared source file.
+
+Dependency access is **direct per owner**, not global to the closure. `Left`
+may import `Shared` because Left declares it. The application must declare its
+own dependency on Shared to import or directly name Shared's symbols, including
+members owned by that package; loading it through Left does not re-export them.
+Public wrappers declared in Left remain usable normally. Public submodules and
+internal-symbol rules continue to apply at each edge. An unrelated transitive
+package cannot steal an author's identically named local short import.
+
+Cycles, missing/ambiguous manifests and name mismatches produce errors with the
+dependency chain before any build output is changed. One canonical source and
+one version per package name are required. Different checkouts of the same
+name/version are a source identity conflict, not an implicit winner chosen by
+search order. Different versions are a version conflict. Every incoming exact
+requirement is checked, even on an already resolved diamond node.
+
+Resolution is iterative and bounded to 1,024 nodes including the project and
+65,536 edges. Check/describe do not write a restore cache. All closure manifests
+and source trees participate in native/VM content invalidation, including the
+non-package consumer's manifest and edits whose timestamps were preserved.
+
 ## Supported boundary
 
 The [complete consumer manifest](../reference/projects/source-packages/app/wio.makewio)
@@ -122,8 +161,6 @@ and its sibling Geometry package are included with the reference sources.
 Run `wio project run --project docs/reference/projects/source-packages/app --backend vm`
 from a Wio source checkout; it prints `package-reference:42`.
 
-Transitive dependencies, cycles/conflicts and diamond graphs remain `*` for
-0.20.33; dependency packages declaring dependencies are rejected explicitly now.
 Package-owned native input/cache composition remains `*` for 0.20.34; nonempty
 dependency native-input declarations are rejected, not silently inherited.
 
