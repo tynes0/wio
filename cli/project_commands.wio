@@ -40,6 +40,11 @@ realm SelfHostedProject {
             command.Push(package.name + "=" + package.sourceRoot);
             command.Push("--package-facade");
             command.Push(package.name + "=" + package.facade);
+            for module in package.exports
+            {
+                command.Push("--package-export");
+                command.Push(package.name + "=" + module);
+            }
             if (package.project)
             {
                 command.Push("--package-project");

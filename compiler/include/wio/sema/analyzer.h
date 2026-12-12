@@ -9,6 +9,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
+#include <functional>
 
 namespace wio::sema
 {
@@ -25,12 +26,18 @@ namespace wio::sema
         ~SemanticAnalyzer() override;
         void analyze(const Ref<Program>& program);
         void setCanonicalAbiExports(bool enabled) { canonicalAbiExports_ = enabled; }
+        using SymbolVisibility = std::function<bool(const common::Location&, const common::Location&)>;
+        void setSymbolVisibility(SymbolVisibility policy) { symbolVisibility_ = std::move(policy); }
+        void afterVisit(ASTNode& node) override;
 
 #include "../ast/visitor_overloads.def"
 
     private:
         BuildTarget buildTarget_;
         bool canonicalAbiExports_ = false;
+        SymbolVisibility symbolVisibility_;
+        [[nodiscard]] bool isSymbolVisible(const common::Location& use, const Ref<Symbol>& symbol) const;
+        void validateSymbolVisibility(const common::Location& use, const Ref<Symbol>& symbol);
         struct GenericConstraintCapabilities
         {
             bool isKnown = false;

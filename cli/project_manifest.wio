@@ -1,5 +1,6 @@
 use argonaut;
 use project_new;
+use project_schema;
 use std::console as console;
 use std::convert as convert;
 use std::environment as environment;
@@ -23,6 +24,7 @@ realm SelfHostedProject {
         sourceRoot: string;
         facade: string;
         project: bool;
+        exports: string[];
     }
 
     component ProjectInfo {
@@ -85,106 +87,19 @@ realm SelfHostedProject {
         packageFiles: string[];
     }
 
-    fn Scalar(value: string) -> string {
-        let trimmed = value.Trim();
-        if (trimmed.Count() >= 2usize and
-            ((trimmed.StartsWith("\"") and trimmed.EndsWith("\"")) or
-             (trimmed.StartsWith("'") and trimmed.EndsWith("'")))) {
-            return trimmed.Slice(1usize, trimmed.Count() - 2usize);
-        }
-        return trimmed;
-    }
-
-    fn ParseManifest(filePath: string) -> std::Result<Dict<string, string> > {
-        if (not fs::IsFile(filePath)) {
-            return Failure<Dict<string, string> >($"Project manifest was not found: ${filePath}");
-        }
-        mut values: Dict<string, string> = ({});
-        mut section = "";
-        mut dependencySections: string[] = [];
-        for rawLine in fs::ReadLinesRaw(filePath) {
-            let line = rawLine.Trim();
-            if (line == "" or line.StartsWith("#") or line.StartsWith("//")) {
-                continue;
-            }
-            if (line.StartsWith("[") and line.EndsWith("]")) {
-                section = line.Slice(1usize, line.Count() - 2usize).Trim();
-                if (section.StartsWith("dependencies."))
-                {
-                    if (dependencySections.Contains(section))
-                    {
-                        return Failure<Dict<string, string> >($"Duplicate dependency section '${section}' in ${filePath}");
-                    }
-
-                    dependencySections.Push(section);
-                }
-
-                continue;
-            }
-            if (not line.ContainsChar('=')) {
-                return Failure<Dict<string, string> >($"Invalid makewio line: ${line}");
-            }
-            let equals = line.IndexOfChar('=') fit usize;
-            let key = line.Take(equals).Trim();
-            let value = line.Skip(equals + 1usize).Trim();
-            let fullKey = section == "" ? key : section + "." + key;
-            if (values.ContainsKey(fullKey))
-            {
-                return Failure<Dict<string, string> >($"Duplicate makewio key '${fullKey}' in ${filePath}");
-            }
-
-            values.Set(fullKey, value);
-        }
-        for dependency in dependencySections
-        {
-            if (not values.ContainsKey(dependency + ".path"))
-            {
-                return Failure<Dict<string, string> >($"Missing dependency path for '${dependency}' in ${filePath}");
-            }
-        }
-
-        return std::Ok<Dict<string, string> >(values);
-    }
-
-    fn ManifestValue(values: Dict<string, string>, key: string, fallback: string) -> string {
-        if (values.ContainsKey(key)) {
-            return Scalar(values.At(key));
-        }
-        return fallback;
-    }
-
-    fn ManifestBool(values: Dict<string, string>, key: string, fallback: bool) -> bool {
-        if (not values.ContainsKey(key)) {
-            return fallback;
-        }
-        let value = Scalar(values.At(key)).ToLower();
-        return value == "true" or value == "1" or value == "yes" or value == "on";
-    }
-
-    fn ManifestArray(values: Dict<string, string>, key: string) -> string[] {
-        if (not values.ContainsKey(key)) {
-            return [];
-        }
-        mut raw = values.At(key).Trim();
-        if (raw.StartsWith("[") and raw.EndsWith("]") and raw.Count() >= 2usize) {
-            raw = raw.Slice(1usize, raw.Count() - 2usize);
-        }
-        if (raw.Trim() == "") {
-            return [];
-        }
-        mut items: string[] = [];
-        for part in raw.Split(",") {
-            let value = Scalar(part);
-            if (value != "") {
-                items.Push(value);
-            }
-        }
-        return items;
-    }
-
-    fn ValidPackageName(name: string) -> bool
+    fn ParseManifest(filePath: string) -> std::Result<Makewio::ProjectManifest>
     {
-        if (name == "" or name == "std" or name == "Std" or name == "cpp" or name == "Cpp") return false;
+        if (not fs::IsFile(filePath)) {
+            return Failure<Makewio::ProjectManifest>($"Project manifest was not found: ${filePath}");
+        }
+
+        let source = fs::ReadText?(filePath);
+        return Makewio::ParseProject(source, filePath);
+    }
+
+    fn ValidModuleIdentifier(name: string) -> bool
+    {
+        if (name == "") return false;
 
         let letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_";
         if (not letters.ContainsChar(name[0usize])) return false;
@@ -199,6 +114,11 @@ realm SelfHostedProject {
         }
 
         return true;
+    }
+
+    fn ValidPackageName(name: string) -> bool
+    {
+        return name != "std" and name != "Std" and name != "cpp" and name != "Cpp" and ValidModuleIdentifier(name);
     }
 
     fn PackagePathInside(candidate: string, root: string) -> bool
@@ -219,12 +139,12 @@ realm SelfHostedProject {
         return std::Ok(output);
     }
 
-    fn ReadSourcePackage(manifestFile: string, values: Dict<string, string>) -> std::Result<SourcePackageInfo>
+    fn ReadSourcePackage(manifestFile: string, values: Makewio::ProjectManifest) -> std::Result<SourcePackageInfo>
     {
         mut package = SourcePackageInfo();
         package.manifestFile = PackageCanonical?(manifestFile);
-        package.name = ManifestValue(values, "package.name", "");
-        package.version = ManifestValue(values, "package.version", "");
+        package.name = Makewio::Or(values.package.name, "");
+        package.version = Makewio::Or(values.package.version, "");
         if (not ValidPackageName(package.name))
         {
             return Failure<SourcePackageInfo>($"Invalid or reserved package.name in ${manifestFile}: ${package.name}");
@@ -235,18 +155,8 @@ realm SelfHostedProject {
             return Failure<SourcePackageInfo>($"package.version must be a valid SemVer in ${manifestFile}");
         }
 
-        for key in values.Keys()
-        {
-            if (key.StartsWith("package.") and key != "package.name" and key != "package.version" and
-                key != "package.sourceRoot" and key != "package.entry" and
-                key != "package.assets" and key != "package.files")
-            {
-                return Failure<SourcePackageInfo>($"Unsupported source package field '${key}' in ${manifestFile}");
-            }
-        }
-
-        let rootValue = ManifestValue(values, "package.sourceRoot", "wio");
-        let entryValue = ManifestValue(values, "package.entry", "");
+        let rootValue = Makewio::Or(values.package.sourceRoot, "wio");
+        let entryValue = Makewio::Or(values.package.entry, "");
         if (rootValue == "" or entryValue == "")
         {
             return Failure<SourcePackageInfo>($"package.sourceRoot and package.entry must not be empty in ${manifestFile}");
@@ -266,6 +176,30 @@ realm SelfHostedProject {
         }
 
         package.facade = PackageCanonical?(facade);
+        package.exports = values.package.exports.value;
+        mut normalizedExports: string[] = [];
+        for module in package.exports
+        {
+            if (module == "" or module.StartsWith("::") or module.EndsWith("::") or module.Contains("::::"))
+            {
+                return Failure<SourcePackageInfo>($"Invalid exported module name: ${module}");
+            }
+
+            let parts = module.Split("::");
+            if (parts.Empty()) return Failure<SourcePackageInfo>("Exported module name must not be empty.");
+
+            for part in parts
+            {
+                if (not ValidModuleIdentifier(part)) return Failure<SourcePackageInfo>($"Invalid exported module name: ${module}");
+            }
+
+            let normalized = parts.Join("/");
+            if (normalizedExports.Contains(normalized)) return Failure<SourcePackageInfo>($"Duplicate exported module: ${module}");
+
+            normalizedExports.Push(normalized);
+        }
+
+        package.exports = normalizedExports;
         if (not PackagePathInside(package.facade, package.sourceRoot))
         {
             return Failure<SourcePackageInfo>($"Package facade escapes its source root: ${facade}");
@@ -274,28 +208,12 @@ realm SelfHostedProject {
         return std::Ok(package);
     }
 
-    fn ReadSourcePackages(manifestFile: string, values: Dict<string, string>) -> std::Result<SourcePackageInfo[]>
+    fn ReadSourcePackages(manifestFile: string, values: Makewio::ProjectManifest) -> std::Result<SourcePackageInfo[]>
     {
         mut packages: SourcePackageInfo[] = [];
-        if (values.ContainsKey("package") or values.ContainsKey("dependencies"))
-        {
-            return Failure<SourcePackageInfo[]>("Use [package] and [dependencies.NAME] sections, not inline package/dependency tables.");
-        }
-
-        mut keys = values.Keys();
-        keys.Sort();
-        mut hasPackage = false;
-        mut hasDependencies = false;
-        for key in keys
-        {
-            if (key == "package.name" or key == "package.version" or key == "package.sourceRoot" or key == "package.entry")
-            {
-                hasPackage = true;
-            }
-            if (key.StartsWith("dependencies.")) hasDependencies = true;
-        }
-
-        if (not hasPackage and not hasDependencies) return std::Ok(packages);
+        let hasPackage = values.package.name.present or values.package.version.present or values.package.sourceRoot.present or
+            values.package.entry.present or values.package.exports.present;
+        if (not hasPackage and values.dependencies.Empty()) return std::Ok(packages);
 
         let canonicalManifest = PackageCanonical?(manifestFile);
         if (hasPackage)
@@ -305,43 +223,37 @@ realm SelfHostedProject {
             packages.Push(own);
         }
 
-        for key in keys
+        for dependency in values.dependencies
         {
-            if (not key.StartsWith("dependencies.")) continue;
-
-            let parts = key.Split(".");
-            if (parts.Count() != 3usize or parts[2usize] != "path" or not ValidPackageName(parts[1usize]))
+            if (not ValidPackageName(dependency.name))
             {
-                return Failure<SourcePackageInfo[]>("Only [dependencies.NAME] path entries are supported in 0.20.31.");
+                return Failure<SourcePackageInfo[]>("Dependency names must be non-reserved identifiers.");
             }
 
-            let dependencyPath = ManifestValue(values, key, "");
+            let dependencyPath = dependency.path;
             if (dependencyPath == "") return Failure<SourcePackageInfo[]>("A dependency path must not be empty.");
 
             let selected = path::AbsoluteFromRaw(path::ParentPath(canonicalManifest), dependencyPath);
             let dependencyManifest = ResolveManifest?(selected);
             let dependencyValues = ParseManifest?(dependencyManifest);
             let package = ReadSourcePackage?(dependencyManifest, dependencyValues);
-            if (package.name != parts[1usize])
+            if (package.name != dependency.name)
             {
-                return Failure<SourcePackageInfo[]>($"Dependency '${parts[1usize]}' does not match package.name '${package.name}'. Dependency aliases are not supported in this patch.");
+                return Failure<SourcePackageInfo[]>($"Dependency '${dependency.name}' does not match package.name '${package.name}'. Dependency aliases are not supported in this patch.");
             }
 
-            for dependencyKey in dependencyValues.Keys()
+            if (not dependencyValues.dependencies.Empty())
             {
-                if (dependencyKey.StartsWith("dependencies."))
-                {
-                    return Failure<SourcePackageInfo[]>($"Package '${package.name}' declares transitive dependencies; graph resolution is scheduled for 0.20.33.");
-                }
+                return Failure<SourcePackageInfo[]>($"Package '${package.name}' declares transitive dependencies; graph resolution is scheduled for 0.20.33.");
             }
 
-            for nativeKey in ["wio.includeDirs", "wio.linkDirs", "wio.nativeSources", "wio.linkLibraries", "wio.backendArgs",
-                "vm.nativeLibraries", "vm.runtimeLibraries"]
+            let nativeInputs = dependencyValues.wio.includeDirs.value.Count() + dependencyValues.wio.linkDirs.value.Count() +
+                dependencyValues.wio.nativeSources.value.Count() + dependencyValues.wio.linkLibraries.value.Count() +
+                dependencyValues.wio.backendArgs.value.Count() + dependencyValues.vm.nativeLibraries.value.Count() +
+                dependencyValues.vm.runtimeLibraries.value.Count();
+            if (nativeInputs != 0usize)
             {
-                if (ManifestArray(dependencyValues, nativeKey).Count() != 0usize)
-                {
-                    return Failure<SourcePackageInfo[]>($"Package '${package.name}' declares native build inputs; package-owned native composition is scheduled for 0.20.34.");
-                }
+                return Failure<SourcePackageInfo[]>($"Package '${package.name}' declares native build inputs; package-owned native composition is scheduled for 0.20.34.");
             }
 
             for existing in packages
@@ -605,32 +517,32 @@ realm SelfHostedProject {
         info.projectRoot = path::ParentPath(info.manifestFile);
         let manifest = ParseManifest?(info.manifestFile);
         info.sourcePackages = ReadSourcePackages?(info.manifestFile, manifest);
-        info.name = ManifestValue(manifest, "name", ManifestValue(manifest, "package.name", ""));
+        info.name = Makewio::Or(manifest.project.name, Makewio::Or(manifest.package.name, ""));
         if (info.name == "") {
             return Failure<ProjectInfo>("Project manifest is missing a non-empty 'name'.");
         }
-        info.templateName = ManifestValue(manifest, "template", "");
+        info.templateName = Makewio::Or(manifest.project.templateName, "");
         info.config = OptionValue(args, "--config",
-            ManifestValue(manifest, "build.config", ManifestValue(manifest, "toolchain.config", "Debug")));
+            Makewio::Or(manifest.build.config, Makewio::Or(manifest.toolchain.config, "Debug")));
         if (info.config.Trim() == "") {
             return Argonaut::Fail<ProjectInfo>(Argonaut::ErrorKind::Parse, "Build configuration must not be empty.");
         }
         let buildOverride = OptionValue(args, "--build-dir", "");
-        let buildValue = buildOverride == "" ? ManifestValue(manifest, "build.buildDir", ".wio-build") : buildOverride;
+        let buildValue = buildOverride == "" ? Makewio::Or(manifest.build.buildDir, ".wio-build") : buildOverride;
         info.buildDirectory = path::AbsoluteFromRaw(info.projectRoot, buildValue);
-        let outputValue = ManifestValue(manifest, "outputs.directory", "");
+        let outputValue = Makewio::Or(manifest.outputs.directory, "");
         info.outputDirectory = outputValue == ""
             ? path::Join(info.buildDirectory, "interop")
             : path::AbsoluteFromRaw(info.projectRoot, outputValue);
         info.wioEntry = path::AbsoluteFromRaw(
             info.projectRoot,
-            ManifestValue(manifest, "wio.entry", "wio/module.wio")
+            Makewio::Or(manifest.wio.entry, "wio/module.wio")
         );
         for package in info.sourcePackages
         {
             if (package.project)
             {
-                if (not manifest.ContainsKey("wio.entry")) info.wioEntry = package.facade;
+                if (not manifest.wio.entry.present) info.wioEntry = package.facade;
 
                 if (not fs::IsFile(info.wioEntry) or not PackagePathInside(PackageCanonical?(info.wioEntry), package.sourceRoot))
                 {
@@ -638,7 +550,7 @@ realm SelfHostedProject {
                 }
             }
         }
-        info.wioTarget = ManifestValue(manifest, "wio.target", "shared");
+        info.wioTarget = Makewio::Or(manifest.wio.target, "shared");
         let budgetOverrides = OptionValues(args, "--vm-instruction-limit");
         if (budgetOverrides.Count() > 1usize) return Failure<ProjectInfo>("--vm-instruction-limit may only be specified once.");
         if (budgetOverrides.Count() != 0usize and OptionValue(args, "--backend", "native") != "vm")
@@ -647,7 +559,7 @@ realm SelfHostedProject {
         }
 
         info.vmInstructionLimit = VmInstructionLimit?(OptionValue(args, "--vm-instruction-limit",
-            ManifestValue(manifest, "vm.instructionLimit", "0")));
+            std::ToString<u64>(Makewio::Or(manifest.vm.instructionLimit, 0u64))));
         if (info.wioTarget != "exe" and (info.vmInstructionLimit != 0u64 or budgetOverrides.Count() != 0usize))
         {
             return Failure<ProjectInfo>("vm.instructionLimit applies to executables only; VM library hosts select MachineOptions themselves.");
@@ -657,9 +569,9 @@ realm SelfHostedProject {
                 $"Unsupported wio.target '${info.wioTarget}'. Expected exe, shared, or static."
             );
         }
-        let baseName = ManifestValue(manifest, "outputs.baseName", SafeName(info.name));
-        let wioName = ManifestValue(manifest, "outputs.wioName", baseName);
-        let hostName = ManifestValue(manifest, "outputs.hostName", baseName + ".host");
+        let baseName = Makewio::Or(manifest.outputs.baseName, SafeName(info.name));
+        let wioName = Makewio::Or(manifest.outputs.wioName, baseName);
+        let hostName = Makewio::Or(manifest.outputs.hostName, baseName + ".host");
         mut wioSuffix = process::SharedLibrarySuffix();
         if (info.wioTarget == "exe") { wioSuffix = process::ExecutableSuffix(); }
         if (info.wioTarget == "static") { wioSuffix = process::StaticLibrarySuffix(); }
@@ -686,14 +598,14 @@ realm SelfHostedProject {
         info.sdkIncludeDirectory = path::Join3(info.toolchainRoot, "sdk", "include");
         info.runtimeStaticLibrary = FindRuntimeStaticLibrary(info.toolchainRoot);
 
-        if (manifest.ContainsKey("wio.sourceRoots")) {
-            info.wioSourceRoots = ResolvePaths(info.projectRoot, ManifestArray(manifest, "wio.sourceRoots"));
+        if (manifest.wio.sourceRoots.present) {
+            info.wioSourceRoots = ResolvePaths(info.projectRoot, manifest.wio.sourceRoots.value);
         }
-        else if (manifest.ContainsKey("wio.usePaths")) {
-            info.wioSourceRoots = ResolvePaths(info.projectRoot, ManifestArray(manifest, "wio.usePaths"));
+        else if (manifest.wio.usePaths.present) {
+            info.wioSourceRoots = ResolvePaths(info.projectRoot, manifest.wio.usePaths.value);
         }
-        else if (manifest.ContainsKey("wio.moduleDirs")) {
-            info.wioSourceRoots = ResolvePaths(info.projectRoot, ManifestArray(manifest, "wio.moduleDirs"));
+        else if (manifest.wio.moduleDirs.present) {
+            info.wioSourceRoots = ResolvePaths(info.projectRoot, manifest.wio.moduleDirs.value);
         }
         else {
             info.wioSourceRoots = ExistingPaths(info.projectRoot, ["wio", "src"]);
@@ -708,20 +620,20 @@ realm SelfHostedProject {
             }
         }
 
-        if (manifest.ContainsKey("wio.includeDirs")) {
-            info.wioIncludeDirs = ResolvePaths(info.projectRoot, ManifestArray(manifest, "wio.includeDirs"));
+        if (manifest.wio.includeDirs.present) {
+            info.wioIncludeDirs = ResolvePaths(info.projectRoot, manifest.wio.includeDirs.value);
         }
         else {
             info.wioIncludeDirs = ExistingPaths(info.projectRoot, ["native/include"]);
         }
-        if (manifest.ContainsKey("wio.linkDirs")) {
-            info.wioLinkDirs = ResolvePaths(info.projectRoot, ManifestArray(manifest, "wio.linkDirs"));
+        if (manifest.wio.linkDirs.present) {
+            info.wioLinkDirs = ResolvePaths(info.projectRoot, manifest.wio.linkDirs.value);
         }
         else {
             info.wioLinkDirs = ExistingPaths(info.projectRoot, ["native/lib"]);
         }
-        if (manifest.ContainsKey("wio.nativeSources")) {
-            info.wioNativeSources = ResolvePaths(info.projectRoot, ManifestArray(manifest, "wio.nativeSources"));
+        if (manifest.wio.nativeSources.present) {
+            info.wioNativeSources = ResolvePaths(info.projectRoot, manifest.wio.nativeSources.value);
         }
         else {
             info.wioNativeSources = FilesWithExtensions(
@@ -729,55 +641,52 @@ realm SelfHostedProject {
                 [".c", ".cc", ".cpp", ".cxx"]
             );
         }
-        info.wioLinkLibraries = ManifestArray(manifest, "wio.linkLibraries");
-        info.wioBackendArgs = ManifestArray(manifest, "wio.backendArgs");
+        info.wioLinkLibraries = manifest.wio.linkLibraries.value;
+        info.wioBackendArgs = manifest.wio.backendArgs.value;
         for argument in OptionValues(args, "--backend-arg")
         {
             info.wioBackendArgs.Push(argument);
         }
         info.vmBytecodeOutput = path::AbsoluteFromRaw(
             info.projectRoot,
-            ManifestValue(manifest, "vm.bytecodeOutput", path::Join(info.outputDirectory, wioName + ".wiob"))
+            Makewio::Or(manifest.vm.bytecodeOutput, path::Join(info.outputDirectory, wioName + ".wiob"))
         );
         info.vmBridgeOutput = path::AbsoluteFromRaw(
             info.projectRoot,
-            ManifestValue(
-                manifest,
-                "vm.bridgeOutput",
-                path::Join(info.outputDirectory, wioName + ".vm-native" + process::SharedLibrarySuffix())
+            Makewio::Or(manifest.vm.bridgeOutput, path::Join(info.outputDirectory, wioName + ".vm-native" + process::SharedLibrarySuffix())
             )
         );
         info.vmNativeRequirementsOutput = info.vmBridgeOutput + ".requirements.json";
         info.vmNativeDependenciesOutput = info.vmBridgeOutput + ".dependencies.json";
         info.vmNativeAdapterCacheDirectory = info.vmBridgeOutput + ".cache";
-        info.vmNativeLibraries = ResolvePaths(info.projectRoot, ManifestArray(manifest, "vm.nativeLibraries"));
+        info.vmNativeLibraries = ResolvePaths(info.projectRoot, manifest.vm.nativeLibraries.value);
         info.vmExecutableOutput = path::AbsoluteFromRaw(
             info.projectRoot,
-            ManifestValue(manifest, "vm.executableOutput", path::Join3(info.outputDirectory, "vm", wioName + process::ExecutableSuffix()))
+            Makewio::Or(manifest.vm.executableOutput, path::Join3(info.outputDirectory, "vm", wioName + process::ExecutableSuffix()))
         );
 
-        info.hostEnabled = ManifestBool(manifest, "host.enabled", info.templateName == "hybrid-module");
+        info.hostEnabled = Makewio::Or(manifest.host.enabled, info.templateName == "hybrid-module");
         if (info.wioTarget == "exe" and info.hostEnabled) {
             return Failure<ProjectInfo>("host.enabled cannot be true when wio.target is 'exe'.");
         }
         info.hostCompiler = FindHostCompiler(
             info.toolchainRoot,
-            ManifestValue(manifest, "host.compiler", "g++"),
+            Makewio::Or(manifest.host.compiler, "g++"),
             info.projectRoot
         );
         if (info.hostEnabled) {
-            if (manifest.ContainsKey("host.sources")) {
-                info.hostSourceFiles = ResolvePaths(info.projectRoot, ManifestArray(manifest, "host.sources"));
+            if (manifest.host.sources.present) {
+                info.hostSourceFiles = ResolvePaths(info.projectRoot, manifest.host.sources.value);
             }
-            else if (manifest.ContainsKey("host.source")) {
+            else if (manifest.host.source.present) {
                 info.hostSourceFiles = ResolvePaths(
                     info.projectRoot,
-                    [ManifestValue(manifest, "host.source", "")]
+                    [Makewio::Or(manifest.host.source, "")]
                 );
             }
-            else if (manifest.ContainsKey("host.sourceRoots")) {
+            else if (manifest.host.sourceRoots.present) {
                 info.hostSourceFiles = FilesWithExtensions(
-                    ResolvePaths(info.projectRoot, ManifestArray(manifest, "host.sourceRoots")),
+                    ResolvePaths(info.projectRoot, manifest.host.sourceRoots.value),
                     [".c", ".cc", ".cpp", ".cxx"]
                 );
             }
@@ -791,47 +700,44 @@ realm SelfHostedProject {
                 return Failure<ProjectInfo>("No host source files were found.");
             }
         }
-        info.hostIncludeDirs = manifest.ContainsKey("host.includeDirs")
-            ? ResolvePaths(info.projectRoot, ManifestArray(manifest, "host.includeDirs"))
+        info.hostIncludeDirs = manifest.host.includeDirs.present
+            ? ResolvePaths(info.projectRoot, manifest.host.includeDirs.value)
             : ExistingPaths(info.projectRoot, ["host/include", "native/include"]);
-        info.hostLinkDirs = manifest.ContainsKey("host.linkDirs")
-            ? ResolvePaths(info.projectRoot, ManifestArray(manifest, "host.linkDirs"))
+        info.hostLinkDirs = manifest.host.linkDirs.present
+            ? ResolvePaths(info.projectRoot, manifest.host.linkDirs.value)
             : ExistingPaths(info.projectRoot, ["native/lib"]);
-        info.hostLinkLibraries = ManifestArray(manifest, "host.linkLibraries");
-        info.hostCompilerArgs = ManifestArray(manifest, "host.compilerArgs");
-        info.hostLinkerArgs = ManifestArray(manifest, "host.linkerArgs");
+        info.hostLinkLibraries = manifest.host.linkLibraries.value;
+        info.hostCompilerArgs = manifest.host.compilerArgs.value;
+        info.hostLinkerArgs = manifest.host.linkerArgs.value;
         info.hostOutput = path::Join(info.outputDirectory, hostName + process::ExecutableSuffix());
         let vmStaticSuffix = process::ExecutableSuffix() == ".exe" ? ".lib" : ".a";
         let vmModuleSuffix = info.wioTarget == "static" ? vmStaticSuffix : process::SharedLibrarySuffix();
-        info.vmModuleOutput = path::AbsoluteFromRaw(info.projectRoot, ManifestValue(
-            manifest, "vm.moduleOutput", path::Join3(info.outputDirectory, "vm", wioName + vmModuleSuffix)));
-        info.vmHostOutput = path::AbsoluteFromRaw(info.projectRoot, ManifestValue(
-            manifest, "vm.hostOutput", path::Join3(info.outputDirectory, "vm", hostName + process::ExecutableSuffix())));
-        info.vmGetter = ManifestValue(manifest, "vm.getter", "WioGetStaticModuleContract");
+        info.vmModuleOutput = path::AbsoluteFromRaw(info.projectRoot, Makewio::Or(manifest.vm.moduleOutput, path::Join3(info.outputDirectory, "vm", wioName + vmModuleSuffix)));
+        info.vmHostOutput = path::AbsoluteFromRaw(info.projectRoot, Makewio::Or(manifest.vm.hostOutput, path::Join3(info.outputDirectory, "vm", hostName + process::ExecutableSuffix())));
+        info.vmGetter = Makewio::Or(manifest.vm.getter, "WioGetStaticModuleContract");
         info.vmRuntimePrefix = path::AbsoluteFromRaw(info.projectRoot,
-            ManifestValue(manifest, "vm.runtimePrefix", info.toolchainRoot));
-        info.vmCmake = ManifestValue(manifest, "vm.cmake", "cmake");
-        info.vmGenerator = ManifestValue(manifest, "vm.generator", "");
-        info.vmGeneratorPlatform = ManifestValue(manifest, "vm.generatorPlatform", "");
-        info.vmCxxCompiler = ManifestValue(manifest, "vm.cxxCompiler",
-            manifest.ContainsKey("host.compiler") ? info.hostCompiler : "");
+            Makewio::Or(manifest.vm.runtimePrefix, info.toolchainRoot));
+        info.vmCmake = Makewio::Or(manifest.vm.cmake, "cmake");
+        info.vmGenerator = Makewio::Or(manifest.vm.generator, "");
+        info.vmGeneratorPlatform = Makewio::Or(manifest.vm.generatorPlatform, "");
+        info.vmCxxCompiler = Makewio::Or(manifest.vm.cxxCompiler, manifest.host.compiler.present ? info.hostCompiler : "");
         if (info.vmCxxCompiler.Contains("/") or info.vmCxxCompiler.Contains("\\"))
         {
             info.vmCxxCompiler = path::AbsoluteFromRaw(info.projectRoot, info.vmCxxCompiler);
         }
 
-        info.vmRuntimeLibraries = ResolvePaths(info.projectRoot, ManifestArray(manifest, "vm.runtimeLibraries"));
-        info.runArgs = ManifestArray(manifest, "run.args");
+        info.vmRuntimeLibraries = ResolvePaths(info.projectRoot, manifest.vm.runtimeLibraries.value);
+        info.runArgs = manifest.run.args.value;
         info.runWorkingDirectory = path::AbsoluteFromRaw(
             info.projectRoot,
-            ManifestValue(manifest, "run.workingDirectory", ".")
+            Makewio::Or(manifest.run.workingDirectory, ".")
         );
-        info.passLibraryPath = ManifestBool(manifest, "run.passLibraryPath", info.wioTarget == "shared");
-        if (manifest.ContainsKey("test.files")) {
-            info.testFiles = ResolvePaths(info.projectRoot, ManifestArray(manifest, "test.files"));
+        info.passLibraryPath = Makewio::Or(manifest.run.passLibraryPath, info.wioTarget == "shared");
+        if (manifest.test.files.present) {
+            info.testFiles = ResolvePaths(info.projectRoot, manifest.test.files.value);
         }
         else {
-            mut testRoots = ResolvePaths(info.projectRoot, ManifestArray(manifest, "test.sourceRoots"));
+            mut testRoots = ResolvePaths(info.projectRoot, manifest.test.sourceRoots.value);
             if (testRoots.Empty()) {
                 testRoots = ExistingPaths(info.projectRoot, ["tests"]);
             }
@@ -839,12 +745,12 @@ realm SelfHostedProject {
         }
         info.testWorkingDirectory = path::AbsoluteFromRaw(
             info.projectRoot,
-            ManifestValue(manifest, "test.workingDirectory", ".")
+            Makewio::Or(manifest.test.workingDirectory, ".")
         );
-        info.packageAssets = manifest.ContainsKey("package.assets")
-            ? ResolvePaths(info.projectRoot, ManifestArray(manifest, "package.assets"))
+        info.packageAssets = manifest.package.assets.present
+            ? ResolvePaths(info.projectRoot, manifest.package.assets.value)
             : ExistingPaths(info.projectRoot, ["assets"]);
-        info.packageFiles = ResolvePaths(info.projectRoot, ManifestArray(manifest, "package.files"));
+        info.packageFiles = ResolvePaths(info.projectRoot, manifest.package.files.value);
         return std::Ok<ProjectInfo>(info);
     }
 

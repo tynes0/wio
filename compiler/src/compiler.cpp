@@ -1546,6 +1546,7 @@ namespace wio
             const auto roots = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-SOURCE");
             const auto facades = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-FACADE");
             const auto projects = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-PROJECT");
+            const auto exports = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-EXPORT");
             if (projects.size() > 1)
             {
                 throw frontend::SourcePackageError("--package-project may only be specified once.");
@@ -1572,6 +1573,16 @@ namespace wio
             }
 
             gAppData.sourcePackages = {};
+            std::unordered_map<std::string, std::vector<std::string>> exportedModules;
+            for (const auto& value : exports)
+            {
+                const auto [name, module] = binding(value);
+                const auto text = filesystem::toUtf8(module);
+                auto& modules = exportedModules[name];
+                if (std::ranges::find(modules, text) != modules.end())
+                    throw frontend::SourcePackageError("Duplicate exported module: " + value);
+                modules.push_back(text);
+            }
             bool foundProject = projects.empty();
             for (const auto& value : roots)
             {
@@ -1584,11 +1595,12 @@ namespace wio
 
                 const bool project = !projects.empty() && projects.front() == name;
                 foundProject = foundProject || project;
-                gAppData.sourcePackages.add({name, path, entry->second, project});
+                gAppData.sourcePackages.add({name, path, entry->second, project, exportedModules[name]});
+                exportedModules.erase(name);
                 entries.erase(entry);
             }
 
-            if (!entries.empty() || !foundProject)
+            if (!entries.empty() || !foundProject || !exportedModules.empty())
             {
                 throw frontend::SourcePackageError("Facade/project binding has no matching source package root.");
             }
@@ -1616,6 +1628,7 @@ namespace wio
             {
                 if (auto packagePath = gAppData.sourcePackages.resolve(modulePath, currentDir))
                 {
+                    (void)gAppData.sourcePackages.owns(filesystem::toUtf8(*packagePath));
                     gAppData.resolvedModulePaths.emplace(std::move(cacheKey), *packagePath);
                     return packagePath;
                 }
@@ -1640,6 +1653,13 @@ namespace wio
 
             gAppData.resolvedModulePaths.emplace(std::move(cacheKey), std::nullopt);
             return std::nullopt;
+        }
+
+        bool isOwnedPackageImport(const UseStatement& use, const std::filesystem::path& currentDir)
+        {
+            if (use.isStdLib || use.isCppHeader || gAppData.sourcePackages.empty()) return false;
+            const auto path = resolveModuleSourcePath(use.modulePath, false, currentDir);
+            return path && gAppData.sourcePackages.owns(filesystem::toUtf8(*path));
         }
 
         std::string formatModuleSearchRoots(bool isStdLib, const std::filesystem::path& currentDir)
@@ -1794,6 +1814,10 @@ namespace wio
             .Add(Argonaut::Argument("PACKAGE-PROJECT")
                      .AddAlias("--package-project")
                      .SetDescription("Identifies the registered source package owning the current project."))
+            .Add(Argonaut::Argument("PACKAGE-EXPORT")
+                     .AddAlias("--package-export")
+                     .MultiValue()
+                     .SetDescription("Exports NAME=SUBMODULE from its package source root (slash-separated)."))
             .Add(Argonaut::Argument("LINK-DIR")
                      .AddAlias("--link-dir")
                      .MultiValue()
@@ -1906,17 +1930,29 @@ namespace wio
     {
         try
         {
-            frontend::AnalysisSession frontendSession({.target = gAppData.buildTarget,
+            configureSourcePackages();
+            frontend::AnalysisOptions analysisOptions{.target = gAppData.buildTarget,
                                                        .canonicalAbiExports = gAppData.cppBackend == "wir",
                                                        .warningsAsErrors = gAppData.flags.get_WarnAsError(),
-                                                       .emitDiagnostics = true});
+                                                       .emitDiagnostics = true};
+            if (!gAppData.sourcePackages.empty())
+            {
+                analysisOptions.symbolVisibility = [packages = gAppData.sourcePackages](const common::Location& use,
+                                                                                        const common::Location& declaration)
+                { return packages.canAccess(use.file, declaration.file); };
+            }
+            frontend::AnalysisSession frontendSession(std::move(analysisOptions));
             auto frontendScope = frontendSession.activate();
             std::vector<std::string> filePaths = gAppData.argParser.GetValuesOf<std::string>("FILE");
             std::string filePathStr = filePaths.at(0);
             std::filesystem::path sourcePath =
                 std::filesystem::absolute(filesystem::fromUtf8(filePathStr)).make_preferred();
+            if (!gAppData.sourcePackages.empty() && std::filesystem::is_regular_file(sourcePath))
+            {
+                if (auto canonical = gAppData.sourcePackages.canonicalSource(filesystem::toUtf8(sourcePath)))
+                    sourcePath = *canonical;
+            }
             gAppData.basePath = sourcePath.parent_path();
-            configureSourcePackages();
 
             const std::vector<std::string> profilePaths =
                 gAppData.argParser.GetValuesOf<std::string>("PROFILE-COMPILER");
@@ -2060,7 +2096,7 @@ namespace wio
                                                   &importedSymbols, &declaresTopLevelRealms);
 
                                 if (!useStmt->aliasName.empty() && !useStmt->importAllIntoScope &&
-                                    !declaresTopLevelRealms)
+                                    !declaresTopLevelRealms && !isOwnedPackageImport(*useStmt, sourcePath.parent_path()))
                                 {
                                     finalStatements.push_back(wrapStatementsInAliasRealm(
                                         useStmt->aliasName, std::move(moduleProg->statements), useStmt->location()));
@@ -2110,6 +2146,8 @@ namespace wio
                                    std::make_move_iterator(sourceStatements.end()));
 
             program->statements = std::move(finalStatements);
+            (void)gAppData.sourcePackages.owns(sourceDisplayPath);
+            program->sourceModules = gAppData.sourcePackages.modules();
             importScope.stop();
 
             // 3. Semantic Analysis
@@ -2609,7 +2647,7 @@ namespace wio
                                               &childExportedSymbols, &childDeclaresTopLevelRealms);
 
                             if (!useStmt->aliasName.empty() && !useStmt->importAllIntoScope &&
-                                !childDeclaresTopLevelRealms)
+                                !childDeclaresTopLevelRealms && !isOwnedPackageImport(*useStmt, actualPath.parent_path()))
                             {
                                 mergedStatements.push_back(wrapStatementsInAliasRealm(
                                     useStmt->aliasName, std::move(childProgram->statements), useStmt->location()));

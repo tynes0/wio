@@ -1,0 +1,393 @@
+use makewio_parser;
+use std::convert as convert;
+use std::result;
+
+realm Makewio
+{
+    component Setting<T>
+    {
+        present: bool;
+        value: T;
+    }
+
+    fn Or<T>(setting: Setting<T>, fallback: T) -> T
+    {
+        return setting.present ? setting.value : fallback;
+    }
+
+    component ProjectSettings
+    {
+        name: Setting<string>;
+        templateName: Setting<string>;
+        schemaVersion: Setting<u64>;
+    }
+
+    component ToolchainSettings
+    {
+        buildDir: Setting<string>;
+        config: Setting<string>;
+    }
+
+    component BuildSettings
+    {
+        buildDir: Setting<string>;
+        config: Setting<string>;
+    }
+
+    component OutputsSettings
+    {
+        directory: Setting<string>;
+        baseName: Setting<string>;
+        wioName: Setting<string>;
+        hostName: Setting<string>;
+    }
+
+    component WioSettings
+    {
+        entry: Setting<string>;
+        target: Setting<string>;
+        sourceRoots: Setting<string[]>;
+        usePaths: Setting<string[]>;
+        moduleDirs: Setting<string[]>;
+        includeDirs: Setting<string[]>;
+        linkDirs: Setting<string[]>;
+        nativeSources: Setting<string[]>;
+        linkLibraries: Setting<string[]>;
+        backendArgs: Setting<string[]>;
+    }
+
+    component HostSettings
+    {
+        enabled: Setting<bool>;
+        compiler: Setting<string>;
+        source: Setting<string>;
+        sources: Setting<string[]>;
+        sourceRoots: Setting<string[]>;
+        includeDirs: Setting<string[]>;
+        linkDirs: Setting<string[]>;
+        linkLibraries: Setting<string[]>;
+        compilerArgs: Setting<string[]>;
+        linkerArgs: Setting<string[]>;
+    }
+
+    component RunSettings
+    {
+        args: Setting<string[]>;
+        workingDirectory: Setting<string>;
+        passLibraryPath: Setting<bool>;
+    }
+
+    component TestSettings
+    {
+        files: Setting<string[]>;
+        sourceRoots: Setting<string[]>;
+        workingDirectory: Setting<string>;
+    }
+
+    component PackageSettings
+    {
+        name: Setting<string>;
+        version: Setting<string>;
+        sourceRoot: Setting<string>;
+        entry: Setting<string>;
+        exports: Setting<string[]>;
+        assets: Setting<string[]>;
+        files: Setting<string[]>;
+    }
+
+    component VmSettings
+    {
+        instructionLimit: Setting<u64>;
+        bytecodeOutput: Setting<string>;
+        bridgeOutput: Setting<string>;
+        executableOutput: Setting<string>;
+        moduleOutput: Setting<string>;
+        hostOutput: Setting<string>;
+        getter: Setting<string>;
+        runtimePrefix: Setting<string>;
+        cmake: Setting<string>;
+        generator: Setting<string>;
+        generatorPlatform: Setting<string>;
+        cxxCompiler: Setting<string>;
+        nativeLibraries: Setting<string[]>;
+        runtimeLibraries: Setting<string[]>;
+    }
+    component DependencyManifest
+    {
+        name: string;
+        path: string;
+    }
+
+    // Validated, typed input. ProjectInfo remains the separate resolved build
+    // context: defaults, filesystem paths and command-line overrides belong there.
+    object ProjectManifest
+    {
+        public syntax: Document;
+        public dependencies: DependencyManifest[];
+        public project: ProjectSettings;
+        public toolchain: ToolchainSettings;
+        public build: BuildSettings;
+        public outputs: OutputsSettings;
+        public wio: WioSettings;
+        public host: HostSettings;
+        public run: RunSettings;
+        public test: TestSettings;
+        public package: PackageSettings;
+        public vm: VmSettings;
+        private strings: Dict<string, string>;
+        private booleans: Dict<string, bool>;
+        private integers: Dict<string, u64>;
+        private arrays: Dict<string, string[]>;
+
+        public OnConstruct(syntax: Document)
+        {
+            self.syntax = syntax;
+            self.strings = {};
+            self.booleans = {};
+            self.integers = {};
+            self.arrays = {};
+        }
+
+        private fn StringSetting(key: string) -> Setting<string>
+        {
+            mut setting = Setting<string>();
+            setting.present = self.strings.ContainsKey(key);
+            if (setting.present) setting.value = self.strings.At(key);
+
+            return setting;
+        }
+
+        private fn BooleanSetting(key: string) -> Setting<bool>
+        {
+            mut setting = Setting<bool>();
+            setting.present = self.booleans.ContainsKey(key);
+            if (setting.present) setting.value = self.booleans.At(key);
+
+            return setting;
+        }
+
+        private fn IntegerSetting(key: string) -> Setting<u64>
+        {
+            mut setting = Setting<u64>();
+            setting.present = self.integers.ContainsKey(key);
+            if (setting.present) setting.value = self.integers.At(key);
+
+            return setting;
+        }
+
+        private fn ArraySetting(key: string) -> Setting<string[]>
+        {
+            mut setting = Setting<string[]>();
+            setting.present = self.arrays.ContainsKey(key);
+            if (setting.present) setting.value = self.arrays.At(key);
+
+            return setting;
+        }
+
+        private fn Invalid(key: string, message: string) -> std::UnitResult
+        {
+            let value = self.syntax.entries.At(key);
+            return std::ErrUnit(std::MakeResultError(std::ResultDomain::custom, 1,
+                self.syntax.Location(value.start) + ": " + key + ": " + message));
+        }
+
+        public fn Validate() -> std::UnitResult
+        {
+            self.strings.Clear();
+            self.booleans.Clear();
+            self.integers.Clear();
+            self.arrays.Clear();
+
+            let stringKeys = ["name", "template", "toolchain.buildDir", "toolchain.config", "build.buildDir", "build.config",
+                "outputs.directory", "outputs.baseName", "outputs.wioName", "outputs.hostName",
+                "wio.entry", "wio.target", "host.compiler", "host.source", "run.workingDirectory", "test.workingDirectory",
+                "package.name", "package.version", "package.sourceRoot", "package.entry",
+                "vm.bytecodeOutput", "vm.bridgeOutput", "vm.executableOutput", "vm.moduleOutput", "vm.hostOutput",
+                "vm.getter", "vm.runtimePrefix", "vm.cmake", "vm.generator", "vm.generatorPlatform", "vm.cxxCompiler"];
+            let arrayKeys = ["wio.sourceRoots", "wio.usePaths", "wio.moduleDirs", "wio.includeDirs", "wio.linkDirs",
+                "wio.nativeSources", "wio.linkLibraries", "wio.backendArgs", "host.sources", "host.sourceRoots",
+                "host.includeDirs", "host.linkDirs", "host.linkLibraries", "host.compilerArgs", "host.linkerArgs",
+                "vm.nativeLibraries", "vm.runtimeLibraries", "run.args", "test.files", "test.sourceRoots",
+                "package.assets", "package.files", "package.exports"];
+            let booleanKeys = ["host.enabled", "run.passLibraryPath"];
+            let integerKeys = ["schemaVersion", "vm.instructionLimit"];
+            let knownSections = ["toolchain", "build", "outputs", "wio", "host", "run", "test", "package", "vm", "dependencies"];
+
+            for section in self.syntax.orderedSections
+            {
+                if (knownSections.Contains(section)) continue;
+                if (section.StartsWith("dependencies.") and section.Split(".").Count() == 2) continue;
+
+                return std::ErrUnit(std::MakeResultError(std::ResultDomain::custom, 1,
+                    self.syntax.Location(self.syntax.sections.At(section)) + ": Unknown manifest section '" + section + "'."));
+            }
+
+            for key in self.syntax.orderedKeys
+            {
+                let value = self.syntax.entries.At(key);
+                if (value.scalar.ContainsChar('\0')) return self.Invalid(key, "NUL is not allowed in manifest values.");
+
+                for item in value.items
+                {
+                    if (item.ContainsChar('\0')) return self.Invalid(key, "NUL is not allowed in manifest array elements.");
+                }
+
+                let dependencyPath = key.StartsWith("dependencies.") and key.EndsWith(".path") and key.Split(".").Count() == 3;
+                if (stringKeys.Contains(key) or dependencyPath)
+                {
+                    if (value.kind != ValueKind::String and value.kind != ValueKind::Bare)
+                    {
+                        return self.Invalid(key, "Expected a string.");
+                    }
+
+                    self.strings.Set(key, value.scalar);
+                }
+                else if (arrayKeys.Contains(key))
+                {
+                    if (value.kind != ValueKind::StringArray) return self.Invalid(key, "Expected an array of strings.");
+
+                    self.arrays.Set(key, value.items);
+                }
+                else if (booleanKeys.Contains(key))
+                {
+                    if (value.kind == ValueKind::StringArray) return self.Invalid(key, "Expected a boolean.");
+
+                    // Documented legacy boolean spellings remain accepted, but
+                    // misspellings no longer silently turn into false.
+                    let scalar = value.scalar.ToLower();
+                    if (scalar == "true" or scalar == "1" or scalar == "yes" or scalar == "on")
+                    {
+                        self.booleans.Set(key, true);
+                    }
+                    else if (scalar == "false" or scalar == "0" or scalar == "no" or scalar == "off")
+                    {
+                        self.booleans.Set(key, false);
+                    }
+                    else
+                    {
+                        return self.Invalid(key, "Expected true/false (legacy 1/0, yes/no and on/off are accepted).");
+                    }
+                }
+                else if (integerKeys.Contains(key))
+                {
+                    if (value.kind != ValueKind::Integer and value.kind != ValueKind::String)
+                    {
+                        return self.Invalid(key, "Expected an unsigned decimal integer.");
+                    }
+
+                    if (value.scalar == "") return self.Invalid(key, "Expected an unsigned decimal integer.");
+
+                    mut index: usize = 0;
+                    while (index < value.scalar.Count())
+                    {
+                        let digit = value.scalar[index];
+                        if (digit < '0' or digit > '9') return self.Invalid(key, "Expected an unsigned decimal integer.");
+
+                        index += 1;
+                    }
+
+                    let parsed = convert::ParseU64(value.scalar);
+                    if (parsed.IsError()) return self.Invalid(key, "Unsigned integer is outside the u64 range.");
+                    if (key == "schemaVersion" and parsed.Value() != 1) return self.Invalid(key, "Unsupported schemaVersion; expected 1.");
+
+                    self.integers.Set(key, parsed.Value());
+                }
+                else
+                {
+                    return self.Invalid(key, "Unknown or unsupported manifest field.");
+                }
+            }
+
+            for section in self.syntax.orderedSections
+            {
+                if (section.StartsWith("dependencies.") and not self.syntax.entries.ContainsKey(section + ".path"))
+                {
+                    return std::ErrUnit(std::MakeResultError(std::ResultDomain::custom, 1,
+                        self.syntax.Location(self.syntax.sections.At(section)) + ": Missing dependency path for '" + section + "'."));
+                }
+            }
+
+            self.project.name = self.StringSetting("name");
+            self.project.templateName = self.StringSetting("template");
+            self.project.schemaVersion = self.IntegerSetting("schemaVersion");
+            self.toolchain.buildDir = self.StringSetting("toolchain.buildDir");
+            self.toolchain.config = self.StringSetting("toolchain.config");
+            self.build.buildDir = self.StringSetting("build.buildDir");
+            self.build.config = self.StringSetting("build.config");
+            self.outputs.directory = self.StringSetting("outputs.directory");
+            self.outputs.baseName = self.StringSetting("outputs.baseName");
+            self.outputs.wioName = self.StringSetting("outputs.wioName");
+            self.outputs.hostName = self.StringSetting("outputs.hostName");
+            self.wio.entry = self.StringSetting("wio.entry");
+            self.wio.target = self.StringSetting("wio.target");
+            self.wio.sourceRoots = self.ArraySetting("wio.sourceRoots");
+            self.wio.usePaths = self.ArraySetting("wio.usePaths");
+            self.wio.moduleDirs = self.ArraySetting("wio.moduleDirs");
+            self.wio.includeDirs = self.ArraySetting("wio.includeDirs");
+            self.wio.linkDirs = self.ArraySetting("wio.linkDirs");
+            self.wio.nativeSources = self.ArraySetting("wio.nativeSources");
+            self.wio.linkLibraries = self.ArraySetting("wio.linkLibraries");
+            self.wio.backendArgs = self.ArraySetting("wio.backendArgs");
+            self.host.enabled = self.BooleanSetting("host.enabled");
+            self.host.compiler = self.StringSetting("host.compiler");
+            self.host.source = self.StringSetting("host.source");
+            self.host.sources = self.ArraySetting("host.sources");
+            self.host.sourceRoots = self.ArraySetting("host.sourceRoots");
+            self.host.includeDirs = self.ArraySetting("host.includeDirs");
+            self.host.linkDirs = self.ArraySetting("host.linkDirs");
+            self.host.linkLibraries = self.ArraySetting("host.linkLibraries");
+            self.host.compilerArgs = self.ArraySetting("host.compilerArgs");
+            self.host.linkerArgs = self.ArraySetting("host.linkerArgs");
+            self.run.args = self.ArraySetting("run.args");
+            self.run.workingDirectory = self.StringSetting("run.workingDirectory");
+            self.run.passLibraryPath = self.BooleanSetting("run.passLibraryPath");
+            self.test.files = self.ArraySetting("test.files");
+            self.test.sourceRoots = self.ArraySetting("test.sourceRoots");
+            self.test.workingDirectory = self.StringSetting("test.workingDirectory");
+            self.package.name = self.StringSetting("package.name");
+            self.package.version = self.StringSetting("package.version");
+            self.package.sourceRoot = self.StringSetting("package.sourceRoot");
+            self.package.entry = self.StringSetting("package.entry");
+            self.package.exports = self.ArraySetting("package.exports");
+            self.package.assets = self.ArraySetting("package.assets");
+            self.package.files = self.ArraySetting("package.files");
+            self.vm.instructionLimit = self.IntegerSetting("vm.instructionLimit");
+            self.vm.bytecodeOutput = self.StringSetting("vm.bytecodeOutput");
+            self.vm.bridgeOutput = self.StringSetting("vm.bridgeOutput");
+            self.vm.executableOutput = self.StringSetting("vm.executableOutput");
+            self.vm.moduleOutput = self.StringSetting("vm.moduleOutput");
+            self.vm.hostOutput = self.StringSetting("vm.hostOutput");
+            self.vm.getter = self.StringSetting("vm.getter");
+            self.vm.runtimePrefix = self.StringSetting("vm.runtimePrefix");
+            self.vm.cmake = self.StringSetting("vm.cmake");
+            self.vm.generator = self.StringSetting("vm.generator");
+            self.vm.generatorPlatform = self.StringSetting("vm.generatorPlatform");
+            self.vm.cxxCompiler = self.StringSetting("vm.cxxCompiler");
+            self.vm.nativeLibraries = self.ArraySetting("vm.nativeLibraries");
+            self.vm.runtimeLibraries = self.ArraySetting("vm.runtimeLibraries");
+
+            self.dependencies = [];
+            mut keys = self.strings.Keys();
+            keys.Sort();
+            for key in keys
+            {
+                if (not key.StartsWith("dependencies.")) continue;
+
+                mut dependency = DependencyManifest();
+                dependency.name = key.Split(".")[1usize];
+                dependency.path = self.strings.At(key);
+                self.dependencies.Push(dependency);
+            }
+
+            return std::OkUnit();
+        }
+    }
+
+    fn ParseProject(source: string, file: string) -> std::Result<ProjectManifest>
+    {
+        let syntax = Parse?(source, file);
+        let manifest = ProjectManifest(syntax);
+        manifest.Validate?();
+        return std::Ok(manifest);
+    }
+}

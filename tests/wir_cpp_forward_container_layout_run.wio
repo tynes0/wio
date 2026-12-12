@@ -1,0 +1,40 @@
+use std::console as console;
+
+// Deliberately name the owners before their component element type.
+object LayoutRegistry
+{
+    public values: LayoutPayload[];
+    public entries: Dict<string, LayoutPayload>;
+}
+
+component LayoutBundle
+{
+    values: LayoutPayload[];
+}
+
+component LayoutFixed
+{
+    values: [LayoutPayload; 2];
+}
+
+component LayoutPayload
+{
+    value: i32;
+}
+
+fn Entry() -> i32
+{
+    let registry = LayoutRegistry();
+    mut payload = LayoutPayload();
+    payload.value = 42;
+    registry.values.Push(payload);
+    registry.entries.Set("answer", payload);
+    mut bundle = LayoutBundle();
+    bundle.values.Push(payload);
+    mut fixed = LayoutFixed();
+    fixed.values[0usize] = payload;
+    let sum = registry.values[0usize].value + registry.entries.At("answer").value +
+        bundle.values[0usize].value + fixed.values[0usize].value;
+    console::PrintLine!($"forward-layout:${sum}");
+    return sum == 168 ? 0 : 1;
+}

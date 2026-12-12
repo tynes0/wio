@@ -1,10 +1,27 @@
 # Cli test registrations. Included in the app directory scope.
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
+add_wio_output_test(wio_cpp_forward_container_layout
+    "${CMAKE_SOURCE_DIR}/tests/wir_cpp_forward_container_layout_run.wio" "forward-layout:168" --run)
+wio_test_labels(wio_cpp_forward_container_layout native codegen layout containers regression)
 include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_makewio_manifest_parser
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/manifest_parser.py"
+            --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"
+            --root "${CMAKE_SOURCE_DIR}" --scratch "${CMAKE_BINARY_DIR}/makewio-parser")
+    wio_test_labels(wio_makewio_manifest_parser cli manifest packages vm frontend)
+    set_tests_properties(wio_makewio_manifest_parser PROPERTIES TIMEOUT 300)
+    add_test(NAME wio_makewio_manifest_native_final
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/manifest_parser.py"
+            --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"
+            --root "${CMAKE_SOURCE_DIR}" --scratch "${CMAKE_BINARY_DIR}/makewio-native"
+            --backend native ManifestParser.test_wio_parser_contract)
+    wio_test_labels(wio_makewio_manifest_native_final cli manifest packages native parity)
+    set_tests_properties(wio_makewio_manifest_native_final PROPERTIES TIMEOUT 300)
+
     add_test(NAME wio_source_package_install
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/tools/test_source_package_install.py"
             --build "${CMAKE_BINARY_DIR}" --root "${CMAKE_SOURCE_DIR}"
@@ -22,7 +39,9 @@ if(Python3_Interpreter_FOUND)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_packages.py"
             --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
             --scratch "${CMAKE_BINARY_DIR}/source-package-native" --backend native
-            SourcePackages.test_project_run_and_warm_edit)
+            SourcePackages.test_project_run_and_warm_edit
+            SourcePackages.test_explicit_exported_submodule_and_alias_run
+            SourcePackages.test_realm_less_module_aliases_share_one_declaration_and_initialization)
     wio_test_labels(wio_source_package_native_final cli frontend packages imports native parity cache)
     set_tests_properties(wio_source_package_native_final PROPERTIES TIMEOUT 300)
     add_test(NAME wio_source_package_reference

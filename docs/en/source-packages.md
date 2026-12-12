@@ -1,6 +1,6 @@
 # Local source packages
 
-Direct editable local packages are supported in **0.20.31**. A package has a
+Direct editable local packages are supported. A package has a
 manifest identity, version, source root and facade. A source module is a file
 inside it; a realm names declarations. Loading a package does not create a realm
 or initialize a window, renderer or audio runtime.
@@ -79,6 +79,42 @@ includes `sourcePackages` metadata. Editable dependency sources and manifests
 participate in native/VM invalidation, including content-based package checks
 when modification times were preserved.
 
+## Public submodules and internal symbols
+
+The facade is public. Other source files are internal unless the package lists
+their source-root-relative module names explicitly:
+
+```toml
+[package]
+name = "Geometry"
+version = "0.1.0"
+sourceRoot = "wio"
+entry = "Geometry.wio"
+exports = ["Input", "Math::Vector"]
+```
+
+Consumers may use `use Geometry::Input;` and `use Geometry::Math::Vector as vectors;`.
+Exported names must identify existing `.wio` files inside the package root;
+there is no implicit recursive export or wildcard. The owner may still import
+all its internal files by short names. `exports` does not declare realms: authors
+choose their own realm names, particularly where unrelated libraries' names collide.
+
+Loading an internal file through the facade does not re-export its declarations.
+A public facade can call private helpers, but consumers cannot call those helpers,
+name internal types/constants or capture internal functions merely because they
+are already loaded. Declare the API in the facade or an exported source module.
+Existing object member public/private rules remain in effect. Binary `[Export]`
+and manifest source-module `exports` are separate contracts.
+
+Short, self-qualified and alias imports select one canonical file. Aliases are
+views of its declarations, not duplicate definitions or initialization. This also
+works for repeated aliases of a realm-less module. Packages do not automatically
+isolate conflicting unqualified global declaration names; use explicit realms.
+Typed and Lowered WIR carry a source-module table with package ownership, a
+root-relative canonical identity, physical provenance and public/internal status.
+Import aliases and checkout paths do not change the canonical module identity.
+This is frontend/IR metadata, not a new runtime SDK/package ABI.
+
 ## Supported boundary
 
 The [complete consumer manifest](../reference/projects/source-packages/app/wio.makewio)
@@ -86,9 +122,6 @@ and its sibling Geometry package are included with the reference sources.
 Run `wio project run --project docs/reference/projects/source-packages/app --backend vm`
 from a Wio source checkout; it prints `package-reference:42`.
 
-This patch supports direct **facade** imports only. External exported submodules
-and complete public/internal symbol isolation remain `*` for 0.20.32. Loading a
-facade is not yet a complete privacy boundary for all already-loaded symbols.
 Transitive dependencies, cycles/conflicts and diamond graphs remain `*` for
 0.20.33; dependency packages declaring dependencies are rejected explicitly now.
 Package-owned native input/cache composition remains `*` for 0.20.34; nonempty

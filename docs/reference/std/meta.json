@@ -1,6 +1,6 @@
 {
   "name": "meta",
-  "baseline": "0.20.31",
+  "baseline": "0.20.32",
   "sourcePath": "std/meta.wio",
   "sourceSha256": "76ed0ea3fc89f7f3d83f53c515ff3225b291671cc89b49b1975e53cd0aa051bc",
   "overview": {

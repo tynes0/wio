@@ -5,6 +5,8 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <unordered_map>
+#include "wio/common/source_module.h"
 
 namespace wio::frontend
 {
@@ -20,6 +22,7 @@ namespace wio::frontend
         std::filesystem::path sourceRoot;
         std::filesystem::path facade;
         bool project = false;
+        std::vector<std::string> exportedModules;
     };
 
     // Value-owned import context, independent of the CLI, analyzer and backends.
@@ -29,6 +32,7 @@ namespace wio::frontend
     {
     public:
         void add(SourcePackage package);
+        [[nodiscard]] bool empty() const { return packages_.empty(); }
 
         // nullopt permits legacy resolution only for files outside registered
         // packages. An owned unresolved import is an error, never a fallthrough
@@ -38,7 +42,23 @@ namespace wio::frontend
 
         [[nodiscard]] static bool validName(const std::string& name);
 
+        // Package publicity is separate from declaration/member accessibility.
+        // Returns false for already-loaded internal symbols as well as imports.
+        [[nodiscard]] bool canAccess(const std::string& useFile, const std::string& declarationFile) const;
+        [[nodiscard]] bool owns(const std::string& file) const { return !empty() && fileOwner(file).has_value(); }
+        [[nodiscard]] std::vector<common::SourceModule> modules() const;
+        [[nodiscard]] std::optional<std::filesystem::path> canonicalSource(const std::string& file) const;
+
     private:
         std::vector<SourcePackage> packages_;
+        std::vector<std::vector<std::filesystem::path>> exportedFiles_;
+        struct FileOwner
+        {
+            std::size_t package;
+            std::filesystem::path canonicalPath;
+            bool external = false;
+        };
+        mutable std::unordered_map<std::string, std::optional<FileOwner>> files_;
+        [[nodiscard]] std::optional<FileOwner> fileOwner(const std::string& file) const;
     };
 } // namespace wio::frontend

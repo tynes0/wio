@@ -8,6 +8,7 @@
 
 #include "wio/lexer/token.h"
 #include "wio/common/location.h"
+#include "wio/common/source_module.h"
 #include "wio/common/smart_ptr.h"
 #include "ast_visitor.h"
 
@@ -24,6 +25,7 @@
     void accept(ASTVisitor& v) override                                                                                \
     {                                                                                                                  \
         v.visit(*this);                                                                                                \
+        v.afterVisit(*this);                                                                                           \
     }
 
 #define WIO_AST_NODE_BODY(K)                                                                                           \
@@ -382,6 +384,7 @@ namespace wio
         ~Program() override;
 
         std::vector<NodePtr<Statement>> statements;
+        std::vector<common::SourceModule> sourceModules;
     };
 
     struct TypeSpecifier : ASTNode

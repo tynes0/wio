@@ -291,6 +291,7 @@ namespace wio::wir
         {
             result_.module_.name = source_.name;
             result_.module_.contract = source_.contract;
+            result_.module_.sourceModules = source_.sourceModules;
             result_.module_.types = source_.types;
             result_.module_.globals.reserve(source_.globals.size());
             for (const typed::Global& global : source_.globals)

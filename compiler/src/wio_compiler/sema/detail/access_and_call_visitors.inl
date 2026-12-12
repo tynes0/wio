@@ -2011,6 +2011,11 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             !constructorGenericBindings.empty() || !constructorGenericBindingSet.packBindings.empty();
     }
 
+    if (symbolVisibility_)
+    {
+        std::erase_if(candidateSymbols, [&](const auto& candidate) { return !isSymbolVisible(node.location(), candidate); });
+    }
+
     if (!requiresOverloadResolution)
     {
         for (const auto& candidateSymbol : candidateSymbols)

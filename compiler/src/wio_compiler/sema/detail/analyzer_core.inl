@@ -5,6 +5,61 @@
     {
     }
 
+    bool SemanticAnalyzer::isSymbolVisible(const common::Location& use, const Ref<Symbol>& symbol) const
+    {
+        if (!symbolVisibility_ || !symbol || symbol->kind == SymbolKind::Namespace) return true;
+        if (symbol->kind == SymbolKind::FunctionGroup)
+            return std::ranges::any_of(symbol->overloads, [&](const auto& overload) { return isSymbolVisible(use, overload); });
+        return symbolVisibility_(use, symbol->definitionLoc);
+    }
+
+    void SemanticAnalyzer::validateSymbolVisibility(const common::Location& use, const Ref<Symbol>& symbol)
+    {
+        if (!isSymbolVisible(use, symbol))
+        {
+            WIO_LOG_ADD_ERROR(use, "Symbol '{}' is internal to its source package (declared at {}).",
+                              symbol->name, symbol->definitionLoc.toDiagnosticString());
+        }
+    }
+
+    void SemanticAnalyzer::afterVisit(ASTNode& node)
+    {
+        if (!symbolVisibility_ || collectingDeclarationNames_) return;
+        if (auto* expression = dynamic_cast<Expression*>(&node))
+        {
+            auto symbol = expression->referencedSymbol.Lock();
+            if (symbol && symbol->kind == SymbolKind::FunctionGroup)
+            {
+                std::vector<Ref<Symbol>> visible;
+                for (const auto& overload : symbol->overloads)
+                    if (isSymbolVisible(node.location(), overload)) visible.push_back(overload);
+                if (!visible.empty() && visible.size() != symbol->overloads.size())
+                {
+                    // A per-use view, not a mutation of the package's scope.
+                    // Callable values and downstream WIR must see the same
+                    // candidate set as ordinary call resolution.
+                    auto view = createSymbol(symbol->name, symbol->type, SymbolKind::FunctionGroup,
+                                             visible.front()->definitionLoc, symbol->flags);
+                    view->scopePath = symbol->scopePath;
+                    view->overloads = std::move(visible);
+                    expression->referencedSymbol = view;
+                    if (auto* member = expression->as<MemberAccessExpression>(); member && member->member)
+                        member->member->referencedSymbol = view;
+                    symbol = std::move(view);
+                }
+            }
+            validateSymbolVisibility(node.location(), symbol);
+        }
+        // Overload selection updates the callee after its own visit. Inspect
+        // that final symbol here, not the group's first declaration location.
+        if (auto* call = node.as<FunctionCallExpression>())
+        {
+            if (call->callee)
+                validateSymbolVisibility(node.location(), call->callee->referencedSymbol.Lock());
+            validateSymbolVisibility(node.location(), call->resolvedConstructor.Lock());
+        }
+    }
+
     SemanticAnalyzer::~SemanticAnalyzer()
     {
         for (auto& sym : symbols_)

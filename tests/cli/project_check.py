@@ -190,7 +190,9 @@ fn Entry() -> i32 { return Read(); }
         self.put("wio.makewio", 'name = "Missing"\n[wio]\nentry = "absent.wio"\n')
         self.assertIn("absent.wio", self.check(success=False))
         self.put("wio.makewio", "invalid manifest line\n")
-        self.assertIn("Invalid makewio", self.check(success=False))
+        output = self.check(success=False)
+        self.assertIn("Expected '=' after manifest key", output)
+        self.assertRegex(output, r"wio\.makewio:\d+:\d+:")
 
 
 if __name__ == "__main__":

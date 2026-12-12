@@ -40,6 +40,37 @@ Daha kapsamlı host/library/test ayarı için `project new` şablonlarını;
 C++ include dizini farklı çözümleyicilere gider. Native kaynak/link ayarları,
 editörün tekrarlayamadığı geçici terminal komutunda değil manifest'te bulunmalıdır.
 
+## Manifest sözdizimi ve doğrulama
+
+makewio sınırlı bir TOML-benzeri sözdizimi kullanır; tam TOML değildir. String,
+boolean, işaretsiz onluk tamsayı alanları ve string dizileri, proje çözümlemesi
+ve build başlamadan önce türleriyle doğrulanır. Bilinmeyen alan/bölüm, tekrarlı
+anahtar/bölüm, yanlış tür, sayı taşması ve eksik dependency yolu
+`dosya:satır:sütun` konumlu hatadır. Yanlış yazılmış boolean sessizce false olmaz.
+
+İki tırnak türü de desteklenir. Çift tırnakta `\"`, `\\`, `\n`, `\r`, `\t`,
+`\b`, `\f`, `\uXXXX` ve `\UXXXXXXXX` çözülür; tek tırnak Windows yollarını
+olduğu gibi korur. Tırnak dışında `#` ve uyumluluk için `//` yorumları, değer
+sonrasında da kullanılabilir. Tırnak içindeki virgül/eşittir/yorum işareti veridir.
+
+```toml
+[run]
+args = [
+    "bir, iki", # iki değil, tek argüman
+    'C:\Users\wio',
+    "\u00E7\U0001F680",
+    "", # boş argümanlar korunur
+]
+```
+
+Diziler çok satırlı olabilir ve son virgül kabul edilir; elemanlar tırnaklı
+string olmalıdır. Eski basit tırnaksız string sözcükleri ile boolean için
+`1/0`, `yes/no`, `on/off` korunur. Yeni dosyalarda tırnaklı string ve
+`true`/`false` önerilir. UTF-8 BOM ve LF/CRLF/CR kabul edilir; sütunlar byte sayar.
+Sınırlar 8 MiB kaynak, 65.536 anahtar ve her dizide 65.536 elemandır.
+Tırnaklı anahtar, çok satırlı string, inline tablo, iç içe dizi, tablo dizisi,
+tarih/saat literali ve otomatik ortam değişkeni genişletmesi desteklenmez.
+
 ## Check, build ve run
 
 Check entry'nin import kapanışını izler; Wio sözdizimini/türlerini ve bildirilen

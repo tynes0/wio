@@ -353,6 +353,7 @@ Uses the [file-command syntax](cli.md) and supported compiler arguments below.
 | `--native-requirements-output <value>` | Writes a native bridge requirements identity report; this does not enable cache reuse. | — |
 | `-B, --no-builtin` | Wio built-in library imports are ignored. | — |
 | `-o <value>, --output <value>` | Overrides the backend output path. | — |
+| `--package-export <value>` | Exports NAME=SUBMODULE from its package source root (slash-separated). | Yes |
 | `--package-facade <value>` | Binds NAME=FACADE_FILE for a source package; normally supplied by the project CLI. | Yes |
 | `--package-project <value>` | Identifies the registered source package owning the current project. | — |
 | `--package-source <value>` | Binds NAME=SOURCE_ROOT in an explicit source-package import context. | Yes |

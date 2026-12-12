@@ -1,6 +1,6 @@
 # Yerel kaynak paketleri
 
-Doğrudan ve düzenlenebilir yerel paketler **0.20.31** ile desteklenir. Paketin
+Doğrudan ve düzenlenebilir yerel paketler desteklenir. Paketin
 manifest kimliği, sürümü, kaynak kökü ve giriş facade dosyası vardır. Kaynak
 modülü bunun içindeki bir dosyadır; realm ise bildirimleri adlandırır. Paketi
 yüklemek kendiliğinden realm oluşturmaz veya pencere, renderer, ses başlatmaz.
@@ -77,6 +77,41 @@ analiz yapar; build/restore cache'i oluşturmaz. `project describe` çıktısın
 manifestleri native/VM invalidation'a katılır; değiştirilme zamanı korunsa bile
 paket içeriği hash ile denetlenir.
 
+## Public alt modüller ve internal semboller
+
+Facade public'tir. Diğer kaynak dosyaları, paket kaynak köküne göre modül
+adlarıyla açıkça listelenmedikçe internal kalır:
+
+```toml
+[package]
+name = "Geometry"
+version = "0.1.0"
+sourceRoot = "wio"
+entry = "Geometry.wio"
+exports = ["Input", "Math::Vector"]
+```
+
+Kullanıcı `use Geometry::Input;` ve `use Geometry::Math::Vector as vectors;`
+yazabilir. Dışa açılan adlar kökün içindeki mevcut `.wio` dosyalarını göstermelidir;
+örtük alt dizin açılımı veya wildcard yoktur. Paket yazarı internal dosyalarında
+kısa import kullanmayı sürdürür. `exports` realm oluşturmaz; özellikle kütüphane
+adları çakıştığında yazar kendi realm adlarını seçer.
+
+Facade üzerinden internal dosya yüklemek onun bildirimlerini dışa açmaz. Public
+facade private yardımcılarını çağırabilir; ama kullanıcı sırf önceden yüklendiler
+diye bunları çağıramaz, internal tür/sabitleri adlandıramaz veya fonksiyonlarını
+capture edemez. API'yi facade ya da dışa açılmış kaynak modülünde bildirin.
+Mevcut object üyesi public/private kuralları devam eder. Binary `[Export]`
+attribute'u ile manifest kaynak modülü `exports` bildirimi farklı sözleşmelerdir.
+
+Kısa, öz paket adıyla nitelendirilmiş ve alias import'ları tek kanonik dosyayı
+seçer. Alias bildirimlerin görünümüdür; tekrar tanım veya initialization yaratmaz.
+Realm içermeyen aynı modülün birden fazla alias'ı da bunu korur. Paketler, aynı
+adlı nitelendirilmemiş global bildirimleri kendiliğinden yalıtmaz; açık realm kullanın.
+Typed ve Lowered WIR paket sahipliği, köke göre kanonik kimlik, fiziksel kaynak
+ve public/internal durumunu kaynak modülü tablosunda taşır. Alias ve checkout yolu
+kanonik kimliği değiştirmez. Bu frontend/IR bilgisidir; yeni runtime SDK/paket ABI'ı değildir.
+
 ## Destek sınırı
 
 [Tam kullanıcı manifesti](../reference/projects/source-packages/app/wio.makewio)
@@ -84,10 +119,7 @@ ve yanındaki Geometry paketi referans kaynaklarına dahildir. Wio kaynak kökü
 `wio project run --project docs/reference/projects/source-packages/app --backend vm`
 komutu `package-reference:42` yazdırır.
 
-Bu yama dışarıdan yalnızca **facade** import'unu destekler. Dışa açılan alt
-modüller ve tam public/internal sembol yalıtımı 0.20.32 için `*` durumundadır.
-Facade yüklemek, önceden yüklenen tüm semboller için henüz tam gizlilik sınırı
-sağlandığı anlamına gelmez. Transitif bağımlılıklar, döngü/çatışma ve diamond
+Transitif bağımlılıklar, döngü/çatışma ve diamond
 grafı 0.20.33 için `*` durumundadır; bağımlılık bildiren bağımlılık paketleri
 şimdilik açıkça reddedilir. Pakete ait native girdi/cache bileşimi 0.20.34 için
 `*` durumundadır; boş olmayan native girdi bildirimleri sessizce devralınmaz.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.20.31",
+  "baseline": "0.20.32",
   "commands": [
     {
       "name": "project new",
@@ -1200,6 +1200,11 @@
       "spelling": "-o <value>, --output <value>",
       "description": "Overrides the backend output path.",
       "repeatable": false
+    },
+    {
+      "spelling": "--package-export <value>",
+      "description": "Exports NAME=SUBMODULE from its package source root (slash-separated).",
+      "repeatable": true
     },
     {
       "spelling": "--package-facade <value>",
