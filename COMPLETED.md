@@ -10,6 +10,26 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Typed makewio and source-package boundaries — 0.20.32, 2026-12-12
+
+- [x] Replace line-based manifest extraction with a bounded, position-aware
+  parser written in Wio and a separate typed schema/model. Preserve explicit
+  empty settings, quoted arguments and original source positions; reject invalid
+  input before starting build work. This is makewio grammar, not full TOML.
+- [x] Add explicit public submodule exports and enforce source ownership even
+  when an internal module was already loaded. Filter private overloads and
+  wildcard members without modifying shared declaration scopes.
+- [x] Keep aliases as views of one declaration/initialization and carry canonical
+  source-module identities and ownership through AST, Typed WIR and Lowered WIR.
+  Package identity does not introduce an implicit realm or change SDK ABI.
+- [x] Order native component definitions by nested storage dependencies so
+  forward-declared container elements work with libc++ as well as libstdc++.
+
+Qualification and publication receipts, including failed/superseded runs and
+reused platform evidence, are tracked in
+`docs/WIO_0_20_32_RELEASE_CHECKLIST.md`. No full-suite claim is made.
+Transitive package graphs remain 0.20.33; native composition remains 0.20.34.
+
 ## Direct local source-package core — 0.20.31, 2026-12-11
 
 - [x] Add opt-in manifest identity/version/sourceRoot/facade and direct editable

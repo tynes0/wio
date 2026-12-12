@@ -1,8 +1,9 @@
 # makewio parser and typed input model
 
-Implementation work for **0.20.32**, not a claim that the entire release or
-its package-publicity work is complete. The parser and schema are Wio source,
-not a C++ manifest implementation or an external TOML dependency.
+Parser and schema contract for **0.20.32**. The parser and schema are Wio source,
+not a C++ manifest implementation or an external TOML dependency. Release
+qualification and publication receipts are recorded separately in
+[the release checklist](WIO_0_20_32_RELEASE_CHECKLIST.md).
 
 ## Stages and ownership
 

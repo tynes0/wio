@@ -15,11 +15,13 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--wio", type=Path, required=True)
 parser.add_argument("--runner", type=Path, required=True)
 parser.add_argument("--root", type=Path, required=True)
+parser.add_argument("--source-root", type=Path, help="Contract fixtures; defaults to --root")
 parser.add_argument("--scratch", type=Path, required=True)
 parser.add_argument("--backend", choices=("vm", "native"), default="vm")
 options, test_args = parser.parse_known_args()
 for field in ("wio", "runner", "root", "scratch"):
     setattr(options, field, getattr(options, field).resolve())
+options.source_root = (options.source_root or options.root).resolve()
 
 
 class ManifestParser(unittest.TestCase):
@@ -61,16 +63,16 @@ fn Entry(args: string[]) -> i32
                 for p in self.root.rglob("*") if p.is_file()}
 
     def test_wio_parser_contract(self):
-        source = options.root / "tests/cli_makewio_parser_run.wio"
+        source = options.source_root / "tests/cli_makewio_parser_run.wio"
         if options.backend == "native":
             image = self.root / ("parser.exe" if os.name == "nt" else "parser")
             self.execute(source, "--target", "exe", "--output", image,
-                         "--module-dir", options.root / "cli")
+                         "--module-dir", options.source_root / "cli")
             _, output = self.execute(executable=image)
         else:
             image = self.root / "parser.wiob"
             self.execute(source, "--emit-bytecode", "--bytecode-output", image,
-                         "--module-dir", options.root / "cli")
+                         "--module-dir", options.source_root / "cli")
             library = options.wio.parent / ("wio-std-native.dll" if os.name == "nt" else
                                            "wio-std-native.dylib" if os.uname().sysname == "Darwin" else
                                            "wio-std-native.so")
@@ -121,7 +123,7 @@ args = [
 
     def test_repository_manifests_share_the_same_typed_model(self):
         roots = ("examples", "playground", "tools", "tests/projects", "docs/reference/projects")
-        manifests = sorted(p for folder in roots for p in (options.root / folder).rglob("wio.makewio")
+        manifests = sorted(p for folder in roots for p in (options.source_root / folder).rglob("wio.makewio")
                            if not any(part in (".wio-build", "build", "node_modules") for part in p.parts))
         self.assertGreaterEqual(len(manifests), 15)
         for manifest in manifests:
