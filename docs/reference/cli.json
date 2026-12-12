@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.20.32",
+  "baseline": "0.20.33",
   "commands": [
     {
       "name": "project new",
@@ -1200,6 +1200,11 @@
       "spelling": "-o <value>, --output <value>",
       "description": "Overrides the backend output path.",
       "repeatable": false
+    },
+    {
+      "spelling": "--package-dependency <value>",
+      "description": "Declares OWNER=DEPENDENCY in the source graph; OWNER '.' denotes the root consumer.",
+      "repeatable": true
     },
     {
       "spelling": "--package-export <value>",

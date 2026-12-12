@@ -353,6 +353,7 @@ Doğrudan derleyici anahtarları kaynak dosya adından sonra gelir. File komutla
 | `--native-requirements-output <value>` | Native bridge gereksinim kimliği raporu yazar; cache kullanımını açmaz. | — |
 | `-B, --no-builtin` | Wio yerleşik kütüphane importlarını yok sayar. | — |
 | `-o <value>, --output <value>` | Backend çıktı yolunu değiştirir. | — |
+| `--package-dependency <value>` | Kaynak grafında OWNER=DEPENDENCY bağımlılığını bildirir; OWNER '.' kök kullanıcıyı belirtir. | Evet |
 | `--package-export <value>` | Paketin kaynak kökünden NAME=SUBMODULE alt modülünü dışa açar (yol ayıracı /). | Evet |
 | `--package-facade <value>` | Kaynak paketi için NAME=FACADE_FILE eşlemesini tanımlar; normalde proje CLI sağlar. | Evet |
 | `--package-project <value>` | Geçerli projenin sahibi olan kayıtlı kaynak paketini belirtir. | — |

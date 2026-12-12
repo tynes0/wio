@@ -111,6 +111,44 @@ int main(int argc, char** argv)
                                    { return module.identity == "Alpha:Nested/Leaf" && module.externallyVisible; }),
                 "Canonical module ownership identity missing");
 
+        const auto gamma = root / "gamma";
+        write(gamma / "Facade.wio");
+        write(gamma / "Core.wio");
+        write(alpha / "Gamma.wio");
+        SourcePackages graph;
+        graph.add({"Alpha", alpha, alpha / "Facade.wio", true});
+        graph.add({"Beta", beta, beta / "Facade.wio"});
+        graph.add({"Gamma", gamma, gamma / "Facade.wio"});
+        graph.addDependency(".", "Alpha");
+        graph.addDependency("Alpha", "Beta");
+        graph.addDependency("Beta", "Gamma");
+        graph.validate();
+        require(graph.resolve("Beta", alpha) == fs::canonical(beta / "Facade.wio"), "Declared edge rejected");
+        require(graph.resolve("Gamma", beta) == fs::canonical(gamma / "Facade.wio"), "Transitive owner's edge rejected");
+        rejects([&] { graph.resolve("Gamma", root); }, "no declared dependency");
+        require(graph.resolve("Gamma", alpha) == fs::canonical(alpha / "Gamma.wio"), "Transitive name stole local module");
+        require(!graph.canAccess((root / "Core.wio").string(), (gamma / "Facade.wio").string()),
+                "Loaded transitive symbol leaked into the root");
+        require(graph.canAccess((beta / "Core.wio").string(), (gamma / "Facade.wio").string()),
+                "Declared dependency's public symbol rejected");
+        require(!graph.canAccess((beta / "Core.wio").string(), (gamma / "Core.wio").string()),
+                "Dependency edge opened private modules");
+        rejects([&] { graph.addDependency("Alpha", "Beta"); }, "Duplicate");
+        rejects([&] { graph.addDependency("Missing", "Beta"); }, "unknown");
+        rejects([&] { graph.addDependency("Alpha", "Missing"); }, "unknown");
+        auto copiedGraph = graph;
+        copiedGraph.addDependency(".", "Gamma");
+        copiedGraph.validate();
+        require(copiedGraph.resolve("Gamma", root) == fs::canonical(gamma / "Facade.wio"), "Copied graph lost ownership");
+        rejects([&] { graph.resolve("Gamma", root); }, "no declared dependency");
+
+        SourcePackages cycle;
+        cycle.add({"Alpha", alpha, alpha / "Facade.wio"});
+        cycle.add({"Beta", beta, beta / "Facade.wio"});
+        cycle.addDependency("Alpha", "Beta");
+        cycle.addDependency("Beta", "Alpha");
+        rejects([&] { cycle.validate(); }, "cycle");
+
         // Only our exclusively created temporary directory is recoverable output.
         fs::remove_all(root);
         std::cout << "Source-package API: standalone ownership/facade/isolation contracts passed\n";

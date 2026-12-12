@@ -70,5 +70,8 @@ programs and CLI/file fixtures: multiline argument forwarding, invalid manifests
 stopping before build outputs, and existing repository manifests. Failed fixtures
 are preserved. The test registrations are impact-labelled `manifest;cli;packages`.
 
-The rest of 0.20.32 still requires exported submodule/public–internal boundaries,
-alias identity and frontend/IR ownership qualification before merge/publication.
+Dependency records also carry optional `Setting<string> version` requirements.
+Only path keys create dependency records, so an added version does not duplicate
+the edge. Missing paths fail for dotted keys as well as explicit sections.
+The Wio graph layer checks exact SemVer requirements and canonical graph identity;
+it does not infer registry ranges. See [source packages](en/source-packages.md).

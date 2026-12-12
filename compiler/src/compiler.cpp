@@ -1547,6 +1547,7 @@ namespace wio
             const auto facades = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-FACADE");
             const auto projects = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-PROJECT");
             const auto exports = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-EXPORT");
+            const auto dependencies = gAppData.argParser.GetValuesOf<std::string>("PACKAGE-DEPENDENCY");
             if (projects.size() > 1)
             {
                 throw frontend::SourcePackageError("--package-project may only be specified once.");
@@ -1604,6 +1605,12 @@ namespace wio
             {
                 throw frontend::SourcePackageError("Facade/project binding has no matching source package root.");
             }
+            for (const auto& value : dependencies)
+            {
+                const auto [owner, target] = binding(value);
+                gAppData.sourcePackages.addDependency(owner, filesystem::toUtf8(target));
+            }
+            gAppData.sourcePackages.validate();
         }
 
         std::optional<std::filesystem::path> resolveModuleSourcePath(const std::string& modulePath, bool isStdLib,
@@ -1818,6 +1825,10 @@ namespace wio
                      .AddAlias("--package-export")
                      .MultiValue()
                      .SetDescription("Exports NAME=SUBMODULE from its package source root (slash-separated)."))
+            .Add(Argonaut::Argument("PACKAGE-DEPENDENCY")
+                     .AddAlias("--package-dependency")
+                     .MultiValue()
+                     .SetDescription("Declares OWNER=DEPENDENCY in the source graph; OWNER '.' denotes the root consumer."))
             .Add(Argonaut::Argument("LINK-DIR")
                      .AddAlias("--link-dir")
                      .MultiValue()

@@ -111,4 +111,5 @@ Writes a native bridge requirements identity report; this does not enable cache 
 Report legacy syntax without modifying source.|Kaynağı değiştirmeden eski sözdizimini raporlar.
 Rewrite supported legacy syntax in place; review the diff.|Desteklenen eski sözdizimini yerinde dönüştürür; diff'i inceleyin.
 Exports NAME=SUBMODULE from its package source root (slash-separated).|Paketin kaynak kökünden NAME=SUBMODULE alt modülünü dışa açar (yol ayıracı /).
+Declares OWNER=DEPENDENCY in the source graph; OWNER '.' denotes the root consumer.|Kaynak grafında OWNER=DEPENDENCY bağımlılığını bildirir; OWNER '.' kök kullanıcıyı belirtir.
 '''.strip().splitlines())

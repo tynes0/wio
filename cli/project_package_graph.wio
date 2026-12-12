@@ -1,0 +1,450 @@
+use project_new;
+use project_schema;
+use std::fs as fs;
+use std::path as path;
+use std::result;
+use std::semver as semver;
+using cpp::header("wio_source_package_paths.h");
+
+[Native, CppName(wio::source_package_paths::Canonical)]
+fn SourcePackageCanonicalNative(value: string, allowMissing: bool, output: ref string, error: ref string) -> bool;
+
+realm SelfHostedProject
+{
+    component SourcePackageInfo
+    {
+        name: string;
+        version: string;
+        manifestFile: string;
+        sourceRoot: string;
+        facade: string;
+        project: bool;
+        exports: string[];
+        dependencies: string[];
+        direct: bool;
+    }
+
+    fn ParseManifest(filePath: string) -> std::Result<Makewio::ProjectManifest>
+    {
+        if (not fs::IsFile(filePath)) {
+            return Failure<Makewio::ProjectManifest>($"Project manifest was not found: ${filePath}");
+        }
+
+        let source = fs::ReadText?(filePath);
+        return Makewio::ParseProject(source, filePath);
+    }
+
+    fn ValidModuleIdentifier(name: string) -> bool
+    {
+        if (name == "") return false;
+
+        let letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_";
+        if (not letters.ContainsChar(name[0usize])) return false;
+
+        mut index = 0usize;
+        while (index < name.Count())
+        {
+            let character = name[index];
+            if (not letters.ContainsChar(character) and (character < '0' or character > '9')) return false;
+
+            index += 1usize;
+        }
+
+        return true;
+    }
+
+    fn ValidPackageName(name: string) -> bool
+    {
+        return name != "std" and name != "Std" and name != "cpp" and name != "Cpp" and ValidModuleIdentifier(name);
+    }
+
+    fn PackagePathInside(candidate: string, root: string) -> bool
+    {
+        let relative = path::RelativeRaw(candidate, root).Replace("\\", "/");
+        return relative != ".." and not relative.StartsWith("../") and not path::IsAbsolute(relative);
+    }
+
+    fn PackageCanonical(value: string, allowMissing: bool = false) -> std::Result<string>
+    {
+        mut output = "";
+        mut error = "";
+        if (not SourcePackageCanonicalNative(value, allowMissing, ref output, ref error))
+        {
+            return Failure<string>($"Cannot resolve package path '${value}': ${error}");
+        }
+
+        return std::Ok(output);
+    }
+
+    fn ReadSourcePackage(manifestFile: string, values: Makewio::ProjectManifest) -> std::Result<SourcePackageInfo>
+    {
+        mut package = SourcePackageInfo();
+        package.manifestFile = PackageCanonical?(manifestFile);
+        package.name = Makewio::Or(values.package.name, "");
+        package.version = Makewio::Or(values.package.version, "");
+        if (not ValidPackageName(package.name))
+        {
+            return Failure<SourcePackageInfo>($"Invalid or reserved package.name in ${manifestFile}: ${package.name}");
+        }
+
+        if (package.version == "" or semver::ParseSemantic(package.version).IsNone())
+        {
+            return Failure<SourcePackageInfo>($"package.version must be a valid SemVer in ${manifestFile}");
+        }
+
+        let rootValue = Makewio::Or(values.package.sourceRoot, "wio");
+        let entryValue = Makewio::Or(values.package.entry, "");
+        if (rootValue == "" or entryValue == "")
+        {
+            return Failure<SourcePackageInfo>($"package.sourceRoot and package.entry must not be empty in ${manifestFile}");
+        }
+
+        let sourceRoot = path::AbsoluteFromRaw(path::ParentPath(package.manifestFile), rootValue);
+        if (not fs::IsDirectory(sourceRoot))
+        {
+            return Failure<SourcePackageInfo>($"Package source root was not found: ${sourceRoot}");
+        }
+
+        package.sourceRoot = PackageCanonical?(sourceRoot);
+        let facade = path::AbsoluteFromRaw(package.sourceRoot, entryValue);
+        if (not fs::IsFile(facade) or path::Extension(facade) != ".wio")
+        {
+            return Failure<SourcePackageInfo>($"Package facade must be an existing .wio file: ${facade}");
+        }
+
+        package.facade = PackageCanonical?(facade);
+        package.exports = values.package.exports.value;
+        mut normalizedExports: string[] = [];
+        for module in package.exports
+        {
+            if (module == "" or module.StartsWith("::") or module.EndsWith("::") or module.Contains("::::"))
+            {
+                return Failure<SourcePackageInfo>($"Invalid exported module name: ${module}");
+            }
+
+            let parts = module.Split("::");
+            if (parts.Empty()) return Failure<SourcePackageInfo>("Exported module name must not be empty.");
+
+            for part in parts
+            {
+                if (not ValidModuleIdentifier(part)) return Failure<SourcePackageInfo>($"Invalid exported module name: ${module}");
+            }
+
+            let normalized = parts.Join("/");
+            if (normalizedExports.Contains(normalized)) return Failure<SourcePackageInfo>($"Duplicate exported module: ${module}");
+
+            normalizedExports.Push(normalized);
+        }
+
+        package.exports = normalizedExports;
+        if (not PackagePathInside(package.facade, package.sourceRoot))
+        {
+            return Failure<SourcePackageInfo>($"Package facade escapes its source root: ${facade}");
+        }
+
+        return std::Ok(package);
+    }
+
+    fn ResolveManifest(projectValue: string) -> std::Result<string> {
+        mut current = projectValue == "" ? fs::CurrentPathRaw() : path::AbsoluteRaw(projectValue);
+        if (fs::IsFile(current)) {
+            if (path::Extension(current).ToLower() == ".json") {
+                return Failure<string>("Legacy JSON project manifests are not supported by this CLI. Convert the selected file to wio.makewio; it will not be guessed or ignored.");
+            }
+
+            return std::Ok<string>(current);
+        }
+        if (not fs::IsDirectory(current)) {
+            return Failure<string>($"Project path does not exist: ${current}");
+        }
+
+        while (current != "") {
+            let primary = path::Join(current, "wio.makewio");
+            let compatibility = path::Join(current, "makewio");
+            let legacy = path::Join(current, "wio.project.json");
+            let manifests = (fs::IsFile(primary) ? 1 : 0) +
+                (fs::IsFile(compatibility) ? 1 : 0) + (fs::IsFile(legacy) ? 1 : 0);
+            if (manifests > 1) {
+                return Failure<string>($"Ambiguous project manifests in ${current}. Select the exact manifest file with --project.");
+            }
+
+            if (fs::IsFile(primary)) {
+                return std::Ok<string>(primary);
+            }
+            if (fs::IsFile(compatibility)) {
+                return std::Ok<string>(compatibility);
+            }
+            if (fs::IsFile(legacy)) {
+                return Failure<string>($"Legacy JSON project manifest found at ${legacy}. Convert it to wio.makewio; parent projects will not be selected instead.");
+            }
+            if (projectValue != "") {
+                return Failure<string>($"No project manifest was found in the explicitly selected directory: ${current}");
+            }
+
+            let parent = path::ParentPath(current);
+            if (parent == current) {
+                break;
+            }
+            current = parent;
+        }
+        return Failure<string>("No project manifest was found. Expected wio.makewio or makewio.");
+    }
+
+    component PackageGraphFrame
+    {
+        node: usize;
+        next: usize;
+    }
+
+    // Iterative source graph with one parsed model per canonical manifest.
+    object SourcePackageGraph
+    {
+        private nodes: SourcePackageInfo[];
+        private manifests: Makewio::ProjectManifest[];
+        private states: u8[];
+        private stack: PackageGraphFrame[];
+        private byManifest: Dict<string, usize>;
+        private byName: Dict<string, usize>;
+        private byRoot: Dict<string, usize>;
+        private edgeCount: usize;
+
+        public OnConstruct()
+        {
+            self.byManifest = {};
+            self.byName = {};
+            self.byRoot = {};
+        }
+
+        private fn Context(name: string, message: string) -> string
+        {
+            mut chain: string[] = [];
+            for frame in self.stack
+            {
+                let packageName = self.nodes[frame.node].name;
+                chain.Push(packageName == "" ? "<project>" : packageName);
+            }
+
+            if (name != "") chain.Push(name);
+
+            return "Package dependency chain " + chain.Join(" -> ") + ": " + message;
+        }
+
+        private fn Select(parent: usize, dependency: Makewio::DependencyManifest) -> std::Result<usize>
+        {
+            if (not ValidPackageName(dependency.name))
+            {
+                return Failure<usize>(self.Context(dependency.name, "Dependency names must be non-reserved identifiers."));
+            }
+
+            if (dependency.path == "")
+            {
+                return Failure<usize>(self.Context(dependency.name, "A dependency path must not be empty."));
+            }
+
+            if (dependency.version.present and
+                (dependency.version.value == "" or semver::ParseSemantic(dependency.version.value).IsNone()))
+            {
+                return Failure<usize>(self.Context(dependency.name,
+                    "dependency.version must be an exact SemVer; ranges and registry selection are not supported."));
+            }
+
+            let selected = path::AbsoluteFromRaw(path::ParentPath(self.nodes[parent].manifestFile), dependency.path);
+            let selectedManifest = ResolveManifest(selected);
+            if (selectedManifest.IsError())
+            {
+                return Failure<usize>(self.Context(dependency.name, selectedManifest.ErrorValue().message));
+            }
+
+            let canonicalResult = PackageCanonical(selectedManifest.Value());
+            if (canonicalResult.IsError())
+            {
+                return Failure<usize>(self.Context(dependency.name, canonicalResult.ErrorValue().message));
+            }
+
+            let canonical = canonicalResult.Value();
+            mut index: usize = 0;
+            if (self.byManifest.ContainsKey(canonical))
+            {
+                index = self.byManifest.At(canonical);
+            }
+            else
+            {
+                let parsed = ParseManifest(canonical);
+                if (parsed.IsError())
+                {
+                    return Failure<usize>(self.Context(dependency.name, parsed.ErrorValue().message));
+                }
+
+                let values = parsed.Value();
+                let read = ReadSourcePackage(canonical, values);
+                if (read.IsError())
+                {
+                    return Failure<usize>(self.Context(dependency.name, read.ErrorValue().message));
+                }
+
+                let package = read.Value();
+                if (package.name != dependency.name)
+                {
+                    return Failure<usize>(self.Context(dependency.name,
+                        $"Dependency '${dependency.name}' does not match package.name '${package.name}'. Dependency aliases are not supported."));
+                }
+
+                let nativeInputs = values.wio.includeDirs.value.Count() + values.wio.linkDirs.value.Count() +
+                    values.wio.nativeSources.value.Count() + values.wio.linkLibraries.value.Count() +
+                    values.wio.backendArgs.value.Count() + values.vm.nativeLibraries.value.Count() +
+                    values.vm.runtimeLibraries.value.Count();
+                if (nativeInputs != 0usize)
+                {
+                    return Failure<usize>(self.Context(dependency.name,
+                        $"Package '${package.name}' declares native build inputs; package-owned native composition is scheduled for 0.20.34."));
+                }
+
+                if (self.byName.ContainsKey(package.name))
+                {
+                    let previous = self.nodes[self.byName.At(package.name)];
+                    let kind = previous.version == package.version ? "Source identity conflict" : "Version conflict";
+                    return Failure<usize>(self.Context(dependency.name,
+                        $"${kind} for package '${package.name}': ${previous.version} at ${previous.manifestFile}; ${package.version} at ${canonical}. One canonical source and one version per package are required."));
+                }
+
+                if (self.byRoot.ContainsKey(package.sourceRoot))
+                {
+                    let previous = self.nodes[self.byRoot.At(package.sourceRoot)];
+                    return Failure<usize>(self.Context(dependency.name,
+                        $"Duplicate package source root: '${previous.name}' and '${package.name}' own ${package.sourceRoot}."));
+                }
+
+                if (self.nodes.Count() >= 1024usize)
+                {
+                    return Failure<usize>(self.Context(dependency.name, "Package graph exceeds the 1024-node limit."));
+                }
+
+                index = self.nodes.Count();
+                self.nodes.Push(package);
+                self.manifests.Push(values);
+                self.states.Push(0u8);
+                self.byManifest.Set(canonical, index);
+                self.byName.Set(package.name, index);
+                self.byRoot.Set(package.sourceRoot, index);
+            }
+
+            let package = self.nodes[index];
+            if (package.name != dependency.name)
+            {
+                return Failure<usize>(self.Context(dependency.name,
+                    $"Dependency '${dependency.name}' does not match package.name '${package.name}'."));
+            }
+
+            if (dependency.version.present and dependency.version.value != package.version)
+            {
+                return Failure<usize>(self.Context(dependency.name,
+                    $"Version requirement mismatch: '${dependency.name}' requires ${dependency.version.value}, found ${package.version} at ${canonical}."));
+            }
+
+            return std::Ok(index);
+        }
+
+        public fn Resolve(manifestFile: string, values: Makewio::ProjectManifest) -> std::Result<SourcePackageInfo[]>
+        {
+            self.nodes = [];
+            self.manifests = [];
+            self.states = [];
+            self.stack = [];
+            self.byManifest.Clear();
+            self.byName.Clear();
+            self.byRoot.Clear();
+            self.edgeCount = 0usize;
+
+            let canonical = PackageCanonical?(manifestFile);
+            let hasPackage = values.package.name.present or values.package.version.present or values.package.sourceRoot.present or
+                values.package.entry.present or values.package.exports.present;
+            mut root = SourcePackageInfo();
+            if (hasPackage) root = ReadSourcePackage?(canonical, values);
+
+            root.manifestFile = canonical;
+            root.project = true;
+            root.direct = true;
+            self.nodes.Push(root);
+            self.manifests.Push(values);
+            self.states.Push(1u8);
+            self.byManifest.Set(canonical, 0usize);
+            if (hasPackage)
+            {
+                self.byName.Set(root.name, 0usize);
+                self.byRoot.Set(root.sourceRoot, 0usize);
+            }
+
+            self.stack.Push(PackageGraphFrame());
+            while (not self.stack.Empty())
+            {
+                let last = self.stack.Count() - 1usize;
+                mut frame = self.stack[last];
+                let dependencies = self.manifests[frame.node].dependencies;
+                if (frame.next == dependencies.Count())
+                {
+                    self.states[frame.node] = 2u8;
+                    self.stack.RemoveAt(last);
+                    continue;
+                }
+
+                let dependency = dependencies[frame.next];
+                frame.next += 1usize;
+                self.stack[last] = frame;
+                self.edgeCount += 1usize;
+                if (self.edgeCount > 65536usize)
+                {
+                    return Failure<SourcePackageInfo[]>(self.Context(dependency.name, "Package graph exceeds the 65536-edge limit."));
+                }
+
+                let child = self.Select?(frame.node, dependency);
+                mut parent = self.nodes[frame.node];
+                parent.dependencies.Push(dependency.name);
+                self.nodes[frame.node] = parent;
+                if (frame.node == 0usize)
+                {
+                    mut selected = self.nodes[child];
+                    selected.direct = true;
+                    self.nodes[child] = selected;
+                }
+
+                if (self.states[child] == 1u8)
+                {
+                    return Failure<SourcePackageInfo[]>(self.Context(dependency.name, "Dependency cycle detected."));
+                }
+
+                if (self.states[child] == 0u8)
+                {
+                    self.states[child] = 1u8;
+                    mut next = PackageGraphFrame();
+                    next.node = child;
+                    self.stack.Push(next);
+                }
+            }
+
+            mut packages: SourcePackageInfo[] = [];
+            if (hasPackage) packages.Push(self.nodes[0usize]);
+
+            mut names = self.byName.Keys();
+            names.Sort();
+            for name in names
+            {
+                let index = self.byName.At(name);
+                if (index != 0usize) packages.Push(self.nodes[index]);
+            }
+
+            return std::Ok(packages);
+        }
+    }
+
+    fn ReadSourcePackages(manifestFile: string, values: Makewio::ProjectManifest) -> std::Result<SourcePackageInfo[]>
+    {
+        if (values.dependencies.Empty() and not values.package.name.present and not values.package.version.present and
+            not values.package.sourceRoot.present and not values.package.entry.present and not values.package.exports.present)
+        {
+            mut empty: SourcePackageInfo[] = [];
+            return std::Ok(empty);
+        }
+
+        return SourcePackageGraph().Resolve(manifestFile, values);
+    }
+}
