@@ -86,15 +86,30 @@ old executable. It passes VM-development orchestration in 13.197s. Final native
 gates below still require the rebuilt CLI. Unaffected evidence retains source
 and platform identity; this correction does not require another full suite.
 
-- [ ] Final VM-first native-package scenarios (one native-only host case is
-  intentionally reserved for final native acceptance).
-- [ ] Rebuilt native production CLI, native archive/SDK-host final cases and
-  previous source-package/graph/parser/frontend/pipeline gates.
-- [ ] Windows/Ubuntu/Intel macOS impact-scoped CI and independent frontend
-  consumers. macOS adapter caching remains a documented safe bypass.
-- [ ] Real Windows Window/Graphics native final, then isolated installed
-  native/VM package acceptance and relocated/deployed application checks.
-- [ ] EN/TR guides, manifest/CLI reference, aligned version tool/web/VSIX checks.
+- [x] Rebuilt production CLI correction gates: 2/2 in 721.31s, with the 19-case
+  VM group (18 pass, one explicit native-only host skip) and all six native
+  archive/SDK-host final cases passing. Combined with the 18 unaffected passes
+  at the baseline, the reviewed 20-gate closure is qualified; this is not a full
+  suite and the failed first run is not described as a 20/20 pass.
+- [x] Source `6c67b83252ecf3cece74b931b8492fa7b81a2b0c` passes all six scoped
+  native correction CTests on Windows/Ubuntu/Intel macOS in 341s/217s/368s:
+  [correction run](https://github.com/tynes0/wio/actions/runs/49051357453).
+  Unaffected baseline gates/standalone consumers retain their original source
+  and platform identity from the full 20-gate matrix. macOS keeps safe bypass.
+- [x] Fresh isolated installed toolchain: 19-case VM input suite, 18 passed and
+  one explicitly reserved native-only case skipped, 408.137s. Six installed
+  native final cases and real native desktop acceptance are recorded next.
+- [x] Isolated installed native input acceptance: all 6 cases pass in 313.240s,
+  including archive edits, failed native compilation, SDK static host warm reuse,
+  preserved-mtime failed host linking and cleanup. Both Window and Graphics pass
+  real Windows native and VM smoke runs using that installed toolchain.
+- [x] Installed Graphics VM project packaging succeeds. Its deployed folder is
+  moved to a different Unicode/spaced directory and runs from an unrelated CWD,
+  with WIO_ROOT deliberately pointing to a nonexistent toolchain; `WioGraphics: OK`.
+- [x] EN/TR guides and CLI snapshot: 28 forms/111 reviewed descriptions. Version
+  tool checks 76 files with zero drift; local web 52 tests pass and VSIX package
+  33 pass/9 opt-in skips, with Windows/Ubuntu extension CI green. Immutable web
+  documentation pin is 6c67b832. No new IDE features or SDK ABI changes.
 - [ ] Final ZIP/staged/installed hashes, protected distribution scans and assets.
 - [ ] PR → main, tag, public release, companion deploy/download checks.
 - [ ] Core branch retention: main plus 0.20.30–0.20.34, only after unique-work
@@ -103,3 +118,8 @@ and platform identity; this correction does not require another full suite.
 No full suite, heavy optimization benchmark, universal graphics/platform support
 or new SDK binary-package ABI is claimed. Final publication/security receipts
 belong to the published release notes after this checklist is frozen.
+
+The final ZIP/staged/installed 4,330 file hashes match exactly, as do the six
+critical production binaries. Development VM CLI artifacts are not shipped.
+The Windows package is isolated; user installation/environment settings are not
+changed. Final installer/scanner/publication outcomes belong to release notes.

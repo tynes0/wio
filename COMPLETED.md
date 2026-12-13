@@ -10,6 +10,28 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Package-owned native composition — 0.20.34, 2026-12-13
+
+- [x] Owner-relative explicit native include/source/library inputs and existing
+  VM provider/runtime inputs; single-producer diamond deduplication and
+  dependency-ordered archive linking without leaking consumer settings.
+- [x] Typed native target/configuration/backend requirements, actual read-only
+  compiler identity query and conflicting producer-argument diagnostics.
+- [x] Content-verified package invalidation, Wio-only adapter reuse, non-mutating
+  check/describe, IR stopping points and native input/output overlap protection.
+- [x] Native static SDK-host link requirements, Unicode/long-path ASCII aliases,
+  same-second/preserved-mtime content freshness, staged linking, failed-link
+  executable preservation and cleanup. Native/VM Window/Graphics source-package
+  integration candidates retain independent versions and existing histories.
+- [x] Rebuilt production correction gates and three-platform scoped native
+  qualification pass. Failed initial evidence and reused source/platform
+  identities are preserved in `docs/WIO_0_20_34_RELEASE_CHECKLIST.md`.
+
+Installed native/VM desktop and relocated deployment acceptance also pass.
+Distribution/publication receipts are recorded in that checklist and release
+notes rather than inferred from version metadata. Broader
+Git/registry/binary distribution remains 0.23.x; language/std work remains 0.21.x.
+
 ## Transitive local source-package graphs — 0.20.33, 2026-12-12
 
 - [x] Resolve manifest-relative transitive dependencies with iterative Wio DFS,
