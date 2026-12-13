@@ -18,6 +18,8 @@
 - Forced failure preserves the original message (or the same documented fallback)
   in C++ and VM rather than discarding it. Early propagation and scope cleanup
   retain exactly-once object releases.
+  Minimal WIR Result layouts without a string message use that fallback instead
+  of generating an invalid C++ member access.
 - Current EN/TR error guide and the generated source-aligned Std inventory are
   updated. Future container/I/O Result-first API migration and redundant helper
   retirement remain separate planned patches.

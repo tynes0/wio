@@ -2826,10 +2826,19 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                 const std::string source = operand(instruction.operands.front());
                 if (!checked)
                     return source + "->_f1";
+                std::string message = "\"Result<T> does not contain a success value.\"";
+                const Type& resultType = module_.types.get(valueType(instruction.operands.front()));
+                if (resultType.fields.size() > 2)
+                {
+                    const Type& errorType = module_.types.get(resultType.fields[2].type);
+                    if (errorType.fields.size() > 3 &&
+                        module_.types.get(errorType.fields[3].type).kind == TypeKind::String)
+                    {
+                        message = source + "->_f2._f3.empty() ? " + message + " : " + source + "->_f2._f3";
+                    }
+                }
                 return "([&]() -> " + cppType(instruction.resultType) + " { if (!" + source +
-                       "->_f0) throw wio::runtime::RuntimeException(" + source +
-                       "->_f2._f3.empty() ? \"Result<T> does not contain a success value.\" : " + source +
-                       "->_f2._f3); "
+                       "->_f0) throw wio::runtime::RuntimeException(" + message + "); "
                        "return " +
                        source + "->_f1; }())";
             }
