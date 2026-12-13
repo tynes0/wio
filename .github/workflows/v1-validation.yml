@@ -270,6 +270,7 @@ jobs:
               'tests/native/native_opaque_bridge.wio',
               'tests/cli_migrate_application_rewrite_run.wio',
               'tests/cli_makewio_parser_run.wio',
+              'tests/cli/vm_library_bytecode_first.py',
               'tests/tools/test_std_names_migration.py',
               'tools/migration/migrate_std_021.py',
               '.github/workflows/v1-validation.yml',
@@ -315,7 +316,7 @@ jobs:
         if: inputs.freeze_fixture_followup
         run: >-
           ctest --test-dir build --output-on-failure --no-tests=error -j 2
-          -R "^(wio_wir_cpp_(async|application)|wio_invalid_use_alias_conflicts_with_symbol|wio_test_native_opaque_bridge_run|wio_test_cli_migrate_application_rewrite_run|wio_test_generic_type_alias_.*|wio_invalid_generic_type_alias_.*|wio_invalid_generic_apply_reject_type_alias|wio_std_(import_spelling|names_migration)|wio_reference_inventory)$"
+          -R "^(wio_wir_cpp_(async|application)|wio_invalid_use_alias_conflicts_with_symbol|wio_test_native_opaque_bridge_run|wio_test_cli_migrate_application_rewrite_run|wio_test_generic_type_alias_.*|wio_invalid_generic_type_alias_.*|wio_invalid_generic_apply_reject_type_alias|wio_std_(import_spelling|names_migration)|wio_reference_inventory|wio_vm_library_bytecode_first)$"
 
       - name: Validate core release matrix
         run: >
