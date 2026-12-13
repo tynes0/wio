@@ -1,12 +1,12 @@
-realm std {
-    realm time {
+realm Std {
+    realm Time {
         using cpp::header("std_time.h");
 
         [native, CppName(wio::runtime::std_time::MonotonicNanoseconds)]
         fn MonotonicNanoseconds() -> i64;
     }
 
-    realm async {
+    realm Async {
         [native, CppName(wio::runtime::BindAsyncMainExecutor)]
         fn BindMain();
 

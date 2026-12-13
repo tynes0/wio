@@ -1,7 +1,7 @@
-use std::json as json;
+use Std::Json as Json;
 
 fn Entry() -> i32 {
-    let document = json::Parse!("{\"name\":\"Wio\"}");
+    let document = Json::Parse!("{\"name\":\"Wio\"}");
     let name = document.Get("name");
     if (name.IsNone()) {
         return 1;

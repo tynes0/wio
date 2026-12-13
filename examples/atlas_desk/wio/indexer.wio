@@ -1,5 +1,5 @@
 use native;
-use std::async as futures;
+use Std::Async as futures;
 
 realm atlas {
     async fn ScanWorkspace(path: string, maxFiles: u64) -> string {

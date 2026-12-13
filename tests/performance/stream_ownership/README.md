@@ -2,7 +2,7 @@
 
 This is deliberately the native compatibility `wio::runtime::Format("{}", ...)`
 template, reached by a test-only native Wio wrapper. It is **not** the normal
-interpolation path or the indexed `std::console::Format("{0}", ...)` API. The VM
+interpolation path or the indexed `Std::Console::Format("{0}", ...)` API. The VM
 lane invokes the same native helper through the bridge; improvements there are
 not interpreter dispatch optimizations or closure of KI-008 user hooks.
 

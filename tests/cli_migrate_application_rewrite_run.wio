@@ -1,6 +1,6 @@
-use migrate_commands;
-use std::assert as assert;
-use std::console as console;
+use MigrateCommands;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let legacy = "system Pulse { on update(delta: f64) { } }\n" +
@@ -24,8 +24,8 @@ fn Entry() -> i32 {
         "    label: string = \"resource untouched: Text\";\n" +
         "}\n";
     let rewritten = SelfHostedMigrate::RewriteApplications(legacy);
-    assert::ExpectEqual(rewritten, expected,
+    Assert::ExpectEqual(rewritten, expected,
         "application migration preserves comments, strings, and top-level system declarations");
-    console::PrintLine("cli-migrate-application-rewrite-ok");
+    Console::PrintLine("cli-migrate-application-rewrite-ok");
     return 0;
 }

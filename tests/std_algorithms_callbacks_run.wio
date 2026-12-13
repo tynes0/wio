@@ -1,5 +1,5 @@
-use std::algorithms as algo;
-use std::console as console;
+use Std::Algorithms as algo;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let values: i32[] = [2, 4, 7, 9];
@@ -8,6 +8,6 @@ fn Entry() -> i32 {
     let allPositive = algo::AllBy(values, (value: i32) => value > 0);
     let noneNegative = algo::NoneBy(values, (value: i32) => value < 0);
     let found = algo::FindOr(values, (value: i32) => value == 7, -1);
-    console::Print($"Callback std: ${anyBig}/${allPositive}/${noneNegative}/${found}");
+    Console::Print($"Callback std: ${anyBig}/${allPositive}/${noneNegative}/${found}");
     return 0;
 }

@@ -1,4 +1,4 @@
-﻿use std::console as Console;
+﻿use Std::Console as Console;
 
 [default(public)]
 object BrainFuck {
@@ -9,7 +9,7 @@ object BrainFuck {
 
     fn PIncr() {
         if (pointer + 1usize >= 30000usize) {
-            std::Panic("Brainfuck data pointer exceeded the tape boundary.");
+            Std::Panic("Brainfuck data pointer exceeded the tape boundary.");
         }
 
         pointer++;
@@ -17,7 +17,7 @@ object BrainFuck {
 
     fn PDecr() {
         if (pointer == 0usize) {
-            std::Panic("Brainfuck data pointer moved before the tape start.");
+            Std::Panic("Brainfuck data pointer moved before the tape start.");
         }
 
         pointer--;
@@ -51,7 +51,7 @@ object BrainFuck {
         while (balance != 0) {
             instruction++;
             if (instruction >= code.Count()) {
-                std::Panic("Brainfuck source contains an unmatched '['.");
+                Std::Panic("Brainfuck source contains an unmatched '['.");
             }
 
             let command = code[instruction];
@@ -72,7 +72,7 @@ object BrainFuck {
         mut balance = 1;
         while (balance != 0) {
             if (instruction == 0usize) {
-                std::Panic("Brainfuck source contains an unmatched ']'.");
+                Std::Panic("Brainfuck source contains an unmatched ']'.");
             }
 
             instruction--;

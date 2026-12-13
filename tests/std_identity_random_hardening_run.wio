@@ -1,25 +1,25 @@
-use std::assert as assert;
-use std::console as console;
-use std::random as random;
-use std::semver as semver;
-use std::uuid as uuid;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Random as RandomEngines;
+use Std::SemVer as SemVer;
+use Std::Uuid as Uuid;
 
 fn Entry() -> i32 {
-    let preview = semver::ParseSemantic("1.2.3-alpha.1+build.9");
-    assert::Expect(preview.IsSome(), "full SemVer parse");
-    assert::ExpectEqual(semver::ToString(preview.Value()), "1.2.3-alpha.1+build.9", "SemVer roundtrip");
-    let stable = semver::ParseSemantic("1.2.3").Value();
-    assert::Expect(semver::Compare(preview.Value(), stable) < 0, "prerelease precedence");
-    assert::Expect(semver::ParseSemantic("1.02.3").IsNone(), "leading zero rejected");
+    let preview = SemVer::ParseSemantic("1.2.3-alpha.1+build.9");
+    Assert::Expect(preview.IsSome(), "full SemVer parse");
+    Assert::ExpectEqual(SemVer::ToString(preview.Value()), "1.2.3-alpha.1+build.9", "SemVer roundtrip");
+    let stable = SemVer::ParseSemantic("1.2.3").Value();
+    Assert::Expect(SemVer::Compare(preview.Value(), stable) < 0, "prerelease precedence");
+    Assert::Expect(SemVer::ParseSemantic("1.02.3").IsNone(), "leading zero rejected");
 
-    let id = uuid::NewV4();
-    assert::Expect(uuid::IsValid(id), "UUID validity");
-    assert::ExpectEqual(uuid::Version(id), 4, "UUID version");
-    assert::ExpectEqual(uuid::Variant(id), "rfc4122", "UUID variant");
-    assert::ExpectEqual(uuid::Normalize("{" + id + "}"), id, "UUID normalization");
+    let id = Uuid::NewV4();
+    Assert::Expect(Uuid::IsValid(id), "UUID validity");
+    Assert::ExpectEqual(Uuid::Version(id), 4, "UUID version");
+    Assert::ExpectEqual(Uuid::Variant(id), "rfc4122", "UUID variant");
+    Assert::ExpectEqual(Uuid::Normalize("{" + id + "}"), id, "UUID normalization");
 
-    let secure = random::SecureBytes(32usize);
-    assert::ExpectEqual(secure.Count(), 32usize, "secure random byte count");
-    console::PrintLine!("std-identity-random-hardening-ok");
+    let secure = RandomEngines::SecureBytes(32usize);
+    Assert::ExpectEqual(secure.Count(), 32usize, "secure random byte count");
+    Console::PrintLine!("std-identity-random-hardening-ok");
     return 0;
 }

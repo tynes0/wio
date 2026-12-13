@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::async as futures;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Async as futures;
+use Std::Console as Console;
 
 async fn Compute() -> i32 {
     await futures::Sleep(10u64);
@@ -9,7 +9,7 @@ async fn Compute() -> i32 {
 
 fn Entry() -> i32 {
     let task = Compute();
-    assert::ExpectEqual(futures::BlockOn<i32>(task), 64, "sync entry can block on coroutine");
-    console::PrintLine("async-block-on-ok");
+    Assert::ExpectEqual(futures::BlockOn<i32>(task), 64, "sync entry can block on coroutine");
+    Console::PrintLine("async-block-on-ok");
     return 0;
 }

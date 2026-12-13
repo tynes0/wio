@@ -1,34 +1,34 @@
-use std::assert as assert;
-use std::console as console;
-use std::fs as fs;
-use std::io as io;
-use std::path as path;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Io as Io;
+use Std::Path as Path;
 
-fn ReadMessage(pathValue: string) -> std::Result<string> {
-    mut file = io::Open?(pathValue, io::OpenRead);
-    let text = io::ReadAll?(ref file);
-    io::Close?(ref file);
-    return std::Ok<string>(text);
+fn ReadMessage(pathValue: string) -> Std::Result<string> {
+    mut file = Io::Open?(pathValue, Io::OpenRead);
+    let text = Io::ReadAll?(ref file);
+    Io::Close?(ref file);
+    return Std::Ok<string>(text);
 }
-fn WriteMessage(pathValue: string, value: string) -> std::Result<usize> {
-    mut file = io::Open?(pathValue, io::OpenWrite);
-    let written = io::Write?(ref file, value);
-    io::Close?(ref file);
-    return std::Ok<usize>(written);
+fn WriteMessage(pathValue: string, value: string) -> Std::Result<usize> {
+    mut file = Io::Open?(pathValue, Io::OpenWrite);
+    let written = Io::Write?(ref file, value);
+    Io::Close?(ref file);
+    return Std::Ok<usize>(written);
 }
 
 fn Entry() -> i32 {
-    let filePath = path::JoinAll(["build", "wio_std", "result", "propagate", "data.txt"]);
-    if (fs::EnsureParentDirectory(filePath).IsError()) {
+    let filePath = Path::JoinAll(["build", "wio_std", "result", "propagate", "data.txt"]);
+    if (FileSystem::EnsureParentDirectory(filePath).IsError()) {
         return 1;
     }
 
     let written = WriteMessage!(filePath, "propagate-ok");
     let text = ReadMessage!(filePath);
 
-    assert::ExpectEqual(written fit i32, 12, "?() should propagate success payloads");
-    assert::ExpectEqual(text, "propagate-ok", "?() should propagate nested std::io results");
+    Assert::ExpectEqual(written fit i32, 12, "?() should propagate success payloads");
+    Assert::ExpectEqual(text, "propagate-ok", "?() should propagate nested std::io results");
 
-    console::PrintLine!("std-result-propagate-ok");
+    Console::PrintLine!("std-result-propagate-ok");
     return 0;
 }

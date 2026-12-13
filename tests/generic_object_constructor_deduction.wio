@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 object Box<T> {
     public value: T;
@@ -15,6 +15,6 @@ object Box<T> {
 fn Entry() -> i32 {
     let numberBox = Box(7);
     let textBox = Box("wio");
-    console::Print($"Generic ctor deduction: ${numberBox.Get()}, ${textBox.Get()}");
+    Console::Print($"Generic ctor deduction: ${numberBox.Get()}, ${textBox.Get()}");
     return 0;
 }

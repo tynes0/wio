@@ -1,6 +1,6 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
-fn SignedOnly<T>(value: T) -> T where T: traits::IsInteger + traits::IsSigned {
+fn SignedOnly<T>(value: T) -> T where T: Traits::IsInteger + Traits::IsSigned {
     return value;
 }
 

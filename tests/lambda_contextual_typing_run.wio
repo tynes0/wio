@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let isPositive: fn(i32) -> bool = (value) => value > 0;
@@ -10,6 +10,6 @@ fn Entry() -> i32 {
     let scores = buildMap();
     let ordered = buildTree();
 
-    console::Print($"Lambda context: ${isPositive(4)}/${numbers.Count() fit i32}/${scores.Count() fit i32}/${ordered.Count() fit i32}");
+    Console::Print($"Lambda context: ${isPositive(4)}/${numbers.Count() fit i32}/${scores.Count() fit i32}/${ordered.Count() fit i32}");
     return 0;
 }

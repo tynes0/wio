@@ -1,0 +1,190 @@
+use ProjectManifest;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Result as Results;
+use Std::Serialization as Serialization;
+use Std::Resource as Resource;
+using cpp::header("wio_build_paths.h");
+using cpp::header("wio_package_transaction.h");
+
+[Native, CppName(wio::build_paths::DirectoryAlias)]
+fn VmDirectoryAlias(directory: string, enabled: bool = true) -> string;
+
+[Native, CppName(wio::package_transaction::AcquireOutputLease)]
+fn AcquireVmProjectLease(path: string) -> opaque;
+
+[Native, CppName(wio::package_transaction::ReleaseOutputLease)]
+fn ReleaseVmProjectLease(handle: opaque);
+
+realm SelfHostedProject
+{
+    fn VmProjectDirectory(info: ProjectInfo) -> string
+    {
+        return Path::Join(info.buildDirectory, "vm-module-project");
+    }
+
+    fn VmRuntimePackage(info: ProjectInfo) -> string
+    {
+        return Path::JoinAll([info.vmRuntimePrefix, "lib", "cmake", "WioVmRuntime"]);
+    }
+
+    fn VmUseDirectoryAliases(info: ProjectInfo) -> bool
+    {
+        return FileSystem::ReadTextRaw(Path::Join(VmRuntimePackage(info), "WioVmRuntimeConfig.cmake"))
+            .Contains("set(WioVmRuntime_CXX_COMPILER_ID \"GNU\")");
+    }
+
+    fn VmBuildDirectory(info: ProjectInfo, aliases: bool) -> string
+    {
+        let directory = Path::Join(VmProjectDirectory(info), "build");
+        FileSystem::CreateDirectories!(directory);
+        return VmDirectoryAlias(directory, aliases);
+    }
+
+    fn VmHostPaths(values: string[], aliases: bool, directories: bool = false) -> string[]
+    {
+        mut paths: string[] = [];
+        for value in values
+        {
+            paths.Push(directories ? VmDirectoryAlias(value, aliases)
+                : Path::Join(VmDirectoryAlias(Path::ParentPath(value), aliases), Path::FileName(value)));
+        }
+
+        return paths;
+    }
+
+    fn VmInputPath(value: string, aliases: bool) -> string
+    {
+        return Path::Join(VmDirectoryAlias(Path::ParentPath(value), aliases), Path::FileName(value));
+    }
+
+    fn VmProjectMetadata(info: ProjectInfo) -> string
+    {
+        return Path::JoinAll([VmProjectDirectory(info), "build", "artifacts-" + info.config + ".json"]);
+    }
+
+    fn VmTool(info: ProjectInfo, arguments: string[]) -> Std::Result<i32>
+    {
+        return Processes::Run(info.vmCmake, arguments, info.projectRoot);
+    }
+
+    fn VmJsonStrings(values: string[]) -> string
+    {
+        mut encoded: string[] = [];
+        for value in values
+        {
+            encoded.Push(Serialization::QuoteJson(value));
+        }
+
+        return "[" + encoded.Join(",") + "]";
+    }
+
+    fn VerifyVmLibrary(info: ProjectInfo) -> Std::Result<i32>
+    {
+        return VmTool(info, [
+            "-DACTION=verify", "-DMETADATA=" + VmProjectMetadata(info),
+            "-DEXPECTED_KIND=" + info.wioTarget, "-DEXPECTED_MODULE=" + info.vmModuleOutput,
+            "-DEXPECTED_HOST=" + (info.hostEnabled ? info.vmHostOutput : ""),
+            "-P", Path::Join(VmRuntimePackage(info), "ManageWioVmProject.cmake")
+        ]);
+    }
+
+    fn BuildVmLibrary(info: ProjectInfo, forceRebuild: bool, producer: string,
+        bytecode: string = "", nativeCohort: string = "") -> Std::Result<i32>
+    {
+        let lease = Std::Owned<opaque>(
+            AcquireVmProjectLease(Path::Join(VmProjectDirectory(info), "project.lock")), ReleaseVmProjectLease);
+        let package = VmRuntimePackage(info);
+        if (not FileSystem::IsFile(Path::Join(package, "WioVmRuntimeConfig.cmake")))
+        {
+            return Failure<i32>("VM library builds require an installed WioVmRuntime. Set vm.runtimePrefix to its prefix; its C++ toolchain and configuration must match the wrapper/host.");
+        }
+
+        if (nativeCohort != "" and not FileSystem::IsFile(Path::Join(package, "FreezeWioVmProjectInputs.cmake")))
+        {
+            return Failure<i32>("Custom-native VM libraries require the private-input support in WioVmRuntime 0.20.9 or newer. Reinstall the matching runtime package or update vm.runtimePrefix.");
+        }
+
+        let aliases = VmUseDirectoryAliases(info);
+        let buildPackage = Path::JoinAll([
+            VmDirectoryAlias(info.vmRuntimePrefix, aliases), "lib", "cmake", "WioVmRuntime"]);
+        mut producers: string[] = [nativeCohort == "" ? VmInputPath(producer, aliases) : producer];
+        for library in info.vmNativeLibraries
+        {
+            producers.Push(VmInputPath(library, aliases));
+        }
+
+        mut plan = "{\n";
+        plan += "\"kind\":" + Serialization::QuoteJson(info.wioTarget);
+        let bytecodePath = bytecode == "" ? info.vmBytecodeOutput : bytecode;
+        plan += ",\"bytecode\":" + Serialization::QuoteJson(nativeCohort == "" ? VmInputPath(bytecodePath, aliases) : bytecodePath);
+        plan += ",\"nativeCohort\":" + Serialization::QuoteJson(nativeCohort);
+        plan += ",\"module\":" + Serialization::QuoteJson(info.vmModuleOutput);
+        plan += ",\"host\":" + Serialization::QuoteJson(info.hostEnabled ? info.vmHostOutput : "");
+        plan += ",\"getter\":" + Serialization::QuoteJson(info.vmGetter);
+        plan += ",\"producers\":" + VmJsonStrings(producers);
+        plan += ",\"runtimeLibraries\":" + VmJsonStrings(VmHostPaths(info.vmRuntimeLibraries, aliases));
+        plan += ",\"hostSources\":" + VmJsonStrings(VmHostPaths(info.hostSourceFiles, aliases));
+        plan += ",\"hostIncludes\":" + VmJsonStrings(VmHostPaths(info.hostIncludeDirs, aliases, true));
+        plan += ",\"hostLinkDirs\":" + VmJsonStrings(VmHostPaths(info.hostLinkDirs, aliases, true));
+        plan += ",\"hostArguments\":" + VmJsonStrings(info.hostCompilerArgs);
+        plan += ",\"hostLinkArguments\":" + VmJsonStrings(info.hostLinkerArgs);
+        mut libraries: string[] = [];
+        for library in info.hostLinkLibraries
+        {
+            libraries.Push((library.Contains("/") or library.Contains("\\"))
+                ? VmInputPath(Path::AbsoluteFromRaw(info.projectRoot, library), aliases) : library);
+        }
+
+        plan += ",\"hostLibraries\":" + VmJsonStrings(libraries) + "\n}\n";
+        let directory = VmProjectDirectory(info);
+        // Custom-native inputs are a matched private pair. CMake freezes them
+        // before this request's resource cleanup removes the cohort directory.
+        let planFile = nativeCohort == "" ? Path::Join(directory, "plan.json")
+            : Path::Join(Path::ParentPath(nativeCohort), "library-plan.json");
+        if (not FileSystem::TryWriteTextEnsured(planFile, plan))
+        {
+            return Failure<i32>($"Could not write VM module build plan: ${planFile}");
+        }
+
+        mut configure: string[] = [
+            "-S", Path::Join(buildPackage, "project"), "-B", VmBuildDirectory(info, aliases),
+            "-DWIO_VM_PLAN=" + planFile, "-DWioVmRuntime_DIR=" + buildPackage,
+            "-DCMAKE_BUILD_TYPE=" + info.config
+        ];
+        if (info.vmGenerator != "")
+        {
+            configure.Push("-G");
+            configure.Push(info.vmGenerator);
+        }
+
+        if (info.vmGeneratorPlatform != "")
+        {
+            configure.Push("-A");
+            configure.Push(info.vmGeneratorPlatform);
+        }
+
+        if (info.vmCxxCompiler != "")
+        {
+            configure.Push("-DCMAKE_CXX_COMPILER=" + info.vmCxxCompiler);
+        }
+
+        let configured = VmTool?(info, configure);
+        if (configured != 0) return Std::Ok<i32>(configured);
+
+        mut build: string[] = ["--build", VmBuildDirectory(info, aliases), "--config", info.config,
+            "--target", "wio_vm_project_ready", "--parallel", "1"];
+        // Rebuild is already forwarded to the Wio compiler. CMake tracks its
+        // new bytecode/provider files; do not clean immutable old generations.
+        return VmTool(info, build);
+    }
+
+    fn InstallVmLibrary(info: ProjectInfo, destination: string) -> Std::Result<i32>
+    {
+        let lease = Std::Owned<opaque>(
+            AcquireVmProjectLease(Path::Join(VmProjectDirectory(info), "project.lock")), ReleaseVmProjectLease);
+        return VmTool(info, ["--install", VmBuildDirectory(info, VmUseDirectoryAliases(info)),
+            "--config", info.config, "--component", "WioVmProject", "--prefix", destination]);
+    }
+}

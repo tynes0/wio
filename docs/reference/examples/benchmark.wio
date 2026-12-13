@@ -1,4 +1,4 @@
-use std::benchmark as bench;
+use Std::Benchmark as bench;
 
 fn Entry() -> i32 {
     let result = bench::Analyze([10.0, 20.0, 30.0]);

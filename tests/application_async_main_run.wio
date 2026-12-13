@@ -1,17 +1,17 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 async fn ApplicationHandoff() -> bool {
-    let probe: fn() -> bool = () => not std::async::IsMainThread();
-    let ranOnWorker = await std::async::Run<bool>(probe);
-    assert::Expect(ranOnWorker, "worker probe executes away from the application owner");
+    let probe: fn() -> bool = () => not Std::Async::IsMainThread();
+    let ranOnWorker = await Std::Async::Run<bool>(probe);
+    Assert::Expect(ranOnWorker, "worker probe executes away from the application owner");
     await main;
-    assert::Expect(std::async::IsMainThread(), "await main resumes the application task on its owner");
+    Assert::Expect(Std::Async::IsMainThread(), "await main resumes the application task on its owner");
     return true;
 }
 
 application AsyncMainApp {
-    mut handoff: std::async::Task<bool>;
+    mut handoff: Std::Task<bool>;
     mut completed: u64;
 
     on start {
@@ -21,7 +21,7 @@ application AsyncMainApp {
 
     on update {
         if (self.handoff.IsReady()) {
-            assert::Expect(self.handoff.Block(), "application loop drains await main at a deterministic stage");
+            Assert::Expect(self.handoff.Block(), "application loop drains await main at a deterministic stage");
             self.completed += 1u64;
             if (self.completed == 128u64) {
                 self.Exit(0);
@@ -32,9 +32,9 @@ application AsyncMainApp {
     }
 
     on close {
-        assert::Expect(std::async::IsMainThread(), "application close runs on the owner thread");
-        assert::ExpectEqual(std::async::MainPendingCount(), 0u64, "application closes with an empty main queue");
-        console::PrintLine("application-async-main-ok");
-        std::async::ShutdownRuntime();
+        Assert::Expect(Std::Async::IsMainThread(), "application close runs on the owner thread");
+        Assert::ExpectEqual(Std::Async::MainPendingCount(), 0u64, "application closes with an empty main queue");
+        Console::PrintLine("application-async-main-ok");
+        Std::Async::ShutdownRuntime();
     }
 }

@@ -1,7 +1,7 @@
 use raylib;
 use model;
 use renderer;
-use std::console as console;
+use Std::Console as Console;
 
 fn Capture(state: pac::GameState, presentation: pac::Presentation, path: string) {
     let input = pac::InputFrame(false, false, false, false, false, false, false);
@@ -30,11 +30,11 @@ fn Entry() -> i32 {
     state.score = 0;
     pac::rl::Close();
     if (state.player.position.x != 13.5f32 or state.player.position.y != 23.0f32 or
-        state.score != 0 or state.phase != pac::Phase::ready) std::Panic("Renderer modified gameplay state.");
+        state.score != 0 or state.phase != pac::Phase::ready) Std::Panic("Renderer modified gameplay state.");
     for (ghost in state.ghosts) {
-        if (ghost.mode != pac::GhostMode::normal) std::Panic("Preview modified actual ghost modes.");
+        if (ghost.mode != pac::GhostMode::normal) Std::Panic("Preview modified actual ghost modes.");
     }
 
-    console::PrintLine("relative-render-ok: default, modes, minimum size, large score, unchanged gameplay");
+    Console::PrintLine("relative-render-ok: default, modes, minimum size, large score, unchanged gameplay");
     return 0;
 }

@@ -1,25 +1,25 @@
-use std::result;
+use Std::Result;
 
-fn Truth() -> std::Result<bool> {
-    return std::Ok<bool>(true);
+fn Truth() -> Std::Result<bool> {
+    return Std::Ok<bool>(true);
 }
 
-fn Number() -> std::Result<i32> {
-    return std::Ok<i32>(7);
+fn Number() -> Std::Result<i32> {
+    return Std::Ok<i32>(7);
 }
 
-fn Echo<T>(value: T) -> std::Result<T> {
-    return std::Ok<T>(value);
+fn Echo<T>(value: T) -> Std::Result<T> {
+    return Std::Ok<T>(value);
 }
 
 object Check {
-    public fn Truth() -> std::Result<bool> {
-        return std::Ok<bool>(true);
+    public fn Truth() -> Std::Result<bool> {
+        return Std::Ok<bool>(true);
     }
 }
 
-fn Propagate() -> std::Result<bool> {
-    return std::Ok<bool>(not Truth?());
+fn Propagate() -> Std::Result<bool> {
+    return Std::Ok<bool>(not Truth?());
 }
 
 fn Entry() -> i32 {

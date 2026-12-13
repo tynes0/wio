@@ -1,6 +1,6 @@
-use std::strings as strings;
+use Std::Strings as Strings;
 
 fn Entry() -> i32 {
-    let clean = strings::Trim("  Wio  ");
-    return strings::StartsWith(clean, "Wi") ? 0 : 1;
+    let clean = Strings::Trim("  Wio  ");
+    return Strings::StartsWith(clean, "Wi") ? 0 : 1;
 }

@@ -1,5 +1,5 @@
 using cpp::header("vm_callback_container_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(vm_callback_container::Point)]
 component Point
@@ -59,7 +59,7 @@ fn Pair(callback: fn(i32[], i32[]) -> i32[], first: i32[], second: i32[]) -> i32
 [Native, CppName(vm_callback_container::Factory)]
 fn Factory(callback: fn() -> Dict<string, text>) -> i32;
 [Native, CppName(vm_callback_container::Store)]
-fn Store([attribute::NativeCallback("retained", "any")] callback: fn(Item[]) -> i32, input: Item[]);
+fn Store([Attribute::NativeCallback("retained", "any")] callback: fn(Item[]) -> i32, input: Item[]);
 [Native, CppName(vm_callback_container::Run)]
 fn Run() -> i32;
 [Native, CppName(vm_callback_container::Worker)]
@@ -69,18 +69,18 @@ fn Clear();
 [Native, CppName(vm_callback_container::Nest)]
 fn Nest(value: any) -> any;
 [Native, CppName(vm_callback_container::Capture)]
-fn CaptureArray([attribute::NativeCallback("retained", "any")] callback: fn(i32[]) -> i32[], input: i32[]);
+fn CaptureArray([Attribute::NativeCallback("retained", "any")] callback: fn(i32[]) -> i32[], input: i32[]);
 [Native, CppName(vm_callback_container::Capture)]
 fn CaptureMap(
-    [attribute::NativeCallback("retained", "any")] callback: fn(Dict<string, i32[]>) -> Dict<string, i32[]>,
+    [Attribute::NativeCallback("retained", "any")] callback: fn(Dict<string, i32[]>) -> Dict<string, i32[]>,
     input: Dict<string, i32[]>);
 [Native, CppName(vm_callback_container::Capture)]
-fn CaptureAny([attribute::NativeCallback("retained", "any")] callback: fn(any) -> any, input: any);
+fn CaptureAny([Attribute::NativeCallback("retained", "any")] callback: fn(any) -> any, input: any);
 [Native, CppName(vm_callback_container::Capture)]
-fn CaptureObjects([attribute::NativeCallback("retained", "any")] callback: fn(Item[]) -> Item[], input: Item[]);
+fn CaptureObjects([Attribute::NativeCallback("retained", "any")] callback: fn(Item[]) -> Item[], input: Item[]);
 [Native, CppName(vm_callback_container::Capture)]
 fn CaptureNullableObjects(
-    [attribute::NativeCallback("retained", "any")] callback: fn(Item?[]) -> Item?[], input: Item?[]);
+    [Attribute::NativeCallback("retained", "any")] callback: fn(Item?[]) -> Item?[], input: Item?[]);
 
 fn StoreCaptured()
 {

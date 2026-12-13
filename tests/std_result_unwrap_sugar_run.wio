@@ -1,33 +1,33 @@
-use std::assert as assert;
-use std::console as console;
-use std::fs as fs;
-use std::io as io;
-use std::path as path;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Io as Io;
+use Std::Path as Path;
 
-fn WrapGreeting(value: string) -> std::Result<string> {
-    return std::Ok<string>(value);
+fn WrapGreeting(value: string) -> Std::Result<string> {
+    return Std::Ok<string>(value);
 }
 fn Entry() -> i32 {
     let greeting = WrapGreeting!("unwrap");
-    assert::ExpectEqual(greeting, "unwrap", "unwrap sugar should return the success payload");
+    Assert::ExpectEqual(greeting, "unwrap", "unwrap sugar should return the success payload");
 
-    let filePath = path::JoinAll(["build", "wio_std", "result", "unwrap", "data.txt"]);
-    if (fs::EnsureParentDirectory(filePath).IsError()) {
+    let filePath = Path::JoinAll(["build", "wio_std", "result", "unwrap", "data.txt"]);
+    if (FileSystem::EnsureParentDirectory(filePath).IsError()) {
         return 1;
     }
 
-    mut writer = io::Open!(filePath, io::OpenWrite);
-    let written = io::Write!(ref writer, "unwrap-ok");
-    io::Close!(ref writer);
+    mut writer = Io::Open!(filePath, Io::OpenWrite);
+    let written = Io::Write!(ref writer, "unwrap-ok");
+    Io::Close!(ref writer);
 
-    mut reader = io::Open!(filePath, io::OpenRead);
-    let text = io::ReadAll!(ref reader);
-    io::Close!(ref reader);
+    mut reader = Io::Open!(filePath, Io::OpenRead);
+    let text = Io::ReadAll!(ref reader);
+    Io::Close!(ref reader);
 
-    console::Print!("std-result-unwrap ");
-    console::PrintLine!("std-result-unwrap-ok");
+    Console::Print!("std-result-unwrap ");
+    Console::PrintLine!("std-result-unwrap-ok");
 
-    assert::ExpectEqual(written fit i32, 9, "Write! should return written bytes");
-    assert::ExpectEqual(text, "unwrap-ok", "ReadAll! should return file contents");
+    Assert::ExpectEqual(written fit i32, 9, "Write! should return written bytes");
+    Assert::ExpectEqual(text, "unwrap-ok", "ReadAll! should return file contents");
     return 0;
 }

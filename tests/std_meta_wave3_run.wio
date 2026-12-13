@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::meta as meta;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Meta as Meta;
 
 const SecondIndexAlias: usize = 1usize;
 const PenultimateDistanceAlias: usize = 1usize + 1usize;
@@ -31,25 +31,25 @@ fn Entry() -> i32 {
     let penultimateValue = GetPenultimate(1i32, 2i32, 3i32, 4i32);
     let lastValue = GetLast(5i32, 6i32, 7i32);
 
-    let metaSecondValue = meta::SecondValue(40i32, 50i32, 60i32);
-    let metaPenultimateValue = meta::PenultimateValue(70i32, 80i32, 90i32, 100i32);
-    let values: meta::Values<i32, i32, i32, i32> = meta::Values(11i32, 22i32, 33i32, 44i32);
+    let metaSecondValue = Meta::SecondValue(40i32, 50i32, 60i32);
+    let metaPenultimateValue = Meta::PenultimateValue(70i32, 80i32, 90i32, 100i32);
+    let values: Std::Values<i32, i32, i32, i32> = Std::Values(11i32, 22i32, 33i32, 44i32);
 
     values.ReplaceSecond(55i32);
     values.ReplacePenultimate(66i32);
 
-    assert::ExpectTrue(secondTypeValue, "const-index second type alias failed");
-    assert::ExpectFalse(penultimateTypeValue, "const-index penultimate type alias failed");
-    assert::ExpectEqual(lastTypeValue, "ok", "const-index last type alias failed");
-    assert::ExpectEqual(secondValue, 20, "const-index second value failed");
-    assert::ExpectEqual(penultimateValue, 3, "const-index penultimate value failed");
-    assert::ExpectEqual(lastValue, 7, "const-index last value failed");
-    assert::ExpectEqual(metaSecondValue, 50, "meta::SecondValue failed");
-    assert::ExpectEqual(metaPenultimateValue, 90, "meta::PenultimateValue failed");
-    assert::ExpectEqual(values.Second(), 55, "meta::Values.Second failed");
-    assert::ExpectEqual(values.Penultimate(), 66, "meta::Values.Penultimate failed");
-    assert::ExpectEqual(values.Last(), 44, "meta::Values.Last should stay unchanged");
+    Assert::ExpectTrue(secondTypeValue, "const-index second type alias failed");
+    Assert::ExpectFalse(penultimateTypeValue, "const-index penultimate type alias failed");
+    Assert::ExpectEqual(lastTypeValue, "ok", "const-index last type alias failed");
+    Assert::ExpectEqual(secondValue, 20, "const-index second value failed");
+    Assert::ExpectEqual(penultimateValue, 3, "const-index penultimate value failed");
+    Assert::ExpectEqual(lastValue, 7, "const-index last value failed");
+    Assert::ExpectEqual(metaSecondValue, 50, "meta::SecondValue failed");
+    Assert::ExpectEqual(metaPenultimateValue, 90, "meta::PenultimateValue failed");
+    Assert::ExpectEqual(values.Second(), 55, "meta::Values.Second failed");
+    Assert::ExpectEqual(values.Penultimate(), 66, "meta::Values.Penultimate failed");
+    Assert::ExpectEqual(values.Last(), 44, "meta::Values.Last should stay unchanged");
 
-    console::Print("Std meta wave 3: ok");
+    Console::Print("Std meta wave 3: ok");
     return 0;
 }

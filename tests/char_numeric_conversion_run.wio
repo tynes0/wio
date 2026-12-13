@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let nul: char = '\0';
@@ -30,6 +30,6 @@ fn Entry() -> i32 {
         return 5;
     }
 
-    console::PrintLine("char-numeric-conversion-ok");
+    Console::PrintLine("char-numeric-conversion-ok");
     return 0;
 }

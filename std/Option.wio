@@ -1,0 +1,130 @@
+use Std::Result as Results;
+
+realm Std {
+    component OptionPair<A, B> {
+        public first: A;
+        public second: B;
+
+        OnConstruct(first: A, second: B) {
+            self.first = first;
+            self.second = second;
+        }
+    }
+
+    object Option<T> {
+        private present: bool;
+        private value: T;
+
+        OnConstruct(value: T) {
+            self.present = true;
+            self.value = value;
+        }
+
+        OnConstruct() {
+            self.present = false;
+        }
+
+        public fn IsSome() -> bool { return self.present; }
+        public fn IsNone() -> bool { return not self.present; }
+
+        public fn Value() -> T {
+            if (self.present) { return self.value; }
+            Std::Panic("Option<T> does not contain a value.");
+            return self.value;
+        }
+
+        public fn Unwrap() -> T { return self.Value(); }
+
+        public fn ValueOr(fallback: T) -> T {
+            if (self.present) { return self.value; }
+            return fallback;
+        }
+
+        public fn Map<U>(transform: fn(T) -> U) -> Option<U> {
+            if (self.present) { return Std::Some<U>(transform(self.value)); }
+            return Std::None<U>();
+        }
+
+        public fn AndThen<U>(transform: fn(T) -> Option<U>) -> Option<U> {
+            if (self.present) { return transform(self.value); }
+            return Std::None<U>();
+        }
+
+        public fn Filter(predicate: fn(T) -> bool) -> Option<T> {
+            if (self.present and predicate(self.value)) { return Std::Some<T>(self.value); }
+            return Std::None<T>();
+        }
+
+        public fn OrElse(fallback: fn() -> Option<T>) -> Option<T> {
+            if (self.present) { return Std::Some<T>(self.value); }
+            return fallback();
+        }
+
+        public fn ToResult(error: ResultError) -> Result<T> {
+            if (self.present) { return Std::Ok<T>(self.value); }
+            return Std::Err<T>(error);
+        }
+
+        public fn Inspect(action: fn(T)) -> Option<T> {
+            if (self.present) {
+                action(self.value);
+                return Std::Some<T>(self.value);
+            }
+            return Std::None<T>();
+        }
+
+        public fn ForEach(action: fn(T)) {
+            if (self.present) { action(self.value); }
+        }
+
+        public fn ToArray() -> T[] {
+            if (self.present) { return [self.value]; }
+            return [];
+        }
+
+        public fn Zip<U>(other: Option<U>) -> Option<OptionPair<T, U> > {
+            if (self.present and other.IsSome()) {
+                let pair: OptionPair<T, U> = OptionPair<T, U>(self.value, other.Value());
+                return Std::Some(pair);
+            }
+            return Option<OptionPair<T, U> >();
+        }
+
+    }
+
+    fn Some<T>(value: T) -> Option<T> { return Option<T>(value); }
+    fn None<T>() -> Option<T> { return Option<T>(); }
+
+    fn ResultToOption<T>(resultValue: Result<T>) -> Option<T> {
+        if (resultValue.IsOk()) { return Some<T>(resultValue.Value()); }
+        return None<T>();
+    }
+
+    fn TransposeOptionResult<T>(optionValue: Option<Result<T> >) -> Result<Option<T> > {
+        if (optionValue.IsNone()) { return Std::Ok(Std::None<T>()); }
+        let resultValue = optionValue.Value();
+        if (resultValue.IsError()) {
+            return Std::ErrLike(resultValue.ErrorValue(), Std::None<T>());
+        }
+        return Std::Ok(Std::Some<T>(resultValue.Value()));
+    }
+
+    realm Options {
+        type Option<T> = Std::Option<T>;
+        type Pair<A, B> = Std::OptionPair<A, B>;
+        fn Some<T>(value: T) -> Option<T> { return Std::Some<T>(value); }
+        fn None<T>() -> Option<T> { return Std::None<T>(); }
+        fn FromResult<T>(resultValue: Std::Result<T>) -> Option<T> {
+            return Std::ResultToOption<T>(resultValue);
+        }
+        fn Transpose<T>(optionValue: Option<Std::Result<T> >) -> Std::Result<Option<T> > {
+            return Std::TransposeOptionResult<T>(optionValue);
+        }
+    }
+
+    realm Results {
+        fn ToOption<T>(resultValue: Std::Result<T>) -> Std::Option<T> {
+            return Std::ResultToOption<T>(resultValue);
+        }
+    }
+}

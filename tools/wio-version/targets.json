@@ -29,7 +29,10 @@
       {"template": "\"compatibleWio\": \"{series}.x\"", "count": 1},
       {"template": "\"channel\": \"{channel}\"", "count": 1}
     ]},
-    {"path": "test/v014LanguageSurface.test.js", "rules": [{"template": "assert.equal(packageJson.version, \"{version}\")", "count": 1}]}
+    {"path": "test/v014LanguageSurface.test.js", "rules": [
+      {"template": "assert.equal(packageJson.version, \"{version}\")", "count": 1},
+      {"template": "assert.equal(release.compatibleWio, \"{series}.x\")", "count": 1}
+    ]}
   ],
   "web": [
     {"path": "package.json", "rules": [{"template": "\"version\": \"{version}\"", "count": 1}]},

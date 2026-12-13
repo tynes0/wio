@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::reflect as reflect;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 const ProductName: string = "Wio" + " Language";
 const TurkishGreeting: text = u$"Merhaba ${u"🌍"}";
@@ -76,44 +76,44 @@ fn Entry() -> i32 {
     let box = TextBox<TurkishGreeting>(5);
     let partial = Pair<i32, Wrapper<string>>(7, Wrapper<string>("wrapped"), true);
 
-    assert::ExpectEqual(direct.value, 1, "direct string const generic");
-    assert::Expect(LiteralComparison, "literal string comparison uses value semantics");
-    assert::ExpectEqual(folded.value, 2, "folded const declaration generic argument");
-    assert::ExpectEqual(aliased.value, 6, "string const generic type alias");
-    assert::ExpectEqual(defaults.value, 3, "string const generic default");
-    assert::Expect(special.specialized, "string const partial specialization");
-    assert::ExpectEqual(StringValue<ProductName>(), "Wio Language", "function string const generic");
-    assert::ExpectEqual(TextValue<u"İstanbul">(), u"İstanbul", "function text const generic");
-    assert::ExpectEqual(box.GetLabel(), u"Merhaba 🌍", "object text const generic method");
-    assert::ExpectEqual(
+    Assert::ExpectEqual(direct.value, 1, "direct string const generic");
+    Assert::Expect(LiteralComparison, "literal string comparison uses value semantics");
+    Assert::ExpectEqual(folded.value, 2, "folded const declaration generic argument");
+    Assert::ExpectEqual(aliased.value, 6, "string const generic type alias");
+    Assert::ExpectEqual(defaults.value, 3, "string const generic default");
+    Assert::Expect(special.specialized, "string const partial specialization");
+    Assert::ExpectEqual(StringValue<ProductName>(), "Wio Language", "function string const generic");
+    Assert::ExpectEqual(TextValue<u"İstanbul">(), u"İstanbul", "function text const generic");
+    Assert::ExpectEqual(box.GetLabel(), u"Merhaba 🌍", "object text const generic method");
+    Assert::ExpectEqual(
         ReadText<TurkishGreeting>(box),
         u"Merhaba 🌍",
         "interface preserves text const generic identity"
     );
 
-    let namedParameterNames = reflect::GenericParameterNames<Named<ProductName>>();
-    let namedArguments = reflect::GenericArguments<Named<ProductName>>();
-    assert::ExpectEqual(namedParameterNames.Count(), 1usize, "generic reflection parameter count");
-    assert::ExpectEqual(namedParameterNames[0], "Name", "generic reflection source parameter name");
-    assert::ExpectEqual(namedArguments.Count(), 1usize, "generic reflection argument count");
-    assert::ExpectEqual(namedArguments[0], "Wio Language", "generic reflection folded string value");
+    let namedParameterNames = Reflect::GenericParameterNames<Named<ProductName>>();
+    let namedArguments = Reflect::GenericArguments<Named<ProductName>>();
+    Assert::ExpectEqual(namedParameterNames.Count(), 1usize, "generic reflection parameter count");
+    Assert::ExpectEqual(namedParameterNames[0], "Name", "generic reflection source parameter name");
+    Assert::ExpectEqual(namedArguments.Count(), 1usize, "generic reflection argument count");
+    Assert::ExpectEqual(namedArguments[0], "Wio Language", "generic reflection folded string value");
 
-    let specializedInfo = reflect::Describe<Tagged<"special">>();
-    assert::ExpectEqual(specializedInfo.genericParameters[0], "Name", "specialization parameter identity");
-    assert::ExpectEqual(specializedInfo.genericArguments[0], "special", "specialization argument identity");
+    let specializedInfo = Reflect::Describe<Tagged<"special">>();
+    Assert::ExpectEqual(specializedInfo.genericParameters[0], "Name", "specialization parameter identity");
+    Assert::ExpectEqual(specializedInfo.genericArguments[0], "special", "specialization argument identity");
 
-    let textArguments = reflect::GenericArguments<TextBox<TurkishGreeting>>();
-    assert::ExpectEqual(textArguments.Count(), 1usize, "text generic reflection argument count");
-    assert::Expect(textArguments[0].Count() > 0usize, "text generic reflection exposes UTF-8 value");
+    let textArguments = Reflect::GenericArguments<TextBox<TurkishGreeting>>();
+    Assert::ExpectEqual(textArguments.Count(), 1usize, "text generic reflection argument count");
+    Assert::Expect(textArguments[0].Count() > 0usize, "text generic reflection exposes UTF-8 value");
 
-    let partialInfo = reflect::Describe<Pair<i32, Wrapper<string>>>();
-    assert::Expect(partial.specialized, "partial specialization remains usable with reflection");
-    assert::ExpectEqual(partialInfo.genericParameters.Count(), 2usize, "partial generic reflection parameter count");
-    assert::ExpectEqual(partialInfo.genericParameters[0], "A", "partial generic primary parameter identity");
-    assert::ExpectEqual(partialInfo.genericParameters[1], "B", "partial nested parameter identity");
-    assert::ExpectEqual(partialInfo.genericArguments.Count(), 2usize, "partial generic reflection argument count");
-    assert::ExpectEqual(partialInfo.genericArguments[0], "i32", "partial concrete type argument");
-    assert::ExpectEqual(partialInfo.genericArguments[1], "Wrapper<string>", "partial nested type argument");
-    console::PrintLine("generic-text-const-parameters-ok");
+    let partialInfo = Reflect::Describe<Pair<i32, Wrapper<string>>>();
+    Assert::Expect(partial.specialized, "partial specialization remains usable with reflection");
+    Assert::ExpectEqual(partialInfo.genericParameters.Count(), 2usize, "partial generic reflection parameter count");
+    Assert::ExpectEqual(partialInfo.genericParameters[0], "A", "partial generic primary parameter identity");
+    Assert::ExpectEqual(partialInfo.genericParameters[1], "B", "partial nested parameter identity");
+    Assert::ExpectEqual(partialInfo.genericArguments.Count(), 2usize, "partial generic reflection argument count");
+    Assert::ExpectEqual(partialInfo.genericArguments[0], "i32", "partial concrete type argument");
+    Assert::ExpectEqual(partialInfo.genericArguments[1], "Wrapper<string>", "partial nested type argument");
+    Console::PrintLine("generic-text-const-parameters-ok");
     return 0;
 }

@@ -1,0 +1,328 @@
+use Argonaut;
+use Std::Console as Console;
+use Std::Environment as Environment;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Result as Results;
+
+realm SelfHostedCli {
+    mut outputQuiet = false;
+    mut outputVerbose = false;
+    mut outputColor = "auto";
+
+    fn ConfigureOutput(quiet: bool, verbose: bool, color: string) -> Std::UnitResult {
+        if (quiet and verbose) {
+            return Argonaut::Fail<Std::ResultUnit>(Argonaut::ErrorKind::Parse,
+                "--quiet and --verbose cannot be combined.");
+        }
+        if (color != "auto" and color != "always" and color != "never") {
+            return Argonaut::Fail<Std::ResultUnit>(Argonaut::ErrorKind::Parse,
+                "--color must be auto, always, or never.");
+        }
+
+        outputQuiet = quiet;
+        outputVerbose = verbose;
+        outputColor = color;
+        return Std::OkUnit();
+    }
+
+    fn AddOutputOptions(parser: ref Argonaut::Parser) -> Std::UnitResult {
+        mut quiet = Argonaut::Argument("QUIET");
+        quiet.AddAlias("--quiet").AddAlias("-q").SetDescription("Suppress Wio progress; retain diagnostics and program output.");
+        parser.Add?(quiet.Flag?());
+        mut verbose = Argonaut::Argument("VERBOSE");
+        verbose.AddAlias("--verbose").SetDescription("Show Wio tool invocation details on stderr.");
+        parser.Add?(verbose.Flag?());
+        mut color = Argonaut::Argument("COLOR");
+        color.AddAlias("--color").SetDescription("Diagnostic color policy: auto, always, or never.");
+        parser.Add?(color);
+        return Std::OkUnit();
+    }
+
+    fn ApplyOutputOptions(parser: Argonaut::Parser) -> Std::UnitResult {
+        return ConfigureOutput(outputQuiet or parser.GetFlag("QUIET"),
+            outputVerbose or parser.GetFlag("VERBOSE"), parser.GetStringOr("COLOR", outputColor));
+    }
+
+    fn LeadingOutputOptions(args: string[]) -> Std::Result<string[]> {
+        mut index = 1usize;
+        mut quiet = false;
+        mut verbose = false;
+        mut color = "auto";
+        while (index < args.Count()) {
+            let option = args[index];
+            if (option == "--quiet" or option == "-q") { quiet = true; }
+            else if (option == "--verbose") { verbose = true; }
+            else if (option == "--no-color") { color = "never"; }
+            else if (option.StartsWith("--color=")) { color = option.Skip(8usize); }
+            else if (option == "--color") {
+                index += 1usize;
+                if (index >= args.Count()) {
+                    return Argonaut::Fail<string[]>(Argonaut::ErrorKind::Parse, "--color requires a value.");
+                }
+                color = args[index];
+            }
+            else { break; }
+            index += 1usize;
+        }
+        ConfigureOutput?(quiet, verbose, color);
+        mut normalized: string[] = [args[0usize]];
+        while (index < args.Count()) {
+            normalized.Push(args[index]);
+            index += 1usize;
+        }
+
+        return Std::Ok<string[]>(normalized);
+    }
+
+    fn UseColor() -> bool {
+        if (outputColor == "always") return true;
+        if (outputColor == "never" or Environment::Get("NO_COLOR", "absent") != "absent") return false;
+        mut redirected = true;
+        if (Console::TryGetIsErrorRedirected(ref redirected) != 0u8 or redirected) return false;
+        let capabilities = Console::Capabilities();
+        return capabilities.IsOk() and capabilities.Value().colors;
+    }
+
+    fn StripAnsi(value: string) -> string {
+        mut result = "";
+        mut index = 0usize;
+        while (index < value.Count()) {
+            if (value[index] == (27 fit char) and index + 1usize < value.Count() and value[index + 1usize] == '[') {
+                index += 2usize;
+                while (index < value.Count()) {
+                    let current = value[index];
+                    index += 1usize;
+                    if (current >= '@' and current <= '~') break;
+                }
+            }
+            else {
+                result.Append(value.Slice(index, 1usize));
+                index += 1usize;
+            }
+        }
+
+        return result;
+    }
+
+    fn Progress(message: string) {
+        if (not outputQuiet) { Console::WriteErrorLine(message); }
+    }
+
+    fn ToolOutput(value: string, failed: bool) {
+        if (value == "") return;
+        let displayed = UseColor() ? value : StripAnsi(value);
+        if (not outputQuiet or failed) {
+            Console::WriteError(displayed);
+            return;
+        }
+
+        // Suppress known Wio success/progress messages, not arbitrary warnings
+        // or output from external build tools that we cannot classify safely.
+        for line in displayed.Split("\n") {
+            if (line == "" or line.StartsWith("Generated ") or
+                line.StartsWith("Dry run completed successfully")) continue;
+            Console::WriteErrorLine(line);
+        }
+    }
+
+    fn RunTool(command: string, args: string[], workingDirectory: string) -> Std::Result<i32> {
+        if (outputVerbose) {
+            Progress($"Tool: ${command}; arguments: ${args.Count()}; cwd: ${workingDirectory}");
+        }
+        let captured = Processes::Capture?(command, args, workingDirectory);
+        ToolOutput(captured.text, captured.exitCode != 0);
+        return Std::Ok<i32>(captured.exitCode);
+    }
+
+    fn Failure<T>(message: string) -> Std::Result<T> {
+        // Operational failures are not Argonaut command-line parse errors.
+        return Std::Err<T>(Std::MakeResultError(Std::ResultDomain::custom, 1000, message));
+    }
+
+    fn UsageFailure<T>(message: string) -> Std::Result<T> {
+        return Argonaut::Fail<T>(Argonaut::ErrorKind::Parse, message);
+    }
+
+    fn ReportError(message: string) {
+        // A closed stderr must not replace the original command exit status.
+        if (UseColor()) {
+            let escape = 27 fit char;
+            Console::WriteErrorLine($"${escape}[31m${message}${escape}[0m");
+        }
+        else { Console::WriteErrorLine(StripAnsi(message)); }
+    }
+
+    fn ErrorExitCode(error: Std::ResultError) -> i32 {
+        if (error.domain == Std::ResultDomain::custom and
+            (error.code == 1 or error.code == 2 or error.code == 5)) {
+            return 2;
+        }
+
+        return 1;
+    }
+
+    fn NativeCore(selfPath: string) -> string {
+        return Path::Join(
+            Path::ParentPath(Path::AbsoluteRaw(selfPath)),
+            "wio" + Processes::ExecutableSuffix()
+        );
+    }
+
+    fn IsCompilerInput(value: string) -> bool {
+        return value.EndsWith(".wio") or FileSystem::IsFile(value);
+    }
+
+    fn RunCompiler(args: string[]) -> Std::Result<i32> {
+        mut forwarded: string[] = [];
+        mut index = 1usize;
+        while (index < args.Count()) {
+            forwarded.Push(args[index]);
+            index += 1usize;
+        }
+
+        // Raw compiler dump/run modes own their streams. Do not capture or
+        // recolor source dumps or the application that --run may launch.
+        return Run(NativeCore(args[0usize]), forwarded, FileSystem::CurrentPathRaw());
+    }
+
+    fn Run(command: string, args: string[], workingDirectory: string) -> Std::Result<i32> {
+        let launched = Processes::Run(command, args, workingDirectory);
+        if (launched.IsError()) {
+            return Std::Err<i32>(launched.ErrorValue());
+        }
+        return Std::Ok<i32>(launched.Value());
+    }
+
+    fn RunNativeVersion(selfPath: string) -> Std::Result<i32> {
+        let core = NativeCore(selfPath);
+        if (not FileSystem::IsFile(core)) {
+            return Failure<i32>($"Self-hosted CLI could not find its native core: ${core}");
+        }
+        return Run(core, ["--compiler-version"], FileSystem::CurrentPathRaw());
+    }
+
+    fn IsRepositoryRoot(candidate: string) -> bool {
+        return FileSystem::IsFile(Path::Join(candidate, "CMakeLists.txt")) and
+            FileSystem::IsDirectory(Path::Join(candidate, "compiler")) and
+            FileSystem::IsDirectory(Path::Join(candidate, "app"));
+    }
+
+    fn FindAncestor(seed: string, marker: string) -> string {
+        mut current = Path::AbsoluteRaw(seed);
+        while (current != "") {
+            if (FileSystem::Exists(Path::Join(current, marker))) {
+                return current;
+            }
+            let parent = Path::ParentPath(current);
+            if (parent == current) {
+                break;
+            }
+            current = parent;
+        }
+        return "";
+    }
+
+    fn FindRepositoryRoot(selfPath: string) -> string {
+        let configuredRoot = Environment::Get("WIO_ROOT", "");
+        if (configuredRoot != "") {
+            let resolvedRoot = Path::AbsoluteRaw(configuredRoot);
+            if (IsRepositoryRoot(resolvedRoot)) {
+                return resolvedRoot;
+            }
+        }
+
+        mut current = Path::AbsoluteRaw(FileSystem::CurrentPathRaw());
+        while (current != "") {
+            if (IsRepositoryRoot(current)) {
+                return current;
+            }
+            let parent = Path::ParentPath(current);
+            if (parent == current) {
+                break;
+            }
+            current = parent;
+        }
+
+        current = Path::ParentPath(Path::AbsoluteRaw(selfPath));
+        while (current != "") {
+            if (IsRepositoryRoot(current)) {
+                return current;
+            }
+            let parent = Path::ParentPath(current);
+            if (parent == current) {
+                break;
+            }
+            current = parent;
+        }
+        return "";
+    }
+
+    fn OptionValue(args: string[], start: usize, name: string, fallback: string) -> string {
+        mut index = start;
+        while (index + 1usize < args.Count()) {
+            if (args[index] == name) {
+                return args[index + 1usize];
+            }
+            index += 1usize;
+        }
+        return fallback;
+    }
+
+    fn Has(args: string[], name: string) -> bool {
+        for value in args {
+            if (value == name) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    fn EditDistance(left: string, right: string) -> usize {
+        mut previous: usize[] = [];
+        mut current: usize[] = [];
+        mut index = 0usize;
+        while (index <= right.Count()) {
+            previous.Push(index);
+            current.Push(0usize);
+            index += 1usize;
+        }
+
+        mut leftIndex = 0usize;
+        while (leftIndex < left.Count()) {
+            current[0usize] = leftIndex + 1usize;
+            mut rightIndex = 0usize;
+            while (rightIndex < right.Count()) {
+                let insertion = current[rightIndex] + 1usize;
+                let deletion = previous[rightIndex + 1usize] + 1usize;
+                let substitution = previous[rightIndex] +
+                    (left[leftIndex] == right[rightIndex] ? 0usize : 1usize);
+                mut best = insertion < deletion ? insertion : deletion;
+                if (substitution < best) {
+                    best = substitution;
+                }
+                current[rightIndex + 1usize] = best;
+                rightIndex += 1usize;
+            }
+            let swap = previous;
+            previous = current;
+            current = swap;
+            leftIndex += 1usize;
+        }
+        return previous[right.Count()];
+    }
+
+    fn Suggest(value: string, candidates: string[]) -> string {
+        mut suggestion = "";
+        mut bestDistance = 3usize;
+        for candidate in candidates {
+            let distance = EditDistance(value, candidate);
+            if (distance < bestDistance) {
+                suggestion = candidate;
+                bestDistance = distance;
+            }
+        }
+        return suggestion;
+    }
+}

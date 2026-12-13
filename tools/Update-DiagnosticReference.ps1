@@ -217,14 +217,14 @@ $taskEnumFiles = [ordered]@{
     'runtime/include/std_process.h' = @('ProcessError')
     'runtime/include/std_regex.h' = @('RegexError')
     'runtime/include/std_console.h' = @('ConsoleStatus', 'ConsoleErrorDomain')
-    'std/async.wio' = @('TaskStatus', 'ChannelSendStatus', 'ChannelReceiveStatus')
-    'std/console.wio' = @('Status', 'ErrorDomain')
-    'std/fs.wio' = @('Error')
-    'std/io.wio' = @('FileError', 'ReadError', 'WriteError')
-    'std/convert.wio' = @('ParseError')
-    'std/process.wio' = @('Error')
-    'std/result.wio' = @('ResultDomain')
-    'std/regex.wio' = @('Error')
+    'std/Async.wio' = @('TaskStatus', 'ChannelSendStatus', 'ChannelReceiveStatus')
+    'std/Console.wio' = @('Status', 'ErrorDomain')
+    'std/FileSystem.wio' = @('Error')
+    'std/Io.wio' = @('FileError', 'ReadError', 'WriteError')
+    'std/Convert.wio' = @('ParseError')
+    'std/Process.wio' = @('Error')
+    'std/Result.wio' = @('ResultDomain')
+    'std/Regex.wio' = @('Error')
 }
 foreach ($taskEnumFile in $taskEnumFiles.Keys) {
     if ($taskEnumFile.StartsWith('std/')) {

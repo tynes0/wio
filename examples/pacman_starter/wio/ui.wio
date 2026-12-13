@@ -92,7 +92,7 @@ realm pac {
 
             public view fn Cell(column: i32, row: i32, columns: i32, rows: i32, gap: f32) -> Area {
                 if (columns <= 0 or rows <= 0 or column < 0 or row < 0 or column >= columns or row >= rows) {
-                    std::Panic("UI grid cell is outside its parent grid.");
+                    Std::Panic("UI grid cell is outside its parent grid.");
                 }
 
                 let w = Positive((self.bounds.width - gap * ((columns - 1) fit f32)) / (columns fit f32));

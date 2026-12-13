@@ -1,0 +1,16 @@
+use Std::Console as Console;
+use Std::Io as Io;
+
+fn Entry() -> i32 {
+    Console::PrintLine!("Wio source tool: print_file");
+    Console::PrintLine!("Enter a path to print:");
+
+    let path = Console::ReadLine!();
+    mut file = Io::OpenReadText!(path);
+    let content = Io::ReadAll!(ref file);
+    Io::Close!(ref file);
+
+    Console::PrintLine!();
+    Console::PrintLine!(content);
+    return 0;
+}

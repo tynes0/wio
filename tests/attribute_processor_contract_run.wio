@@ -1,5 +1,5 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 [From(attr::PreProcessor)]
 object AliveGuardProcessor {
@@ -16,6 +16,6 @@ fn ProtectedWork() -> i32 {
 }
 
 fn Entry() -> i32 {
-    console::PrintLine("attribute-processor-contract-ok");
+    Console::PrintLine("attribute-processor-contract-ok");
     return ProtectedWork() == 42 ? 0 : 1;
 }

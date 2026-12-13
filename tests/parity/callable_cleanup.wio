@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 mut drops = 0;
 
@@ -22,7 +22,7 @@ object Owner
 
 fn Check(value: bool)
 {
-    if (not value) std::Panic("callable cleanup mismatch");
+    if (not value) Std::Panic("callable cleanup mismatch");
 }
 
 fn Scope()
@@ -56,6 +56,6 @@ fn Entry() -> i32
     }
 
     Check(drops == 2);
-    console::PrintLine("callable-cleanup-ok: init/borrow/copy/self-assign/replace/nullable/scope/drops=2");
+    Console::PrintLine("callable-cleanup-ok: init/borrow/copy/self-assign/replace/nullable/scope/drops=2");
     return 0;
 }

@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 mut trace: string = "";
 
@@ -28,11 +28,11 @@ application StableApp {
     }
 
     on close {
-        assert::ExpectEqual(
+        Assert::ExpectEqual(
             trace,
             "app.start>first.start>second.start>first.update>second.update>app.update>second.close>first.close>",
             "deterministic application lifecycle order");
-        assert::ExpectEqual(self.__exitCode, 0, "first exit request wins");
-        console::PrintLine("application-stabilization-ok");
+        Assert::ExpectEqual(self.__exitCode, 0, "first exit request wins");
+        Console::PrintLine("application-stabilization-ok");
     }
 }

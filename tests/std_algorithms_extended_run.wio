@@ -1,15 +1,15 @@
-use std::console as console;
-use std::algorithms as algorithms;
+use Std::Console as Console;
+use Std::Algorithms as Algorithms;
 
 fn Entry(args: string[]) -> i32 {
     let values: i32[] = [4, 6, 8];
     let flags: bool[] = [false, false, false];
 
-    let hasSix = algorithms::Contains(values, 6);
-    let indexEight = algorithms::IndexOf(values, 8);
-    let indexFive = algorithms::IndexOf(values, 5);
-    let noneFlag = algorithms::None(flags);
+    let hasSix = Algorithms::Contains(values, 6);
+    let indexEight = Algorithms::IndexOf(values, 8);
+    let indexFive = Algorithms::IndexOf(values, 5);
+    let noneFlag = Algorithms::None(flags);
 
-    console::Print($"Std algorithms extended: ${hasSix}/${indexEight}/${indexFive}/${noneFlag}");
+    Console::Print($"Std algorithms extended: ${hasSix}/${indexEight}/${indexFive}/${noneFlag}");
     return 0;
 }

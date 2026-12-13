@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm gameplay {
     realm combat {
@@ -17,6 +17,6 @@ realm ui {
 }
 
 fn Entry(args: string[]) -> i32 {
-    console::Print($"Nested realm sum: ${gameplay::combat::Damage() + ui::hud::Bonus()}");
+    Console::Print($"Nested realm sum: ${gameplay::combat::Damage() + ui::hud::Bonus()}");
     return 0;
 }

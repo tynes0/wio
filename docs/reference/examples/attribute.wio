@@ -1,5 +1,5 @@
-use std::attribute;
-use std::reflect as reflect;
+use Std::Attribute;
+use Std::Reflect as Reflect;
 
 attribute Label(name: string) for component retain runtime;
 
@@ -9,5 +9,5 @@ component Position {
 }
 
 fn Entry() -> i32 {
-    return reflect::FieldCount<Position>() == 1usize ? 0 : 1;
+    return Reflect::FieldCount<Position>() == 1usize ? 0 : 1;
 }

@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 component Pair {
     x: i32;
@@ -18,6 +18,6 @@ fn Entry() -> i32 {
         total += (idx fit i32) + x + y;
     }
 
-    console::Print($"Component index binding total: ${total}");
+    Console::Print($"Component index binding total: ${total}");
     return 0;
 }

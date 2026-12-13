@@ -1,6 +1,6 @@
-use std::assert as assert;
+use Std::Assert as Assert;
 
 fn Entry() -> i32 {
-    assert::NotImplementedYet("vector swizzle assignment");
+    Assert::NotImplementedYet("vector swizzle assignment");
     return 0;
 }

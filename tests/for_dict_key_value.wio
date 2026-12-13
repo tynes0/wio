@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let weights: Tree<i32, i32> = {< 2: 10, 4: 20 >};
@@ -8,6 +8,6 @@ fn Entry() -> i32 {
         score += key * value;
     }
 
-    console::Print($"Dict loop score: ${score}");
+    Console::Print($"Dict loop score: ${score}");
     return 0;
 }

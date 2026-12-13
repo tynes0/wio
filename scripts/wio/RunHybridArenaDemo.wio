@@ -1,0 +1,143 @@
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Result as Results;
+use ToolingSupport as tools;
+
+fn PrintUsage() {
+    Console::PrintLine!("Wio source tool: run_hybrid_arena_demo");
+    Console::PrintLine!("Optional:");
+    Console::PrintLine!("  --build-dir <dir>   (default: build)");
+    Console::PrintLine!("  --config <cfg>      (default: Debug)");
+    Console::PrintLine!("  --configure");
+}
+
+fn ExecutableName(baseName: string) -> string {
+    return baseName + Processes::ExecutableSuffix();
+}
+
+fn SharedLibraryName(baseName: string) -> string {
+    return baseName + Processes::SharedLibrarySuffix();
+}
+
+fn FindWioExecutable(repoRoot: string, buildDir: string, config: string) -> string {
+    return tools::FindExistingPath([
+        Path::JoinAll([repoRoot, buildDir, "app", config, ExecutableName("wio")]),
+        Path::JoinAll([repoRoot, buildDir, "app", ExecutableName("wio")]),
+        Path::JoinAll([repoRoot, buildDir, "app", config, ExecutableName("wio_app")]),
+        Path::JoinAll([repoRoot, buildDir, "app", ExecutableName("wio_app")])
+    ]);
+}
+
+fn RunChecked(command: string, args: string[], workingDirectory: string, label: string) -> Std::Result<Std::ResultUnit> {
+    let runResult = Processes::Run(command, args, workingDirectory);
+    if (runResult.IsError()) {
+        return Std::Err<Std::ResultUnit>(runResult.ErrorValue());
+    }
+
+    let exitCode = runResult.Value();
+    if (exitCode != 0) {
+        return tools::ToolError<Std::ResultUnit>($"{label} failed with exit code ${exitCode}");
+    }
+
+    return Std::OkUnit();
+}
+
+fn EnsureToolchain(repoRoot: string, buildDir: string, config: string, configure: bool) -> Std::Result<tools::ToolchainInfo> {
+    let buildRoot = Path::Join(repoRoot, buildDir);
+    let interopDir = Path::Join(buildRoot, "interop");
+    if (not FileSystem::TryEnsureDirectory(interopDir)) {
+        return tools::ToolError<tools::ToolchainInfo>($"Could not create interop directory: ${interopDir}");
+    }
+
+    mut wioExe = FindWioExecutable(repoRoot, buildDir, config);
+    let cmakeCache = Path::Join(buildRoot, "CMakeCache.txt");
+    if (configure or wioExe == "") {
+        if (configure or not FileSystem::Exists(cmakeCache)) {
+            RunChecked?("cmake", ["-S", repoRoot, "-B", buildRoot], repoRoot, "CMake configure");
+        }
+
+        RunChecked?("cmake", ["--build", buildRoot, "--config", config], repoRoot, "CMake build");
+        wioExe = FindWioExecutable(repoRoot, buildDir, config);
+    }
+
+    if (wioExe == "") {
+        return tools::ToolError<tools::ToolchainInfo>($"Could not locate a built wio executable under ${buildRoot}");
+    }
+
+    mut info = tools::ToolchainInfo();
+    info.repoRoot = repoRoot;
+    info.buildDir = buildDir;
+    info.config = config;
+    info.buildRoot = buildRoot;
+    info.interopDir = interopDir;
+    info.wioExe = wioExe;
+    info.runtimeStaticLibrary = tools::FindRuntimeStaticLibrary(repoRoot, buildDir);
+    return Std::Ok<tools::ToolchainInfo>(info);
+}
+
+fn Run(args: string[]) -> Std::Result<i32> {
+    if (tools::HasFlag(args, "--help")) {
+        PrintUsage();
+        return Std::Ok<i32>(0);
+    }
+
+    let repoRoot = FileSystem::CurrentPathRaw();
+    let buildDir = tools::OptionValueOr(args, "--build-dir", "build");
+    let config = tools::OptionValueOr(args, "--config", "Debug");
+    let configure = tools::HasFlag(args, "--configure");
+    let toolchain = EnsureToolchain?(repoRoot, buildDir, config, configure);
+
+    let exampleDir = Path::JoinAll([repoRoot, "examples", "hybrid_arena"]);
+    let moduleSource = Path::Join(exampleDir, "arena_module.wio");
+    let nativeSource = Path::Join(exampleDir, "hybrid_arena_native.cpp");
+    let hostSource = Path::Join(exampleDir, "hybrid_arena_host.cpp");
+    let moduleA = Path::Join(toolchain.interopDir, "hybrid_arena_demo.a" + SharedLibraryName(""));
+    let moduleB = Path::Join(toolchain.interopDir, "hybrid_arena_demo.b" + SharedLibraryName(""));
+    let hostExe = Path::Join(toolchain.interopDir, ExecutableName("hybrid_arena_demo.host"));
+
+    tools::ResolveExistingFile?(repoRoot, moduleSource, "Hybrid arena module source");
+    tools::ResolveExistingFile?(repoRoot, nativeSource, "Hybrid arena native source");
+    tools::ResolveExistingFile?(repoRoot, hostSource, "Hybrid arena host source");
+
+    let commonCompilerArgs = ["--include-dir", exampleDir, "--backend-arg", nativeSource];
+
+    mut moduleAArgs: string[] = [moduleSource, "--target", "shared", "--output", moduleA];
+    for value in commonCompilerArgs {
+        moduleAArgs.Push(value);
+    }
+    RunChecked?(toolchain.wioExe, moduleAArgs, repoRoot, "Hybrid arena module A compile");
+
+    mut moduleBArgs: string[] = [moduleSource, "--target", "shared", "--output", moduleB];
+    for value in commonCompilerArgs {
+        moduleBArgs.Push(value);
+    }
+    RunChecked?(toolchain.wioExe, moduleBArgs, repoRoot, "Hybrid arena module B compile");
+
+    let hostCompileArgs = [
+        "-std=c++20",
+        "-I", Path::JoinAll([repoRoot, "sdk", "include"]),
+        hostSource,
+        "-o", hostExe
+    ];
+    RunChecked?("g++", hostCompileArgs, repoRoot, "Hybrid arena host compile");
+
+    Console::PrintLine!($"Module A: ${moduleA}");
+    Console::PrintLine!($"Module B: ${moduleB}");
+    Console::PrintLine!($"Host EXE: ${hostExe}");
+
+    RunChecked?(hostExe, [moduleA, moduleB], repoRoot, "Hybrid arena host run");
+    return Std::Ok<i32>(0);
+}
+
+fn Entry(args: string[]) -> i32 {
+    let result = Run(args);
+    if (result.IsError()) {
+        let error = result.ErrorValue();
+        Console::PrintLine!(error.message);
+        return 1;
+    }
+
+    return result.Value();
+}

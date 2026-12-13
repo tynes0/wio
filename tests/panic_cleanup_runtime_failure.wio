@@ -1,13 +1,13 @@
-use std::console as console;
+use Std::Console as Console;
 
 object CleanupProbe {
     OnDestruct() {
-        console::PrintLine("panic-cleanup-ran");
+        Console::PrintLine("panic-cleanup-ran");
     }
 }
 
 fn Entry() -> i32 {
     let probe = CleanupProbe();
-    std::Panic("panic-boundary-probe");
+    Std::Panic("panic-boundary-probe");
     return 0;
 }

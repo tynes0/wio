@@ -166,7 +166,7 @@ fn Entry() -> i32 {{ return 0; }}
         self.assertFalse((self.root / "requirements.json").exists())
 
     def test_std_covered_project_keeps_bytecode_first_route(self):
-        self.write("main.wio", 'use std::console as console;\nfn Entry() -> i32 { console::PrintLine!("ok"); return 0; }\n')
+        self.write("main.wio", 'use Std::Console as Console;\nfn Entry() -> i32 { Console::PrintLine!("ok"); return 0; }\n')
         output = self.project("run")
         self.assertIn("no project C++ build", output)
         info = json.loads(self.execute("project", "describe", "--project", self.root))

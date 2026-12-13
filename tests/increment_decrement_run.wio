@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 [Default(public)]
 object Counter {
@@ -15,10 +15,10 @@ object Counter {
         let decrementedPrefix = --self.value;
         let decrementedPostfix = self.value--;
 
-        assert::ExpectEqual(prefix, 2, "prefix increment returns the updated value");
-        assert::ExpectEqual(postfix, 2, "postfix increment returns the previous value");
-        assert::ExpectEqual(decrementedPrefix, 2, "prefix decrement returns the updated value");
-        assert::ExpectEqual(decrementedPostfix, 2, "postfix decrement returns the previous value");
+        Assert::ExpectEqual(prefix, 2, "prefix increment returns the updated value");
+        Assert::ExpectEqual(postfix, 2, "postfix increment returns the previous value");
+        Assert::ExpectEqual(decrementedPrefix, 2, "prefix decrement returns the updated value");
+        Assert::ExpectEqual(decrementedPostfix, 2, "postfix decrement returns the previous value");
         return ReadFinalValue();
     }
 
@@ -29,7 +29,7 @@ object Counter {
 
 fn Entry() -> i32 {
     mut counter = Counter(1);
-    assert::ExpectEqual(counter.Exercise(), 1, "increment/decrement must persist exactly one mutation");
-    console::PrintLine("increment-decrement-ok");
+    Assert::ExpectEqual(counter.Exercise(), 1, "increment/decrement must persist exactly one mutation");
+    Console::PrintLine("increment-decrement-ok");
     return 0;
 }

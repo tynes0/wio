@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -10,6 +10,6 @@ realm ffi {
 
 fn Entry() -> i32 {
     let result = ffi::PickLeft(42, true);
-    console::Print($"Generic native pair: ${result}");
+    Console::Print($"Generic native pair: ${result}");
     return 0;
 }

@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 using cpp::header("parity_native_pod.h");
 
@@ -29,7 +29,7 @@ component Nested
 
 fn Require(value: bool)
 {
-    if (not value) std::Panic("component value parity failed");
+    if (not value) Std::Panic("component value parity failed");
 }
 
 fn Inspect(value: view Point) -> f64
@@ -79,6 +79,6 @@ fn Entry() -> i32
     mut nativeCopy = native;
     nativeCopy.x = 14.0;
     Require(native.x == 13.5 and nativeCopy.x == 14.0);
-    console::PrintLine!("component-parity-ok");
+    Console::PrintLine!("component-parity-ok");
     return 0;
 }

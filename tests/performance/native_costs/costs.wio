@@ -1,5 +1,5 @@
-use std::builders as builders;
-use std::result;
+use Std::Builders as Builders;
+use Std::Result;
 
 using cpp::header("probe.h");
 
@@ -49,9 +49,9 @@ object Counter
 
 }
 
-fn Success(value: u64) -> std::Result<u64>
+fn Success(value: u64) -> Std::Result<u64>
 {
-    return std::Ok(value);
+    return Std::Ok(value);
 }
 
 fn Run(kind: string, count: i32) -> u64
@@ -70,7 +70,7 @@ fn Run(kind: string, count: i32) -> u64
 
     if (kind == "builder" or kind == "format")
     {
-        let output = builders::StringBuilder();
+        let output = Std::StringBuilder();
         for (index in 0..<count)
         {
             if (kind == "builder")
@@ -90,7 +90,7 @@ fn Run(kind: string, count: i32) -> u64
 
     if (kind == "bytes")
     {
-        let output = builders::ByteWriter();
+        let output = Std::ByteWriter();
         for (index in 0..<count)
         {
             output.WriteU32LE(index fit u32);

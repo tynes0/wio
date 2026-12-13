@@ -31,7 +31,7 @@ boundary. Failure, cancellation and cleanup need differential cases too.
 
 ## wio-bench
 
-`std::benchmark` provides in-process measurement/statistics and report helpers.
+`Std::Benchmark` provides in-process measurement/statistics and report helpers.
 The Wio-owned `wio-bench` tool orchestrates builds/runs of equivalent Wio native,
 VM, C++ and C# workloads; Python can be an additional comparison. Read
 `tools/wio-bench/README.md` for the executable protocol and manifest schema.

@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 mut evaluations = 0;
 mut guards = 0;
@@ -8,7 +8,7 @@ mut checks = 0;
 fn Check(value: bool)
 {
     checks += 1;
-    if (not value) std::Panic($"array pattern mismatch at check ${checks}; drops=${drops}; guards=${guards}");
+    if (not value) Std::Panic($"array pattern mismatch at check ${checks}; drops=${drops}; guards=${guards}");
 }
 
 fn Positive(value: i32) -> bool
@@ -167,6 +167,6 @@ fn Entry() -> i32
     Check(Statement([]) == 0 and Statement([0, 2]) == 0);
     Check(guards == 8);
     Check(Early() == 11 and drops == 2 and guards == 9);
-    console::PrintLine("array-patterns-ok: lengths/guards/fallback/generics/values/identity/early-return/drops=2");
+    Console::PrintLine("array-patterns-ok: lengths/guards/fallback/generics/values/identity/early-return/drops=2");
     return 0;
 }

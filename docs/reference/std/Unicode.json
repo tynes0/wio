@@ -1,0 +1,2221 @@
+{
+  "name": "Unicode",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Unicode.wio",
+  "sourceSha256": "64073c832aefad3723cf5e32bc9104e42f3e07456c814f63a16105a252368c9a",
+  "overview": {
+    "en": "Validated UTF-8/16/32 conversion, code points, graphemes, display width, classification, case folding and normalization.",
+    "tr": "Doğrulanan UTF-8/16/32 dönüşümü, code point, grapheme, görüntü genişliği, sınıflandırma, case folding ve normalizasyon."
+  },
+  "notes": {
+    "en": "Reject malformed scalar/encoding input through the declared decoder contract. Normalization and case folding are explicit, not implicit equality. Display width is a column estimate under Unicode rules, not a font pixel measurement.",
+    "tr": "Bozuk skaler/kodlama girdisini decoder sözleşmesiyle reddedin. Normalizasyon/case folding açıktır; eşitlikte örtük yapılmaz. Display width Unicode sütun hesabıdır; font piksel ölçümü değildir."
+  },
+  "nativeHeaders": [
+    "std_unicode.h"
+  ],
+  "entries": [
+    {
+      "id": "c64718f723a42076",
+      "module": "Unicode",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "e07cdfcc8172a96c",
+      "module": "Unicode",
+      "kind": "realm",
+      "name": "Unicode",
+      "owner": "Std",
+      "qualified": "Std::Unicode",
+      "signature": "realm Unicode",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Unicode"
+    },
+    {
+      "id": "de2f5edbb5f6a69b",
+      "module": "Unicode",
+      "kind": "component",
+      "name": "DecodeError",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::DecodeError",
+      "signature": "component DecodeError",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Unicode::DecodeError"
+    },
+    {
+      "id": "cff9cbca2675c25d",
+      "module": "Unicode",
+      "kind": "field",
+      "name": "byteOffset",
+      "owner": "Std::Unicode::DecodeError",
+      "qualified": "Std::Unicode::DecodeError::byteOffset",
+      "signature": "byteOffset: usize",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.byteOffset"
+    },
+    {
+      "id": "350005ce8fb69718",
+      "module": "Unicode",
+      "kind": "enum",
+      "name": "NormalizationForm",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::NormalizationForm",
+      "signature": "enum NormalizationForm",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Type(u8)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Unicode::NormalizationForm"
+    },
+    {
+      "id": "0cbf1fb0a072020c",
+      "module": "Unicode",
+      "kind": "enum_case",
+      "name": "nfc",
+      "owner": "Std::Unicode::NormalizationForm",
+      "qualified": "Std::Unicode::NormalizationForm::nfc",
+      "signature": "nfc = 0u8",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Unicode::NormalizationForm::nfc"
+    },
+    {
+      "id": "64fa3a2062196d29",
+      "module": "Unicode",
+      "kind": "enum_case",
+      "name": "nfd",
+      "owner": "Std::Unicode::NormalizationForm",
+      "qualified": "Std::Unicode::NormalizationForm::nfd",
+      "signature": "nfd = 1u8",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Unicode::NormalizationForm::nfd"
+    },
+    {
+      "id": "05b438faf14d6d21",
+      "module": "Unicode",
+      "kind": "enum_case",
+      "name": "nfkc",
+      "owner": "Std::Unicode::NormalizationForm",
+      "qualified": "Std::Unicode::NormalizationForm::nfkc",
+      "signature": "nfkc = 2u8",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Unicode::NormalizationForm::nfkc"
+    },
+    {
+      "id": "d6b14a34377a8d89",
+      "module": "Unicode",
+      "kind": "enum_case",
+      "name": "nfkd",
+      "owner": "Std::Unicode::NormalizationForm",
+      "qualified": "Std::Unicode::NormalizationForm::nfkd",
+      "signature": "nfkd = 3u8",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Unicode::NormalizationForm::nfkd"
+    },
+    {
+      "id": "ef1c3e88363c5dba",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "TryDecodeNative",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::TryDecodeNative",
+      "signature": "fn TryDecodeNative(value: string, output: ref u32[], errorOffset: ref usize) -> bool",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Validate and decode the supplied representation. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Verilen gösterimi doğrular ve çözer. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryDecode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::TryDecode",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref u32[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "errorOffset",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryDecodeNative(value: string, output: ref u32[], errorOffset: ref usize) -> bool;",
+      "usage": "Std::Unicode::TryDecodeNative(value, output, errorOffset)"
+    },
+    {
+      "id": "d3ee489f3e1fb44a",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "TryEncodeNative",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::TryEncodeNative",
+      "signature": "fn TryEncodeNative(value: u32[], output: ref string, errorIndex: ref usize) -> bool",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Encode the supplied value into the declared representation. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Verilen değeri bildirilen gösterime kodlar. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryEncode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::TryEncode",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "errorIndex",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryEncodeNative(value: u32[], output: ref string, errorIndex: ref usize) -> bool;",
+      "usage": "Std::Unicode::TryEncodeNative(value, output, errorIndex)"
+    },
+    {
+      "id": "177f4ff27d725878",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "TryDecodeUtf16Native",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::TryDecodeUtf16Native",
+      "signature": "fn TryDecodeUtf16Native(value: u16[], output: ref string, errorIndex: ref usize) -> bool",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Validate/decode UTF-16, including surrogate-pair rules. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Surrogate-pair kurallarıyla UTF-16 doğrular/çözer. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryDecodeUtf16)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::TryDecodeUtf16",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "errorIndex",
+          "type": "ref usize",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryDecodeUtf16Native(value: u16[], output: ref string, errorIndex: ref usize) -> bool;",
+      "usage": "Std::Unicode::TryDecodeUtf16Native(value, output, errorIndex)"
+    },
+    {
+      "id": "8b5c9375e24d8e21",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "ToUtf16Native",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::ToUtf16Native",
+      "signature": "fn ToUtf16Native(value: string) -> u16[]",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the Unicode input as UTF-16 code units.",
+        "tr": "Unicode girdiyi UTF-16 code unit olarak kodlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::EncodeUtf16)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::EncodeUtf16",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u16[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u16[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u16[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUtf16Native(value: string) -> u16[];",
+      "usage": "Std::Unicode::ToUtf16Native(value)"
+    },
+    {
+      "id": "eddf206bbce31a53",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "IsValidUtf8",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::IsValidUtf8",
+      "signature": "fn IsValidUtf8(value: string) -> bool",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Validate the UTF-8 byte sequence.",
+        "tr": "UTF-8 byte dizisini doğrular."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsValidUtf8)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::IsValidUtf8",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsValidUtf8(value: string) -> bool;",
+      "usage": "Std::Unicode::IsValidUtf8(value)"
+    },
+    {
+      "id": "9152a9f4a94c5bcb",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "FromUtf8Native",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::FromUtf8Native",
+      "signature": "fn FromUtf8Native(value: string) -> text",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Validate/decode UTF-8 into the declared Unicode representation.",
+        "tr": "UTF-8'i bildirilen Unicode gösterimine doğrular/çözer."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::TextFromUtf8)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::TextFromUtf8",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "text",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns text directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan text döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromUtf8Native(value: string) -> text;",
+      "usage": "Std::Unicode::FromUtf8Native(value)"
+    },
+    {
+      "id": "1f7b622916e2fcea",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "ToUtf8",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::ToUtf8",
+      "signature": "fn ToUtf8(value: text) -> string",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the Unicode input as UTF-8 bytes.",
+        "tr": "Unicode girdiyi UTF-8 byte olarak kodlar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::TextToUtf8)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::TextToUtf8",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "text",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared text type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen text türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUtf8(value: text) -> string;",
+      "usage": "Std::Unicode::ToUtf8(value)"
+    },
+    {
+      "id": "88fcfe53d5d528be",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "CodePointCount",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::CodePointCount",
+      "signature": "fn CodePointCount(value: string) -> usize",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Count Unicode scalar values, not bytes or graphemes.",
+        "tr": "Byte/grapheme değil Unicode skaler değerleri sayar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::CodePointCount)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::CodePointCount",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CodePointCount(value: string) -> usize;",
+      "usage": "Std::Unicode::CodePointCount(value)"
+    },
+    {
+      "id": "3654d1b97ccb0ac0",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "Slice",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::Slice",
+      "signature": "fn Slice(value: string, start: usize, count: usize) -> string",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::SliceCodePoints)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::SliceCodePoints",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Slice(value: string, start: usize, count: usize) -> string;",
+      "usage": "Std::Unicode::Slice(value, start, count)"
+    },
+    {
+      "id": "1105205901e67b76",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "TryAppendCodePoint",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::TryAppendCodePoint",
+      "signature": "fn TryAppendCodePoint(value: ref string, codePoint: u32) -> bool",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Validate and append one Unicode scalar value. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Unicode skaler değerini doğrulayıp ekler. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryAppendCodePoint)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::TryAppendCodePoint",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryAppendCodePoint(value: ref string, codePoint: u32) -> bool;",
+      "usage": "Std::Unicode::TryAppendCodePoint(value, codePoint)"
+    },
+    {
+      "id": "95a5e2f6589b4955",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "AppendByteCharacter",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::AppendByteCharacter",
+      "signature": "fn AppendByteCharacter(value: ref string, character: char)",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Append the byte represented by the supplied character.",
+        "tr": "Verilen karakterin byte gösterimini ekler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::AppendByteCharacter)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::AppendByteCharacter",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "character",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The character input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde character girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn AppendByteCharacter(value: ref string, character: char);",
+      "usage": "Std::Unicode::AppendByteCharacter(value, character)"
+    },
+    {
+      "id": "4baeca97aaeb2b4b",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "ByteAt",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::ByteAt",
+      "signature": "fn ByteAt(value: string, index: usize) -> u8",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Access the explicitly indexed raw byte under its bounds contract.",
+        "tr": "Sınır sözleşmesiyle belirtilen ham byte'a erişir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::ByteAt)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::ByteAt",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "u8",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u8 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u8 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ByteAt(value: string, index: usize) -> u8;",
+      "usage": "Std::Unicode::ByteAt(value, index)"
+    },
+    {
+      "id": "65b1b5cfd078aaff",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "AppendByte",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::AppendByte",
+      "signature": "fn AppendByte(value: ref string, byte: u8)",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [],
+      "description": {
+        "en": "Append one raw byte.",
+        "tr": "Bir ham byte ekler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::AppendByte)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::AppendByte",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "byte",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The byte input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde byte girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn AppendByte(value: ref string, byte: u8);",
+      "usage": "Std::Unicode::AppendByte(value, byte)"
+    },
+    {
+      "id": "43bd29bdfe4968ae",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "IsWhitespace",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::IsWhitespace",
+      "signature": "fn IsWhitespace(codePoint: u32) -> bool",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Test the module's byte/Unicode whitespace classification.",
+        "tr": "Modülün byte/Unicode boşluk sınıfını denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsWhitespace)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::IsWhitespace",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsWhitespace(codePoint: u32) -> bool;",
+      "usage": "Std::Unicode::IsWhitespace(codePoint)"
+    },
+    {
+      "id": "aed34b8f7582469b",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "IsAscii",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::IsAscii",
+      "signature": "fn IsAscii(codePoint: u32) -> bool",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Test the ASCII range of the declared character/text input.",
+        "tr": "Karakter/metin girdisinin ASCII aralığını denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsAscii)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::IsAscii",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsAscii(codePoint: u32) -> bool;",
+      "usage": "Std::Unicode::IsAscii(codePoint)"
+    },
+    {
+      "id": "272145f8fcd7685d",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "IsDigit",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::IsDigit",
+      "signature": "fn IsDigit(codePoint: u32) -> bool",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [],
+      "description": {
+        "en": "Test the declared digit-character classification.",
+        "tr": "Bildirilen basamak karakteri sınıfını denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsDigit)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::IsDigit",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsDigit(codePoint: u32) -> bool;",
+      "usage": "Std::Unicode::IsDigit(codePoint)"
+    },
+    {
+      "id": "fd9e3a4d0b6a3cc7",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "IsLetter",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::IsLetter",
+      "signature": "fn IsLetter(codePoint: u32) -> bool",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Test Unicode letter classification.",
+        "tr": "Unicode harf sınıfını denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsLetter)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::IsLetter",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsLetter(codePoint: u32) -> bool;",
+      "usage": "Std::Unicode::IsLetter(codePoint)"
+    },
+    {
+      "id": "efc856b4c7da1153",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "ToLower",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::ToLower",
+      "signature": "fn ToLower(codePoint: u32) -> u32",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Produce lowercase under the module's byte/Unicode contract.",
+        "tr": "Modülün byte/Unicode sözleşmesiyle küçük harf üretir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::ToLower)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::ToLower",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToLower(codePoint: u32) -> u32;",
+      "usage": "Std::Unicode::ToLower(codePoint)"
+    },
+    {
+      "id": "bb720719cc9f51b0",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "ToUpper",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::ToUpper",
+      "signature": "fn ToUpper(codePoint: u32) -> u32",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [],
+      "description": {
+        "en": "Produce uppercase under the module's byte/Unicode contract.",
+        "tr": "Modülün byte/Unicode sözleşmesiyle büyük harf üretir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::ToUpper)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::ToUpper",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUpper(codePoint: u32) -> u32;",
+      "usage": "Std::Unicode::ToUpper(codePoint)"
+    },
+    {
+      "id": "4a04098e6a0de8f0",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "IsCombiningMark",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::IsCombiningMark",
+      "signature": "fn IsCombiningMark(codePoint: u32) -> bool",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [],
+      "description": {
+        "en": "Test Unicode combining-mark classification.",
+        "tr": "Unicode birleştirme işareti sınıfını denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsCombiningMark)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::IsCombiningMark",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsCombiningMark(codePoint: u32) -> bool;",
+      "usage": "Std::Unicode::IsCombiningMark(codePoint)"
+    },
+    {
+      "id": "e08405dfd3d30378",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "GraphemeCount",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::GraphemeCount",
+      "signature": "fn GraphemeCount(value: string) -> usize",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Count Unicode grapheme clusters.",
+        "tr": "Unicode grapheme kümelerini sayar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::GraphemeCount)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::GraphemeCount",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GraphemeCount(value: string) -> usize;",
+      "usage": "Std::Unicode::GraphemeCount(value)"
+    },
+    {
+      "id": "4030a84ee3cb09b1",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "SliceGraphemes",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::SliceGraphemes",
+      "signature": "fn SliceGraphemes(value: string, start: usize, count: usize) -> string",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [],
+      "description": {
+        "en": "Slice by grapheme start/count rather than UTF-8 byte offsets.",
+        "tr": "UTF-8 byte offset yerine grapheme başlangıç/sayısıyla dilimler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::SliceGraphemes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::SliceGraphemes",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SliceGraphemes(value: string, start: usize, count: usize) -> string;",
+      "usage": "Std::Unicode::SliceGraphemes(value, start, count)"
+    },
+    {
+      "id": "43a4c18f249f964c",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "DisplayWidth",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::DisplayWidth",
+      "signature": "fn DisplayWidth(value: string) -> usize",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Compute Unicode display columns rather than font-pixel width.",
+        "tr": "Font pikseli değil Unicode görüntü sütunu hesaplar."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::DisplayWidth)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::DisplayWidth",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DisplayWidth(value: string) -> usize;",
+      "usage": "Std::Unicode::DisplayWidth(value)"
+    },
+    {
+      "id": "141ee228bf2ed749",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "CaseFold",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::CaseFold",
+      "signature": "fn CaseFold(value: string) -> string",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the Unicode case-folded representation.",
+        "tr": "Unicode case-folded gösterim üretir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::CaseFold)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::CaseFold",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CaseFold(value: string) -> string;",
+      "usage": "Std::Unicode::CaseFold(value)"
+    },
+    {
+      "id": "04e62ad7fd0af17b",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "TryNormalizeNative",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::TryNormalizeNative",
+      "signature": "fn TryNormalizeNative(value: string, form: NormalizationForm, output: ref string) -> bool",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Produce the owner's canonical/normalized representation under its explicit policy. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Sahibin açık politikasıyla kanonik/normalize gösterim üretir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryNormalize)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_unicode::TryNormalize",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "form",
+          "type": "NormalizationForm",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The form input, with the exact declared NormalizationForm type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen NormalizationForm türünde form girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryNormalizeNative(value: string, form: NormalizationForm, output: ref string) -> bool;",
+      "usage": "Std::Unicode::TryNormalizeNative(value, form, output)"
+    },
+    {
+      "id": "aacbd720b58d36e8",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "Normalize",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::Normalize",
+      "signature": "fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string>",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
+        "tr": "Sahibin açık politikasıyla kanonik/normalize gösterim üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "form",
+          "type": "NormalizationForm",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The form input, with the exact declared NormalizationForm type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen NormalizationForm türünde form girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string> {\n            mut output = \"\";\n            if (TryNormalizeNative(value, form, ref output)) {\n                return Std::Ok(output);\n            }\n            return Std::Err<string>(Std::MakeResultError(\n                Std::ResultDomain::runtime, 5, \"Unicode normalization failed: invalid UTF-8 or form.\"\n            ));\n        \n}",
+      "usage": "Std::Unicode::Normalize(value, form)"
+    },
+    {
+      "id": "bb8b16892d65555f",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "Normalize",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::Normalize",
+      "signature": "fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text>",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
+        "tr": "Sahibin açık politikasıyla kanonik/normalize gösterim üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "text",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared text type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen text türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "form",
+          "type": "NormalizationForm",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The form input, with the exact declared NormalizationForm type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen NormalizationForm türünde form girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<text>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text> {\n            let normalized = Normalize(ToUtf8(value), form);\n            if (normalized.IsError()) {\n                return Std::Err<text>(normalized.ErrorValue());\n            }\n            return Std::Ok(FromUtf8Native(normalized.Value()));\n        \n}",
+      "usage": "Std::Unicode::Normalize(value, form)"
+    },
+    {
+      "id": "6b14cb581c58c25a",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "NormalizeNfc",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::NormalizeNfc",
+      "signature": "fn NormalizeNfc(value: string) -> Std::Result<string>",
+      "visibility": "public",
+      "line": 88,
+      "modifiers": [],
+      "description": {
+        "en": "Normalize Unicode text to NFC.",
+        "tr": "Unicode metni NFC biçimine normalize eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn NormalizeNfc(value: string) -> Std::Result<string> {\n            return Normalize(value, NormalizationForm::nfc);\n        \n}",
+      "usage": "Std::Unicode::NormalizeNfc(value)"
+    },
+    {
+      "id": "46efcce72df210d6",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "NormalizeNfd",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::NormalizeNfd",
+      "signature": "fn NormalizeNfd(value: string) -> Std::Result<string>",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [],
+      "description": {
+        "en": "Normalize Unicode text to NFD.",
+        "tr": "Unicode metni NFD biçimine normalize eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn NormalizeNfd(value: string) -> Std::Result<string> {\n            return Normalize(value, NormalizationForm::nfd);\n        \n}",
+      "usage": "Std::Unicode::NormalizeNfd(value)"
+    },
+    {
+      "id": "b95924cf8d8b3b40",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "NormalizeNfkc",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::NormalizeNfkc",
+      "signature": "fn NormalizeNfkc(value: string) -> Std::Result<string>",
+      "visibility": "public",
+      "line": 94,
+      "modifiers": [],
+      "description": {
+        "en": "Normalize Unicode text to NFKC.",
+        "tr": "Unicode metni NFKC biçimine normalize eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn NormalizeNfkc(value: string) -> Std::Result<string> {\n            return Normalize(value, NormalizationForm::nfkc);\n        \n}",
+      "usage": "Std::Unicode::NormalizeNfkc(value)"
+    },
+    {
+      "id": "2052ec92bfefb91c",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "NormalizeNfkd",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::NormalizeNfkd",
+      "signature": "fn NormalizeNfkd(value: string) -> Std::Result<string>",
+      "visibility": "public",
+      "line": 97,
+      "modifiers": [],
+      "description": {
+        "en": "Normalize Unicode text to NFKD.",
+        "tr": "Unicode metni NFKD biçimine normalize eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn NormalizeNfkd(value: string) -> Std::Result<string> {\n            return Normalize(value, NormalizationForm::nfkd);\n        \n}",
+      "usage": "Std::Unicode::NormalizeNfkd(value)"
+    },
+    {
+      "id": "bb30571270aea0e1",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "IsNormalized",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::IsNormalized",
+      "signature": "fn IsNormalized(value: string, form: NormalizationForm) -> bool",
+      "visibility": "public",
+      "line": 100,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether text is in the declared Unicode normalization form.",
+        "tr": "Metnin belirtilen Unicode normalizasyon biçiminde olmasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "form",
+          "type": "NormalizationForm",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The form input, with the exact declared NormalizationForm type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen NormalizationForm türünde form girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsNormalized(value: string, form: NormalizationForm) -> bool {\n            let normalized = Normalize(value, form);\n            return normalized.IsOk() and normalized.Value() == value;\n        \n}",
+      "usage": "Std::Unicode::IsNormalized(value, form)"
+    },
+    {
+      "id": "e4d90ad7ccd369d0",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "FromUtf8",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::FromUtf8",
+      "signature": "fn FromUtf8(value: string) -> Std::Result<text>",
+      "visibility": "public",
+      "line": 105,
+      "modifiers": [],
+      "description": {
+        "en": "Validate/decode UTF-8 into the declared Unicode representation.",
+        "tr": "UTF-8'i bildirilen Unicode gösterimine doğrular/çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<text>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FromUtf8(value: string) -> Std::Result<text> {\n            if (IsValidUtf8(value)) {\n                return Std::Ok(FromUtf8Native(value));\n            }\n            return Std::Err<text>(Std::MakeResultError(\n                Std::ResultDomain::runtime, 1, \"Invalid UTF-8 text.\"\n            ));\n        \n}",
+      "usage": "Std::Unicode::FromUtf8(value)"
+    },
+    {
+      "id": "0f0ed80e19000102",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "FromUtf16",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::FromUtf16",
+      "signature": "fn FromUtf16(value: u16[]) -> Std::Result<text>",
+      "visibility": "public",
+      "line": 114,
+      "modifiers": [],
+      "description": {
+        "en": "Validate/decode UTF-16, including surrogate-pair rules.",
+        "tr": "Surrogate-pair kurallarıyla UTF-16 doğrular/çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<text>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FromUtf16(value: u16[]) -> Std::Result<text> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryDecodeUtf16Native(value, ref output, ref errorIndex)) {\n                return Std::Ok(FromUtf8Native(output));\n            }\n            return Std::Err<text>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                3,\n                $\"Invalid UTF-16 at code-unit index ${errorIndex}.\"\n            ));\n        \n}",
+      "usage": "Std::Unicode::FromUtf16(value)"
+    },
+    {
+      "id": "c4d8fe8c41e0a0a6",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "ToUtf16",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::ToUtf16",
+      "signature": "fn ToUtf16(value: text) -> u16[]",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the Unicode input as UTF-16 code units.",
+        "tr": "Unicode girdiyi UTF-16 code unit olarak kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "text",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared text type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen text türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u16[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u16[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u16[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUtf16(value: text) -> u16[] {\n            return ToUtf16Native(ToUtf8(value));\n        \n}",
+      "usage": "Std::Unicode::ToUtf16(value)"
+    },
+    {
+      "id": "9de53a07737ac998",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "FromUtf32",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::FromUtf32",
+      "signature": "fn FromUtf32(value: u32[]) -> Std::Result<text>",
+      "visibility": "public",
+      "line": 131,
+      "modifiers": [],
+      "description": {
+        "en": "Validate Unicode scalar values from UTF-32 input.",
+        "tr": "UTF-32 girdisinin Unicode skalerlerini doğrular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<text>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn FromUtf32(value: u32[]) -> Std::Result<text> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryEncodeNative(value, ref output, ref errorIndex)) {\n                return Std::Ok(FromUtf8Native(output));\n            }\n            return Std::Err<text>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                4,\n                $\"Invalid UTF-32 scalar at index ${errorIndex}.\"\n            ));\n        \n}",
+      "usage": "Std::Unicode::FromUtf32(value)"
+    },
+    {
+      "id": "d2e4d8d1ed29a21c",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "ToUtf32",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::ToUtf32",
+      "signature": "fn ToUtf32(value: text) -> u32[]",
+      "visibility": "public",
+      "line": 144,
+      "modifiers": [],
+      "description": {
+        "en": "Expose validated Unicode scalar values as UTF-32 data.",
+        "tr": "Doğrulanmış Unicode skalerleri UTF-32 veri olarak sunar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "text",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared text type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen text türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "u32[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u32[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u32[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUtf32(value: text) -> u32[] {\n            return value.CodePoints();\n        \n}",
+      "usage": "Std::Unicode::ToUtf32(value)"
+    },
+    {
+      "id": "dd5705b06bc5e7e3",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "Decode",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::Decode",
+      "signature": "fn Decode(value: string) -> Std::Result<u32[]>",
+      "visibility": "public",
+      "line": 148,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode the supplied representation.",
+        "tr": "Verilen gösterimi doğrular ve çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<u32[]>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Decode(value: string) -> Std::Result<u32[]> {\n            mut output: u32[] = [];\n            mut errorOffset: usize = 0usize;\n            if (TryDecodeNative(value, ref output, ref errorOffset)) {\n                return Std::Ok(output);\n            }\n            return Std::Err<u32[]>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                1,\n                $\"Invalid UTF-8 at byte ${errorOffset}.\"\n            ));\n        \n}",
+      "usage": "Std::Unicode::Decode(value)"
+    },
+    {
+      "id": "29e68943be8aaeaf",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "Encode",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::Encode",
+      "signature": "fn Encode(value: u32[]) -> Std::Result<string>",
+      "visibility": "public",
+      "line": 161,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the supplied value into the declared representation.",
+        "tr": "Verilen değeri bildirilen gösterime kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32[] türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<string>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Encode(value: u32[]) -> Std::Result<string> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryEncodeNative(value, ref output, ref errorIndex)) {\n                return Std::Ok(output);\n            }\n            return Std::Err<string>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                2,\n                $\"Invalid Unicode scalar at index ${errorIndex}.\"\n            ));\n        \n}",
+      "usage": "Std::Unicode::Encode(value)"
+    },
+    {
+      "id": "f8a9d485a07e34dd",
+      "module": "Unicode",
+      "kind": "function",
+      "name": "AppendCodePoint",
+      "owner": "Std::Unicode",
+      "qualified": "Std::Unicode::AppendCodePoint",
+      "signature": "fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult",
+      "visibility": "public",
+      "line": 174,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and append one Unicode scalar value.",
+        "tr": "Unicode skaler değerini doğrulayıp ekler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "ref string",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        },
+        {
+          "name": "codePoint",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codePoint input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde codePoint girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::UnitResult",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult {\n            if (TryAppendCodePoint(value, codePoint)) {\n                return Std::OkUnit();\n            }\n            return Std::ErrUnit(Std::MakeResultError(\n                Std::ResultDomain::runtime, 2, \"Invalid Unicode scalar value.\"\n            ));\n        \n}",
+      "usage": "Std::Unicode::AppendCodePoint(value, codePoint)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/unicode.wio",
+      "code": "use Std::Unicode as Unicode;\n\nfn Entry() -> i32 {\n    let label: text = u\"A🌍\";\n    return label.Count() == 2usize and Unicode::IsValidUtf8(label.ToString()) ? 0 : 1;\n}\n"
+    }
+  ]
+}

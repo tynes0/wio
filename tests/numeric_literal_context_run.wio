@@ -1,5 +1,5 @@
-use std::console;
-use std::assert as assert;
+use Std::Console;
+use Std::Assert as Assert;
 
 fn TakeCount(value: usize) -> usize {
     return value;
@@ -21,12 +21,12 @@ fn Entry() -> i32 {
     };
     let ordered: Tree<i32, usize> = {< 1: 10, 2: 20 >};
 
-    assert::ExpectEqual(TakeCount(3), 3, "usize argument should use contextual literal typing");
-    assert::ExpectEqual(scores.GetOr("hp", 0), 10, "dictionary fallback should use contextual literal typing");
-    assert::ExpectEqual(ordered.GetOr(2, 0), 20, "tree fallback should use contextual literal typing");
-    assert::ExpectNear(TakeWeight(1.25), 1.25, 0.01, "f32 generic call should use contextual float typing");
+    Assert::ExpectEqual(TakeCount(3), 3, "usize argument should use contextual literal typing");
+    Assert::ExpectEqual(scores.GetOr("hp", 0), 10, "dictionary fallback should use contextual literal typing");
+    Assert::ExpectEqual(ordered.GetOr(2, 0), 20, "tree fallback should use contextual literal typing");
+    Assert::ExpectNear(TakeWeight(1.25), 1.25, 0.01, "f32 generic call should use contextual float typing");
 
     let mp = scores.GetOr("mp", 0);
-    std::console::Print($"Numeric literal context: ${start}/${next}/${values.Count()}/${mp}/${ordered.GetOr(2, 0)}");
+    Std::Console::Print($"Numeric literal context: ${start}/${next}/${values.Count()}/${mp}/${ordered.GetOr(2, 0)}");
     return 0;
 }

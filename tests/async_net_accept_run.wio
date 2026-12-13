@@ -1,30 +1,30 @@
-use std::assert as assert;
-use std::async as futures;
-use std::console as console;
-use std::net as net;
+use Std::Assert as Assert;
+use Std::Async as futures;
+use Std::Console as Console;
+use Std::Net as Net;
 
 fn Trace(message: string) {
-    console::WriteErrorLine(message);
-    console::TryFlushError();
+    Console::WriteErrorLine(message);
+    Console::TryFlushError();
 }
 
 async fn Entry() -> i32 {
     Trace("async-net-accept: entry");
-    let baselineSockets = net::LiveSocketCount();
+    let baselineSockets = Net::LiveSocketCount();
     {
-        let listener = net::Listen!("127.0.0.1", 0u16, 4);
+        let listener = Net::Listen!("127.0.0.1", 0u16, 4);
         let acceptedTask = listener.AcceptAsync();
         Trace("async-net-accept: task-started");
-        let client = net::Connect!("127.0.0.1", listener.LocalPort(), 2000u64);
+        let client = Net::Connect!("127.0.0.1", listener.LocalPort(), 2000u64);
         Trace("async-net-accept: client-connected");
         let accepted = await acceptedTask;
         Trace("async-net-accept: first-await-complete");
-        assert::Expect(accepted.IsOk(), "async accept returns an owned socket");
+        Assert::Expect(accepted.IsOk(), "async accept returns an owned socket");
         let peer = accepted.Value();
         peer.Close();
         client.Close();
         listener.Close();
-        assert::ExpectEqual(net::LiveSocketCount(), baselineSockets,
+        Assert::ExpectEqual(Net::LiveSocketCount(), baselineSockets,
             "completed accept releases its listener lease while the task handle remains alive");
     }
     Trace("async-net-accept: connected-case-complete");
@@ -34,21 +34,21 @@ async fn Entry() -> i32 {
         if ((iteration % 8u64) == 0u64) {
             Trace($"async-net-accept: close-stress ${iteration}");
         }
-        let closingListener = net::Listen!("127.0.0.1", 0u16, 4);
+        let closingListener = Net::Listen!("127.0.0.1", 0u16, 4);
         let interrupted = closingListener.AcceptAsync();
         closingListener.Close();
         let interruptedResult = await interrupted;
-        assert::Expect(interruptedResult.IsError(), "close interrupts async accept");
+        Assert::Expect(interruptedResult.IsError(), "close interrupts async accept");
         iteration += 1u64;
     }
     Trace("async-net-accept: close-stress-complete");
-    assert::ExpectEqual(futures::IoPendingCount(), 0u64,
+    Assert::ExpectEqual(futures::IoPendingCount(), 0u64,
         "async accept drains the dedicated I/O queue");
-    assert::ExpectEqual(futures::BlockingPendingCount(), 0u64,
+    Assert::ExpectEqual(futures::BlockingPendingCount(), 0u64,
         "async accept does not consume the blocking executor");
-    assert::ExpectEqual(net::LiveSocketCount(), baselineSockets,
+    Assert::ExpectEqual(Net::LiveSocketCount(), baselineSockets,
         "accepted socket ownership closes without leaks");
-    console::PrintLine("async-net-accept-ok");
+    Console::PrintLine("async-net-accept-ok");
     Trace("async-net-accept: before-runtime-shutdown");
     futures::ShutdownRuntime();
     Trace("async-net-accept: runtime-shutdown-complete");

@@ -46,13 +46,16 @@ if(NOT bridge_count EQUAL 1)
 endif()
 file(SHA256 "${first_bridge}" first_bridge_hash)
 file(SHA256 "${app}" first_image)
+file(TIMESTAMP "${app}" first_write "%s" UTC)
+execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep 1.1)
 cli(0 project run --backend vm --build-dir "${build}" --print-command --arg "two words" -- "Türkçe 🌍" --help)
-if(NOT output MATCHES "up to date" OR NOT output MATCHES "vm-project-artifact:42" OR output MATCHES "--vm-run-bytecode")
+if(NOT error MATCHES "up to date" OR NOT output MATCHES "vm-project-artifact:42" OR output MATCHES "--vm-run-bytecode")
     message(FATAL_ERROR "Project run did not reuse its standalone executable: ${output}\n${error}")
 endif()
 file(SHA256 "${app}" after_reuse)
-if(NOT first_image STREQUAL after_reuse)
-    message(FATAL_ERROR "Incremental reuse changed its image")
+file(TIMESTAMP "${app}" after_reuse_write "%s" UTC)
+if(NOT first_image STREQUAL after_reuse OR NOT first_write STREQUAL after_reuse_write)
+    message(FATAL_ERROR "Incremental reuse changed or rewrote its image")
 endif()
 cli(0 project run --backend vm --build-dir "${build}" --no-build --no-manifest-args --cwd "run cwd"
     --arg manifest-arg --arg "two words" -- "Türkçe 🌍" --help)
@@ -63,12 +66,29 @@ if(NOT output MATCHES "vm-project-artifact:42")
 endif()
 run_app("${app}" 42)
 
+# Fresh cohort timestamps must not force a rewrite, but changed bytecode must
+# still invalidate the image through content verification (without --rebuild).
+file(READ "${project}/wio/main.wio" original_source)
+string(REPLACE "Add(20, 22)" "Add(21, 22)" changed_source "${original_source}")
+if(changed_source STREQUAL original_source)
+    message(FATAL_ERROR "Bytecode invalidation fixture no longer changes the program")
+endif()
+file(WRITE "${project}/wio/main.wio" "${changed_source}")
+cli(0 project run --backend vm --build-dir "${build}" --arg "two words" -- "Türkçe 🌍" --help)
+if(NOT output MATCHES "vm-project-artifact:43" OR NOT error MATCHES "needs repair")
+    message(FATAL_ERROR "Changed bytecode reused a stale executable: ${output}\n${error}")
+endif()
+run_app("${app}" 43)
+file(WRITE "${project}/wio/main.wio" "${original_source}")
+cli(0 project run --backend vm --build-dir "${build}" --arg "two words" -- "Türkçe 🌍" --help)
+run_app("${app}" 42)
+
 # No-build refuses missing deployed dependencies; normal run repairs from its
 # still-current build intermediates without changing the original image bytes.
 file(RENAME "${first_bridge}" "${root}/first-bridge.offline")
 cli(1 project run --backend vm --build-dir "${build}" --no-build --arg "two words" -- "Türkçe 🌍" --help)
 cli(0 project run --backend vm --build-dir "${build}" --arg "two words" -- "Türkçe 🌍" --help)
-if(NOT output MATCHES "needs repair" OR NOT output MATCHES "vm-project-artifact:42")
+if(NOT error MATCHES "needs repair" OR NOT output MATCHES "vm-project-artifact:42" OR NOT EXISTS "${first_bridge}")
     message(FATAL_ERROR "Missing deployed library was not repaired: ${output}\n${error}")
 endif()
 
@@ -99,13 +119,17 @@ if(NOT count EQUAL 2)
     message(FATAL_ERROR "Changed native bytes did not create a second generation: ${bridge_generations}")
 endif()
 
-# An external registry update repackages without recompiling the Wio producer.
+# An external registry update preserves producer bytes and reuses generated C++.
+# Toolchains with unclassified dependencies deliberately bypass the native cache;
+# that conservative path is not evidence of a native-cache hit.
 file(SHA256 "${build}/interop/vm_artifact_cli.vm-native${WIO_SHARED_SUFFIX}" producer_before)
 file(APPEND "${extra}" "wio-test-overlay")
 cli(0 project build --backend vm --build-dir "${build}")
 file(SHA256 "${build}/interop/vm_artifact_cli.vm-native${WIO_SHARED_SUFFIX}" producer_after)
-if(NOT output MATCHES "up to date" OR NOT producer_before STREQUAL producer_after)
-    message(FATAL_ERROR "External registry update unnecessarily rebuilt the producer: ${output}")
+if(NOT "${output}${error}" MATCHES "Reused native adapter C\\+\\+" OR
+   NOT "${output}${error}" MATCHES "Native adapter cache: (hit|bypass \\(unclassified dependencies\\))" OR
+   NOT producer_before STREQUAL producer_after)
+    message(FATAL_ERROR "External registry update changed the producer or omitted its reuse/cache decision: ${output}\n${error}")
 endif()
 run_app("${app}" 43)
 
@@ -193,5 +217,8 @@ if(NOT source_before STREQUAL source_after OR NOT "${output}${error}" MATCHES "R
     message(FATAL_ERROR "Unsafe package cleanup did not protect native inputs: ${output}\n${error}")
 endif()
 file(WRITE "${project}/wio.makewio" "${manifest}")
-cli(1 project package --backend invalid --build-dir "${build}" --no-build)
+cli(2 project package --backend invalid --build-dir "${build}" --no-build)
+if(NOT "${error}" MATCHES "--backend must be native or vm" OR NOT "${output}" STREQUAL "")
+    message(FATAL_ERROR "Invalid backend did not follow the CLI usage-error contract: ${output}\n${error}")
+endif()
 message(STATUS "VM project generation, incremental run, failure preservation and standalone packaging passed")

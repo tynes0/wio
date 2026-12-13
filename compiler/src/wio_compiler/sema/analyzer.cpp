@@ -20,6 +20,7 @@
 #include "wio/common/operator_overload.h"
 #include "wio/common/profiling.h"
 #include "wio/common/utility.h"
+#include "wio/common/standard_library.h"
 #include "wio/sema/intrinsic_member_resolver.h"
 #include "wio/sema/nullable_flow.h"
 #include "wio/sema/constant_evaluator.h"
@@ -115,7 +116,7 @@ namespace wio::sema
         {
             if (!type || !visited.insert(type.Get()).second)
                 return false;
-            if (type->isInterface && type->scopePath == "std_async" && type->name == marker)
+            if (type->isInterface && type->scopePath == "Std_Async" && type->name == marker)
                 return true;
             for (const auto& base : type->baseTypes)
             {
@@ -322,7 +323,7 @@ namespace wio::sema
             auto structType = resolved.AsFast<StructType>();
             if (!structType ||
                 structType->name != "Result" ||
-                structType->scopePath != "std" ||
+                structType->scopePath != "Std" ||
                 structType->genericArguments.size() != 1 ||
                 !structType->genericArguments.front())
             {

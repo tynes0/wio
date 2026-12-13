@@ -1,0 +1,269 @@
+use Common;
+use ProjectCommands;
+use Std::Console as Console;
+use Std::Environment as Environment;
+use Std::FileSystem as FileSystem;
+use Std::Hash as Hash;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Result as Results;
+
+realm SelfHostedFile {
+    fn Help() -> string {
+        let lines: string[] = [
+            "Wio file commands\n\n",
+            "Usage:\n",
+            "  wio file run    [FILE] [compiler args...] [-- program args...]\n",
+            "  wio file check  [FILE] [extra compiler args...]\n",
+            "  wio file tokens [FILE] [extra compiler args...]\n",
+            "  wio file ast    [FILE] [extra compiler args...]\n",
+            "  wio file typed-wir   [FILE] [--ir-output FILE] [extra compiler args...]\n",
+            "  wio file lowered-wir [FILE] [--ir-output FILE] [extra compiler args...]\n",
+            "  wio file bytecode    [FILE] [--bytecode-output FILE] [extra compiler args...]\n\n",
+            "  wio file disassemble BYTECODE_FILE\n\n",
+            "When FILE is omitted, Wio uses the discovered manifest entry, or a conventional\n",
+            "entry in the current directory. It never silently selects the repository playground.\n",
+            "File checks inherit an owning project's frontend paths; standalone library files\n",
+            "do not require Entry unless --target exe is selected explicitly.\n"
+        ];
+        return lines.Join("");
+    }
+
+    fn HasManifest(directory: string) -> bool {
+        return FileSystem::IsFile(Path::Join(directory, "wio.makewio")) or
+            FileSystem::IsFile(Path::Join(directory, "makewio")) or
+            FileSystem::IsFile(Path::Join(directory, "wio.project.json"));
+    }
+
+    fn FindProjectRoot(seed: string) -> string {
+        mut current = Path::AbsoluteRaw(seed);
+        while (current != "") {
+            if (HasManifest(current)) {
+                return current;
+            }
+            let parent = Path::ParentPath(current);
+            if (parent == current) { break; }
+            current = parent;
+        }
+        return "";
+    }
+
+    fn ConventionalEntry(root: string) -> string {
+        let candidates = [
+            Path::Join3(root, "wio", "Main.wio"),
+            Path::Join3(root, "wio", "module.wio"),
+            Path::Join3(root, "src", "Main.wio"),
+            Path::Join3(root, "src", "module.wio"),
+            Path::Join(root, "Main.wio")
+        ];
+        for candidate in candidates {
+            if (FileSystem::IsFile(candidate)) {
+                return Path::AbsoluteRaw(candidate);
+            }
+        }
+        return "";
+    }
+
+    fn DefaultSource(selfPath: string) -> Std::Result<string> {
+        let projectRoot = FindProjectRoot(FileSystem::CurrentPathRaw());
+        if (projectRoot != "") {
+            let info = SelfHostedProject::ResolveInfo?(
+                [selfPath, "project", "describe", "--project", projectRoot]);
+            return Std::Ok<string>(info.wioEntry);
+        }
+        let currentEntry = ConventionalEntry(FileSystem::CurrentPathRaw());
+        if (currentEntry != "") { return Std::Ok<string>(currentEntry); }
+        return SelfHostedCli::Failure<string>("No Wio source was selected. Specify FILE or run inside a project with a valid manifest entry.");
+    }
+
+    fn RunOutputRoot(selfPath: string, source: string) -> string {
+        let projectRoot = FindProjectRoot(Path::ParentPath(source));
+        if (projectRoot != "") {
+            return Path::Join3(projectRoot, ".wio-build", "file-run");
+        }
+        return Path::JoinAll([
+            Environment::CacheDirectory(), "Wio", "cache", "file-run"
+        ]);
+    }
+
+    fn InSourceRoot(source: string, root: string) -> bool {
+        let relative = Path::RelativeRaw(source, root).Replace("\\", "/");
+        return relative != ".." and not relative.StartsWith("../") and not Path::IsAbsolute(relative);
+    }
+
+    fn AppendProjectContext(command: ref string[], selfPath: string, source: string, mode: string)
+        -> Std::Result<string> {
+        let root = FindProjectRoot(Path::ParentPath(source));
+        if (root == "") return Std::Ok<string>("");
+        let info = SelfHostedProject::ResolveInfo?([selfPath, "project", "describe", "--project", root]);
+        let isEntry = Path::Equivalent(source, info.wioEntry);
+        mut owned = isEntry;
+        for sourceRoot in info.wioSourceRoots {
+            if (InSourceRoot(source, sourceRoot)) { owned = true; }
+        }
+        if (not owned) return Std::Ok<string>("");
+        if (mode == "run") {
+            SelfHostedProject::AppendCompilerArguments(command, info, "");
+        }
+        else {
+            SelfHostedProject::AppendFrontendArguments(command, info, "");
+        }
+
+        return Std::Ok<string>(isEntry ? info.wioTarget : "static");
+    }
+
+    fn HasTargetOverride(args: string[]) -> bool {
+        mut index = 0usize;
+        while (index < args.Count()) {
+            if (args[index] == "--backend-arg") { index += 2usize; continue; }
+            if (args[index] == "--target" or args[index].StartsWith("--target=")) return true;
+            index += 1usize;
+        }
+
+        return false;
+    }
+
+    fn SafeStem(source: string) -> string {
+        mut result = Path::Stem(source)
+            .Replace(" ", "_")
+            .Replace(".", "_")
+            .Replace("/", "_")
+            .Replace("\\", "_");
+        if (result == "") { result = "file"; }
+        return result;
+    }
+
+    fn HasOutputOverride(args: string[]) -> bool {
+        for argument in args {
+            if (argument == "-o" or argument == "--output" or argument.StartsWith("--output=")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    fn ExecuteMode(mode: string, args: string[]) -> Std::Result<i32> {
+        mut source = "";
+        mut nextIndex = 3usize;
+        if (args.Count() > 3usize and not args[3usize].StartsWith("-")) {
+            source = Path::AbsoluteRaw(args[3usize]);
+            nextIndex = 4usize;
+        }
+        else {
+            source = DefaultSource?(args[0usize]);
+        }
+        if (not FileSystem::IsFile(source)) {
+            return SelfHostedCli::Failure<i32>($"Wio source file not found: ${source}");
+        }
+
+        mut compilerArgs: string[] = [];
+        mut runArgs: string[] = [];
+        mut collectingRunArgs = false;
+        mut index = nextIndex;
+        while (index < args.Count()) {
+            let argument = args[index];
+            if (mode == "run" and not collectingRunArgs and argument == "--") {
+                collectingRunArgs = true;
+            }
+            else if (collectingRunArgs) {
+                runArgs.Push(argument);
+            }
+            else {
+                compilerArgs.Push(argument);
+            }
+            index += 1usize;
+        }
+
+        mut finalArgs: string[] = [source];
+        let contextTarget = AppendProjectContext?(ref finalArgs, args[0usize], source, mode);
+        if (mode == "check" and not HasTargetOverride(compilerArgs)) {
+            finalArgs.Push("--target");
+            finalArgs.Push(contextTarget == "" ? "static" : contextTarget);
+        }
+        if (mode == "run") {
+            finalArgs.Push("--run");
+        }
+        else if (mode == "check") {
+            finalArgs.Push("--dry-run");
+        }
+        else if (mode == "tokens") {
+            finalArgs.Push("--show-tokens");
+            finalArgs.Push("--dry-run");
+        }
+        else if (mode == "ast") {
+            finalArgs.Push("--show-ast");
+            finalArgs.Push("--dry-run");
+        }
+        else if (mode == "typed-wir") {
+            finalArgs.Push("--emit-typed-wir");
+        }
+        else if (mode == "lowered-wir") {
+            finalArgs.Push("--emit-lowered-wir");
+        }
+        else if (mode == "bytecode") {
+            finalArgs.Push("--emit-bytecode");
+        }
+        else if (mode == "disassemble") {
+            finalArgs.Push("--disassemble-bytecode");
+        }
+
+        if (mode == "run" and not HasOutputOverride(compilerArgs)) {
+            let outputRoot = RunOutputRoot(args[0usize], source);
+            if (not FileSystem::TryEnsureDirectory(outputRoot)) {
+                return SelfHostedCli::Failure<i32>($"Could not create file-run cache: ${outputRoot}");
+            }
+            let fingerprint = Hash::Sha256(source).Take(12usize);
+            let output = Path::Join(
+                outputRoot,
+                SafeStem(source) + "-" + fingerprint + Processes::ExecutableSuffix()
+            );
+            finalArgs.Push("--output");
+            finalArgs.Push(output);
+            finalArgs.Push("--intermediate-dir");
+            finalArgs.Push(outputRoot);
+        }
+        for argument in compilerArgs { finalArgs.Push(argument); }
+        if (mode == "run") {
+            for argument in runArgs {
+                finalArgs.Push("--run-arg");
+                finalArgs.Push(argument);
+            }
+        }
+        if (mode == "check") {
+            return SelfHostedCli::RunTool(
+                SelfHostedCli::NativeCore(args[0usize]), finalArgs, FileSystem::CurrentPathRaw());
+        }
+
+        return SelfHostedCli::Run(
+            SelfHostedCli::NativeCore(args[0usize]),
+            finalArgs,
+            FileSystem::CurrentPathRaw()
+        );
+    }
+
+    fn Execute(args: string[]) -> Std::Result<i32> {
+        if (args.Count() < 3usize or args[2usize] == "--help" or args[2usize] == "-h") {
+            Console::Print(Help());
+            return Std::Ok<i32>(0);
+        }
+        if (args[2usize] == "--version" or args[2usize] == "-v") {
+            return SelfHostedCli::RunNativeVersion(args[0usize]);
+        }
+        let mode = args[2usize];
+        if (args.Count() > 3usize and (args[3usize] == "--help" or args[3usize] == "-h")) {
+            Console::Print(Help());
+            return Std::Ok<i32>(0);
+        }
+        if (mode == "run" or mode == "check" or mode == "tokens" or mode == "ast" or
+            mode == "typed-wir" or mode == "lowered-wir" or mode == "bytecode" or mode == "disassemble") {
+            return ExecuteMode(mode, args);
+        }
+        let suggestion = SelfHostedCli::Suggest(mode, ["run", "check", "tokens", "ast", "typed-wir", "lowered-wir", "bytecode", "disassemble"]);
+        mut message = $"Unknown file subcommand: ${mode}";
+        if (suggestion != "") {
+            message.Append($"\nDid you mean 'wio file ${suggestion}'?");
+        }
+        message.Append("\nRun 'wio file --help' to list available file commands.");
+        return Argonaut::Fail<i32>(Argonaut::ErrorKind::Parse, message);
+    }
+}

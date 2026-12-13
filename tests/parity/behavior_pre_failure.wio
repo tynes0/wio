@@ -1,11 +1,11 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 object BodyOwner
 {
     public fn OnDestruct()
     {
-        console::PrintLine("body-owner-drop");
+        Console::PrintLine("body-owner-drop");
     }
 }
 
@@ -14,8 +14,8 @@ object After
 {
     public fn Before()
     {
-        console::PrintLine("pre-entered");
-        std::Panic("pipeline-intentional-failure");
+        Console::PrintLine("pre-entered");
+        Std::Panic("pipeline-intentional-failure");
     }
 }
 
@@ -24,12 +24,12 @@ object Exit
 {
     public fn Finally(succeeded: bool)
     {
-        console::PrintLine(succeeded ? "unexpected-success" : "finally-failure");
+        Console::PrintLine(succeeded ? "unexpected-success" : "finally-failure");
     }
 
     public fn OnDestruct()
     {
-        console::PrintLine("processor-drop");
+        Console::PrintLine("processor-drop");
     }
 }
 
@@ -40,7 +40,7 @@ attribute Pipeline() for fn;
 fn Work(owner: BodyOwner)
 {
 
-    console::PrintLine("body-entered");
+    Console::PrintLine("body-entered");
 }
 
 fn Entry() -> i32

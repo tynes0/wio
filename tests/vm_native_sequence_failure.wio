@@ -1,5 +1,5 @@
 using cpp::header("vm_sequence_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(vm_sequence::Fail)]
 fn Fail(values: ref i32[]);

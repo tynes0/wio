@@ -5,7 +5,7 @@
 T. A task is not a T temporarily containing zero or null while work is pending.
 
 ```wio
-use std::async as tasks;
+use Std::Async as tasks;
 
 async fn ReadScore() -> i32 {
     await tasks::Sleep(2u64);

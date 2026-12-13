@@ -1,6 +1,6 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
-@Apply(traits::IsInteger<Args...>)
+@Apply(Traits::IsInteger<Args...>)
 fn CountIntegers<Args...>(args: Args...) -> i32 {
     return args.size fit i32;
 }

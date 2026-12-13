@@ -15,7 +15,7 @@
         if (!isRun && !isRunBlocking && !isScopeWorker && !isScopeBlocking)
             return;
 
-        bool isExecutorCall = functionSymbol->scopePath == "std_async";
+        bool isExecutorCall = functionSymbol->scopePath == "Std_Async";
         auto attributes = attributeListsBySymbol_.find(functionSymbol.Get());
         if (!isExecutorCall && attributes != attributeListsBySymbol_.end() && attributes->second)
         {
@@ -53,7 +53,7 @@
                     continue;
                 WIO_LOG_ADD_ERROR(
                     node.arguments.front()->location(),
-                    "{} cannot transfer capture '{}' of type '{}' to an async executor. Use an owning transfer-safe value or implement std::async::Send after synchronizing the type.",
+                    "{} cannot transfer capture '{}' of type '{}' to an async executor. Use an owning transfer-safe value or implement Std::Async::Send after synchronizing the type.",
                     executorOperation,
                     capture->name,
                     capture->type ? capture->type->toString() : "<unknown>"
@@ -64,7 +64,7 @@
             {
                 WIO_LOG_ADD_ERROR(
                     node.arguments.front()->location(),
-                    "{} cannot capture 'self' because '{}' is not executor-transfer-safe. Implement std::async::Send only after the object owns suitable synchronization.",
+                    "{} cannot capture 'self' because '{}' is not executor-transfer-safe. Implement Std::Async::Send only after the object owns suitable synchronization.",
                     executorOperation,
                     currentStructType_ ? currentStructType_->toString() : "<unknown>"
                 );
@@ -966,7 +966,7 @@
                 {
                     WIO_LOG_ADD_ERROR(
                         matchCase.body ? matchCase.body->location() : node.location(),
-                        "Pattern '{}(...)' requires a matching std::Option or std::Result value.",
+                        "Pattern '{}(...)' requires a matching Std::Option or Std::Result value.",
                         variant);
                 }
 
@@ -1002,7 +1002,7 @@
                 }
                 else if (variant == "Err")
                 {
-                    if (auto errorSymbol = resolveQualifiedSymbol(currentScope_, "std::ResultError"))
+                    if (auto errorSymbol = resolveQualifiedSymbol(currentScope_, "Std::ResultError"))
                         bindingType = errorSymbol->type;
                 }
                 else if (isArrayPattern && matchedArray)

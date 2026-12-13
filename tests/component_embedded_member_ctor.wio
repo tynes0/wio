@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 component Stats {
     hp: i32;
@@ -29,6 +29,6 @@ object Enemy {
 
 fn Entry(args: string[]) -> i32 {
     let enemy: Enemy = Enemy(7, 3);
-    console::Print($"Embedded component: ${enemy.GetHp()}/${enemy.GetShield()}");
+    Console::Print($"Embedded component: ${enemy.GetHp()}/${enemy.GetShield()}");
     return 0;
 }

@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -8,8 +8,8 @@ realm ffi {
 }
 
 fn Entry() -> i32 {
-    console::PrintLine!("Native multiply:");
-    console::PrintLine!(ffi::Multiply(6, 7));
+    Console::PrintLine!("Native multiply:");
+    Console::PrintLine!(ffi::Multiply(6, 7));
     return 0;
 }
 

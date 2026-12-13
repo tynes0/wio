@@ -1,5 +1,5 @@
-use std::async as tasks;
-use std::console as console;
+use Std::Async as tasks;
+use Std::Console as Console;
 
 mut step = 0;
 mut drops = 0;
@@ -15,7 +15,7 @@ object Owner
 fn Check(value: bool)
 {
     step += 1;
-    if (not value) std::Panic($"task member parity mismatch at check ${step}");
+    if (not value) Std::Panic($"task member parity mismatch at check ${step}");
 }
 
 async fn Ready() -> i32
@@ -25,7 +25,7 @@ async fn Ready() -> i32
 
 async fn Failed() -> i32
 {
-    std::Panic("intentional-task-fault");
+    Std::Panic("intentional-task-fault");
     return 0;
 }
 
@@ -111,6 +111,6 @@ fn Entry() -> i32
     owned.Cancel();
     Check(drops == 1);
     tasks::ShutdownRuntime();
-    console::PrintLine("task-members-ok: status/start/cancel/wait/poll/within/deadline/void/snapshot");
+    Console::PrintLine("task-members-ok: status/start/cancel/wait/poll/within/deadline/void/snapshot");
     return 0;
 }

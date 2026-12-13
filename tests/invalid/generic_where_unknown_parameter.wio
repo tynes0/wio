@@ -1,6 +1,6 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
-fn Invalid<T>(value: T) -> T where U: traits::IsInteger {
+fn Invalid<T>(value: T) -> T where U: Traits::IsInteger {
     return value;
 }
 

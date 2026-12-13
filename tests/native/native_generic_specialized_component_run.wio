@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 @Native
 @CppHeader("native_generic_specialized_components.h")
@@ -35,9 +35,9 @@ realm ffi {
 
 fn Entry() -> i32 {
     let value = Record<i32>(20, 22);
-    assert::ExpectEqual(ffi::Sum(value), 42, "native generic component specialization should preserve the C++ template ABI");
+    Assert::ExpectEqual(ffi::Sum(value), 42, "native generic component specialization should preserve the C++ template ABI");
     let buffer = NativeBuffer<i32, 4>([1, 2, 3, 4]);
-    assert::ExpectEqual(ffi::SumBlock4(buffer), 10, "native components should carry const generic template arguments");
-    console::Print("Native generic component specialization: ok");
+    Assert::ExpectEqual(ffi::SumBlock4(buffer), 10, "native components should carry const generic template arguments");
+    Console::Print("Native generic component specialization: ok");
     return 0;
 }

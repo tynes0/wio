@@ -1,7 +1,7 @@
-use std::assert as assert;
-use std::attribute as attr;
-use std::console as console;
-use std::reflect as reflect;
+use Std::Assert as Assert;
+use Std::Attribute as attr;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 [From(attr::PreProcessor)]
 object AuditEntryProcessor {
@@ -26,19 +26,19 @@ object Controller {
 }
 
 fn Entry() -> i32 {
-    let pipeline = reflect::MethodBehavioralPipeline<Controller>("Run");
-    assert::ExpectEqual(pipeline.Count(), 2usize, "Run pipeline processor count");
-    assert::ExpectEqual(pipeline[0usize].attributeName, "Audited", "pipeline attribute identity");
-    assert::ExpectEqual(pipeline[0usize].processorType, "AuditEntryProcessor", "pre processor identity");
-    assert::ExpectEqual(pipeline[0usize].phase, "pre", "pre phase");
-    assert::ExpectEqual(pipeline[0usize].hook, "Before", "pre hook");
-    assert::ExpectEqual(pipeline[0usize].mode, "no_args", "pre mode");
-    assert::ExpectEqual(pipeline[1usize].processorType, "AuditExitProcessor", "finally processor identity");
-    assert::ExpectEqual(pipeline[1usize].phase, "finally", "finally phase");
-    assert::ExpectEqual(reflect::MethodBehavioralPipeline<Controller>("Plain").Count(), 0usize, "plain method pipeline");
+    let pipeline = Reflect::MethodBehavioralPipeline<Controller>("Run");
+    Assert::ExpectEqual(pipeline.Count(), 2usize, "Run pipeline processor count");
+    Assert::ExpectEqual(pipeline[0usize].attributeName, "Audited", "pipeline attribute identity");
+    Assert::ExpectEqual(pipeline[0usize].processorType, "AuditEntryProcessor", "pre processor identity");
+    Assert::ExpectEqual(pipeline[0usize].phase, "pre", "pre phase");
+    Assert::ExpectEqual(pipeline[0usize].hook, "Before", "pre hook");
+    Assert::ExpectEqual(pipeline[0usize].mode, "no_args", "pre mode");
+    Assert::ExpectEqual(pipeline[1usize].processorType, "AuditExitProcessor", "finally processor identity");
+    Assert::ExpectEqual(pipeline[1usize].phase, "finally", "finally phase");
+    Assert::ExpectEqual(Reflect::MethodBehavioralPipeline<Controller>("Plain").Count(), 0usize, "plain method pipeline");
 
-    let description = reflect::Describe<Controller>();
-    assert::ExpectEqual(description.methods[0usize].behavioralPipeline.Count(), 2usize, "Describe includes pipeline");
-    console::PrintLine("attribute-behavioral-reflection-ok");
+    let description = Reflect::Describe<Controller>();
+    Assert::ExpectEqual(description.methods[0usize].behavioralPipeline.Count(), 2usize, "Describe includes pipeline");
+    Console::PrintLine("attribute-behavioral-reflection-ok");
     return 0;
 }

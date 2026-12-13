@@ -34,10 +34,10 @@ class SourcePackages(unittest.TestCase):
         self.put(self.app / "wio/Core.wio", "this must not be imported by a dependency;\n")
         self.put(self.app / "wio/main.wio", '''use AlphaPkg;
 use BetaPkg;
-use std::console as console;
+use Std::Console as Console;
 fn Entry() -> i32
 {
-    console::PrintLine!($"package-core:${AlphaPkg::Value() + BetaPkg::Value()}");
+    Console::PrintLine!($"package-core:${AlphaPkg::Value() + BetaPkg::Value()}");
     return 0;
 }
 ''')
@@ -354,8 +354,8 @@ realm AlphaPkg { realm Input { fn Read() -> i32 { return AlphaPkg::CoreValue(); 
         self.add_exported_input()
         self.put(self.app / "wio/main.wio", '''use AlphaPkg::Input as input;
 use AlphaPkg::Input;
-use std::console as console;
-fn Entry() -> i32 { console::PrintLine!($"public:${input::Read() + AlphaPkg::Input::Read()}"); return 0; }
+use Std::Console as Console;
+fn Entry() -> i32 { Console::PrintLine!($"public:${input::Read() + AlphaPkg::Input::Read()}"); return 0; }
 ''')
         result, _ = self.run_cli("project", "run", "--project", self.app, "--backend", options.backend)
         self.assertIn(b"public:34", result.stdout)
@@ -379,8 +379,8 @@ fn Entry() -> i32 { return CoreValue() + Value(); }
 }
 ''')
         self.put(self.app / "wio/main.wio", '''use AlphaPkg;
-use std::console as console;
-fn Entry() -> i32 { console::PrintLine!($"selection:${AlphaPkg::Select(1)}"); return 0; }
+use Std::Console as Console;
+fn Entry() -> i32 { Console::PrintLine!($"selection:${AlphaPkg::Select(1)}"); return 0; }
 ''')
         result, _ = self.run_cli("project", "run", "--project", self.app, "--backend", options.backend)
         self.assertIn(b"selection:100", result.stdout)
@@ -392,8 +392,8 @@ fn Next() -> i32 { counter += 1; return counter; }
         self.put(self.app / "wio/main.wio", '''use AlphaPkg::Input as first;
 use AlphaPkg::Input as second;
 use AlphaPkg::Input;
-use std::console as console;
-fn Entry() -> i32 { console::PrintLine!($"aliases:${first::Next()},${second::Next()},${Next()}"); return 0; }
+use Std::Console as Console;
+fn Entry() -> i32 { Console::PrintLine!($"aliases:${first::Next()},${second::Next()},${Next()}"); return 0; }
 ''')
         result, _ = self.run_cli("project", "run", "--project", self.app, "--backend", options.backend)
         self.assertIn(b"aliases:1,2,3", result.stdout)

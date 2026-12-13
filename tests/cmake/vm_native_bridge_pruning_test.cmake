@@ -53,7 +53,8 @@ foreach(mode IN ITEMS full pruned)
     endif()
 endforeach()
 foreach(options IN ITEMS "--target;exe" "--target;shared" "--emit-bytecode")
-    execute_process(COMMAND "${WIO_EXECUTABLE}" "${source}" --native-bridge-only ${options}
+    execute_process(COMMAND "${CMAKE_COMMAND}" -E env "WIO_ROOT=${WIO_ROOT}"
+        "${WIO_EXECUTABLE}" "${source}" --native-bridge-only ${options}
         RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error TIMEOUT 20)
     if("${result}" STREQUAL "0" OR NOT "${output}${error}" MATCHES "requires --bytecode-sidecar")
         message(FATAL_ERROR "Invalid native-only mode was accepted: ${output}\n${error}")

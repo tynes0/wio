@@ -36,7 +36,7 @@ is added to only one lane; Wio/C++/C# builders start at 64.
 
 All programs perform two in-process warmups and consume full-result FNV checksums.
 The native hash uses a compiler memory fence, Wio passes runtime counts through
-`std::benchmark::Input`, C# uses no-inline kernels/hash and a volatile result sink.
+`Std::Benchmark::Input`, C# uses no-inline kernels/hash and a volatile result sink.
 Kernel time includes formatting/hash/local cleanup, not startup/parsing/printing.
 The Wio runner adds rotating/reversing five-sample comparison rounds, native A/A
 controls, one warmup per lane, then a distinct three-sample native/VM-only final

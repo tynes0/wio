@@ -1,5 +1,5 @@
 using cpp::header("wir_native_fixture.h");
-realm std { realm async {} }
+realm Std { realm Async {} }
 [native, CppName(wio::runtime::AsyncSleep)] fn Sleep(milliseconds: u64) -> coroutine<void>;
 [export] async fn Delayed() -> i32 { await Sleep(5); await main; return 77; }
 [export] async fn Pending() -> i32 { await Sleep(60000); return 1; }

@@ -1,4 +1,4 @@
-use std::assert as assert;
+use Std::Assert as Assert;
 
 realm demo {
     const GlobalScale: i32 = 9;
@@ -12,6 +12,6 @@ realm demo {
 
 fn Entry(args: string[]) -> i32 {
     let reader: demo::ScaleReader = demo::ScaleReader();
-    assert::ExpectEqual(reader.Read(), 9, "object methods should resolve realm-level const values");
+    Assert::ExpectEqual(reader.Read(), 9, "object methods should resolve realm-level const values");
     return 0;
 }

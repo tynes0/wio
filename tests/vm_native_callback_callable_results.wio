@@ -1,6 +1,6 @@
 using cpp::header("vm_callback_callable_results_fixture.h");
-use std::attribute as attribute;
-use std::async as futures;
+use Std::Attribute as Attribute;
+use Std::Async as futures;
 
 type Unary = fn(i32) -> i32;
 type Pair = [i32; 2];
@@ -56,9 +56,9 @@ fn Counter(callback: fn() -> Unary) -> i32;
 [Native, CppName(vm_callback_callable_results::Make)]
 fn Make(seed: i32) -> Unary;
 [Native, CppName(vm_callback_callable_results::Relay)]
-fn Relay([attribute::NativeCallback("retained", "caller")] callback: Unary) -> Unary;
+fn Relay([Attribute::NativeCallback("retained", "caller")] callback: Unary) -> Unary;
 [Native, CppName(vm_callback_callable_results::RelayGeneric)]
-fn RelayBorrow([attribute::NativeCallback("retained", "caller")]
+fn RelayBorrow([Attribute::NativeCallback("retained", "caller")]
                callback: fn(ref i32) -> ref i32) -> fn(ref i32) -> ref i32;
 [Native, CppName(vm_callback_callable_results::Maybe)]
 fn Maybe(present: bool) -> Unary?;
@@ -69,7 +69,7 @@ fn Maybe(present: bool) -> Unary?;
 fn Borrow<T>(callback: fn(ref T) -> ref T, value: T) -> T;
 [Native, CppName(vm_callback_callable_results::Borrow)]
 fn BorrowCallable(callback: fn(ref Unary) -> ref Unary,
-                  [attribute::NativeCallback("retained", "caller")] value: Unary) -> Unary;
+                  [Attribute::NativeCallback("retained", "caller")] value: Unary) -> Unary;
 [Native, CppName(vm_callback_callable_results::View), Instantiate(i32), Instantiate(string)]
 fn View<T>(callback: fn(view T) -> view T, value: T) -> T;
 [Native, CppName(vm_callback_callable_results::MakeBorrow), Instantiate(i32)]
@@ -81,17 +81,17 @@ fn LifetimeProbes<T>() -> i32;
 [Native, CppName(vm_callback_callable_results::Hosted)]
 fn Hosted(processor: Processor) -> i32;
 [Native, CppName(vm_callback_callable_results::Remember)]
-fn Remember([attribute::NativeCallback("retained", "caller")] callback: Unary);
+fn Remember([Attribute::NativeCallback("retained", "caller")] callback: Unary);
 [Native, CppName(vm_callback_callable_results::Run)]
 fn Run() -> i32;
 [Native, CppName(vm_callback_callable_results::Async)]
-fn Async([attribute::NativeCallback("retained", "any")] callback: Unary) -> i32;
+fn Async([Attribute::NativeCallback("retained", "any")] callback: Unary) -> i32;
 [Native, CppName(vm_callback_callable_results::Clear)]
 fn Clear();
 [Native, CppName(vm_callback_callable_results::Capture)]
-fn Capture([attribute::NativeCallback("retained", "caller")] callback: fn(ref i32) -> ref i32);
+fn Capture([Attribute::NativeCallback("retained", "caller")] callback: fn(ref i32) -> ref i32);
 [Native, CppName(vm_callback_callable_results::Capture)]
-fn CaptureAny([attribute::NativeCallback("retained", "any")] callback: fn(ref i32) -> ref i32);
+fn CaptureAny([Attribute::NativeCallback("retained", "any")] callback: fn(ref i32) -> ref i32);
 [Native, CppName(vm_callback_callable_results::Capture)]
 fn CaptureCall(callback: fn(ref i32) -> ref i32);
 [Native, CppName(vm_callback_callable_results::Print)]

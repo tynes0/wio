@@ -1,5 +1,5 @@
 using cpp::header("vm_pod_layout_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 enum Mode { Idle = 0, Ready = 7 };
 flagset Permission { Read = 1u32, Write = 2u32 };

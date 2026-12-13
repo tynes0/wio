@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::reflect as reflect;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 attribute entity(component)(name: string, version: i32 = 1)
     with attribute::runtime;
@@ -25,11 +25,11 @@ fn Health() -> string
 }
 
 fn Entry() -> i32 {
-    let attributes = reflect::TypeAttributes<Persistent::Session>();
-    assert::ExpectEqual(attributes.Count(), 2usize, "compact attribute count");
-    assert::ExpectEqual(attributes[0usize], "entity(sessions,2)", "named arguments normalize to declaration order");
-    assert::ExpectEqual(attributes[1usize], "inherited_entity(persistent)", "compact scoped policy");
-    assert::ExpectEqual(Health(), "ok", "repeatable function attribute");
-    console::PrintLine("attribute-compact-declaration-ok");
+    let attributes = Reflect::TypeAttributes<Persistent::Session>();
+    Assert::ExpectEqual(attributes.Count(), 2usize, "compact attribute count");
+    Assert::ExpectEqual(attributes[0usize], "entity(sessions,2)", "named arguments normalize to declaration order");
+    Assert::ExpectEqual(attributes[1usize], "inherited_entity(persistent)", "compact scoped policy");
+    Assert::ExpectEqual(Health(), "ok", "repeatable function attribute");
+    Console::PrintLine("attribute-compact-declaration-ok");
     return 0;
 }

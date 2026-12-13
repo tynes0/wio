@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::async as futures;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Async as futures;
+use Std::Console as Console;
 
 async fn SyntaxValue(value: i32, milliseconds: u64) -> i32 {
     await futures::Sleep(milliseconds);
@@ -74,8 +74,8 @@ async fn ExecutorScopeSyntax() -> i32 {
         let workerVoid = spawn worker SynchronousVoid();
         let blockingVoid = spawn blocking SynchronousVoid();
         total = (await workerValue) + (await blockingValue);
-        assert::Expect(await workerThread, "spawn worker leaves the owner thread");
-        assert::Expect(await blockingThread, "spawn blocking leaves the owner thread");
+        Assert::Expect(await workerThread, "spawn worker leaves the owner thread");
+        Assert::Expect(await blockingThread, "spawn blocking leaves the owner thread");
         await workerVoid;
         await blockingVoid;
     }
@@ -84,25 +84,25 @@ async fn ExecutorScopeSyntax() -> i32 {
 
 fn Entry() -> i32 {
     futures::BindMain();
-    assert::ExpectEqual(SumWithScopeSyntax().Block(), 42, "async scope joins spawned children");
-    assert::ExpectEqual(NestedScopeSyntax().Block(), 42, "nested async scopes own the nearest spawn");
-    assert::ExpectEqual(EarlyScopeReturn().Block(), 7, "early scope return joins required work before exiting");
-    assert::ExpectEqual(DeadlineScopeSyntax().Block(), 42, "async scope accepts an owned deadline");
-    assert::ExpectEqual(ExecutorScopeSyntax().Block(), 42,
+    Assert::ExpectEqual(SumWithScopeSyntax().Block(), 42, "async scope joins spawned children");
+    Assert::ExpectEqual(NestedScopeSyntax().Block(), 42, "nested async scopes own the nearest spawn");
+    Assert::ExpectEqual(EarlyScopeReturn().Block(), 7, "early scope return joins required work before exiting");
+    Assert::ExpectEqual(DeadlineScopeSyntax().Block(), 42, "async scope accepts an owned deadline");
+    Assert::ExpectEqual(ExecutorScopeSyntax().Block(), 42,
         "executor-qualified spawn preserves lexical ownership and values");
 
-    let candidates: futures::Task<i32>[] = [
+    let candidates: Std::Task<i32>[] = [
         SyntaxValue(10, 40u64),
         SyntaxValue(32, 3u64)
     ];
     let selected = futures::Select<i32>(candidates).Block();
-    assert::ExpectEqual(selected.Index(), 1usize, "Select reports the winning task index");
-    assert::ExpectEqual(selected.Value(), 32, "Select reports the winning task value");
+    Assert::ExpectEqual(selected.Index(), 1usize, "Select reports the winning task index");
+    Assert::ExpectEqual(selected.Value(), 32, "Select reports the winning task value");
 
     detach DetachedWork();
     futures::Sleep(10u64).Block();
 
-    console::PrintLine("async-scope-syntax-ok");
+    Console::PrintLine("async-scope-syntax-ok");
     futures::ShutdownRuntime();
     return 0;
 }

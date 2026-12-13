@@ -41,7 +41,7 @@ def verify(args):
     run([unit])
     lowered = folder / "numeric.lwir"
     run([wio, folder / "main.wio", "--emit-lowered-wir", "--ir-output", lowered])
-    bodies = re.findall(r'^  func [^\n]*"std_builders::Append\$specialized[^\n]*\n(.*?)^  }',
+    bodies = re.findall(r'^  func [^\n]*"Std_Builders::Append\$specialized[^\n]*\n(.*?)^  }',
                         lowered.read_text(encoding="utf-8"), re.M | re.S)
     if len(bodies) < 13 or any("interpolate " in body or 'intrinsic-call string::"Append"' not in body for body in bodies):
         raise RuntimeError("Numeric builder specializations retained interpolation or lost direct append")

@@ -1,4 +1,4 @@
-use std::tuple as tuples;
+use Std::Tuple as tuples;
 
 fn Entry() -> i32
 {

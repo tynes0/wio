@@ -1,15 +1,15 @@
-use std::option as option;
-use std::result;
-use std::tuple;
+use Std::Option as Options;
+use Std::Result;
+use Std::Tuple;
 
 @Export
 object Sdk14TupleProfile {
-    public snapshot: std::Tuple<std::Option<i32>, std::Result<string>, u64>;
+    public snapshot: Std::Tuple<Std::Option<i32>, Std::Result<string>, u64>;
 
     public OnConstruct() {
-        self.snapshot = std::Tuple<std::Option<i32>, std::Result<string>, u64>(
-            option::Some<i32>(7),
-            std::Ok<string>("ready"),
+        self.snapshot = Std::Tuple<Std::Option<i32>, Std::Result<string>, u64>(
+            Options::Some<i32>(7),
+            Std::Ok<string>("ready"),
             42u64
         );
     }

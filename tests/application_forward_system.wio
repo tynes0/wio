@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 application ForwardApplication
 {
@@ -8,7 +8,7 @@ application ForwardApplication
     {
         if (self.pulse.ticks == 1)
         {
-            console::Print("forward-system-ok");
+            Console::Print("forward-system-ok");
             self.Exit(0);
         }
 

@@ -646,7 +646,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     else if (resolvedCandidate && resolvedCandidate->kind() == TypeKind::Primitive &&
                              resolvedCandidate.AsFast<PrimitiveType>()->name == "string")
                         optionPayloadType = TypeContext::current().getChar();
-                    Ref<Symbol> optionSymbol = resolveQualifiedSymbol(currentScope_, "std::Option");
+                    Ref<Symbol> optionSymbol = resolveQualifiedSymbol(currentScope_, "Std::Option");
                     auto optionStruct =
                         optionSymbol && optionSymbol->type && optionSymbol->type->kind() == TypeKind::Struct
                             ? optionSymbol->type.AsFast<StructType>()
@@ -654,7 +654,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     if (!optionPayloadType || !optionStruct)
                     {
                         WIO_LOG_ADD_ERROR(node.member->location(),
-                                          "Container Get requires the built-in std::Option<T> module.");
+                                          "Container Get requires the built-in Std::Option<T> module.");
                         node.refType = TypeContext::current().getUnknown();
                         return true;
                     }
@@ -673,13 +673,13 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     Ref<Type> pollType = nullptr;
                     if (taskType && taskType->valueType && taskType->valueType->isVoid())
                     {
-                        Ref<Symbol> pollSymbol = resolveQualifiedSymbol(currentScope_, "std::async::VoidTaskPoll");
+                        Ref<Symbol> pollSymbol = resolveQualifiedSymbol(currentScope_, "Std::Async::VoidTaskPoll");
                         if (pollSymbol)
                             pollType = pollSymbol->type;
                     }
                     else if (taskType)
                     {
-                        Ref<Symbol> pollSymbol = resolveQualifiedSymbol(currentScope_, "std::async::TaskPoll");
+                        Ref<Symbol> pollSymbol = resolveQualifiedSymbol(currentScope_, "Std::Async::TaskPoll");
                         auto pollStruct = pollSymbol && pollSymbol->type && pollSymbol->type->kind() == TypeKind::Struct
                                               ? pollSymbol->type.AsFast<StructType>()
                                               : nullptr;
@@ -708,7 +708,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     }
                     else if (taskType)
                     {
-                        Ref<Symbol> optionSymbol = resolveQualifiedSymbol(currentScope_, "std::Option");
+                        Ref<Symbol> optionSymbol = resolveQualifiedSymbol(currentScope_, "Std::Option");
                         auto optionStruct =
                             optionSymbol && optionSymbol->type && optionSymbol->type->kind() == TypeKind::Struct
                                 ? optionSymbol->type.AsFast<StructType>()
@@ -723,7 +723,7 @@ void SemanticAnalyzer::visit(MemberAccessExpression& node)
                     if (!resultType)
                     {
                         WIO_LOG_ADD_ERROR(node.member->location(),
-                                          "Task Within requires the built-in std::async and std::Option modules.");
+                                          "Task Within requires the built-in std::async and Std::Option modules.");
                         node.refType = TypeContext::current().getUnknown();
                         return true;
                     }
@@ -1132,7 +1132,7 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
             {
                 WIO_LOG_ADD_ERROR(
                     node.location(),
-                    "The '?()' propagation syntax requires the enclosing function to return std::Result<T>.");
+                    "The '?()' propagation syntax requires the enclosing function to return Std::Result<T>.");
                 node.refType = TypeContext::current().getUnknown();
                 return false;
             }
@@ -1144,12 +1144,12 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
         if (node.propagateResult)
         {
             WIO_LOG_ADD_ERROR(node.location(),
-                              "The '?()' propagation syntax requires the called function to return std::Result<T>.");
+                              "The '?()' propagation syntax requires the called function to return Std::Result<T>.");
         }
         else
         {
             WIO_LOG_ADD_ERROR(node.location(),
-                              "The '!()' unwrap syntax requires the called function to return std::Result<T>.");
+                              "The '!()' unwrap syntax requires the called function to return Std::Result<T>.");
         }
         node.refType = TypeContext::current().getUnknown();
         return false;
@@ -1221,6 +1221,50 @@ void SemanticAnalyzer::visit(FunctionCallExpression& node)
     std::unordered_map<std::string, Ref<Type>> constructorGenericBindings;
     GenericBindingSet constructorGenericBindingSet;
     bool useExplicitFunctionTypeArguments = false;
+
+    // Transparent one-to-one aliases use the nominal constructor path for
+    // both contextual and argument inference. Instantiating an empty alias
+    // pack first would erase the constructor's parameter pack. Aliases with
+    // their own constraints/defaults or transformed arguments stay on the
+    // explicit alias path below.
+    if (calleeSym && calleeSym->kind == SymbolKind::TypeAlias && explicitTypeArguments.empty() &&
+        !calleeSym->genericParameterNames.empty())
+    {
+        const auto target = unwrapAliasType(calleeSym->aliasTargetType);
+        const auto attributes = attributeListsBySymbol_.find(calleeSym.Get());
+        bool forwarding = target && target->kind() == TypeKind::Struct &&
+                          (attributes == attributeListsBySymbol_.end() || !attributes->second ||
+                           attributes->second->empty()) &&
+                          std::ranges::none_of(calleeSym->genericParameterDefaults,
+                                               [](const Ref<Type>& value) { return bool(value); });
+        if (forwarding)
+        {
+            const auto targetStruct = target.AsFast<StructType>();
+            forwarding = targetStruct->genericArguments.size() == calleeSym->genericParameterNames.size() &&
+                         targetStruct->hasGenericParameterPack == calleeSym->hasGenericParameterPack;
+            for (size_t index = 0; forwarding && index < targetStruct->genericArguments.size(); ++index)
+            {
+                const auto argument = targetStruct->genericArguments[index];
+                const bool pack = calleeSym->hasGenericParameterPack &&
+                                  index + 1 == calleeSym->genericParameterNames.size();
+                forwarding = argument &&
+                             (pack ? argument->kind() == TypeKind::GenericParameterPack &&
+                                         argument.AsFast<GenericParameterPackType>()->name ==
+                                             calleeSym->genericParameterNames[index]
+                                   : argument->kind() == TypeKind::GenericParameter &&
+                                         argument.AsFast<GenericParameterType>()->name ==
+                                             calleeSym->genericParameterNames[index]);
+            }
+            const auto scope = targetStruct->structScope.Lock();
+            const auto parent = scope ? scope->getParent().Lock() : nullptr;
+            const auto nominal = parent ? parent->resolveLocally(targetStruct->name) : nullptr;
+            if (forwarding && nominal && nominal->kind == SymbolKind::Struct)
+            {
+                calleeSym = nominal;
+                genericOwnerSym = nominal;
+            }
+        }
+    }
 
     if (calleeSym && calleeSym->kind == SymbolKind::TypeAlias)
     {

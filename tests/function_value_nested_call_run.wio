@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn ApplyTwice(value: i32, transform: fn(i32) -> i32) -> i32 {
     return transform(transform(value));
@@ -6,6 +6,6 @@ fn ApplyTwice(value: i32, transform: fn(i32) -> i32) -> i32 {
 
 fn Entry() -> i32 {
     let result = ApplyTwice(5, (value) => value + 1);
-    console::Print($"Function value chain: ${result}");
+    Console::Print($"Function value chain: ${result}");
     return 0;
 }

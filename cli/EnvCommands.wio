@@ -1,0 +1,523 @@
+use Argonaut;
+use Common;
+use GlobalCommands;
+use Std::Console as Console;
+use Std::Environment as Environment;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
+use Std::Platform as Platform;
+use Std::Process as Processes;
+use Std::Result as Results;
+
+realm SelfHostedEnv {
+    fn Help() -> string {
+        let lines: string[] = [
+            "Wio environment commands\n\n",
+            "Usage:\n",
+            "  wio env print  [--wio-root DIR] [--shell powershell|cmd|sh] [--add-path]\n",
+            "  wio env setup  [--wio-root DIR] [--set-user] [--no-prompt] [--add-path]\n",
+            "  wio env status [--wio-root DIR]\n",
+            "  wio env remove [--wio-root DIR] [--shell powershell|cmd|sh] [--set-user] [--no-prompt] [--remove-path]\n",
+            "  wio env doctor [--wio-root DIR] [--backend-smoke]\n"
+        ];
+        return lines.Join("");
+    }
+
+    fn AddOption(parser: ref Argonaut::Parser, id: string, alias: string, fallback: string, description: string)
+        -> Std::UnitResult {
+        mut argument = Argonaut::Argument(id);
+        argument.AddAlias(alias).SetDefaultValue(fallback).SetDescription(description);
+        parser.Add?(argument);
+        return Std::OkUnit();
+    }
+
+    fn AddFlag(parser: ref Argonaut::Parser, id: string, alias: string, description: string)
+        -> Std::UnitResult {
+        mut argument = Argonaut::Argument(id);
+        argument.AddAlias(alias).SetDescription(description);
+        parser.Add?(argument.Flag?());
+        return Std::OkUnit();
+    }
+
+    fn DefaultShell() -> string {
+        return Platform::IsWindows() ? "powershell" : "sh";
+    }
+
+    fn Parser(action: string) -> Std::Result<Argonaut::Parser> {
+        mut parser = Argonaut::Parser();
+        AddOption?(ref parser, "WIO-ROOT", "--wio-root", "", "Optional explicit Wio toolchain root.");
+        if (action == "print" or action == "remove") {
+            AddOption?(
+                ref parser,
+                "SHELL",
+                "--shell",
+                DefaultShell(),
+                action == "print"
+                    ? "Shell syntax to emit: powershell, cmd, or sh."
+                    : "Shell syntax to emit for preview mode: powershell, cmd, or sh."
+            );
+        }
+        if (action == "print" or action == "setup") {
+            AddFlag?(ref parser, "ADD-PATH", "--add-path", "Include the Wio bin directory in PATH.");
+        }
+        if (action == "setup" or action == "remove") {
+            AddFlag?(ref parser, "SET-USER", "--set-user", "Persist the environment change for the current user.");
+            AddFlag?(ref parser, "NO-PROMPT", "--no-prompt", "Do not ask interactive questions.");
+        }
+        if (action == "remove") {
+            AddFlag?(ref parser, "REMOVE-PATH", "--remove-path", "Also remove the Wio bin directory from PATH.");
+        }
+        if (action == "doctor") {
+            AddFlag?(ref parser, "BACKEND-SMOKE", "--backend-smoke", "Compile and run a tiny Wio backend probe.");
+        }
+        AddFlag?(ref parser, "HELP", "--help", "Show this help menu.");
+        AddFlag?(ref parser, "HELP-SHORT", "-h", "Show this help menu.");
+        AddFlag?(ref parser, "VERSION", "--version", "Show the Wio version.");
+        AddFlag?(ref parser, "VERSION-SHORT", "-v", "Show the Wio version.");
+        return Std::Ok<Argonaut::Parser>(parser);
+    }
+
+    fn CommandArgs(action: string, args: string[]) -> string[] {
+        mut values: string[] = [$"wio env ${action}"];
+        mut index = 3usize;
+        while (index < args.Count()) {
+            values.Push(args[index]);
+            index += 1usize;
+        }
+        return values;
+    }
+
+    fn IsToolchainRoot(candidate: string) -> bool {
+        return FileSystem::IsDirectory(Path::Join(candidate, "std")) and
+            FileSystem::IsDirectory(Path::Join(candidate, "runtime")) and
+            FileSystem::IsDirectory(Path::Join(candidate, "sdk")) and
+            (FileSystem::IsDirectory(Path::Join(candidate, "bin")) or
+             FileSystem::IsDirectory(Path::Join(candidate, "compiler")) or
+             FileSystem::IsDirectory(Path::Join(candidate, "app")));
+    }
+
+    fn FindRootFrom(seed: string) -> string {
+        mut current = Path::AbsoluteRaw(seed);
+        while (current != "") {
+            if (IsToolchainRoot(current)) {
+                return current;
+            }
+            let parent = Path::ParentPath(current);
+            if (parent == current) {
+                break;
+            }
+            current = parent;
+        }
+        return "";
+    }
+
+    fn ResolveRoot(selfPath: string, explicitRoot: string) -> string {
+        if (explicitRoot != "") {
+            let resolved = Path::AbsoluteRaw(explicitRoot);
+            return IsToolchainRoot(resolved) ? resolved : "";
+        }
+
+        let configuredRoot = Environment::Get("WIO_ROOT", "");
+        if (configuredRoot != "") {
+            let resolved = FindRootFrom(configuredRoot);
+            if (resolved != "") { return resolved; }
+        }
+        let configuredHome = Environment::Get("WIO_HOME", "");
+        if (configuredHome != "") {
+            let resolved = FindRootFrom(configuredHome);
+            if (resolved != "") { return resolved; }
+        }
+
+        let executableRoot = FindRootFrom(Path::ParentPath(Path::AbsoluteRaw(selfPath)));
+        return executableRoot != "" ? executableRoot : FindRootFrom(FileSystem::CurrentPathRaw());
+    }
+
+    fn ResolveBin(selfPath: string, root: string) -> string {
+        let packaged = Path::Join(root, "bin");
+        return FileSystem::IsDirectory(packaged)
+            ? packaged
+            : Path::ParentPath(Path::AbsoluteRaw(selfPath));
+    }
+
+    fn PowerShellEscape(value: string) -> string {
+        return value.Replace("'", "''");
+    }
+
+    fn ShellEscape(value: string) -> string {
+        return value.Replace("'", "'\"'\"'");
+    }
+
+    fn RenderSet(root: string, bin: string, shell: string, addPath: bool) -> Std::Result<string> {
+        let shellId = shell.ToLower();
+        mut lines: string[] = [];
+        if (shellId == "powershell" or shellId == "pwsh" or shellId == "ps") {
+            lines.Push("$env:WIO_ROOT = '" + PowerShellEscape(root) + "'");
+            lines.Push("$env:WIO_HOME = '" + PowerShellEscape(root) + "'");
+            if (addPath) {
+                lines.Push("$env:Path = '" + PowerShellEscape(bin) + ";' + $env:Path");
+            }
+            return Std::Ok<string>(lines.Join("\n"));
+        }
+        if (shellId == "cmd") {
+            lines.Push("set \"WIO_ROOT=" + root + "\"");
+            lines.Push("set \"WIO_HOME=" + root + "\"");
+            if (addPath) {
+                lines.Push("set \"PATH=" + bin + ";%PATH%\"");
+            }
+            return Std::Ok<string>(lines.Join("\n"));
+        }
+        if (shellId == "sh" or shellId == "bash" or shellId == "zsh") {
+            lines.Push("export WIO_ROOT='" + ShellEscape(root) + "'");
+            lines.Push("export WIO_HOME='" + ShellEscape(root) + "'");
+            if (addPath) {
+                lines.Push("export PATH='" + ShellEscape(bin) + ":$PATH'");
+            }
+            return Std::Ok<string>(lines.Join("\n"));
+        }
+        return SelfHostedCli::UsageFailure<string>($"Unsupported shell '${shell}'. Expected powershell, cmd, or sh.");
+    }
+
+    fn RenderRemove(bin: string, shell: string, removePath: bool) -> Std::Result<string> {
+        let shellId = shell.ToLower();
+        mut lines: string[] = [];
+        if (shellId == "powershell" or shellId == "pwsh" or shellId == "ps") {
+            lines.Push("Remove-Item Env:WIO_ROOT -ErrorAction SilentlyContinue");
+            lines.Push("Remove-Item Env:WIO_HOME -ErrorAction SilentlyContinue");
+            if (removePath) {
+                lines.Push("$wioBin = '" + PowerShellEscape(bin) + "'");
+                lines.Push("$env:Path = [string]::Join(';', (($env:Path -split ';') | Where-Object { $_ -and ([string]::Compare($_.TrimEnd('\\', '/'), $wioBin.TrimEnd('\\', '/'), $true) -ne 0) }))");
+            }
+            return Std::Ok<string>(lines.Join("\n"));
+        }
+        if (shellId == "cmd") {
+            lines.Push("set \"WIO_ROOT=\"");
+            lines.Push("set \"WIO_HOME=\"");
+            if (removePath) {
+                lines.Push("REM Remove '" + bin + "' from PATH manually in this cmd.exe session.");
+            }
+            return Std::Ok<string>(lines.Join("\n"));
+        }
+        if (shellId == "sh" or shellId == "bash" or shellId == "zsh") {
+            lines.Push("unset WIO_ROOT");
+            lines.Push("unset WIO_HOME");
+            if (removePath) {
+                lines.Push("export PATH=$(printf '%s' \"$PATH\" | awk -v RS=: -v ORS=: '$0 != \"" +
+                    ShellEscape(bin) + "\"' | sed 's/:$//')");
+            }
+            return Std::Ok<string>(lines.Join("\n"));
+        }
+        return SelfHostedCli::UsageFailure<string>($"Unsupported shell '${shell}'. Expected powershell, cmd, or sh.");
+    }
+
+    fn ExecutePreview(action: string, args: string[], parser: ref Argonaut::Parser) -> Std::Result<i32> {
+        let rootArgument = parser.GetStringOr("WIO-ROOT", "");
+        let root = ResolveRoot(args[0usize], rootArgument);
+        if (root == "") {
+            return SelfHostedCli::Failure<i32>(
+                rootArgument == ""
+                    ? "Could not resolve a Wio toolchain root."
+                    : $"The provided WIO root does not look like a Wio toolchain root: ${Path::AbsoluteRaw(rootArgument)}"
+            );
+        }
+        let bin = ResolveBin(args[0usize], root);
+
+        if (action == "print") {
+            Console::PrintLine!(RenderSet?(
+                root,
+                bin,
+                parser.GetStringOr("SHELL", DefaultShell()),
+                parser.GetFlag("ADD-PATH")
+            ));
+            return Std::Ok<i32>(0);
+        }
+
+        if (action == "setup") {
+            Console::PrintLine!("No persistent environment changes were applied.");
+            Console::PrintLine!("This was a preview-only setup. If you want a persistent install, rerun with:");
+            mut command = "  wio env setup --wio-root " + root + " --set-user";
+            if (parser.GetFlag("ADD-PATH")) { command.Append(" --add-path"); }
+            Console::PrintLine!(command);
+            Console::PrintLine!("\nUse one of the following commands for the current shell:\n");
+            Console::PrintLine!(RenderSet?(root, bin, DefaultShell(), parser.GetFlag("ADD-PATH")));
+            return Std::Ok<i32>(0);
+        }
+
+        Console::PrintLine!("No persistent environment changes were applied.");
+        Console::PrintLine!("This was a preview-only removal. If you want a persistent cleanup, rerun with:");
+        mut command = "  wio env remove --wio-root " + root + " --set-user";
+        if (parser.GetFlag("REMOVE-PATH")) { command.Append(" --remove-path"); }
+        Console::PrintLine!(command);
+        Console::PrintLine!("\nUse one of the following commands for the current shell:\n");
+        Console::PrintLine!(RenderRemove?(
+            bin,
+            parser.GetStringOr("SHELL", DefaultShell()),
+            parser.GetFlag("REMOVE-PATH")
+        ));
+        return Std::Ok<i32>(0);
+    }
+
+    fn NormalizePath(value: string) -> string {
+        mut normalized = value.Trim().Replace("\\", "/");
+        while (normalized.Count() > 1usize and normalized.EndsWith("/")) {
+            normalized = normalized.Take(normalized.Count() - 1usize);
+        }
+        return Platform::IsWindows() ? normalized.ToLower() : normalized;
+    }
+
+    fn ProcessPathContains(bin: string) -> bool {
+        let processPath = Environment::Get("Path", Environment::Get("PATH", ""));
+        if (processPath == "") { return false; }
+        let expected = NormalizePath(bin);
+        for entry in processPath.Split(Platform::PathListSeparator()) {
+            if (NormalizePath(entry) == expected) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    fn PromptYesNo(prompt: string) -> Std::Result<bool> {
+        let response = Console::Input?(prompt + " [y/N] ");
+        let normalized = response.Trim().ToLower();
+        return Std::Ok<bool>(normalized == "y" or normalized == "yes");
+    }
+
+    fn ResolveRootAndBin(args: string[], parser: ref Argonaut::Parser, root: ref string, bin: ref string)
+        -> Std::UnitResult {
+        let rootArgument = parser.GetStringOr("WIO-ROOT", "");
+        root = ResolveRoot(args[0usize], rootArgument);
+        if (root == "") {
+            return SelfHostedCli::Failure<Std::ResultUnit>(
+                rootArgument == ""
+                    ? "Could not resolve a Wio toolchain root."
+                    : $"The provided WIO root does not look like a Wio toolchain root: ${Path::AbsoluteRaw(rootArgument)}"
+            );
+        }
+        bin = ResolveBin(args[0usize], root);
+        return Std::OkUnit();
+    }
+
+    fn Setup(args: string[], parser: ref Argonaut::Parser) -> Std::Result<i32> {
+        mut root = "";
+        mut bin = "";
+        ResolveRootAndBin?(args, parser, ref root, ref bin);
+
+        mut setUser = parser.GetFlag("SET-USER");
+        mut addPath = parser.GetFlag("ADD-PATH");
+        let noPrompt = parser.GetFlag("NO-PROMPT");
+        if (not setUser and not noPrompt) {
+            setUser = PromptYesNo?("Persist WIO_ROOT and WIO_HOME for the current user?");
+        }
+        if (setUser and not addPath and not noPrompt) {
+            addPath = PromptYesNo?("Add the Wio bin directory to PATH for the current user?");
+        }
+        if (not setUser) {
+            return ExecutePreview("setup", args, parser);
+        }
+
+        if (not Environment::SetUser("WIO_ROOT", root) or
+            not Environment::SetUser("WIO_HOME", root)) {
+            return SelfHostedCli::Failure<i32>("Could not persist WIO_ROOT and WIO_HOME for the current user.");
+        }
+        if (addPath and not Environment::AddUserPath(bin)) {
+            return SelfHostedCli::Failure<i32>($"Could not add the Wio bin directory to the user PATH: ${bin}");
+        }
+        Environment::Set("WIO_ROOT", root);
+        Environment::Set("WIO_HOME", root);
+
+        Console::PrintLine!("Updated user environment for Wio.");
+        Console::PrintLine!($"WIO_ROOT=${root}");
+        Console::PrintLine!($"WIO_HOME=${root}");
+        if (addPath) {
+            Console::PrintLine!($"PATH includes ${bin}");
+        }
+        Console::PrintLine!("Open a new terminal to pick up the persistent PATH changes cleanly.");
+        return Std::Ok<i32>(0);
+    }
+
+    fn RemovePersistent(args: string[], parser: ref Argonaut::Parser) -> Std::Result<i32> {
+        mut root = "";
+        mut bin = "";
+        ResolveRootAndBin?(args, parser, ref root, ref bin);
+
+        mut setUser = parser.GetFlag("SET-USER");
+        mut removePath = parser.GetFlag("REMOVE-PATH");
+        let noPrompt = parser.GetFlag("NO-PROMPT");
+        if (not setUser and not noPrompt) {
+            setUser = PromptYesNo?("Remove persistent Wio environment values for the current user?");
+        }
+        if (setUser and not removePath and not noPrompt) {
+            removePath = PromptYesNo?("Also remove the Wio bin directory from PATH?");
+        }
+        if (not setUser) {
+            return ExecutePreview("remove", args, parser);
+        }
+
+        if (not Environment::RemoveUser("WIO_ROOT") or
+            not Environment::RemoveUser("WIO_HOME")) {
+            return SelfHostedCli::Failure<i32>("Could not remove persistent Wio environment values.");
+        }
+        if (removePath and not Environment::RemoveUserPath(bin)) {
+            return SelfHostedCli::Failure<i32>($"Could not remove the Wio bin directory from the user PATH: ${bin}");
+        }
+        Environment::Remove("WIO_ROOT");
+        Environment::Remove("WIO_HOME");
+
+        Console::PrintLine!("Removed persistent Wio environment values for the current user.");
+        if (removePath) {
+            Console::PrintLine!($"PATH no longer includes ${bin}");
+        }
+        Console::PrintLine!("Open a new terminal to observe the cleaned environment.");
+        return Std::Ok<i32>(0);
+    }
+
+    fn Status(args: string[], parser: ref Argonaut::Parser) -> Std::Result<i32> {
+        mut root = "";
+        mut bin = "";
+        ResolveRootAndBin?(args, parser, ref root, ref bin);
+
+        let processRoot = Environment::Get("WIO_ROOT", "<unset>");
+        let processHome = Environment::Get("WIO_HOME", "<unset>");
+        let userRoot = Environment::GetUser("WIO_ROOT", "<unset>");
+        let userHome = Environment::GetUser("WIO_HOME", "<unset>");
+        let processPathState = ProcessPathContains(bin) ? "yes" : "no";
+        let userPathState = Environment::UserPathContains(bin) ? "yes" : "no";
+
+        Console::PrintLine!("Wio environment status\n");
+        Console::PrintLine!($"Resolved toolchain root : ${root}");
+        Console::PrintLine!($"Resolved bin directory  : ${bin}\n");
+        Console::PrintLine!("Current process");
+        Console::PrintLine!($"  WIO_ROOT              : ${processRoot}");
+        Console::PrintLine!($"  WIO_HOME              : ${processHome}");
+        Console::PrintLine!($"  PATH contains Wio bin : ${processPathState}\n");
+        let duplicates = Environment::DuplicateKeys();
+        if (Platform::IsWindows()) {
+            Console::PrintLine!(
+                duplicates.Empty()
+                    ? "Current shell duplicate env keys : none\n"
+                    : "Current shell duplicate env keys : " + duplicates.Join(", ") + "\n"
+            );
+        }
+        Console::PrintLine!(
+            Platform::IsWindows()
+                ? "Persistent user environment (registry)"
+                : "Persistent user environment (.profile)"
+        );
+        Console::PrintLine!($"  WIO_ROOT              : ${userRoot}");
+        Console::PrintLine!($"  WIO_HOME              : ${userHome}");
+        Console::PrintLine!($"  PATH contains Wio bin : ${userPathState}");
+        return Std::Ok<i32>(0);
+    }
+
+    fn BackendSmoke(args: string[]) -> Std::Result<bool> {
+        let repositoryRoot = SelfHostedCli::FindRepositoryRoot(args[0usize]);
+        let scratch = repositoryRoot == ""
+            ? Path::JoinAll([Environment::CacheDirectory(), "Wio", "doctor"])
+            : Path::JoinAll([repositoryRoot, ".wio-build", "doctor"]);
+        if (not FileSystem::TryEnsureDirectory(scratch)) {
+            return SelfHostedCli::Failure<bool>($"Could not create Wio doctor directory: ${scratch}");
+        }
+        let source = Path::Join(scratch, "backend-smoke.wio");
+        let output = Path::Join(scratch, "backend-smoke" + Processes::ExecutableSuffix());
+        let sourceLines: string[] = [
+            "use Std::Console as console;\n\n",
+            "fn Entry() -> i32 {\n",
+            "    console::PrintLine!(\"Wio backend smoke ok\");\n",
+            "    return 0;\n",
+            "}\n"
+        ];
+        let sourceText = sourceLines.Join("");
+        if (not FileSystem::TryWriteText(source, sourceText)) {
+            return SelfHostedCli::Failure<bool>($"Could not write Wio doctor source: ${source}");
+        }
+        let exitCode = SelfHostedCli::Run?(
+            SelfHostedCli::NativeCore(args[0usize]),
+            [source, "--run", "--output", output, "--intermediate-dir", scratch],
+            scratch
+        );
+        FileSystem::TryRemoveAll(scratch);
+        return Std::Ok<bool>(exitCode == 0);
+    }
+
+    fn Doctor(args: string[], parser: ref Argonaut::Parser) -> Std::Result<i32> {
+        mut root = "";
+        mut bin = "";
+        ResolveRootAndBin?(args, parser, ref root, ref bin);
+        mut issues: string[] = [];
+        if (not ProcessPathContains(bin)) {
+            issues.Push("The current shell PATH does not contain the active Wio bin directory.");
+        }
+        if (not Environment::HasUser("WIO_ROOT") or not Environment::HasUser("WIO_HOME")) {
+            issues.Push("The persistent user environment is missing WIO_ROOT and/or WIO_HOME.");
+        }
+        if (not Environment::UserPathContains(bin)) {
+            issues.Push("The persistent user PATH does not contain the Wio bin directory.");
+        }
+        if (not Environment::DuplicateKeys().Empty()) {
+            issues.Push("The current shell exposes duplicate environment keys (for example Path/PATH), which can break MSBuild and other .NET tools on Windows.");
+        }
+
+        Console::PrintLine!("Wio environment doctor\n");
+        if (issues.Empty()) {
+            Console::PrintLine!("No obvious environment problems were detected.");
+        }
+        else {
+            Console::PrintLine!("Detected issues:");
+            for issue in issues {
+                Console::PrintLine!($"- ${issue}");
+            }
+        }
+        Console::PrintLine!($"\nRecommended persistent install command:\nwio env setup --wio-root ${root} --set-user --add-path");
+        Console::PrintLine!($"\nRecommended persistent cleanup command:\nwio env remove --wio-root ${root} --set-user --remove-path");
+
+        if (parser.GetFlag("BACKEND-SMOKE")) {
+            Console::PrintLine!("\nBackend smoke:");
+            if (BackendSmoke?(args)) {
+                Console::PrintLine!("- Success: compile + run passed.");
+            }
+            else {
+                Console::PrintLine!("- Failed.");
+                return Std::Ok<i32>(1);
+            }
+        }
+        return Std::Ok<i32>(0);
+    }
+
+    fn Execute(args: string[]) -> Std::Result<i32> {
+        if (args.Count() < 3usize or SelfHostedGlobal::IsHelp(args[2usize])) {
+            Console::Print(Help());
+            return Std::Ok<i32>(0);
+        }
+        if (SelfHostedGlobal::IsVersion(args[2usize])) {
+            return SelfHostedCli::RunNativeVersion(args[0usize]);
+        }
+
+        let action = args[2usize];
+        if (action != "print" and action != "setup" and action != "status" and
+            action != "remove" and action != "doctor") {
+            let suggestion = SelfHostedCli::Suggest(action, ["print", "setup", "status", "remove", "doctor"]);
+            mut message = $"Unknown env subcommand: ${action}";
+            if (suggestion != "") {
+                message.Append($"\nDid you mean 'wio env ${suggestion}'?");
+            }
+            message.Append("\nRun 'wio env --help' to list available environment commands.");
+            return SelfHostedCli::UsageFailure<i32>(message);
+        }
+
+        mut parser = Parser?(action);
+        parser.Parse?(CommandArgs(action, args));
+        if (parser.GetFlag("HELP") or parser.GetFlag("HELP-SHORT")) {
+            Console::Print(parser.Help());
+            return Std::Ok<i32>(0);
+        }
+        if (parser.GetFlag("VERSION") or parser.GetFlag("VERSION-SHORT")) {
+            return SelfHostedCli::RunNativeVersion(args[0usize]);
+        }
+
+        if (action == "print") { return ExecutePreview(action, args, ref parser); }
+        if (action == "setup") { return Setup(args, ref parser); }
+        if (action == "remove") { return RemovePersistent(args, ref parser); }
+        if (action == "status") { return Status(args, ref parser); }
+        return Doctor(args, ref parser);
+    }
+}

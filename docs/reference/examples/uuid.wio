@@ -1,6 +1,6 @@
-use std::uuid as uuid;
+use Std::Uuid as Uuid;
 
 fn Entry() -> i32 {
-    let value = uuid::NewV4();
-    return uuid::IsValid(value) and uuid::Version(value) == 4 ? 0 : 1;
+    let value = Uuid::NewV4();
+    return Uuid::IsValid(value) and Uuid::Version(value) == 4 ? 0 : 1;
 }

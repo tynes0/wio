@@ -17,7 +17,7 @@ foreach(mode IN ITEMS build run)
         message(FATAL_ERROR "VM project ${mode} failed (${result}): ${output}\n${error}")
     endif()
     if(mode STREQUAL "run" AND
-       (NOT output MATCHES "up to date" OR NOT output MATCHES "native-bridge-project-ok"))
+       (NOT error MATCHES "up to date" OR NOT output MATCHES "native-bridge-project-ok"))
         message(FATAL_ERROR "Incremental VM project run failed: ${output}\n${error}")
     endif()
 endforeach()

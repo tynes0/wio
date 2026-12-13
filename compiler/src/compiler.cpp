@@ -1614,6 +1614,32 @@ namespace wio
             gAppData.sourcePackages.validate();
         }
 
+        bool hasExactStandardModuleSpelling(const std::filesystem::path& root,
+                                            const std::filesystem::path& relative)
+        {
+            auto directory = root;
+            for (const auto& component : relative)
+            {
+                if (component == "." || component == "..")
+                    return false;
+                bool found = false;
+                std::error_code error;
+                for (std::filesystem::directory_iterator entry(directory, error), end;
+                     !error && entry != end; entry.increment(error))
+                {
+                    if (entry->path().filename() == component)
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found || error)
+                    return false;
+                directory /= component;
+            }
+            return true;
+        }
+
         std::optional<std::filesystem::path> resolveModuleSourcePath(const std::string& modulePath, bool isStdLib,
                                                                      const std::filesystem::path& currentDir)
         {
@@ -1650,6 +1676,13 @@ namespace wio
                 std::error_code ec;
                 if (std::filesystem::exists(candidatePath, ec) && !ec)
                 {
+                    if (isStdLib && !hasExactStandardModuleSpelling(searchRoot, relativeModulePath))
+                    {
+                        Logger::get().addError("Standard library import 'Std::{}' has noncanonical spelling. "
+                                               "Std imports are case-sensitive; use the exact PascalCase filename.",
+                                               modulePath);
+                        return std::nullopt;
+                    }
                     std::filesystem::path resolvedPath =
                         isStdLib
                             ? candidatePath.lexically_normal().make_preferred()
@@ -2161,7 +2194,7 @@ namespace wio
             // Result references unresolved.
             if (!gAppData.flags.get_NoBuiltin())
             {
-                auto optionProgram = parseAndMerge("option", true, sourcePath.parent_path());
+                auto optionProgram = parseAndMerge("Option", true, sourcePath.parent_path());
                 finalStatements.insert(finalStatements.end(),
                                        std::make_move_iterator(optionProgram->statements.begin()),
                                        std::make_move_iterator(optionProgram->statements.end()));
@@ -2611,6 +2644,18 @@ namespace wio
         const bool moduleDeclaresTopLevelRealms = hasDeclaredTopLevelRealms(subProgram->statements);
 
         std::vector<std::string> moduleExportedSymbols = collectExportedSymbols(subProgram->statements);
+        if (isStdLib)
+        {
+            moduleExportedSymbols.clear();
+            for (const auto& statement : subProgram->statements)
+            {
+                const auto* realm = statement ? statement->as<RealmDeclaration>() : nullptr;
+                if (!realm || !realm->name || realm->name->token.value != "Std")
+                    continue;
+                for (const auto& name : collectExportedSymbols(realm->statements))
+                    moduleExportedSymbols.push_back("Std::" + name);
+            }
+        }
         metadataScope.stop();
         gAppData.moduleExportedSymbols[absolutePath] = moduleExportedSymbols;
         gAppData.moduleDeclaresTopLevelRealms[absolutePath] = moduleDeclaresTopLevelRealms;

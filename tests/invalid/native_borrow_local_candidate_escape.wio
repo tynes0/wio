@@ -1,4 +1,4 @@
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 [Native]
 fn Choose(caller: ref i32, local: ref i32, left: bool) -> ref i32;
 fn Escape(caller: ref i32) -> ref i32 {

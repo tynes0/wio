@@ -30,10 +30,10 @@ değerlerini doğrulayın. Hash uyuşmazlığı gösterir, yayıncı kimliğini 
 `hello.wio` dosyasını kaydedin:
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
-    console::PrintLine!("Hello from Wio.");
+    Console::PrintLine!("Hello from Wio.");
     return 0;
 }
 ```

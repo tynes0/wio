@@ -1,19 +1,19 @@
 # Result ve hata yönetimi
 
-`std::Result<T>`, başarılı T veya `ResultError` taşır. Normal çağrı Result'ı
+`Std::Result<T>`, başarılı T veya `ResultError` taşır. Normal çağrı Result'ı
 korur; kurtarma yöntemini çağıran seçer. `Option<T>` hata sözleşmesi olmadan
 var/yok durumu taşır. V1 standart hata modeli değil, açıkça seçilen yardımcı türdür.
 
 ```wio
-use std::result;
+use Std::Result;
 
-fn DoubleNonnegative(value: i32) -> std::Result<i32> {
+fn DoubleNonnegative(value: i32) -> Std::Result<i32> {
     if (value < 0) {
-        return std::Err<i32>(std::MakeResultError(
-            std::ResultDomain::custom, 1, 0i64, "Expected a nonnegative value"));
+        return Std::Err<i32>(Std::MakeResultError(
+            Std::ResultDomain::custom, 1, 0i64, "Expected a nonnegative value"));
     }
 
-    return std::Ok<i32>(value * 2);
+    return Std::Ok<i32>(value * 2);
 }
 
 fn Entry() -> i32 {
@@ -34,7 +34,7 @@ kaçınmak için değil, hata o yolu gerçekten sonlandırmalıysa kullanın.
 hatayı aktarır. Kapsamdan çıkan yerellerin temizliği yine yapılır. İki belirteç
 de hatasız fonksiyonu Result fonksiyonuna çevirmez.
 
-`std::UnitResult`, payload olmadan başarı için `Result<ResultUnit>` takma adıdır.
+`Std::UnitResult`, payload olmadan başarı için `Result<ResultUnit>` takma adıdır.
 İç içe türü tekrarlamak yerine bunu kullanın. Mevcut std uyumluluk takma adları
 da içerir; temizlik geçişi gereksiz genel yazımları kaldırır `*`.
 

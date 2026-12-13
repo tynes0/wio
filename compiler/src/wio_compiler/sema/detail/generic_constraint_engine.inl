@@ -557,84 +557,84 @@
             static const std::array<GenericConstraintTraitDescriptor, 12> descriptors = {{
                 {
                     .kind = GenericConstraintTraitKind::IsInteger,
-                    .canonicalQualifiedName = "std::traits::IsInteger",
+                    .canonicalQualifiedName = "Std::Traits::IsInteger",
                     .shortName = "IsInteger",
                     .predicate = isIntegerConstraintType,
                     .candidateTypes = getIntegerConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsNumeric,
-                    .canonicalQualifiedName = "std::traits::IsNumeric",
+                    .canonicalQualifiedName = "Std::Traits::IsNumeric",
                     .shortName = "IsNumeric",
                     .predicate = isNumericConstraintType,
                     .candidateTypes = getNumericConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsFloating,
-                    .canonicalQualifiedName = "std::traits::IsFloating",
+                    .canonicalQualifiedName = "Std::Traits::IsFloating",
                     .shortName = "IsFloating",
                     .predicate = isFloatingConstraintType,
                     .candidateTypes = getFloatingConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsSigned,
-                    .canonicalQualifiedName = "std::traits::IsSigned",
+                    .canonicalQualifiedName = "Std::Traits::IsSigned",
                     .shortName = "IsSigned",
                     .predicate = isSignedConstraintType,
                     .candidateTypes = getSignedConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsUnsigned,
-                    .canonicalQualifiedName = "std::traits::IsUnsigned",
+                    .canonicalQualifiedName = "Std::Traits::IsUnsigned",
                     .shortName = "IsUnsigned",
                     .predicate = isUnsignedConstraintType,
                     .candidateTypes = getUnsignedConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsEnum,
-                    .canonicalQualifiedName = "std::traits::IsEnum",
+                    .canonicalQualifiedName = "Std::Traits::IsEnum",
                     .shortName = "IsEnum",
                     .predicate = isEnumConstraintType,
                     .candidateTypes = getNoConcreteConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsFlagset,
-                    .canonicalQualifiedName = "std::traits::IsFlagset",
+                    .canonicalQualifiedName = "Std::Traits::IsFlagset",
                     .shortName = "IsFlagset",
                     .predicate = isFlagsetConstraintType,
                     .candidateTypes = getNoConcreteConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsObject,
-                    .canonicalQualifiedName = "std::traits::IsObject",
+                    .canonicalQualifiedName = "Std::Traits::IsObject",
                     .shortName = "IsObject",
                     .predicate = isObjectConstraintType,
                     .candidateTypes = getNoConcreteConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsComponent,
-                    .canonicalQualifiedName = "std::traits::IsComponent",
+                    .canonicalQualifiedName = "Std::Traits::IsComponent",
                     .shortName = "IsComponent",
                     .predicate = isComponentConstraintType,
                     .candidateTypes = getNoConcreteConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsInterface,
-                    .canonicalQualifiedName = "std::traits::IsInterface",
+                    .canonicalQualifiedName = "Std::Traits::IsInterface",
                     .shortName = "IsInterface",
                     .predicate = isInterfaceConstraintType,
                     .candidateTypes = getNoConcreteConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsArray,
-                    .canonicalQualifiedName = "std::traits::IsArray",
+                    .canonicalQualifiedName = "Std::Traits::IsArray",
                     .shortName = "IsArray",
                     .predicate = isArrayConstraintType,
                     .candidateTypes = getNoConcreteConstraintCandidateTypes
                 },
                 {
                     .kind = GenericConstraintTraitKind::IsReference,
-                    .canonicalQualifiedName = "std::traits::IsReference",
+                    .canonicalQualifiedName = "Std::Traits::IsReference",
                     .shortName = "IsReference",
                     .predicate = isReferenceConstraintType,
                     .candidateTypes = getNoConcreteConstraintCandidateTypes
@@ -668,7 +668,7 @@
                     continue;
 
                 auto structType = unwrapped.AsFast<StructType>();
-                if (structType && structType->name == descriptor.shortName && structType->scopePath == "std::traits")
+                if (structType && structType->name == descriptor.shortName && structType->scopePath == "Std::Traits")
                     return &descriptor;
             }
 
@@ -945,7 +945,7 @@
 
                     WIO_LOG_ADD_ERROR(
                         errorLocation,
-                        "{} must use fully concrete type constraints or supported predicates like std::traits::IsInteger<{}>.",
+                        "{} must use fully concrete type constraints or supported predicates like Std::Traits::IsInteger<{}>.",
                         attributeName,
                         expectedParameterName
                     );
@@ -960,7 +960,7 @@
 
             WIO_LOG_ADD_ERROR(
                 errorLocation,
-                "{} supports concrete types{} or supported predicates like std::traits::IsInteger<{}> and std::traits::IsNumeric<{}>.",
+                "{} supports concrete types{} or supported predicates like Std::Traits::IsInteger<{}> and Std::Traits::IsNumeric<{}>.",
                 attributeName,
                 allowBoolLiteral ? ", boolean constants" : "",
                 expectedParameterName,

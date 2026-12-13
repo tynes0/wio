@@ -31,7 +31,7 @@ if __name__ == "__main__":
         project="NumericBuilder.csproj", assembly="NumericBuilder", stage="n03", title="N03 numeric builder",
         cases=("growing-rows", "clear-integers", "reserved-floats"), expected=expected,
         contracts="Exact integers; float G6/classic/nearest; direct append; capacity64 or count*16; owning snapshots; full UTF8 FNV",
-        artifacts=("std/builders.wio", "runtime/include/std_builders.h", "runtime/include/value_format.h",
+        artifacts=("std/Builders.wio", "runtime/include/std_builders.h", "runtime/include/value_format.h",
                    "runtime/include/integer_format.h", "runtime/include/floating_format.h",
                    "runtime/include/intrinsics.h", "vm/src/string_intrinsics.cpp", "vm/src/machine.cpp",
                    "compiler/src/wio_compiler/wir/numeric_append_optimizer.cpp",

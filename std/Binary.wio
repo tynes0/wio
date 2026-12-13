@@ -1,0 +1,87 @@
+use Std::Builders as Builders;
+use Std::Result as Results;
+
+realm Std
+{
+    realm Binary
+    {
+        const Magic: u32 = 0x314f4957u32;
+
+        component Frame
+        {
+            public version: u16;
+
+            public flags: u16;
+
+            public payload: u8[];
+
+            OnConstruct(version: u16, flags: u16, payload: u8[])
+            {
+                self.version = version;
+                self.flags = flags;
+                self.payload = payload;
+            }
+
+        }
+
+        fn EncodeFrame(payload: u8[], version: u16, flags: u16) -> u8[]
+        {
+            let writer = Builders::ByteWriter(16usize + payload.Count());
+            writer.WriteU32LE(Magic);
+            writer.WriteU16LE(version);
+            writer.WriteU16LE(flags);
+            writer.WriteU64LE(payload.Count() fit u64);
+            writer.WriteBytes(payload);
+            return writer.ToArray();
+        }
+
+        fn EncodeFrame(payload: u8[], version: u16) -> u8[]
+        {
+            return EncodeFrame(payload, version, 0u16);
+        }
+
+        fn DecodeFrame(bytes: u8[], maximumPayload: usize) -> Std::Result<Frame>
+        {
+            let reader = Builders::ByteReader(bytes);
+            let magic = reader.ReadU32LE();
+            let version = reader.ReadU16LE();
+            let flags = reader.ReadU16LE();
+            let length = reader.ReadU64LE();
+            if (magic.IsError() or version.IsError() or flags.IsError() or length.IsError())
+            {
+                return Std::Err<Frame>(Std::MakeResultError(
+                    Std::ResultDomain::custom, 1, "Binary frame header is truncated."));
+            }
+
+            if (magic.Value() != Magic)
+            {
+                return Std::Err<Frame>(Std::MakeResultError(
+                    Std::ResultDomain::custom, 2, "Binary frame magic is invalid."));
+            }
+
+            if (length.Value() > (maximumPayload fit u64) or
+                length.Value() > (reader.Remaining() fit u64))
+            {
+                return Std::Err<Frame>(Std::MakeResultError(
+                    Std::ResultDomain::custom, 3, "Binary frame payload length is invalid."));
+            }
+
+            let payload = reader.ReadBytes((length.Value() fit usize));
+            if (payload.IsError() or reader.Remaining() != 0usize)
+            {
+                return Std::Err<Frame>(Std::MakeResultError(
+                    Std::ResultDomain::custom, 4, "Binary frame contains malformed trailing data."));
+            }
+
+            return Std::Ok(Frame(version.Value(), flags.Value(), payload.Value()));
+        }
+
+        fn DecodeFrame(bytes: u8[]) -> Std::Result<Frame>
+        {
+            return DecodeFrame(bytes, 64usize * 1024usize * 1024usize);
+        }
+
+    }
+
+    type BinaryFrame = Binary::Frame;
+}

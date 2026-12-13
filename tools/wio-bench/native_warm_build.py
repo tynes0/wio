@@ -100,7 +100,7 @@ def scenario(options, name):
             (project / "fixture.h").write_text(
                 "#pragma once\ninline int NativeAnswer(int n) { return n + 1; }\n", encoding="utf-8"
             )
-            entry = project / "main.wio"
+            entry = project / "Main.wio"
             native_arguments = ["--include-dir", str(project)]
             stem = "header"
         else:

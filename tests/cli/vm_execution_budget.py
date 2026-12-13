@@ -154,7 +154,7 @@ instructionLimit = "{budget}"
             with self.subTest(value=value):
                 self.execute([WIO, "project", "build", "--project", project, "--backend", "vm",
                               "--vm-instruction-limit", value], success=False)
-        self.assertIn("requires --backend vm", self.execute(
+        self.assertIn("only with --backend vm", self.execute(
             [WIO, "project", "build", "--project", project, "--vm-instruction-limit", "0"], success=False))
         library = self.project("library", "1", "shared")
         self.assertIn("executables only", self.execute(

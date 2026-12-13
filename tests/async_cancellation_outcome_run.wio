@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::async as futures;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Async as futures;
+use Std::Console as Console;
 
 async fn SlowValue() -> i32 {
     await futures::Sleep(5000u64);
@@ -8,14 +8,14 @@ async fn SlowValue() -> i32 {
 }
 
 fn Entry() {
-    let source = futures::CancellationSource();
+    let source = Std::CancellationSource();
     source.Cancel();
 
     let outcome = futures::TryWithCancellation<i32>(
         SlowValue(), source.Token()).Block();
-    assert::That(outcome.IsNone(), "cancelled task must produce a recoverable None outcome");
-    assert::That(source.IsCancelled(), "cancellation source must remain observable");
+    Assert::That(outcome.IsNone(), "cancelled task must produce a recoverable None outcome");
+    Assert::That(source.IsCancelled(), "cancellation source must remain observable");
 
     futures::ShutdownRuntime();
-    console::WriteLine("async-cancellation-outcome-ok");
+    Console::WriteLine("async-cancellation-outcome-ok");
 }

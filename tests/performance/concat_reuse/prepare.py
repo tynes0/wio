@@ -124,10 +124,10 @@ def prepare(args, fixture=None):
             raise RuntimeError("Allocation checksum mismatch")
     artifacts = [p for p in folder.iterdir() if p.is_file() and p.suffix != ".json"]
     artifacts += [wio, runtime, vm, cxx, dotnet, args.runner.resolve(), folder / ("csharp/" + fixture["assembly"] + ".dll"),
-                  folder / ("csharp/" + fixture["assembly"] + ".runtimeconfig.json"), ROOT / "std/benchmark.wio",
+                  folder / ("csharp/" + fixture["assembly"] + ".runtimeconfig.json"), ROOT / "std/Benchmark.wio",
                   ROOT / "runtime/include/std_benchmark.h", ROOT / "runtime/include/text.h",
                   ROOT / "runtime/include/wio_benchmark_allocations.h", ROOT / "runtime/include/benchmark_memory.h",
-                  ROOT / "std/json.wio", ROOT / "std/serialization.wio", ROOT / "runtime/include/std_serialization.h"]
+                  ROOT / "std/Json.wio", ROOT / "std/Serialization.wio", ROOT / "runtime/include/std_serialization.h"]
     artifacts += [ROOT / "compiler/src/wio_compiler/codegen/wir_cpp_storage_plan.cpp",
                   ROOT / "compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp",
                   ROOT / "compiler/include/wio/codegen/wir_cpp_storage_plan.h"]

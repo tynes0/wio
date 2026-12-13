@@ -1,15 +1,15 @@
-use std::attribute as attr;
-use std::async as tasks;
-use std::concurrency as concurrency;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Async as tasks;
+use Std::Concurrency as Concurrency;
+use Std::Console as Console;
 
-let entries = concurrency::AtomicI64();
-let exits = concurrency::AtomicI64();
-let drops = concurrency::AtomicI64();
+let entries = Std::AtomicI64();
+let exits = Std::AtomicI64();
+let drops = Std::AtomicI64();
 
 fn Check(value: bool)
 {
-    if (not value) std::Panic("cancelled pipeline state mismatch");
+    if (not value) Std::Panic("cancelled pipeline state mismatch");
 }
 
 [From(attr::PreProcessor)]
@@ -26,7 +26,7 @@ object After
 {
     public fn After(result: i32)
     {
-        std::Panic("cancelled pipeline must not run Post");
+        Std::Panic("cancelled pipeline must not run Post");
     }
 }
 
@@ -61,11 +61,11 @@ async fn Pending() -> i32
 
 fn Entry() -> i32
 {
-    let source = tasks::CancellationSource();
+    let source = Std::CancellationSource();
     source.Cancel();
     let result = tasks::TryWithCancellation<i32>(Pending(), source.Token()).Block();
     tasks::ShutdownRuntime();
     Check(result.IsNone() and entries.Load() == 1i64 and exits.Load() == 1i64 and drops.Load() == 1i64);
-    console::PrintLine("async-pipeline-cancellation-cleanup-ok");
+    Console::PrintLine("async-pipeline-cancellation-cleanup-ok");
     return 0;
 }

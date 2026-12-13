@@ -1,5 +1,5 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 [From(attr::Validator<any>)]
 object AcceptValidator {
@@ -14,6 +14,6 @@ attribute Accepted();
 fn Work() -> i32 { return 42; }
 
 fn Entry() -> i32 {
-    console::PrintLine("attribute-compile-time-validator-ok");
+    Console::PrintLine("attribute-compile-time-validator-ok");
     return Work() == 42 ? 0 : 1;
 }

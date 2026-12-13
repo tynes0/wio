@@ -1,0 +1,184 @@
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Result as Results;
+use ToolingSupport as tools;
+
+fn PrintUsage() {
+    Console::PrintLine!("Wio source tool: run_host_interop");
+    Console::PrintLine!("Required:");
+    Console::PrintLine!("  --wio-file <path>");
+    Console::PrintLine!("  --host-source <path>");
+    Console::PrintLine!("Optional:");
+    Console::PrintLine!("  --build-dir <dir>     (default: build)");
+    Console::PrintLine!("  --config <cfg>        (default: Debug)");
+    Console::PrintLine!("  --target <shared|static> (default: shared)");
+    Console::PrintLine!("  --output-name <name>");
+    Console::PrintLine!("  --configure");
+    Console::PrintLine!("  --no-run");
+    Console::PrintLine!("  --library-arg <value> (repeatable; passed to the host executable)");
+    Console::PrintLine!("  --host-arg <value>    (repeatable; passed to g++)");
+    Console::PrintLine!("  --wio-arg <value>     (repeatable; passed to the Wio compiler)");
+}
+
+fn ExecutableName(baseName: string) -> string {
+    return baseName + Processes::ExecutableSuffix();
+}
+
+fn SharedLibraryName(baseName: string) -> string {
+    return baseName + Processes::SharedLibrarySuffix();
+}
+
+fn StaticLibraryName(baseName: string) -> string {
+    return baseName + Processes::StaticLibrarySuffix();
+}
+
+fn FindWioExecutable(repoRoot: string, buildDir: string, config: string) -> string {
+    return tools::FindExistingPath([
+        Path::JoinAll([repoRoot, buildDir, "app", config, ExecutableName("wio")]),
+        Path::JoinAll([repoRoot, buildDir, "app", ExecutableName("wio")]),
+        Path::JoinAll([repoRoot, buildDir, "app", config, ExecutableName("wio_app")]),
+        Path::JoinAll([repoRoot, buildDir, "app", ExecutableName("wio_app")])
+    ]);
+}
+
+fn RunChecked(command: string, args: string[], workingDirectory: string, label: string) -> Std::Result<Std::ResultUnit> {
+    let runResult = Processes::Run(command, args, workingDirectory);
+    if (runResult.IsError()) {
+        return Std::Err<Std::ResultUnit>(runResult.ErrorValue());
+    }
+
+    let exitCode = runResult.Value();
+    if (exitCode != 0) {
+        return tools::ToolError<Std::ResultUnit>($"${label} failed with exit code ${exitCode}");
+    }
+
+    return Std::OkUnit();
+}
+
+fn EnsureToolchain(repoRoot: string, buildDir: string, config: string, configure: bool) -> Std::Result<tools::ToolchainInfo> {
+    let buildRoot = Path::Join(repoRoot, buildDir);
+    let interopDir = Path::Join(buildRoot, "interop");
+    if (not FileSystem::TryEnsureDirectory(interopDir)) {
+        return tools::ToolError<tools::ToolchainInfo>($"Could not create interop directory: ${interopDir}");
+    }
+
+    mut wioExe = FindWioExecutable(repoRoot, buildDir, config);
+    let cmakeCache = Path::Join(buildRoot, "CMakeCache.txt");
+    if (configure or wioExe == "") {
+        if (configure or not FileSystem::Exists(cmakeCache)) {
+            RunChecked?("cmake", ["-S", repoRoot, "-B", buildRoot], repoRoot, "CMake configure");
+        }
+
+        RunChecked?("cmake", ["--build", buildRoot, "--config", config], repoRoot, "CMake build");
+        wioExe = FindWioExecutable(repoRoot, buildDir, config);
+    }
+
+    if (wioExe == "") {
+        return tools::ToolError<tools::ToolchainInfo>($"Could not locate a built wio executable under ${buildRoot}");
+    }
+
+    mut info = tools::ToolchainInfo();
+    info.repoRoot = repoRoot;
+    info.buildDir = buildDir;
+    info.config = config;
+    info.buildRoot = buildRoot;
+    info.interopDir = interopDir;
+    info.wioExe = wioExe;
+    info.runtimeStaticLibrary = tools::FindRuntimeStaticLibrary(repoRoot, buildDir);
+    return Std::Ok<tools::ToolchainInfo>(info);
+}
+
+fn Run(args: string[]) -> Std::Result<i32> {
+    if (tools::HasFlag(args, "--help")) {
+        PrintUsage();
+        return Std::Ok<i32>(0);
+    }
+
+    let repoRoot = FileSystem::CurrentPathRaw();
+    let buildDir = tools::OptionValueOr(args, "--build-dir", "build");
+    let config = tools::OptionValueOr(args, "--config", "Debug");
+    let target = tools::OptionValueOr(args, "--target", "shared");
+    let configure = tools::HasFlag(args, "--configure");
+    let noRun = tools::HasFlag(args, "--no-run");
+
+    if (target != "shared" and target != "static") {
+        return tools::ToolError<i32>($"Unsupported target '${target}'. Expected 'shared' or 'static'.");
+    }
+
+    let wioFile = tools::RequireOption?(args, "--wio-file", "--wio-file");
+    let hostSource = tools::RequireOption?(args, "--host-source", "--host-source");
+    let resolvedWioFile = tools::ResolveExistingFile?(repoRoot, wioFile, "Wio source file");
+    let resolvedHostSource = tools::ResolveExistingFile?(repoRoot, hostSource, "Host source file");
+    let toolchain = EnsureToolchain?(repoRoot, buildDir, config, configure);
+
+    mut outputName = tools::OptionValueOr(args, "--output-name", "");
+    if (outputName == "") {
+        outputName = Path::FileNameWithoutExtension(resolvedWioFile);
+    }
+
+    mut libraryOutput = Path::Join(toolchain.interopDir, StaticLibraryName(outputName));
+    if (target == "shared") {
+        libraryOutput = Path::Join(toolchain.interopDir, SharedLibraryName(outputName));
+    }
+    let hostOutput = Path::Join(toolchain.interopDir, ExecutableName(outputName + ".host"));
+
+    mut wioCompilerArgs: string[] = [
+        resolvedWioFile,
+        "--target", target,
+        "--output", libraryOutput
+    ];
+    for extraArg in tools::CollectOptionValues(args, "--wio-arg") {
+        wioCompilerArgs.Push(extraArg);
+    }
+
+    RunChecked?(toolchain.wioExe, wioCompilerArgs, repoRoot, "Wio host-interop compile");
+
+    mut hostCompilerArgs: string[] = [
+        "-std=c++20",
+        "-I", Path::JoinAll([repoRoot, "sdk", "include"]),
+        resolvedHostSource
+    ];
+    if (target == "static") {
+        hostCompilerArgs.Push(libraryOutput);
+        if (toolchain.runtimeStaticLibrary != "") {
+            hostCompilerArgs.Push(toolchain.runtimeStaticLibrary);
+        }
+    }
+    for extraArg in tools::CollectOptionValues(args, "--host-arg") {
+        hostCompilerArgs.Push(extraArg);
+    }
+    hostCompilerArgs.Push("-o");
+    hostCompilerArgs.Push(hostOutput);
+
+    RunChecked?("g++", hostCompilerArgs, repoRoot, "Host C++ compile");
+
+    Console::PrintLine!($"Library : ${libraryOutput}");
+    Console::PrintLine!($"Host EXE: ${hostOutput}");
+
+    if (not noRun) {
+        mut hostRuntimeArgs: string[] = [];
+        if (target == "shared") {
+            hostRuntimeArgs.Push(libraryOutput);
+        }
+        for extraArg in tools::CollectOptionValues(args, "--library-arg") {
+            hostRuntimeArgs.Push(extraArg);
+        }
+
+        RunChecked?(hostOutput, hostRuntimeArgs, repoRoot, "Host executable run");
+    }
+
+    return Std::Ok<i32>(0);
+}
+
+fn Entry(args: string[]) -> i32 {
+    let result = Run(args);
+    if (result.IsError()) {
+        let error = result.ErrorValue();
+        Console::PrintLine!(error.message);
+        return 1;
+    }
+
+    return result.Value();
+}

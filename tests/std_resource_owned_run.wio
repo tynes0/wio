@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::resource as resource;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Resource as Resource;
 
 mut closeCount: i32 = 0;
 mut lastClosed: i32 = 0;
@@ -11,42 +11,42 @@ fn CloseValue(value: i32) {
 }
 
 fn DisposeExplicitly() {
-    let owner = resource::MakeOwned<i32>(17, CloseValue);
+    let owner = Resource::MakeOwned<i32>(17, CloseValue);
     let shared = owner;
 
-    assert::ExpectEqual(shared.Value(), 17, "shared owner handles observe the same resource");
+    Assert::ExpectEqual(shared.Value(), 17, "shared owner handles observe the same resource");
     let borrowed = owner.Borrow();
-    assert::ExpectEqual(borrowed.Value(), 17, "Borrow creates a non-closing handle view");
-    assert::ExpectTrue(owner.Dispose(), "the first Dispose closes the resource");
-    assert::ExpectFalse(shared.Dispose(), "Dispose is idempotent across shared owner handles");
+    Assert::ExpectEqual(borrowed.Value(), 17, "Borrow creates a non-closing handle view");
+    Assert::ExpectTrue(owner.Dispose(), "the first Dispose closes the resource");
+    Assert::ExpectFalse(shared.Dispose(), "Dispose is idempotent across shared owner handles");
 }
 
 fn DisposeAutomatically() {
-    let owner = resource::MakeOwned<i32>(23, CloseValue);
-    assert::ExpectEqual(owner.Value(), 23, "owned resources expose their live value");
+    let owner = Resource::MakeOwned<i32>(23, CloseValue);
+    Assert::ExpectEqual(owner.Value(), 23, "owned resources expose their live value");
 }
 
 fn ReleaseOwnership() -> i32 {
-    let owner = resource::MakeOwned<i32>(31, CloseValue);
+    let owner = Resource::MakeOwned<i32>(31, CloseValue);
     return owner.Release();
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(resource::LiveResourceCount(), 0usize, "resource diagnostics start empty");
+    Assert::ExpectEqual(Resource::LiveResourceCount(), 0usize, "resource diagnostics start empty");
     DisposeExplicitly();
-    assert::ExpectEqual(closeCount, 1, "explicit disposal closes exactly once");
-    assert::ExpectEqual(lastClosed, 17, "the closer receives the owned value");
-    assert::ExpectEqual(resource::LiveResourceCount(), 0usize, "disposed resources leave the live registry");
+    Assert::ExpectEqual(closeCount, 1, "explicit disposal closes exactly once");
+    Assert::ExpectEqual(lastClosed, 17, "the closer receives the owned value");
+    Assert::ExpectEqual(Resource::LiveResourceCount(), 0usize, "disposed resources leave the live registry");
 
     DisposeAutomatically();
-    assert::ExpectEqual(closeCount, 2, "OnDestruct closes a live resource");
-    assert::ExpectEqual(lastClosed, 23, "automatic disposal uses the same closer");
-    assert::ExpectEqual(resource::LiveResourceCount(), 0usize, "automatic cleanup leaves no live resource");
+    Assert::ExpectEqual(closeCount, 2, "OnDestruct closes a live resource");
+    Assert::ExpectEqual(lastClosed, 23, "automatic disposal uses the same closer");
+    Assert::ExpectEqual(Resource::LiveResourceCount(), 0usize, "automatic cleanup leaves no live resource");
 
-    assert::ExpectEqual(ReleaseOwnership(), 31, "Release transfers the raw value");
-    assert::ExpectEqual(closeCount, 2, "released resources are not closed by the old owner");
-    assert::ExpectEqual(resource::LiveResourceCount(), 0usize, "released resources transfer out of the registry");
+    Assert::ExpectEqual(ReleaseOwnership(), 31, "Release transfers the raw value");
+    Assert::ExpectEqual(closeCount, 2, "released resources are not closed by the old owner");
+    Assert::ExpectEqual(Resource::LiveResourceCount(), 0usize, "released resources transfer out of the registry");
 
-    console::PrintLine("std-resource-owned-ok");
+    Console::PrintLine("std-resource-owned-ok");
     return 0;
 }

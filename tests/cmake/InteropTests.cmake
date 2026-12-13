@@ -39,7 +39,7 @@ set_tests_properties(
 
 add_wio_success_test(
     wio_test_wio_tool_run_host_interop_dry_run
-    "${CMAKE_SOURCE_DIR}/scripts/wio/run_host_interop.wio"
+    "${CMAKE_SOURCE_DIR}/scripts/wio/RunHostInterop.wio"
 )
 wio_test_labels(wio_test_wio_tool_run_host_interop_dry_run interop)
 
@@ -360,7 +360,7 @@ add_wio_shared_host_interop_test(
     wio_test_sdk_013_parity_host_interop
     "${CMAKE_SOURCE_DIR}/tests/native/sdk_013_parity_library.wio"
     "${CMAKE_SOURCE_DIR}/tests/native/sdk_013_parity_host.cpp"
-    "SDK 0.13 parity: version=0\\.[0-9]+\\.[0-9]+ text-codepoints=10 generic=std::Option<i32>"
+    "SDK 0.13 parity: version=0\\.[0-9]+\\.[0-9]+ text-codepoints=10 generic=Std::Option<i32>"
 )
 wio_test_labels(wio_test_sdk_013_parity_host_interop interop traceability)
 

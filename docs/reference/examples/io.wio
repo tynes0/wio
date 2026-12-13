@@ -1,6 +1,6 @@
-use std::io as io;
+use Std::Io as Io;
 
 fn Entry() -> i32 {
-    let mode = io::OpenMode::read.With(io::OpenMode::binary);
-    return io::HasOpenModeFlag(mode, io::OpenMode::read) ? 0 : 1;
+    let mode = Std::FileOpenMode::read.With(Std::FileOpenMode::binary);
+    return Io::HasOpenModeFlag(mode, Std::FileOpenMode::read) ? 0 : 1;
 }

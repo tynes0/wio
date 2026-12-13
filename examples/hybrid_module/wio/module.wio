@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 mut gCounter: i32 = 0;
 
@@ -10,7 +10,7 @@ fn RuntimeAbi() -> u32 {
 @ModuleLoad
 fn BootModule() -> i32 {
     gCounter = 10;
-    console::Print!("BootModule");
+    Console::Print!("BootModule");
     return 0;
 }
 
@@ -21,7 +21,7 @@ fn TickModule(deltaTime: f32) {
 
 @ModuleUnload
 fn StopModule() {
-    console::Print!("StopModule");
+    Console::Print!("StopModule");
 }
 
 @Export

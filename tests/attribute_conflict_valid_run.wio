@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 attribute json() for component conflicts serialization;
 attribute secret() for field conflicts visibility;
@@ -8,6 +8,6 @@ component Record with json {
 }
 
 fn Entry() -> i32 {
-    console::PrintLine("attribute-conflict-ok");
+    Console::PrintLine("attribute-conflict-ok");
     return 0;
 }

@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 object ArgumentConverter<T> {
     public value: T;
@@ -50,13 +50,13 @@ fn Entry() -> i32 {
     let genericStorage = TypedStorage<string>("stored");
     let typedStorage = TypedStorage<i32>(21, 42);
 
-    assert::ExpectEqual(generic.Kind(), "generic", "generic primary should remain active for other types");
-    assert::ExpectEqual(generic.Get(), "hello", "generic primary should preserve its T value");
-    assert::ExpectEqual(typed.Kind(), "i32", "i32 should select the explicit specialization");
-    assert::ExpectEqual(typed.Get(), 42, "explicit specialization should use its own implementation");
-    assert::ExpectEqual(genericStorage.value, "stored", "generic component primary should remain available");
-    assert::ExpectEqual(typedStorage.doubled, 42, "component specialization should expose its own field layout and constructor");
+    Assert::ExpectEqual(generic.Kind(), "generic", "generic primary should remain active for other types");
+    Assert::ExpectEqual(generic.Get(), "hello", "generic primary should preserve its T value");
+    Assert::ExpectEqual(typed.Kind(), "i32", "i32 should select the explicit specialization");
+    Assert::ExpectEqual(typed.Get(), 42, "explicit specialization should use its own implementation");
+    Assert::ExpectEqual(genericStorage.value, "stored", "generic component primary should remain available");
+    Assert::ExpectEqual(typedStorage.doubled, 42, "component specialization should expose its own field layout and constructor");
 
-    console::Print("Generic object specialization: ok");
+    Console::Print("Generic object specialization: ok");
     return 0;
 }

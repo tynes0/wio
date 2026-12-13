@@ -1,17 +1,17 @@
-use std::console as console;
-use std::fs as fs;
-use std::path as path;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
 
 fn Entry() -> i32 {
-    let root = path::Join4("build", "wio_std", "fs", "executable");
-    let launcher = path::Join(root, "launcher.sh");
-    fs::RemoveAll!(root);
+    let root = Path::Join4("build", "wio_std", "fs", "executable");
+    let launcher = Path::Join(root, "launcher.sh");
+    FileSystem::RemoveAll!(root);
 
-    let wrote = fs::WriteTextEnsured(launcher, "#!/usr/bin/env sh\nexit 0\n").IsOk();
-    let marked = fs::MakeExecutable(launcher).IsOk();
-    let executable = fs::IsExecutable(launcher);
-    let removed = fs::RemoveAll(root).IsOk();
+    let wrote = FileSystem::WriteTextEnsured(launcher, "#!/usr/bin/env sh\nexit 0\n").IsOk();
+    let marked = FileSystem::MakeExecutable(launcher).IsOk();
+    let executable = FileSystem::IsExecutable(launcher);
+    let removed = FileSystem::RemoveAll(root).IsOk();
 
-    console::Print($"Std fs executable: ${wrote}/${marked}/${executable}/${removed}");
+    Console::Print($"Std fs executable: ${wrote}/${marked}/${executable}/${removed}");
     return 0;
 }

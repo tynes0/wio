@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 component Pair {
     x: i32;
@@ -29,11 +29,11 @@ fn Entry() -> i32 {
     let dynamicScore = Read(ref values[0usize]);
     let staticScore = Read(ref fixed[1usize]);
 
-    assert::ExpectEqual(values[0usize].x, 11, "ref values[index] should keep dynamic array elements mutable");
-    assert::ExpectEqual(dynamicScore, 13, "view values[index] should read through the same element");
-    assert::ExpectEqual(fixed[1usize].x, 17, "ref fixed[index] should keep static array elements mutable");
-    assert::ExpectEqual(staticScore, 25, "view fixed[index] should read through the same static element");
+    Assert::ExpectEqual(values[0usize].x, 11, "ref values[index] should keep dynamic array elements mutable");
+    Assert::ExpectEqual(dynamicScore, 13, "view values[index] should read through the same element");
+    Assert::ExpectEqual(fixed[1usize].x, 17, "ref fixed[index] should keep static array elements mutable");
+    Assert::ExpectEqual(staticScore, 25, "view fixed[index] should read through the same static element");
 
-    console::Print("Ref indexed element: ok");
+    Console::Print("Ref indexed element: ok");
     return 0;
 }

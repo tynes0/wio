@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn BuildCount(factory: fn() -> Dict<string, i32>) -> i32 {
     return factory().Count() fit i32;
@@ -17,6 +17,6 @@ fn Entry() -> i32 {
     let arrayCount = BuildArrayCount(() => []);
     let treeCount = BuildTreeCount(() => ({< >}));
 
-    console::Print($"Factory chain: ${mapCount}/${arrayCount}/${treeCount}");
+    Console::Print($"Factory chain: ${mapCount}/${arrayCount}/${treeCount}");
     return 0;
 }

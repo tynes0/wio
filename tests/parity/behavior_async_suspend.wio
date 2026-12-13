@@ -1,14 +1,14 @@
-use std::attribute as attr;
-use std::async as tasks;
-use std::concurrency as concurrency;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Async as tasks;
+use Std::Concurrency as Concurrency;
+use Std::Console as Console;
 
-let step = concurrency::AtomicI64();
-let drops = concurrency::AtomicI64();
+let step = Std::AtomicI64();
+let drops = Std::AtomicI64();
 
 fn Check(value: bool)
 {
-    if (not value) std::Panic("async pipeline state mismatch");
+    if (not value) Std::Panic("async pipeline state mismatch");
 }
 
 [From(attr::PreProcessor)]
@@ -70,6 +70,6 @@ fn Entry() -> i32
     Check(tasks::BlockOn<i32>(Work()) == 42);
     tasks::ShutdownRuntime();
     Check(step.Load() == 5i64 and drops.Load() == 3i64);
-    console::PrintLine("async-pipeline-suspend-cleanup-ok");
+    Console::PrintLine("async-pipeline-suspend-cleanup-ok");
     return 0;
 }

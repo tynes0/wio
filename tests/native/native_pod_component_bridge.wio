@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 @Native
 @CppHeader("native_pod_components.h")
@@ -37,6 +37,6 @@ fn Entry() -> i32 {
     ffi::Translate(ref value, 1.0f, 2.0f);
     let made = ffi::Make(7.0f, 8.0f);
 
-    console::Print($"Native POD component: ${len}, ${sum}, ${value.x}, ${value.y}, ${made.x}, ${made.y}");
+    Console::Print($"Native POD component: ${len}, ${sum}, ${value.x}, ${value.y}, ${made.x}, ${made.y}");
     return 0;
 }

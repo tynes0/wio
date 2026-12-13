@@ -1233,7 +1233,7 @@ void CppGenerator::visit(FunctionDeclaration& node)
 
             auto structType = resolvedReturnType.AsFast<sema::StructType>();
             return structType && (structType->name == "Result" || structType->name == "ResultValue") &&
-                   structType->scopePath == "std" && structType->genericArguments.size() == 1;
+                   structType->scopePath == "Std" && structType->genericArguments.size() == 1;
         }();
 
         emitLine();

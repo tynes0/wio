@@ -1,6 +1,6 @@
 # N04 checked byte-range writes
 
-`std::io::WriteBytesRange(ref file, ref bytes, offset, count)` borrows an existing
+`Std::Io::WriteBytesRange(ref file, ref bytes, offset, count)` borrows an existing
 `u8[]` without materializing a `Slice`. This is especially useful after
 `ReadSomeBytesInto`, whose return value is the initialized prefix to write, not
 the destination's capacity or entire length. No existing API changes.

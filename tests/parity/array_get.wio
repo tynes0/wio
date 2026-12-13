@@ -1,5 +1,5 @@
-use std::option;
-use std::console as console;
+use Std::Option;
+use Std::Console as Console;
 
 mut componentDrops: i32 = 0;
 mut objectDrops: i32 = 0;
@@ -14,7 +14,7 @@ component DropProbe
 
 fn Require(value: bool, message: string)
 {
-    if (not value) std::Panic(message);
+    if (not value) Std::Panic(message);
 }
 
 component Payload
@@ -45,7 +45,7 @@ fn MissingPayload()
     Require(missing.IsNone(), "missing component payload");
 }
 
-fn RetainPayload() -> std::Option<Box>
+fn RetainPayload() -> Std::Option<Box>
 {
     let values: Box[] = [Box(19)];
     return values.Get(0usize);
@@ -67,7 +67,7 @@ fn Entry() -> i32
 {
     MissingPayload();
     ReleasePayload();
-    console::PrintLine!($"object drops=${objectDrops}");
+    Console::PrintLine!($"object drops=${objectDrops}");
     Require(objectDrops == 1, "option releases retained object exactly once");
     let values: i32[] = [1, 2, 3];
     let first = values.Get(0usize);
@@ -106,7 +106,7 @@ fn Entry() -> i32
     let callbacks: (fn(i32) -> i32)[] = [Twice];
     let transform = callbacks.Get(0usize).Value();
     Require(transform(3) == 6 and callbacks.Get(1usize).IsNone(), "callable payloads");
-    console::PrintLine!($"component drops=${componentDrops}");
-    console::PrintLine!("array Get parity: passed");
+    Console::PrintLine!($"component drops=${componentDrops}");
+    Console::PrintLine!("array Get parity: passed");
     return 0;
 }

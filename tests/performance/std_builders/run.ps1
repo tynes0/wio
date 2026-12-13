@@ -81,7 +81,7 @@ $taskSummary = foreach ($taskCase in $taskCases) {
     }
     [pscustomobject]@{Name=$taskCase.Name; Median=$taskMedian; Min=$taskValues[0]; Max=$taskValues[-1]}
 }
-$taskSources = foreach ($taskSource in @('std/builders.wio', 'std/binary.wio', 'runtime/include/std_builders.h',
+$taskSources = foreach ($taskSource in @('std/Builders.wio', 'std/Binary.wio', 'runtime/include/std_builders.h',
     'runtime/include/wir_inline_place.h', 'compiler/src/wio_compiler/codegen/wir_cpp_backend.cpp',
     'compiler/src/wio_compiler/codegen/wir_cpp_storage_plan.cpp',
     'vm/src/string_intrinsics.cpp', 'vm/src/value.cpp', 'tests/native/builder_benchmark.h',

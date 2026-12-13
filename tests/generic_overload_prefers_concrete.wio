@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Describe(value: i32) -> string {
     return "int";
@@ -12,6 +12,6 @@ fn Entry() -> i32 {
     let left = Describe(42);
     let right = Describe("wio");
 
-    console::Print($"Generic overloads: ${left}, ${right}");
+    Console::Print($"Generic overloads: ${left}, ${right}");
     return 0;
 }

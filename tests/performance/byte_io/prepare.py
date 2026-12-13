@@ -23,6 +23,6 @@ if __name__ == "__main__":
         cases=("exact-64k", "some-64k", "exact-reused-64k", "some-reused-64k"), expected=expected,
         diagnostic_flags=["-static-libstdc++", "-static-libgcc"] if os.name == "nt" else [],
         contracts="Seek/read/full-byte FNV; owned cases allocate each iteration; reused cases use a preallocated caller buffer in all languages, setup outside kernel/allocation window; OS-cache hot after two warmups; file setup/open/close excluded; Wio OS handles, C++ ifstream, C# managed buffering disabled FileStream; not cold disk throughput or identical syscall/error implementations",
-        artifacts=("runtime/include/std_io.h", "runtime/src/std_io.cpp", "std/io.wio", "runtime/CMakeLists.txt",
+        artifacts=("runtime/include/std_io.h", "runtime/src/std_io.cpp", "std/Io.wio", "runtime/CMakeLists.txt",
                    "runtime/cmake/WioBackendRuntimeProfile.cmake",
                    "tests/performance/byte_io/prepare.py", "tests/performance/concat_reuse/prepare.py")))

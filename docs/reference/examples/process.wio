@@ -1,8 +1,8 @@
-use std::process as process;
-use std::console as console;
+use Std::Process as Processes;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     // Querying this process does not launch a child or shell.
-    console::PrintLine!(process::ExecutablePath());
+    Console::PrintLine!(Processes::ExecutablePath());
     return 0;
 }

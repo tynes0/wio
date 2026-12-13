@@ -1,5 +1,5 @@
-use std::console as console;
-use std::tuple as tuples;
+use Std::Console as Console;
+use Std::Tuple as tuples;
 
 mut objectDrops = 0;
 mut componentDrops = 0;
@@ -24,7 +24,7 @@ component Payload
     }
 }
 
-fn Forward<Values...>(values: Values...) -> tuples::Tuple<Values...>
+fn Forward<Values...>(values: Values...) -> Std::Tuple<Values...>
 {
     return tuples::Make<Values...>(values...);
 }
@@ -66,7 +66,7 @@ fn Entry() -> i32
     if (forwarded.First() != 33 or forwarded.Second() != "replaced") return 7;
     if (not CheckLifetime() or objectDrops != 1) return 8;
     if (not CheckComponent() or componentDrops == 0) return 9;
-    console::PrintLine($"tuple lifecycle: objects=${objectDrops}; components=${componentDrops}");
-    console::PrintLine("tuple Make parity: passed");
+    Console::PrintLine($"tuple lifecycle: objects=${objectDrops}; components=${componentDrops}");
+    Console::PrintLine("tuple Make parity: passed");
     return 0;
 }

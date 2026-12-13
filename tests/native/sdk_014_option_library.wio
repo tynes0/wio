@@ -1,15 +1,15 @@
-use std::option as option;
+use Std::Option as Options;
 
 @Export
 object Sdk14Options {
-    public selected: std::Option<i32>;
-    public nested: std::Option<std::Option<i32> >;
-    public wide: std::Option<u64>;
+    public selected: Std::Option<i32>;
+    public nested: Std::Option<Std::Option<i32> >;
+    public wide: Std::Option<u64>;
 
     public OnConstruct() {
-        self.selected = option::Some<i32>(14);
-        self.nested = option::Some<std::Option<i32> >(option::Some<i32>(28));
-        self.wide = option::Some<u64>(14000000000u64);
+        self.selected = Options::Some<i32>(14);
+        self.nested = Options::Some<Std::Option<i32> >(Options::Some<i32>(28));
+        self.wide = Options::Some<u64>(14000000000u64);
     }
 
     public fn SelectedOr(fallback: i32) -> i32 {

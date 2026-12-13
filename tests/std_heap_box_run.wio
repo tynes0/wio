@@ -1,36 +1,36 @@
-use std::assert as assert;
-use std::console as console;
-use std::heap as heap;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Heap as Heap;
 
 component Vector2 {
     x: i32;
     y: i32;
 }
 
-fn Raise(target: heap::box<i32>, value: i32) {
+fn Raise(target: Std::Box<i32>, value: i32) {
     target.Set(value);
 }
 
 fn Entry() -> i32 {
-    let number: std::Box<i32> = heap::box(7);
+    let number: Std::Box<i32> = Std::Box(7);
     let shared = number;
 
-    assert::ExpectEqual(number.Get(), 7, "box should expose the initial value");
+    Assert::ExpectEqual(number.Get(), 7, "box should expose the initial value");
     shared.Set(11);
-    assert::ExpectEqual(number.Get(), 11, "box copies should share the same heap object");
+    Assert::ExpectEqual(number.Get(), 11, "box copies should share the same heap object");
 
     let previous = number.Replace(15);
-    assert::ExpectEqual(previous, 11, "Replace should return the previous value");
-    assert::ExpectEqual(shared.Get(), 15, "Replace should update the shared heap object");
+    Assert::ExpectEqual(previous, 11, "Replace should return the previous value");
+    Assert::ExpectEqual(shared.Get(), 15, "Replace should update the shared heap object");
 
     Raise(shared, 21);
-    assert::ExpectEqual(number.Get(), 21, "box should stay mutable through ordinary function arguments");
+    Assert::ExpectEqual(number.Get(), 21, "box should stay mutable through ordinary function arguments");
 
-    let position: std::Box<Vector2> = heap::box(Vector2(3, 4));
+    let position: Std::Box<Vector2> = Std::Box(Vector2(3, 4));
     position.value.x = 9;
-    assert::ExpectEqual(position.value.x, 9, "boxed component field updates should stay visible");
-    assert::ExpectEqual(position.value.y, 4, "boxed component should preserve untouched fields");
+    Assert::ExpectEqual(position.value.x, 9, "boxed component field updates should stay visible");
+    Assert::ExpectEqual(position.value.y, 4, "boxed component should preserve untouched fields");
 
-    console::PrintLine("std-heap-box-ok");
+    Console::PrintLine("std-heap-box-ok");
     return 0;
 }

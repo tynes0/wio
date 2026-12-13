@@ -1,21 +1,21 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
-fn Wrap<T>(value: T) -> std::Result<T> {
-    return std::Ok<T>(value);
+fn Wrap<T>(value: T) -> Std::Result<T> {
+    return Std::Ok<T>(value);
 }
-fn ReadExplicitText() -> std::Result<string> {
+fn ReadExplicitText() -> Std::Result<string> {
     let inner = Wrap<string>?("explicit-ok");
-    return std::Ok<string>(inner);
+    return Std::Ok<string>(inner);
 }
 
 fn Entry() -> i32 {
     let text = ReadExplicitText!();
     let number = Wrap<i32>!(42);
 
-    assert::ExpectEqual(text, "explicit-ok", "explicit generic propagate sugar should work");
-    assert::ExpectEqual(number, 42, "explicit generic unwrap sugar should work");
+    Assert::ExpectEqual(text, "explicit-ok", "explicit generic propagate sugar should work");
+    Assert::ExpectEqual(number, 42, "explicit generic unwrap sugar should work");
 
-    console::PrintLine!("std-result-explicit-generic-ok");
+    Console::PrintLine!("std-result-explicit-generic-ok");
     return 0;
 }

@@ -1,6 +1,6 @@
-use std::iterator as iterator;
+use Std::Iterator as Iterator;
 
 fn Entry() -> i32 {
-    let doubled = iterator::Map<i32, i32>([1, 2, 3], (value: i32) => value * 2);
+    let doubled = Iterator::Map<i32, i32>([1, 2, 3], (value: i32) => value * 2);
     return doubled[2] == 6 ? 0 : 1;
 }

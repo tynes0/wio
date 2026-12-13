@@ -1,16 +1,16 @@
-use std::console as console;
+use Std::Console as Console;
 
 system ExecutableReady {
-    on start { console::Print("exec-ready-start "); }
-    on close { console::Print("exec-ready-close "); }
+    on start { Console::Print("exec-ready-start "); }
+    on close { Console::Print("exec-ready-close "); }
 }
 
 system ExecutableFailing {
     on start {
-        console::Print("exec-failing-start ");
-        std::Panic("intentional executable application start failure");
+        Console::Print("exec-failing-start ");
+        Std::Panic("intentional executable application start failure");
     }
-    on close { console::Print("exec-failing-close-unexpected "); }
+    on close { Console::Print("exec-failing-close-unexpected "); }
 }
 
 application ExecutableRollback {
@@ -18,5 +18,5 @@ application ExecutableRollback {
     system failing: ExecutableFailing;
 
     on update { self.Exit(0); }
-    on close { console::PrintLine("exec-application-close"); }
+    on close { Console::PrintLine("exec-application-close"); }
 }

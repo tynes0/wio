@@ -3,8 +3,8 @@
 This directory is the staged replacement for the native C++ command-line
 frontend.
 
-- `main.wio` owns commands that have moved to Wio.
-- `vendor/argonaut.wio` is the bootstrap-compatible Argonaut-Wio surface.
+- `Main.wio` owns commands that have moved to Wio.
+- `vendor/Argonaut.wio` is the bootstrap-compatible Argonaut-Wio surface.
 - the native `wio` executable remains the stage-0 source compiler and companion
   launcher.
 - `--compiler-version` is a private bootstrap entry point, not a public command.

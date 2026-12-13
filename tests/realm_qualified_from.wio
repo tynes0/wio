@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm gameplay {
     interface IDamageable {
@@ -27,6 +27,6 @@ realm gameplay {
 
 fn Entry() -> i32 {
     let boss: gameplay::Boss = gameplay::Boss();
-    console::Print($"Qualified from hp: ${boss.ReadHp()}");
+    Console::Print($"Qualified from hp: ${boss.ReadHp()}");
     return 0;
 }

@@ -1,50 +1,50 @@
-use std::assert as assert;
-use std::console as console;
-use std::heap as heap;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Heap as Heap;
 
-fn Read(value: view heap::box<i32>) -> i32 {
+fn Read(value: view Std::Box<i32>) -> i32 {
     return value.Get();
 }
 
-fn Mutate(target: heap::box<i32>, value: i32) {
+fn Mutate(target: Std::Box<i32>, value: i32) {
     target.Set(value);
 }
 
-fn Rebind(target: ref heap::box<i32>, value: i32) {
-    target = heap::box(value);
+fn Rebind(target: ref Std::Box<i32>, value: i32) {
+    target = Std::Box(value);
 }
 
 fn Entry() -> i32 {
-    mut first: std::Box<i32> = heap::box(5);
+    mut first: Std::Box<i32> = Std::Box(5);
     let shared = first;
     let clone = first.Clone();
 
     Mutate(shared, 9);
-    assert::ExpectEqual(first.Get(), 9, "box value arguments should share the same heap handle");
-    assert::ExpectEqual(shared.Get(), 9, "shared box handles should observe the same updated value");
-    assert::ExpectEqual(Read(first), 9, "view box arguments should read the current boxed value");
-    assert::ExpectEqual(clone.Get(), 5, "Clone should create a new box handle with a copied boxed value");
+    Assert::ExpectEqual(first.Get(), 9, "box value arguments should share the same heap handle");
+    Assert::ExpectEqual(shared.Get(), 9, "shared box handles should observe the same updated value");
+    Assert::ExpectEqual(Read(first), 9, "view box arguments should read the current boxed value");
+    Assert::ExpectEqual(clone.Get(), 5, "Clone should create a new box handle with a copied boxed value");
 
     Rebind(ref first, 42);
-    assert::ExpectEqual(first.Get(), 42, "ref box parameters should be able to rebind the caller handle");
-    assert::ExpectEqual(shared.Get(), 9, "rebinding one box variable should not mutate previously shared handles");
-    assert::ExpectEqual(clone.Get(), 5, "rebinding one box handle should not affect independent clones");
+    Assert::ExpectEqual(first.Get(), 42, "ref box parameters should be able to rebind the caller handle");
+    Assert::ExpectEqual(shared.Get(), 9, "rebinding one box variable should not mutate previously shared handles");
+    Assert::ExpectEqual(clone.Get(), 5, "rebinding one box handle should not affect independent clones");
 
-    mut other: std::Box<i32> = heap::box(100);
+    mut other: Std::Box<i32> = Std::Box(100);
     first.Swap(ref other);
-    assert::ExpectEqual(first.Get(), 100, "Swap should exchange boxed values through ref box parameters");
-    assert::ExpectEqual(other.Get(), 42, "Swap should update the other boxed value too");
+    Assert::ExpectEqual(first.Get(), 100, "Swap should exchange boxed values through ref box parameters");
+    Assert::ExpectEqual(other.Get(), 42, "Swap should update the other boxed value too");
 
     let payload: any = first;
-    if (payload is std::Box<i32> fit recovered) {
+    if (payload is Std::Box<i32> fit recovered) {
         recovered.Set(88);
     } else {
         return 1;
     }
 
-    assert::ExpectEqual(first.Get(), 88, "any should preserve shared box handles when recovering boxed payloads");
-    assert::ExpectEqual(other.Get(), 42, "unrelated boxes should stay unchanged after any recovery");
+    Assert::ExpectEqual(first.Get(), 88, "any should preserve shared box handles when recovering boxed payloads");
+    Assert::ExpectEqual(other.Get(), 42, "unrelated boxes should stay unchanged after any recovery");
 
-    console::PrintLine("std-heap-box-semantics-ok");
+    Console::PrintLine("std-heap-box-semantics-ok");
     return 0;
 }

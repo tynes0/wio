@@ -1,19 +1,19 @@
-use std::console as console;
-use std::platform as platform;
+use Std::Console as Console;
+use Std::Platform as Platform;
 
 fn Entry() -> i32 {
-    let operatingSystem = platform::CurrentOperatingSystem();
-    let architecture = platform::CurrentArchitecture();
-    let names = platform::OperatingSystemName(operatingSystem) != "unknown" and
-        platform::ArchitectureName(architecture) != "unknown";
-    let pointerWidth = platform::PointerBits() == 32u32 or platform::PointerBits() == 64u32;
-    let separator = platform::PathListSeparator();
+    let operatingSystem = Platform::CurrentOperatingSystem();
+    let architecture = Platform::CurrentArchitecture();
+    let names = Platform::OperatingSystemName(operatingSystem) != "unknown" and
+        Platform::ArchitectureName(architecture) != "unknown";
+    let pointerWidth = Platform::PointerBits() == 32u32 or Platform::PointerBits() == 64u32;
+    let separator = Platform::PathListSeparator();
     let separatorOkay = separator == ";" or separator == ":";
-    let newline = platform::NativeNewLine();
+    let newline = Platform::NativeNewLine();
     let newlineOkay = newline == "\n" or newline == "\r\n";
-    let family = platform::IsWindows() or platform::IsUnixLike();
+    let family = Platform::IsWindows() or Platform::IsUnixLike();
 
-    console::Print(
+    Console::Print(
         $"Std platform: ${names}/${pointerWidth}/${separatorOkay}/${newlineOkay}/${family}"
     );
     return 0;

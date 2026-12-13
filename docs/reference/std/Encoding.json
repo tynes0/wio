@@ -1,0 +1,392 @@
+{
+  "name": "Encoding",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Encoding.wio",
+  "sourceSha256": "67ebc17beaa3b10910042d661e81b35aeb9bec8e6d081294bcfd3ab668d66bc8",
+  "overview": {
+    "en": "Hex, Base64 and URL byte-string encoding/decoding.",
+    "tr": "Hex, Base64 ve URL byte-string kodlama/çözme."
+  },
+  "notes": {
+    "en": "Encoding is not encryption or Unicode normalization. Invalid encoded input must use the decoder's failure path. URL escaping is not a complete URI parser.",
+    "tr": "Kodlama şifreleme veya Unicode normalizasyonu değildir. Bozuk girdi decoder hata yoluna gider. URL escape tam URI parser değildir."
+  },
+  "nativeHeaders": [
+    "std_encoding.h"
+  ],
+  "entries": [
+    {
+      "id": "aed5864f02b72781",
+      "module": "Encoding",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "802137eacda03a23",
+      "module": "Encoding",
+      "kind": "realm",
+      "name": "Encoding",
+      "owner": "Std",
+      "qualified": "Std::Encoding",
+      "signature": "realm Encoding",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Encoding"
+    },
+    {
+      "id": "90042b13cfb7bf8d",
+      "module": "Encoding",
+      "kind": "function",
+      "name": "HexEncode",
+      "owner": "Std::Encoding",
+      "qualified": "Std::Encoding::HexEncode",
+      "signature": "fn HexEncode(value: string, upper: bool) -> string",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Encode bytes as hexadecimal text.",
+        "tr": "Byte'ları onaltılı metne kodlar."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_encoding::HexEncode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_encoding::HexEncode",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "upper",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The upper input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde upper girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HexEncode(value: string, upper: bool) -> string;",
+      "usage": "Std::Encoding::HexEncode(value, upper)"
+    },
+    {
+      "id": "adaa3bb9aacad18b",
+      "module": "Encoding",
+      "kind": "function",
+      "name": "HexEncode",
+      "owner": "Std::Encoding",
+      "qualified": "Std::Encoding::HexEncode",
+      "signature": "fn HexEncode(value: string) -> string",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Encode bytes as hexadecimal text.",
+        "tr": "Byte'ları onaltılı metne kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HexEncode(value: string) -> string {\n return HexEncode(value, false); \n}",
+      "usage": "Std::Encoding::HexEncode(value)"
+    },
+    {
+      "id": "65eed9336c06be59",
+      "module": "Encoding",
+      "kind": "function",
+      "name": "HexDecode",
+      "owner": "Std::Encoding",
+      "qualified": "Std::Encoding::HexDecode",
+      "signature": "fn HexDecode(value: string) -> string",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode hexadecimal text to bytes.",
+        "tr": "Onaltılı metni doğrular ve byte'a çözer."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_encoding::HexDecode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_encoding::HexDecode",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HexDecode(value: string) -> string;",
+      "usage": "Std::Encoding::HexDecode(value)"
+    },
+    {
+      "id": "504dba97649061bf",
+      "module": "Encoding",
+      "kind": "function",
+      "name": "Base64Encode",
+      "owner": "Std::Encoding",
+      "qualified": "Std::Encoding::Base64Encode",
+      "signature": "fn Base64Encode(value: string) -> string",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the supplied bytes as Base64.",
+        "tr": "Verilen byte'ları Base64 kodlar."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_encoding::Base64Encode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_encoding::Base64Encode",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Base64Encode(value: string) -> string;",
+      "usage": "Std::Encoding::Base64Encode(value)"
+    },
+    {
+      "id": "9f2950a72223c6da",
+      "module": "Encoding",
+      "kind": "function",
+      "name": "Base64Decode",
+      "owner": "Std::Encoding",
+      "qualified": "Std::Encoding::Base64Decode",
+      "signature": "fn Base64Decode(value: string) -> string",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode Base64 input.",
+        "tr": "Base64 girdisini doğrular ve çözer."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_encoding::Base64Decode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_encoding::Base64Decode",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Base64Decode(value: string) -> string;",
+      "usage": "Std::Encoding::Base64Decode(value)"
+    },
+    {
+      "id": "9a393ba8a967da45",
+      "module": "Encoding",
+      "kind": "function",
+      "name": "UrlEncode",
+      "owner": "Std::Encoding",
+      "qualified": "Std::Encoding::UrlEncode",
+      "signature": "fn UrlEncode(value: string) -> string",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Percent-encode the declared URL byte-string data.",
+        "tr": "URL byte-string verisini percent-encode eder."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_encoding::UrlEncode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_encoding::UrlEncode",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UrlEncode(value: string) -> string;",
+      "usage": "Std::Encoding::UrlEncode(value)"
+    },
+    {
+      "id": "d4c828ea34147456",
+      "module": "Encoding",
+      "kind": "function",
+      "name": "UrlDecode",
+      "owner": "Std::Encoding",
+      "qualified": "Std::Encoding::UrlDecode",
+      "signature": "fn UrlDecode(value: string) -> string",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode percent-encoded byte-string data.",
+        "tr": "Percent-encoded byte-string verisini doğrular ve çözer."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_encoding::UrlDecode)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_encoding::UrlDecode",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UrlDecode(value: string) -> string;",
+      "usage": "Std::Encoding::UrlDecode(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/encoding.wio",
+      "code": "use Std::Encoding as Encoding;\n\nfn Entry() -> i32 {\n    let encoded = Encoding::HexEncode(\"Wio\");\n    let decoded = Encoding::HexDecode(encoded);\n    return decoded == \"Wio\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

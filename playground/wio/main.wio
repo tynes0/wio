@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm native {
     using cpp::header("playground_native.h");
@@ -8,7 +8,7 @@ realm native {
 }
 
 fn Entry() -> i32 {
-    console::PrintLine("Wio native playground is ready.");
-    console::PrintLine!(native::InitialValue());
+    Console::PrintLine("Wio native playground is ready.");
+    Console::PrintLine!(native::InitialValue());
     return 0;
 }

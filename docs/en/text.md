@@ -5,13 +5,13 @@ Unicode scalar-oriented operations. A UTF-8 byte offset, a Unicode code point,
 a grapheme cluster and a terminal display column are different units.
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let name = "Ada";
     let message = $"Hello, ${name}; result = ${2 + 3}";
     let greeting: text = u"Merhaba 🌍";
-    console::PrintLine!(message);
+    Console::PrintLine!(message);
     return 0;
 }
 ```
@@ -45,7 +45,7 @@ APIs for decoding, normalization, case folding, grapheme slicing or display widt
 Converting external bytes to Unicode requires validation; retain the error
 rather than silently substituting a byte count for a code-point count.
 
-String numeric conversion methods such as `ToI32` and the `std::convert` family
+String numeric conversion methods such as `ToI32` and the `Std::Convert` family
 have declared failure contracts. See the current built-in/std signature before
 choosing an ordinary, `!` or `?` call. The Result-first normalization is `*`.
 

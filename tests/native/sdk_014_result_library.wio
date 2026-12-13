@@ -1,15 +1,15 @@
-use std::result as result;
+use Std::Result as Results;
 
 @Export
 object Sdk14Results {
-    public calculation: std::Result<i32>;
-    public completion: std::UnitResult;
-    public marker: result::Unit;
+    public calculation: Std::Result<i32>;
+    public completion: Std::UnitResult;
+    public marker: Std::ResultUnit;
 
     public OnConstruct() {
-        self.calculation = result::Ok<i32>(21);
-        self.completion = result::OkUnit();
-        self.marker = result::Unit();
+        self.calculation = Results::Ok<i32>(21);
+        self.completion = Results::OkUnit();
+        self.marker = Std::ResultUnit();
     }
 
     public fn CalculationOr(fallback: i32) -> i32 {

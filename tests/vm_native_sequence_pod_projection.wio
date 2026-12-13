@@ -1,5 +1,5 @@
 using cpp::header("vm_sequence_pod_projection_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(vm_sequence_pod_projection::Cell)]
 component Cell<T>

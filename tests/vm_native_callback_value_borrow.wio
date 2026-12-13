@@ -1,5 +1,5 @@
 using cpp::header("vm_callback_value_borrow_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(vm_callback_value_borrow::Point)]
 component Point
@@ -100,7 +100,7 @@ fn View<T>(callback: fn(view T) -> i32, initial: T) -> i32;
 [Native, CppName(vm_callback_value_borrow::Reverse)]
 fn Reverse(callback: fn(ref i32[], view i32[]) -> i32[], initial: i32[]) -> i32[];
 [Native, CppName(vm_callback_value_borrow::Store)]
-fn Store([attribute::NativeCallback("retained", "caller")] callback: fn(view i32[], ref i32[]) -> i32[], initial: i32[]);
+fn Store([Attribute::NativeCallback("retained", "caller")] callback: fn(view i32[], ref i32[]) -> i32[], initial: i32[]);
 [Native, CppName(vm_callback_value_borrow::Run)]
 fn Run() -> i32;
 [Native, CppName(vm_callback_value_borrow::Clear)]
@@ -114,15 +114,15 @@ fn ClearHost();
 [Native, CppName(vm_callback_value_borrow::AtomicProbe)]
 fn AtomicProbe(callback: fn(ref i32[], ref i32[]) -> i32) -> i32;
 [Native, CppName(vm_callback_value_borrow::Capture)]
-fn CaptureArray([attribute::NativeCallback("retained", "caller")] callback: fn(view i32[], ref i32[]) -> i32[], initial: i32[]);
+fn CaptureArray([Attribute::NativeCallback("retained", "caller")] callback: fn(view i32[], ref i32[]) -> i32[], initial: i32[]);
 [Native, CppName(vm_callback_value_borrow::Capture)]
-fn CaptureMap([attribute::NativeCallback("retained", "caller")] callback: fn(view Dict<string, i32[]>, ref Dict<string, i32[]>) -> Dict<string, i32[]>, initial: Dict<string, i32[]>);
+fn CaptureMap([Attribute::NativeCallback("retained", "caller")] callback: fn(view Dict<string, i32[]>, ref Dict<string, i32[]>) -> Dict<string, i32[]>, initial: Dict<string, i32[]>);
 [Native, CppName(vm_callback_value_borrow::Capture)]
-fn CaptureAny([attribute::NativeCallback("retained", "caller")] callback: fn(view any, ref any) -> any, initial: any);
+fn CaptureAny([Attribute::NativeCallback("retained", "caller")] callback: fn(view any, ref any) -> any, initial: any);
 [Native, CppName(vm_callback_value_borrow::Capture)]
-fn CaptureObject([attribute::NativeCallback("retained", "caller")] callback: fn(view Item, ref Item) -> Item, initial: Item);
+fn CaptureObject([Attribute::NativeCallback("retained", "caller")] callback: fn(view Item, ref Item) -> Item, initial: Item);
 [Native, CppName(vm_callback_value_borrow::Capture)]
-fn CaptureNullable([attribute::NativeCallback("retained", "caller")] callback: fn(view Item?, ref Item?) -> Item?, initial: Item?);
+fn CaptureNullable([Attribute::NativeCallback("retained", "caller")] callback: fn(view Item?, ref Item?) -> Item?, initial: Item?);
 
 fn Change(readonly: view i32[], writable: ref i32[]) -> i32[]
 {

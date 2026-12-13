@@ -1,7 +1,7 @@
-use std::buffer as heap;
-use std::console as console;
+use Std::Buffer as heap;
+use Std::Console as Console;
 
-[From(heap::ByteBuffer)]
+[From(Std::ByteBuffer)]
 object CustomBuffer
 {
     public calls: usize;
@@ -18,14 +18,14 @@ object CustomBuffer
     }
 }
 
-fn FillCustom(buffer: view heap::ByteBuffer, values: byte[])
+fn FillCustom(buffer: view Std::ByteBuffer, values: byte[])
 {
     buffer.Write(values);
 }
 
 mut cleaned: usize = 0usize;
 
-[From(heap::ByteBuffer)]
+[From(Std::ByteBuffer)]
 object FinalizingBuffer
 {
     public fn OnConstruct()
@@ -37,14 +37,14 @@ object FinalizingBuffer
         self.Clear();
         let values: byte[] = [7u8, 8u8];
         self.WriteBlock(ref values);
-        if (self.Count() != 2usize or self.Position() != 2usize) std::Panic("Finalizer block write changed.");
+        if (self.Count() != 2usize or self.Position() != 2usize) Std::Panic("Finalizer block write changed.");
         cleaned += 1usize;
     }
 }
 
 fn Entry() -> i32
 {
-    let buffer = heap::ByteBuffer(16usize);
+    let buffer = Std::ByteBuffer(16usize);
     let capacity = buffer.Capacity();
     let values: byte[] = [1u8, 2u8, 3u8, 4u8];
     buffer.WriteBlock(ref values);
@@ -76,7 +76,7 @@ fn Entry() -> i32
     buffer.Clear();
     buffer.WriteBlock(ref values);
     if (buffer.Count() != 4usize or buffer.Position() != 4usize or buffer.Capacity() != capacity) return 12;
-    let small = heap::ByteBuffer();
+    let small = Std::ByteBuffer();
     small.WriteBlock(ref values);
     small.WriteBlock(ref values);
     if (small.Count() != 8usize or small.Position() != 8usize) return 13;
@@ -105,6 +105,6 @@ fn Entry() -> i32
     }
 
     if (cleaned != 1usize) return 20;
-    console::PrintLine("byte-buffer-bulk-ok");
+    Console::PrintLine("byte-buffer-bulk-ok");
     return 0;
 }

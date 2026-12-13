@@ -1,5 +1,5 @@
-use std::option;
-use std::console as console;
+use Std::Option;
+use Std::Console as Console;
 
 mut drops: i32 = 0;
 
@@ -20,13 +20,13 @@ object Probe
 
 fn Scope()
 {
-    let owner = std::Some<Probe>(Probe(19));
-    if (owner.Value().value != 19) std::Panic("payload");
+    let owner = Std::Some<Probe>(Probe(19));
+    if (owner.Value().value != 19) Std::Panic("payload");
 }
 
 fn Entry() -> i32
 {
     Scope();
-    console::PrintLine!($"drops=${drops}");
+    Console::PrintLine!($"drops=${drops}");
     return drops == 1 ? 0 : 1;
 }

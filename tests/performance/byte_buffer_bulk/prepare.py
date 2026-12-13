@@ -24,5 +24,5 @@ if __name__ == "__main__":
         diagnostic_name="allocation-probe",
         diagnostic_flags=["-static-libstdc++", "-static-libgcc"] if os.name == "nt" else [],
         contracts="API comparison: legacy owned/per-byte-hook Write versus explicit borrowed WriteBlock; each iteration clear/fill 1024, seek 512 and overwrite/extend, rewind and overwrite; reserved 2048-byte destination outside kernel; Work input snapshot owned in all languages (C# explicit clone), block arguments borrowed; two internal warmups; full output check and ToArray outside kernel/allocation window; C++ struct versus Wio intrusive object versus C# managed object, not identical allocation/dispatch machinery; no automatic speedup of existing Write callers",
-        artifacts=("runtime/include/std_utility.h", "std/buffer.wio",
+        artifacts=("runtime/include/std_utility.h", "std/Buffer.wio",
                    "tests/performance/byte_buffer_bulk/prepare.py")))

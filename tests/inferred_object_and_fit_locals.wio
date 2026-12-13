@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm combat {
     interface IDamageable {
@@ -29,6 +29,6 @@ fn Entry(args: string[]) -> i32 {
     mut boss = combat::Boss();
     let damageable = ref boss fit combat::IDamageable;
     damageable.TakeDamage(3);
-    console::Print($"Inferred locals hp: ${boss.GetHp()}");
+    Console::Print($"Inferred locals hp: ${boss.GetHp()}");
     return 0;
 }

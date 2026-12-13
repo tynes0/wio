@@ -24,5 +24,5 @@ if __name__ == "__main__":
         diagnostic_name="allocation-probe",
         diagnostic_flags=["-static-libstdc++", "-static-libgcc"] if os.name == "nt" else [],
         contracts="Seek/overwrite 65519 bytes from offset 7 in a 65536-byte source; copy lane explicitly materializes an owned slice, range lane borrows existing storage; setup/open/close/full-byte output verification excluded from kernel and allocation window; two internal warmups; OS-cache writes, no durability flush; Wio OS handles, C++ ofstream, C# unbuffered FileStream are not identical syscall implementations; API strategy comparison, not unchanged-source compiler speedup",
-        artifacts=("runtime/include/std_io.h", "runtime/src/std_io.cpp", "std/io.wio",
+        artifacts=("runtime/include/std_io.h", "runtime/src/std_io.cpp", "std/Io.wio",
                    "tests/performance/byte_write_range/prepare.py")))

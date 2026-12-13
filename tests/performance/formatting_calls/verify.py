@@ -35,7 +35,7 @@ def verify(args):
     run([wio, folder / "main.wio", "--emit-lowered-wir", "--ir-output", lowered])
     ir = lowered.read_text(encoding="utf-8")
     for required in ('"format.null"', '"format.call"', '"format.merge"', '::"ToString"',
-                     "interface-call", "std::ToString$specialized"):
+                     "interface-call", "Std::ToString$specialized"):
         if required not in ir:
             raise RuntimeError("Missing shared formatting-call IR: " + required)
     run([wio, folder / "main.wio", "--emit-cpp"])

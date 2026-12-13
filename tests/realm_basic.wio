@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm alpha {
     fn Value() -> i32 {
@@ -13,6 +13,6 @@ realm beta {
 }
 
 fn Entry(args: string[]) -> i32 {
-    console::Print($"Realm sum: ${alpha::Value() + beta::Value()}");
+    Console::Print($"Realm sum: ${alpha::Value() + beta::Value()}");
     return 0;
 }

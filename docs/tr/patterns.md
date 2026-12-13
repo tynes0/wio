@@ -58,17 +58,17 @@ eriştiği object'in derin değişmezliğini sağlamaz.
 ## Result ve Option içerikleri
 
 ```wio
-use std::result;
-use std::option;
+use Std::Result;
+use Std::Option;
 
-fn Read(result: std::Result<i32>) -> i32 {
+fn Read(result: Std::Result<i32>) -> i32 {
     return match (result) {
         Ok(value): value;
         Err(error): -1;
     };
 }
 
-fn Optional(value: std::Option<i32>) -> i32 {
+fn Optional(value: Std::Option<i32>) -> i32 {
     return match (value) {
         Some(number) if number < 0: 0;
         Some(number): number;
@@ -77,8 +77,8 @@ fn Optional(value: std::Option<i32>) -> i32 {
 }
 
 fn Entry() -> i32 {
-    return Read(std::Ok(42)) == 42 and Optional(std::Some(-2)) == 0
-        and Optional(std::None<i32>()) == -1 ? 0 : 1;
+    return Read(Std::Ok(42)) == 42 and Optional(Std::Some(-2)) == 0
+        and Optional(Std::None<i32>()) == -1 ? 0 : 1;
 }
 ```
 

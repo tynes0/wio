@@ -1,8 +1,8 @@
-use std::console as console;
-use std::collections as collections;
+use Std::Console as Console;
+use Std::Collections as Collections;
 
 fn Entry(args: string[]) -> i32 {
-    let scores: collections::Map<string, i32> = {
+    let scores: Collections::Map<string, i32> = {
         "hp": 7,
         "mana": 3
     };
@@ -11,12 +11,12 @@ fn Entry(args: string[]) -> i32 {
     let armorKey: string = "armor";
     let manaKey: string = "mana";
 
-    let hasHp = collections::ContainsKey(scores, hpKey);
-    let hasArmor = collections::ContainsKey(scores, armorKey);
-    let mana = collections::GetOr(scores, manaKey, -1);
-    let armor = collections::GetOr(scores, armorKey, -1);
-    let hasSeven = collections::ContainsValue(scores, 7);
+    let hasHp = Collections::ContainsKey(scores, hpKey);
+    let hasArmor = Collections::ContainsKey(scores, armorKey);
+    let mana = Collections::GetOr(scores, manaKey, -1);
+    let armor = Collections::GetOr(scores, armorKey, -1);
+    let hasSeven = Collections::ContainsValue(scores, 7);
 
-    console::Print($"Std collections helpers: ${hasHp}/${hasArmor}/${mana}/${armor}/${hasSeven}");
+    Console::Print($"Std collections helpers: ${hasHp}/${hasArmor}/${mana}/${armor}/${hasSeven}");
     return 0;
 }

@@ -1,0 +1,23 @@
+use Std::Console as Console;
+use Std::Io as Io;
+use Std::Strings as Strings;
+
+fn Entry() -> i32 {
+    Console::PrintLine!("Wio source tool: line_count");
+    Console::PrintLine!("Enter a path to inspect:");
+
+    let path = Console::ReadLine!();
+    mut file = Io::OpenReadText!(path);
+    let content = Io::ReadAll!(ref file);
+    Io::Close!(ref file);
+
+    let lines = Strings::Lines(content);
+    let characterCount: u64 = Strings::Count(content) fit u64;
+    let lineCount: u64 = lines.Count() fit u64;
+
+    Console::Print!("Characters: ");
+    Console::PrintLine!(characterCount);
+    Console::Print!("Lines: ");
+    Console::PrintLine!(lineCount);
+    return 0;
+}

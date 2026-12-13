@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm combat {
     interface IDamageable {
@@ -33,6 +33,6 @@ realm combat {
 fn Entry(args: string[]) -> i32 {
     mut boss: combat::Boss = combat::Boss();
     combat::sim::ApplyHit(ref boss, 3);
-    console::Print($"Interface ref hp: ${boss.GetHp()}");
+    Console::Print($"Interface ref hp: ${boss.GetHp()}");
     return 0;
 }

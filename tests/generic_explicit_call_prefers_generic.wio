@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Describe(value: i32) -> string {
     return "int";
@@ -10,6 +10,6 @@ fn Describe<T>(value: T) -> string {
 
 fn Entry() -> i32 {
     let forced = Describe<i32>(42);
-    console::Print($"Generic explicit overload: ${forced}");
+    Console::Print($"Generic explicit overload: ${forced}");
     return 0;
 }

@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     mut values: i32[] = [5, 2, 9, 2];
@@ -43,6 +43,6 @@ fn Entry() -> i32 {
     values.Clear();
     let isEmpty = values.Empty();
 
-    console::Print($"Array members: ${count}/${firstIndex}/${lastIndex}/${first}/${last}/${fallback}/${slice.Count() fit i32}/${slice.First()}/${taken.Last()}/${skipped.First()}/${concat.Count() fit i32}/${reversed.First()}/${sortable.First()}/${sortable.Last()}/${fillable.First() == 7 and fillable.Last() == 7}/${joinedText}/${popValue}/${removedTwo}/${reserveOkay}/${popFrontValue}/${afterOpsCount}/${isEmpty}");
+    Console::Print($"Array members: ${count}/${firstIndex}/${lastIndex}/${first}/${last}/${fallback}/${slice.Count() fit i32}/${slice.First()}/${taken.Last()}/${skipped.First()}/${concat.Count() fit i32}/${reversed.First()}/${sortable.First()}/${sortable.Last()}/${fillable.First() == 7 and fillable.Last() == 7}/${joinedText}/${popValue}/${removedTwo}/${reserveOkay}/${popFrontValue}/${afterOpsCount}/${isEmpty}");
     return 0;
 }

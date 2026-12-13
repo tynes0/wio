@@ -81,7 +81,9 @@ def main():
             for (name, index), code in examples.items():
                 path = Path(directory) / f'{name}-{index}.wio'
                 path.write_text(code + '\n', encoding='utf-8')
-                result = subprocess.run([str(args.wio.resolve()), 'file', 'check', str(path)],
+                # These are complete runnable examples, not library fragments.
+                # Application lifecycle roots require the executable context.
+                result = subprocess.run([str(args.wio.resolve()), 'file', 'check', str(path), '--target', 'exe'],
                                         cwd=ROOT, env=environment, capture_output=True,
                                         text=True, encoding='utf-8', errors='replace', timeout=60)
                 if result.returncode:

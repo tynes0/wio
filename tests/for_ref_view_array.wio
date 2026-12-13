@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Touch(value: view i32) {
 }
@@ -16,6 +16,6 @@ fn Entry() -> i32 {
         sum += 1;
     }
 
-    console::Print($"Ref/view array: ${values[0]}, ${values[1]}, ${values[2]} => ${sum}");
+    Console::Print($"Ref/view array: ${values[0]}, ${values[1]}, ${values[2]} => ${sum}");
     return 0;
 }

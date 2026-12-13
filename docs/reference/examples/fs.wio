@@ -1,9 +1,9 @@
-use std::fs as files;
-use std::console as console;
+use Std::FileSystem as files;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     // This query does not create or delete a file.
     let exists = files::Exists("example.txt");
-    console::PrintLine!(exists);
+    Console::PrintLine!(exists);
     return 0;
 }

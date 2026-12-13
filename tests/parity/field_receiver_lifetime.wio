@@ -1,5 +1,5 @@
-use std::console as console;
-use std::option;
+use Std::Console as Console;
+use Std::Option;
 
 mut childDrops = 0;
 mut holderDrops = 0;
@@ -37,7 +37,7 @@ object Holder
 
 fn Require(value: bool)
 {
-    if (not value) std::Panic("field receiver lifetime assertion");
+    if (not value) Std::Panic("field receiver lifetime assertion");
 }
 
 fn Make(value: i32) -> Child
@@ -54,7 +54,7 @@ fn MakeHolder(value: i32) -> Holder
 
 fn OptionScope()
 {
-    let owner = std::Some<Child>(Make(19));
+    let owner = Std::Some<Child>(Make(19));
     Require(owner.Value().value == 19);
     Require(childDrops == 0);
 }
@@ -86,6 +86,6 @@ fn Entry() -> i32
     CallableScope();
     Require(childDrops == 4);
     Require(calls == 4);
-    console::PrintLine("field-receiver-lifetime-ok: children=4 holders=1 calls=4");
+    Console::PrintLine("field-receiver-lifetime-ok: children=4 holders=1 calls=4");
     return 0;
 }

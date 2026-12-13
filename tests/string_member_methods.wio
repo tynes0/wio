@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let text = "  Wio Arena  ";
@@ -49,6 +49,6 @@ fn Entry() -> i32 {
 
     let isWhiteSpace = "   ".Trim().Empty();
 
-    console::Print($"String members: ${count}/${containsArena}/${containsUpperA}/${starts}/${ends}/${arenaIndex}/${lastAIndex}/${first}/${last}/${fallback}/${slice}/${sliceFrom}/${take}/${skip}/${left}/${right}/${lower}/${upper}/${replaced}/${replacedFirst}/${repeated}/${split.Count() fit i32}/${split.Last()}/${lines.Count() fit i32}/${lines.Last()}/${padLeft}/${padRight}/${reversed}/${build}/${spaced}/${isWhiteSpace}");
+    Console::Print($"String members: ${count}/${containsArena}/${containsUpperA}/${starts}/${ends}/${arenaIndex}/${lastAIndex}/${first}/${last}/${fallback}/${slice}/${sliceFrom}/${take}/${skip}/${left}/${right}/${lower}/${upper}/${replaced}/${replacedFirst}/${repeated}/${split.Count() fit i32}/${split.Last()}/${lines.Count() fit i32}/${lines.Last()}/${padLeft}/${padRight}/${reversed}/${build}/${spaced}/${isWhiteSpace}");
     return 0;
 }

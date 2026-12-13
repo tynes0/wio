@@ -1,7 +1,7 @@
-use std::convert as convert;
+use Std::Convert as Convert;
 
 fn Entry() -> i32 {
-    let parsed = convert::ParseI32("42");
+    let parsed = Convert::ParseI32("42");
     if (parsed.IsError()) {
         return 1;
     }

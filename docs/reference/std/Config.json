@@ -1,0 +1,473 @@
+{
+  "name": "Config",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Config.wio",
+  "sourceSha256": "1a00548a978b5c7f109cee0ac031b8ae8851bd8633b54fcd96c3bcbcb7ffc506",
+  "overview": {
+    "en": "INI configuration parsing, lookup, modification and writing.",
+    "tr": "INI yapılandırma ayrıştırma, arama, değiştirme ve yazma."
+  },
+  "notes": {
+    "en": "The current format is INI, not a TOML/YAML parser. Read the lookup missing-value contract. Use explicit filesystem Result handling when loading/saving the produced text.",
+    "tr": "Mevcut biçim INI'dir; TOML/YAML parser değildir. Eksik değer arama sözleşmesine bakın. Metni yüklerken/kaydederken dosya sistemi Result hatalarını ele alın."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "2fc279dab8943d1f",
+      "module": "Config",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "90a9c04cf8d41758",
+      "module": "Config",
+      "kind": "realm",
+      "name": "Config",
+      "owner": "Std",
+      "qualified": "Std::Config",
+      "signature": "realm Config",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Config"
+    },
+    {
+      "id": "5d9439f7bb7e51cd",
+      "module": "Config",
+      "kind": "object",
+      "name": "Ini",
+      "owner": "Std::Config",
+      "qualified": "Std::Config::Ini",
+      "signature": "object Ini",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Config::Ini"
+    },
+    {
+      "id": "23407afad05ef662",
+      "module": "Config",
+      "kind": "field",
+      "name": "values",
+      "owner": "Std::Config::Ini",
+      "qualified": "Std::Config::Ini::values",
+      "signature": "values: Dict<string, string>",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.values"
+    },
+    {
+      "id": "4849e6aa246be057",
+      "module": "Config",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Config::Ini",
+      "qualified": "Std::Config::Ini::OnConstruct",
+      "signature": "fn OnConstruct()",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct() {\n self.values = {}; \n}",
+      "usage": "Std::Config::Ini()"
+    },
+    {
+      "id": "2fcb01cc8e67263d",
+      "module": "Config",
+      "kind": "method",
+      "name": "Get",
+      "owner": "Std::Config::Ini",
+      "qualified": "Std::Config::Ini::Get",
+      "signature": "fn Get(key: string, fallback: string) -> string",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Get(key: string, fallback: string) -> string {\n                return self.values.GetOr(key, fallback);\n            \n}",
+      "usage": "receiver.Get(key, fallback)"
+    },
+    {
+      "id": "86bdd376f1b37221",
+      "module": "Config",
+      "kind": "method",
+      "name": "Has",
+      "owner": "Std::Config::Ini",
+      "qualified": "Std::Config::Ini::Has",
+      "signature": "fn Has(key: string) -> bool",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether all requested members/bits are present.",
+        "tr": "İstenen üye/bitlerin tümünün varlığını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Has(key: string) -> bool {\n return self.values.ContainsKey(key); \n}",
+      "usage": "receiver.Has(key)"
+    },
+    {
+      "id": "99786b130c724c83",
+      "module": "Config",
+      "kind": "method",
+      "name": "Set",
+      "owner": "Std::Config::Ini",
+      "qualified": "Std::Config::Ini::Set",
+      "signature": "fn Set(key: string, value: string)",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Store the supplied value at the declared position/key.",
+        "tr": "Verilen değeri belirtilen konum/anahtara yazar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Set(key: string, value: string) {\n self.values.Set(key, value); \n}",
+      "usage": "receiver.Set(key, value)"
+    },
+    {
+      "id": "3a423bf785a414db",
+      "module": "Config",
+      "kind": "method",
+      "name": "Remove",
+      "owner": "Std::Config::Ini",
+      "qualified": "Std::Config::Ini::Remove",
+      "signature": "fn Remove(key: string) -> bool",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Remove the selected item/key according to the returned removal-status contract.",
+        "tr": "Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Remove(key: string) -> bool {\n return self.values.Remove(key); \n}",
+      "usage": "receiver.Remove(key)"
+    },
+    {
+      "id": "b666e0280425a277",
+      "module": "Config",
+      "kind": "function",
+      "name": "ParseIni",
+      "owner": "Std::Config",
+      "qualified": "Std::Config::ParseIni",
+      "signature": "fn ParseIni(source: string) -> Std::Result<Ini>",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Parse INI text into the module's configuration value.",
+        "tr": "INI metnini modülün yapılandırma değerine ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<Ini>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ParseIni(source: string) -> Std::Result<Ini> {\n            let result = Ini();\n            let lines = source.Replace(\"\\r\\n\", \"\\n\").Split(\"\\n\");\n            mut section = \"\";\n            mut lineNumber = 0usize;\n            for (rawLine in lines) {\n                lineNumber += 1usize;\n                let line = rawLine.Trim();\n                if (line.Empty() or line.StartsWith(\";\") or line.StartsWith(\"#\")) { continue; }\n                if (line.StartsWith(\"[\") and line.EndsWith(\"]\")) {\n                    section = line.Slice(1usize, line.Count() - 2usize).Trim();\n                    continue;\n                }\n                let separator = line.IndexOf(\"=\");\n                if (separator < 0isize) {\n                    return Std::Err<Ini>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 1,\n                        $\"Invalid INI assignment at line ${lineNumber}.\"));\n                }\n                let key = line.Take(separator fit usize).Trim();\n                let value = line.Skip((separator fit usize) + 1usize).Trim();\n                if (key.Empty()) {\n                    return Std::Err<Ini>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 1,\n                        $\"Empty INI key at line ${lineNumber}.\"));\n                }\n                let qualified = section.Empty() ? key : section + \".\" + key;\n                result.Set(qualified, value);\n            }\n            return Std::Ok(result);\n        \n}",
+      "usage": "Std::Config::ParseIni(source)"
+    },
+    {
+      "id": "984384ff6de178fb",
+      "module": "Config",
+      "kind": "function",
+      "name": "WriteIni",
+      "owner": "Std::Config",
+      "qualified": "Std::Config::WriteIni",
+      "signature": "fn WriteIni(value: Ini) -> string",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [],
+      "description": {
+        "en": "Write the configuration as INI text.",
+        "tr": "Yapılandırmayı INI metni olarak yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Ini",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Ini type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Ini türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn WriteIni(value: Ini) -> string {\n            mut keys = value.values.Keys();\n            keys.Sort();\n            mut lines: string[] = [];\n            for (key in keys) { lines.Push(key + \"=\" + value.values.GetOr(key, \"\")); }\n            return lines.Join(\"\\n\");\n        \n}",
+      "usage": "Std::Config::WriteIni(value)"
+    },
+    {
+      "id": "8efd87d3a2542850",
+      "module": "Config",
+      "kind": "type",
+      "name": "Ini",
+      "owner": "Std",
+      "qualified": "Std::Ini",
+      "signature": "type Ini = Config::Ini",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Ini"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/config.wio",
+      "code": "use Std::Config as Config;\n\nfn Entry() -> i32 {\n    let settings = Config::ParseIni!(\"[app]\\nname=Wio\\n\");\n    return settings.Get(\"app.name\", \"unknown\") == \"Wio\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

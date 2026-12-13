@@ -53,8 +53,8 @@ def prepare(args):
     else:
         folder = output / "tool"
         folder.mkdir()
-        shutil.copyfile(HERE / "main.wio", folder / "main.wio")
-        run([wio, folder / "main.wio", "--emit-cpp"], folder)
+        shutil.copyfile(HERE / "Main.wio", folder / "Main.wio")
+        run([wio, folder / "Main.wio", "--emit-cpp"], folder)
         runner = folder / ("wio-bench" + suffix)
         run([cxx, *flags, *(["-static"] if os.name == "nt" else []), folder / "main.wio.cpp", f"-I{ROOT / 'runtime/include'}",
              f"-I{ROOT / 'sdk/include'}", runtime, *links, "-o", runner], folder)
@@ -70,7 +70,7 @@ def prepare(args):
         raise ValueError(".NET 9 SDK is required; no comparison will be silently skipped")
     folder = output / "compute"
     folder.mkdir()
-    for name in ("main.wio", "main.cpp", "Program.cs", "Compute.csproj"):
+    for name in ("Main.wio", "main.cpp", "Program.cs", "Compute.csproj"):
         shutil.copyfile(HERE / "examples/compute" / name, folder / name)
     (folder / "csharp").mkdir()
     native = folder / ("wio-native" + suffix)
@@ -82,12 +82,12 @@ def prepare(args):
     def command(program, arguments, **extra):
         return dict(program=str(program), args=[str(a) for a in arguments], cwd=str(folder), **extra)
 
-    builds = [command(wio, [folder / "main.wio", "--emit-cpp"], timeoutMs=300000),
+    builds = [command(wio, [folder / "Main.wio", "--emit-cpp"], timeoutMs=300000),
               command(cxx, ["-std=c++20", "-O2", "-ffp-contract=off", folder / "main.wio.cpp",
                       f"-I{ROOT / 'runtime/include'}", f"-I{ROOT / 'sdk/include'}", runtime, *links, "-o", native], timeoutMs=600000),
               command(cxx, ["-std=c++20", "-O2", "-ffp-contract=off", folder / "main.cpp", "-o", cpp], timeoutMs=300000),
               command(dotnet, ["build", folder / "Compute.csproj", "-c", "Release", "-o", folder / "csharp", "--nologo"], timeoutMs=300000),
-              command(wio, [folder / "main.wio", "--target", "shared", "--native-bridge-only", "--output", bridge,
+              command(wio, [folder / "Main.wio", "--target", "shared", "--native-bridge-only", "--output", bridge,
                             "--bytecode-sidecar", bytecode], timeoutMs=300000)]
     state, checksum = 12345, 0
     for _ in range(args.count):
@@ -100,10 +100,10 @@ def prepare(args):
              command(dotnet, [folder / "csharp/Compute.dll", args.count], name="csharp", implementation="csharp", **shared)]
     artifacts = [wio, cxx, runtime, vm, Path(dotnet), runner, native, cpp, bridge, bytecode,
                  folder / "csharp/Compute.dll", folder / "csharp/Compute.runtimeconfig.json",
-                 folder / "main.wio", folder / "main.cpp", folder / "Program.cs", folder / "Compute.csproj",
-                 ROOT / "std/benchmark.wio", ROOT / "runtime/include/std_benchmark.h",
-                 ROOT / "runtime/include/benchmark_memory.h", HERE / "main.wio"]
-    artifacts += [ROOT / "std/json.wio", ROOT / "std/serialization.wio", ROOT / "runtime/include/std_serialization.h"]
+                 folder / "Main.wio", folder / "main.cpp", folder / "Program.cs", folder / "Compute.csproj",
+                 ROOT / "std/Benchmark.wio", ROOT / "runtime/include/std_benchmark.h",
+                 ROOT / "runtime/include/benchmark_memory.h", HERE / "Main.wio"]
+    artifacts += [ROOT / "std/Json.wio", ROOT / "std/Serialization.wio", ROOT / "runtime/include/std_serialization.h"]
     if args.with_python:
         python_image = Path(sys.executable)
         if os.name == "nt":

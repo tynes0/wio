@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 using cpp::header("probe.h");
 
@@ -52,7 +52,7 @@ fn Entry(args: string[]) -> i32
             let value = Make();
             let function = Hash;
             if (function(ref value) != 9242810439727143936u64) return 6;
-            console::PrintLine("byte-borrow-indirect-ok");
+            Console::PrintLine("byte-borrow-indirect-ok");
             return 0;
         }
 
@@ -61,7 +61,7 @@ fn Entry(args: string[]) -> i32
             Start();
             Work(17usize);
             if (not Finish(17u64, 136u64)) return 1;
-            console::PrintLine("byte-borrow-memory-ok");
+            Console::PrintLine("byte-borrow-memory-ok");
             return 0;
         }
 
@@ -75,6 +75,6 @@ fn Entry(args: string[]) -> i32
     if (not Pair()) return 4;
     let value = Make();
     if (Observe(ref value) != expected) return 5;
-    console::PrintLine("byte-borrow-ok");
+    Console::PrintLine("byte-borrow-ok");
     return 0;
 }

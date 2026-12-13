@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 interface IDamageable {
     fn TakeDamage(amount: i32);
@@ -43,6 +43,6 @@ fn Entry(args: string[]) -> i32 {
     }
 
     let typedBoss = ref boss fit Boss;
-    console::Print($"Ref/view/fit/is: ${ReadHp(ref boss)}/${boss.GetHp()}/${typedBoss.GetHp()}");
+    Console::Print($"Ref/view/fit/is: ${ReadHp(ref boss)}/${boss.GetHp()}/${typedBoss.GetHp()}");
     return 0;
 }

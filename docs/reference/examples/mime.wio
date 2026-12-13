@@ -1,5 +1,5 @@
-use std::mime as mime;
+use Std::Mime as Mime;
 
 fn Entry() -> i32 {
-    return mime::FromExtension(".json") == "application/json" ? 0 : 1;
+    return Mime::FromExtension(".json") == "application/json" ? 0 : 1;
 }

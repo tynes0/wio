@@ -1,26 +1,26 @@
-use std::option as option;
-use std::result as result;
+use Std::Option as Options;
+use Std::Result as Results;
 
 @Export
 object Sdk14NestedCollections {
-    public choices: std::Option<i32>[];
-    public fixed: [std::Result<i32>; 2];
-    public lookup: Dict<string, std::Option<u64> >;
-    public ordered: Tree<string, std::Result<i32> >;
+    public choices: Std::Option<i32>[];
+    public fixed: [Std::Result<i32>; 2];
+    public lookup: Dict<string, Std::Option<u64> >;
+    public ordered: Tree<string, Std::Result<i32> >;
 
     public OnConstruct() {
-        self.choices = [option::Some<i32>(1), option::None<i32>(), option::Some<i32>(3)];
+        self.choices = [Options::Some<i32>(1), Options::None<i32>(), Options::Some<i32>(3)];
         self.fixed = [
-            result::Ok<i32>(4),
-            result::Err<i32>(result::MakeError(std::ResultDomain::custom, 405, -5i64, "fixed failure"))
+            Results::Ok<i32>(4),
+            Results::Err<i32>(Results::MakeError(Std::ResultDomain::custom, 405, -5i64, "fixed failure"))
         ];
         self.lookup = {
-            "wide": option::Some<u64>(14000000000u64),
-            "missing": option::None<u64>()
+            "wide": Options::Some<u64>(14000000000u64),
+            "missing": Options::None<u64>()
         };
         self.ordered = {<
-            "first": result::Ok<i32>(7),
-            "second": result::Err<i32>(result::MakeError(std::ResultDomain::io, 408, 8i64, "ordered failure"))
+            "first": Results::Ok<i32>(7),
+            "second": Results::Err<i32>(Results::MakeError(Std::ResultDomain::io, 408, 8i64, "ordered failure"))
         >};
     }
 }

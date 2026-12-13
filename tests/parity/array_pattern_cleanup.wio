@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 component Item
 {
@@ -6,7 +6,7 @@ component Item
 
     public fn OnDestruct()
     {
-        console::PrintLine($"drop ${self.value}");
+        Console::PrintLine($"drop ${self.value}");
     }
 }
 
@@ -17,26 +17,26 @@ fn Scope()
     {
         [first] if first.value < 0:
         {
-            console::PrintLine("wrong guard");
+            Console::PrintLine("wrong guard");
         }
 
         [second]:
         {
-            console::PrintLine($"picked ${second.value}");
+            Console::PrintLine($"picked ${second.value}");
         }
 
         assumed:
         {
-            console::PrintLine("wrong fallback");
+            Console::PrintLine("wrong fallback");
         }
     }
 
-    console::PrintLine("scope complete");
+    Console::PrintLine("scope complete");
 }
 
 fn Entry() -> i32
 {
     Scope();
-    console::PrintLine("array-pattern-cleanup-complete");
+    Console::PrintLine("array-pattern-cleanup-complete");
     return 0;
 }

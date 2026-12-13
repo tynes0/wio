@@ -2,7 +2,7 @@ use raylib;
 use model;
 use renderer;
 use logic;
-use std::console as console;
+use Std::Console as Console;
 
 fn ReadInput() -> pac::InputFrame {
     return pac::InputFrame(
@@ -36,7 +36,7 @@ fn Check(state: pac::GameState) -> i32 {
     let original = state.TileAt(1, 1);
     if (not state.SetTile(1, 1, pac::Tile::floor) or state.TileAt(1, 1) != pac::Tile::floor) return 5;
     state.SetTile(1, 1, original);
-    console::PrintLine($"pacman-scene-ok: ${state.columns}x${state.rows}, ${pellets} pellets, ${powers} powers");
+    Console::PrintLine($"pacman-scene-ok: ${state.columns}x${state.rows}, ${pellets} pellets, ${powers} powers");
     return 0;
 }
 

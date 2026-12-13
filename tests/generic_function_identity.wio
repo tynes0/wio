@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Identity<T>(value: T) -> T {
     return value;
@@ -13,6 +13,6 @@ fn Entry() -> i32 {
     let words: string[] = ["wio", "arena"];
     let head = Head(words);
 
-    console::Print($"Generic values: ${first}, ${head}");
+    Console::Print($"Generic values: ${first}, ${head}");
     return 0;
 }

@@ -1,8 +1,8 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Require(value: bool, message: string)
 {
-    if (not value) std::Panic(message);
+    if (not value) Std::Panic(message);
 }
 
 fn Signed(value: i64)
@@ -84,6 +84,6 @@ fn Entry() -> i32
     let small: i8 = -128;
     let widened: i64 = small;
     Require(widened == -128, "implicit widening unchanged");
-    console::PrintLine!("numeric fit parity: passed");
+    Console::PrintLine!("numeric fit parity: passed");
     return 0;
 }

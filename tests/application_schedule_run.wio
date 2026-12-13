@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 mut scheduleTrace: string = "";
 
@@ -31,8 +31,8 @@ application ScheduledApp {
 
     on update(delta: f64) {
         scheduleTrace += "app>";
-        assert::ExpectEqual(scheduleTrace, "second>first>app>", "schedule dependencies and run order are deterministic");
-        console::PrintLine("application-schedule-ok");
+        Assert::ExpectEqual(scheduleTrace, "second>first>app>", "schedule dependencies and run order are deterministic");
+        Console::PrintLine("application-schedule-ok");
         self.Exit(0);
     }
 }

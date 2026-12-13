@@ -104,10 +104,10 @@ backendArgs = ["-DPACKAGE_FACTOR={factor}"]
     def app_source(self, prefix=""):
         self.put(self.app / "src/main.wio", f'''use Left;
 use Right;
-use std::console as console;
+use Std::Console as Console;
 fn Entry() -> i32
 {{
-    console::PrintLine!($"{prefix}${{Left::Answer() + Right::Answer()}}");
+    Console::PrintLine!($"{prefix}${{Left::Answer() + Right::Answer()}}");
     return 0;
 }}
 ''')
@@ -372,8 +372,8 @@ target = "exe"
 [dependencies.AUser]
 path = "../left"
 ''')
-        self.put(self.app / "src/main.wio", '''use AUser; use std::console as console;
-fn Entry() -> i32 { console::PrintLine!(AUser::Answer()); return 0; }
+        self.put(self.app / "src/main.wio", '''use AUser; use Std::Console as Console;
+fn Entry() -> i32 { Console::PrintLine!(AUser::Answer()); return 0; }
 ''')
 
         def archive(name, source, destination):

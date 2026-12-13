@@ -1,7 +1,7 @@
-use std::queue;
+use Std::Queue;
 
 fn Entry() -> i32 {
-    let pending = std::Queue<i32>();
+    let pending = Std::Queue<i32>();
     pending.Enqueue(10);
     pending.Enqueue(20);
     let first = pending.Dequeue();

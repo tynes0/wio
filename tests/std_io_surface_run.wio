@@ -1,68 +1,68 @@
-use std::console as console;
-use std::fs as fs;
-use std::io as io;
-use std::path as path;
-use std::reflect as reflect;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Io as Io;
+use Std::Path as Path;
+use Std::Reflect as Reflect;
 
 fn Entry() -> i32 {
-    let base = path::Join4("build", "wio_std", "io", "surface");
-    let filePath = path::Join3(base, "data", "sample.bin");
+    let base = Path::Join4("build", "wio_std", "io", "surface");
+    let filePath = Path::Join3(base, "data", "sample.bin");
 
-    if (fs::EnsureParentDirectory(filePath).IsError()) {
+    if (FileSystem::EnsureParentDirectory(filePath).IsError()) {
         return 1;
     }
 
-    let openWriter = io::OpenWriteBinaryFile(filePath);
+    let openWriter = Io::OpenWriteBinaryFile(filePath);
     if (openWriter.IsError()) {
         return 2;
     }
 
     mut writer = openWriter.Value();
-    let wroteTextResult = io::Write(ref writer, "AB");
+    let wroteTextResult = Io::Write(ref writer, "AB");
     if (wroteTextResult.IsError()) {
         return 3;
     }
 
     let wroteText = wroteTextResult.Value() fit i32;
     let payload: u8[] = [1 fit u8, 2 fit u8, 3 fit u8];
-    let wroteBytes = io::WriteBytes(ref writer, payload) fit i32;
-    let wroteLineResult = io::WriteLine(ref writer, "CD");
+    let wroteBytes = Io::WriteBytes(ref writer, payload) fit i32;
+    let wroteLineResult = Io::WriteLine(ref writer, "CD");
     if (wroteLineResult.IsError()) {
         return 4;
     }
 
     let wroteLine = wroteLineResult.Value() fit i32;
-    let closeWriter = io::Close(ref writer);
+    let closeWriter = Io::Close(ref writer);
     if (closeWriter.IsError()) {
         return 5;
     }
 
-    let openReader = io::OpenReadBinaryFile(filePath);
+    let openReader = Io::OpenReadBinaryFile(filePath);
     if (openReader.IsError()) {
         return 6;
     }
 
     mut reader = openReader.Value();
-    let headResult = io::Read(ref reader, 2usize);
+    let headResult = Io::Read(ref reader, 2usize);
     if (headResult.IsError()) {
         return 7;
     }
 
     let head = headResult.Value();
-    let bytes = io::ReadBytes(ref reader, 3usize);
-    let tailResult = io::ReadLine(ref reader, true);
+    let bytes = Io::ReadBytes(ref reader, 3usize);
+    let tailResult = Io::ReadLine(ref reader, true);
     if (tailResult.IsError()) {
         return 8;
     }
 
     let tail = tailResult.Value();
-    let sizeResult = io::Size(reader);
+    let sizeResult = Io::Size(reader);
     if (sizeResult.IsError()) {
         return 9;
     }
 
     let size = sizeResult.Value() fit i32;
-    let closeReader = io::Close(ref reader);
+    let closeReader = Io::Close(ref reader);
     if (closeReader.IsError()) {
         return 10;
     }
@@ -79,8 +79,8 @@ fn Entry() -> i32 {
         return 13;
     }
 
-    console::Print(
-        $"Std io surface: ${wroteText}/${wroteBytes}/${wroteLine}/${size}/${head}/${tail}/${reflect::Name(io::OpenRead)}/${io::FileErrorName(io::FileErrorNone)}"
+    Console::Print(
+        $"Std io surface: ${wroteText}/${wroteBytes}/${wroteLine}/${size}/${head}/${tail}/${Reflect::Name(Io::OpenRead)}/${Io::FileErrorName(Io::FileErrorNone)}"
     );
     return 0;
 }

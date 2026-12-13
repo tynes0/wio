@@ -30,10 +30,10 @@ published SHA-256 values. A checksum detects a mismatch, not publisher identity.
 Save `hello.wio`:
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
-    console::PrintLine!("Hello from Wio.");
+    Console::PrintLine!("Hello from Wio.");
     return 0;
 }
 ```

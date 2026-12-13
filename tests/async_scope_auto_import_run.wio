@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 async fn AutoImportedValue() -> i32 { return 42; }
 
@@ -13,6 +13,6 @@ async fn AutoImportedScope() -> i32 {
 
 async fn Entry() -> i32 {
     let value = await AutoImportedScope();
-    console::PrintLine("async-scope-auto-import-ok");
+    Console::PrintLine("async-scope-auto-import-ok");
     return value == 42 ? 0 : 1;
 }

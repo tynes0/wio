@@ -80,7 +80,7 @@ namespace wio::codegen
             // std::Box deliberately exposes its value in Wio. Native proxies
             // access that payload through Get/Set/Replace, never the placeholder
             // field. Like private handles, it can default to an empty Ref.
-            const bool standardBox = type->name == "std_heap::box" || type->name == "std::heap::box";
+            const bool standardBox = type->name == "Std_Heap::Box" || type->name == "Std::Heap::Box";
             const bool supported =
                 type->kind == TypeKind::Named &&
                 (type->nominalKind == NominalKind::Object || type->nominalKind == NominalKind::Interface) &&

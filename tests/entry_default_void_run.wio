@@ -1,5 +1,5 @@
-use std::console;
+use Std::Console;
 
 fn Entry() {
-    std::console::PrintLine("Entry default void works");
+    Std::Console::PrintLine("Entry default void works");
 }

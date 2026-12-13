@@ -1,8 +1,8 @@
-use std::environment as environment;
-use std::console as console;
+use Std::Environment as Environment;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
-    let home = environment::HomeDirectory();
-    console::PrintLine!(home);
+    let home = Environment::HomeDirectory();
+    Console::PrintLine!(home);
     return 0;
 }

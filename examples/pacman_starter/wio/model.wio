@@ -109,7 +109,7 @@ realm pac {
             self.tiles = [];
             self.tiles.Reserve((self.columns * self.rows) fit usize);
             for (row in layout) {
-                if (row.Count() != (self.columns fit usize)) std::Panic("Maze row must contain 28 cells.");
+                if (row.Count() != (self.columns fit usize)) Std::Panic("Maze row must contain 28 cells.");
                 for (x in 0usize..<row.Count()) {
                     let symbol = row[x];
                     mut tile = Tile::floor;

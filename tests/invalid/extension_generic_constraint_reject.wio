@@ -1,11 +1,11 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
 component Marker {
     public seed: i32;
 }
 
 extension MarkerGenerics for Marker {
-    public view fn Twice<T>(value: T) -> T where T: traits::IsInteger {
+    public view fn Twice<T>(value: T) -> T where T: Traits::IsInteger {
         return value + value;
     }
 }

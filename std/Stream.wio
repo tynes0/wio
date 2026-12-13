@@ -1,0 +1,71 @@
+use Std::Option as Options;
+
+realm Std {
+    realm Stream {
+        object StringWriter {
+            private buffer: string;
+
+            OnConstruct() { self.buffer = ""; }
+
+            public fn Write(value: string) { self.buffer += value; }
+            public fn WriteLine(value: string) { self.buffer += value + "\n"; }
+            public fn WriteLine() { self.buffer += "\n"; }
+            public fn Clear() { self.buffer = ""; }
+            public fn Count() -> usize { return self.buffer.Count(); }
+            public fn Empty() -> bool { return self.buffer.Empty(); }
+            public fn ToString() -> string { return self.buffer; }
+        }
+
+        object StringReader {
+            private source: string;
+            private position: usize;
+
+            OnConstruct(source: string) {
+                self.source = source;
+                self.position = 0usize;
+            }
+
+            public fn Position() -> usize { return self.position; }
+            public fn End() -> bool { return self.position >= self.source.Count(); }
+            public fn Remaining() -> usize {
+                if (self.End()) { return 0usize; }
+                return self.source.Count() - self.position;
+            }
+
+            public fn ReadChar() -> Std::Option<char> {
+                if (self.End()) { return Std::None<char>(); }
+                let value = self.source[self.position];
+                self.position += 1usize;
+                return Std::Some<char>(value);
+            }
+
+            public fn Read(count: usize) -> string {
+                if (self.End()) { return ""; }
+                let available = self.source.Count() - self.position;
+                let actual = match (count < available) {
+                    true: count;
+                    assumed: available;
+                };
+                let value = self.source.Slice(self.position, actual);
+                self.position += actual;
+                return value;
+            }
+
+            public fn ReadLine() -> Std::Option<string> {
+                if (self.End()) { return Std::None<string>(); }
+                let start = self.position;
+                while (self.position < self.source.Count() and self.source[self.position] != '\n') {
+                    self.position += 1usize;
+                }
+                let value = self.source.Slice(start, self.position - start);
+                if (self.position < self.source.Count()) { self.position += 1usize; }
+                if (value.EndsWith("\r")) { return Std::Some<string>(value.Take(value.Count() - 1usize)); }
+                return Std::Some<string>(value);
+            }
+
+            public fn Reset() { self.position = 0usize; }
+        }
+    }
+    type StringWriter = Stream::StringWriter;
+    type StringReader = Stream::StringReader;
+}

@@ -1,6 +1,6 @@
 include_guard(GLOBAL)
 
-set(WIO_BENCH_SOURCE "${CMAKE_SOURCE_DIR}/tools/wio-bench/main.wio")
+set(WIO_BENCH_SOURCE "${CMAKE_SOURCE_DIR}/tools/wio-bench/Main.wio")
 set(WIO_BENCH_DIR "${CMAKE_BINARY_DIR}/tools/wio-bench/$<CONFIG>")
 set(WIO_BENCH_EXECUTABLE "${WIO_BENCH_DIR}/wio-bench${CMAKE_EXECUTABLE_SUFFIX}")
 file(GLOB_RECURSE WIO_BENCH_STD_DEPENDENCIES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/std/*.wio")

@@ -31,7 +31,7 @@ int main()
 
     bool ok = true;
     Lexer lexer(
-        "realm std { component ResultError { public code: i32; } } "
+        "realm Std { component ResultError { public code: i32; } } "
         "object Option<T> {} "
         "object Result<T> {} "
         "fn FromOption(value: Option<i32>) -> i32 { "

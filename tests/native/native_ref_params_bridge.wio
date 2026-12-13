@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -45,6 +45,6 @@ fn Entry() -> i32 {
     ffi::PushValue(ref values, 9);
     let lastPlusOne = ffi::LastPlusOne(ref values);
 
-    console::Print($"Native refs: ${number}, ${viewed}, ${text}, ${starts}, ${values.Count() fit i32}, ${lastPlusOne}");
+    Console::Print($"Native refs: ${number}, ${viewed}, ${text}, ${starts}, ${values.Count() fit i32}, ${lastPlusOne}");
     return 0;
 }

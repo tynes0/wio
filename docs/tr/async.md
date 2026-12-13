@@ -5,7 +5,7 @@
 döndürür. Task, beklerken geçici olarak sıfır veya null içeren bir T değildir.
 
 ```wio
-use std::async as tasks;
+use Std::Async as tasks;
 
 async fn ReadScore() -> i32 {
     await tasks::Sleep(2u64);

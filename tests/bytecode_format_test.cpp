@@ -135,7 +135,7 @@ int main()
         bytecode::Function::CoroutineState{.index = 0, .suspendBlock = 0, .resumeBlock = 0, .resultType = 2});
     metadataModule.contract.imports.push_back(bytecode::Import{.stableId = 10,
                                                                .logicalName = strings.intern("std::math"),
-                                                               .sourcePath = strings.intern("std/math.wio"),
+                                                               .sourcePath = strings.intern("std/Math.wio"),
                                                                .alias = strings.intern("math"),
                                                                .importedSymbols = {strings.intern("min")}});
     metadataModule.contract.exports.push_back(bytecode::Export{.stableId = 11,

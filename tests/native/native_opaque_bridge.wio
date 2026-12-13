@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -43,13 +43,16 @@ fn Entry() -> i32 {
     ffi::Replace(ref handle, first);
 
     if (handle != null) {
-        let sameFirst = ffi::Same(handle, first);
-        let sameSecond = ffi::Same(handle, second);
-        let tag = ffi::ReadTag(handle);
-        let tagView = ffi::ReadTagView(ref handle);
+        // Arbitrary calls invalidate narrowing facts for mutable bindings.
+        // Snapshot the checked value; do not weaken that safety rule for FFI.
+        let checkedHandle: opaque = handle;
+        let sameFirst = ffi::Same(checkedHandle, first);
+        let sameSecond = ffi::Same(checkedHandle, second);
+        let tag = ffi::ReadTag(checkedHandle);
+        let tagView = ffi::ReadTagView(ref checkedHandle);
         let notNull = true;
 
-        console::Print($"Opaque bridge: ${wasNull}, ${stillNull}, ${sameFirst}, ${sameSecond}, ${tag}, ${tagView}, ${notNull}");
+        Console::Print($"Opaque bridge: ${wasNull}, ${stillNull}, ${sameFirst}, ${sameSecond}, ${tag}, ${tagView}, ${notNull}");
         return 0;
     }
 

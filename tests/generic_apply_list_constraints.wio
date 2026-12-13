@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 @Apply(f32, f64)
 fn Square<T>(value: T) -> T {
@@ -10,6 +10,6 @@ fn Entry() -> i32 {
     let ok32 = Square(2.0f) == 4.0f;
     let ok64 = Square(value64) == 9.0;
 
-    console::Print($"Generic apply list: ${ok32}, ${ok64}");
+    Console::Print($"Generic apply list: ${ok32}, ${ok64}");
     return 0;
 }

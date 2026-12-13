@@ -1,7 +1,7 @@
-use std::result;
+use Std::Result;
 
-fn Answer() -> std::Result<i32> {
-    return std::Ok<i32>(42);
+fn Answer() -> Std::Result<i32> {
+    return Std::Ok<i32>(42);
 }
 
 fn Entry() -> i32 {

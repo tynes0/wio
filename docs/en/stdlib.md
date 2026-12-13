@@ -8,10 +8,14 @@ Internal/private entries are labelled; they are not recommended public APIs.
 
 ## Import path and qualified owner
 
-`use std::buffer;` loads a file. A declaration's realm determines its qualified
-name. For example, some modules declare types directly under `std`, while others
-use nested realms. Use the owner displayed with each signature rather than
-constructing a name from its filename.
+`use Std::Buffer;` loads `std/Buffer.wio`; standard import spelling is
+case-sensitive on every platform. Public types use short names such as
+`Std::ByteBuffer`, `Std::StringBuilder`, `Std::Vector2`, and `Std::Span`.
+Transparent aliases preserve the underlying nominal type and ownership.
+Function families remain realms; an explicit alias such as
+`use Std::Span as Windows;` selects `Std::Spans` operations, not a new type.
+Module filenames and function realms need not be identical. Use the qualified
+owner shown with each signature. Maintained std/tool Wio filenames are PascalCase.
 
 ## Read an entry
 
@@ -41,7 +45,7 @@ be status or actual data: read the operation's contract.
 
 ## Current contracts worth noticing
 
-`std::span::Span` is a checked start/count range token; the borrowed array is
+`Std::Span` is a non-generic checked start/count range token; the borrowed array is
 passed separately because view references do not escape into stored fields.
 It is not a stored dangling pointer disguised as a C++ span. The hash default
 is FNV-1a; SHA-256 is a distinct cryptographic hash API. The default random

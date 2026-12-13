@@ -1,0 +1,4117 @@
+{
+  "name": "Json",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Json.wio",
+  "sourceSha256": "c69ea4fa257d48ad442d15b587fa72557057fd83b12ab6c8ae46a96094620ab1",
+  "overview": {
+    "en": "JSON values, validated parsing, compact/pretty writing, numeric conversion, JSON Pointer and Merge Patch.",
+    "tr": "JSON değeri, doğrulanan parse, sıkıştırılmış/okunabilir yazma, sayı dönüşümü, JSON Pointer ve Merge Patch."
+  },
+  "notes": {
+    "en": "Null is a JSON value, distinct from a missing key or failed parse. Exact number text and bounded integer conversion matter for large values. Merge Patch is not RFC 6902 operation-list JSON Patch; full schema/derivation is not implied.",
+    "tr": "Null JSON değeridir; eksik anahtar veya parse hatası değildir. Büyük sayıda tam sayı metni ve sınırlı tamsayı dönüşümü önemlidir. Merge Patch RFC 6902 işlem listeli JSON Patch değildir; tam schema/derive desteği çıkarılamaz."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "b8342c6ed7ec43e2",
+      "module": "Json",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "3d6fdde350bb35f5",
+      "module": "Json",
+      "kind": "realm",
+      "name": "Json",
+      "owner": "Std",
+      "qualified": "Std::Json",
+      "signature": "realm Json",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json"
+    },
+    {
+      "id": "a09255df3c553d8b",
+      "module": "Json",
+      "kind": "enum",
+      "name": "Kind",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Kind",
+      "signature": "enum Kind",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Type(u8)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind"
+    },
+    {
+      "id": "3c941e98eb2460ca",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "null_value",
+      "owner": "Std::Json::Kind",
+      "qualified": "Std::Json::Kind::null_value",
+      "signature": "null_value = 0u8",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind::null_value"
+    },
+    {
+      "id": "7dbc5759c41921ba",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "boolean",
+      "owner": "Std::Json::Kind",
+      "qualified": "Std::Json::Kind::boolean",
+      "signature": "boolean = 1u8",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind::boolean"
+    },
+    {
+      "id": "76ae21f59e0c5fd6",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "integer",
+      "owner": "Std::Json::Kind",
+      "qualified": "Std::Json::Kind::integer",
+      "signature": "integer = 2u8",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind::integer"
+    },
+    {
+      "id": "5a1d83ba64272f9d",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "number",
+      "owner": "Std::Json::Kind",
+      "qualified": "Std::Json::Kind::number",
+      "signature": "number = 3u8",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind::number"
+    },
+    {
+      "id": "8826d1dfb964faef",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "string_value",
+      "owner": "Std::Json::Kind",
+      "qualified": "Std::Json::Kind::string_value",
+      "signature": "string_value = 4u8",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind::string_value"
+    },
+    {
+      "id": "f59cf58a62081530",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "array_value",
+      "owner": "Std::Json::Kind",
+      "qualified": "Std::Json::Kind::array_value",
+      "signature": "array_value = 5u8",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind::array_value"
+    },
+    {
+      "id": "8844eefb9cfea234",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "object_value",
+      "owner": "Std::Json::Kind",
+      "qualified": "Std::Json::Kind::object_value",
+      "signature": "object_value = 6u8",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Kind::object_value"
+    },
+    {
+      "id": "4b3ade6a5e9a3579",
+      "module": "Json",
+      "kind": "enum",
+      "name": "DuplicateKeyPolicy",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::DuplicateKeyPolicy",
+      "signature": "enum DuplicateKeyPolicy",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Type(u8)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::DuplicateKeyPolicy"
+    },
+    {
+      "id": "eca2be5cd53c12ea",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "reject",
+      "owner": "Std::Json::DuplicateKeyPolicy",
+      "qualified": "Std::Json::DuplicateKeyPolicy::reject",
+      "signature": "reject = 0u8",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::DuplicateKeyPolicy::reject"
+    },
+    {
+      "id": "f5d39574bfdefa06",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "keep_first",
+      "owner": "Std::Json::DuplicateKeyPolicy",
+      "qualified": "Std::Json::DuplicateKeyPolicy::keep_first",
+      "signature": "keep_first = 1u8",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::DuplicateKeyPolicy::keep_first"
+    },
+    {
+      "id": "b58e37b7d8554d48",
+      "module": "Json",
+      "kind": "enum_case",
+      "name": "keep_last",
+      "owner": "Std::Json::DuplicateKeyPolicy",
+      "qualified": "Std::Json::DuplicateKeyPolicy::keep_last",
+      "signature": "keep_last = 2u8",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::DuplicateKeyPolicy::keep_last"
+    },
+    {
+      "id": "4e64961696d7bdb5",
+      "module": "Json",
+      "kind": "component",
+      "name": "ParseOptions",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::ParseOptions",
+      "signature": "component ParseOptions",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::ParseOptions"
+    },
+    {
+      "id": "c9f498e528bba7b0",
+      "module": "Json",
+      "kind": "field",
+      "name": "maxDepth",
+      "owner": "Std::Json::ParseOptions",
+      "qualified": "Std::Json::ParseOptions::maxDepth",
+      "signature": "maxDepth: usize",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maxDepth"
+    },
+    {
+      "id": "d951182b925de2a5",
+      "module": "Json",
+      "kind": "field",
+      "name": "maxBytes",
+      "owner": "Std::Json::ParseOptions",
+      "qualified": "Std::Json::ParseOptions::maxBytes",
+      "signature": "maxBytes: usize",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.maxBytes"
+    },
+    {
+      "id": "20cd46e568be07b7",
+      "module": "Json",
+      "kind": "field",
+      "name": "duplicateKeys",
+      "owner": "Std::Json::ParseOptions",
+      "qualified": "Std::Json::ParseOptions::duplicateKeys",
+      "signature": "duplicateKeys: DuplicateKeyPolicy",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.duplicateKeys"
+    },
+    {
+      "id": "fa0a5084ed978485",
+      "module": "Json",
+      "kind": "object",
+      "name": "Value",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Value",
+      "signature": "object Value",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Value"
+    },
+    {
+      "id": "4999b2495beac96b",
+      "module": "Json",
+      "kind": "field",
+      "name": "kind",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::kind",
+      "signature": "kind: Kind",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.kind"
+    },
+    {
+      "id": "40a2aa26be6b75d6",
+      "module": "Json",
+      "kind": "field",
+      "name": "booleanValue",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::booleanValue",
+      "signature": "booleanValue: bool",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.booleanValue"
+    },
+    {
+      "id": "54d25f5f61b30572",
+      "module": "Json",
+      "kind": "field",
+      "name": "integerText",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::integerText",
+      "signature": "integerText: string",
+      "visibility": "public",
+      "line": 36,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.integerText"
+    },
+    {
+      "id": "b38d14587885f6e4",
+      "module": "Json",
+      "kind": "field",
+      "name": "numberValue",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::numberValue",
+      "signature": "numberValue: f64",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.numberValue"
+    },
+    {
+      "id": "50a329737b99ca3b",
+      "module": "Json",
+      "kind": "field",
+      "name": "numberText",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::numberText",
+      "signature": "numberText: string",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.numberText"
+    },
+    {
+      "id": "0cc55ccc8f615a95",
+      "module": "Json",
+      "kind": "field",
+      "name": "stringValue",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::stringValue",
+      "signature": "stringValue: string",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.stringValue"
+    },
+    {
+      "id": "b717e0f7ca3da6d9",
+      "module": "Json",
+      "kind": "field",
+      "name": "arrayValue",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::arrayValue",
+      "signature": "arrayValue: Value[]",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.arrayValue"
+    },
+    {
+      "id": "2ddb3841c365f6dd",
+      "module": "Json",
+      "kind": "field",
+      "name": "objectValue",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::objectValue",
+      "signature": "objectValue: Dict<string, Value>",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.objectValue"
+    },
+    {
+      "id": "f4895cf74df8ec59",
+      "module": "Json",
+      "kind": "method",
+      "name": "IsNull",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IsNull",
+      "signature": "fn IsNull() -> bool",
+      "visibility": "public",
+      "line": 43,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the JSON null category, not missing-key state.",
+        "tr": "Eksik anahtar değil JSON null kategorisini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsNull() -> bool {\n return self.kind == Kind::null_value; \n}",
+      "usage": "receiver.IsNull()"
+    },
+    {
+      "id": "59f220dc7cbe3b87",
+      "module": "Json",
+      "kind": "method",
+      "name": "IsBool",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IsBool",
+      "signature": "fn IsBool() -> bool",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the JSON boolean category.",
+        "tr": "JSON boolean kategorisini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsBool() -> bool {\n return self.kind == Kind::boolean; \n}",
+      "usage": "receiver.IsBool()"
+    },
+    {
+      "id": "a5ce3e0ef64d1125",
+      "module": "Json",
+      "kind": "method",
+      "name": "IsInteger",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IsInteger",
+      "signature": "fn IsInteger() -> bool",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the declared JSON integer-number classification.",
+        "tr": "JSON tamsayı sınıfını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsInteger() -> bool {\n return self.kind == Kind::integer; \n}",
+      "usage": "receiver.IsInteger()"
+    },
+    {
+      "id": "8f3b13eb518a9fa0",
+      "module": "Json",
+      "kind": "method",
+      "name": "IsNumber",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IsNumber",
+      "signature": "fn IsNumber() -> bool",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the JSON numeric category.",
+        "tr": "JSON sayı kategorisini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsNumber() -> bool {\n return self.kind == Kind::number; \n}",
+      "usage": "receiver.IsNumber()"
+    },
+    {
+      "id": "b4dd0a2b6154eb39",
+      "module": "Json",
+      "kind": "method",
+      "name": "IsString",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IsString",
+      "signature": "fn IsString() -> bool",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the JSON string category.",
+        "tr": "JSON string kategorisini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsString() -> bool {\n return self.kind == Kind::string_value; \n}",
+      "usage": "receiver.IsString()"
+    },
+    {
+      "id": "be8562ba56d7b03e",
+      "module": "Json",
+      "kind": "method",
+      "name": "IsArray",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IsArray",
+      "signature": "fn IsArray() -> bool",
+      "visibility": "public",
+      "line": 48,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the JSON array category.",
+        "tr": "JSON dizi kategorisini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsArray() -> bool {\n return self.kind == Kind::array_value; \n}",
+      "usage": "receiver.IsArray()"
+    },
+    {
+      "id": "714c651a50f1696f",
+      "module": "Json",
+      "kind": "method",
+      "name": "IsObject",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IsObject",
+      "signature": "fn IsObject() -> bool",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test the JSON object category.",
+        "tr": "JSON object kategorisini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsObject() -> bool {\n return self.kind == Kind::object_value; \n}",
+      "usage": "receiver.IsObject()"
+    },
+    {
+      "id": "33f012f27e060e5e",
+      "module": "Json",
+      "kind": "method",
+      "name": "Count",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::Count",
+      "signature": "fn Count() -> usize",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count() -> usize {\n                if (self.IsArray()) { return self.arrayValue.Count(); }\n                if (self.IsObject()) { return self.objectValue.Count(); }\n                return 0usize;\n            \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "41ab997cc008b0da",
+      "module": "Json",
+      "kind": "method",
+      "name": "BoolOr",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::BoolOr",
+      "signature": "fn BoolOr(fallback: bool) -> bool",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Construct/serialize the declared boolean JSON value. Use the supplied fallback under the declared failure/absence policy.",
+        "tr": "Bildirilen boolean JSON değerini oluşturur/yazar. Hata/yokluk politikasında verilen yedeği kullanır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BoolOr(fallback: bool) -> bool {\n                if (self.IsBool()) { return self.booleanValue; }\n                return fallback;\n            \n}",
+      "usage": "receiver.BoolOr(fallback)"
+    },
+    {
+      "id": "d7f7e0db4d6cf888",
+      "module": "Json",
+      "kind": "method",
+      "name": "NumberOr",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::NumberOr",
+      "signature": "fn NumberOr(fallback: f64) -> f64",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Construct/serialize the declared JSON number. Use the supplied fallback under the declared failure/absence policy.",
+        "tr": "Bildirilen JSON sayısını oluşturur/yazar. Hata/yokluk politikasında verilen yedeği kullanır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "f64",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NumberOr(fallback: f64) -> f64 {\n                if (not self.IsNumber()) { return fallback; }\n                if (self.numberText == \"\") { return self.numberValue; }\n                let parsed = Convert::ParseF64(self.numberText);\n                if (parsed.IsOk()) { return parsed.Value(); }\n                return fallback;\n            \n}",
+      "usage": "receiver.NumberOr(fallback)"
+    },
+    {
+      "id": "f9d165178b549e99",
+      "module": "Json",
+      "kind": "method",
+      "name": "NumberTextOr",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::NumberTextOr",
+      "signature": "fn NumberTextOr(fallback: string) -> string",
+      "visibility": "public",
+      "line": 66,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return exact numeric text or the declared fallback.",
+        "tr": "Tam sayısal metni veya yedeği döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NumberTextOr(fallback: string) -> string {\n                if (self.IsNumber()) { return self.numberText; }\n                return fallback;\n            \n}",
+      "usage": "receiver.NumberTextOr(fallback)"
+    },
+    {
+      "id": "55f0ce4d56236827",
+      "module": "Json",
+      "kind": "method",
+      "name": "IntegerTextOr",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::IntegerTextOr",
+      "signature": "fn IntegerTextOr(fallback: string) -> string",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Return integer numeric text or the declared fallback.",
+        "tr": "Tamsayı metnini veya yedeği döndürür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IntegerTextOr(fallback: string) -> string {\n                if (self.IsInteger()) { return self.integerText; }\n                return fallback;\n            \n}",
+      "usage": "receiver.IntegerTextOr(fallback)"
+    },
+    {
+      "id": "5a02f4c1c40cfd33",
+      "module": "Json",
+      "kind": "method",
+      "name": "I64",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::I64",
+      "signature": "fn I64() -> Std::Result<i64>",
+      "visibility": "public",
+      "line": 74,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to i64 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle i64 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<i64>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn I64() -> Std::Result<i64> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i64>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI64(self.integerText);\n            \n}",
+      "usage": "receiver.I64()"
+    },
+    {
+      "id": "8e674dab49df8946",
+      "module": "Json",
+      "kind": "method",
+      "name": "I8",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::I8",
+      "signature": "fn I8() -> Std::Result<i8>",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to i8 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle i8 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<i8>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn I8() -> Std::Result<i8> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i8>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI8(self.integerText);\n            \n}",
+      "usage": "receiver.I8()"
+    },
+    {
+      "id": "f928cd6fba63145a",
+      "module": "Json",
+      "kind": "method",
+      "name": "I16",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::I16",
+      "signature": "fn I16() -> Std::Result<i16>",
+      "visibility": "public",
+      "line": 88,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to i16 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle i16 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<i16>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn I16() -> Std::Result<i16> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i16>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI16(self.integerText);\n            \n}",
+      "usage": "receiver.I16()"
+    },
+    {
+      "id": "df86790b28543eab",
+      "module": "Json",
+      "kind": "method",
+      "name": "I32",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::I32",
+      "signature": "fn I32() -> Std::Result<i32>",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to i32 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle i32 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<i32>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn I32() -> Std::Result<i32> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i32>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI32(self.integerText);\n            \n}",
+      "usage": "receiver.I32()"
+    },
+    {
+      "id": "4f2dfc95de56510a",
+      "module": "Json",
+      "kind": "method",
+      "name": "U8",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::U8",
+      "signature": "fn U8() -> Std::Result<u8>",
+      "visibility": "public",
+      "line": 102,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to u8 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle u8 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<u8>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn U8() -> Std::Result<u8> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u8>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU8(self.integerText);\n            \n}",
+      "usage": "receiver.U8()"
+    },
+    {
+      "id": "955ba0f70bddd11e",
+      "module": "Json",
+      "kind": "method",
+      "name": "U16",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::U16",
+      "signature": "fn U16() -> Std::Result<u16>",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to u16 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle u16 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<u16>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn U16() -> Std::Result<u16> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u16>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU16(self.integerText);\n            \n}",
+      "usage": "receiver.U16()"
+    },
+    {
+      "id": "d2ae0533ba951252",
+      "module": "Json",
+      "kind": "method",
+      "name": "U32",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::U32",
+      "signature": "fn U32() -> Std::Result<u32>",
+      "visibility": "public",
+      "line": 116,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to u32 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle u32 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<u32>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn U32() -> Std::Result<u32> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u32>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU32(self.integerText);\n            \n}",
+      "usage": "receiver.U32()"
+    },
+    {
+      "id": "c85c779a73f2a13a",
+      "module": "Json",
+      "kind": "method",
+      "name": "U64",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::U64",
+      "signature": "fn U64() -> Std::Result<u64>",
+      "visibility": "public",
+      "line": 123,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to u64 with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle u64 türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<u64>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn U64() -> Std::Result<u64> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u64>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU64(self.integerText);\n            \n}",
+      "usage": "receiver.U64()"
+    },
+    {
+      "id": "f1a45c1db0d176cb",
+      "module": "Json",
+      "kind": "method",
+      "name": "ISize",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::ISize",
+      "signature": "fn ISize() -> Std::Result<isize>",
+      "visibility": "public",
+      "line": 130,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to isize with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle isize türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<isize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn ISize() -> Std::Result<isize> {\n                if (not self.IsInteger()) {\n                    return Std::Err<isize>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseISize(self.integerText);\n            \n}",
+      "usage": "receiver.ISize()"
+    },
+    {
+      "id": "933b774e8ef531ab",
+      "module": "Json",
+      "kind": "method",
+      "name": "USize",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::USize",
+      "signature": "fn USize() -> Std::Result<usize>",
+      "visibility": "public",
+      "line": 137,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Convert the JSON number to usize with the declared range/type check.",
+        "tr": "JSON sayısını aralık/tür denetimiyle usize türüne çevirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<usize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn USize() -> Std::Result<usize> {\n                if (not self.IsInteger()) {\n                    return Std::Err<usize>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseUSize(self.integerText);\n            \n}",
+      "usage": "receiver.USize()"
+    },
+    {
+      "id": "c49cf67ea00ea144",
+      "module": "Json",
+      "kind": "method",
+      "name": "StringOr",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::StringOr",
+      "signature": "fn StringOr(fallback: string) -> string",
+      "visibility": "public",
+      "line": 144,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Construct/serialize a quoted JSON string. Use the supplied fallback under the declared failure/absence policy.",
+        "tr": "Tırnaklı JSON string oluşturur/yazar. Hata/yokluk politikasında verilen yedeği kullanır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fallback",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn StringOr(fallback: string) -> string {\n                if (self.IsString()) { return self.stringValue; }\n                return fallback;\n            \n}",
+      "usage": "receiver.StringOr(fallback)"
+    },
+    {
+      "id": "ffbe28ceaf573284",
+      "module": "Json",
+      "kind": "method",
+      "name": "At",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::At",
+      "signature": "fn At(index: usize) -> Std::Option<Value>",
+      "visibility": "public",
+      "line": 148,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn At(index: usize) -> Std::Option<Value> {\n                if (not self.IsArray() or index >= self.arrayValue.Count()) { return Std::None<Value>(); }\n                return Std::Some<Value>(self.arrayValue[index]);\n            \n}",
+      "usage": "receiver.At(index)"
+    },
+    {
+      "id": "0ca680a28d8e3e9e",
+      "module": "Json",
+      "kind": "method",
+      "name": "Get",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::Get",
+      "signature": "fn Get(key: string) -> Std::Option<Value>",
+      "visibility": "public",
+      "line": 152,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get(key: string) -> Std::Option<Value> {\n                if (not self.IsObject() or not self.objectValue.ContainsKey(key)) { return Std::None<Value>(); }\n                return Std::Some<Value>(self.objectValue.GetOr(key, NullValue()));\n            \n}",
+      "usage": "receiver.Get(key)"
+    },
+    {
+      "id": "f4b2449129a6c2f0",
+      "module": "Json",
+      "kind": "method",
+      "name": "Contains",
+      "owner": "Std::Json::Value",
+      "qualified": "Std::Json::Value::Contains",
+      "signature": "fn Contains(key: string) -> bool",
+      "visibility": "public",
+      "line": 156,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(key: string) -> bool {\n                return self.IsObject() and self.objectValue.ContainsKey(key);\n            \n}",
+      "usage": "receiver.Contains(key)"
+    },
+    {
+      "id": "a8bfb67c40131bb7",
+      "module": "Json",
+      "kind": "function",
+      "name": "NullValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::NullValue",
+      "signature": "fn NullValue() -> Value",
+      "visibility": "public",
+      "line": 161,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a JSON null node.",
+        "tr": "JSON null düğümü oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NullValue() -> Value {\n            mut value = Value();\n            value.kind = Kind::null_value;\n            return value;\n        \n}",
+      "usage": "Std::Json::NullValue()"
+    },
+    {
+      "id": "fb3d8fea1b673f23",
+      "module": "Json",
+      "kind": "function",
+      "name": "BoolValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::BoolValue",
+      "signature": "fn BoolValue(value: bool) -> Value",
+      "visibility": "public",
+      "line": 167,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a boolean JSON node.",
+        "tr": "Boolean JSON düğümü oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BoolValue(value: bool) -> Value {\n            mut result = Value();\n            result.kind = Kind::boolean;\n            result.booleanValue = value;\n            return result;\n        \n}",
+      "usage": "Std::Json::BoolValue(value)"
+    },
+    {
+      "id": "366852f0787e6cd8",
+      "module": "Json",
+      "kind": "function",
+      "name": "NumberValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::NumberValue",
+      "signature": "fn NumberValue(value: f64) -> Value",
+      "visibility": "public",
+      "line": 174,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a numeric JSON node using the declared finite-number policy.",
+        "tr": "Sonlu-sayı politikasıyla sayısal JSON düğümü oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NumberValue(value: f64) -> Value {\n            mut result = Value();\n            result.kind = Kind::number;\n            result.numberValue = value;\n            result.numberText = Serialization::FormatJsonNumber(value);\n            return result;\n        \n}",
+      "usage": "Std::Json::NumberValue(value)"
+    },
+    {
+      "id": "50687d61211cd3c9",
+      "module": "Json",
+      "kind": "function",
+      "name": "NumberTextValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::NumberTextValue",
+      "signature": "fn NumberTextValue(value: string) -> Value",
+      "visibility": "public",
+      "line": 182,
+      "modifiers": [],
+      "description": {
+        "en": "Validate/preserve the supplied JSON numeric spelling.",
+        "tr": "Verilen JSON sayısının yazımını doğrular/korur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NumberTextValue(value: string) -> Value {\n            mut result = Value();\n            result.kind = Kind::number;\n            result.numberText = value;\n            return result;\n        \n}",
+      "usage": "Std::Json::NumberTextValue(value)"
+    },
+    {
+      "id": "a2dc7f0315ce648a",
+      "module": "Json",
+      "kind": "function",
+      "name": "IntegerValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::IntegerValue",
+      "signature": "fn IntegerValue(value: string) -> Value",
+      "visibility": "public",
+      "line": 189,
+      "modifiers": [],
+      "description": {
+        "en": "Construct an exact integer JSON value.",
+        "tr": "Tam tamsayı JSON değeri oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IntegerValue(value: string) -> Value {\n            mut result = Value();\n            result.kind = Kind::integer;\n            result.integerText = value;\n            return result;\n        \n}",
+      "usage": "Std::Json::IntegerValue(value)"
+    },
+    {
+      "id": "f686b6afdc44000d",
+      "module": "Json",
+      "kind": "function",
+      "name": "IntegerValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::IntegerValue",
+      "signature": "fn IntegerValue(value: i32) -> Value",
+      "visibility": "public",
+      "line": 196,
+      "modifiers": [],
+      "description": {
+        "en": "Construct an exact integer JSON value.",
+        "tr": "Tam tamsayı JSON değeri oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IntegerValue(value: i32) -> Value {\n            return IntegerValue(Std::ToString<i32>(value));\n        \n}",
+      "usage": "Std::Json::IntegerValue(value)"
+    },
+    {
+      "id": "5791815e1ae90dc1",
+      "module": "Json",
+      "kind": "function",
+      "name": "IntegerValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::IntegerValue",
+      "signature": "fn IntegerValue(value: i64) -> Value",
+      "visibility": "public",
+      "line": 200,
+      "modifiers": [],
+      "description": {
+        "en": "Construct an exact integer JSON value.",
+        "tr": "Tam tamsayı JSON değeri oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IntegerValue(value: i64) -> Value {\n            return IntegerValue(Std::ToString<i64>(value));\n        \n}",
+      "usage": "Std::Json::IntegerValue(value)"
+    },
+    {
+      "id": "9c78499f1f480d23",
+      "module": "Json",
+      "kind": "function",
+      "name": "IntegerValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::IntegerValue",
+      "signature": "fn IntegerValue(value: u32) -> Value",
+      "visibility": "public",
+      "line": 204,
+      "modifiers": [],
+      "description": {
+        "en": "Construct an exact integer JSON value.",
+        "tr": "Tam tamsayı JSON değeri oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IntegerValue(value: u32) -> Value {\n            return IntegerValue(Std::ToString<u32>(value));\n        \n}",
+      "usage": "Std::Json::IntegerValue(value)"
+    },
+    {
+      "id": "da84ee2d5e7c1061",
+      "module": "Json",
+      "kind": "function",
+      "name": "IntegerValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::IntegerValue",
+      "signature": "fn IntegerValue(value: u64) -> Value",
+      "visibility": "public",
+      "line": 208,
+      "modifiers": [],
+      "description": {
+        "en": "Construct an exact integer JSON value.",
+        "tr": "Tam tamsayı JSON değeri oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IntegerValue(value: u64) -> Value {\n            return IntegerValue(Std::ToString<u64>(value));\n        \n}",
+      "usage": "Std::Json::IntegerValue(value)"
+    },
+    {
+      "id": "a07f2cfcf169992c",
+      "module": "Json",
+      "kind": "function",
+      "name": "DefaultParseOptions",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::DefaultParseOptions",
+      "signature": "fn DefaultParseOptions() -> ParseOptions",
+      "visibility": "public",
+      "line": 212,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the JSON parser's default limit/options value.",
+        "tr": "JSON parser varsayılan limit/seçenek değerini oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "ParseOptions",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ParseOptions directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ParseOptions döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DefaultParseOptions() -> ParseOptions {\n            mut options = ParseOptions();\n            options.maxDepth = 128usize;\n            options.maxBytes = 16usize * 1024usize * 1024usize;\n            options.duplicateKeys = DuplicateKeyPolicy::reject;\n            return options;\n        \n}",
+      "usage": "Std::Json::DefaultParseOptions()"
+    },
+    {
+      "id": "c66857322e8d60ad",
+      "module": "Json",
+      "kind": "function",
+      "name": "StringValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::StringValue",
+      "signature": "fn StringValue(value: string) -> Value",
+      "visibility": "public",
+      "line": 220,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a JSON string node.",
+        "tr": "JSON string düğümü oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn StringValue(value: string) -> Value {\n            mut result = Value();\n            result.kind = Kind::string_value;\n            result.stringValue = value;\n            return result;\n        \n}",
+      "usage": "Std::Json::StringValue(value)"
+    },
+    {
+      "id": "a42e6de1a7e4dd75",
+      "module": "Json",
+      "kind": "function",
+      "name": "ArrayValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::ArrayValue",
+      "signature": "fn ArrayValue(values: Value[]) -> Value",
+      "visibility": "public",
+      "line": 227,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a JSON array node.",
+        "tr": "JSON dizi düğümü oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Value[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Value[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ArrayValue(values: Value[]) -> Value {\n            mut result = Value();\n            result.kind = Kind::array_value;\n            result.arrayValue = values;\n            return result;\n        \n}",
+      "usage": "Std::Json::ArrayValue(values)"
+    },
+    {
+      "id": "018b223c97c2b96b",
+      "module": "Json",
+      "kind": "function",
+      "name": "ObjectValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::ObjectValue",
+      "signature": "fn ObjectValue(values: Dict<string, Value>) -> Value",
+      "visibility": "public",
+      "line": 234,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a JSON object node.",
+        "tr": "JSON object düğümü oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<string, Value>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<string, Value> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<string, Value> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ObjectValue(values: Dict<string, Value>) -> Value {\n            mut result = Value();\n            result.kind = Kind::object_value;\n            result.objectValue = values;\n            return result;\n        \n}",
+      "usage": "Std::Json::ObjectValue(values)"
+    },
+    {
+      "id": "12e50f3aa9459936",
+      "module": "Json",
+      "kind": "object",
+      "name": "Parser",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Parser",
+      "signature": "object Parser",
+      "visibility": "public",
+      "line": 241,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Json::Parser"
+    },
+    {
+      "id": "02cdd51f7be64b0b",
+      "module": "Json",
+      "kind": "field",
+      "name": "source",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::source",
+      "signature": "source: string",
+      "visibility": "private",
+      "line": 242,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.source"
+    },
+    {
+      "id": "9b65177f7213be79",
+      "module": "Json",
+      "kind": "field",
+      "name": "position",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::position",
+      "signature": "position: usize",
+      "visibility": "private",
+      "line": 243,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.position"
+    },
+    {
+      "id": "13ca250b141556d2",
+      "module": "Json",
+      "kind": "field",
+      "name": "failure",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::failure",
+      "signature": "failure: string",
+      "visibility": "private",
+      "line": 244,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.failure"
+    },
+    {
+      "id": "45fdfa300821d7c5",
+      "module": "Json",
+      "kind": "field",
+      "name": "options",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::options",
+      "signature": "options: ParseOptions",
+      "visibility": "private",
+      "line": 245,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.options"
+    },
+    {
+      "id": "7b6477955bfef37d",
+      "module": "Json",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::OnConstruct",
+      "signature": "OnConstruct(source: string)",
+      "visibility": "private",
+      "line": 247,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(source: string) {\n                self.source = source;\n                self.position = 0usize;\n                self.failure = \"\";\n                self.options = DefaultParseOptions();\n            \n}",
+      "usage": "Std::Json::Parser(source)"
+    },
+    {
+      "id": "0cda4239c03f1d8c",
+      "module": "Json",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::OnConstruct",
+      "signature": "OnConstruct(source: string, options: ParseOptions)",
+      "visibility": "private",
+      "line": 254,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "options",
+          "type": "ParseOptions",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The options input, with the exact declared ParseOptions type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ParseOptions türünde options girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(source: string, options: ParseOptions) {\n                self.source = source;\n                self.position = 0usize;\n                self.failure = \"\";\n                self.options = options;\n            \n}",
+      "usage": "Std::Json::Parser(source, options)"
+    },
+    {
+      "id": "e1def2d8f6533f82",
+      "module": "Json",
+      "kind": "method",
+      "name": "Fail",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::Fail",
+      "signature": "fn Fail(message: string)",
+      "visibility": "private",
+      "line": 261,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Report a failure through this module's failure boundary.",
+        "tr": "Modülün hata sınırından başarısızlığı bildirir."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Fail(message: string) {\n                if (self.failure == \"\") {\n                    self.failure = $\"JSON parse error at byte ${self.position}: ${message}\";\n                }\n            \n}",
+      "usage": "receiver.Fail(message)"
+    },
+    {
+      "id": "f59cadc8d0e0ac4a",
+      "module": "Json",
+      "kind": "method",
+      "name": "SkipWhitespace",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::SkipWhitespace",
+      "signature": "fn SkipWhitespace()",
+      "visibility": "private",
+      "line": 267,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Advance the parser through permitted JSON whitespace.",
+        "tr": "Parser'ı izinli JSON boşluklarından ilerletir."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn SkipWhitespace() {\n                while (self.position < self.source.Count()) {\n                    let current = self.source[self.position];\n                    if (current != ' ' and current != '\\t' and current != '\\r' and current != '\\n') { return; }\n                    self.position += 1usize;\n                }\n            \n}",
+      "usage": "receiver.SkipWhitespace()"
+    },
+    {
+      "id": "c8defc0475c358ab",
+      "module": "Json",
+      "kind": "method",
+      "name": "Consume",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::Consume",
+      "signature": "fn Consume(text: string) -> bool",
+      "visibility": "private",
+      "line": 275,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Consume the expected parser token according to the JSON parser state.",
+        "tr": "JSON parser durumuna göre beklenen token'ı tüketir."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The text input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde text girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Consume(text: string) -> bool {\n                if (self.source.Slice(self.position, text.Count()) != text) { return false; }\n                self.position += text.Count();\n                return true;\n            \n}",
+      "usage": "receiver.Consume(text)"
+    },
+    {
+      "id": "375061f419ea5a94",
+      "module": "Json",
+      "kind": "method",
+      "name": "ParseStringToken",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::ParseStringToken",
+      "signature": "fn ParseStringToken() -> string",
+      "visibility": "private",
+      "line": 281,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Parse/validate the next JSON string token and its escapes.",
+        "tr": "Sonraki JSON string token ve escape'lerini ayrıştırır/doğrular."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParseStringToken() -> string {\n                if (self.position >= self.source.Count() or self.source[self.position] != '\"') {\n                    self.Fail(\"Expected a string.\");\n                    return \"\";\n                }\n                let start = self.position;\n                self.position += 1usize;\n                mut escaped = false;\n                while (self.position < self.source.Count()) {\n                    let current = self.source[self.position];\n                    self.position += 1usize;\n                    if (escaped) {\n                        escaped = false;\n                    } else if (current == '\\\\') {\n                        escaped = true;\n                    } else if (current == '\"') {\n                        return Serialization::UnquoteJson(\n                            self.source.Slice(start, self.position - start));\n                    } else if (current == '\\n' or current == '\\r') {\n                        self.Fail(\"Unescaped newline in string.\");\n                        return \"\";\n                    }\n                }\n                self.Fail(\"Unterminated string.\");\n                return \"\";\n            \n}",
+      "usage": "receiver.ParseStringToken()"
+    },
+    {
+      "id": "7fac0a110737f4a4",
+      "module": "Json",
+      "kind": "method",
+      "name": "ParseNumberValue",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::ParseNumberValue",
+      "signature": "fn ParseNumberValue() -> Value",
+      "visibility": "private",
+      "line": 308,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Parse a JSON number while preserving its numeric-text contract.",
+        "tr": "Sayısal metin sözleşmesini koruyarak JSON sayısı ayrıştırır."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParseNumberValue() -> Value {\n                let start = self.position;\n                while (self.position < self.source.Count()) {\n                    let current = self.source[self.position];\n                    let valid = (current >= '0' and current <= '9') or current == '-' or current == '+' or\n                                current == '.' or current == 'e' or current == 'E';\n                    if (not valid) { break; }\n                    self.position += 1usize;\n                }\n                let token = self.source.Slice(start, self.position - start);\n                if (not Serialization::IsValidJsonNumber(token)) {\n                    self.Fail(\"Invalid number grammar.\");\n                    return NullValue();\n                }\n                if (Serialization::IsJsonInteger(token)) {\n                    return IntegerValue(token);\n                }\n                return NumberTextValue(token);\n            \n}",
+      "usage": "receiver.ParseNumberValue()"
+    },
+    {
+      "id": "8e6141f8109e438f",
+      "module": "Json",
+      "kind": "method",
+      "name": "ParseArrayValue",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::ParseArrayValue",
+      "signature": "fn ParseArrayValue(depth: usize) -> Value",
+      "visibility": "private",
+      "line": 328,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Parse a JSON array and recursively validate its children.",
+        "tr": "JSON dizisi ve çocuklarını özyinelemeli doğrular/ayrıştırır."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "depth",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The depth input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde depth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParseArrayValue(depth: usize) -> Value {\n                if (depth > self.options.maxDepth) {\n                    self.Fail(\"Maximum nesting depth exceeded.\");\n                    return NullValue();\n                }\n                self.position += 1usize;\n                mut values: Value[] = [];\n                self.SkipWhitespace();\n                if (self.position < self.source.Count() and self.source[self.position] == ']') {\n                    self.position += 1usize;\n                    return ArrayValue(values);\n                }\n                while (self.position < self.source.Count() and self.failure == \"\") {\n                    values.Push(self.ParseAny(depth));\n                    self.SkipWhitespace();\n                    if (self.position < self.source.Count() and self.source[self.position] == ']') {\n                        self.position += 1usize;\n                        return ArrayValue(values);\n                    }\n                    if (self.position >= self.source.Count() or self.source[self.position] != ',') {\n                        self.Fail(\"Expected ',' or ']' in array.\");\n                        return NullValue();\n                    }\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                }\n                self.Fail(\"Unterminated array.\");\n                return NullValue();\n            \n}",
+      "usage": "receiver.ParseArrayValue(depth)"
+    },
+    {
+      "id": "c17a0c642936f6c8",
+      "module": "Json",
+      "kind": "method",
+      "name": "ParseObjectValue",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::ParseObjectValue",
+      "signature": "fn ParseObjectValue(depth: usize) -> Value",
+      "visibility": "private",
+      "line": 358,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Parse a JSON object's fields under the declared duplicate-key/limit policy.",
+        "tr": "JSON object alanlarını tekrar-anahtar/limit politikasıyla ayrıştırır."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "depth",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The depth input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde depth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParseObjectValue(depth: usize) -> Value {\n                if (depth > self.options.maxDepth) {\n                    self.Fail(\"Maximum nesting depth exceeded.\");\n                    return NullValue();\n                }\n                self.position += 1usize;\n                mut values: Dict<string, Value> = {};\n                self.SkipWhitespace();\n                if (self.position < self.source.Count() and self.source[self.position] == '}') {\n                    self.position += 1usize;\n                    return ObjectValue(values);\n                }\n                while (self.position < self.source.Count() and self.failure == \"\") {\n                    let key = self.ParseStringToken();\n                    self.SkipWhitespace();\n                    if (self.position >= self.source.Count() or self.source[self.position] != ':') {\n                        self.Fail(\"Expected ':' after object key.\");\n                        return NullValue();\n                    }\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                    let parsedValue = self.ParseAny(depth);\n                    if (values.ContainsKey(key)) {\n                        if (self.options.duplicateKeys == DuplicateKeyPolicy::reject) {\n                            self.Fail($\"Duplicate object key '${key}'.\");\n                            return NullValue();\n                        }\n                        if (self.options.duplicateKeys == DuplicateKeyPolicy::keep_last) {\n                            values.Set(key, parsedValue);\n                        }\n                    } else {\n                        values.Set(key, parsedValue);\n                    }\n                    self.SkipWhitespace();\n                    if (self.position < self.source.Count() and self.source[self.position] == '}') {\n                        self.position += 1usize;\n                        return ObjectValue(values);\n                    }\n                    if (self.position >= self.source.Count() or self.source[self.position] != ',') {\n                        self.Fail(\"Expected ',' or '}' in object.\");\n                        return NullValue();\n                    }\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                }\n                self.Fail(\"Unterminated object.\");\n                return NullValue();\n            \n}",
+      "usage": "receiver.ParseObjectValue(depth)"
+    },
+    {
+      "id": "3e3c95619310c4c3",
+      "module": "Json",
+      "kind": "method",
+      "name": "ParseAny",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::ParseAny",
+      "signature": "fn ParseAny(depth: usize) -> Value",
+      "visibility": "private",
+      "line": 407,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Select and parse the next JSON value category.",
+        "tr": "Sonraki JSON değer kategorisini seçip ayrıştırır."
+      },
+      "attributes": "private",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "depth",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The depth input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde depth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ParseAny(depth: usize) -> Value {\n                self.SkipWhitespace();\n                if (self.position >= self.source.Count()) {\n                    self.Fail(\"Expected a value.\");\n                    return NullValue();\n                }\n                let current = self.source[self.position];\n                if (current == '\"') { return StringValue(self.ParseStringToken()); }\n                if (current == '[') { return self.ParseArrayValue(depth + 1usize); }\n                if (current == '{') { return self.ParseObjectValue(depth + 1usize); }\n                if (self.Consume(\"true\")) { return BoolValue(true); }\n                if (self.Consume(\"false\")) { return BoolValue(false); }\n                if (self.Consume(\"null\")) { return NullValue(); }\n                if ((current >= '0' and current <= '9') or current == '-') { return self.ParseNumberValue(); }\n                self.Fail(\"Unexpected token.\");\n                return NullValue();\n            \n}",
+      "usage": "receiver.ParseAny(depth)"
+    },
+    {
+      "id": "da95f47da7c5d6bf",
+      "module": "Json",
+      "kind": "method",
+      "name": "Run",
+      "owner": "Std::Json::Parser",
+      "qualified": "Std::Json::Parser::Run",
+      "signature": "fn Run() -> Std::Result<Value>",
+      "visibility": "public",
+      "line": 425,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Execute the declared callback/process/work contract.",
+        "tr": "Bildirilen callback/process/iş sözleşmesini yürütür."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Run() -> Std::Result<Value> {\n                if (self.source.Count() > self.options.maxBytes) {\n                    return Std::Err<Value>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 2, \"JSON input exceeds the configured byte limit.\"));\n                }\n                if (not Unicode::IsValidUtf8(self.source)) {\n                    return Std::Err<Value>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 2, \"JSON input is not valid UTF-8.\"));\n                }\n                let value = self.ParseAny(0usize);\n                self.SkipWhitespace();\n                if (self.failure == \"\" and self.position != self.source.Count()) {\n                    self.Fail(\"Trailing characters.\");\n                }\n                if (self.failure != \"\") {\n                    return Std::Err<Value>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 1, self.failure));\n                }\n                return Std::Ok<Value>(value);\n            \n}",
+      "usage": "receiver.Run()"
+    },
+    {
+      "id": "58fb43c98f6e393f",
+      "module": "Json",
+      "kind": "function",
+      "name": "Parse",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Parse",
+      "signature": "fn Parse(value: string) -> Std::Result<Value>",
+      "visibility": "public",
+      "line": 447,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and parse external text into the declared structured value.",
+        "tr": "Dış metni doğrular ve bildirilen yapısal değere ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Parse(value: string) -> Std::Result<Value> {\n            return Parser(value).Run();\n        \n}",
+      "usage": "Std::Json::Parse(value)"
+    },
+    {
+      "id": "b8369f8cb6f52f2c",
+      "module": "Json",
+      "kind": "function",
+      "name": "Parse",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Parse",
+      "signature": "fn Parse(value: string, options: ParseOptions) -> Std::Result<Value>",
+      "visibility": "public",
+      "line": 451,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and parse external text into the declared structured value.",
+        "tr": "Dış metni doğrular ve bildirilen yapısal değere ayrıştırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "options",
+          "type": "ParseOptions",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The options input, with the exact declared ParseOptions type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ParseOptions türünde options girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Parse(value: string, options: ParseOptions) -> Std::Result<Value> {\n            return Parser(value, options).Run();\n        \n}",
+      "usage": "Std::Json::Parse(value, options)"
+    },
+    {
+      "id": "1212a4e0b7a2f9a6",
+      "module": "Json",
+      "kind": "function",
+      "name": "IsValid",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::IsValid",
+      "signature": "fn IsValid(value: string) -> bool",
+      "visibility": "public",
+      "line": 455,
+      "modifiers": [],
+      "description": {
+        "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
+        "tr": "Her bit desenini geçerli saymadan handle/değeri doğrular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsValid(value: string) -> bool {\n return Parse(value).IsOk(); \n}",
+      "usage": "Std::Json::IsValid(value)"
+    },
+    {
+      "id": "d22d951b6b70d3ff",
+      "module": "Json",
+      "kind": "function",
+      "name": "Encode",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Encode",
+      "signature": "fn Encode<T>( value: T, codec: Serialization::Codec<T, Value> ) -> Std::Result<Value>",
+      "visibility": "public",
+      "line": 457,
+      "modifiers": [],
+      "description": {
+        "en": "Encode the supplied value into the declared representation.",
+        "tr": "Verilen değeri bildirilen gösterime kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "codec",
+          "type": "Serialization::Codec<T, Value>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codec input, with the exact declared Serialization::Codec<T, Value> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Serialization::Codec<T, Value> türünde codec girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Encode<T>( value: T, codec: Serialization::Codec<T, Value> ) -> Std::Result<Value> {\n            return Serialization::EncodeWith<T, Value>(value, codec);\n        \n}",
+      "usage": "Std::Json::Encode<T>(value, codec)"
+    },
+    {
+      "id": "f19ee93639336e97",
+      "module": "Json",
+      "kind": "function",
+      "name": "Decode",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Decode",
+      "signature": "fn Decode<T>( value: Value, codec: Serialization::Codec<T, Value> ) -> Std::Result<T>",
+      "visibility": "public",
+      "line": 464,
+      "modifiers": [],
+      "description": {
+        "en": "Validate and decode the supplied representation.",
+        "tr": "Verilen gösterimi doğrular ve çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "codec",
+          "type": "Serialization::Codec<T, Value>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codec input, with the exact declared Serialization::Codec<T, Value> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Serialization::Codec<T, Value> türünde codec girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Decode<T>( value: Value, codec: Serialization::Codec<T, Value> ) -> Std::Result<T> {\n            return Serialization::DecodeWith<T, Value>(value, codec);\n        \n}",
+      "usage": "Std::Json::Decode<T>(value, codec)"
+    },
+    {
+      "id": "0391d86a03e2a415",
+      "module": "Json",
+      "kind": "function",
+      "name": "Indent",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Indent",
+      "signature": "fn Indent(depth: usize, width: usize) -> string",
+      "visibility": "public",
+      "line": 471,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the JSON writer's requested indentation.",
+        "tr": "JSON writer'ın istediği girintiyi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "depth",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The depth input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde depth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "width",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The width input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde width girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Indent(depth: usize, width: usize) -> string {\n            mut result = \"\";\n            mut count = 0usize;\n            while (count < depth * width) {\n                result += \" \";\n                count += 1usize;\n            }\n            return result;\n        \n}",
+      "usage": "Std::Json::Indent(depth, width)"
+    },
+    {
+      "id": "42d8571eb21dfe20",
+      "module": "Json",
+      "kind": "function",
+      "name": "WriteValue",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::WriteValue",
+      "signature": "fn WriteValue(value: Value, pretty: bool, depth: usize, width: usize) -> string",
+      "visibility": "public",
+      "line": 481,
+      "modifiers": [],
+      "description": {
+        "en": "Write one JSON value through the configured writer policy.",
+        "tr": "JSON değerini ayarlı writer politikasıyla yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pretty",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The pretty input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde pretty girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "depth",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The depth input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde depth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "width",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The width input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde width girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn WriteValue(value: Value, pretty: bool, depth: usize, width: usize) -> string {\n            if (value.IsNull()) { return \"null\"; }\n            if (value.IsBool()) { return match (value.booleanValue) { true: \"true\"; assumed: \"false\"; }; }\n            if (value.IsInteger()) { return value.integerText; }\n            if (value.IsNumber()) {\n                let encoded = match (value.numberText == \"\") {\n                    true: Serialization::FormatJsonNumber(value.numberValue);\n                    assumed: value.numberText;\n                };\n                if (Serialization::IsValidJsonNumber(encoded) and\n                    not Serialization::IsJsonInteger(encoded)) {\n                    return encoded;\n                }\n                return \"null\";\n            }\n            if (value.IsString()) { return Serialization::QuoteJson(value.stringValue); }\n            if (value.IsArray()) {\n                if (value.arrayValue.Empty()) { return \"[]\"; }\n                mut parts: string[] = [];\n                mut index = 0usize;\n                while (index < value.arrayValue.Count()) {\n                    let encoded = WriteValue(value.arrayValue[index], pretty, depth + 1usize, width);\n                    parts.Push(match (pretty) {\n                        true: Indent(depth + 1usize, width) + encoded;\n                        assumed: encoded;\n                    });\n                    index += 1usize;\n                }\n                if (pretty) {\n                    return \"[\\n\" + parts.Join(\",\\n\") + \"\\n\" + Indent(depth, width) + \"]\";\n                }\n                return \"[\" + parts.Join(\",\") + \"]\";\n            }\n            mut keys = value.objectValue.Keys();\n            keys.Sort();\n            if (keys.Empty()) { return \"{}\"; }\n            mut fields: string[] = [];\n            mut index = 0usize;\n            while (index < keys.Count()) {\n                let key = keys[index];\n                let separator = match (pretty) { true: \": \"; assumed: \":\"; };\n                let encoded = Serialization::QuoteJson(key) + separator +\n                    WriteValue(value.objectValue.GetOr(key, NullValue()), pretty, depth + 1usize, width);\n                fields.Push(match (pretty) {\n                    true: Indent(depth + 1usize, width) + encoded;\n                    assumed: encoded;\n                });\n                index += 1usize;\n            }\n            if (pretty) {\n                return \"{\\n\" + fields.Join(\",\\n\") + \"\\n\" + Indent(depth, width) + \"}\";\n            }\n            return \"{\" + fields.Join(\",\") + \"}\";\n        \n}",
+      "usage": "Std::Json::WriteValue(value, pretty, depth, width)"
+    },
+    {
+      "id": "3e5af872380fc0e4",
+      "module": "Json",
+      "kind": "function",
+      "name": "Write",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Write",
+      "signature": "fn Write(value: Value) -> string",
+      "visibility": "public",
+      "line": 536,
+      "modifiers": [],
+      "description": {
+        "en": "Write the supplied contents according to the receiver/format contract.",
+        "tr": "Verilen içeriği alıcı/biçim sözleşmesine göre yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Write(value: Value) -> string {\n return WriteValue(value, false, 0usize, 2usize); \n}",
+      "usage": "Std::Json::Write(value)"
+    },
+    {
+      "id": "2278665cffea44a1",
+      "module": "Json",
+      "kind": "function",
+      "name": "WritePretty",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::WritePretty",
+      "signature": "fn WritePretty(value: Value) -> string",
+      "visibility": "public",
+      "line": 537,
+      "modifiers": [],
+      "description": {
+        "en": "Write JSON with the declared indentation/options.",
+        "tr": "JSON'u girinti/seçeneklerle yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn WritePretty(value: Value) -> string {\n return WriteValue(value, true, 0usize, 2usize); \n}",
+      "usage": "Std::Json::WritePretty(value)"
+    },
+    {
+      "id": "305cbf77b11e920d",
+      "module": "Json",
+      "kind": "function",
+      "name": "WritePretty",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::WritePretty",
+      "signature": "fn WritePretty(value: Value, indentWidth: usize) -> string",
+      "visibility": "public",
+      "line": 538,
+      "modifiers": [],
+      "description": {
+        "en": "Write JSON with the declared indentation/options.",
+        "tr": "JSON'u girinti/seçeneklerle yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "indentWidth",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The indentWidth input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde indentWidth girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn WritePretty(value: Value, indentWidth: usize) -> string {\n            return WriteValue(value, true, 0usize, indentWidth);\n        \n}",
+      "usage": "Std::Json::WritePretty(value, indentWidth)"
+    },
+    {
+      "id": "bf6ac5721fb9baeb",
+      "module": "Json",
+      "kind": "function",
+      "name": "DecodePointerToken",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::DecodePointerToken",
+      "signature": "fn DecodePointerToken(value: string) -> string",
+      "visibility": "public",
+      "line": 542,
+      "modifiers": [],
+      "description": {
+        "en": "Decode JSON Pointer escape tokens rather than ordinary URI escaping.",
+        "tr": "Normal URI değil JSON Pointer escape token çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn DecodePointerToken(value: string) -> string {\n            return value.Replace(\"~1\", \"/\").Replace(\"~0\", \"~\");\n        \n}",
+      "usage": "Std::Json::DecodePointerToken(value)"
+    },
+    {
+      "id": "434ad0a865ea6873",
+      "module": "Json",
+      "kind": "function",
+      "name": "Pointer",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Pointer",
+      "signature": "fn Pointer(value: Value, pointer: string) -> Std::Option<Value>",
+      "visibility": "public",
+      "line": 546,
+      "modifiers": [],
+      "description": {
+        "en": "Resolve a JSON Pointer under the missing/invalid-path contract.",
+        "tr": "Eksik/geçersiz yol sözleşmesiyle JSON Pointer çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pointer",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The pointer input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde pointer girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<Value>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Pointer(value: Value, pointer: string) -> Std::Option<Value> {\n            if (pointer == \"\") { return Std::Some(value); }\n            if (not pointer.StartsWith(\"/\")) { return Std::None<Value>(); }\n            let segments = pointer.Split(\"/\");\n            mut current = value;\n            mut index = 1usize;\n            while (index < segments.Count()) {\n                let segment = DecodePointerToken(segments[index]);\n                if (current.IsObject()) {\n                    let next = current.Get(segment);\n                    if (next.IsNone()) { return Std::None<Value>(); }\n                    current = next.Value();\n                } else if (current.IsArray()) {\n                    let parsedIndex = Convert::ParseUSize(segment);\n                    if (parsedIndex.IsError()) { return Std::None<Value>(); }\n                    let next = current.At(parsedIndex.Value());\n                    if (next.IsNone()) { return Std::None<Value>(); }\n                    current = next.Value();\n                } else {\n                    return Std::None<Value>();\n                }\n                index += 1usize;\n            }\n            return Std::Some(current);\n        \n}",
+      "usage": "Std::Json::Pointer(value, pointer)"
+    },
+    {
+      "id": "f12a9208c41b31cc",
+      "module": "Json",
+      "kind": "function",
+      "name": "MergePatch",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::MergePatch",
+      "signature": "fn MergePatch(target: Value, patch: Value) -> Value",
+      "visibility": "public",
+      "line": 574,
+      "modifiers": [],
+      "description": {
+        "en": "Apply JSON Merge Patch semantics to the target value.",
+        "tr": "Hedefe JSON Merge Patch semantiği uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "target",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "patch",
+          "type": "Value",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The patch input, with the exact declared Value type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Value türünde patch girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Value",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MergePatch(target: Value, patch: Value) -> Value {\n            if (not patch.IsObject()) { return patch; }\n            mut result = target;\n            if (not result.IsObject()) {\n                mut empty: Dict<string, Value> = {};\n                result = ObjectValue(empty);\n            }\n            let keys = patch.objectValue.Keys();\n            for (key in keys) {\n                let patchValue = patch.objectValue.GetOr(key, NullValue());\n                if (patchValue.IsNull()) {\n                    result.objectValue.Remove(key);\n                } else {\n                    let currentValue = result.objectValue.GetOr(key, NullValue());\n                    result.objectValue.Set(key, MergePatch(currentValue, patchValue));\n                }\n            }\n            return result;\n        \n}",
+      "usage": "Std::Json::MergePatch(target, patch)"
+    },
+    {
+      "id": "6781bfbd66b98278",
+      "module": "Json",
+      "kind": "function",
+      "name": "Escape",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Escape",
+      "signature": "fn Escape(value: string) -> string",
+      "visibility": "public",
+      "line": 595,
+      "modifiers": [],
+      "description": {
+        "en": "Escape text for the module's regex/JSON syntax.",
+        "tr": "Metni modülün regex/JSON sözdizimi için escape eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Escape(value: string) -> string {\n return Serialization::EscapeJson(value); \n}",
+      "usage": "Std::Json::Escape(value)"
+    },
+    {
+      "id": "928bea6bc86a9af7",
+      "module": "Json",
+      "kind": "function",
+      "name": "Quote",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Quote",
+      "signature": "fn Quote(value: string) -> string",
+      "visibility": "public",
+      "line": 596,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the module's escaped/quoted JSON string form.",
+        "tr": "Modülün escape edilmiş/tırnaklı JSON string biçimini üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Quote(value: string) -> string {\n return Serialization::QuoteJson(value); \n}",
+      "usage": "Std::Json::Quote(value)"
+    },
+    {
+      "id": "5b682e79db6591b9",
+      "module": "Json",
+      "kind": "function",
+      "name": "Unquote",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Unquote",
+      "signature": "fn Unquote(value: string) -> string",
+      "visibility": "public",
+      "line": 597,
+      "modifiers": [],
+      "description": {
+        "en": "Validate/decode the quoted JSON string form.",
+        "tr": "Tırnaklı JSON string biçimini doğrular/çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Unquote(value: string) -> string {\n return Serialization::UnquoteJson(value); \n}",
+      "usage": "Std::Json::Unquote(value)"
+    },
+    {
+      "id": "e8d6bc8910d6b3ab",
+      "module": "Json",
+      "kind": "function",
+      "name": "String",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::String",
+      "signature": "fn String(value: string) -> string",
+      "visibility": "public",
+      "line": 598,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize a quoted JSON string.",
+        "tr": "Tırnaklı JSON string oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn String(value: string) -> string {\n return Serialization::ToJson(value); \n}",
+      "usage": "Std::Json::String(value)"
+    },
+    {
+      "id": "b87531b71c03b88e",
+      "module": "Json",
+      "kind": "function",
+      "name": "Bool",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Bool",
+      "signature": "fn Bool(value: bool) -> string",
+      "visibility": "public",
+      "line": 599,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize the declared boolean JSON value.",
+        "tr": "Bildirilen boolean JSON değerini oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Bool(value: bool) -> string {\n return Serialization::ToJson(value); \n}",
+      "usage": "Std::Json::Bool(value)"
+    },
+    {
+      "id": "d374072313a4966b",
+      "module": "Json",
+      "kind": "function",
+      "name": "Number",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Number",
+      "signature": "fn Number(value: i32) -> string",
+      "visibility": "public",
+      "line": 600,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize the declared JSON number.",
+        "tr": "Bildirilen JSON sayısını oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Number(value: i32) -> string {\n return Serialization::ToJson(value); \n}",
+      "usage": "Std::Json::Number(value)"
+    },
+    {
+      "id": "143e569ec4935040",
+      "module": "Json",
+      "kind": "function",
+      "name": "Number",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Number",
+      "signature": "fn Number(value: i64) -> string",
+      "visibility": "public",
+      "line": 601,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize the declared JSON number.",
+        "tr": "Bildirilen JSON sayısını oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Number(value: i64) -> string {\n return Serialization::ToJson(value); \n}",
+      "usage": "Std::Json::Number(value)"
+    },
+    {
+      "id": "2dad521c9f1a6e98",
+      "module": "Json",
+      "kind": "function",
+      "name": "Number",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Number",
+      "signature": "fn Number(value: f64) -> string",
+      "visibility": "public",
+      "line": 602,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize the declared JSON number.",
+        "tr": "Bildirilen JSON sayısını oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Number(value: f64) -> string {\n return Serialization::ToJson(value); \n}",
+      "usage": "Std::Json::Number(value)"
+    },
+    {
+      "id": "6250aa656e10cb3a",
+      "module": "Json",
+      "kind": "function",
+      "name": "Array",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Array",
+      "signature": "fn Array(values: string[]) -> string",
+      "visibility": "public",
+      "line": 603,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize a JSON array from the supplied elements.",
+        "tr": "Verilen elemanlardan JSON dizisi oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Array(values: string[]) -> string {\n return Serialization::ArrayJson(values); \n}",
+      "usage": "Std::Json::Array(values)"
+    },
+    {
+      "id": "ede3b74a4042093d",
+      "module": "Json",
+      "kind": "function",
+      "name": "Field",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Field",
+      "signature": "fn Field(name: string, value: string) -> string",
+      "visibility": "public",
+      "line": 604,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize one quoted-name JSON field.",
+        "tr": "Tırnaklı adlı JSON alanını oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Field(name: string, value: string) -> string {\n return Serialization::FieldJson(name, value); \n}",
+      "usage": "Std::Json::Field(name, value)"
+    },
+    {
+      "id": "ef56b60a6bc6c3fd",
+      "module": "Json",
+      "kind": "function",
+      "name": "Object",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Object",
+      "signature": "fn Object(fields: string[]) -> string",
+      "visibility": "public",
+      "line": 605,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize the declared JSON object fields.",
+        "tr": "JSON object alanlarını oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fields",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fields input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde fields girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Object(fields: string[]) -> string {\n return Serialization::ObjectJson(fields); \n}",
+      "usage": "Std::Json::Object(fields)"
+    },
+    {
+      "id": "fe5fa8afa51c5bc3",
+      "module": "Json",
+      "kind": "function",
+      "name": "Null",
+      "owner": "Std::Json",
+      "qualified": "Std::Json::Null",
+      "signature": "fn Null() -> string",
+      "visibility": "public",
+      "line": 606,
+      "modifiers": [],
+      "description": {
+        "en": "Construct/serialize the JSON null value.",
+        "tr": "JSON null değerini oluşturur/yazar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Null() -> string {\n return Serialization::NullJson(); \n}",
+      "usage": "Std::Json::Null()"
+    },
+    {
+      "id": "5e097bee85399aaa",
+      "module": "Json",
+      "kind": "type",
+      "name": "JsonValue",
+      "owner": "Std",
+      "qualified": "Std::JsonValue",
+      "signature": "type JsonValue = Json::Value",
+      "visibility": "public",
+      "line": 608,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::JsonValue"
+    },
+    {
+      "id": "8d2b1162103e2651",
+      "module": "Json",
+      "kind": "type",
+      "name": "JsonKind",
+      "owner": "Std",
+      "qualified": "Std::JsonKind",
+      "signature": "type JsonKind = Json::Kind",
+      "visibility": "public",
+      "line": 609,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::JsonKind"
+    },
+    {
+      "id": "60178ca1feeadd36",
+      "module": "Json",
+      "kind": "type",
+      "name": "JsonParseOptions",
+      "owner": "Std",
+      "qualified": "Std::JsonParseOptions",
+      "signature": "type JsonParseOptions = Json::ParseOptions",
+      "visibility": "public",
+      "line": 610,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::JsonParseOptions"
+    },
+    {
+      "id": "6288789ac88ba33f",
+      "module": "Json",
+      "kind": "type",
+      "name": "JsonDuplicateKeyPolicy",
+      "owner": "Std",
+      "qualified": "Std::JsonDuplicateKeyPolicy",
+      "signature": "type JsonDuplicateKeyPolicy = Json::DuplicateKeyPolicy",
+      "visibility": "public",
+      "line": 611,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::JsonDuplicateKeyPolicy"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/json.wio",
+      "code": "use Std::Json as Json;\n\nfn Entry() -> i32 {\n    let document = Json::Parse!(\"{\\\"name\\\":\\\"Wio\\\"}\");\n    let name = document.Get(\"name\");\n    if (name.IsNone()) {\n        return 1;\n    }\n\n    return name.Value().StringOr(\"\") == \"Wio\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

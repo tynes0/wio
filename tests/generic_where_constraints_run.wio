@@ -1,33 +1,33 @@
-use std::assert as assert;
-use std::console as console;
-use std::traits as traits;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Traits as Traits;
 
-fn Twice<T>(value: T) -> T where T: traits::IsInteger {
+fn Twice<T>(value: T) -> T where T: Traits::IsInteger {
     return value + value;
 }
 
-fn TwiceSigned<T>(value: T) -> T where T: traits::IsInteger + traits::IsSigned {
+fn TwiceSigned<T>(value: T) -> T where T: Traits::IsInteger + Traits::IsSigned {
     return value + value;
 }
 
-type IntegerList<T> where T: traits::IsInteger = T[];
+type IntegerList<T> where T: Traits::IsInteger = T[];
 
-component NumericPair<T, U> where T: traits::IsNumeric {
+component NumericPair<T, U> where T: Traits::IsNumeric {
     public first: T;
     public second: U;
 }
 
-component SignedIntegerPair<T, U> where T: traits::IsInteger + traits::IsSigned, U: traits::IsInteger {
+component SignedIntegerPair<T, U> where T: Traits::IsInteger + Traits::IsSigned, U: Traits::IsInteger {
     public first: T;
     public second: U;
 }
 
-interface NumericReader<T> where T: traits::IsNumeric {
+interface NumericReader<T> where T: Traits::IsNumeric {
     fn Read() -> T;
 }
 
 @From(NumericReader<T>)
-object NumericBox<T> where T: traits::IsNumeric {
+object NumericBox<T> where T: Traits::IsNumeric {
     public value: T;
 
     OnConstruct(value: T) {
@@ -45,13 +45,13 @@ fn Entry() -> i32 {
     let constrainedPair = SignedIntegerPair<i32, u16>(4, 5u16);
     let box = NumericBox<i32>(21);
 
-    assert::ExpectEqual(Twice(9), 18, "function where constraint failed");
-    assert::ExpectEqual(TwiceSigned(-4), -8, "same-slot where conjunction failed");
-    assert::ExpectEqual(values[2], 3, "alias where constraint failed");
-    assert::ExpectEqual(pair.second, "ok", "unconstrained where slot failed");
-    assert::ExpectEqual(constrainedPair.first + (constrainedPair.second fit i32), 9, "grouped multi-parameter where constraints failed");
-    assert::ExpectEqual(box.Read(), 21, "object/interface where constraint failed");
+    Assert::ExpectEqual(Twice(9), 18, "function where constraint failed");
+    Assert::ExpectEqual(TwiceSigned(-4), -8, "same-slot where conjunction failed");
+    Assert::ExpectEqual(values[2], 3, "alias where constraint failed");
+    Assert::ExpectEqual(pair.second, "ok", "unconstrained where slot failed");
+    Assert::ExpectEqual(constrainedPair.first + (constrainedPair.second fit i32), 9, "grouped multi-parameter where constraints failed");
+    Assert::ExpectEqual(box.Read(), 21, "object/interface where constraint failed");
 
-    console::Print("Generic where constraints: ok");
+    Console::Print("Generic where constraints: ok");
     return 0;
 }

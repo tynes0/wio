@@ -40,7 +40,7 @@ def main():
         cases = {name: code for name, code in cases.items() if re.search(args.only, name)}
     if not cases:
         raise SystemExit('No documentation cases selected')
-    imports, bodies, calls, applications = {'use std::console;'}, [], [], []
+    imports, bodies, calls, applications = {'use Std::Console;'}, [], [], []
     for number, (name, code) in enumerate(cases.items()):
         if re.search(r'^application\s', code, re.M):
             applications.append((name, code))
@@ -54,9 +54,9 @@ def main():
         entry_arguments = '[]' if re.search(r'fn\s+Entry\s*\(\s*args\s*:', code) else ''
         call = f'{realm}::Run({entry_arguments})'
         if asynchronous:
-            call = f'std::async::BlockOn<i32>({call})'
+            call = f'Std::Async::BlockOn<i32>({call})'
         calls.append(f'    let result{number} = {call};\n'
-                     f'    std::console::PrintLine!($"{name}: ${{result{number}}}");\n'
+                     f'    Std::Console::PrintLine!($"{name}: ${{result{number}}}");\n'
                      f'    if (result{number} != 0) return {number + 1};')
     units = []
     if bodies:

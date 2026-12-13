@@ -1,4 +1,4 @@
-use std::builders as builders;
+use Std::Builders as Builders;
 
 using cpp::header("builder_benchmark.h");
 
@@ -12,7 +12,7 @@ fn Entry() -> i32
 {
     let fragment = "0123456789abcdef0123456789abcdef";
     Begin();
-    let builder = builders::StringBuilder();
+    let builder = Std::StringBuilder();
     for (index in 0..<30000)
     {
         builder.Append($"${fragment}");

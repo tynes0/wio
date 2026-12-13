@@ -1,9 +1,9 @@
-use std::console as console;
-use std::collections as collections;
+use Std::Console as Console;
+use Std::Collections as Collections;
 
 fn Entry(args: string[]) -> i32 {
-    let values: collections::DynArray<i32> = [2, 4, 6];
-    let scores: collections::Map<string, i32> = {
+    let values: Collections::DynArray<i32> = [2, 4, 6];
+    let scores: Collections::Map<string, i32> = {
         "hp": 7,
         "mana": 3
     };
@@ -17,6 +17,6 @@ fn Entry(args: string[]) -> i32 {
         total += value;
     }
 
-    console::Print($"Std collections: ${total}");
+    Console::Print($"Std collections: ${total}");
     return 0;
 }

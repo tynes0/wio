@@ -76,7 +76,7 @@
       "consumers": ["cli"]
     },
     "hash": {
-      "paths": ["runtime/src/std_hash.cpp", "runtime/include/std_hash.h", "runtime/include/detail/sha256_state.h", "std/hash.wio"],
+      "paths": ["runtime/src/std_hash.cpp", "runtime/include/std_hash.h", "runtime/include/detail/sha256_state.h", "std/Hash.wio"],
       "selectors": [{"any": ["hash"]}, {"names": ["wio_vm_parity_hash", "wio_test_std_hash_random_time_wave_run"]}],
       "consumers": ["native-cache", "runtime"]
     },

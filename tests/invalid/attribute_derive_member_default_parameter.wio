@@ -1,8 +1,8 @@
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 [From(attr::DeriveProcessor<any>)]
 object DefaultParameterDerive {
-    [std::attribute::DeriveMember("Describe")]
+    [Std::Attribute::DeriveMember("Describe")]
     public fn Build(receiver: any, prefix: string = "value:") -> string {
         return prefix;
     }

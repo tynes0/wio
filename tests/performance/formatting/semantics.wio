@@ -1,5 +1,5 @@
-use std::builders as builders;
-use std::convert;
+use Std::Builders as Builders;
+use Std::Convert;
 
 using cpp::header("stream_probe.h");
 
@@ -26,14 +26,14 @@ fn Entry() -> i32
     if ($"${strings}" != "[a\0b, 🌍é日本語]") return 8;
     let nested: f64[][] = [[1.5f64, -0.0f64], [12500000.0f64, 0.125f64]];
     if ($"${nested}" != "[[1.5, -0], [1.25e+07, 0.125]]") return 9;
-    let builder = builders::StringBuilder(2048usize);
+    let builder = Std::StringBuilder(2048usize);
     builder.Append($"prefix\0${numbers}:${scalar}");
     let saved = builder.ToString();
     builder.Clear();
     builder.Append($"after:${flags}:${large}");
     if (saved != "prefix\0[-4, -0.125, 0, 0.125, 1.5, 7.875, 32, 1.25e+07]:1.23457") return 10;
     if (builder.ToString() != "after:[true, false, true]:1.25e+07") return 11;
-    if (std::ToString(numbers) != $"${numbers}") return 12;
+    if (Std::ToString(numbers) != $"${numbers}") return 12;
     let dictionary: Dict<string, f64[]> = { "samples": [1.5f64, -0.125f64] };
     if ($"${dictionary}" != "{samples: [1.5, -0.125]}") return 14;
     let letter = 'A';

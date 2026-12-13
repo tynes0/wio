@@ -1,5 +1,5 @@
-use std::console as console;
-use std::reflect as reflect;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 enum Mode {
     Idle = 0,
@@ -31,58 +31,58 @@ fn Entry() -> i32 {
         return 3;
     }
 
-    if (reflect::Count<Mode>() != 3usize) {
+    if (Reflect::Count<Mode>() != 3usize) {
         return 4;
     }
 
-    if (reflect::Count<Permission>() != 4usize) {
+    if (Reflect::Count<Permission>() != 4usize) {
         return 5;
     }
 
-    if (reflect::Name(DefaultMode) != "Play") {
+    if (Reflect::Name(DefaultMode) != "Play") {
         return 6;
     }
 
-    if (reflect::Name(ReadOnly) != "Read") {
+    if (Reflect::Name(ReadOnly) != "Read") {
         return 7;
     }
 
-    if (reflect::Name(FullAccess) != "All") {
+    if (Reflect::Name(FullAccess) != "All") {
         return 8;
     }
 
-    if (reflect::UnderlyingType<Mode>() != "i32") {
+    if (Reflect::UnderlyingType<Mode>() != "i32") {
         return 9;
     }
 
-    if (reflect::UnderlyingType<Permission>() != "u32") {
+    if (Reflect::UnderlyingType<Permission>() != "u32") {
         return 10;
     }
 
-    if (reflect::Size<Mode>() != 4usize) {
+    if (Reflect::Size<Mode>() != 4usize) {
         return 11;
     }
 
-    if (reflect::Size<Permission>() != 4usize) {
+    if (Reflect::Size<Permission>() != 4usize) {
         return 12;
     }
 
-    if (reflect::Value<Mode>(1usize) != Mode::Play) {
+    if (Reflect::Value<Mode>(1usize) != Mode::Play) {
         return 13;
     }
 
-    if (reflect::Value<Permission>(2usize) != Permission::Write) {
+    if (Reflect::Value<Permission>(2usize) != Permission::Write) {
         return 14;
     }
 
-    if (reflect::Index(DefaultMode) != 1isize) {
+    if (Reflect::Index(DefaultMode) != 1isize) {
         return 15;
     }
 
-    if (reflect::Index(FullAccess) != 3isize) {
+    if (Reflect::Index(FullAccess) != 3isize) {
         return 16;
     }
 
-    console::PrintLine("enum-reflection-ok");
+    Console::PrintLine("enum-reflection-ok");
     return 0;
 }

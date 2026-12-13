@@ -5,7 +5,7 @@ kısıtını ifade eder. İkisi de çalışma zamanında string ile çağrı yö
 veya görünürlük/lifetime kurallarını atlama izni değildir.
 
 ```wio
-use std::reflect;
+use Std::Reflect;
 
 component Position {
     public x: f64;
@@ -13,8 +13,8 @@ component Position {
 }
 
 fn Entry() -> i32 {
-    let name = std::reflect::TypeName<Position>();
-    let fields = std::reflect::FieldCount<Position>();
+    let name = Std::Reflect::TypeName<Position>();
+    let fields = Std::Reflect::FieldCount<Position>();
     return fields == 2usize ? 0 : 1;
 }
 ```
@@ -55,7 +55,7 @@ unload/reload sonrasında eski descriptor kullanılamaz.
 ## Erişimi aşmadan descriptor incelemek
 
 ```wio
-let info = std::reflect::Describe<Position>();
+let info = Std::Reflect::Describe<Position>();
 let fields = info.fields;
 for (field in fields) {
     // field.name, field.typeName and field.access describe the declaration.

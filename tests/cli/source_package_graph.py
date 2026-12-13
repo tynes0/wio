@@ -73,10 +73,10 @@ realm {name} {{ fn Next() -> i32 {{ return Shared::Next(); }} }}
         self.app_manifest()
         self.put(self.app / "src/main.wio", '''use Left;
 use Right;
-use std::console as console;
+use Std::Console as Console;
 fn Entry() -> i32
 {
-    console::PrintLine!(Left::Next() * 10 + Right::Next());
+    Console::PrintLine!(Left::Next() * 10 + Right::Next());
     return 0;
 }
 ''')

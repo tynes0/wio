@@ -38,7 +38,7 @@ Varsayımsal static çağrı yerine somut türün constructor ve metotlarını k
 ## Constraint ve trait
 
 ```wio
-fn TwiceInteger<T>(value: T) -> T where T: std::traits::IsInteger {
+fn TwiceInteger<T>(value: T) -> T where T: Std::Traits::IsInteger {
     return value + value;
 }
 ```

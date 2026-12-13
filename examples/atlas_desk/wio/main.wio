@@ -3,10 +3,10 @@ use domain;
 use indexer;
 use persistence;
 use ui;
-use std::async as futures;
-use std::environment as environment;
-use std::time as time;
-use std::console as console;
+use Std::Async as futures;
+use Std::Environment as Environment;
+use Std::Time as Time;
+use Std::Console as Console;
 
 application AtlasDesk {
     system indexer: WorkspaceIndexer;
@@ -17,7 +17,7 @@ application AtlasDesk {
     on start {
         atlas::native::Init(1480, 900, "Atlas Desk — Wio workspace intelligence");
         self.state = atlas::DeskState();
-        self.smoke = environment::Get("WIO_ATLAS_SMOKE", "") == "1";
+        self.smoke = Environment::Get("WIO_ATLAS_SMOKE", "") == "1";
 
         let loaded = atlas::LoadPreferences();
         match (loaded) {
@@ -60,7 +60,7 @@ application AtlasDesk {
                     self.state.hasSnapshot = true;
                     self.state.error = "";
                     self.state.status = "Workspace is up to date";
-                    self.state.lastScanMilliseconds = time::UnixMilliseconds();
+                    self.state.lastScanMilliseconds = Time::UnixMilliseconds();
                     self.state.Notify($"Indexed ${snapshot.files} files in ${self.state.scanSeconds} seconds");
                 }
                 Err(error): {
@@ -81,7 +81,7 @@ application AtlasDesk {
         match (action) {
             1: atlas::RequestScan(self.state, ref self.indexer);
             2: {
-                self.state.pathInput = environment::CurrentDirectory();
+                self.state.pathInput = Environment::CurrentDirectory();
                 atlas::RequestScan(self.state, ref self.indexer);
             }
             3: {
@@ -105,7 +105,7 @@ application AtlasDesk {
         self.state.preferences.search = self.state.searchInput;
         let saved = atlas::SavePreferences(self.state.preferences);
         if (saved.IsError()) {
-            console::PrintLine($"Atlas preferences could not be saved: ${saved.ErrorValue().message}");
+            Console::PrintLine($"Atlas preferences could not be saved: ${saved.ErrorValue().message}");
         }
         self.state.UnloadFonts();
         atlas::native::Shutdown();

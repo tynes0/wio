@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 interface Reader<T> {
     fn Read() -> T;
@@ -23,6 +23,6 @@ fn Consume<T>(reader: view Reader<T>) -> T {
 
 fn Entry() -> i32 {
     let reader: ReaderBox<i32> = ReaderBox<i32>(9);
-    console::Print($"Generic interface inheritance: ${Consume(reader)} / ${reader.Read()}");
+    Console::Print($"Generic interface inheritance: ${Consume(reader)} / ${reader.Read()}");
     return 0;
 }

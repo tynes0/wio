@@ -2036,7 +2036,7 @@ namespace wio::sdk
             }
             else if constexpr (std::is_same_v<U, WioUnit>)
             {
-                return type.is_unit() && type.logical_name() == "std::ResultUnit";
+                return type.is_unit() && type.logical_name() == "Std::ResultUnit";
             }
             else if constexpr (IsWioQueue<U>::value)
             {

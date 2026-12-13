@@ -1,7 +1,7 @@
-use std::console as console;
-use std::math::* as math;
+use Std::Console as Console;
+use Std::Math::* as Math;
 
 fn Entry() -> i32 {
-    console::Print($"Direct import alias math: ${Abs(-5)}, ${math::Min(8, 3)}, ${Clamp(9, 1, 4)}");
+    Console::Print($"Direct import alias math: ${Abs(-5)}, ${Math::Min(8, 3)}, ${Clamp(9, 1, 4)}");
     return 0;
 }

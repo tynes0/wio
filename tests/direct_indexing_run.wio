@@ -1,5 +1,5 @@
-use std::console as console;
-use std::assert as assert;
+use Std::Console as Console;
+use Std::Assert as Assert;
 
 fn Entry() -> i32 {
     let values: i32[] = [10, 20, 30];
@@ -8,12 +8,12 @@ fn Entry() -> i32 {
 
     let valuesRef = ref values;
 
-    assert::ExpectEqual(values[0usize], 10, "dynamic array index access mismatch");
-    assert::ExpectEqual(letters[2usize], 'c', "static array index access mismatch");
-    assert::ExpectEqual(text[1usize], 'i', "string index access mismatch");
+    Assert::ExpectEqual(values[0usize], 10, "dynamic array index access mismatch");
+    Assert::ExpectEqual(letters[2usize], 'c', "static array index access mismatch");
+    Assert::ExpectEqual(text[1usize], 'i', "string index access mismatch");
 
-    assert::ExpectEqual(valuesRef[1usize], 20, "reference-backed index read mismatch");
+    Assert::ExpectEqual(valuesRef[1usize], 20, "reference-backed index read mismatch");
 
-    console::Print("Direct indexing: ok");
+    Console::Print("Direct indexing: ok");
     return 0;
 }

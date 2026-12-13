@@ -1,9 +1,9 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
-    console::PrintLine!("line");
-    console::Print!("raw\n");
-    console::WriteErrorLine!("error");
-    console::WriteError!("raw\n");
+    Console::PrintLine!("line");
+    Console::Print!("raw\n");
+    Console::WriteErrorLine!("error");
+    Console::WriteError!("raw\n");
     return 0;
 }

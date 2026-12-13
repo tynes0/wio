@@ -3,6 +3,14 @@ name: release validation
 on:
   workflow_dispatch:
     inputs:
+      freeze_fixture_followup:
+        description: "0.21.0 fixture-only continuation of run 49087124394; compiler/runtime/std equivalence is enforced"
+        type: boolean
+        default: false
+      std_contracts_only:
+        description: "Scoped canonical Std names, aliases, source paths and native/VM consumers"
+        type: boolean
+        default: false
       source_packages_only:
         description: "Scoped local source-package imports, manifest and adjacent CLI/frontend contracts"
         type: boolean
@@ -38,7 +46,7 @@ on:
       vm_project_platform:
         description: "Platform for scoped VM patch validation; retain other platform evidence separately"
         type: choice
-        options: [all, windows-latest, ubuntu-latest, macos-15]
+        options: [all, windows-and-linux, windows-latest, ubuntu-latest, macos-15]
         default: all
       vm_bytecode_first_only:
         description: "Scoped 0.20.2 bytecode-first VM project validation"
@@ -67,16 +75,19 @@ on:
   pull_request:
 
 concurrency:
-  group: release-validation-${{ github.workflow }}-${{ github.ref }}-${{ inputs.native_snapshot_only && 'snapshot' || 'general' }}
+  group: release-validation-${{ github.workflow }}-${{ github.ref }}-${{ inputs.freeze_fixture_followup && 'fixture-followup' || inputs.native_snapshot_only && 'snapshot' || 'general' }}-${{ inputs.vm_project_platform }}
   cancel-in-progress: true
 
 jobs:
+  std-contracts:
+    if: ${{ !inputs.freeze_fixture_followup && github.event_name == 'workflow_dispatch' && (inputs.std_contracts_only || (!inputs.source_packages_only && !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only)) }}
+    uses: ./.github/workflows/std-contracts.yml
   vm-project-release:
     if: ${{ github.event_name == 'workflow_dispatch' && (inputs.vm_parity_only || inputs.vm_library_build_only || inputs.native_snapshot_only || inputs.vm_budget_only || inputs.vm_bytecode_first_only || inputs.vm_native_requirements_only || inputs.vm_native_dependencies_only || inputs.vm_native_adapter_cache_only) }}
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON((inputs.vm_project_platform == '' || inputs.vm_project_platform == 'all') && '["ubuntu-latest","windows-latest","macos-15"]' || format('["{0}"]', inputs.vm_project_platform)) }}
+        os: ${{ fromJSON((inputs.vm_project_platform == '' || inputs.vm_project_platform == 'all') && '["ubuntu-latest","windows-latest","macos-15"]' || inputs.vm_project_platform == 'windows-and-linux' && '["ubuntu-latest","windows-latest"]' || format('["{0}"]', inputs.vm_project_platform)) }}
     runs-on: ${{ matrix.os == 'macos-15' && 'macos-15-intel' || matrix.os }}
     timeout-minutes: 45
     steps:
@@ -233,7 +244,7 @@ jobs:
     uses: ./.github/workflows/source-packages.yml
 
   validate:
-    if: ${{ !inputs.source_packages_only && !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
+    if: ${{ !inputs.std_contracts_only && !inputs.source_packages_only && !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
     strategy:
       fail-fast: false
       matrix:
@@ -244,6 +255,33 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce fixture-only evidence reuse
+        if: inputs.freeze_fixture_followup
+        shell: python
+        run: |
+          import subprocess
+          baseline = 'c64205da965b653773da60b3c6ff8c55b43d729c'
+          allowed = {
+              'tests/wir_cpp_backend_test.cpp',
+              'tests/invalid/use_alias_conflicts_with_symbol.wio',
+              'tests/native/native_opaque_bridge.wio',
+              'tests/cli_migrate_application_rewrite_run.wio',
+              'tests/cli_makewio_parser_run.wio',
+              'tests/cli/vm_library_bytecode_first.py',
+              'tests/tools/test_std_names_migration.py',
+              'tools/migration/migrate_std_021.py',
+              '.github/workflows/v1-validation.yml',
+              'docs/WIO_0_21_0_RELEASE_CHECKLIST.md',
+          }
+          changed = set(subprocess.check_output(['git', 'diff', '--name-only', baseline, 'HEAD'], text=True).splitlines())
+          unexpected = changed - allowed
+          if unexpected:
+              raise SystemExit('Full freeze required; non-fixture changes: ' + ', '.join(sorted(unexpected)))
+          print('Reusing unchanged compiler/runtime/SDK/VM/std, successful individual freeze cases and three green Std qualifications from run 49087124394.')
+          print('Corrected fixtures are requalified below; previously unexecuted release gates remain enabled.')
 
       - name: Set up MSVC developer command prompt
         if: runner.os == 'Windows'
@@ -271,7 +309,14 @@ jobs:
         run: cmake --build build
 
       - name: Validate language and standard-library freeze
+        if: ${{ !inputs.freeze_fixture_followup }}
         run: cmake --build build --target wio_tests_freeze
+
+      - name: Requalify corrected freeze fixtures and adjacent alias contracts
+        if: inputs.freeze_fixture_followup
+        run: >-
+          ctest --test-dir build --output-on-failure --no-tests=error -j 2
+          -R "^(wio_wir_cpp_(async|application)|wio_invalid_use_alias_conflicts_with_symbol|wio_test_native_opaque_bridge_run|wio_test_cli_migrate_application_rewrite_run|wio_test_generic_type_alias_.*|wio_invalid_generic_type_alias_.*|wio_invalid_generic_apply_reject_type_alias|wio_std_(import_spelling|names_migration)|wio_reference_inventory|wio_vm_library_bytecode_first)$"
 
       - name: Validate core release matrix
         run: >
@@ -309,7 +354,7 @@ jobs:
           -R "^(wio_vm_(artifact_codec|artifact_generation|artifact_cohort|executable_cohort|executable_artifact|project_artifact|sdk_module_adapter|sdk_module_artifacts|sdk_session_lifecycle|sdk_session_artifacts|task_source_shutdown|task_source_import|sdk_async_artifacts|sdk_task_inputs_artifacts|module_native_paths|sdk_native_dependencies|native_bundle_policy|sdk_native_install|project_library_cli|project_record_policy)|wio_process_utf8_project)$"
 
   sanitizers:
-    if: ${{ !inputs.source_packages_only && !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
+    if: ${{ !inputs.freeze_fixture_followup && !inputs.std_contracts_only && !inputs.source_packages_only && !inputs.closure_only && !inputs.vm_parity_only && !inputs.vm_library_build_only && !inputs.native_snapshot_only && !inputs.layout_only && !inputs.native_install_probe && !inputs.project_check_only && !inputs.vm_budget_only && !inputs.vm_bytecode_first_only && !inputs.vm_native_requirements_only && !inputs.vm_native_dependencies_only && !inputs.vm_native_adapter_cache_only }}
     runs-on: ubuntu-latest
 
     steps:

@@ -1,8 +1,8 @@
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 [From(attr::DeriveProcessor<any>)]
 object FunctionDerive {
-    [std::attribute::DeriveMember]
+    [Std::Attribute::DeriveMember]
     public fn Build(receiver: any) -> string { return "generated"; }
 }
 

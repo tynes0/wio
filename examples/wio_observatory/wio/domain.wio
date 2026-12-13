@@ -1,4 +1,4 @@
-use std::semver as semver;
+use Std::SemVer as SemVer;
 
 realm observatory {
     @Type(u8)
@@ -10,7 +10,7 @@ realm observatory {
 
     component Policy {
         public project: string;
-        public version: semver::Version;
+        public version: Std::Version;
         public minimumScore: f64;
         public requiredTags: string[];
     }

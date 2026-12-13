@@ -1,7 +1,7 @@
-use std::benchmark as bench;
-use std::json as json;
-use std::hash as hash;
-use std::console as console;
+use Std::Benchmark as bench;
+use Std::Json as Json;
+use Std::Hash as Hash;
+use Std::Console as Console;
 
 fn Work(iterations: usize) -> u64
 {
@@ -25,7 +25,7 @@ fn AllocationWork() -> u64
     }
 
     let snapshot = value;
-    return hash::Fnv1a64(snapshot);
+    return Hash::Fnv1a64(snapshot);
 }
 
 fn Entry() -> i32
@@ -44,7 +44,7 @@ fn Entry() -> i32
     let report = bench::Run("sum", 1000usize, 1usize, 3usize, Work, 499500u64);
     if (report.IsError())
     {
-        console::PrintLine!(report.ErrorValue().message);
+        Console::PrintLine!(report.ErrorValue().message);
         return 9;
     }
     if (report.Value().Samples().Count() != 3usize or report.Value().Checksum() != 499500u64) return 10;
@@ -56,9 +56,9 @@ fn Entry() -> i32
     if (bench::Percentile([], 0.5).IsOk() or bench::Percentile([1.0], 2.0).IsOk()) return 17;
     if (bench::Calibrate(Work, 0i64, 10usize).IsOk()) return 18;
     if (bench::Calibrate(Work, 1i64, 10usize).IsError()) return 19;
-    if (json::Write(json::NumberValue(0.0)) != "0.0") return 20;
+    if (Json::Write(Json::NumberValue(0.0)) != "0.0") return 20;
     let original = 1.0000000000000002f64;
-    let roundTrip = json::Parse(json::Write(json::NumberValue(original)));
+    let roundTrip = Json::Parse(Json::Write(Json::NumberValue(original)));
     if (roundTrip.IsError() or roundTrip.Value().NumberOr(0.0) != original) return 21;
     if (bench::Input(42u64) != 42u64 or bench::Input(-42i64) != -42i64 or bench::Input(1.25f64) != 1.25f64) return 22;
     if (not bench::ReportJson(report.Value()).IsObject() or not bench::MemoryJson(memory).IsObject()) return 23;

@@ -1,5 +1,5 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 mut BodyRan: bool = false;
 
@@ -20,6 +20,6 @@ fn Work() { BodyRan = true; }
 
 fn Entry() -> i32 {
     Work();
-    console::PrintLine("attribute-around-skip-ok");
+    Console::PrintLine("attribute-around-skip-ok");
     return BodyRan ? 1 : 0;
 }

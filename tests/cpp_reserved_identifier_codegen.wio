@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 object Holder {
     public explicit: i32;
@@ -17,6 +17,6 @@ fn Entry() -> i32 {
     let holder = Holder(7);
     let explicit = holder.explicit;
     let concept = holder.Add(4);
-    console::Print($"Reserved identifiers: ${explicit}/${concept}");
+    Console::Print($"Reserved identifiers: ${explicit}/${concept}");
     return 0;
 }

@@ -1,10 +1,10 @@
 use ui;
 use renderer;
 use appearance;
-use std::console as console;
+use Std::Console as Console;
 
 fn Expect(value: bool, message: string) {
-    if (not value) std::Panic(message);
+    if (not value) Std::Panic(message);
 }
 
 fn Near(a: f32, b: f32) -> bool {
@@ -85,6 +85,6 @@ fn Entry() -> i32 {
             Near(shifted.sidebar.bounds.y - layout.sidebar.bounds.y, 70.0f32), "Layout follows parent translation.");
     }
 
-    console::PrintLine("relative-layout-ok: nested areas, alignment, flow, reflow, resize, translation");
+    Console::PrintLine("relative-layout-ok: nested areas, alignment, flow, reflow, resize, translation");
     return 0;
 }

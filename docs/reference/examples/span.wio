@@ -1,4 +1,4 @@
-use std::span as spans;
+use Std::Span as spans;
 
 fn Entry() -> i32 {
     mut values: i32[] = [10, 20, 30];

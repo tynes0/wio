@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::attribute as attr;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 mut BodyCalls: i32 = 0;
 
@@ -39,9 +39,9 @@ fn ReplacedWork() -> i32 {
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(IncrementedWork(), 42, "typed around result mapping");
-    assert::ExpectEqual(ReplacedWork(), 99, "typed around fallback");
-    assert::ExpectEqual(BodyCalls, 1, "fallback around skips original body");
-    console::PrintLine("attribute-around-result-ok");
+    Assert::ExpectEqual(IncrementedWork(), 42, "typed around result mapping");
+    Assert::ExpectEqual(ReplacedWork(), 99, "typed around fallback");
+    Assert::ExpectEqual(BodyCalls, 1, "fallback around skips original body");
+    Console::PrintLine("attribute-around-result-ok");
     return 0;
 }

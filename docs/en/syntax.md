@@ -5,7 +5,7 @@ end in `;`; blocks use braces. Keywords are case-sensitive. Built-in attribute
 aliases are a documented exception, not a rule that all names ignore case.
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 // A realm qualifies names; it does not allocate an object.
 realm demo {
@@ -15,7 +15,7 @@ realm demo {
 }
 
 fn Entry() -> i32 {
-    console::PrintLine!(demo::Twice(21));
+    Console::PrintLine!(demo::Twice(21));
     return 0;
 }
 ```
@@ -24,7 +24,7 @@ fn Entry() -> i32 {
 
 `realm::Name` selects a realm/type-level name; `value.member` selects an instance
 field or method. Imported module paths and declared realms need not be identical.
-Do not assume `use std::vector` declares a realm named `std::vector`; inspect the
+Do not assume `use Std::Vector` declares a realm named `Std::Vector`; inspect the
 API's qualified owner. [Imports](modules.md) describe lookup and aliases.
 
 ## Literals

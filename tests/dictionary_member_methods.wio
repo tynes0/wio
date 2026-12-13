@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     mut scores: Dict<string, i32> = {
@@ -47,6 +47,6 @@ fn Entry() -> i32 {
     scores.Clear();
     let isEmpty = scores.Empty();
 
-    console::Print($"Dict members: ${hasHp}/${hasValueThree}/${hp}/${absent}/${missing}/${tryHp}/${foundHp}/${rage}/${keys.Count() fit i32}/${keysHaveArmor}/${valuesHaveRage}/${cloneHasMana}/${mergedHasShield}/${afterExtendCount}/${removed}/${afterRemoveCount}/${firstKey}/${firstValue}/${lastKey}/${lastValue}/${floorKey}/${ceilKey}/${isEmpty}");
+    Console::Print($"Dict members: ${hasHp}/${hasValueThree}/${hp}/${absent}/${missing}/${tryHp}/${foundHp}/${rage}/${keys.Count() fit i32}/${keysHaveArmor}/${valuesHaveRage}/${cloneHasMana}/${mergedHasShield}/${afterExtendCount}/${removed}/${afterRemoveCount}/${firstKey}/${firstValue}/${lastKey}/${lastValue}/${floorKey}/${ceilKey}/${isEmpty}");
     return 0;
 }

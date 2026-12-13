@@ -1,5 +1,18 @@
 # Language test registrations. Included in the app directory scope.
 
+add_test(NAME wio_std_canonical_names
+    COMMAND ${CMAKE_COMMAND}
+        "-DWIO_EXECUTABLE=$<TARGET_FILE:wio_app>"
+        "-DWIO_ROOT=${CMAKE_SOURCE_DIR}"
+        "-DWIO_SOURCE=${CMAKE_SOURCE_DIR}/tests/std_canonical_names_run.wio"
+        "-DWIO_EXPECTED_OUTPUT=canonical-std-names-ok"
+        "-DWIO_OUTPUT_DIR=${CMAKE_BINARY_DIR}/std-canonical-names"
+        "-DWIO_EXECUTABLE_SUFFIX=${CMAKE_EXECUTABLE_SUFFIX}"
+        "-DWIO_SHARED_SUFFIX=${CMAKE_SHARED_LIBRARY_SUFFIX}"
+        -P "${CMAKE_SOURCE_DIR}/tests/cmake/vm_native_bridge_pruning_test.cmake")
+wio_test_labels(wio_std_canonical_names std native vm interop generic differential native-differential freeze release-gate)
+set_tests_properties(wio_std_canonical_names PROPERTIES TIMEOUT 600)
+
 add_wio_success_test(wio_declaration_forward_signatures
     "${CMAKE_SOURCE_DIR}/tests/declaration_forward_signatures.wio")
 wio_test_labels(wio_declaration_forward_signatures language semantic generic)
@@ -211,7 +224,7 @@ set_tests_properties(
 
 add_wio_success_test(
     wio_test_wio_tool_run_hybrid_arena_demo_dry_run
-    "${CMAKE_SOURCE_DIR}/scripts/wio/run_hybrid_arena_demo.wio"
+    "${CMAKE_SOURCE_DIR}/scripts/wio/RunHybridArenaDemo.wio"
 )
 wio_test_labels(wio_test_wio_tool_run_hybrid_arena_demo_dry_run language)
 

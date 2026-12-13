@@ -1,6 +1,6 @@
 include_guard(GLOBAL)
 
-set(WIO_VERSION_SOURCE "${CMAKE_SOURCE_DIR}/tools/wio-version/main.wio")
+set(WIO_VERSION_SOURCE "${CMAKE_SOURCE_DIR}/tools/wio-version/Main.wio")
 set(WIO_VERSION_DIR "${CMAKE_BINARY_DIR}/tools/wio-version/$<CONFIG>")
 set(WIO_VERSION_EXECUTABLE "${WIO_VERSION_DIR}/wio-version${CMAKE_EXECUTABLE_SUFFIX}")
 file(GLOB_RECURSE WIO_VERSION_STD_DEPENDENCIES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/std/*.wio")

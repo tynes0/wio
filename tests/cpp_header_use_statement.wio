@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 use @CppHeader("native_generic_math.h");
 
 realm ffi {
@@ -10,6 +10,6 @@ realm ffi {
 
 fn Entry() -> i32 {
     let result = ffi::DoubleValue(21);
-    console::Print($"CppHeader use: ${result}");
+    Console::Print($"CppHeader use: ${result}");
     return 0;
 }

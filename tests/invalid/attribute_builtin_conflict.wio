@@ -1,4 +1,4 @@
-[std::attribute::Native, std::attribute::Export]
+[Std::Attribute::Native, Std::Attribute::Export]
 fn ImpossibleBridge() -> i32;
 
 fn Entry() -> i32 { return 0; }

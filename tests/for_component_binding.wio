@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 component Vec2 {
     x: i32;
@@ -22,6 +22,6 @@ fn Entry() -> i32 {
         total += x + y;
     }
 
-    console::Print($"Component binding total: ${total}");
+    Console::Print($"Component binding total: ${total}");
     return 0;
 }

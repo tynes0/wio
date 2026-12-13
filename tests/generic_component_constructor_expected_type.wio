@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 component Pair<T, U> {
     public left: T;
@@ -26,6 +26,6 @@ fn Entry() -> i32 {
     made.left = 8;
     made.right = 9;
 
-    console::Print($"Generic component expected type: ${pair.left}/${pair.right}, ${assigned.left}/${assigned.right}, ${made.left}/${made.right}");
+    Console::Print($"Generic component expected type: ${pair.left}/${pair.right}, ${assigned.left}/${assigned.right}, ${made.left}/${made.right}");
     return 0;
 }

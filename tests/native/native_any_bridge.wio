@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 object Enemy {
     public hp: i32;
@@ -59,41 +59,41 @@ realm ffi {
 
 fn Entry() -> i32 {
     let doubled = ffi::MakeInt(6);
-    assert::ExpectTrue(doubled is i32, "native any return should preserve boxed integers");
-    assert::ExpectEqual(ffi::ReadInt(ref doubled), 12, "native any view should recover boxed integers");
+    Assert::ExpectTrue(doubled is i32, "native any return should preserve boxed integers");
+    Assert::ExpectEqual(ffi::ReadInt(ref doubled), 12, "native any view should recover boxed integers");
 
     mut payload: any = null;
-    assert::ExpectTrue(ffi::IsNull(ref payload), "native any view should observe null payloads");
+    Assert::ExpectTrue(ffi::IsNull(ref payload), "native any view should observe null payloads");
 
     ffi::ReplaceWithGreeting(ref payload);
-    assert::ExpectTrue(ffi::IsString(ref payload), "native any ref should allow replacement with boxed strings");
+    Assert::ExpectTrue(ffi::IsString(ref payload), "native any ref should allow replacement with boxed strings");
 
     if (payload is string fit text) {
-        assert::ExpectEqual(text, "payload", "native any ref mutation should be visible to Wio");
+        Assert::ExpectEqual(text, "payload", "native any ref mutation should be visible to Wio");
     } else {
         return 1;
     }
 
     let objectPayload: any = Enemy(15);
-    assert::ExpectTrue(ffi::IsObjectPayload(ref objectPayload), "native any view should recognize boxed object payloads");
+    Assert::ExpectTrue(ffi::IsObjectPayload(ref objectPayload), "native any view should recognize boxed object payloads");
 
     let echoed = ffi::Echo(ref objectPayload);
     if (echoed is Enemy fit enemy) {
-        assert::ExpectEqual(enemy.hp, 15, "native any echo should preserve exact object payloads");
+        Assert::ExpectEqual(enemy.hp, 15, "native any echo should preserve exact object payloads");
     } else {
         return 2;
     }
 
     mut opaquePayload: any = null;
     ffi::ReplaceWithOpaqueTag(ref opaquePayload, 33);
-    assert::ExpectTrue(ffi::IsOpaquePayload(ref opaquePayload), "native any ref should preserve dedicated opaque payloads");
-    assert::ExpectEqual(ffi::ReadOpaqueTag(ref opaquePayload), 33, "native any view should recover opaque payload tags");
+    Assert::ExpectTrue(ffi::IsOpaquePayload(ref opaquePayload), "native any ref should preserve dedicated opaque payloads");
+    Assert::ExpectEqual(ffi::ReadOpaqueTag(ref opaquePayload), 33, "native any view should recover opaque payload tags");
     if (opaquePayload is opaque fit handle) {
-        assert::ExpectEqual(ffi::ReadOpaqueTag(ref opaquePayload), 33, "opaque fits preserve the native payload");
+        Assert::ExpectEqual(ffi::ReadOpaqueTag(ref opaquePayload), 33, "opaque fits preserve the native payload");
     } else {
         return 3;
     }
 
-    console::PrintLine("native-any-ok");
+    Console::PrintLine("native-any-ok");
     return 0;
 }

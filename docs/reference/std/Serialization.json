@@ -1,0 +1,1291 @@
+{
+  "name": "Serialization",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Serialization.wio",
+  "sourceSha256": "c3d8f4e3fcca5c6747102cb0cf7e6ad7fd5de999f950fa6e6833ee863b6b80d5",
+  "overview": {
+    "en": "Reusable encode/decode codec functions and JSON scalar/array/object construction helpers.",
+    "tr": "Tekrar kullanılabilir encode/decode codec ve JSON skaler/dizi/object oluşturma yardımcıları."
+  },
+  "notes": {
+    "en": "A codec is an explicit pair of typed conversions, not reflection-driven serialization of every type. Numeric JSON formatting is locale-independent; invalid/non-finite values follow the concrete JSON contract.",
+    "tr": "Codec açık türlendirilmiş dönüşüm çiftidir; her türün reflection tabanlı serileştirmesi değildir. Sayısal JSON biçimi locale bağımsızdır; geçersiz/sonlu olmayan değer somut sözleşmeyi izler."
+  },
+  "nativeHeaders": [
+    "std_serialization.h"
+  ],
+  "entries": [
+    {
+      "id": "1a075716c0f5b872",
+      "module": "Serialization",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "10637b012042a131",
+      "module": "Serialization",
+      "kind": "realm",
+      "name": "Serialization",
+      "owner": "Std",
+      "qualified": "Std::Serialization",
+      "signature": "realm Serialization",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Serialization"
+    },
+    {
+      "id": "75985b897c929955",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "FormatJsonNumber",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::FormatJsonNumber",
+      "signature": "fn FormatJsonNumber(value: f64) -> string",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Format a JSON number using locale-independent numeric rules.",
+        "tr": "JSON sayısını locale bağımsız sayısal kurallarla biçimlendirir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_serialization::FormatJsonNumber)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_serialization::FormatJsonNumber",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FormatJsonNumber(value: f64) -> string;",
+      "usage": "Std::Serialization::FormatJsonNumber(value)"
+    },
+    {
+      "id": "d1e64a2542ac1de5",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "EscapeJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::EscapeJson",
+      "signature": "fn EscapeJson(value: string) -> string",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Escape content for a JSON string.",
+        "tr": "İçeriği JSON string için escape eder."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_serialization::JsonEscape)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_serialization::JsonEscape",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EscapeJson(value: string) -> string;",
+      "usage": "Std::Serialization::EscapeJson(value)"
+    },
+    {
+      "id": "44e8a47f5a6e3279",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "QuoteJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::QuoteJson",
+      "signature": "fn QuoteJson(value: string) -> string",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a complete quoted JSON string.",
+        "tr": "Tam tırnaklı JSON string üretir."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_serialization::JsonQuote)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_serialization::JsonQuote",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn QuoteJson(value: string) -> string;",
+      "usage": "Std::Serialization::QuoteJson(value)"
+    },
+    {
+      "id": "5abd8c3fdd4fa95c",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "UnquoteJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::UnquoteJson",
+      "signature": "fn UnquoteJson(value: string) -> string",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Validate/decode quoted JSON text.",
+        "tr": "Tırnaklı JSON metnini doğrular/çözer."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_serialization::JsonUnquote)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_serialization::JsonUnquote",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UnquoteJson(value: string) -> string;",
+      "usage": "Std::Serialization::UnquoteJson(value)"
+    },
+    {
+      "id": "257df9f43441ff5a",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "IsValidJsonNumber",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::IsValidJsonNumber",
+      "signature": "fn IsValidJsonNumber(value: string) -> bool",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Validate JSON number spelling.",
+        "tr": "JSON sayı yazımını doğrular."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_serialization::JsonNumberIsValid)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_serialization::JsonNumberIsValid",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsValidJsonNumber(value: string) -> bool;",
+      "usage": "Std::Serialization::IsValidJsonNumber(value)"
+    },
+    {
+      "id": "ec1d868161f6e0d2",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "IsJsonInteger",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::IsJsonInteger",
+      "signature": "fn IsJsonInteger(value: string) -> bool",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Test JSON integer-number spelling.",
+        "tr": "JSON tamsayı yazımını denetler."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_serialization::JsonNumberIsInteger)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_serialization::JsonNumberIsInteger",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsJsonInteger(value: string) -> bool;",
+      "usage": "Std::Serialization::IsJsonInteger(value)"
+    },
+    {
+      "id": "bee51e4104326a88",
+      "module": "Serialization",
+      "kind": "object",
+      "name": "Codec",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::Codec",
+      "signature": "object Codec<TValue, TWire>",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "TValue",
+        "TWire"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Serialization::Codec"
+    },
+    {
+      "id": "14c0ce911525da5d",
+      "module": "Serialization",
+      "kind": "field",
+      "name": "encoder",
+      "owner": "Std::Serialization::Codec",
+      "qualified": "Std::Serialization::Codec::encoder",
+      "signature": "encoder: fn(TValue) -> Std::Result<TWire>",
+      "visibility": "private",
+      "line": 29,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.encoder"
+    },
+    {
+      "id": "97852557562ad8c2",
+      "module": "Serialization",
+      "kind": "field",
+      "name": "decoder",
+      "owner": "Std::Serialization::Codec",
+      "qualified": "Std::Serialization::Codec::decoder",
+      "signature": "decoder: fn(TWire) -> Std::Result<TValue>",
+      "visibility": "private",
+      "line": 30,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.decoder"
+    },
+    {
+      "id": "b897a914ea96d815",
+      "module": "Serialization",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Serialization::Codec",
+      "qualified": "Std::Serialization::Codec::OnConstruct",
+      "signature": "OnConstruct( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> )",
+      "visibility": "private",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "encoder",
+          "type": "fn(TValue) -> Std::Result<TWire>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        },
+        {
+          "name": "decoder",
+          "type": "fn(TWire) -> Std::Result<TValue>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> ) {\n                self.encoder = encoder;\n                self.decoder = decoder;\n            \n}",
+      "usage": "Std::Serialization::Codec<TValue, TWire>(encoder, decoder)"
+    },
+    {
+      "id": "08bbfee41110e5f3",
+      "module": "Serialization",
+      "kind": "method",
+      "name": "Encode",
+      "owner": "Std::Serialization::Codec",
+      "qualified": "Std::Serialization::Codec::Encode",
+      "signature": "fn Encode(value: TValue) -> Std::Result<TWire>",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Encode the supplied value into the declared representation.",
+        "tr": "Verilen değeri bildirilen gösterime kodlar."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "TValue",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared TValue type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen TValue türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<TWire>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Encode(value: TValue) -> Std::Result<TWire> {\n                return self.encoder(value);\n            \n}",
+      "usage": "receiver.Encode(value)"
+    },
+    {
+      "id": "5f7828e2161d615e",
+      "module": "Serialization",
+      "kind": "method",
+      "name": "Decode",
+      "owner": "Std::Serialization::Codec",
+      "qualified": "Std::Serialization::Codec::Decode",
+      "signature": "fn Decode(value: TWire) -> Std::Result<TValue>",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Validate and decode the supplied representation.",
+        "tr": "Verilen gösterimi doğrular ve çözer."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "TWire",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared TWire type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen TWire türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<TValue>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Decode(value: TWire) -> Std::Result<TValue> {\n                return self.decoder(value);\n            \n}",
+      "usage": "receiver.Decode(value)"
+    },
+    {
+      "id": "e12c11439b8fd0df",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "MakeCodec",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::MakeCodec",
+      "signature": "fn MakeCodec<TValue, TWire>( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> ) -> Codec<TValue, TWire>",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [],
+      "description": {
+        "en": "Construct the explicitly typed encoder/decoder pair.",
+        "tr": "Açık türlü encoder/decoder çifti oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "TValue",
+        "TWire"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "encoder",
+          "type": "fn(TValue) -> Std::Result<TWire>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        },
+        {
+          "name": "decoder",
+          "type": "fn(TWire) -> Std::Result<TValue>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Codec<TValue, TWire>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Codec<TValue, TWire> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Codec<TValue, TWire> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeCodec<TValue, TWire>( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> ) -> Codec<TValue, TWire> {\n            return Codec<TValue, TWire>(encoder, decoder);\n        \n}",
+      "usage": "Std::Serialization::MakeCodec<TValue, TWire>(encoder, decoder)"
+    },
+    {
+      "id": "60d306827f276a53",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "EncodeWith",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::EncodeWith",
+      "signature": "fn EncodeWith<TValue, TWire>( value: TValue, codec: Codec<TValue, TWire> ) -> Std::Result<TWire>",
+      "visibility": "public",
+      "line": 56,
+      "modifiers": [],
+      "description": {
+        "en": "Encode using the supplied codec.",
+        "tr": "Verilen codec ile kodlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "TValue",
+        "TWire"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "TValue",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared TValue type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen TValue türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "codec",
+          "type": "Codec<TValue, TWire>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codec input, with the exact declared Codec<TValue, TWire> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Codec<TValue, TWire> türünde codec girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<TWire>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn EncodeWith<TValue, TWire>( value: TValue, codec: Codec<TValue, TWire> ) -> Std::Result<TWire> {\n            return codec.Encode(value);\n        \n}",
+      "usage": "Std::Serialization::EncodeWith<TValue, TWire>(value, codec)"
+    },
+    {
+      "id": "cc926644be872599",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "DecodeWith",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::DecodeWith",
+      "signature": "fn DecodeWith<TValue, TWire>( value: TWire, codec: Codec<TValue, TWire> ) -> Std::Result<TValue>",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Decode using the supplied codec.",
+        "tr": "Verilen codec ile çözer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "TValue",
+        "TWire"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "TWire",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared TWire type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen TWire türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "codec",
+          "type": "Codec<TValue, TWire>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The codec input, with the exact declared Codec<TValue, TWire> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Codec<TValue, TWire> türünde codec girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<TValue>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn DecodeWith<TValue, TWire>( value: TWire, codec: Codec<TValue, TWire> ) -> Std::Result<TValue> {\n            return codec.Decode(value);\n        \n}",
+      "usage": "Std::Serialization::DecodeWith<TValue, TWire>(value, codec)"
+    },
+    {
+      "id": "df26b9c2c006cc2c",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: string) -> string",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: string) -> string {\n return QuoteJson(value); \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "64a9ecbe95159634",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: bool) -> string",
+      "visibility": "public",
+      "line": 71,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "bool",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared bool type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen bool türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: bool) -> string {\n            if (value) { return \"true\"; }\n            return \"false\";\n        \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "418bf401ea934b67",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: i32) -> string",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: i32) -> string {\n return Std::ToString<i32>(value); \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "24a7d61243cb13b9",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: i64) -> string",
+      "visibility": "public",
+      "line": 76,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: i64) -> string {\n return Std::ToString<i64>(value); \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "212eb9a006d7ad44",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: u32) -> string",
+      "visibility": "public",
+      "line": 77,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: u32) -> string {\n return Std::ToString<u32>(value); \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "2c1fca1e1c589049",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: u64) -> string",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: u64) -> string {\n return Std::ToString<u64>(value); \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "8900e63b53f94254",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: f32) -> string",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: f32) -> string {\n return Std::ToString<f32>(value); \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "4ed518493945115f",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ToJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ToJson",
+      "signature": "fn ToJson(value: f64) -> string",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Produce JSON through the declared serialization contract.",
+        "tr": "Serileştirme sözleşmesiyle JSON üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "f64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared f64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen f64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToJson(value: f64) -> string {\n return Std::ToString<f64>(value); \n}",
+      "usage": "Std::Serialization::ToJson(value)"
+    },
+    {
+      "id": "3bbede10df158f49",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "NullJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::NullJson",
+      "signature": "fn NullJson() -> string",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the JSON null representation.",
+        "tr": "JSON null gösterimi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NullJson() -> string {\n return \"null\"; \n}",
+      "usage": "Std::Serialization::NullJson()"
+    },
+    {
+      "id": "d7f1beacab350b2c",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ArrayJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ArrayJson",
+      "signature": "fn ArrayJson(values: string[]) -> string",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a JSON array representation.",
+        "tr": "JSON dizi gösterimi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ArrayJson(values: string[]) -> string {\n            return \"[\" + values.Join(\",\") + \"]\";\n        \n}",
+      "usage": "Std::Serialization::ArrayJson(values)"
+    },
+    {
+      "id": "9b3d5292479dcc73",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "FieldJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::FieldJson",
+      "signature": "fn FieldJson(name: string, encodedValue: string) -> string",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a quoted-name JSON field.",
+        "tr": "Tırnaklı adlı JSON alanı üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The name input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde name girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "encodedValue",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The encodedValue input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde encodedValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldJson(name: string, encodedValue: string) -> string {\n            return QuoteJson(name) + \":\" + encodedValue;\n        \n}",
+      "usage": "Std::Serialization::FieldJson(name, encodedValue)"
+    },
+    {
+      "id": "df14726ba7d24f60",
+      "module": "Serialization",
+      "kind": "function",
+      "name": "ObjectJson",
+      "owner": "Std::Serialization",
+      "qualified": "Std::Serialization::ObjectJson",
+      "signature": "fn ObjectJson(fields: string[]) -> string",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a JSON object representation.",
+        "tr": "JSON object gösterimi üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fields",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fields input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde fields girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ObjectJson(fields: string[]) -> string {\n            return \"{\" + fields.Join(\",\") + \"}\";\n        \n}",
+      "usage": "Std::Serialization::ObjectJson(fields)"
+    },
+    {
+      "id": "fdc1a0d078bd5acb",
+      "module": "Serialization",
+      "kind": "type",
+      "name": "Codec",
+      "owner": "Std",
+      "qualified": "Std::Codec",
+      "signature": "type Codec<TValue, TWire> = Serialization::Codec<TValue, TWire>",
+      "visibility": "public",
+      "line": 96,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "TValue",
+        "TWire"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Codec"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/serialization.wio",
+      "code": "use Std::Serialization as Serialization;\n\nfn Entry() -> i32 {\n    let quoted = Serialization::QuoteJson(\"hello\");\n    return quoted == \"\\\"hello\\\"\" ? 0 : 1;\n}\n"
+    }
+  ]
+}

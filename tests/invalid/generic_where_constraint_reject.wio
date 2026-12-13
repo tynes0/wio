@@ -1,6 +1,6 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
-fn Twice<T>(value: T) -> T where T: traits::IsInteger {
+fn Twice<T>(value: T) -> T where T: Traits::IsInteger {
     return value + value;
 }
 

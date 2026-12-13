@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 // Deliberately name the owners before their component element type.
 object LayoutRegistry
@@ -35,6 +35,6 @@ fn Entry() -> i32
     fixed.values[0usize] = payload;
     let sum = registry.values[0usize].value + registry.entries.At("answer").value +
         bundle.values[0usize].value + fixed.values[0usize].value;
-    console::PrintLine!($"forward-layout:${sum}");
+    Console::PrintLine!($"forward-layout:${sum}");
     return sum == 168 ? 0 : 1;
 }

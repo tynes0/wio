@@ -1,5 +1,5 @@
-use std::option;
-use std::queue;
+use Std::Option;
+use Std::Queue;
 
 interface IWorker {
     fn Run() -> i32;
@@ -7,5 +7,5 @@ interface IWorker {
 
 @Export
 object BadQueueProfile {
-    public workers: std::Queue<std::Option<IWorker> >;
+    public workers: Std::Queue<Std::Option<IWorker> >;
 }

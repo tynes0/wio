@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 mut calls: i32 = 0;
 
@@ -14,7 +14,7 @@ object Box
 
 fn Require(value: bool)
 {
-    if (not value) std::Panic("nullable field assertion");
+    if (not value) Std::Panic("nullable field assertion");
 }
 
 fn Get(value: Box) -> Box
@@ -49,6 +49,6 @@ fn Entry() -> i32
     Get(owner).value = 42;
     Require(calls == 2);
     Require(owner.value == 42);
-    console::PrintLine("nullable-fields-ok");
+    Console::PrintLine("nullable-fields-ok");
     return 0;
 }

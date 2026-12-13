@@ -1,28 +1,28 @@
 use domain;
-use std::fs as fs;
-use std::json as json;
-use std::semver as semver;
+use Std::FileSystem as FileSystem;
+use Std::Json as Json;
+use Std::SemVer as SemVer;
 
 realm observatory {
-    fn PolicyFailure<T>(message: string) -> std::Result<T> {
-        return std::Err<T>(std::MakeResultError(std::ResultDomain::custom, 100, message));
+    fn PolicyFailure<T>(message: string) -> Std::Result<T> {
+        return Std::Err<T>(Std::MakeResultError(Std::ResultDomain::custom, 100, message));
     }
 
-    fn RequiredField(root: json::Value, name: string) -> std::Result<json::Value> {
+    fn RequiredField(root: Std::JsonValue, name: string) -> Std::Result<Std::JsonValue> {
         let value = root.Get(name);
         if (value.IsNone()) {
-            return PolicyFailure<json::Value>($"Policy field '${name}' is required.");
+            return PolicyFailure<Std::JsonValue>($"Policy field '${name}' is required.");
         }
-        return std::Ok<json::Value>(value.Value());
+        return Std::Ok<Std::JsonValue>(value.Value());
     }
 
-    fn LoadPolicy(path: string) -> std::Result<Policy> {
-        let text = fs::ReadText(path);
+    fn LoadPolicy(path: string) -> Std::Result<Policy> {
+        let text = FileSystem::ReadText(path);
         if (text.IsError()) {
             return PolicyFailure<Policy>($"Could not read policy '${path}': ${text.ErrorValue().message}");
         }
 
-        let parsed = json::Parse(text.Value());
+        let parsed = Json::Parse(text.Value());
         if (parsed.IsError()) {
             return PolicyFailure<Policy>($"Could not parse policy '${path}': ${parsed.ErrorValue().message}");
         }
@@ -42,7 +42,7 @@ realm observatory {
         if (tagsValue.IsError()) { return PolicyFailure<Policy>(tagsValue.ErrorValue().message); }
 
         let versionText = versionValue.Value().StringOr("");
-        let parsedVersion = semver::Parse(versionText);
+        let parsedVersion = SemVer::Parse(versionText);
         if (parsedVersion.IsNone()) {
             return PolicyFailure<Policy>($"Policy version '${versionText}' is not a supported packed semantic version.");
         }
@@ -68,6 +68,6 @@ realm observatory {
         policy.version = parsedVersion.Value();
         policy.minimumScore = scoreValue.Value().NumberOr(70.0f64);
         policy.requiredTags = tags;
-        return std::Ok<Policy>(policy);
+        return Std::Ok<Policy>(policy);
     }
 }

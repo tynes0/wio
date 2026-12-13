@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry(args: string[]) -> i32 {
     const Base: i32 = 5;
@@ -7,6 +7,6 @@ fn Entry(args: string[]) -> i32 {
     const Flag: bool = (Twice > Base) and true;
     const Letter: char = 'x';
 
-    console::Print($"Const scalar: ${Twice}, ${Shifted}, ${Flag}, ${Letter}");
+    Console::Print($"Const scalar: ${Twice}, ${Shifted}, ${Flag}, ${Letter}");
     return 0;
 }

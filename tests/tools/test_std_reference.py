@@ -44,18 +44,18 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(index['declarations'], count)
 
     def test_known_unqualified_apis_are_not_advertised_without_markers(self):
-        for name in ('tuple',):
+        for name in ('Tuple',):
             data = json.loads((ROOT / f'docs/reference/std/{name}.json').read_text(encoding='utf-8'))
             self.assertTrue(data['development']['en'].startswith('*'))
             self.assertTrue(data['development']['tr'].startswith('*'))
-        resource = json.loads((ROOT / 'docs/reference/std/resource.json').read_text(encoding='utf-8'))
+        resource = json.loads((ROOT / 'docs/reference/std/Resource.json').read_text(encoding='utf-8'))
         self.assertNotIn('KI-022', json.dumps(resource))
         self.assertNotIn('development', resource)
-        data = json.loads((ROOT / 'docs/reference/std/attribute.json').read_text(encoding='utf-8'))
+        data = json.loads((ROOT / 'docs/reference/std/Attribute.json').read_text(encoding='utf-8'))
         self.assertTrue(next(item for item in data['entries'] if item['kind'] == 'attribute' and item['name'] == 'Worker')['development'])
 
     def test_module_state_and_component_operator_classification(self):
-        items = MODULE.inventory('realm std { mut count: i32 = 0; component Value { public fn operator==(other: Value) -> bool { return true; } } }', 'state')
+        items = MODULE.inventory('realm Std { mut count: i32 = 0; component Value { public fn operator==(other: Value) -> bool { return true; } } }', 'state')
         self.assertEqual(next(item for item in items if item['name'] == 'count')['kind'], 'variable')
         self.assertEqual(next(item for item in items if item['name'] == 'operator')['kind'], 'method')
 
@@ -75,7 +75,7 @@ class InventoryTests(unittest.TestCase):
         self.assertIn('coroutine<i32>', return_contract('i32', True)[0])
 
     def test_all_declaration_categories_and_owners(self):
-        source = '''realm std { realm sample {
+        source = '''realm Std { realm Sample {
         const Limit: i32 = 4;
         type Count = usize;
         enum Mode { first = 7, second = 9 };
@@ -100,13 +100,13 @@ class InventoryTests(unittest.TestCase):
                          'field', 'method', 'extension', 'function'} <= kinds)
         hidden = next(item for item in items if item['name'] == 'hidden')
         visible = next(item for item in items if item['name'] == 'visible')
-        self.assertEqual(hidden['owner'], 'std::sample::Box')
+        self.assertEqual(hidden['owner'], 'Std::Sample::Box')
         self.assertEqual(hidden['visibility'], 'private')
         self.assertEqual(visible['visibility'], 'public')
 
     def test_comments_literals_and_function_bodies(self):
         source = '''// fn Fake();
-        realm std {
+        realm Std {
           [Native, CppName("fn Nope() { }")]
           fn Read(value: fn(i32) -> i32) -> i32;
           fn Real() -> string { let local = "{ fn NotADeclaration(); }";
@@ -114,7 +114,7 @@ class InventoryTests(unittest.TestCase):
           # fn Hidden();
         }'''
         items = MODULE.inventory(source, 'comments')
-        self.assertEqual([x['name'] for x in items], ['std', 'Read', 'Real'])
+        self.assertEqual([x['name'] for x in items], ['Std', 'Read', 'Real'])
         self.assertIn('CppName', items[1]['attributes'])
 
     def test_wio_comments_do_not_invent_members_or_end_quoted_literals(self):
@@ -141,7 +141,7 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(parsed, [{'spelling': '-o <value>, --output <value>', 'description': 'Output path.', 'repeatable': True}])
 
     def test_overload_identity_and_multiline(self):
-        source = '''realm std {
+        source = '''realm Std {
           fn Read(value: i32) -> i32;
           fn Read(
             value: string,
@@ -173,7 +173,7 @@ class InventoryTests(unittest.TestCase):
         self.assertTrue(next(x for x in items if x['name'] == 'Read')['signature'].startswith('view fn'))
 
     def test_postfix_native_metadata_is_not_a_return_type(self):
-        items = MODULE.inventory('realm std { fn Wait() -> coroutine<void> with native, cpp::name(runtime::Wait); }', 'postfix')
+        items = MODULE.inventory('realm Std { fn Wait() -> coroutine<void> with native, cpp::name(runtime::Wait); }', 'postfix')
         self.assertEqual(items[1]['signature'], 'fn Wait() -> coroutine<void>')
         self.assertIn('native, cpp::name(runtime::Wait)', items[1]['attributes'])
 

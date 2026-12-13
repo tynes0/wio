@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 fn CountWithDefaultLabel<T, Args...>(head: T, label: string = "ready", tail: Args...) -> i32 {
     if (label == "ready") {
@@ -12,8 +12,8 @@ fn CountWithDefaultLabel<T, Args...>(head: T, label: string = "ready", tail: Arg
 fn Entry() -> i32 {
     let count = CountWithDefaultLabel(7i32);
 
-    assert::ExpectEqual(count, 10, "default parameter before trailing pack failed");
+    Assert::ExpectEqual(count, 10, "default parameter before trailing pack failed");
 
-    console::Print("Function pack defaults: ok");
+    Console::Print("Function pack defaults: ok");
     return 0;
 }

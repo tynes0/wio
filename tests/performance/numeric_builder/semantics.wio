@@ -1,8 +1,8 @@
-use std::builders as builders;
+use Std::Builders as Builders;
 
 fn Entry() -> i32
 {
-    let builder = builders::StringBuilder(4096usize);
+    let builder = Std::StringBuilder(4096usize);
     builder.Append(-128i8);
     builder.AppendChar('|');
     builder.Append(-32768i16);

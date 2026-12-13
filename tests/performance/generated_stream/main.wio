@@ -1,7 +1,7 @@
-use std::benchmark as bench;
-use std::console as console;
-use std::convert as convert;
-use std::json as json;
+use Std::Benchmark as bench;
+use Std::Console as Console;
+use Std::Convert as Convert;
+use Std::Json as Json;
 
 using cpp::header("probe.h");
 
@@ -32,8 +32,8 @@ fn Work(mode: i64, count: i64) -> u64
 fn Entry(args: string[]) -> i32
 {
     if (args.Count() < 3usize or args.Count() > 4usize) return 1;
-    let modeResult = convert::ParseI64(args[1usize]);
-    let countResult = convert::ParseI64(args[2usize]);
+    let modeResult = Convert::ParseI64(args[1usize]);
+    let countResult = Convert::ParseI64(args[2usize]);
     if (modeResult.IsError() or countResult.IsError()) return 1;
     let mode = modeResult.Value();
     let count = countResult.Value();
@@ -45,8 +45,8 @@ fn Entry(args: string[]) -> i32
         if (bench::BeginAllocations().IsError()) return 2;
         let checksum = Work(mode, bench::Input(count));
         let counters = bench::EndAllocations();
-        console::PrintLine(bench::Protocol(1i64, count fit u64, checksum));
-        console::PrintLine(json::Write(bench::AllocationJson(counters)));
+        Console::PrintLine(bench::Protocol(1i64, count fit u64, checksum));
+        Console::PrintLine(Json::Write(bench::AllocationJson(counters)));
         if (counters.liveBlocks != 0u64 or counters.liveBytes != 0u64) return 3;
         return 0;
     }
@@ -55,6 +55,6 @@ fn Entry(args: string[]) -> i32
     let checksum = Work(mode, bench::Input(count));
     bench::Consume(checksum);
     let elapsed = bench::Now() - start;
-    console::PrintLine(bench::Protocol(elapsed, count fit u64, checksum));
+    Console::PrintLine(bench::Protocol(elapsed, count fit u64, checksum));
     return 0;
 }

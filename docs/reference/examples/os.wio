@@ -1,15 +1,15 @@
-use std::os as os;
-use std::console as console;
+use Std::Os as Os;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     // No file is created. An absent file is a recoverable Result error.
-    let watcher = os::FileWatcher("example.txt");
+    let watcher = Std::FileWatcher("example.txt");
     let observation = watcher.Poll();
     if (observation.IsError()) {
-        console::PrintLine!("Create example.txt before observing changes.");
+        Console::PrintLine!("Create example.txt before observing changes.");
         return 0;
     }
 
-    console::PrintLine!(observation.Value());
+    Console::PrintLine!(observation.Value());
     return 0;
 }
