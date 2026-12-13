@@ -474,7 +474,11 @@ realm SelfHostedProject {
 
     fn PackageVmExecutable(info: ProjectInfo, forceRebuild: bool, producer: string, bytecode: string) -> Std::Result<i32>
     {
-        mut inputs: string[] = [info.manifestFile, info.vmRunner, info.vmBytecodeOutput, producer];
+        // Private producer/bytecode cohorts are recreated on warm requests.
+        // Their timestamps are not freshness evidence. The verifier below
+        // compares their actual bytes with the embedded image and libraries.
+        // Stable policy/runner inputs still retain the timestamp boundary.
+        mut inputs: string[] = [info.manifestFile, info.vmRunner];
         for library in info.vmNativeLibraries
         {
             inputs.Push(library);
