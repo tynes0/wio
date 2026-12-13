@@ -10,6 +10,7 @@ realm SelfHostedGlobal {
             "Usage:\n",
             "\n",
             "  wio help      [COMMAND [SUBCOMMAND]]\n",
+            "  wio --native-toolchain-info   Read-only selected native compiler/target JSON\n",
             "  wio run       [PROJECT] [project options...] [-- application args...]\n",
             "  wio build     [--build-dir DIR] [--config CFG] [--configure] [--test]\n",
             "  wio test      [--build-dir DIR] [--config CFG] [--filter REGEX] [--list] [--configure]\n",

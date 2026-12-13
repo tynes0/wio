@@ -27,8 +27,11 @@ qualification and publication receipts are recorded separately in
 
 The schema's field list is intentionally explicit. Adding a new project feature
 requires a schema entry and its semantic resolver/test, not ad-hoc string parsing
-at every call site. This is a typed manifest input model, not a build graph or
-package dependency solver. It does not implement the 0.20.33/34 scope early.
+at every call site. Graph resolution lives separately in `project_package_graph.wio`;
+native input/requirement binding lives in `project_native_inputs.wio`. Typed
+`NativeSettings` arrays cover platform, architecture, compiler family, exact
+target triple, configuration and backend constraints. Path/graph/toolchain work
+belongs to resolution, never to the syntax parser or schema binder.
 
 ## Syntax contract
 

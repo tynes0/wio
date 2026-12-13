@@ -87,6 +87,7 @@ namespace wio
         std::vector<RequiredCppHeader> requiredCppHeaders;
         BuildTarget buildTarget = BuildTarget::Executable;
         std::string cppBackend = "wir";
+        bool nativeToolchainInfo = false;
     };
 
     namespace
@@ -1864,6 +1865,13 @@ namespace wio
             }
 
             gAppData.flags.setAll(false);
+            // A standalone, read-only driver query: no source/AST/IR or output
+            // directory is needed to validate package ABI requirements.
+            gAppData.nativeToolchainInfo = argc == 2 && argv[1] != nullptr &&
+                std::string_view(argv[1]) == "--native-toolchain-info";
+            if (gAppData.nativeToolchainInfo)
+                return;
+
             gAppData.argParser.Parse(argc, argv);
         }
         catch (const Argonaut::HelpRequestedException& e)
@@ -1941,6 +1949,12 @@ namespace wio
     {
         try
         {
+            if (gAppData.nativeToolchainInfo)
+            {
+                writeCliData("{}", driver::NativeCompilerDriver::describeToolchain(getBackendCompilerPath()));
+                return EXIT_SUCCESS;
+            }
+
             configureSourcePackages();
             frontend::AnalysisOptions analysisOptions{.target = gAppData.buildTarget,
                                                        .canonicalAbiExports = gAppData.cppBackend == "wir",

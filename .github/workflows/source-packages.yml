@@ -71,7 +71,7 @@ jobs:
         run: >
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
           --output-junit source-packages.xml
-          -R "${{ inputs.backend_only && '^(wio_wir_cpp_backend|wio_cpp_forward_container_layout|wio_makewio_manifest_native_final|wio_source_package_native_final|wio_source_package_graph_native_final)$' || '^(wio_wir_cpp_backend|wio_cpp_forward_container_layout|wio_makewio_manifest_(parser|native_final)|wio_source_package(s_api|_cli|_native_final|_reference|_graph_cli|_graph_native_final)|wio_frontend_api|wio_pipeline_api|wio_cli_daily_contracts|wio_project_analysis_check|wio_cli_pipeline_boundaries|wio_reference_(inventory|links)|wio_sdk_version_contract)$' }}"
+          -R "${{ inputs.backend_only && '^(wio_wir_cpp_backend|wio_cpp_forward_container_layout|wio_makewio_manifest_native_final|wio_source_package_native_final|wio_source_package_graph_native_final|wio_source_package_native_inputs_final)$' || '^(wio_wir_cpp_backend|wio_cpp_forward_container_layout|wio_makewio_manifest_(parser|native_final)|wio_source_package(s_api|_cli|_native_final|_reference|_graph_cli|_graph_native_final|_native_inputs_cli|_native_inputs_final)|wio_frontend_api|wio_pipeline_api|wio_cli_daily_contracts|wio_project_analysis_check|wio_cli_pipeline_boundaries|wio_reference_(inventory|links)|wio_sdk_version_contract)$' }}"
       - name: Preserve scoped evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,6 +84,8 @@ jobs:
             build/source-package-native/
             build/source-package-graph/
             build/source-package-graph-native/
+            build/source-package-native-inputs/
+            build/source-package-native-inputs-final/
             build/makewio-parser/
             build/makewio-native/
             build-frontend/Testing/Temporary/

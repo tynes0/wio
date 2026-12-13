@@ -166,9 +166,23 @@ fn TestDependencyVersions()
     Reject("[dependencies.One]\npath = '../one'\nversion = []", "Expected a string");
 }
 
+fn TestNativeRequirements()
+{
+    let model = Makewio::ParseProject!("[native]\nplatforms = ['windows']\narchitectures = ['x64']\ntoolchains = ['gcc']\ntargets = ['x86_64-w64-mingw32']\nconfigurations = ['Release']\nbackends = ['vm', 'native']\n", "native-requirements");
+    assert::ExpectTrue(model.native.platforms.present, "native platforms presence");
+    assert::ExpectEqual(model.native.platforms.value[0usize], "windows", "native platform binding");
+    assert::ExpectEqual(model.native.architectures.value[0usize], "x64", "native architecture binding");
+    assert::ExpectEqual(model.native.toolchains.value[0usize], "gcc", "native toolchain binding");
+    assert::ExpectEqual(model.native.targets.value[0usize], "x86_64-w64-mingw32", "native target binding");
+    assert::ExpectEqual(model.native.configurations.value[0usize], "Release", "native configuration binding");
+    assert::ExpectEqual(model.native.backends.value.Count(), 2usize, "native backend binding");
+    Reject("[native]\nplatforms = 'windows'", "Expected an array of strings");
+}
+
 fn Entry() -> i32
 {
     TestAllFieldBindings();
+    TestNativeRequirements();
     let source = "﻿schemaVersion = 1\r\nname = \"Hello, # world // = []\" # comment\r\n" +
         "[run]\r\nargs = [\r\n \"a,b\", # comma inside string\r\n 'C:\\Users\\wio',\r\n \"\\u00E7\\U0001F680\",\r\n \"\",\r\n]\r\npassLibraryPath = false // comment\r\n" +
         "[vm]\r\ninstructionLimit = 18446744073709551615\r\n";

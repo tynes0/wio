@@ -6,6 +6,7 @@ use std::console as console;
 use std::convert as convert;
 use std::environment as environment;
 use std::fs as fs;
+use std::json as json;
 use std::path as path;
 use std::process as process;
 use std::result as result;
@@ -18,6 +19,7 @@ realm SelfHostedProject {
         name: string;
         templateName: string;
         config: string;
+        backend: string;
         buildDirectory: string;
         outputDirectory: string;
         wioEntry: string;
@@ -70,6 +72,148 @@ realm SelfHostedProject {
         testWorkingDirectory: string;
         packageAssets: string[];
         packageFiles: string[];
+    }
+
+    fn ComposePackageNativeInputs(info: ref ProjectInfo, manifest: Makewio::ProjectManifest, args: string[]) -> std::UnitResult
+    {
+        let backend = info.backend;
+        mut needsToolchain = HasNativeTargetRequirements(manifest.native);
+        for package in info.sourcePackages
+        {
+            needsToolchain = needsToolchain or HasNativeTargetRequirements(package.native.requirements);
+        }
+
+        mut toolchain = json::NullValue();
+        if (needsToolchain) toolchain = ReadNativeToolchain?(info.nativeCore, info.projectRoot);
+
+        ValidateNativeRequirements?(info.manifestFile, manifest.native, info.config, backend, toolchain);
+        let ordered = NativePackageOrder?(info.sourcePackages);
+        for package in ordered
+        {
+            ValidateNativeRequirements?(package.manifestFile, package.native.requirements, info.config, backend, toolchain);
+            if (backend == "vm")
+            {
+                mut libraries = package.native.vmLibraries;
+                AppendUnique(ref libraries, package.native.runtimeLibraries);
+                for library in libraries
+                {
+                    if (not fs::IsFile(library)) return Failure<std::ResultUnit>($"Missing VM native/runtime library in ${package.manifestFile}: ${library}");
+                }
+            }
+
+            if (package.project) continue;
+
+            AppendUnique(ref info.wioIncludeDirs, package.native.includeDirs);
+            AppendUnique(ref info.wioLinkDirs, package.native.linkDirs);
+            AppendUnique(ref info.wioNativeSources, package.native.sources);
+            if (backend == "vm")
+            {
+                AppendUnique(ref info.vmNativeLibraries, package.native.vmLibraries);
+                AppendUnique(ref info.vmRuntimeLibraries, package.native.runtimeLibraries);
+            }
+            for library in package.native.libraries
+            {
+                info.wioLinkLibraries.Push(library);
+            }
+
+            for argument in package.native.arguments
+            {
+                info.wioBackendArgs.Push(argument);
+                if (backend == "native" and info.wioTarget == "static") info.hostCompilerArgs.Push(argument);
+            }
+        }
+
+        if (backend == "native" and info.wioTarget == "static" and not info.sourcePackages.Empty())
+        {
+            AppendUnique(ref info.hostLinkDirs, info.wioLinkDirs);
+            for library in info.wioLinkLibraries
+            {
+                info.hostLinkLibraries.Push(library);
+            }
+        }
+
+        if (not info.sourcePackages.Empty())
+        {
+            mut definitions: Dict<string, string> = {};
+            for argument in info.wioBackendArgs
+            {
+                if (argument == "-m32" or argument == "-m64" or argument.StartsWith("--target") or
+                    argument.StartsWith("-target") or argument.StartsWith("--sysroot") or
+                    argument == "-arch" or argument.StartsWith("-isysroot") or argument.StartsWith("-mabi="))
+                {
+                    return Failure<std::ResultUnit>("Source-package native composition supports the selected host toolchain only; target-changing backend arguments are not supported: " + argument);
+                }
+
+                let requirement = NativeArgumentRequirement(argument);
+                if (requirement != "")
+                {
+                    if (definitions.ContainsKey(requirement) and definitions.At(requirement) != argument)
+                    {
+                        return Failure<std::ResultUnit>($"Conflicting native ${requirement} requirements: ${definitions.At(requirement)} and ${argument}.");
+                    }
+
+                    definitions.Set(requirement, argument);
+                }
+            }
+        }
+
+        return std::OkUnit();
+    }
+
+    fn ValidateNativePackageOutputs(info: ProjectInfo) -> std::UnitResult
+    {
+        let outputs = [info.wioOutput, info.vmBridgeOutput, info.vmBytecodeOutput, info.vmExecutableOutput,
+            info.vmModuleOutput, info.vmHostOutput, info.hostOutput];
+        for package in info.sourcePackages
+        {
+            mut protectedFiles = package.native.sources;
+            if (info.backend == "vm")
+            {
+                AppendUnique(ref protectedFiles, package.native.vmLibraries);
+                AppendUnique(ref protectedFiles, package.native.runtimeLibraries);
+            }
+            for library in package.native.libraries
+            {
+                if (fs::IsFile(library)) AppendUnique(ref protectedFiles, [library]);
+            }
+
+            mut protectedDirs = package.native.includeDirs;
+            AppendUnique(ref protectedDirs, package.native.linkDirs);
+            for directory in protectedDirs
+            {
+                for output in outputs
+                {
+                    if (PackagePathInside(PackageCanonical?(output, true), directory))
+                    {
+                        return Failure<std::ResultUnit>($"Output overlaps native inputs of package '${package.name}': ${output}");
+                    }
+                }
+
+                if (PackagePathInside(PackageCanonical?(info.outputDirectory, true), directory))
+                {
+                    return Failure<std::ResultUnit>($"Output directory overlaps native inputs of package '${package.name}': ${info.outputDirectory}");
+                }
+            }
+
+            for input in protectedFiles
+            {
+                if (PackagePathInside(input, PackageCanonical?(info.outputDirectory, true)))
+                {
+                    return Failure<std::ResultUnit>($"Native input belongs to the output directory of package '${package.name}': ${input}");
+                }
+
+                for output in outputs
+                {
+                    let canonical = PackageCanonical?(output, true);
+                    if (canonical == input or (process::ExecutableSuffix() == ".exe" and canonical.ToLower() == input.ToLower()))
+                    {
+                        return Failure<std::ResultUnit>($"Output replaces native input of package '${package.name}': ${output}");
+                    }
+                }
+            }
+        }
+
+        return std::OkUnit();
     }
 
     fn ResolvePaths(root: string, values: string[]) -> string[] {
@@ -272,6 +416,7 @@ realm SelfHostedProject {
         mut info = ProjectInfo();
         info.manifestFile = ResolveManifest?(ProjectValue?(args));
         info.projectRoot = path::ParentPath(info.manifestFile);
+        info.backend = OptionValue(args, "--backend", "native");
         let manifest = ParseManifest?(info.manifestFile);
         info.sourcePackages = ReadSourcePackages?(info.manifestFile, manifest);
         info.name = Makewio::Or(manifest.project.name, Makewio::Or(manifest.package.name, ""));
@@ -508,7 +653,20 @@ realm SelfHostedProject {
             ? ResolvePaths(info.projectRoot, manifest.package.assets.value)
             : ExistingPaths(info.projectRoot, ["assets"]);
         info.packageFiles = ResolvePaths(info.projectRoot, manifest.package.files.value);
+        ComposePackageNativeInputs?(ref info, manifest, args);
+        ValidateNativePackageOutputs?(info);
         return std::Ok<ProjectInfo>(info);
+    }
+
+    fn DescribeNativeStrings(values: string[]) -> string
+    {
+        mut encoded: string[] = [];
+        for value in values
+        {
+            encoded.Push(serialization::QuoteJson(value));
+        }
+
+        return serialization::ArrayJson(encoded);
     }
 
     fn Describe(args: string[]) -> std::Result<i32> {
@@ -543,11 +701,19 @@ realm SelfHostedProject {
         description += "],\n";
         description += "  \"template\": " + serialization::QuoteJson(info.templateName) + ",\n";
         description += "  \"config\": " + serialization::QuoteJson(info.config) + ",\n";
+        description += "  \"backend\": " + serialization::QuoteJson(info.backend) + ",\n";
         description += "  \"buildDirectory\": " + serialization::QuoteJson(info.buildDirectory) + ",\n";
         description += "  \"outputDirectory\": " + serialization::QuoteJson(info.outputDirectory) + ",\n";
         description += "  \"wio\": {\"entry\": " + serialization::QuoteJson(info.wioEntry);
         description += ", \"target\": " + serialization::QuoteJson(info.wioTarget);
         description += ", \"output\": " + serialization::QuoteJson(info.wioOutput) + "},\n";
+        description += "  \"nativeInputs\": {\"includeDirs\":" + DescribeNativeStrings(info.wioIncludeDirs);
+        description += ",\"linkDirs\":" + DescribeNativeStrings(info.wioLinkDirs);
+        description += ",\"sources\":" + DescribeNativeStrings(info.wioNativeSources);
+        description += ",\"libraries\":" + DescribeNativeStrings(info.wioLinkLibraries);
+        description += ",\"arguments\":" + DescribeNativeStrings(info.wioBackendArgs);
+        description += ",\"vmLibraries\":" + DescribeNativeStrings(info.vmNativeLibraries);
+        description += ",\"runtimeLibraries\":" + DescribeNativeStrings(info.vmRuntimeLibraries) + "},\n";
         description += "  \"vm\": {\"bytecode\": " + serialization::QuoteJson(info.vmBytecodeOutput);
         description += ", \"bridge\": " + serialization::QuoteJson(info.vmBridgeOutput);
         description += ", \"nativeRequirements\": " + serialization::QuoteJson(info.vmNativeRequirementsOutput);

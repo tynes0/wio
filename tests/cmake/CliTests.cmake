@@ -41,6 +41,24 @@ if(Python3_Interpreter_FOUND)
             --scratch "${CMAKE_BINARY_DIR}/source-package-graph")
     wio_test_labels(wio_source_package_graph_cli cli frontend packages imports vm graph)
     set_tests_properties(wio_source_package_graph_cli PROPERTIES TIMEOUT 360)
+    add_test(NAME wio_source_package_native_inputs_cli
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_package_native.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/source-package-native-inputs")
+    wio_test_labels(wio_source_package_native_inputs_cli cli packages native vm graph cache manifest)
+    set_tests_properties(wio_source_package_native_inputs_cli PROPERTIES TIMEOUT 900)
+    add_test(NAME wio_source_package_native_inputs_final
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_package_native.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --scratch "${CMAKE_BINARY_DIR}/source-package-native-inputs-final" --backend native
+            NativePackages.test_one_native_producer_for_the_diamond
+            NativePackages.test_preserved_mtime_header_edit_invalidates_native_code
+            NativePackages.test_preserved_mtime_native_source_edit_invalidates_native_code
+            NativePackages.test_failed_native_compile_preserves_previous_program
+            NativePackages.test_prebuilt_archives_use_dependency_link_order_and_content_hashes
+            NativePackages.test_native_static_sdk_host_keeps_package_native_inputs)
+    wio_test_labels(wio_source_package_native_inputs_final cli packages native parity cache)
+    set_tests_properties(wio_source_package_native_inputs_final PROPERTIES TIMEOUT 900)
     add_test(NAME wio_source_package_graph_native_final
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/source_package_graph.py"
             --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"

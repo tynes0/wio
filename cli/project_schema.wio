@@ -119,6 +119,16 @@ realm Makewio
         version: Setting<string>;
     }
 
+    component NativeSettings
+    {
+        platforms: Setting<string[]>;
+        architectures: Setting<string[]>;
+        toolchains: Setting<string[]>;
+        targets: Setting<string[]>;
+        configurations: Setting<string[]>;
+        backends: Setting<string[]>;
+    }
+
     // Validated, typed input. ProjectInfo remains the separate resolved build
     // context: defaults, filesystem paths and command-line overrides belong there.
     object ProjectManifest
@@ -135,6 +145,7 @@ realm Makewio
         public test: TestSettings;
         public package: PackageSettings;
         public vm: VmSettings;
+        public native: NativeSettings;
         private strings: Dict<string, string>;
         private booleans: Dict<string, bool>;
         private integers: Dict<string, u64>;
@@ -209,10 +220,11 @@ realm Makewio
                 "wio.nativeSources", "wio.linkLibraries", "wio.backendArgs", "host.sources", "host.sourceRoots",
                 "host.includeDirs", "host.linkDirs", "host.linkLibraries", "host.compilerArgs", "host.linkerArgs",
                 "vm.nativeLibraries", "vm.runtimeLibraries", "run.args", "test.files", "test.sourceRoots",
-                "package.assets", "package.files", "package.exports"];
+                "package.assets", "package.files", "package.exports", "native.platforms", "native.architectures",
+                "native.toolchains", "native.targets", "native.configurations", "native.backends"];
             let booleanKeys = ["host.enabled", "run.passLibraryPath"];
             let integerKeys = ["schemaVersion", "vm.instructionLimit"];
-            let knownSections = ["toolchain", "build", "outputs", "wio", "host", "run", "test", "package", "vm", "dependencies"];
+            let knownSections = ["toolchain", "build", "outputs", "wio", "host", "run", "test", "package", "vm", "dependencies", "native"];
 
             for section in self.syntax.orderedSections
             {
@@ -371,6 +383,12 @@ realm Makewio
             self.vm.cxxCompiler = self.StringSetting("vm.cxxCompiler");
             self.vm.nativeLibraries = self.ArraySetting("vm.nativeLibraries");
             self.vm.runtimeLibraries = self.ArraySetting("vm.runtimeLibraries");
+            self.native.platforms = self.ArraySetting("native.platforms");
+            self.native.architectures = self.ArraySetting("native.architectures");
+            self.native.toolchains = self.ArraySetting("native.toolchains");
+            self.native.targets = self.ArraySetting("native.targets");
+            self.native.configurations = self.ArraySetting("native.configurations");
+            self.native.backends = self.ArraySetting("native.backends");
 
             self.dependencies = [];
             mut keys = self.strings.Keys();

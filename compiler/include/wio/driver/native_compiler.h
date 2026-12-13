@@ -54,6 +54,10 @@ namespace wio::driver
     class NativeCompilerDriver final
     {
     public:
+        // Read-only ABI/target query for manifest constraints. Uses the exact
+        // compiler selected by the caller, without creating build outputs.
+        [[nodiscard]] static std::string describeToolchain(const std::filesystem::path& compiler);
+
         // Compile/archive/link/stage only. No parsing, semantic analysis, WIR,
         // code generation, manifest discovery or global CLI flag access.
         [[nodiscard]] int build(const NativeBuildRequest& request, NativeBuildState& state) const;

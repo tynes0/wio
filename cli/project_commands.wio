@@ -102,6 +102,58 @@ realm SelfHostedProject {
         return SelfHostedCli::RunTool(command, args, workingDirectory);
     }
 
+    fn CleanupNativeHostFile(file: string)
+    {
+        if (fs::IsFile(file)) fs::Remove(file);
+    }
+
+    fn NativeHostSignature(info: ProjectInfo, arguments: string[]) -> std::Result<string>
+    {
+        let compiler = process::FindExecutable(info.hostCompiler);
+        if (compiler == "") return Failure<string>("Cannot resolve native host compiler: " + info.hostCompiler);
+
+        mut signature = "wio-native-host-v1\n" + serialization::QuoteJson(compiler) + "\n";
+        for argument in arguments
+        {
+            signature += serialization::QuoteJson(argument) + "\n";
+        }
+
+        mut files = [compiler, info.manifestFile, info.wioOutput];
+        AppendUnique(ref files, info.hostSourceFiles);
+        if (info.wioTarget == "static") AppendUnique(ref files, [info.runtimeStaticLibrary]);
+
+        mut directories = [info.sdkIncludeDirectory];
+        AppendUnique(ref directories, info.hostIncludeDirs);
+        AppendUnique(ref directories, info.hostLinkDirs);
+        for source in info.hostSourceFiles
+        {
+            AppendUnique(ref directories, [path::ParentPath(source)]);
+        }
+
+        for directory in directories
+        {
+            for file in fs::ListFilesRecursiveRaw(directory)
+            {
+                if (not PackagePathInside(file, info.buildDirectory) and not PackagePathInside(file, info.outputDirectory))
+                    AppendUnique(ref files, [file]);
+            }
+        }
+
+        for library in info.hostLinkLibraries
+        {
+            let file = path::AbsoluteFromRaw(info.projectRoot, library);
+            if (fs::IsFile(file)) AppendUnique(ref files, [file]);
+        }
+
+        files.Sort();
+        for file in files
+        {
+            signature += serialization::QuoteJson(file) + "\n" + hash::Sha256(fs::ReadText?(file)) + "\n";
+        }
+
+        return std::Ok(signature);
+    }
+
     fn OutputUpToDate(output: string, inputs: string[]) -> bool {
         let outputTime = fs::LastWriteTimeRaw(output);
         // GNU file-clock timestamps can be negative. Only -1 means failure.
@@ -127,6 +179,7 @@ realm SelfHostedProject {
             inputs.Push(package.sourceRoot);
         }
         for value in info.wioIncludeDirs { inputs.Push(value); }
+        for value in info.wioLinkDirs { inputs.Push(value); }
         for value in info.wioNativeSources { inputs.Push(value); }
         // LastWriteTimeRaw already scans directory contents recursively.
         for value in info.wioLinkLibraries {
@@ -137,28 +190,62 @@ realm SelfHostedProject {
         return inputs;
     }
 
-    fn SourcePackageContentSignature(info: ProjectInfo) -> string
+    fn SourcePackageContentSignature(info: ProjectInfo) -> std::Result<string>
     {
         mut signature = "";
-        if (not info.sourcePackages.Empty())
-        {
-            signature += serialization::QuoteJson(info.manifestFile) + "\n";
-            signature += hash::Sha256(fs::ReadTextRaw(info.manifestFile)) + "\n";
-        }
+        if (info.sourcePackages.Empty()) return std::Ok(signature);
+
+        signature += serialization::QuoteJson(info.manifestFile) + "\n";
+        signature += hash::Sha256(fs::ReadText?(info.manifestFile)) + "\n";
         for package in info.sourcePackages
         {
             signature += serialization::QuoteJson(package.manifestFile) + "\n";
-            signature += hash::Sha256(fs::ReadTextRaw(package.manifestFile)) + "\n";
+            signature += hash::Sha256(fs::ReadText?(package.manifestFile)) + "\n";
             mut sources = FilesWithExtensions([package.sourceRoot], [".wio"]);
             sources.Sort();
             for source in sources
             {
                 signature += serialization::QuoteJson(source) + "\n";
-                signature += hash::Sha256(fs::ReadTextRaw(source)) + "\n";
+                signature += hash::Sha256(fs::ReadText?(source)) + "\n";
             }
+
         }
 
-        return signature;
+        // Hash the effective native closure once, including the owning project's
+        // legacy auto-discovered sources. A shared include/library directory is
+        // not re-read once per package; mtimes are never the content authority.
+        mut nativeFiles: string[] = [];
+        for directory in info.wioIncludeDirs
+        {
+            AppendUnique(ref nativeFiles, fs::ListFilesRecursiveRaw(directory));
+        }
+
+        for directory in info.wioLinkDirs
+        {
+            AppendUnique(ref nativeFiles, fs::ListFilesRecursiveRaw(directory));
+        }
+
+        AppendUnique(ref nativeFiles, info.wioNativeSources);
+        if (info.backend == "vm")
+        {
+            AppendUnique(ref nativeFiles, info.vmNativeLibraries);
+            AppendUnique(ref nativeFiles, info.vmRuntimeLibraries);
+        }
+
+        for library in info.wioLinkLibraries
+        {
+            let candidate = path::AbsoluteFromRaw(info.projectRoot, library);
+            if (fs::IsFile(candidate)) AppendUnique(ref nativeFiles, [candidate]);
+        }
+
+        nativeFiles.Sort();
+        for file in nativeFiles
+        {
+            signature += serialization::QuoteJson(file) + "\n";
+            signature += hash::Sha256(fs::ReadText?(file)) + "\n";
+        }
+
+        return std::Ok(signature);
     }
 
     fn SameOutputPath(left: string, right: string) -> bool
@@ -575,7 +662,7 @@ realm SelfHostedProject {
             signature += serialization::QuoteJson(argument) + "\n";
         }
 
-        signature += SourcePackageContentSignature(info);
+        signature += SourcePackageContentSignature?(info);
         let signatureFile = compileOutput + ".build-args";
         outputCurrent = outputCurrent and fs::IsFile(signatureFile) and fs::ReadTextRaw(signatureFile) == signature;
         if (nativeCache or emitMode != "" or cppBackend != "" or noBuiltin or forceRebuild or not outputCurrent) {
@@ -618,15 +705,23 @@ realm SelfHostedProject {
         }
         if (not info.hostEnabled) { return std::Ok<i32>(0); }
 
-        mut hostArgs: string[] = ["-std=c++20", "-I", info.sdkIncludeDirectory];
-        for source in info.hostSourceFiles { hostArgs.Push(source); }
+        let aliases = process::ExecutableSuffix() == ".exe";
+        mut hostArgs: string[] = ["-std=c++20", "-I", VmDirectoryAlias(info.sdkIncludeDirectory, aliases)];
+        for source in info.hostSourceFiles { hostArgs.Push(VmInputPath(source, aliases)); }
         for directory in info.hostIncludeDirs {
             hostArgs.Push("-I");
-            hostArgs.Push(directory);
+            hostArgs.Push(VmDirectoryAlias(directory, aliases));
         }
         for directory in info.hostLinkDirs {
             hostArgs.Push("-L");
-            hostArgs.Push(directory);
+            hostArgs.Push(VmDirectoryAlias(directory, aliases));
+        }
+        if (info.wioTarget == "static") {
+            if (info.runtimeStaticLibrary == "") {
+                return Failure<i32>("The Wio runtime static library could not be resolved.");
+            }
+            hostArgs.Push(VmInputPath(info.wioOutput, aliases));
+            hostArgs.Push(VmInputPath(info.runtimeStaticLibrary, aliases));
         }
         for library in info.hostLinkLibraries {
             if (library.StartsWith("-")) {
@@ -636,29 +731,39 @@ realm SelfHostedProject {
                      library.EndsWith(".a") or library.EndsWith(".lib") or
                      library.EndsWith(".so") or library.EndsWith(".dll") or
                      library.EndsWith(".dylib")) {
-                hostArgs.Push(path::AbsoluteFromRaw(info.projectRoot, library));
+                hostArgs.Push(VmInputPath(path::AbsoluteFromRaw(info.projectRoot, library), aliases));
             }
             else {
                 hostArgs.Push("-l" + library);
             }
         }
-        if (info.wioTarget == "static") {
-            if (info.runtimeStaticLibrary == "") {
-                return Failure<i32>("The Wio runtime static library could not be resolved.");
-            }
-            hostArgs.Push(info.wioOutput);
-            hostArgs.Push(info.runtimeStaticLibrary);
-        }
         if (process::ExecutableSuffix() == ".exe") { hostArgs.Push("-static"); }
         for argument in info.hostCompilerArgs { hostArgs.Push(argument); }
         for argument in info.hostLinkerArgs { hostArgs.Push(argument); }
-        hostArgs.Push("-o");
-        hostArgs.Push(info.hostOutput);
         mut hostInputs: string[] = [info.manifestFile, info.wioOutput, info.sdkIncludeDirectory];
         for value in info.hostSourceFiles { hostInputs.Push(value); }
         for value in info.hostIncludeDirs { hostInputs.Push(value); }
-        if (forceRebuild or not OutputUpToDate(info.hostOutput, hostInputs)) {
-            return RunProcess(info.hostCompiler, hostArgs, info.projectRoot);
+        let hostSignature = NativeHostSignature?(info, hostArgs);
+        let hostReceipt = info.hostOutput + ".build-args";
+        let cached = fs::IsFile(info.hostOutput) and fs::IsFile(hostReceipt) and
+            fs::ReadTextRaw(hostReceipt) == hostSignature + "artifact:" + hash::Sha256(fs::ReadText?(info.hostOutput));
+        if (forceRebuild or not cached or not OutputUpToDate(info.hostOutput, hostInputs)) {
+            let staged = path::Join(path::ParentPath(info.hostOutput), ".wio-host-" + uuid::NewV4() + process::ExecutableSuffix());
+            let cleanup = resource::Owned<string>(staged, CleanupNativeHostFile);
+            let compileArguments = hostArgs;
+            hostArgs.Push("-o");
+            hostArgs.Push(VmInputPath(staged, aliases));
+            let built = RunProcess?(VmInputPath(process::FindExecutable(info.hostCompiler), aliases), hostArgs,
+                VmDirectoryAlias(info.projectRoot, aliases));
+            if (built != 0) return std::Ok<i32>(built);
+            if (NativeHostSignature?(info, compileArguments) != hostSignature)
+                return Failure<i32>("Native host inputs changed during compilation; retry the build.");
+
+            let artifact = hash::Sha256(fs::ReadText?(staged));
+            fs::ReplaceFileAtomic?(staged, info.hostOutput);
+            fs::WriteTextEnsured?(hostReceipt, hostSignature + "artifact:" + artifact);
+            cleanup.Dispose();
+            return std::Ok<i32>(0);
         }
         SelfHostedCli::Progress("Project host compile: up to date, skipping host compiler invocation.");
         return std::Ok<i32>(0);
@@ -860,7 +965,7 @@ realm SelfHostedProject {
         let forceRebuild = HasFlag(args, "--rebuild") or HasFlag(args, "--configure");
         let cppBackend = OptionValue(args, "--cpp-backend", "");
         mut passed = 0usize;
-        let packageSignature = SourcePackageContentSignature(info);
+        let packageSignature = SourcePackageContentSignature?(info);
         for file in selected {
             let display = ProjectRelative(info, file);
             let output = TestOutput(info, file);
