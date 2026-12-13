@@ -13,7 +13,7 @@ flagset QualityFlags {
     BaselineMissing = 1u32 << 2u32
 };
 
-@Export
+[Export]
 component TelemetrySnapshot {
     public sensorId: i32;
     public rawValue: f32;
@@ -82,7 +82,7 @@ fn BuildSnapshot(sensorId: i32, rawValue: f32, baseline: f32, timestampMs: u64, 
     return snapshot;
 }
 
-@Export
+[Export]
 object TelemetrySession {
     public title: text;
     public accepted: i32;

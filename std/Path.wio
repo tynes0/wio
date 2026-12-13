@@ -4,62 +4,55 @@ realm Std {
     realm Path {
         using cpp::header("std_fs.h");
 
-        @Native
-        @CppName(wio::runtime::std_fs::IsAbsolute)
+        [Native, CppName(wio::runtime::std_fs::IsAbsolute)]
         fn IsAbsolute(path: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_fs::FileName)
+        [Native, CppName(wio::runtime::std_fs::FileName)]
         fn FileName(path: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::Stem)
+        [Native, CppName(wio::runtime::std_fs::Stem)]
         fn Stem(path: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::Extension)
+        [Native, CppName(wio::runtime::std_fs::Extension)]
         fn Extension(path: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::RootName)
+        [Native, CppName(wio::runtime::std_fs::RootName)]
         fn RootName(path: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::RootPath)
+        [Native, CppName(wio::runtime::std_fs::RootPath)]
         fn RootPath(path: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::ParentPath)
+        [Native, CppName(wio::runtime::std_fs::ParentPath)]
         fn ParentPath(path: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::Normalize)
+        [Native, CppName(wio::runtime::std_fs::Normalize)]
         fn Normalize(path: string) -> string;
 
-        @Native @CppName(wio::runtime::std_fs::Absolute) fn AbsoluteRaw(path: string) -> string;
-        @Native @CppName(wio::runtime::std_fs::Relative) fn RelativeRaw(path: string, base: string) -> string;
+        [Native, CppName(wio::runtime::std_fs::Absolute)]
+        fn AbsoluteRaw(path: string) -> string;
 
-        @Native @CppName(wio::runtime::std_fs::TryAbsoluteResult)
+        [Native, CppName(wio::runtime::std_fs::Relative)]
+        fn RelativeRaw(path: string, base: string) -> string;
+
+        [Native, CppName(wio::runtime::std_fs::TryAbsoluteResult)]
         fn AbsoluteNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryCanonicalResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryCanonicalResult)]
         fn CanonicalNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryRelativeResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryRelativeResult)]
         fn RelativeNative(path: string, base: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_fs::Equivalent)
+        [Native, CppName(wio::runtime::std_fs::Equivalent)]
         fn Equivalent(left: string, right: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_fs::Join)
+        [Native, CppName(wio::runtime::std_fs::Join)]
         fn Join(left: string, right: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::Join3)
+        [Native, CppName(wio::runtime::std_fs::Join3)]
         fn Join3(first: string, second: string, third: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_fs::ChangeExtension)
+        [Native, CppName(wio::runtime::std_fs::ChangeExtension)]
         fn ChangeExtension(path: string, extension: string) -> string;
 
         fn IsRelative(path: string) -> bool {

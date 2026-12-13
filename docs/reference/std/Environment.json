@@ -1,8 +1,8 @@
 {
   "name": "Environment",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Environment.wio",
-  "sourceSha256": "2e94a52558996dc40995cce0b91ef45de7104e16e41871eeb7deccb0c166f0f2",
+  "sourceSha256": "e5b0a0d68a9dabcf560c1f4ed9e6af4e60762ad65228a786331b94c2603372c3",
   "overview": {
     "en": "Process/user environment lookup, mutation, PATH management and conventional user/application directories.",
     "tr": "Process/kullanıcı ortamı arama, değiştirme, PATH yönetimi ve standart kullanıcı/uygulama dizinleri."
@@ -72,13 +72,13 @@
       "qualified": "Std::Environment::TryGet",
       "signature": "fn TryGet(name: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 7,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Retrieve the selected payload/element using this overload's checked or direct contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::TryGet)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::TryGet)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -127,13 +127,13 @@
       "qualified": "Std::Environment::Set",
       "signature": "fn Set(name: string, value: string) -> bool",
       "visibility": "public",
-      "line": 11,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Store the supplied value at the declared position/key.",
         "tr": "Verilen değeri belirtilen konum/anahtara yazar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::Set)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::Set)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -182,13 +182,13 @@
       "qualified": "Std::Environment::Remove",
       "signature": "fn Remove(name: string) -> bool",
       "visibility": "public",
-      "line": 15,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Remove the selected item/key according to the returned removal-status contract.",
         "tr": "Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::Remove)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::Remove)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -226,13 +226,13 @@
       "qualified": "Std::Environment::TryGetUser",
       "signature": "fn TryGetUser(name: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 19,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Read a persistent user-environment value under its absence/error contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Kalıcı kullanıcı ortamını yokluk/hata sözleşmesiyle okur. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::TryGetUser)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::TryGetUser)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -281,13 +281,13 @@
       "qualified": "Std::Environment::SetUser",
       "signature": "fn SetUser(name: string, value: string) -> bool",
       "visibility": "public",
-      "line": 23,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Set the persistent user-environment value.",
         "tr": "Kalıcı kullanıcı ortamı değerini ayarlar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::SetUser)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::SetUser)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -336,13 +336,13 @@
       "qualified": "Std::Environment::RemoveUser",
       "signature": "fn RemoveUser(name: string) -> bool",
       "visibility": "public",
-      "line": 27,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Remove a persistent user-environment entry.",
         "tr": "Kalıcı kullanıcı ortamı kaydını kaldırır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::RemoveUser)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::RemoveUser)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -380,13 +380,13 @@
       "qualified": "Std::Environment::UserPathContains",
       "signature": "fn UserPathContains(entry: string) -> bool",
       "visibility": "public",
-      "line": 31,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Test membership in the user's PATH under platform path rules.",
         "tr": "Platform yol kurallarıyla kullanıcı PATH üyeliğini denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::UserPathContains)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::UserPathContains)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -424,13 +424,13 @@
       "qualified": "Std::Environment::AddUserPath",
       "signature": "fn AddUserPath(entry: string) -> bool",
       "visibility": "public",
-      "line": 35,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Add a user-PATH entry through the helper's duplicate handling.",
         "tr": "Tekrar denetimiyle kullanıcı PATH kaydı ekler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::AddUserPath)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::AddUserPath)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -468,13 +468,13 @@
       "qualified": "Std::Environment::RemoveUserPath",
       "signature": "fn RemoveUserPath(entry: string) -> bool",
       "visibility": "public",
-      "line": 39,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Remove the selected user-PATH entry without deleting unrelated entries.",
         "tr": "İlgisiz kayıtları silmeden kullanıcı PATH girdisini kaldırır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::RemoveUserPath)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::RemoveUserPath)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -512,13 +512,13 @@
       "qualified": "Std::Environment::DuplicateKeys",
       "signature": "fn DuplicateKeys() -> string[]",
       "visibility": "public",
-      "line": 43,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Identify duplicate environment keys under the platform's naming rules.",
         "tr": "Platform adlandırma kurallarıyla yinelenen ortam anahtarlarını bulur."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::DuplicateKeys)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::DuplicateKeys)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -544,13 +544,13 @@
       "qualified": "Std::Environment::TemporaryDirectory",
       "signature": "fn TemporaryDirectory() -> string",
       "visibility": "public",
-      "line": 47,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Return the platform's temporary-directory location.",
         "tr": "Platform geçici dizin konumunu döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::TemporaryDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::TemporaryDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -576,13 +576,13 @@
       "qualified": "Std::Environment::HomeDirectory",
       "signature": "fn HomeDirectory() -> string",
       "visibility": "public",
-      "line": 51,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Return the current user's home-directory location.",
         "tr": "Geçerli kullanıcının ev dizinini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::HomeDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::HomeDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -608,13 +608,13 @@
       "qualified": "Std::Environment::CacheDirectory",
       "signature": "fn CacheDirectory() -> string",
       "visibility": "public",
-      "line": 55,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Return the application/user cache-directory location.",
         "tr": "Uygulama/kullanıcı cache dizinini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_environment::CacheDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::CacheDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -640,13 +640,13 @@
       "qualified": "Std::Environment::ConfigDirectory",
       "signature": "fn ConfigDirectory() -> string",
       "visibility": "public",
-      "line": 57,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Return the application/user configuration-directory location.",
         "tr": "Uygulama/kullanıcı yapılandırma dizinini döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_environment::ConfigDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::ConfigDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -672,13 +672,13 @@
       "qualified": "Std::Environment::DataDirectory",
       "signature": "fn DataDirectory() -> string",
       "visibility": "public",
-      "line": 59,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Return the application/user data-directory location.",
         "tr": "Uygulama/kullanıcı veri dizinini döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_environment::DataDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::DataDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -704,13 +704,13 @@
       "qualified": "Std::Environment::RuntimeDirectory",
       "signature": "fn RuntimeDirectory() -> string",
       "visibility": "public",
-      "line": 61,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Return the platform's runtime-directory convention.",
         "tr": "Platformun runtime dizini konumunu döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_environment::RuntimeDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::RuntimeDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -736,13 +736,13 @@
       "qualified": "Std::Environment::CurrentDirectory",
       "signature": "fn CurrentDirectory() -> string",
       "visibility": "public",
-      "line": 63,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Obtain the process working directory.",
         "tr": "Process çalışma dizinini alır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_environment::CurrentDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::CurrentDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -768,13 +768,13 @@
       "qualified": "Std::Environment::SetCurrentDirectory",
       "signature": "fn SetCurrentDirectory(path: string) -> bool",
       "visibility": "public",
-      "line": 65,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Change the process working directory.",
         "tr": "Process çalışma dizinini değiştirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_environment::SetCurrentDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_environment::SetCurrentDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -812,7 +812,7 @@
       "qualified": "Std::Environment::Get",
       "signature": "fn Get(name: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 68,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -867,7 +867,7 @@
       "qualified": "Std::Environment::Get",
       "signature": "fn Get(name: string) -> string",
       "visibility": "public",
-      "line": 76,
+      "line": 67,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -911,7 +911,7 @@
       "qualified": "Std::Environment::Has",
       "signature": "fn Has(name: string) -> bool",
       "visibility": "public",
-      "line": 80,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Test whether all requested members/bits are present.",
@@ -955,7 +955,7 @@
       "qualified": "Std::Environment::GetUser",
       "signature": "fn GetUser(name: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 85,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Read a persistent user-environment value under its absence/error contract.",
@@ -1010,7 +1010,7 @@
       "qualified": "Std::Environment::GetUser",
       "signature": "fn GetUser(name: string) -> string",
       "visibility": "public",
-      "line": 90,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Read a persistent user-environment value under its absence/error contract.",
@@ -1054,7 +1054,7 @@
       "qualified": "Std::Environment::HasUser",
       "signature": "fn HasUser(name: string) -> bool",
       "visibility": "public",
-      "line": 94,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Test persistent user-environment key presence.",

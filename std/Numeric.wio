@@ -4,144 +4,184 @@ realm Std {
     realm Numeric {
         using cpp::header("std_utility.h");
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddI8)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddI8)]
         fn TryAdd(left: i8, right: i8, value: ref i8) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubI8)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubI8)]
         fn TrySub(left: i8, right: i8, value: ref i8) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulI8)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulI8)]
         fn TryMul(left: i8, right: i8, value: ref i8) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddI16)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddI16)]
         fn TryAdd(left: i16, right: i16, value: ref i16) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubI16)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubI16)]
         fn TrySub(left: i16, right: i16, value: ref i16) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulI16)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulI16)]
         fn TryMul(left: i16, right: i16, value: ref i16) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddI32)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddI32)]
         fn TryAdd(left: i32, right: i32, value: ref i32) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubI32)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubI32)]
         fn TrySub(left: i32, right: i32, value: ref i32) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulI32)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulI32)]
         fn TryMul(left: i32, right: i32, value: ref i32) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddI64)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddI64)]
         fn TryAdd(left: i64, right: i64, value: ref i64) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubI64)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubI64)]
         fn TrySub(left: i64, right: i64, value: ref i64) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulI64)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulI64)]
         fn TryMul(left: i64, right: i64, value: ref i64) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddISize)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddISize)]
         fn TryAdd(left: isize, right: isize, value: ref isize) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubISize)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubISize)]
         fn TrySub(left: isize, right: isize, value: ref isize) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulISize)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulISize)]
         fn TryMul(left: isize, right: isize, value: ref isize) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddU8)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddU8)]
         fn TryAdd(left: u8, right: u8, value: ref u8) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubU8)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubU8)]
         fn TrySub(left: u8, right: u8, value: ref u8) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulU8)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulU8)]
         fn TryMul(left: u8, right: u8, value: ref u8) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddU16)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddU16)]
         fn TryAdd(left: u16, right: u16, value: ref u16) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubU16)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubU16)]
         fn TrySub(left: u16, right: u16, value: ref u16) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulU16)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulU16)]
         fn TryMul(left: u16, right: u16, value: ref u16) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddU32)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddU32)]
         fn TryAdd(left: u32, right: u32, value: ref u32) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubU32)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubU32)]
         fn TrySub(left: u32, right: u32, value: ref u32) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulU32)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulU32)]
         fn TryMul(left: u32, right: u32, value: ref u32) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddU64)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddU64)]
         fn TryAdd(left: u64, right: u64, value: ref u64) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubU64)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubU64)]
         fn TrySub(left: u64, right: u64, value: ref u64) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulU64)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulU64)]
         fn TryMul(left: u64, right: u64, value: ref u64) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::CheckedAddUSize)
+        [Native, CppName(wio::runtime::std_numeric::CheckedAddUSize)]
         fn TryAdd(left: usize, right: usize, value: ref usize) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedSubUSize)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedSubUSize)]
         fn TrySub(left: usize, right: usize, value: ref usize) -> bool;
-        @Native @CppName(wio::runtime::std_numeric::CheckedMulUSize)
+
+        [Native, CppName(wio::runtime::std_numeric::CheckedMulUSize)]
         fn TryMul(left: usize, right: usize, value: ref usize) -> bool;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddI8)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddI8)]
         fn SaturatingAdd(left: i8, right: i8) -> i8;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubI8)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubI8)]
         fn SaturatingSub(left: i8, right: i8) -> i8;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulI8)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulI8)]
         fn SaturatingMul(left: i8, right: i8) -> i8;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddI16)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddI16)]
         fn SaturatingAdd(left: i16, right: i16) -> i16;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubI16)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubI16)]
         fn SaturatingSub(left: i16, right: i16) -> i16;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulI16)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulI16)]
         fn SaturatingMul(left: i16, right: i16) -> i16;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddI32)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddI32)]
         fn SaturatingAdd(left: i32, right: i32) -> i32;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubI32)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubI32)]
         fn SaturatingSub(left: i32, right: i32) -> i32;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulI32)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulI32)]
         fn SaturatingMul(left: i32, right: i32) -> i32;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddI64)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddI64)]
         fn SaturatingAdd(left: i64, right: i64) -> i64;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubI64)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubI64)]
         fn SaturatingSub(left: i64, right: i64) -> i64;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulI64)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulI64)]
         fn SaturatingMul(left: i64, right: i64) -> i64;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddISize)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddISize)]
         fn SaturatingAdd(left: isize, right: isize) -> isize;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubISize)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubISize)]
         fn SaturatingSub(left: isize, right: isize) -> isize;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulISize)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulISize)]
         fn SaturatingMul(left: isize, right: isize) -> isize;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddU8)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddU8)]
         fn SaturatingAdd(left: u8, right: u8) -> u8;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubU8)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubU8)]
         fn SaturatingSub(left: u8, right: u8) -> u8;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulU8)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulU8)]
         fn SaturatingMul(left: u8, right: u8) -> u8;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddU16)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddU16)]
         fn SaturatingAdd(left: u16, right: u16) -> u16;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubU16)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubU16)]
         fn SaturatingSub(left: u16, right: u16) -> u16;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulU16)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulU16)]
         fn SaturatingMul(left: u16, right: u16) -> u16;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddU32)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddU32)]
         fn SaturatingAdd(left: u32, right: u32) -> u32;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubU32)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubU32)]
         fn SaturatingSub(left: u32, right: u32) -> u32;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulU32)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulU32)]
         fn SaturatingMul(left: u32, right: u32) -> u32;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddU64)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddU64)]
         fn SaturatingAdd(left: u64, right: u64) -> u64;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubU64)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubU64)]
         fn SaturatingSub(left: u64, right: u64) -> u64;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulU64)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulU64)]
         fn SaturatingMul(left: u64, right: u64) -> u64;
 
-        @Native @CppName(wio::runtime::std_numeric::SaturatingAddUSize)
+        [Native, CppName(wio::runtime::std_numeric::SaturatingAddUSize)]
         fn SaturatingAdd(left: usize, right: usize) -> usize;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingSubUSize)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingSubUSize)]
         fn SaturatingSub(left: usize, right: usize) -> usize;
-        @Native @CppName(wio::runtime::std_numeric::SaturatingMulUSize)
+
+        [Native, CppName(wio::runtime::std_numeric::SaturatingMulUSize)]
         fn SaturatingMul(left: usize, right: usize) -> usize;
 
         fn CheckedAdd(left: i8, right: i8) -> Std::Option<i8> {

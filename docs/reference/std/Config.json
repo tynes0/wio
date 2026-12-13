@@ -1,6 +1,6 @@
 {
   "name": "Config",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Config.wio",
   "sourceSha256": "1a00548a978b5c7f109cee0ac031b8ae8851bd8633b54fcd96c3bcbcb7ffc506",
   "overview": {

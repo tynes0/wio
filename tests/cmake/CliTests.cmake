@@ -689,11 +689,11 @@ add_test(
         "-DWIO_TOOL_ARGS=bind;import;--header;${CMAKE_SOURCE_DIR}/tests/native/binding_import_smoke.h;--realm;binding_import_smoke;--output;${CMAKE_BINARY_DIR}/generated/binding_import_smoke.wio"
         "-DWIO_COMPILER_ARGS=--dry-run;--target;static;--include-dir;${CMAKE_SOURCE_DIR}/tests/native"
         "-DWIO_EXPECT_1=const DefaultPort: i32 = 8080;"
-        "-DWIO_EXPECT_2=component color3 with native, cpp::name(binding_import_smoke::color3) {"
+        "-DWIO_EXPECT_2=[Native, CppName(binding_import_smoke::color3)]\n    component color3 {"
         "-DWIO_EXPECT_3=rgb: [u8; 3];"
-        "-DWIO_EXPECT_4=flagset feature_mask with native, abi::type(u32), cpp::name(binding_import_smoke::feature_mask) {"
+        "-DWIO_EXPECT_4=[Native, Type(u32), CppName(binding_import_smoke::feature_mask)]\n    flagset feature_mask {"
         "-DWIO_EXPECT_5=using cpp::header(\"binding_import_smoke.h\");"
-        "-DWIO_EXPECT_6=with native, cpp::name(binding_import_smoke::Scale)"
+        "-DWIO_EXPECT_6=[Native, CppName(binding_import_smoke::Scale)]\n    fn Scale("
         -P "${CMAKE_SOURCE_DIR}/cmake/RunBindingGenerationSmoke.cmake"
 )
 wio_test_labels(wio_test_binding_import_smoke cli traceability)
@@ -712,11 +712,11 @@ add_test(
         "-DWIO_TOOL_ARGS=bind;new;--manifest;${CMAKE_SOURCE_DIR}/tests/native/binding_manifest_smoke.json;--output;${CMAKE_BINARY_DIR}/generated/binding_manifest_smoke.wio"
         "-DWIO_COMPILER_ARGS=--dry-run;--target;static;--include-dir;${CMAKE_SOURCE_DIR}/tests/native"
         "-DWIO_EXPECT_1=const DefaultPort: i32 = 8080;"
-        "-DWIO_EXPECT_2=component color3 with native, cpp::name(binding_import_smoke::color3) {"
-        "-DWIO_EXPECT_3=flagset feature_mask with abi::type(u32) {"
-        "-DWIO_EXPECT_4=fn Scale(value: ref color3, factor: f32) with native, cpp::name(binding_import_smoke::Scale);"
+        "-DWIO_EXPECT_2=[Native, CppName(binding_import_smoke::color3)]\n    component color3 {"
+        "-DWIO_EXPECT_3=[Type(u32)]\n    flagset feature_mask {"
+        "-DWIO_EXPECT_4=[Native, CppName(binding_import_smoke::Scale)]\n    fn Scale(value: ref color3, factor: f32);"
         "-DWIO_EXPECT_5=using cpp::header(\"binding_import_smoke.h\");"
-        "-DWIO_EXPECT_6=with native, cpp::name(binding_import_smoke::Scale)"
+        "-DWIO_EXPECT_6=[Type(u8)]\n    enum state {"
         -P "${CMAKE_SOURCE_DIR}/cmake/RunBindingGenerationSmoke.cmake"
 )
 wio_test_labels(wio_test_binding_manifest_smoke cli traceability)

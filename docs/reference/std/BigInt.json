@@ -1,8 +1,8 @@
 {
   "name": "BigInt",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/BigInt.wio",
-  "sourceSha256": "9b2ae2c156eb3ad014ca74682bafc6f9be40d1355d7dad5a9d0afc195256a72d",
+  "sourceSha256": "ac4c5b9defcf51baea01cf12b7e2c8634849bb495aebe8247b458036a068754e",
   "overview": {
     "en": "Arbitrary-size signed integer values represented through normalized decimal data, with arithmetic, comparison and text conversion.",
     "tr": "Normalize ondalık veriyle gösterilen keyfi büyüklükte işaretli tamsayı, aritmetik, karşılaştırma ve metin dönüşümü."
@@ -72,13 +72,13 @@
       "qualified": "Std::BigInt::NormalizeNative",
       "signature": "fn NormalizeNative(value: string) -> string",
       "visibility": "public",
-      "line": 8,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
         "tr": "Sahibin açık politikasıyla kanonik/normalize gösterim üretir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Normalize)]",
+      "attributes": "[Native, CppName(wio::runtime::std_bigint::Normalize)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -116,13 +116,13 @@
       "qualified": "Std::BigInt::AddNative",
       "signature": "fn AddNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Add the operands or insert the declared item according to its owner.",
         "tr": "Sahibine göre operandları toplar veya öğeyi ekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Add)]",
+      "attributes": "[Native, CppName(wio::runtime::std_bigint::Add)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -171,13 +171,13 @@
       "qualified": "Std::BigInt::SubtractNative",
       "signature": "fn SubtractNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 10,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Subtract the operands.",
         "tr": "Operandları çıkarır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Subtract)]",
+      "attributes": "[Native, CppName(wio::runtime::std_bigint::Subtract)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -226,13 +226,13 @@
       "qualified": "Std::BigInt::MultiplyNative",
       "signature": "fn MultiplyNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 11,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Multiply the operands.",
         "tr": "Operandları çarpar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Multiply)]",
+      "attributes": "[Native, CppName(wio::runtime::std_bigint::Multiply)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -281,13 +281,13 @@
       "qualified": "Std::BigInt::DivideNative",
       "signature": "fn DivideNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 12,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Divide under the declared zero/domain contract.",
         "tr": "Bildirilen sıfır/tanım kümesi sözleşmesiyle böler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Divide)]",
+      "attributes": "[Native, CppName(wio::runtime::std_bigint::Divide)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -336,13 +336,13 @@
       "qualified": "Std::BigInt::CompareNative",
       "signature": "fn CompareNative(left: string, right: string) -> i32",
       "visibility": "public",
-      "line": 13,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Compare values using the module's declared ordering result.",
         "tr": "Modülün sıralama sonucuyla değerleri karşılaştırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_bigint::Compare)]",
+      "attributes": "[Native, CppName(wio::runtime::std_bigint::Compare)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -391,7 +391,7 @@
       "qualified": "Std::BigInt::BigInteger",
       "signature": "component BigInteger",
       "visibility": "public",
-      "line": 15,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -415,7 +415,7 @@
       "qualified": "Std::BigInt::BigInteger::text",
       "signature": "text: string",
       "visibility": "public",
-      "line": 16,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -439,7 +439,7 @@
       "qualified": "Std::BigInt::Parse",
       "signature": "fn Parse(value: string) -> Std::Option<BigInteger>",
       "visibility": "public",
-      "line": 19,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Validate and parse external text into the declared structured value.",
@@ -483,7 +483,7 @@
       "qualified": "Std::BigInt::FromI64",
       "signature": "fn FromI64(value: i64) -> BigInteger",
       "visibility": "public",
-      "line": 24,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Construct an arbitrary-size integer from an i64 value.",
@@ -527,7 +527,7 @@
       "qualified": "Std::BigInt::Add",
       "signature": "fn Add(left: BigInteger, right: BigInteger) -> BigInteger",
       "visibility": "public",
-      "line": 25,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Add the operands or insert the declared item according to its owner.",
@@ -582,7 +582,7 @@
       "qualified": "Std::BigInt::Subtract",
       "signature": "fn Subtract(left: BigInteger, right: BigInteger) -> BigInteger",
       "visibility": "public",
-      "line": 28,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Subtract the operands.",
@@ -637,7 +637,7 @@
       "qualified": "Std::BigInt::Multiply",
       "signature": "fn Multiply(left: BigInteger, right: BigInteger) -> BigInteger",
       "visibility": "public",
-      "line": 31,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Multiply the operands.",
@@ -692,7 +692,7 @@
       "qualified": "Std::BigInt::Divide",
       "signature": "fn Divide(left: BigInteger, right: BigInteger) -> Std::Option<BigInteger>",
       "visibility": "public",
-      "line": 34,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Divide under the declared zero/domain contract.",
@@ -747,7 +747,7 @@
       "qualified": "Std::BigInt::Compare",
       "signature": "fn Compare(left: BigInteger, right: BigInteger) -> i32",
       "visibility": "public",
-      "line": 39,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Compare values using the module's declared ordering result.",
@@ -802,7 +802,7 @@
       "qualified": "Std::BigInt::ToString",
       "signature": "fn ToString(value: BigInteger) -> string",
       "visibility": "public",
-      "line": 40,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -846,7 +846,7 @@
       "qualified": "Std::BigInteger",
       "signature": "type BigInteger = BigInt::BigInteger",
       "visibility": "public",
-      "line": 42,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

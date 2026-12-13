@@ -1,8 +1,8 @@
 {
   "name": "Concurrency",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Concurrency.wio",
-  "sourceSha256": "6e11af0dcff5f101576697be93e75988e1575639fb62ee29a4cb116ac8e027a3",
+  "sourceSha256": "2e61be5b49d4c425eca11f7e0c09c6e9c84c7314aa36fe4ea0ae7ac737c47b57",
   "overview": {
     "en": "Mutexes, condition variables, atomic integers, native threads, channels and future/promise coordination.",
     "tr": "Mutex, condition variable, atomik tamsayı, native thread, kanal ve future/promise eşgüdümü."
@@ -72,13 +72,13 @@
       "qualified": "Std::Concurrency::MutexCreate",
       "signature": "fn MutexCreate() -> opaque",
       "visibility": "public",
-      "line": 9,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Create the module's configured value/resource.",
         "tr": "Mutex işlemi. Modülün ayarlı değer/kaynağını oluşturur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::MutexCreate)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::MutexCreate)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -104,13 +104,13 @@
       "qualified": "Std::Concurrency::MutexDestroy",
       "signature": "fn MutexDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Destroy the native resource under its ownership contract.",
         "tr": "Mutex işlemi. Native kaynağı sahiplik sözleşmesiyle yok eder."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::MutexDestroy)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::MutexDestroy)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -148,13 +148,13 @@
       "qualified": "Std::Concurrency::MutexLock",
       "signature": "fn MutexLock(handle: opaque)",
       "visibility": "public",
-      "line": 11,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Acquire the mutex using its synchronization contract.",
         "tr": "Mutex işlemi. Eşzamanlama sözleşmesiyle mutex edinir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::MutexLock)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::MutexLock)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -192,13 +192,13 @@
       "qualified": "Std::Concurrency::MutexTryLock",
       "signature": "fn MutexTryLock(handle: opaque) -> bool",
       "visibility": "public",
-      "line": 12,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Attempt the operation: Acquire the mutex using its synchronization contract. Inspect status and output parameters.",
         "tr": "Mutex işlemi. İşlemi dener: Eşzamanlama sözleşmesiyle mutex edinir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::MutexTryLock)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::MutexTryLock)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -236,13 +236,13 @@
       "qualified": "Std::Concurrency::MutexUnlock",
       "signature": "fn MutexUnlock(handle: opaque)",
       "visibility": "public",
-      "line": 13,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Release the caller's permitted mutex ownership.",
         "tr": "Mutex işlemi. Çağıranın izinli mutex sahipliğini bırakır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::MutexUnlock)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::MutexUnlock)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -280,7 +280,7 @@
       "qualified": "Std::Concurrency::Mutex",
       "signature": "object Mutex",
       "visibility": "public",
-      "line": 15,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -304,7 +304,7 @@
       "qualified": "Std::Concurrency::Mutex::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 16,
+      "line": 25,
       "modifiers": [
         "private"
       ],
@@ -330,7 +330,7 @@
       "qualified": "Std::Concurrency::Mutex::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 17,
+      "line": 26,
       "modifiers": [
         "private"
       ],
@@ -356,7 +356,7 @@
       "qualified": "Std::Concurrency::Mutex::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 18,
+      "line": 27,
       "modifiers": [
         "public"
       ],
@@ -390,7 +390,7 @@
       "qualified": "Std::Concurrency::Mutex::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 19,
+      "line": 28,
       "modifiers": [
         "public"
       ],
@@ -424,7 +424,7 @@
       "qualified": "Std::Concurrency::Mutex::Lock",
       "signature": "fn Lock()",
       "visibility": "public",
-      "line": 20,
+      "line": 29,
       "modifiers": [
         "public"
       ],
@@ -458,7 +458,7 @@
       "qualified": "Std::Concurrency::Mutex::TryLock",
       "signature": "fn TryLock() -> bool",
       "visibility": "public",
-      "line": 21,
+      "line": 30,
       "modifiers": [
         "public"
       ],
@@ -492,7 +492,7 @@
       "qualified": "Std::Concurrency::Mutex::Unlock",
       "signature": "fn Unlock()",
       "visibility": "public",
-      "line": 22,
+      "line": 31,
       "modifiers": [
         "public"
       ],
@@ -526,7 +526,7 @@
       "qualified": "Std::Concurrency::Mutex::NativeHandle",
       "signature": "fn NativeHandle() -> opaque",
       "visibility": "public",
-      "line": 23,
+      "line": 32,
       "modifiers": [
         "public"
       ],
@@ -560,13 +560,13 @@
       "qualified": "Std::Concurrency::ConditionCreate",
       "signature": "fn ConditionCreate() -> opaque",
       "visibility": "public",
-      "line": 26,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Create the module's configured value/resource.",
         "tr": "Condition işlemi. Modülün ayarlı değer/kaynağını oluşturur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ConditionCreate)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ConditionCreate)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -592,13 +592,13 @@
       "qualified": "Std::Concurrency::ConditionDestroy",
       "signature": "fn ConditionDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 27,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Destroy the native resource under its ownership contract.",
         "tr": "Condition işlemi. Native kaynağı sahiplik sözleşmesiyle yok eder."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ConditionDestroy)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ConditionDestroy)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -636,13 +636,13 @@
       "qualified": "Std::Concurrency::ConditionWait",
       "signature": "fn ConditionWait(handle: opaque, mutex: opaque)",
       "visibility": "public",
-      "line": 28,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wait according to the owner's condition/future/process contract.",
         "tr": "Condition işlemi. Sahibin condition/future/process sözleşmesine göre bekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ConditionWait)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ConditionWait)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -691,13 +691,13 @@
       "qualified": "Std::Concurrency::ConditionWaitFor",
       "signature": "fn ConditionWaitFor(handle: opaque, mutex: opaque, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 29,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wait up to the declared timeout on the calling thread.",
         "tr": "Condition işlemi. Çağıran thread'de belirtilen timeout'a kadar bekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ConditionWaitFor)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ConditionWaitFor)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -757,13 +757,13 @@
       "qualified": "Std::Concurrency::ConditionNotifyOne",
       "signature": "fn ConditionNotifyOne(handle: opaque)",
       "visibility": "public",
-      "line": 31,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wake one eligible condition-variable waiter.",
         "tr": "Condition işlemi. Uygun condition-variable bekleyenlerinden birini uyandırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ConditionNotifyOne)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ConditionNotifyOne)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -801,13 +801,13 @@
       "qualified": "Std::Concurrency::ConditionNotifyAll",
       "signature": "fn ConditionNotifyAll(handle: opaque)",
       "visibility": "public",
-      "line": 32,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wake all eligible condition-variable waiters.",
         "tr": "Condition işlemi. Uygun condition-variable bekleyenlerinin tümünü uyandırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ConditionNotifyAll)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ConditionNotifyAll)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -845,7 +845,7 @@
       "qualified": "Std::Concurrency::ConditionVariable",
       "signature": "object ConditionVariable",
       "visibility": "public",
-      "line": 34,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -869,7 +869,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 35,
+      "line": 54,
       "modifiers": [
         "private"
       ],
@@ -895,7 +895,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 36,
+      "line": 55,
       "modifiers": [
         "private"
       ],
@@ -921,7 +921,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 37,
+      "line": 56,
       "modifiers": [
         "public"
       ],
@@ -955,7 +955,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 38,
+      "line": 57,
       "modifiers": [
         "public"
       ],
@@ -989,7 +989,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::Wait",
       "signature": "fn Wait(mutex: ref Mutex)",
       "visibility": "public",
-      "line": 41,
+      "line": 60,
       "modifiers": [
         "public"
       ],
@@ -1035,7 +1035,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::WaitFor",
       "signature": "fn WaitFor(mutex: ref Mutex, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 42,
+      "line": 61,
       "modifiers": [
         "public"
       ],
@@ -1092,7 +1092,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::NotifyOne",
       "signature": "fn NotifyOne()",
       "visibility": "public",
-      "line": 45,
+      "line": 64,
       "modifiers": [
         "public"
       ],
@@ -1126,7 +1126,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::NotifyAll",
       "signature": "fn NotifyAll()",
       "visibility": "public",
-      "line": 46,
+      "line": 65,
       "modifiers": [
         "public"
       ],
@@ -1160,13 +1160,13 @@
       "qualified": "Std::Concurrency::AtomicCreate",
       "signature": "fn AtomicCreate(initial: i64) -> opaque",
       "visibility": "public",
-      "line": 49,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Create the module's configured value/resource.",
         "tr": "Atomic işlemi. Modülün ayarlı değer/kaynağını oluşturur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::AtomicI64Create)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::AtomicI64Create)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1204,13 +1204,13 @@
       "qualified": "Std::Concurrency::AtomicDestroy",
       "signature": "fn AtomicDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 50,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Destroy the native resource under its ownership contract.",
         "tr": "Atomic işlemi. Native kaynağı sahiplik sözleşmesiyle yok eder."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::AtomicI64Destroy)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::AtomicI64Destroy)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1248,13 +1248,13 @@
       "qualified": "Std::Concurrency::AtomicLoad",
       "signature": "fn AtomicLoad(handle: opaque) -> i64",
       "visibility": "public",
-      "line": 51,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Atomically read the stored integer under the declared memory contract.",
         "tr": "Atomic işlemi. Bildirilen bellek sözleşmesiyle saklı tamsayıyı atomik okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::AtomicI64Load)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::AtomicI64Load)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1292,13 +1292,13 @@
       "qualified": "Std::Concurrency::AtomicStore",
       "signature": "fn AtomicStore(handle: opaque, value: i64)",
       "visibility": "public",
-      "line": 52,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Atomically replace the stored integer.",
         "tr": "Atomic işlemi. Saklı tamsayıyı atomik değiştirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::AtomicI64Store)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::AtomicI64Store)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1347,13 +1347,13 @@
       "qualified": "Std::Concurrency::AtomicExchange",
       "signature": "fn AtomicExchange(handle: opaque, value: i64) -> i64",
       "visibility": "public",
-      "line": 53,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Atomically replace a value and return the specified previous/result value.",
         "tr": "Atomic işlemi. Değeri atomik değiştirip belirtilen önceki/sonuç değerini döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::AtomicI64Exchange)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::AtomicI64Exchange)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1402,13 +1402,13 @@
       "qualified": "Std::Concurrency::AtomicAdd",
       "signature": "fn AtomicAdd(handle: opaque, value: i64) -> i64",
       "visibility": "public",
-      "line": 54,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Add the operands or insert the declared item according to its owner.",
         "tr": "Atomic işlemi. Sahibine göre operandları toplar veya öğeyi ekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::AtomicI64Add)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::AtomicI64Add)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1457,13 +1457,13 @@
       "qualified": "Std::Concurrency::AtomicCompareExchange",
       "signature": "fn AtomicCompareExchange(handle: opaque, expected: ref i64, desired: i64) -> bool",
       "visibility": "public",
-      "line": 55,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Compare the expected value and conditionally perform the atomic replacement.",
         "tr": "Atomic işlemi. Beklenen değeri karşılaştırıp koşullu atomik değiştirme yapar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::AtomicI64CompareExchange)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::AtomicI64CompareExchange)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1523,7 +1523,7 @@
       "qualified": "Std::Concurrency::AtomicI64",
       "signature": "object AtomicI64",
       "visibility": "public",
-      "line": 58,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1547,7 +1547,7 @@
       "qualified": "Std::Concurrency::AtomicI64::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 59,
+      "line": 90,
       "modifiers": [
         "private"
       ],
@@ -1573,7 +1573,7 @@
       "qualified": "Std::Concurrency::AtomicI64::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 60,
+      "line": 91,
       "modifiers": [
         "private"
       ],
@@ -1599,7 +1599,7 @@
       "qualified": "Std::Concurrency::AtomicI64::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 61,
+      "line": 92,
       "modifiers": [
         "public"
       ],
@@ -1633,7 +1633,7 @@
       "qualified": "Std::Concurrency::AtomicI64::OnConstruct",
       "signature": "fn OnConstruct(initial: i64)",
       "visibility": "public",
-      "line": 62,
+      "line": 93,
       "modifiers": [
         "public"
       ],
@@ -1679,7 +1679,7 @@
       "qualified": "Std::Concurrency::AtomicI64::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 63,
+      "line": 94,
       "modifiers": [
         "public"
       ],
@@ -1713,7 +1713,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Load",
       "signature": "fn Load() -> i64",
       "visibility": "public",
-      "line": 64,
+      "line": 95,
       "modifiers": [
         "public"
       ],
@@ -1747,7 +1747,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Store",
       "signature": "fn Store(value: i64)",
       "visibility": "public",
-      "line": 65,
+      "line": 96,
       "modifiers": [
         "public"
       ],
@@ -1793,7 +1793,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Exchange",
       "signature": "fn Exchange(value: i64) -> i64",
       "visibility": "public",
-      "line": 66,
+      "line": 97,
       "modifiers": [
         "public"
       ],
@@ -1839,7 +1839,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Add",
       "signature": "fn Add(value: i64) -> i64",
       "visibility": "public",
-      "line": 67,
+      "line": 98,
       "modifiers": [
         "public"
       ],
@@ -1885,7 +1885,7 @@
       "qualified": "Std::Concurrency::AtomicI64::CompareExchange",
       "signature": "fn CompareExchange(expected: ref i64, desired: i64) -> bool",
       "visibility": "public",
-      "line": 68,
+      "line": 99,
       "modifiers": [
         "public"
       ],
@@ -1942,13 +1942,13 @@
       "qualified": "Std::Concurrency::ThreadStart",
       "signature": "fn ThreadStart([Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> opaque",
       "visibility": "public",
-      "line": 73,
+      "line": 105,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Start the declared task/resource operation without inventing a completed payload.",
         "tr": "Thread işlemi. Tamamlanmış payload uydurmadan task/kaynak işlemini başlatır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ThreadStart)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ThreadStart)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1988,13 +1988,13 @@
       "qualified": "Std::Concurrency::ThreadJoinable",
       "signature": "fn ThreadJoinable(handle: opaque) -> bool",
       "visibility": "public",
-      "line": 75,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Test whether the thread still has a joinable execution claim.",
         "tr": "Thread işlemi. Thread'in join edilebilir yürütme yetkisini denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ThreadJoinable)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ThreadJoinable)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2032,13 +2032,13 @@
       "qualified": "Std::Concurrency::ThreadJoin",
       "signature": "fn ThreadJoin(handle: opaque)",
       "visibility": "public",
-      "line": 76,
+      "line": 111,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Combine values using the declared separator or join owned work according to the owner type.",
         "tr": "Thread işlemi. Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ThreadJoin)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ThreadJoin)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2076,13 +2076,13 @@
       "qualified": "Std::Concurrency::ThreadDetach",
       "signature": "fn ThreadDetach(handle: opaque)",
       "visibility": "public",
-      "line": 77,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Let work continue outside structured ownership under its shutdown policy.",
         "tr": "Thread işlemi. İşi kapanış politikasıyla yapısal sahiplik dışında sürdürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ThreadDetach)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ThreadDetach)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2120,13 +2120,13 @@
       "qualified": "Std::Concurrency::ThreadDestroy",
       "signature": "fn ThreadDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 78,
+      "line": 117,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Destroy the native resource under its ownership contract.",
         "tr": "Thread işlemi. Native kaynağı sahiplik sözleşmesiyle yok eder."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::ThreadDestroy)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::ThreadDestroy)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2164,7 +2164,7 @@
       "qualified": "Std::Concurrency::Thread",
       "signature": "object Thread",
       "visibility": "public",
-      "line": 80,
+      "line": 119,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2188,7 +2188,7 @@
       "qualified": "Std::Concurrency::Thread::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 81,
+      "line": 120,
       "modifiers": [
         "private"
       ],
@@ -2214,7 +2214,7 @@
       "qualified": "Std::Concurrency::Thread::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 82,
+      "line": 121,
       "modifiers": [
         "private"
       ],
@@ -2240,7 +2240,7 @@
       "qualified": "Std::Concurrency::Thread::OnConstruct",
       "signature": "fn OnConstruct(action: fn())",
       "visibility": "public",
-      "line": 83,
+      "line": 122,
       "modifiers": [
         "public"
       ],
@@ -2286,7 +2286,7 @@
       "qualified": "Std::Concurrency::Thread::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 84,
+      "line": 123,
       "modifiers": [
         "public"
       ],
@@ -2320,7 +2320,7 @@
       "qualified": "Std::Concurrency::Thread::Joinable",
       "signature": "fn Joinable() -> bool",
       "visibility": "public",
-      "line": 85,
+      "line": 124,
       "modifiers": [
         "public"
       ],
@@ -2354,7 +2354,7 @@
       "qualified": "Std::Concurrency::Thread::Join",
       "signature": "fn Join()",
       "visibility": "public",
-      "line": 86,
+      "line": 125,
       "modifiers": [
         "public"
       ],
@@ -2388,7 +2388,7 @@
       "qualified": "Std::Concurrency::Thread::Detach",
       "signature": "fn Detach()",
       "visibility": "public",
-      "line": 87,
+      "line": 126,
       "modifiers": [
         "public"
       ],
@@ -2422,7 +2422,7 @@
       "qualified": "Std::Concurrency::CancellationToken",
       "signature": "object CancellationToken",
       "visibility": "public",
-      "line": 90,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2446,7 +2446,7 @@
       "qualified": "Std::Concurrency::CancellationToken::state",
       "signature": "state: AtomicI64",
       "visibility": "private",
-      "line": 91,
+      "line": 130,
       "modifiers": [
         "private"
       ],
@@ -2472,7 +2472,7 @@
       "qualified": "Std::Concurrency::CancellationToken::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 92,
+      "line": 131,
       "modifiers": [
         "public"
       ],
@@ -2506,7 +2506,7 @@
       "qualified": "Std::Concurrency::CancellationToken::Cancel",
       "signature": "fn Cancel()",
       "visibility": "public",
-      "line": 93,
+      "line": 132,
       "modifiers": [
         "public"
       ],
@@ -2540,7 +2540,7 @@
       "qualified": "Std::Concurrency::CancellationToken::IsCancelled",
       "signature": "fn IsCancelled() -> bool",
       "visibility": "public",
-      "line": 94,
+      "line": 133,
       "modifiers": [
         "public"
       ],
@@ -2574,7 +2574,7 @@
       "qualified": "Std::Concurrency::Channel",
       "signature": "object Channel<T>",
       "visibility": "public",
-      "line": 97,
+      "line": 136,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2600,7 +2600,7 @@
       "qualified": "Std::Concurrency::Channel::mutex",
       "signature": "mutex: Mutex",
       "visibility": "private",
-      "line": 98,
+      "line": 137,
       "modifiers": [
         "private"
       ],
@@ -2626,7 +2626,7 @@
       "qualified": "Std::Concurrency::Channel::values",
       "signature": "values: T[]",
       "visibility": "private",
-      "line": 99,
+      "line": 138,
       "modifiers": [
         "private"
       ],
@@ -2652,7 +2652,7 @@
       "qualified": "Std::Concurrency::Channel::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 100,
+      "line": 139,
       "modifiers": [
         "private"
       ],
@@ -2678,7 +2678,7 @@
       "qualified": "Std::Concurrency::Channel::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 102,
+      "line": 141,
       "modifiers": [
         "public"
       ],
@@ -2712,7 +2712,7 @@
       "qualified": "Std::Concurrency::Channel::Send",
       "signature": "fn Send(value: T) -> bool",
       "visibility": "public",
-      "line": 108,
+      "line": 147,
       "modifiers": [
         "public"
       ],
@@ -2758,7 +2758,7 @@
       "qualified": "Std::Concurrency::Channel::TryReceive",
       "signature": "fn TryReceive() -> Std::Option<T>",
       "visibility": "public",
-      "line": 116,
+      "line": 155,
       "modifiers": [
         "public"
       ],
@@ -2792,7 +2792,7 @@
       "qualified": "Std::Concurrency::Channel::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 125,
+      "line": 164,
       "modifiers": [
         "public"
       ],
@@ -2826,7 +2826,7 @@
       "qualified": "Std::Concurrency::Channel::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 126,
+      "line": 165,
       "modifiers": [
         "public"
       ],
@@ -2860,7 +2860,7 @@
       "qualified": "Std::Concurrency::Channel::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 132,
+      "line": 171,
       "modifiers": [
         "public"
       ],
@@ -2894,7 +2894,7 @@
       "qualified": "Std::Concurrency::TaskGroup",
       "signature": "object TaskGroup",
       "visibility": "public",
-      "line": 140,
+      "line": 179,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2918,7 +2918,7 @@
       "qualified": "Std::Concurrency::TaskGroup::threads",
       "signature": "threads: Thread[]",
       "visibility": "private",
-      "line": 141,
+      "line": 180,
       "modifiers": [
         "private"
       ],
@@ -2944,7 +2944,7 @@
       "qualified": "Std::Concurrency::TaskGroup::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 142,
+      "line": 181,
       "modifiers": [
         "public"
       ],
@@ -2978,7 +2978,7 @@
       "qualified": "Std::Concurrency::TaskGroup::Spawn",
       "signature": "fn Spawn(action: fn())",
       "visibility": "public",
-      "line": 143,
+      "line": 182,
       "modifiers": [
         "public"
       ],
@@ -3024,7 +3024,7 @@
       "qualified": "Std::Concurrency::TaskGroup::JoinAll",
       "signature": "fn JoinAll()",
       "visibility": "public",
-      "line": 144,
+      "line": 183,
       "modifiers": [
         "public"
       ],
@@ -3058,7 +3058,7 @@
       "qualified": "Std::Concurrency::TaskGroup::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 148,
+      "line": 187,
       "modifiers": [
         "public"
       ],
@@ -3092,7 +3092,7 @@
       "qualified": "Std::Concurrency::BlockingChannel",
       "signature": "object BlockingChannel<T>",
       "visibility": "public",
-      "line": 151,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3118,7 +3118,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::mutex",
       "signature": "mutex: Mutex",
       "visibility": "private",
-      "line": 152,
+      "line": 191,
       "modifiers": [
         "private"
       ],
@@ -3144,7 +3144,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::changed",
       "signature": "changed: ConditionVariable",
       "visibility": "private",
-      "line": 153,
+      "line": 192,
       "modifiers": [
         "private"
       ],
@@ -3170,7 +3170,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::values",
       "signature": "values: T[]",
       "visibility": "private",
-      "line": 154,
+      "line": 193,
       "modifiers": [
         "private"
       ],
@@ -3196,7 +3196,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 155,
+      "line": 194,
       "modifiers": [
         "private"
       ],
@@ -3222,7 +3222,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 157,
+      "line": 196,
       "modifiers": [
         "public"
       ],
@@ -3256,7 +3256,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::Send",
       "signature": "fn Send(value: T) -> bool",
       "visibility": "public",
-      "line": 164,
+      "line": 203,
       "modifiers": [
         "public"
       ],
@@ -3302,7 +3302,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::Receive",
       "signature": "fn Receive() -> Std::Option<T>",
       "visibility": "public",
-      "line": 173,
+      "line": 212,
       "modifiers": [
         "public"
       ],
@@ -3336,7 +3336,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::ReceiveFor",
       "signature": "fn ReceiveFor(milliseconds: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 185,
+      "line": 224,
       "modifiers": [
         "public"
       ],
@@ -3382,7 +3382,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 200,
+      "line": 239,
       "modifiers": [
         "public"
       ],
@@ -3416,7 +3416,7 @@
       "qualified": "Std::Concurrency::Future",
       "signature": "object Future<T>",
       "visibility": "public",
-      "line": 208,
+      "line": 247,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3442,7 +3442,7 @@
       "qualified": "Std::Concurrency::Future::state",
       "signature": "state: BlockingChannel<T>",
       "visibility": "private",
-      "line": 209,
+      "line": 248,
       "modifiers": [
         "private"
       ],
@@ -3468,7 +3468,7 @@
       "qualified": "Std::Concurrency::Future::OnConstruct",
       "signature": "fn OnConstruct(state: BlockingChannel<T>)",
       "visibility": "public",
-      "line": 210,
+      "line": 249,
       "modifiers": [
         "public"
       ],
@@ -3514,7 +3514,7 @@
       "qualified": "Std::Concurrency::Future::Await",
       "signature": "fn Await() -> Std::Option<T>",
       "visibility": "public",
-      "line": 211,
+      "line": 250,
       "modifiers": [
         "public"
       ],
@@ -3548,7 +3548,7 @@
       "qualified": "Std::Concurrency::Future::AwaitFor",
       "signature": "fn AwaitFor(milliseconds: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 212,
+      "line": 251,
       "modifiers": [
         "public"
       ],
@@ -3594,7 +3594,7 @@
       "qualified": "Std::Concurrency::Promise",
       "signature": "object Promise<T>",
       "visibility": "public",
-      "line": 217,
+      "line": 256,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3620,7 +3620,7 @@
       "qualified": "Std::Concurrency::Promise::state",
       "signature": "state: BlockingChannel<T>",
       "visibility": "private",
-      "line": 218,
+      "line": 257,
       "modifiers": [
         "private"
       ],
@@ -3646,7 +3646,7 @@
       "qualified": "Std::Concurrency::Promise::completed",
       "signature": "completed: bool",
       "visibility": "private",
-      "line": 219,
+      "line": 258,
       "modifiers": [
         "private"
       ],
@@ -3672,7 +3672,7 @@
       "qualified": "Std::Concurrency::Promise::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 220,
+      "line": 259,
       "modifiers": [
         "public"
       ],
@@ -3706,7 +3706,7 @@
       "qualified": "Std::Concurrency::Promise::GetFuture",
       "signature": "fn GetFuture() -> Future<T>",
       "visibility": "public",
-      "line": 221,
+      "line": 260,
       "modifiers": [
         "public"
       ],
@@ -3740,7 +3740,7 @@
       "qualified": "Std::Concurrency::Promise::Complete",
       "signature": "fn Complete(value: T) -> bool",
       "visibility": "public",
-      "line": 222,
+      "line": 261,
       "modifiers": [
         "public"
       ],
@@ -3786,7 +3786,7 @@
       "qualified": "Std::Concurrency::Promise::Cancel",
       "signature": "fn Cancel()",
       "visibility": "public",
-      "line": 229,
+      "line": 268,
       "modifiers": [
         "public"
       ],
@@ -3820,13 +3820,13 @@
       "qualified": "Std::Concurrency::Sleep",
       "signature": "fn Sleep(milliseconds: u64)",
       "visibility": "public",
-      "line": 232,
+      "line": 272,
       "modifiers": [],
       "description": {
         "en": "Suspend/wait for the declared delay; inspect the owner's async/blocking contract.",
         "tr": "Belirtilen süre bekler/askıya alır; sahibin async/bloklama sözleşmesine bakın."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::SleepMilliseconds)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::SleepMilliseconds)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3864,13 +3864,13 @@
       "qualified": "Std::Concurrency::Yield",
       "signature": "fn Yield()",
       "visibility": "public",
-      "line": 233,
+      "line": 275,
       "modifiers": [],
       "description": {
         "en": "Yield execution through the selected runtime scheduling boundary.",
         "tr": "Seçili runtime zamanlama sınırından yürütmeyi bırakır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_concurrency::Yield)]",
+      "attributes": "[Native, CppName(wio::runtime::std_concurrency::Yield)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3896,7 +3896,7 @@
       "qualified": "Std::Mutex",
       "signature": "type Mutex = Concurrency::Mutex",
       "visibility": "public",
-      "line": 235,
+      "line": 277,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3920,7 +3920,7 @@
       "qualified": "Std::ConditionVariable",
       "signature": "type ConditionVariable = Concurrency::ConditionVariable",
       "visibility": "public",
-      "line": 236,
+      "line": 278,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3944,7 +3944,7 @@
       "qualified": "Std::AtomicI64",
       "signature": "type AtomicI64 = Concurrency::AtomicI64",
       "visibility": "public",
-      "line": 237,
+      "line": 279,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3968,7 +3968,7 @@
       "qualified": "Std::Thread",
       "signature": "type Thread = Concurrency::Thread",
       "visibility": "public",
-      "line": 238,
+      "line": 280,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3992,7 +3992,7 @@
       "qualified": "Std::CancellationToken",
       "signature": "type CancellationToken = Concurrency::CancellationToken",
       "visibility": "public",
-      "line": 239,
+      "line": 281,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4016,7 +4016,7 @@
       "qualified": "Std::Channel",
       "signature": "type Channel<T> = Concurrency::Channel<T>",
       "visibility": "public",
-      "line": 240,
+      "line": 282,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4042,7 +4042,7 @@
       "qualified": "Std::ThreadGroup",
       "signature": "type ThreadGroup = Concurrency::TaskGroup",
       "visibility": "public",
-      "line": 241,
+      "line": 283,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4066,7 +4066,7 @@
       "qualified": "Std::BlockingChannel",
       "signature": "type BlockingChannel<T> = Concurrency::BlockingChannel<T>",
       "visibility": "public",
-      "line": 242,
+      "line": 284,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4092,7 +4092,7 @@
       "qualified": "Std::Future",
       "signature": "type Future<T> = Concurrency::Future<T>",
       "visibility": "public",
-      "line": 243,
+      "line": 285,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4118,7 +4118,7 @@
       "qualified": "Std::Promise",
       "signature": "type Promise<T> = Concurrency::Promise<T>",
       "visibility": "public",
-      "line": 244,
+      "line": 286,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

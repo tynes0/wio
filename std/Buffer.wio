@@ -5,8 +5,8 @@ realm Std {
     realm Heap {
         using cpp::header("std_utility.h");
 
-        fn NextPoolOwnerIdNative() -> u64
-            with native, cpp::name(wio::runtime::std_heap::NextPoolOwnerId);
+        [Native, CppName(wio::runtime::std_heap::NextPoolOwnerId)]
+        fn NextPoolOwnerIdNative() -> u64;
 
         [native, cpp::name(wio::runtime::std_heap::WriteByteBuffer)]
         fn WriteByteBufferNative(destination: ref byte[], position: usize, source: view byte[]) -> usize;

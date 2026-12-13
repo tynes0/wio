@@ -8,9 +8,7 @@ realm Std {
     realm Convert {
         using cpp::header("std_convert.h");
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::std_convert::ParseError)
+        [Native, Type(u8), CppName(wio::runtime::std_convert::ParseError)]
         enum ParseError {
             none = 0u8,
             empty = 1u8,
@@ -20,72 +18,55 @@ realm Std {
             invalid_base = 5u8
         };
 
-        @Native
-        @CppName(wio::runtime::std_convert::ToString)
+        [Native, CppName(wio::runtime::std_convert::ToString)]
         fn ErrorMessage(error: ParseError) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_convert::ParseErrorValue)
+        [Native, CppName(wio::runtime::std_convert::ParseErrorValue)]
         fn ErrorCode(error: ParseError) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseI8)
+        [Native, CppName(wio::runtime::std_convert::TryParseI8)]
         fn TryParseI8Native(value: string, outValue: ref i8, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseI16)
+        [Native, CppName(wio::runtime::std_convert::TryParseI16)]
         fn TryParseI16Native(value: string, outValue: ref i16, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseI32)
+        [Native, CppName(wio::runtime::std_convert::TryParseI32)]
         fn TryParseI32Native(value: string, outValue: ref i32, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseI64)
+        [Native, CppName(wio::runtime::std_convert::TryParseI64)]
         fn TryParseI64Native(value: string, outValue: ref i64, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseU8)
+        [Native, CppName(wio::runtime::std_convert::TryParseU8)]
         fn TryParseU8Native(value: string, outValue: ref u8, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseU16)
+        [Native, CppName(wio::runtime::std_convert::TryParseU16)]
         fn TryParseU16Native(value: string, outValue: ref u16, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseU32)
+        [Native, CppName(wio::runtime::std_convert::TryParseU32)]
         fn TryParseU32Native(value: string, outValue: ref u32, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseU64)
+        [Native, CppName(wio::runtime::std_convert::TryParseU64)]
         fn TryParseU64Native(value: string, outValue: ref u64, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseISize)
+        [Native, CppName(wio::runtime::std_convert::TryParseISize)]
         fn TryParseISizeNative(value: string, outValue: ref isize, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseUSize)
+        [Native, CppName(wio::runtime::std_convert::TryParseUSize)]
         fn TryParseUSizeNative(value: string, outValue: ref usize, error: ref ParseError, base: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseF32)
+        [Native, CppName(wio::runtime::std_convert::TryParseF32)]
         fn TryParseF32Native(value: string, outValue: ref f32, error: ref ParseError) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseF64)
+        [Native, CppName(wio::runtime::std_convert::TryParseF64)]
         fn TryParseF64Native(value: string, outValue: ref f64, error: ref ParseError) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::TryParseBool)
+        [Native, CppName(wio::runtime::std_convert::TryParseBool)]
         fn TryParseBoolNative(value: string, outValue: ref bool, error: ref ParseError) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_convert::ToBaseString)
+        [Native, CppName(wio::runtime::std_convert::ToBaseString)]
         fn IntegerToString(value: i64, base: i32, upper: bool) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_convert::ToBaseString)
+        [Native, CppName(wio::runtime::std_convert::ToBaseString)]
         fn IntegerToString(value: u64, base: i32, upper: bool) -> string;
 
         fn ToString<T>(value: T) -> string {

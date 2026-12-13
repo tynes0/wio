@@ -1,8 +1,8 @@
 {
   "name": "Result",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Result.wio",
-  "sourceSha256": "32083ed9d1987a745645d9d983786c346d34c4ba7fbf999c00be1be7ae76c3cc",
+  "sourceSha256": "0be39eb998afffaaee5f96c31c9e47ab899c6e57dce000a515eb587c87505666",
   "overview": {
     "en": "Success/error values, UnitResult, structured error identity, mapping, chaining, collection and explicit inspection.",
     "tr": "Başarı/hata değeri, UnitResult, yapısal hata kimliği, map, zincirleme, toplama ve açık inceleme."
@@ -48,13 +48,13 @@
       "qualified": "Std::Panic",
       "signature": "fn Panic(message: string)",
       "visibility": "public",
-      "line": 6,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Stop the operation through the Wio panic path.",
         "tr": "İşlemi Wio panic yoluyla durdurur."
       },
-      "attributes": "[Native]\n    [CppName(wio::runtime::std_assert::Fail)]",
+      "attributes": "[Native, CppName(wio::runtime::std_assert::Fail)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -92,7 +92,7 @@
       "qualified": "Std::ResultDomain",
       "signature": "enum ResultDomain",
       "visibility": "public",
-      "line": 9,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -116,7 +116,7 @@
       "qualified": "Std::ResultDomain::none",
       "signature": "none = 0",
       "visibility": "public",
-      "line": 10,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -140,7 +140,7 @@
       "qualified": "Std::ResultDomain::console",
       "signature": "console = 1",
       "visibility": "public",
-      "line": 11,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -164,7 +164,7 @@
       "qualified": "Std::ResultDomain::io",
       "signature": "io = 2",
       "visibility": "public",
-      "line": 12,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -188,7 +188,7 @@
       "qualified": "Std::ResultDomain::fs",
       "signature": "fs = 3",
       "visibility": "public",
-      "line": 13,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -212,7 +212,7 @@
       "qualified": "Std::ResultDomain::runtime",
       "signature": "runtime = 4",
       "visibility": "public",
-      "line": 14,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -236,7 +236,7 @@
       "qualified": "Std::ResultDomain::custom",
       "signature": "custom = 5",
       "visibility": "public",
-      "line": 15,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -260,7 +260,7 @@
       "qualified": "Std::ResultDomain::standard",
       "signature": "standard = 6",
       "visibility": "public",
-      "line": 16,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -284,7 +284,7 @@
       "qualified": "Std::ResultCode",
       "signature": "enum ResultCode",
       "visibility": "public",
-      "line": 20,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -308,7 +308,7 @@
       "qualified": "Std::ResultCode::Unknown",
       "signature": "Unknown = 1",
       "visibility": "public",
-      "line": 21,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -332,7 +332,7 @@
       "qualified": "Std::ResultCode::InvalidArgument",
       "signature": "InvalidArgument = 2",
       "visibility": "public",
-      "line": 22,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -356,7 +356,7 @@
       "qualified": "Std::ResultCode::OutOfRange",
       "signature": "OutOfRange = 3",
       "visibility": "public",
-      "line": 23,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -380,7 +380,7 @@
       "qualified": "Std::ResultCode::NotFound",
       "signature": "NotFound = 4",
       "visibility": "public",
-      "line": 24,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -404,7 +404,7 @@
       "qualified": "Std::ResultCode::AlreadyExists",
       "signature": "AlreadyExists = 5",
       "visibility": "public",
-      "line": 25,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -428,7 +428,7 @@
       "qualified": "Std::ResultCode::PermissionDenied",
       "signature": "PermissionDenied = 6",
       "visibility": "public",
-      "line": 26,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -452,7 +452,7 @@
       "qualified": "Std::ResultCode::IoFailure",
       "signature": "IoFailure = 7",
       "visibility": "public",
-      "line": 27,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -476,7 +476,7 @@
       "qualified": "Std::ResultCode::InvalidEncoding",
       "signature": "InvalidEncoding = 8",
       "visibility": "public",
-      "line": 28,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -500,7 +500,7 @@
       "qualified": "Std::ResultCode::ParseFailure",
       "signature": "ParseFailure = 9",
       "visibility": "public",
-      "line": 29,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -524,7 +524,7 @@
       "qualified": "Std::ResultCode::Timeout",
       "signature": "Timeout = 10",
       "visibility": "public",
-      "line": 30,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -548,7 +548,7 @@
       "qualified": "Std::ResultCode::Cancelled",
       "signature": "Cancelled = 11",
       "visibility": "public",
-      "line": 31,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -572,7 +572,7 @@
       "qualified": "Std::ResultCode::Unsupported",
       "signature": "Unsupported = 12",
       "visibility": "public",
-      "line": 32,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -596,7 +596,7 @@
       "qualified": "Std::ResultCode::InvalidState",
       "signature": "InvalidState = 13",
       "visibility": "public",
-      "line": 33,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -620,7 +620,7 @@
       "qualified": "Std::ResultCode::Overflow",
       "signature": "Overflow = 14",
       "visibility": "public",
-      "line": 34,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -644,7 +644,7 @@
       "qualified": "Std::ResultCode::EndOfStream",
       "signature": "EndOfStream = 15",
       "visibility": "public",
-      "line": 35,
+      "line": 34,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -668,7 +668,7 @@
       "qualified": "Std::ResultCode::ResourceExhausted",
       "signature": "ResourceExhausted = 16",
       "visibility": "public",
-      "line": 36,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -692,7 +692,7 @@
       "qualified": "Std::ResultCode::WouldBlock",
       "signature": "WouldBlock = 17",
       "visibility": "public",
-      "line": 37,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -716,7 +716,7 @@
       "qualified": "Std::ResultUnit",
       "signature": "component ResultUnit",
       "visibility": "public",
-      "line": 40,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -740,7 +740,7 @@
       "qualified": "Std::ResultFailure",
       "signature": "flag ResultFailure",
       "visibility": "public",
-      "line": 42,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Nominal marker/presence type, distinct from a multi-bit flagset.",
@@ -764,7 +764,7 @@
       "qualified": "Std::ResultError",
       "signature": "component ResultError",
       "visibility": "public",
-      "line": 44,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -788,7 +788,7 @@
       "qualified": "Std::ResultError::domain",
       "signature": "domain: ResultDomain",
       "visibility": "public",
-      "line": 45,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -812,7 +812,7 @@
       "qualified": "Std::ResultError::code",
       "signature": "code: i32",
       "visibility": "public",
-      "line": 46,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -836,7 +836,7 @@
       "qualified": "Std::ResultError::nativeCode",
       "signature": "nativeCode: i64",
       "visibility": "public",
-      "line": 47,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -860,7 +860,7 @@
       "qualified": "Std::ResultError::message",
       "signature": "message: string",
       "visibility": "public",
-      "line": 48,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -884,7 +884,7 @@
       "qualified": "Std::ResultErrorMethods",
       "signature": "extension ResultErrorMethods for ResultError",
       "visibility": "public",
-      "line": 51,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
@@ -908,7 +908,7 @@
       "qualified": "Std::ResultErrorMethods::Matches",
       "signature": "view fn Matches(domain: ResultDomain, code: i32) -> bool",
       "visibility": "public",
-      "line": 52,
+      "line": 51,
       "modifiers": [
         "public",
         "view"
@@ -966,7 +966,7 @@
       "qualified": "Std::ResultErrorMethods::Is",
       "signature": "view fn Is(code: ResultCode) -> bool",
       "visibility": "public",
-      "line": 56,
+      "line": 55,
       "modifiers": [
         "public",
         "view"
@@ -1013,7 +1013,7 @@
       "qualified": "Std::ResultErrorMethods::WithContext",
       "signature": "view fn WithContext(context: string) -> ResultError",
       "visibility": "public",
-      "line": 60,
+      "line": 59,
       "modifiers": [
         "public",
         "view"
@@ -1060,7 +1060,7 @@
       "qualified": "Std::Result",
       "signature": "object Result<T>",
       "visibility": "public",
-      "line": 69,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1086,7 +1086,7 @@
       "qualified": "Std::Result::ok",
       "signature": "ok: bool",
       "visibility": "private",
-      "line": 70,
+      "line": 69,
       "modifiers": [
         "private"
       ],
@@ -1112,7 +1112,7 @@
       "qualified": "Std::Result::value",
       "signature": "value: T",
       "visibility": "private",
-      "line": 71,
+      "line": 70,
       "modifiers": [
         "private"
       ],
@@ -1138,7 +1138,7 @@
       "qualified": "Std::Result::error",
       "signature": "error: ResultError",
       "visibility": "private",
-      "line": 72,
+      "line": 71,
       "modifiers": [
         "private"
       ],
@@ -1164,7 +1164,7 @@
       "qualified": "Std::Result::OnConstruct",
       "signature": "OnConstruct(value: T)",
       "visibility": "public",
-      "line": 74,
+      "line": 73,
       "modifiers": [
         "public"
       ],
@@ -1210,7 +1210,7 @@
       "qualified": "Std::Result::OnConstruct",
       "signature": "OnConstruct(error: ResultError, tag: ResultFailure)",
       "visibility": "public",
-      "line": 84,
+      "line": 83,
       "modifiers": [
         "public"
       ],
@@ -1267,7 +1267,7 @@
       "qualified": "Std::Result::IsOk",
       "signature": "fn IsOk() -> bool",
       "visibility": "public",
-      "line": 89,
+      "line": 88,
       "modifiers": [
         "public"
       ],
@@ -1301,7 +1301,7 @@
       "qualified": "Std::Result::IsError",
       "signature": "fn IsError() -> bool",
       "visibility": "public",
-      "line": 93,
+      "line": 92,
       "modifiers": [
         "public"
       ],
@@ -1335,7 +1335,7 @@
       "qualified": "Std::Result::IsError",
       "signature": "fn IsError(code: ResultCode) -> bool",
       "visibility": "public",
-      "line": 97,
+      "line": 96,
       "modifiers": [
         "public"
       ],
@@ -1381,7 +1381,7 @@
       "qualified": "Std::Result::HasValue",
       "signature": "fn HasValue() -> bool",
       "visibility": "public",
-      "line": 101,
+      "line": 100,
       "modifiers": [
         "public"
       ],
@@ -1415,7 +1415,7 @@
       "qualified": "Std::Result::Value",
       "signature": "fn Value() -> T",
       "visibility": "public",
-      "line": 105,
+      "line": 104,
       "modifiers": [
         "public"
       ],
@@ -1449,7 +1449,7 @@
       "qualified": "Std::Result::Unwrap",
       "signature": "fn Unwrap() -> T",
       "visibility": "public",
-      "line": 114,
+      "line": 113,
       "modifiers": [
         "public"
       ],
@@ -1483,7 +1483,7 @@
       "qualified": "Std::Result::ValueOr",
       "signature": "fn ValueOr(fallback: T) -> T",
       "visibility": "public",
-      "line": 127,
+      "line": 126,
       "modifiers": [
         "public"
       ],
@@ -1529,7 +1529,7 @@
       "qualified": "Std::Result::ErrorValue",
       "signature": "fn ErrorValue() -> ResultError",
       "visibility": "public",
-      "line": 135,
+      "line": 134,
       "modifiers": [
         "public"
       ],
@@ -1563,7 +1563,7 @@
       "qualified": "Std::Result::Map",
       "signature": "fn Map<U>(transform: fn(T) -> U) -> Result<U>",
       "visibility": "public",
-      "line": 139,
+      "line": 138,
       "modifiers": [
         "public"
       ],
@@ -1611,7 +1611,7 @@
       "qualified": "Std::Result::MapError",
       "signature": "fn MapError(transform: fn(ResultError) -> ResultError) -> Result<T>",
       "visibility": "public",
-      "line": 147,
+      "line": 146,
       "modifiers": [
         "public"
       ],
@@ -1657,7 +1657,7 @@
       "qualified": "Std::Result::AndThen",
       "signature": "fn AndThen<U>(transform: fn(T) -> Result<U>) -> Result<U>",
       "visibility": "public",
-      "line": 155,
+      "line": 154,
       "modifiers": [
         "public"
       ],
@@ -1705,7 +1705,7 @@
       "qualified": "Std::Result::OrElse",
       "signature": "fn OrElse(recover: fn(ResultError) -> Result<T>) -> Result<T>",
       "visibility": "public",
-      "line": 163,
+      "line": 162,
       "modifiers": [
         "public"
       ],
@@ -1751,7 +1751,7 @@
       "qualified": "Std::Result::Inspect",
       "signature": "fn Inspect(action: fn(T)) -> Result<T>",
       "visibility": "public",
-      "line": 171,
+      "line": 170,
       "modifiers": [
         "public"
       ],
@@ -1797,7 +1797,7 @@
       "qualified": "Std::Result::InspectError",
       "signature": "fn InspectError(action: fn(ResultError)) -> Result<T>",
       "visibility": "public",
-      "line": 180,
+      "line": 179,
       "modifiers": [
         "public"
       ],
@@ -1843,7 +1843,7 @@
       "qualified": "Std::ResultValue",
       "signature": "type ResultValue<T> = Result<T>",
       "visibility": "public",
-      "line": 190,
+      "line": 189,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1869,7 +1869,7 @@
       "qualified": "Std::UnitResult",
       "signature": "type UnitResult = Result<ResultUnit>",
       "visibility": "public",
-      "line": 191,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1893,7 +1893,7 @@
       "qualified": "Std::MakeResultError",
       "signature": "fn MakeResultError(code: ResultCode, message: string) -> ResultError",
       "visibility": "public",
-      "line": 193,
+      "line": 192,
       "modifiers": [],
       "description": {
         "en": "Construct structured domain/code/native-code/message error data.",
@@ -1948,7 +1948,7 @@
       "qualified": "Std::MakeResultError",
       "signature": "fn MakeResultError(code: ResultCode, nativeCode: i64, message: string) -> ResultError",
       "visibility": "public",
-      "line": 197,
+      "line": 196,
       "modifiers": [],
       "description": {
         "en": "Construct structured domain/code/native-code/message error data.",
@@ -2014,7 +2014,7 @@
       "qualified": "Std::MakeResultError",
       "signature": "fn MakeResultError(domain: ResultDomain, code: i32, message: string) -> ResultError",
       "visibility": "public",
-      "line": 201,
+      "line": 200,
       "modifiers": [],
       "description": {
         "en": "Construct structured domain/code/native-code/message error data.",
@@ -2080,7 +2080,7 @@
       "qualified": "Std::MakeResultError",
       "signature": "fn MakeResultError(domain: ResultDomain, code: i32, nativeCode: i64, message: string) -> ResultError",
       "visibility": "public",
-      "line": 210,
+      "line": 209,
       "modifiers": [],
       "description": {
         "en": "Construct structured domain/code/native-code/message error data.",
@@ -2157,7 +2157,7 @@
       "qualified": "Std::Ok",
       "signature": "fn Ok<T>(value: T) -> Result<T>",
       "visibility": "public",
-      "line": 219,
+      "line": 218,
       "modifiers": [],
       "description": {
         "en": "Construct a successful Result containing the supplied payload.",
@@ -2203,7 +2203,7 @@
       "qualified": "Std::OkUnit",
       "signature": "fn OkUnit() -> UnitResult",
       "visibility": "public",
-      "line": 223,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Construct successful completion without a data payload.",
@@ -2235,7 +2235,7 @@
       "qualified": "Std::Err",
       "signature": "fn Err<T>(error: ResultError) -> Result<T>",
       "visibility": "public",
-      "line": 227,
+      "line": 226,
       "modifiers": [],
       "description": {
         "en": "Construct a failed Result with the supplied structured error.",
@@ -2281,7 +2281,7 @@
       "qualified": "Std::ErrUnit",
       "signature": "fn ErrUnit(error: ResultError) -> UnitResult",
       "visibility": "public",
-      "line": 231,
+      "line": 230,
       "modifiers": [],
       "description": {
         "en": "Construct payload-free Result failure.",
@@ -2325,7 +2325,7 @@
       "qualified": "Std::OkResultValue",
       "signature": "fn OkResultValue<T>(value: T) -> Result<T>",
       "visibility": "public",
-      "line": 235,
+      "line": 234,
       "modifiers": [],
       "description": {
         "en": "Construct a successful Result containing the supplied payload.",
@@ -2371,7 +2371,7 @@
       "qualified": "Std::OkUnitResult",
       "signature": "fn OkUnitResult() -> UnitResult",
       "visibility": "public",
-      "line": 239,
+      "line": 238,
       "modifiers": [],
       "description": {
         "en": "Construct successful completion without a data payload.",
@@ -2403,7 +2403,7 @@
       "qualified": "Std::ErrResultValue",
       "signature": "fn ErrResultValue<T>(error: ResultError) -> Result<T>",
       "visibility": "public",
-      "line": 243,
+      "line": 242,
       "modifiers": [],
       "description": {
         "en": "Construct a failed Result with the supplied structured error.",
@@ -2449,7 +2449,7 @@
       "qualified": "Std::Flatten",
       "signature": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>",
       "visibility": "public",
-      "line": 247,
+      "line": 246,
       "modifiers": [],
       "description": {
         "en": "Flatten one supported sequence/result layer as its signature specifies.",
@@ -2495,7 +2495,7 @@
       "qualified": "Std::ErrLike",
       "signature": "fn ErrLike<T>(error: ResultError, typeHint: T) -> Result<T>",
       "visibility": "public",
-      "line": 255,
+      "line": 254,
       "modifiers": [],
       "description": {
         "en": "Re-express the supplied error in the declared Result type.",
@@ -2552,7 +2552,7 @@
       "qualified": "Std::Collect",
       "signature": "fn Collect<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 259,
+      "line": 258,
       "modifiers": [],
       "description": {
         "en": "Collect the declared successful results, preserving failure according to the operation.",
@@ -2598,7 +2598,7 @@
       "qualified": "Std::Sequence",
       "signature": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 271,
+      "line": 270,
       "modifiers": [],
       "description": {
         "en": "Sequence the declared result values into the aggregate outcome.",
@@ -2644,7 +2644,7 @@
       "qualified": "Std::Results",
       "signature": "realm Results",
       "visibility": "public",
-      "line": 275,
+      "line": 274,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -2668,7 +2668,7 @@
       "qualified": "Std::Results::Domain",
       "signature": "type Domain = ResultDomain",
       "visibility": "public",
-      "line": 276,
+      "line": 275,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2692,7 +2692,7 @@
       "qualified": "Std::Results::Code",
       "signature": "type Code = ResultCode",
       "visibility": "public",
-      "line": 277,
+      "line": 276,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2716,7 +2716,7 @@
       "qualified": "Std::Results::Unit",
       "signature": "type Unit = ResultUnit",
       "visibility": "public",
-      "line": 278,
+      "line": 277,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2740,7 +2740,7 @@
       "qualified": "Std::Results::Error",
       "signature": "type Error = ResultError",
       "visibility": "public",
-      "line": 279,
+      "line": 278,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2764,7 +2764,7 @@
       "qualified": "Std::Results::Result",
       "signature": "type Result<T> = Std::Result<T>",
       "visibility": "public",
-      "line": 280,
+      "line": 279,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2790,7 +2790,7 @@
       "qualified": "Std::Results::UnitResult",
       "signature": "type UnitResult = Std::UnitResult",
       "visibility": "public",
-      "line": 281,
+      "line": 280,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2814,7 +2814,7 @@
       "qualified": "Std::Results::MakeError",
       "signature": "fn MakeError(code: Code, message: string) -> Error",
       "visibility": "public",
-      "line": 283,
+      "line": 282,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -2869,7 +2869,7 @@
       "qualified": "Std::Results::MakeError",
       "signature": "fn MakeError(code: Code, nativeCode: i64, message: string) -> Error",
       "visibility": "public",
-      "line": 287,
+      "line": 286,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -2935,7 +2935,7 @@
       "qualified": "Std::Results::MakeError",
       "signature": "fn MakeError(domain: Domain, code: i32, message: string) -> Error",
       "visibility": "public",
-      "line": 291,
+      "line": 290,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -3001,7 +3001,7 @@
       "qualified": "Std::Results::MakeError",
       "signature": "fn MakeError(domain: Domain, code: i32, nativeCode: i64, message: string) -> Error",
       "visibility": "public",
-      "line": 295,
+      "line": 294,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -3078,7 +3078,7 @@
       "qualified": "Std::Results::Ok",
       "signature": "fn Ok<T>(value: T) -> Result<T>",
       "visibility": "public",
-      "line": 299,
+      "line": 298,
       "modifiers": [],
       "description": {
         "en": "Construct a successful Result containing the supplied payload.",
@@ -3124,7 +3124,7 @@
       "qualified": "Std::Results::OkUnit",
       "signature": "fn OkUnit() -> UnitResult",
       "visibility": "public",
-      "line": 303,
+      "line": 302,
       "modifiers": [],
       "description": {
         "en": "Construct successful completion without a data payload.",
@@ -3156,7 +3156,7 @@
       "qualified": "Std::Results::ErrUnit",
       "signature": "fn ErrUnit(error: Error) -> UnitResult",
       "visibility": "public",
-      "line": 307,
+      "line": 306,
       "modifiers": [],
       "description": {
         "en": "Construct payload-free Result failure.",
@@ -3200,7 +3200,7 @@
       "qualified": "Std::Results::Err",
       "signature": "fn Err<T>(error: Error) -> Result<T>",
       "visibility": "public",
-      "line": 311,
+      "line": 310,
       "modifiers": [],
       "description": {
         "en": "Construct a failed Result with the supplied structured error.",
@@ -3246,7 +3246,7 @@
       "qualified": "Std::Results::Flatten",
       "signature": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>",
       "visibility": "public",
-      "line": 315,
+      "line": 314,
       "modifiers": [],
       "description": {
         "en": "Flatten one supported sequence/result layer as its signature specifies.",
@@ -3292,7 +3292,7 @@
       "qualified": "Std::Results::Collect",
       "signature": "fn Collect<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 319,
+      "line": 318,
       "modifiers": [],
       "description": {
         "en": "Collect the declared successful results, preserving failure according to the operation.",
@@ -3338,7 +3338,7 @@
       "qualified": "Std::Results::Sequence",
       "signature": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 323,
+      "line": 322,
       "modifiers": [],
       "description": {
         "en": "Sequence the declared result values into the aggregate outcome.",

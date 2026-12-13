@@ -35,20 +35,20 @@ realm Std {
             return Std::Some<Version>(Make(major, minor, patch));
         }
 
-        @Native @CppName(wio::runtime::std_semver::ParsePacked)
+        [Native, CppName(wio::runtime::std_semver::ParsePacked)]
         fn ParsePacked(value: string, packed: ref u64) -> bool;
 
+        [Native, CppName(wio::runtime::std_semver::ParseDetailed)]
         fn ParseDetailedNative(
             value: string,
             major: ref u64,
             minor: ref u64,
             patch: ref u64,
             prerelease: ref string,
-            build: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_semver::ParseDetailed);
+            build: ref string) -> bool;
 
-        fn CompareText(left: string, right: string) -> i32
-            with native, cpp::name(wio::runtime::std_semver::Compare);
+        [Native, CppName(wio::runtime::std_semver::Compare)]
+        fn CompareText(left: string, right: string) -> i32;
 
         fn Parse(value: string) -> Std::Option<Version> {
             mut packed = 0u64;

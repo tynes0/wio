@@ -1,8 +1,8 @@
 {
   "name": "Random",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Random.wio",
-  "sourceSha256": "a3772abda5cc797a8e7892c094fe8c061825085eb704826b68597df0f6d7a7ce",
+  "sourceSha256": "7c209b89a14166f15319adb1bb38bacf049aef6261da0b8bbfccb5e6583e56ef",
   "overview": {
     "en": "Seeded MT19937, xoroshiro128+, LXM and Wichmann-Hill generators plus secure OS random bytes.",
     "tr": "Başlangıç değerli MT19937, xoroshiro128+, LXM, Wichmann-Hill ve güvenli OS rastgele byte kaynağı."
@@ -72,13 +72,13 @@
       "qualified": "Std::RandomEngines::SystemSeed",
       "signature": "fn SystemSeed() -> u64",
       "visibility": "public",
-      "line": 7,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Acquire an operating-system-derived PRNG seed.",
         "tr": "İşletim sistemi kaynaklı PRNG seed alır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::SystemSeed)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::SystemSeed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -110,7 +110,7 @@
         "en": "Acquire random bytes from the declared secure OS source.",
         "tr": "Güvenli OS kaynağından rastgele byte edinir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_random::SecureBytes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::SecureBytes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -148,13 +148,13 @@
       "qualified": "Std::RandomEngines::MtSeed",
       "signature": "fn MtSeed(seed: u64, state: ref u32[], index: ref usize)",
       "visibility": "public",
-      "line": 14,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Mt: Initialize/reseed the selected pseudorandom generator.",
         "tr": "Mt: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937Seed)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Mt19937Seed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -214,13 +214,13 @@
       "qualified": "Std::RandomEngines::MtNext",
       "signature": "fn MtNext(state: ref u32[], index: ref usize) -> u32",
       "visibility": "public",
-      "line": 18,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
         "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937Next)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Mt19937Next)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -269,13 +269,13 @@
       "qualified": "Std::RandomEngines::MtNextF64",
       "signature": "fn MtNextF64(state: ref u32[], index: ref usize) -> f64",
       "visibility": "public",
-      "line": 22,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
         "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937NextF64)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Mt19937NextF64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -324,13 +324,13 @@
       "qualified": "Std::RandomEngines::MtNextBounded",
       "signature": "fn MtNextBounded(state: ref u32[], index: ref usize, maxExclusive: u32) -> u32",
       "visibility": "public",
-      "line": 26,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
         "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937NextBounded)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Mt19937NextBounded)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -390,13 +390,13 @@
       "qualified": "Std::RandomEngines::MtNextI32",
       "signature": "fn MtNextI32( state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32",
       "visibility": "public",
-      "line": 30,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
         "tr": "Mt: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Mt19937NextI32)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Mt19937NextI32)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -467,7 +467,7 @@
       "qualified": "Std::RandomEngines::Mt19937",
       "signature": "object Mt19937",
       "visibility": "public",
-      "line": 36,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -491,7 +491,7 @@
       "qualified": "Std::RandomEngines::Mt19937::state",
       "signature": "state: u32[]",
       "visibility": "private",
-      "line": 37,
+      "line": 31,
       "modifiers": [
         "private"
       ],
@@ -517,7 +517,7 @@
       "qualified": "Std::RandomEngines::Mt19937::index",
       "signature": "index: usize",
       "visibility": "private",
-      "line": 38,
+      "line": 32,
       "modifiers": [
         "private"
       ],
@@ -543,7 +543,7 @@
       "qualified": "Std::RandomEngines::Mt19937::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 40,
+      "line": 34,
       "modifiers": [
         "public"
       ],
@@ -589,7 +589,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextU32",
       "signature": "fn NextU32() -> u32",
       "visibility": "public",
-      "line": 45,
+      "line": 39,
       "modifiers": [
         "public"
       ],
@@ -623,7 +623,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextU64",
       "signature": "fn NextU64() -> u64",
       "visibility": "public",
-      "line": 49,
+      "line": 43,
       "modifiers": [
         "public"
       ],
@@ -657,7 +657,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 53,
+      "line": 47,
       "modifiers": [
         "public"
       ],
@@ -691,7 +691,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextBool",
       "signature": "fn NextBool() -> bool",
       "visibility": "public",
-      "line": 57,
+      "line": 51,
       "modifiers": [
         "public"
       ],
@@ -725,7 +725,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextU32",
       "signature": "fn NextU32(maxExclusive: u32) -> u32",
       "visibility": "public",
-      "line": 61,
+      "line": 55,
       "modifiers": [
         "public"
       ],
@@ -771,7 +771,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextI32",
       "signature": "fn NextI32(minInclusive: i32, maxExclusive: i32) -> i32",
       "visibility": "public",
-      "line": 68,
+      "line": 62,
       "modifiers": [
         "public"
       ],
@@ -828,13 +828,13 @@
       "qualified": "Std::RandomEngines::XoroshiroSeed",
       "signature": "fn XoroshiroSeed(seed: u64, state0: ref u64, state1: ref u64)",
       "visibility": "public",
-      "line": 75,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Xoroshiro: Initialize/reseed the selected pseudorandom generator.",
         "tr": "Xoroshiro: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Xoroshiro128PlusSeed)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Xoroshiro128PlusSeed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -894,13 +894,13 @@
       "qualified": "Std::RandomEngines::XoroshiroNext",
       "signature": "fn XoroshiroNext(state0: ref u64, state1: ref u64) -> u64",
       "visibility": "public",
-      "line": 79,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Xoroshiro: Advance the selected pseudorandom generator.",
         "tr": "Xoroshiro: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Xoroshiro128PlusNext)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Xoroshiro128PlusNext)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -949,13 +949,13 @@
       "qualified": "Std::RandomEngines::XoroshiroNextF64",
       "signature": "fn XoroshiroNextF64(state0: ref u64, state1: ref u64) -> f64",
       "visibility": "public",
-      "line": 83,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Xoroshiro: Advance the selected pseudorandom generator.",
         "tr": "Xoroshiro: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::Xoroshiro128PlusNextF64)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::Xoroshiro128PlusNextF64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1004,7 +1004,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus",
       "signature": "object Xoroshiro128Plus",
       "visibility": "public",
-      "line": 85,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1028,7 +1028,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::state0",
       "signature": "state0: u64",
       "visibility": "private",
-      "line": 86,
+      "line": 77,
       "modifiers": [
         "private"
       ],
@@ -1054,7 +1054,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::state1",
       "signature": "state1: u64",
       "visibility": "private",
-      "line": 87,
+      "line": 78,
       "modifiers": [
         "private"
       ],
@@ -1080,7 +1080,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 89,
+      "line": 80,
       "modifiers": [
         "public"
       ],
@@ -1126,7 +1126,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::NextU64",
       "signature": "fn NextU64() -> u64",
       "visibility": "public",
-      "line": 93,
+      "line": 84,
       "modifiers": [
         "public"
       ],
@@ -1160,7 +1160,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::NextU32",
       "signature": "fn NextU32() -> u32",
       "visibility": "public",
-      "line": 97,
+      "line": 88,
       "modifiers": [
         "public"
       ],
@@ -1194,7 +1194,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 101,
+      "line": 92,
       "modifiers": [
         "public"
       ],
@@ -1228,13 +1228,13 @@
       "qualified": "Std::RandomEngines::LxmSeedNative",
       "signature": "fn LxmSeedNative(seed: u64, lcg: ref u64, state0: ref u64, state1: ref u64)",
       "visibility": "public",
-      "line": 108,
+      "line": 98,
       "modifiers": [],
       "description": {
         "en": "Lxm: Initialize/reseed the selected pseudorandom generator.",
         "tr": "Lxm: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::LxmSeed)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::LxmSeed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1305,13 +1305,13 @@
       "qualified": "Std::RandomEngines::LxmNextNative",
       "signature": "fn LxmNextNative(lcg: ref u64, state0: ref u64, state1: ref u64) -> u64",
       "visibility": "public",
-      "line": 112,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Lxm: Advance the selected pseudorandom generator.",
         "tr": "Lxm: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::LxmNext)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::LxmNext)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1371,13 +1371,13 @@
       "qualified": "Std::RandomEngines::LxmNextF64Native",
       "signature": "fn LxmNextF64Native(lcg: ref u64, state0: ref u64, state1: ref u64) -> f64",
       "visibility": "public",
-      "line": 116,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Lxm: Advance the selected pseudorandom generator.",
         "tr": "Lxm: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::LxmNextF64)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::LxmNextF64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1437,7 +1437,7 @@
       "qualified": "Std::RandomEngines::Lxm",
       "signature": "object Lxm",
       "visibility": "public",
-      "line": 118,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1461,7 +1461,7 @@
       "qualified": "Std::RandomEngines::Lxm::lcg",
       "signature": "lcg: u64",
       "visibility": "private",
-      "line": 119,
+      "line": 107,
       "modifiers": [
         "private"
       ],
@@ -1487,7 +1487,7 @@
       "qualified": "Std::RandomEngines::Lxm::state0",
       "signature": "state0: u64",
       "visibility": "private",
-      "line": 120,
+      "line": 108,
       "modifiers": [
         "private"
       ],
@@ -1513,7 +1513,7 @@
       "qualified": "Std::RandomEngines::Lxm::state1",
       "signature": "state1: u64",
       "visibility": "private",
-      "line": 121,
+      "line": 109,
       "modifiers": [
         "private"
       ],
@@ -1539,7 +1539,7 @@
       "qualified": "Std::RandomEngines::Lxm::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 123,
+      "line": 111,
       "modifiers": [
         "public"
       ],
@@ -1585,7 +1585,7 @@
       "qualified": "Std::RandomEngines::Lxm::NextU64",
       "signature": "fn NextU64() -> u64",
       "visibility": "public",
-      "line": 127,
+      "line": 115,
       "modifiers": [
         "public"
       ],
@@ -1619,7 +1619,7 @@
       "qualified": "Std::RandomEngines::Lxm::NextU32",
       "signature": "fn NextU32() -> u32",
       "visibility": "public",
-      "line": 131,
+      "line": 119,
       "modifiers": [
         "public"
       ],
@@ -1653,7 +1653,7 @@
       "qualified": "Std::RandomEngines::Lxm::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 135,
+      "line": 123,
       "modifiers": [
         "public"
       ],
@@ -1687,13 +1687,13 @@
       "qualified": "Std::RandomEngines::WichmannHillSeedNative",
       "signature": "fn WichmannHillSeedNative(seed: u64, x: ref u32, y: ref u32, z: ref u32)",
       "visibility": "public",
-      "line": 142,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "WichmannHill: Initialize/reseed the selected pseudorandom generator.",
         "tr": "WichmannHill: Seçilen sözde rastgele üreteci başlatır/yeniden seed eder."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::WichmannHillSeed)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::WichmannHillSeed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1764,13 +1764,13 @@
       "qualified": "Std::RandomEngines::WichmannHillNextNative",
       "signature": "fn WichmannHillNextNative(x: ref u32, y: ref u32, z: ref u32) -> u32",
       "visibility": "public",
-      "line": 146,
+      "line": 132,
       "modifiers": [],
       "description": {
         "en": "WichmannHill: Advance the selected pseudorandom generator.",
         "tr": "WichmannHill: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::WichmannHillNext)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::WichmannHillNext)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1830,13 +1830,13 @@
       "qualified": "Std::RandomEngines::WichmannHillNextF64Native",
       "signature": "fn WichmannHillNextF64Native(x: ref u32, y: ref u32, z: ref u32) -> f64",
       "visibility": "public",
-      "line": 150,
+      "line": 135,
       "modifiers": [],
       "description": {
         "en": "WichmannHill: Advance the selected pseudorandom generator.",
         "tr": "WichmannHill: Seçilen sözde rastgele üreteci ilerletir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_random::WichmannHillNextF64)]",
+      "attributes": "[Native, CppName(wio::runtime::std_random::WichmannHillNextF64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1896,7 +1896,7 @@
       "qualified": "Std::RandomEngines::WichmannHill",
       "signature": "object WichmannHill",
       "visibility": "public",
-      "line": 152,
+      "line": 137,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1920,7 +1920,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::x",
       "signature": "x: u32",
       "visibility": "private",
-      "line": 153,
+      "line": 138,
       "modifiers": [
         "private"
       ],
@@ -1946,7 +1946,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::y",
       "signature": "y: u32",
       "visibility": "private",
-      "line": 154,
+      "line": 139,
       "modifiers": [
         "private"
       ],
@@ -1972,7 +1972,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::z",
       "signature": "z: u32",
       "visibility": "private",
-      "line": 155,
+      "line": 140,
       "modifiers": [
         "private"
       ],
@@ -1998,7 +1998,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 157,
+      "line": 142,
       "modifiers": [
         "public"
       ],
@@ -2044,7 +2044,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::NextU32",
       "signature": "fn NextU32() -> u32",
       "visibility": "public",
-      "line": 161,
+      "line": 146,
       "modifiers": [
         "public"
       ],
@@ -2078,7 +2078,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 165,
+      "line": 150,
       "modifiers": [
         "public"
       ],
@@ -2112,7 +2112,7 @@
       "qualified": "Std::RandomEngines::Random",
       "signature": "type Random = Mt19937",
       "visibility": "public",
-      "line": 170,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2136,7 +2136,7 @@
       "qualified": "Std::RandomEngines::Default",
       "signature": "type Default = Mt19937",
       "visibility": "public",
-      "line": 171,
+      "line": 156,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2160,7 +2160,7 @@
       "qualified": "Std::RandomEngines::Create",
       "signature": "fn Create() -> Random",
       "visibility": "public",
-      "line": 173,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Create the module's configured value/resource.",
@@ -2192,7 +2192,7 @@
       "qualified": "Std::RandomEngines::Create",
       "signature": "fn Create(seed: u64) -> Random",
       "visibility": "public",
-      "line": 177,
+      "line": 162,
       "modifiers": [],
       "description": {
         "en": "Create the module's configured value/resource.",
@@ -2236,7 +2236,7 @@
       "qualified": "Std::Mt19937",
       "signature": "type Mt19937 = RandomEngines::Mt19937",
       "visibility": "public",
-      "line": 181,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2260,7 +2260,7 @@
       "qualified": "Std::Xoroshiro128Plus",
       "signature": "type Xoroshiro128Plus = RandomEngines::Xoroshiro128Plus",
       "visibility": "public",
-      "line": 182,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2284,7 +2284,7 @@
       "qualified": "Std::Lxm",
       "signature": "type Lxm = RandomEngines::Lxm",
       "visibility": "public",
-      "line": 183,
+      "line": 168,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2308,7 +2308,7 @@
       "qualified": "Std::WichmannHill",
       "signature": "type WichmannHill = RandomEngines::WichmannHill",
       "visibility": "public",
-      "line": 184,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2332,7 +2332,7 @@
       "qualified": "Std::Random",
       "signature": "type Random = RandomEngines::Random",
       "visibility": "public",
-      "line": 185,
+      "line": 170,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

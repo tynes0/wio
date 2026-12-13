@@ -8,7 +8,7 @@ realm Std {
             byteOffset: usize;
         }
 
-        @Type(u8)
+        [Type(u8)]
         enum NormalizationForm {
             nfc = 0u8,
             nfd = 1u8,
@@ -16,56 +16,80 @@ realm Std {
             nfkd = 3u8
         };
 
-        fn TryDecodeNative(value: string, output: ref u32[], errorOffset: ref usize) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::TryDecode);
-        fn TryEncodeNative(value: u32[], output: ref string, errorIndex: ref usize) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::TryEncode);
-        fn TryDecodeUtf16Native(value: u16[], output: ref string, errorIndex: ref usize) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::TryDecodeUtf16);
-        fn ToUtf16Native(value: string) -> u16[]
-            with native, cpp::name(wio::runtime::std_unicode::EncodeUtf16);
-        fn IsValidUtf8(value: string) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::IsValidUtf8);
-        fn FromUtf8Native(value: string) -> text
-            with native, cpp::name(wio::runtime::TextFromUtf8);
-        fn ToUtf8(value: text) -> string
-            with native, cpp::name(wio::runtime::TextToUtf8);
-        fn CodePointCount(value: string) -> usize
-            with native, cpp::name(wio::runtime::std_unicode::CodePointCount);
-        fn Slice(value: string, start: usize, count: usize) -> string
-            with native, cpp::name(wio::runtime::std_unicode::SliceCodePoints);
-        fn TryAppendCodePoint(value: ref string, codePoint: u32) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::TryAppendCodePoint);
-        fn AppendByteCharacter(value: ref string, character: char)
-            with native, cpp::name(wio::runtime::std_unicode::AppendByteCharacter);
-        fn ByteAt(value: string, index: usize) -> u8
-            with native, cpp::name(wio::runtime::std_unicode::ByteAt);
-        fn AppendByte(value: ref string, byte: u8)
-            with native, cpp::name(wio::runtime::std_unicode::AppendByte);
-        fn IsWhitespace(codePoint: u32) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::IsWhitespace);
-        fn IsAscii(codePoint: u32) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::IsAscii);
-        fn IsDigit(codePoint: u32) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::IsDigit);
-        fn IsLetter(codePoint: u32) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::IsLetter);
-        fn ToLower(codePoint: u32) -> u32
-            with native, cpp::name(wio::runtime::std_unicode::ToLower);
-        fn ToUpper(codePoint: u32) -> u32
-            with native, cpp::name(wio::runtime::std_unicode::ToUpper);
-        fn IsCombiningMark(codePoint: u32) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::IsCombiningMark);
-        fn GraphemeCount(value: string) -> usize
-            with native, cpp::name(wio::runtime::std_unicode::GraphemeCount);
-        fn SliceGraphemes(value: string, start: usize, count: usize) -> string
-            with native, cpp::name(wio::runtime::std_unicode::SliceGraphemes);
-        fn DisplayWidth(value: string) -> usize
-            with native, cpp::name(wio::runtime::std_unicode::DisplayWidth);
-        fn CaseFold(value: string) -> string
-            with native, cpp::name(wio::runtime::std_unicode::CaseFold);
-        fn TryNormalizeNative(value: string, form: NormalizationForm, output: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_unicode::TryNormalize);
+        [Native, CppName(wio::runtime::std_unicode::TryDecode)]
+        fn TryDecodeNative(value: string, output: ref u32[], errorOffset: ref usize) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::TryEncode)]
+        fn TryEncodeNative(value: u32[], output: ref string, errorIndex: ref usize) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::TryDecodeUtf16)]
+        fn TryDecodeUtf16Native(value: u16[], output: ref string, errorIndex: ref usize) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::EncodeUtf16)]
+        fn ToUtf16Native(value: string) -> u16[];
+
+        [Native, CppName(wio::runtime::std_unicode::IsValidUtf8)]
+        fn IsValidUtf8(value: string) -> bool;
+
+        [Native, CppName(wio::runtime::TextFromUtf8)]
+        fn FromUtf8Native(value: string) -> text;
+
+        [Native, CppName(wio::runtime::TextToUtf8)]
+        fn ToUtf8(value: text) -> string;
+
+        [Native, CppName(wio::runtime::std_unicode::CodePointCount)]
+        fn CodePointCount(value: string) -> usize;
+
+        [Native, CppName(wio::runtime::std_unicode::SliceCodePoints)]
+        fn Slice(value: string, start: usize, count: usize) -> string;
+
+        [Native, CppName(wio::runtime::std_unicode::TryAppendCodePoint)]
+        fn TryAppendCodePoint(value: ref string, codePoint: u32) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::AppendByteCharacter)]
+        fn AppendByteCharacter(value: ref string, character: char);
+
+        [Native, CppName(wio::runtime::std_unicode::ByteAt)]
+        fn ByteAt(value: string, index: usize) -> u8;
+
+        [Native, CppName(wio::runtime::std_unicode::AppendByte)]
+        fn AppendByte(value: ref string, byte: u8);
+
+        [Native, CppName(wio::runtime::std_unicode::IsWhitespace)]
+        fn IsWhitespace(codePoint: u32) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::IsAscii)]
+        fn IsAscii(codePoint: u32) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::IsDigit)]
+        fn IsDigit(codePoint: u32) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::IsLetter)]
+        fn IsLetter(codePoint: u32) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::ToLower)]
+        fn ToLower(codePoint: u32) -> u32;
+
+        [Native, CppName(wio::runtime::std_unicode::ToUpper)]
+        fn ToUpper(codePoint: u32) -> u32;
+
+        [Native, CppName(wio::runtime::std_unicode::IsCombiningMark)]
+        fn IsCombiningMark(codePoint: u32) -> bool;
+
+        [Native, CppName(wio::runtime::std_unicode::GraphemeCount)]
+        fn GraphemeCount(value: string) -> usize;
+
+        [Native, CppName(wio::runtime::std_unicode::SliceGraphemes)]
+        fn SliceGraphemes(value: string, start: usize, count: usize) -> string;
+
+        [Native, CppName(wio::runtime::std_unicode::DisplayWidth)]
+        fn DisplayWidth(value: string) -> usize;
+
+        [Native, CppName(wio::runtime::std_unicode::CaseFold)]
+        fn CaseFold(value: string) -> string;
+
+        [Native, CppName(wio::runtime::std_unicode::TryNormalize)]
+        fn TryNormalizeNative(value: string, form: NormalizationForm, output: ref string) -> bool;
 
         fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string> {
             mut output = "";

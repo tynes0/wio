@@ -4,20 +4,16 @@ realm Std {
     realm Hash {
         using cpp::header("std_hash.h");
 
-        @Native
-        @CppName(wio::runtime::std_hash::Fnv1a32)
+        [Native, CppName(wio::runtime::std_hash::Fnv1a32)]
         fn Fnv1a32(value: string) -> u32;
 
-        @Native
-        @CppName(wio::runtime::std_hash::Fnv1a64)
+        [Native, CppName(wio::runtime::std_hash::Fnv1a64)]
         fn Fnv1a64(value: string) -> u64;
 
-        @Native
-        @CppName(wio::runtime::std_hash::Fnv1a32Bytes)
+        [Native, CppName(wio::runtime::std_hash::Fnv1a32Bytes)]
         fn Fnv1a32(value: byte[]) -> u32;
 
-        @Native
-        @CppName(wio::runtime::std_hash::Fnv1a64Bytes)
+        [Native, CppName(wio::runtime::std_hash::Fnv1a64Bytes)]
         fn Fnv1a64(value: byte[]) -> u64;
 
         fn Hash(value: string) -> u64 {
@@ -32,20 +28,16 @@ realm Std {
             return Hash(Convert::ToString<T>(value));
         }
 
-        @Native
-        @CppName(wio::runtime::std_hash::Sha256)
+        [Native, CppName(wio::runtime::std_hash::Sha256)]
         fn Sha256(value: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_hash::Sha256Bytes)
+        [Native, CppName(wio::runtime::std_hash::Sha256Bytes)]
         fn Sha256(value: byte[]) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_hash::Sha256Digest)
+        [Native, CppName(wio::runtime::std_hash::Sha256Digest)]
         fn Sha256Digest(value: string) -> byte[];
 
-        @Native
-        @CppName(wio::runtime::std_hash::Sha256DigestBytes)
+        [Native, CppName(wio::runtime::std_hash::Sha256DigestBytes)]
         fn Sha256Digest(value: byte[]) -> byte[];
     }
 }

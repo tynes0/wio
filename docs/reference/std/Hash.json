@@ -1,8 +1,8 @@
 {
   "name": "Hash",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Hash.wio",
-  "sourceSha256": "78ca54a5f843f0ce072230ec695763e96df0622daac65aef64e92ff7b31ffef2",
+  "sourceSha256": "593c83667bcb8eb5e540077ca258547a614108fd316210ea69fa8af38926a9ef",
   "overview": {
     "en": "Fast FNV-1a hashing and SHA-256 digest/text output.",
     "tr": "Hızlı FNV-1a hash ile SHA-256 digest/metin çıktısı."
@@ -72,13 +72,13 @@
       "qualified": "Std::Hash::Fnv1a32",
       "signature": "fn Fnv1a32(value: string) -> u32",
       "visibility": "public",
-      "line": 9,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Compute the 32-bit FNV-1a hash.",
         "tr": "32 bit FNV-1a hash hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a32)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Fnv1a32)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -116,13 +116,13 @@
       "qualified": "Std::Hash::Fnv1a64",
       "signature": "fn Fnv1a64(value: string) -> u64",
       "visibility": "public",
-      "line": 13,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Compute the 64-bit FNV-1a hash.",
         "tr": "64 bit FNV-1a hash hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a64)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Fnv1a64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -160,13 +160,13 @@
       "qualified": "Std::Hash::Fnv1a32",
       "signature": "fn Fnv1a32(value: byte[]) -> u32",
       "visibility": "public",
-      "line": 17,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Compute the 32-bit FNV-1a hash.",
         "tr": "32 bit FNV-1a hash hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a32Bytes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Fnv1a32Bytes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -204,13 +204,13 @@
       "qualified": "Std::Hash::Fnv1a64",
       "signature": "fn Fnv1a64(value: byte[]) -> u64",
       "visibility": "public",
-      "line": 21,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Compute the 64-bit FNV-1a hash.",
         "tr": "64 bit FNV-1a hash hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Fnv1a64Bytes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Fnv1a64Bytes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -248,7 +248,7 @@
       "qualified": "Std::Hash::Hash",
       "signature": "fn Hash(value: string) -> u64",
       "visibility": "public",
-      "line": 23,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Compute the module's default noncryptographic FNV-1a hash.",
@@ -292,7 +292,7 @@
       "qualified": "Std::Hash::Hash",
       "signature": "fn Hash(value: byte[]) -> u64",
       "visibility": "public",
-      "line": 27,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Compute the module's default noncryptographic FNV-1a hash.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Hash::HashValue",
       "signature": "fn HashValue<T>(value: T) -> u64",
       "visibility": "public",
-      "line": 31,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Hash a value using the supported representation/equality contract.",
@@ -382,13 +382,13 @@
       "qualified": "Std::Hash::Sha256",
       "signature": "fn Sha256(value: string) -> string",
       "visibility": "public",
-      "line": 37,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Compute the declared SHA-256 text/digest representation.",
         "tr": "Bildirilen SHA-256 metin/digest gösterimini hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Sha256)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -426,13 +426,13 @@
       "qualified": "Std::Hash::Sha256",
       "signature": "fn Sha256(value: byte[]) -> string",
       "visibility": "public",
-      "line": 41,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Compute the declared SHA-256 text/digest representation.",
         "tr": "Bildirilen SHA-256 metin/digest gösterimini hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256Bytes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Sha256Bytes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -470,13 +470,13 @@
       "qualified": "Std::Hash::Sha256Digest",
       "signature": "fn Sha256Digest(value: string) -> byte[]",
       "visibility": "public",
-      "line": 45,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Compute the SHA-256 byte digest.",
         "tr": "SHA-256 byte digest hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256Digest)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Sha256Digest)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -514,13 +514,13 @@
       "qualified": "Std::Hash::Sha256Digest",
       "signature": "fn Sha256Digest(value: byte[]) -> byte[]",
       "visibility": "public",
-      "line": 49,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Compute the SHA-256 byte digest.",
         "tr": "SHA-256 byte digest hesaplar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_hash::Sha256DigestBytes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_hash::Sha256DigestBytes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],

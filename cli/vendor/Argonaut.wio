@@ -3,7 +3,7 @@ use Std::Result as Results;
 // Bootstrap snapshot of the Argonaut-Wio parser surface used by Wio's
 // self-hosted CLI. Keep this module source-compatible with argonaut-wio.
 realm Argonaut {
-    @Type(i32)
+    [Type(i32)]
     enum ErrorKind {
         None = 0,
         ParsePrep = 1,
@@ -28,7 +28,7 @@ realm Argonaut {
         );
     }
 
-    @Trust(Parser)
+    [Trust(Parser)]
     object Argument {
         private id: string;
         private description: string;

@@ -25,22 +25,22 @@ fn SyncBossState(snapshot: view arena::model::Boss) {
     gBossPhase = snapshot.GetPhase();
 }
 
-@ModuleApiVersion
+[ModuleApiVersion]
 fn RuntimeAbi() -> u32 {
     return 1;
 }
 
-@ModuleLoad
+[ModuleLoad]
 fn BootArena() -> i32 {
     ResetEncounter();
     return 0;
 }
 
-@ModuleUpdate
+[ModuleUpdate]
 fn UpdateArena(deltaTime: f32) {
 }
 
-@ModuleSaveState
+[ModuleSaveState]
 fn SaveArenaState() -> i32 {
     return (gBossHealth & 1023) |
            ((gBossShield & 255) << 10) |
@@ -49,7 +49,7 @@ fn SaveArenaState() -> i32 {
            ((gPulseCount & 15) << 28);
 }
 
-@ModuleRestoreState
+[ModuleRestoreState]
 fn RestoreArenaState(snapshot: i32) -> i32 {
     gBossHealth = snapshot & 1023;
     gBossShield = (snapshot >> 10) & 255;
@@ -59,7 +59,7 @@ fn RestoreArenaState(snapshot: i32) -> i32 {
     return 0;
 }
 
-@ModuleUnload
+[ModuleUnload]
 fn ShutdownArena() {
     gBossHealth = 0;
     gBossShield = 0;
@@ -68,44 +68,32 @@ fn ShutdownArena() {
     gPulseCount = 0;
 }
 
-@Export
-@Command("arena.hp")
-@CppName(WioArenaGetHealth)
+[Export, Command("arena.hp"), CppName(WioArenaGetHealth)]
 fn ArenaGetHealth() -> i32 {
     return gBossHealth;
 }
 
-@Export
-@Command("arena.shield")
-@CppName(WioArenaGetShield)
+[Export, Command("arena.shield"), CppName(WioArenaGetShield)]
 fn ArenaGetShield() -> i32 {
     return gBossShield;
 }
 
-@Export
-@Command("arena.rage")
-@CppName(WioArenaGetRage)
+[Export, Command("arena.rage"), CppName(WioArenaGetRage)]
 fn ArenaGetRage() -> i32 {
     return gBossRage;
 }
 
-@Export
-@Command("arena.phase")
-@CppName(WioArenaGetPhase)
+[Export, Command("arena.phase"), CppName(WioArenaGetPhase)]
 fn ArenaGetPhase() -> i32 {
     return gBossPhase;
 }
 
-@Export
-@Command("arena.pulse")
-@CppName(WioArenaGetPulse)
+[Export, Command("arena.pulse"), CppName(WioArenaGetPulse)]
 fn ArenaGetPulse() -> i32 {
     return gPulseCount;
 }
 
-@Export
-@Command("arena.hit")
-@CppName(WioArenaHit)
+[Export, Command("arena.hit"), CppName(WioArenaHit)]
 fn ArenaHit(baseDamage: i32) -> i32 {
     mut boss = arena::model::Boss("Iron Warden", gBossHealth, gBossShield, gBossRage, gBossPhase, gBerserkThreshold);
     arena::sim::ApplyScaledHit(ref boss, baseDamage, gDifficulty100, boss.GetPhase(), boss.GetRage());
@@ -113,34 +101,26 @@ fn ArenaHit(baseDamage: i32) -> i32 {
     return gBossHealth;
 }
 
-@Export
-@Command("arena.threat")
-@CppName(WioArenaGetThreat)
+[Export, Command("arena.threat"), CppName(WioArenaGetThreat)]
 fn ArenaGetThreat() -> i32 {
     let boss = arena::model::Boss("Iron Warden", gBossHealth, gBossShield, gBossRage, gBossPhase, gBerserkThreshold);
     return arena::sim::ComputeThreat(ref boss);
 }
 
-@Export
-@Command("arena.alive")
-@CppName(WioArenaIsAlive)
+[Export, Command("arena.alive"), CppName(WioArenaIsAlive)]
 fn ArenaIsAlive() -> i32 {
     let boss = arena::model::Boss("Iron Warden", gBossHealth, gBossShield, gBossRage, gBossPhase, gBerserkThreshold);
     return arena::sim::IsAlive(ref boss);
 }
 
-@Export
-@Event("arena.tick")
-@CppName(WioArenaTickCore)
+[Export, Event("arena.tick"), CppName(WioArenaTickCore)]
 fn OnArenaTickCore(deltaTime: f32) {
     mut boss = arena::model::Boss("Iron Warden", gBossHealth, gBossShield, gBossRage, gBossPhase, gBerserkThreshold);
     arena::sim::AdvanceTick(ref boss, deltaTime, gPulseCount);
     SyncBossState(ref boss);
 }
 
-@Export
-@Event("arena.tick")
-@CppName(WioArenaTickTelemetry)
+[Export, Event("arena.tick"), CppName(WioArenaTickTelemetry)]
 fn OnArenaTickTelemetry(deltaTime: f32) {
     gPulseCount += 1;
     gBossShield += arena::ffi::ComputePulseShield(deltaTime, gPulseCount);

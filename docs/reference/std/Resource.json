@@ -1,6 +1,6 @@
 {
   "name": "Resource",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Resource.wio",
   "sourceSha256": "4473a0cd91dde53658d03e9f7caa61b453039451b47d529b1a7470dd63976d62",
   "overview": {

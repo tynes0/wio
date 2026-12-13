@@ -1,8 +1,8 @@
 {
   "name": "Vector",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Vector.wio",
-  "sourceSha256": "d9ccea7c785bde700f8c8dba9f777e45d06428edb5e9ecf7d924d5b4274157ad",
+  "sourceSha256": "3e17a60631694520b049316ee82c2a6054ee6d76d4f0fc08d17b0a3b96f9c02c",
   "overview": {
     "en": "Vector2/3/4 component values with arithmetic extensions, geometry, interpolation and normalization.",
     "tr": "Aritmetik extension, geometri, interpolation ve normalize işlemleriyle Vector2/3/4 component değerleri."

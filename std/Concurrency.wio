@@ -6,11 +6,20 @@ realm Std {
     realm Concurrency {
         using cpp::header("std_concurrency.h");
 
-        fn MutexCreate() -> opaque with native, cpp::name(wio::runtime::std_concurrency::MutexCreate);
-        fn MutexDestroy(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::MutexDestroy);
-        fn MutexLock(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::MutexLock);
-        fn MutexTryLock(handle: opaque) -> bool with native, cpp::name(wio::runtime::std_concurrency::MutexTryLock);
-        fn MutexUnlock(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::MutexUnlock);
+        [Native, CppName(wio::runtime::std_concurrency::MutexCreate)]
+        fn MutexCreate() -> opaque;
+
+        [Native, CppName(wio::runtime::std_concurrency::MutexDestroy)]
+        fn MutexDestroy(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::MutexLock)]
+        fn MutexLock(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::MutexTryLock)]
+        fn MutexTryLock(handle: opaque) -> bool;
+
+        [Native, CppName(wio::runtime::std_concurrency::MutexUnlock)]
+        fn MutexUnlock(handle: opaque);
 
         object Mutex {
             private handle: opaque;
@@ -23,13 +32,23 @@ realm Std {
             public fn NativeHandle() -> opaque { return self.handle; }
         }
 
-        fn ConditionCreate() -> opaque with native, cpp::name(wio::runtime::std_concurrency::ConditionCreate);
-        fn ConditionDestroy(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::ConditionDestroy);
-        fn ConditionWait(handle: opaque, mutex: opaque) with native, cpp::name(wio::runtime::std_concurrency::ConditionWait);
-        fn ConditionWaitFor(handle: opaque, mutex: opaque, milliseconds: u64) -> bool
-            with native, cpp::name(wio::runtime::std_concurrency::ConditionWaitFor);
-        fn ConditionNotifyOne(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::ConditionNotifyOne);
-        fn ConditionNotifyAll(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::ConditionNotifyAll);
+        [Native, CppName(wio::runtime::std_concurrency::ConditionCreate)]
+        fn ConditionCreate() -> opaque;
+
+        [Native, CppName(wio::runtime::std_concurrency::ConditionDestroy)]
+        fn ConditionDestroy(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::ConditionWait)]
+        fn ConditionWait(handle: opaque, mutex: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::ConditionWaitFor)]
+        fn ConditionWaitFor(handle: opaque, mutex: opaque, milliseconds: u64) -> bool;
+
+        [Native, CppName(wio::runtime::std_concurrency::ConditionNotifyOne)]
+        fn ConditionNotifyOne(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::ConditionNotifyAll)]
+        fn ConditionNotifyAll(handle: opaque);
 
         object ConditionVariable {
             private handle: opaque;
@@ -46,14 +65,26 @@ realm Std {
             public fn NotifyAll() { ConditionNotifyAll(self.handle); }
         }
 
-        fn AtomicCreate(initial: i64) -> opaque with native, cpp::name(wio::runtime::std_concurrency::AtomicI64Create);
-        fn AtomicDestroy(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::AtomicI64Destroy);
-        fn AtomicLoad(handle: opaque) -> i64 with native, cpp::name(wio::runtime::std_concurrency::AtomicI64Load);
-        fn AtomicStore(handle: opaque, value: i64) with native, cpp::name(wio::runtime::std_concurrency::AtomicI64Store);
-        fn AtomicExchange(handle: opaque, value: i64) -> i64 with native, cpp::name(wio::runtime::std_concurrency::AtomicI64Exchange);
-        fn AtomicAdd(handle: opaque, value: i64) -> i64 with native, cpp::name(wio::runtime::std_concurrency::AtomicI64Add);
-        fn AtomicCompareExchange(handle: opaque, expected: ref i64, desired: i64) -> bool
-            with native, cpp::name(wio::runtime::std_concurrency::AtomicI64CompareExchange);
+        [Native, CppName(wio::runtime::std_concurrency::AtomicI64Create)]
+        fn AtomicCreate(initial: i64) -> opaque;
+
+        [Native, CppName(wio::runtime::std_concurrency::AtomicI64Destroy)]
+        fn AtomicDestroy(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::AtomicI64Load)]
+        fn AtomicLoad(handle: opaque) -> i64;
+
+        [Native, CppName(wio::runtime::std_concurrency::AtomicI64Store)]
+        fn AtomicStore(handle: opaque, value: i64);
+
+        [Native, CppName(wio::runtime::std_concurrency::AtomicI64Exchange)]
+        fn AtomicExchange(handle: opaque, value: i64) -> i64;
+
+        [Native, CppName(wio::runtime::std_concurrency::AtomicI64Add)]
+        fn AtomicAdd(handle: opaque, value: i64) -> i64;
+
+        [Native, CppName(wio::runtime::std_concurrency::AtomicI64CompareExchange)]
+        fn AtomicCompareExchange(handle: opaque, expected: ref i64, desired: i64) -> bool;
 
         object AtomicI64 {
             private handle: opaque;
@@ -70,12 +101,20 @@ realm Std {
             }
         }
 
-        fn ThreadStart([Attribute::NativeCallback("retained", "any")] action: fn()) -> opaque
-            with native, cpp::name(wio::runtime::std_concurrency::ThreadStart);
-        fn ThreadJoinable(handle: opaque) -> bool with native, cpp::name(wio::runtime::std_concurrency::ThreadJoinable);
-        fn ThreadJoin(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::ThreadJoin);
-        fn ThreadDetach(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::ThreadDetach);
-        fn ThreadDestroy(handle: opaque) with native, cpp::name(wio::runtime::std_concurrency::ThreadDestroy);
+        [Native, CppName(wio::runtime::std_concurrency::ThreadStart)]
+        fn ThreadStart([Attribute::NativeCallback("retained", "any")] action: fn()) -> opaque;
+
+        [Native, CppName(wio::runtime::std_concurrency::ThreadJoinable)]
+        fn ThreadJoinable(handle: opaque) -> bool;
+
+        [Native, CppName(wio::runtime::std_concurrency::ThreadJoin)]
+        fn ThreadJoin(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::ThreadDetach)]
+        fn ThreadDetach(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_concurrency::ThreadDestroy)]
+        fn ThreadDestroy(handle: opaque);
 
         object Thread {
             private handle: opaque;
@@ -229,8 +268,11 @@ realm Std {
             public fn Cancel() { if (not self.completed) { self.completed = true; self.state.Close(); } }
         }
 
-        fn Sleep(milliseconds: u64) with native, cpp::name(wio::runtime::std_concurrency::SleepMilliseconds);
-        fn Yield() with native, cpp::name(wio::runtime::std_concurrency::Yield);
+        [Native, CppName(wio::runtime::std_concurrency::SleepMilliseconds)]
+        fn Sleep(milliseconds: u64);
+
+        [Native, CppName(wio::runtime::std_concurrency::Yield)]
+        fn Yield();
     }
     type Mutex = Concurrency::Mutex;
     type ConditionVariable = Concurrency::ConditionVariable;

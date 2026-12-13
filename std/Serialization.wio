@@ -7,20 +7,20 @@ realm Std {
         [native, cpp::name(wio::runtime::std_serialization::FormatJsonNumber)]
         fn FormatJsonNumber(value: f64) -> string;
 
-        @Native @CppName(wio::runtime::std_serialization::JsonEscape)
+        [Native, CppName(wio::runtime::std_serialization::JsonEscape)]
         fn EscapeJson(value: string) -> string;
 
-        @Native @CppName(wio::runtime::std_serialization::JsonQuote)
+        [Native, CppName(wio::runtime::std_serialization::JsonQuote)]
         fn QuoteJson(value: string) -> string;
 
-        @Native @CppName(wio::runtime::std_serialization::JsonUnquote)
+        [Native, CppName(wio::runtime::std_serialization::JsonUnquote)]
         fn UnquoteJson(value: string) -> string;
 
-        fn IsValidJsonNumber(value: string) -> bool
-            with native, cpp::name(wio::runtime::std_serialization::JsonNumberIsValid);
+        [Native, CppName(wio::runtime::std_serialization::JsonNumberIsValid)]
+        fn IsValidJsonNumber(value: string) -> bool;
 
-        fn IsJsonInteger(value: string) -> bool
-            with native, cpp::name(wio::runtime::std_serialization::JsonNumberIsInteger);
+        [Native, CppName(wio::runtime::std_serialization::JsonNumberIsInteger)]
+        fn IsJsonInteger(value: string) -> bool;
 
         // A format-neutral serialization capability. A codec carries two
         // statically typed functions; the same value may therefore have

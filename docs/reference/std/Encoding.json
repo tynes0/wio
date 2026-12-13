@@ -1,8 +1,8 @@
 {
   "name": "Encoding",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Encoding.wio",
-  "sourceSha256": "67ebc17beaa3b10910042d661e81b35aeb9bec8e6d081294bcfd3ab668d66bc8",
+  "sourceSha256": "11f8a4bd194801a3e3f8a8800df9a004806a8e81c6b696f4edd7245635dfffcf",
   "overview": {
     "en": "Hex, Base64 and URL byte-string encoding/decoding.",
     "tr": "Hex, Base64 ve URL byte-string kodlama/çözme."
@@ -78,7 +78,7 @@
         "en": "Encode bytes as hexadecimal text.",
         "tr": "Byte'ları onaltılı metne kodlar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_encoding::HexEncode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_encoding::HexEncode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -177,7 +177,7 @@
         "en": "Validate and decode hexadecimal text to bytes.",
         "tr": "Onaltılı metni doğrular ve byte'a çözer."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_encoding::HexDecode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_encoding::HexDecode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -221,7 +221,7 @@
         "en": "Encode the supplied bytes as Base64.",
         "tr": "Verilen byte'ları Base64 kodlar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_encoding::Base64Encode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_encoding::Base64Encode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -265,7 +265,7 @@
         "en": "Validate and decode Base64 input.",
         "tr": "Base64 girdisini doğrular ve çözer."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_encoding::Base64Decode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_encoding::Base64Decode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -309,7 +309,7 @@
         "en": "Percent-encode the declared URL byte-string data.",
         "tr": "URL byte-string verisini percent-encode eder."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_encoding::UrlEncode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_encoding::UrlEncode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -353,7 +353,7 @@
         "en": "Validate and decode percent-encoded byte-string data.",
         "tr": "Percent-encoded byte-string verisini doğrular ve çözer."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_encoding::UrlDecode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_encoding::UrlDecode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],

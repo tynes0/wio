@@ -1,11 +1,11 @@
 # Native App
 
-This example shows the smallest practical `@Native` application.
+This example shows the smallest practical `[Native]` application.
 
 It demonstrates:
 
 - a Wio executable target
-- `@Native`, `@CppHeader`, and `@CppName`
+- `[Native, CppHeader(...), CppName(...)]`
 - native include and source layout under `native/`
 - the direct `wio project run` path
 

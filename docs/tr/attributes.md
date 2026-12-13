@@ -5,6 +5,14 @@ davranışı ekler. Kanonik ekleme `[Attribute]` biçimidir; gruplu veya üst ü
 yazılabilir. `[Native]`/`[native]` ve `CppName`/`cpp::name` gibi yerleşik takma
 adlar belgelenmiş sözleşmeye gider; kullanıcı isimleri harf duyarsız hâle gelmez.
 
+Standart kütüphane, proje şablonları ve iki binding üreticisi de köşeli
+parantez kullanır. Attribute’ları bildirimin üstüne yazın. Kapsam içindeki
+header’lar için `using cpp::header(...);` kullanmaya devam edin. Derleyici
+eski projelerdeki `@Name` ve sonda kullanılan `with` biçimlerini hâlâ okur.
+`use @CppHeader("engine.h");` yerine aşağıdaki header satırını kullanın.
+`fn Count() -> u64 with native;` için `[Native]` ifadesini
+`fn Count() -> u64;` satırının üstüne taşıyın. Gruplarken sırayı koruyun.
+
 ```wio
 using cpp::header("engine.h");
 

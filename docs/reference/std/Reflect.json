@@ -1,8 +1,8 @@
 {
   "name": "Reflect",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Reflect.wio",
-  "sourceSha256": "5964aba71f39e17ea640e5fa83c2c906dff5477a867c2afc4b375a4e4f3bcfe6",
+  "sourceSha256": "402b8adde606ec9001d69fe9f989bca91c37cfdc8007b32bb3bd828756986192",
   "overview": {
     "en": "Type, member, generic, attribute and behavioral-pipeline descriptions plus enum/flagset reflection.",
     "tr": "Tür, üye, generic, attribute, davranış hattı betimlemesi ve enum/flagset reflection."
@@ -73,13 +73,13 @@
       "qualified": "Std::Reflect::Kind",
       "signature": "enum Kind",
       "visibility": "public",
-      "line": 11,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
         "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
       },
-      "attributes": "[Native]\n        [Type(u8)]\n        [CppName(wio::runtime::ReflectedTypeKind)]",
+      "attributes": "[Native, Type(u8), CppName(wio::runtime::ReflectedTypeKind)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -97,7 +97,7 @@
       "qualified": "Std::Reflect::Kind::unknown",
       "signature": "unknown = 0u8",
       "visibility": "public",
-      "line": 12,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -121,7 +121,7 @@
       "qualified": "Std::Reflect::Kind::primitive_type",
       "signature": "primitive_type = 1u8",
       "visibility": "public",
-      "line": 13,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -145,7 +145,7 @@
       "qualified": "Std::Reflect::Kind::enum_type",
       "signature": "enum_type = 2u8",
       "visibility": "public",
-      "line": 14,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -169,7 +169,7 @@
       "qualified": "Std::Reflect::Kind::flagset_type",
       "signature": "flagset_type = 3u8",
       "visibility": "public",
-      "line": 15,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -193,7 +193,7 @@
       "qualified": "Std::Reflect::Kind::component_type",
       "signature": "component_type = 4u8",
       "visibility": "public",
-      "line": 16,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -217,7 +217,7 @@
       "qualified": "Std::Reflect::Kind::object_type",
       "signature": "object_type = 5u8",
       "visibility": "public",
-      "line": 17,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -241,7 +241,7 @@
       "qualified": "Std::Reflect::Kind::interface_type",
       "signature": "interface_type = 6u8",
       "visibility": "public",
-      "line": 18,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -265,7 +265,7 @@
       "qualified": "Std::Reflect::Kind::array_type",
       "signature": "array_type = 7u8",
       "visibility": "public",
-      "line": 19,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -289,7 +289,7 @@
       "qualified": "Std::Reflect::Kind::dictionary_type",
       "signature": "dictionary_type = 8u8",
       "visibility": "public",
-      "line": 20,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -313,7 +313,7 @@
       "qualified": "Std::Reflect::Kind::reference_type",
       "signature": "reference_type = 9u8",
       "visibility": "public",
-      "line": 21,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -337,7 +337,7 @@
       "qualified": "Std::Reflect::FieldInfo",
       "signature": "component FieldInfo",
       "visibility": "public",
-      "line": 24,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -361,7 +361,7 @@
       "qualified": "Std::Reflect::FieldInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 25,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -385,7 +385,7 @@
       "qualified": "Std::Reflect::FieldInfo::typeName",
       "signature": "typeName: string",
       "visibility": "public",
-      "line": 26,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -409,7 +409,7 @@
       "qualified": "Std::Reflect::FieldInfo::access",
       "signature": "access: string",
       "visibility": "public",
-      "line": 27,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -433,7 +433,7 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo",
       "signature": "component BehavioralProcessorInfo",
       "visibility": "public",
-      "line": 30,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -457,7 +457,7 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::attributeName",
       "signature": "attributeName: string",
       "visibility": "public",
-      "line": 31,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -481,7 +481,7 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::processorType",
       "signature": "processorType: string",
       "visibility": "public",
-      "line": 32,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -505,7 +505,7 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::phase",
       "signature": "phase: string",
       "visibility": "public",
-      "line": 33,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -529,7 +529,7 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::hook",
       "signature": "hook: string",
       "visibility": "public",
-      "line": 34,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -553,7 +553,7 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::mode",
       "signature": "mode: string",
       "visibility": "public",
-      "line": 35,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -577,7 +577,7 @@
       "qualified": "Std::Reflect::MethodInfo",
       "signature": "component MethodInfo",
       "visibility": "public",
-      "line": 38,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -601,7 +601,7 @@
       "qualified": "Std::Reflect::MethodInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 39,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -625,7 +625,7 @@
       "qualified": "Std::Reflect::MethodInfo::signature",
       "signature": "signature: string",
       "visibility": "public",
-      "line": 40,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -649,7 +649,7 @@
       "qualified": "Std::Reflect::MethodInfo::access",
       "signature": "access: string",
       "visibility": "public",
-      "line": 41,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -673,7 +673,7 @@
       "qualified": "Std::Reflect::MethodInfo::behavioralPipeline",
       "signature": "behavioralPipeline: BehavioralProcessorInfo[]",
       "visibility": "public",
-      "line": 42,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -697,7 +697,7 @@
       "qualified": "Std::Reflect::TypeInfo",
       "signature": "component TypeInfo",
       "visibility": "public",
-      "line": 45,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -721,7 +721,7 @@
       "qualified": "Std::Reflect::TypeInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 46,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -745,7 +745,7 @@
       "qualified": "Std::Reflect::TypeInfo::kind",
       "signature": "kind: Kind",
       "visibility": "public",
-      "line": 47,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -769,7 +769,7 @@
       "qualified": "Std::Reflect::TypeInfo::size",
       "signature": "size: usize",
       "visibility": "public",
-      "line": 48,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -793,7 +793,7 @@
       "qualified": "Std::Reflect::TypeInfo::alignment",
       "signature": "alignment: usize",
       "visibility": "public",
-      "line": 49,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -817,7 +817,7 @@
       "qualified": "Std::Reflect::TypeInfo::genericParameters",
       "signature": "genericParameters: string[]",
       "visibility": "public",
-      "line": 50,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -841,7 +841,7 @@
       "qualified": "Std::Reflect::TypeInfo::genericArguments",
       "signature": "genericArguments: string[]",
       "visibility": "public",
-      "line": 51,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -865,7 +865,7 @@
       "qualified": "Std::Reflect::TypeInfo::fields",
       "signature": "fields: FieldInfo[]",
       "visibility": "public",
-      "line": 52,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -889,7 +889,7 @@
       "qualified": "Std::Reflect::TypeInfo::methods",
       "signature": "methods: MethodInfo[]",
       "visibility": "public",
-      "line": 53,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -913,7 +913,7 @@
       "qualified": "Std::Reflect::TypeInfo::baseTypes",
       "signature": "baseTypes: string[]",
       "visibility": "public",
-      "line": 54,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -937,7 +937,7 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo",
       "signature": "component AttributeArgumentInfo",
       "visibility": "public",
-      "line": 57,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -961,7 +961,7 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 58,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -985,7 +985,7 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::typeName",
       "signature": "typeName: string",
       "visibility": "public",
-      "line": 59,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1009,7 +1009,7 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::value",
       "signature": "value: string",
       "visibility": "public",
-      "line": 60,
+      "line": 58,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1033,7 +1033,7 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::usedDefault",
       "signature": "usedDefault: bool",
       "visibility": "public",
-      "line": 61,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1057,7 +1057,7 @@
       "qualified": "Std::Reflect::AttributeInfo",
       "signature": "component AttributeInfo",
       "visibility": "public",
-      "line": 64,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -1081,7 +1081,7 @@
       "qualified": "Std::Reflect::AttributeInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 65,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1105,7 +1105,7 @@
       "qualified": "Std::Reflect::AttributeInfo::stableTypeId",
       "signature": "stableTypeId: u64",
       "visibility": "public",
-      "line": 66,
+      "line": 64,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1129,7 +1129,7 @@
       "qualified": "Std::Reflect::AttributeInfo::retention",
       "signature": "retention: string",
       "visibility": "public",
-      "line": 67,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1153,7 +1153,7 @@
       "qualified": "Std::Reflect::AttributeInfo::origin",
       "signature": "origin: string",
       "visibility": "public",
-      "line": 68,
+      "line": 66,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1177,7 +1177,7 @@
       "qualified": "Std::Reflect::AttributeInfo::arguments",
       "signature": "arguments: AttributeArgumentInfo[]",
       "visibility": "public",
-      "line": 69,
+      "line": 67,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1201,13 +1201,13 @@
       "qualified": "Std::Reflect::TypeName",
       "signature": "fn TypeName<T>() -> string",
       "visibility": "public",
-      "line": 74,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Return the reflected type name without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden reflected tür adı bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedTypeName)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeName)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1235,13 +1235,13 @@
       "qualified": "Std::Reflect::TypeKind",
       "signature": "fn TypeKind<T>() -> Kind",
       "visibility": "public",
-      "line": 78,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Return the reflected type category without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden reflected tür kategorisi bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedKind)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedKind)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1269,13 +1269,13 @@
       "qualified": "Std::Reflect::TypeSize",
       "signature": "fn TypeSize<T>() -> usize",
       "visibility": "public",
-      "line": 82,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Return the target type storage size without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden hedef tür depolama boyutu bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedSize)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedSize)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1303,13 +1303,13 @@
       "qualified": "Std::Reflect::TypeAlignment",
       "signature": "fn TypeAlignment<T>() -> usize",
       "visibility": "public",
-      "line": 86,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Return the target type alignment without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden hedef tür hizalaması bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedAlignment)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedAlignment)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1337,13 +1337,13 @@
       "qualified": "Std::Reflect::FieldCount",
       "signature": "fn FieldCount<T>() -> usize",
       "visibility": "public",
-      "line": 90,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Return the declared field count without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden bildirilen alan sayısı bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldCount)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedFieldCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1371,13 +1371,13 @@
       "qualified": "Std::Reflect::FieldNames",
       "signature": "fn FieldNames<T>() -> string[]",
       "visibility": "public",
-      "line": 94,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Return field names without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden alan adları bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldNames)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedFieldNames)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1405,13 +1405,13 @@
       "qualified": "Std::Reflect::FieldTypes",
       "signature": "fn FieldTypes<T>() -> string[]",
       "visibility": "public",
-      "line": 98,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Return field type names without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden alan tür adları bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldTypes)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedFieldTypes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1439,13 +1439,13 @@
       "qualified": "Std::Reflect::FieldAccess",
       "signature": "fn FieldAccess<T>() -> string[]",
       "visibility": "public",
-      "line": 102,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Return field visibility without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden alan görünürlüğü bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldAccess)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedFieldAccess)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1473,13 +1473,13 @@
       "qualified": "Std::Reflect::MethodCount",
       "signature": "fn MethodCount<T>() -> usize",
       "visibility": "public",
-      "line": 106,
+      "line": 95,
       "modifiers": [],
       "description": {
         "en": "Return the declared method count without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden bildirilen metot sayısı bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodCount)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1507,13 +1507,13 @@
       "qualified": "Std::Reflect::MethodNames",
       "signature": "fn MethodNames<T>() -> string[]",
       "visibility": "public",
-      "line": 110,
+      "line": 98,
       "modifiers": [],
       "description": {
         "en": "Return method names without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden metot adları bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodNames)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodNames)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1541,13 +1541,13 @@
       "qualified": "Std::Reflect::MethodSignatures",
       "signature": "fn MethodSignatures<T>() -> string[]",
       "visibility": "public",
-      "line": 114,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Return method signatures without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden metot imzaları bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodSignatures)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodSignatures)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1575,13 +1575,13 @@
       "qualified": "Std::Reflect::MethodAccess",
       "signature": "fn MethodAccess<T>() -> string[]",
       "visibility": "public",
-      "line": 118,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Return method visibility without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden metot görünürlüğü bilgisini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodAccess)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodAccess)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1609,7 +1609,7 @@
       "qualified": "Std::Reflect::MethodBehaviorAttributeNamesNative",
       "signature": "fn MethodBehaviorAttributeNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 121,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Return behavioral attribute names without granting additional access to stored values.",
@@ -1643,7 +1643,7 @@
       "qualified": "Std::Reflect::MethodBehaviorProcessorTypesNative",
       "signature": "fn MethodBehaviorProcessorTypesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 124,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Return selected behavioral processor type names without granting additional access to stored values.",
@@ -1677,7 +1677,7 @@
       "qualified": "Std::Reflect::MethodBehaviorPhasesNative",
       "signature": "fn MethodBehaviorPhasesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 127,
+      "line": 113,
       "modifiers": [],
       "description": {
         "en": "Return behavioral processor phases without granting additional access to stored values.",
@@ -1711,7 +1711,7 @@
       "qualified": "Std::Reflect::MethodBehaviorHooksNative",
       "signature": "fn MethodBehaviorHooksNative<T>() -> string[]",
       "visibility": "public",
-      "line": 130,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Return behavioral hook names without granting additional access to stored values.",
@@ -1745,7 +1745,7 @@
       "qualified": "Std::Reflect::MethodBehaviorModesNative",
       "signature": "fn MethodBehaviorModesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 133,
+      "line": 119,
       "modifiers": [],
       "description": {
         "en": "Return behavioral processor modes without granting additional access to stored values.",
@@ -1779,7 +1779,7 @@
       "qualified": "Std::Reflect::MethodBehaviorOffsetsNative",
       "signature": "fn MethodBehaviorOffsetsNative<T>() -> usize[]",
       "visibility": "public",
-      "line": 136,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Return method boundaries in flattened pipeline data without granting additional access to stored values.",
@@ -1813,13 +1813,13 @@
       "qualified": "Std::Reflect::BaseTypes",
       "signature": "fn BaseTypes<T>() -> string[]",
       "visibility": "public",
-      "line": 140,
+      "line": 125,
       "modifiers": [],
       "description": {
         "en": "Return reflected base/interface type identities.",
         "tr": "Reflected taban/interface tür kimliklerini döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedBaseTypes)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedBaseTypes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1847,13 +1847,13 @@
       "qualified": "Std::Reflect::GenericParameterNames",
       "signature": "fn GenericParameterNames<T>() -> string[]",
       "visibility": "public",
-      "line": 142,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Return declared generic parameter names.",
         "tr": "Bildirilen generic parametre adlarını döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::ReflectedGenericParameterNames)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedGenericParameterNames)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1881,13 +1881,13 @@
       "qualified": "Std::Reflect::GenericArguments",
       "signature": "fn GenericArguments<T>() -> string[]",
       "visibility": "public",
-      "line": 145,
+      "line": 131,
       "modifiers": [],
       "description": {
         "en": "Return the concrete reflected generic arguments.",
         "tr": "Somut reflected generic argümanları döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::ReflectedGenericArguments)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedGenericArguments)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1915,13 +1915,13 @@
       "qualified": "Std::Reflect::TypeAttributes",
       "signature": "fn TypeAttributes<T>() -> string[]",
       "visibility": "public",
-      "line": 148,
+      "line": 134,
       "modifiers": [],
       "description": {
         "en": "Return retained type attributes without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden tutulan tür attribute kayıtları bilgisini döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::ReflectedTypeAttributes)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1949,7 +1949,7 @@
       "qualified": "Std::Reflect::TypeAttributeNamesNative",
       "signature": "fn TypeAttributeNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 152,
+      "line": 137,
       "modifiers": [],
       "description": {
         "en": "Return retained attribute names without granting additional access to stored values.",
@@ -1983,7 +1983,7 @@
       "qualified": "Std::Reflect::TypeAttributeStableIdsNative",
       "signature": "fn TypeAttributeStableIdsNative<T>() -> u64[]",
       "visibility": "public",
-      "line": 155,
+      "line": 140,
       "modifiers": [],
       "description": {
         "en": "Return stable attribute type identities without granting additional access to stored values.",
@@ -2017,7 +2017,7 @@
       "qualified": "Std::Reflect::TypeAttributeRetentionsNative",
       "signature": "fn TypeAttributeRetentionsNative<T>() -> string[]",
       "visibility": "public",
-      "line": 158,
+      "line": 143,
       "modifiers": [],
       "description": {
         "en": "Return attribute retention categories without granting additional access to stored values.",
@@ -2051,7 +2051,7 @@
       "qualified": "Std::Reflect::TypeAttributeOriginsNative",
       "signature": "fn TypeAttributeOriginsNative<T>() -> string[]",
       "visibility": "public",
-      "line": 161,
+      "line": 146,
       "modifiers": [],
       "description": {
         "en": "Return attribute origin/composition metadata without granting additional access to stored values.",
@@ -2085,7 +2085,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentNamesNative",
       "signature": "fn TypeAttributeArgumentNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 164,
+      "line": 149,
       "modifiers": [],
       "description": {
         "en": "Return flattened attribute argument names without granting additional access to stored values.",
@@ -2119,7 +2119,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentTypesNative",
       "signature": "fn TypeAttributeArgumentTypesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 167,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Return flattened attribute argument types without granting additional access to stored values.",
@@ -2153,7 +2153,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentValuesNative",
       "signature": "fn TypeAttributeArgumentValuesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 170,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Return serialized attribute argument values without granting additional access to stored values.",
@@ -2187,7 +2187,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentUsedDefaultsNative",
       "signature": "fn TypeAttributeArgumentUsedDefaultsNative<T>() -> u8[]",
       "visibility": "public",
-      "line": 173,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Return which attribute arguments used defaults without granting additional access to stored values.",
@@ -2221,7 +2221,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentOffsetsNative",
       "signature": "fn TypeAttributeArgumentOffsetsNative<T>() -> usize[]",
       "visibility": "public",
-      "line": 176,
+      "line": 161,
       "modifiers": [],
       "description": {
         "en": "Return argument boundaries per attribute without granting additional access to stored values.",
@@ -2255,7 +2255,7 @@
       "qualified": "Std::Reflect::TypeAttributeInfo",
       "signature": "fn TypeAttributeInfo<T>() -> AttributeInfo[]",
       "visibility": "public",
-      "line": 178,
+      "line": 163,
       "modifiers": [],
       "description": {
         "en": "Return structured type-attribute records without granting additional access to stored values.",
@@ -2289,13 +2289,13 @@
       "qualified": "Std::Reflect::FieldAttributeNamesNative",
       "signature": "fn FieldAttributeNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 214,
+      "line": 200,
       "modifiers": [],
       "description": {
         "en": "Return flattened field-attribute names without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden düzleştirilmiş alan-attribute adları bilgisini döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::ReflectedFieldAttributeNames)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedFieldAttributeNames)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2323,13 +2323,13 @@
       "qualified": "Std::Reflect::FieldAttributeOffsetsNative",
       "signature": "fn FieldAttributeOffsetsNative<T>() -> usize[]",
       "visibility": "public",
-      "line": 217,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Return field boundaries in flattened attribute data without granting additional access to stored values.",
         "tr": "Saklı değerlere ek erişim vermeden düz attribute verisinde alan sınırları bilgisini döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::ReflectedFieldAttributeOffsets)]",
+      "attributes": "[Native, CppName(wio::runtime::ReflectedFieldAttributeOffsets)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2357,7 +2357,7 @@
       "qualified": "Std::Reflect::FieldAttributes",
       "signature": "fn FieldAttributes<T>(fieldName: string) -> string[]",
       "visibility": "public",
-      "line": 220,
+      "line": 205,
       "modifiers": [],
       "description": {
         "en": "Return retained field attributes without granting additional access to stored values.",
@@ -2403,7 +2403,7 @@
       "qualified": "Std::Reflect::MethodBehavioralPipeline",
       "signature": "fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[]",
       "visibility": "public",
-      "line": 240,
+      "line": 225,
       "modifiers": [],
       "description": {
         "en": "Return the normalized method behavioral pipeline without granting additional access to stored values.",
@@ -2449,7 +2449,7 @@
       "qualified": "Std::Reflect::Describe",
       "signature": "fn Describe<T>() -> TypeInfo",
       "visibility": "public",
-      "line": 271,
+      "line": 256,
       "modifiers": [],
       "description": {
         "en": "Build the reflected type descriptor from the declared metadata.",
@@ -2483,13 +2483,13 @@
       "qualified": "Std::Reflect::Count",
       "signature": "fn Count<T>() -> usize",
       "visibility": "public",
-      "line": 312,
+      "line": 296,
       "modifiers": [],
       "description": {
         "en": "Report the number of contained items.",
         "tr": "İçerilen öğe sayısını bildirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumCount)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2517,13 +2517,13 @@
       "qualified": "Std::Reflect::Name",
       "signature": "fn Name<T>(value: T) -> string",
       "visibility": "public",
-      "line": 316,
+      "line": 299,
       "modifiers": [],
       "description": {
         "en": "Return the declared stored/reflected name.",
         "tr": "Bildirilen saklı/reflected adı döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumName)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumName)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2563,13 +2563,13 @@
       "qualified": "Std::Reflect::Value",
       "signature": "fn Value<T>(index: usize) -> T",
       "visibility": "public",
-      "line": 320,
+      "line": 302,
       "modifiers": [],
       "description": {
         "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
         "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumValue)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2609,13 +2609,13 @@
       "qualified": "Std::Reflect::Index",
       "signature": "fn Index<T>(value: T) -> isize",
       "visibility": "public",
-      "line": 324,
+      "line": 305,
       "modifiers": [],
       "description": {
         "en": "Return the declared selected/reflected position.",
         "tr": "Bildirilen seçilmiş/reflected konumu döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumIndex)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumIndex)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2655,13 +2655,13 @@
       "qualified": "Std::Reflect::UnderlyingType",
       "signature": "fn UnderlyingType<T>() -> string",
       "visibility": "public",
-      "line": 328,
+      "line": 308,
       "modifiers": [],
       "description": {
         "en": "Return the declared underlying enum/flagset type metadata.",
         "tr": "Bildirilen enum/flagset alt tür metadata'sını döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumUnderlyingTypeName)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumUnderlyingTypeName)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2689,13 +2689,13 @@
       "qualified": "Std::Reflect::Size",
       "signature": "fn Size<T>() -> usize",
       "visibility": "public",
-      "line": 332,
+      "line": 311,
       "modifiers": [],
       "description": {
         "en": "Report the owner's size under the declared units.",
         "tr": "Sahibin boyutunu belirtilen birimle bildirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumSize)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumSize)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2723,13 +2723,13 @@
       "qualified": "Std::Reflect::IsValid",
       "signature": "fn IsValid<T>(value: T) -> bool",
       "visibility": "public",
-      "line": 336,
+      "line": 314,
       "modifiers": [],
       "description": {
         "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
         "tr": "Her bit desenini geçerli saymadan handle/değeri doğrular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumIsValid)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumIsValid)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2769,13 +2769,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i8, output: ref T) -> bool",
       "visibility": "public",
-      "line": 340,
+      "line": 317,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2826,13 +2826,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i8) -> T",
       "visibility": "public",
-      "line": 344,
+      "line": 320,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2872,13 +2872,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i16, output: ref T) -> bool",
       "visibility": "public",
-      "line": 348,
+      "line": 323,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2929,13 +2929,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i16) -> T",
       "visibility": "public",
-      "line": 352,
+      "line": 326,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2975,13 +2975,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i32, output: ref T) -> bool",
       "visibility": "public",
-      "line": 356,
+      "line": 329,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3032,13 +3032,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i32) -> T",
       "visibility": "public",
-      "line": 360,
+      "line": 332,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3078,13 +3078,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i64, output: ref T) -> bool",
       "visibility": "public",
-      "line": 364,
+      "line": 335,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3135,13 +3135,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i64) -> T",
       "visibility": "public",
-      "line": 368,
+      "line": 338,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3181,13 +3181,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: isize, output: ref T) -> bool",
       "visibility": "public",
-      "line": 372,
+      "line": 341,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3238,13 +3238,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: isize) -> T",
       "visibility": "public",
-      "line": 376,
+      "line": 344,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3284,13 +3284,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u8, output: ref T) -> bool",
       "visibility": "public",
-      "line": 380,
+      "line": 347,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3341,13 +3341,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u8) -> T",
       "visibility": "public",
-      "line": 384,
+      "line": 350,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3387,13 +3387,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u16, output: ref T) -> bool",
       "visibility": "public",
-      "line": 388,
+      "line": 353,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3444,13 +3444,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u16) -> T",
       "visibility": "public",
-      "line": 392,
+      "line": 356,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3490,13 +3490,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u32, output: ref T) -> bool",
       "visibility": "public",
-      "line": 396,
+      "line": 359,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3547,13 +3547,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u32) -> T",
       "visibility": "public",
-      "line": 400,
+      "line": 362,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3593,13 +3593,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u64, output: ref T) -> bool",
       "visibility": "public",
-      "line": 404,
+      "line": 365,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3650,13 +3650,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u64) -> T",
       "visibility": "public",
-      "line": 408,
+      "line": 368,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3696,13 +3696,13 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: usize, output: ref T) -> bool",
       "visibility": "public",
-      "line": 412,
+      "line": 371,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumTryFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3753,13 +3753,13 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: usize) -> T",
       "visibility": "public",
-      "line": 416,
+      "line": 374,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
         "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "attributes": "[Native, CppName(wio::runtime::EnumFromRaw)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -3799,7 +3799,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i8) -> Std::Option<T>",
       "visibility": "public",
-      "line": 418,
+      "line": 376,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3845,7 +3845,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i16) -> Std::Option<T>",
       "visibility": "public",
-      "line": 424,
+      "line": 382,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3891,7 +3891,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i32) -> Std::Option<T>",
       "visibility": "public",
-      "line": 430,
+      "line": 388,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3937,7 +3937,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 436,
+      "line": 394,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3983,7 +3983,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: isize) -> Std::Option<T>",
       "visibility": "public",
-      "line": 442,
+      "line": 400,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4029,7 +4029,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u8) -> Std::Option<T>",
       "visibility": "public",
-      "line": 448,
+      "line": 406,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4075,7 +4075,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u16) -> Std::Option<T>",
       "visibility": "public",
-      "line": 454,
+      "line": 412,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4121,7 +4121,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u32) -> Std::Option<T>",
       "visibility": "public",
-      "line": 460,
+      "line": 418,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4167,7 +4167,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 466,
+      "line": 424,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4213,7 +4213,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: usize) -> Std::Option<T>",
       "visibility": "public",
-      "line": 472,
+      "line": 430,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4259,7 +4259,7 @@
       "qualified": "Std::Reflect::Has",
       "signature": "fn Has<T>(value: T, mask: T) -> bool",
       "visibility": "public",
-      "line": 478,
+      "line": 436,
       "modifiers": [],
       "description": {
         "en": "Test whether all requested members/bits are present.",
@@ -4316,7 +4316,7 @@
       "qualified": "Std::Reflect::HasAny",
       "signature": "fn HasAny<T>(value: T, mask: T) -> bool",
       "visibility": "public",
-      "line": 482,
+      "line": 440,
       "modifiers": [],
       "description": {
         "en": "Test whether at least one requested bit is present.",
@@ -4373,7 +4373,7 @@
       "qualified": "Std::Reflect::With",
       "signature": "fn With<T>(value: T, mask: T) -> T",
       "visibility": "public",
-      "line": 486,
+      "line": 444,
       "modifiers": [],
       "description": {
         "en": "Produce a value containing the specified addition.",
@@ -4430,7 +4430,7 @@
       "qualified": "Std::Reflect::Without",
       "signature": "fn Without<T>(value: T, mask: T) -> T",
       "visibility": "public",
-      "line": 490,
+      "line": 448,
       "modifiers": [],
       "description": {
         "en": "Produce a value without the specified member/bits.",
@@ -4487,7 +4487,7 @@
       "qualified": "Std::Reflect::Toggle",
       "signature": "fn Toggle<T>(value: T, mask: T) -> T",
       "visibility": "public",
-      "line": 494,
+      "line": 452,
       "modifiers": [],
       "description": {
         "en": "Produce the flagset value with the supplied bits inverted.",
@@ -4544,7 +4544,7 @@
       "qualified": "Std::Reflect::Clear",
       "signature": "fn Clear<T>(value: T) -> T",
       "visibility": "public",
-      "line": 498,
+      "line": 456,
       "modifiers": [],
       "description": {
         "en": "Clear the receiver or produce the cleared value as its signature specifies.",

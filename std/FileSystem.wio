@@ -7,7 +7,7 @@ realm Std {
         using cpp::header("std_fs.h");
         using cpp::header("std_async_fs.h");
 
-        @Type(i32)
+        [Type(i32)]
         enum Error {
             fs_none = 0,
             fs_invalid_path = 1,
@@ -31,100 +31,166 @@ realm Std {
             executable: bool;
         }
 
-        @Native @CppName(wio::runtime::std_fs::Exists) fn Exists(path: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::IsFile) fn IsFile(path: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::IsDirectory) fn IsDirectory(path: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::IsDirectoryEmpty) fn IsDirectoryEmpty(path: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::IsExecutable) fn IsExecutable(path: string) -> bool;
+        [Native, CppName(wio::runtime::std_fs::Exists)]
+        fn Exists(path: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::IsFile)]
+        fn IsFile(path: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::IsDirectory)]
+        fn IsDirectory(path: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::IsDirectoryEmpty)]
+        fn IsDirectoryEmpty(path: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::IsExecutable)]
+        fn IsExecutable(path: string) -> bool;
 
         // Compatibility/raw primitives. New code should use the Result-returning
         // names below; Try* intentionally discards structured error details.
-        @Native @CppName(wio::runtime::std_fs::CreateDirectories) fn TryCreateDirectories(path: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::Remove) fn TryRemove(path: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::RemoveAll) fn TryRemoveAll(path: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::CopyFile) fn TryCopyFile(source: string, target: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::CopyRecursive) fn TryCopyRecursive(source: string, target: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::MoveFile) fn TryMoveFile(source: string, target: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::ListFilesRecursive) fn ListFilesRecursiveRaw(path: string) -> string[];
-        @Native @CppName(wio::runtime::std_fs::CurrentPath) fn CurrentPathRaw() -> string;
-        @Native @CppName(wio::runtime::std_fs::ReadText) fn ReadTextRaw(path: string) -> string;
-        @Native @CppName(wio::runtime::std_fs::WriteText) fn TryWriteText(path: string, text: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::AppendText) fn TryAppendText(path: string, text: string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::SetExecutable) fn TrySetExecutable(path: string, executable: bool) -> bool;
-        @Native @CppName(wio::runtime::std_fs::FileSize) fn FileSizeRaw(path: string) -> i64;
-        @Native @CppName(wio::runtime::std_fs::LastWriteTime) fn LastWriteTimeRaw(path: string) -> i64;
+        [Native, CppName(wio::runtime::std_fs::CreateDirectories)]
+        fn TryCreateDirectories(path: string) -> bool;
 
-        @Native @CppName(wio::runtime::std_fs::TryCurrentPathResult)
+        [Native, CppName(wio::runtime::std_fs::Remove)]
+        fn TryRemove(path: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::RemoveAll)]
+        fn TryRemoveAll(path: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::CopyFile)]
+        fn TryCopyFile(source: string, target: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::CopyRecursive)]
+        fn TryCopyRecursive(source: string, target: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::MoveFile)]
+        fn TryMoveFile(source: string, target: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::ListFilesRecursive)]
+        fn ListFilesRecursiveRaw(path: string) -> string[];
+
+        [Native, CppName(wio::runtime::std_fs::CurrentPath)]
+        fn CurrentPathRaw() -> string;
+
+        [Native, CppName(wio::runtime::std_fs::ReadText)]
+        fn ReadTextRaw(path: string) -> string;
+
+        [Native, CppName(wio::runtime::std_fs::WriteText)]
+        fn TryWriteText(path: string, text: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::AppendText)]
+        fn TryAppendText(path: string, text: string) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::SetExecutable)]
+        fn TrySetExecutable(path: string, executable: bool) -> bool;
+
+        [Native, CppName(wio::runtime::std_fs::FileSize)]
+        fn FileSizeRaw(path: string) -> i64;
+
+        [Native, CppName(wio::runtime::std_fs::LastWriteTime)]
+        fn LastWriteTimeRaw(path: string) -> i64;
+
+        [Native, CppName(wio::runtime::std_fs::TryCurrentPathResult)]
         fn CurrentPathNative(value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryCreateDirectoriesResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryCreateDirectoriesResult)]
         fn CreateDirectoriesNative(path: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryRemoveResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryRemoveResult)]
         fn RemoveNative(path: string, removed: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryRemoveAllResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryRemoveAllResult)]
         fn RemoveAllNative(path: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryCopyFileResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryCopyFileResult)]
         fn CopyFileNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryCopyRecursiveResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryCopyRecursiveResult)]
         fn CopyRecursiveNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryMoveFileResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryMoveFileResult)]
         fn MoveFileNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryReplaceFileAtomicResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryReplaceFileAtomicResult)]
         fn ReplaceFileAtomicNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryListFilesRecursiveResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryListFilesRecursiveResult)]
         fn ListFilesRecursiveNative(path: string, value: ref string[], error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryReadTextResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryReadTextResult)]
         fn ReadTextNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryWriteTextResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryWriteTextResult)]
         fn WriteTextNative(path: string, text: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryAppendTextResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryAppendTextResult)]
         fn AppendTextNative(path: string, text: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TrySetExecutableResult)
+
+        [Native, CppName(wio::runtime::std_fs::TrySetExecutableResult)]
         fn SetExecutableNative(path: string, executable: bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryFileSizeResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryFileSizeResult)]
         fn FileSizeNative(path: string, value: ref i64, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryLastWriteTimeResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryLastWriteTimeResult)]
         fn LastWriteTimeNative(path: string, value: ref i64, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
-        @Native @CppName(wio::runtime::std_fs::TryMetadataResult)
+
+        [Native, CppName(wio::runtime::std_fs::TryMetadataResult)]
         fn MetadataNative(path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
 
-        fn ReadTextAsyncNative(path: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::ReadText);
-        fn WriteTextAsyncNative(path: string, text: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::WriteText);
-        fn AppendTextAsyncNative(path: string, text: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::AppendText);
-        fn CreateDirectoriesAsyncNative(path: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::CreateDirectories);
-        fn RemoveAsyncNative(path: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::Remove);
-        fn RemoveAllAsyncNative(path: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::RemoveAll);
-        fn CopyFileAsyncNative(source: string, target: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::CopyFile);
-        fn MoveFileAsyncNative(source: string, target: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::MoveFile);
-        fn ReplaceFileAtomicAsyncNative(source: string, target: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::ReplaceFileAtomic);
-        fn ListFilesRecursiveAsyncNative(path: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::ListFilesRecursive);
-        fn MetadataAsyncNative(path: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_fs::Metadata);
+        [Native, CppName(wio::runtime::std_async_fs::ReadText)]
+        fn ReadTextAsyncNative(path: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::WriteText)]
+        fn WriteTextAsyncNative(path: string, text: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::AppendText)]
+        fn AppendTextAsyncNative(path: string, text: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::CreateDirectories)]
+        fn CreateDirectoriesAsyncNative(path: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::Remove)]
+        fn RemoveAsyncNative(path: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::RemoveAll)]
+        fn RemoveAllAsyncNative(path: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::CopyFile)]
+        fn CopyFileAsyncNative(source: string, target: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::MoveFile)]
+        fn MoveFileAsyncNative(source: string, target: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::ReplaceFileAtomic)]
+        fn ReplaceFileAtomicAsyncNative(source: string, target: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::ListFilesRecursive)]
+        fn ListFilesRecursiveAsyncNative(path: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::Metadata)]
+        fn MetadataAsyncNative(path: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_fs::DecodeUnit)]
         fn DecodeAsyncUnit(payload: string, succeeded: ref bool, error: ref i32,
-            nativeError: ref i64, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_fs::DecodeUnit);
+            nativeError: ref i64, message: ref string);
+
+        [Native, CppName(wio::runtime::std_async_fs::DecodeText)]
         fn DecodeAsyncText(payload: string, succeeded: ref bool, value: ref string,
-            error: ref i32, nativeError: ref i64, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_fs::DecodeText);
+            error: ref i32, nativeError: ref i64, message: ref string);
+
+        [Native, CppName(wio::runtime::std_async_fs::DecodeBoolean)]
         fn DecodeAsyncBoolean(payload: string, succeeded: ref bool, value: ref bool,
-            error: ref i32, nativeError: ref i64, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_fs::DecodeBoolean);
+            error: ref i32, nativeError: ref i64, message: ref string);
+
+        [Native, CppName(wio::runtime::std_async_fs::DecodeTexts)]
         fn DecodeAsyncTexts(payload: string, succeeded: ref bool, values: ref string[],
-            error: ref i32, nativeError: ref i64, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_fs::DecodeTexts);
+            error: ref i32, nativeError: ref i64, message: ref string);
+
+        [Native, CppName(wio::runtime::std_async_fs::DecodeMetadata)]
         fn DecodeAsyncMetadata(payload: string, succeeded: ref bool, isFile: ref bool,
             isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64,
-            executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_fs::DecodeMetadata);
+            executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string);
         fn Failure<T>(code: i32, nativeCode: i64, message: string) -> Std::Result<T> {
             return Std::Err<T>(Std::MakeResultError(Std::ResultDomain::fs, code, nativeCode, message));
         }

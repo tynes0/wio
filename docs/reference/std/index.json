@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourceDigestFormat": "sha256-utf8-lf",
   "modules": [
     {
@@ -385,7 +385,7 @@
         "en": "Assertions and explicit failures for invariants, tests, numeric tolerance, sequences and container expectations.",
         "tr": "Değişmezler, testler, sayısal tolerans, diziler ve koleksiyon beklentileri için assertion ve açık hata işlemleri."
       },
-      "sourceSha256": "37cad8b4d5b739cab1e50600ebca077d194393ff09a9628813ae39f2c31b64b9",
+      "sourceSha256": "954f73fcbcab216a4e17c657db4a1670c395b5d3c4faf472f26058ef98eec088",
       "notes": {
         "en": "A failed assertion stops the operation; it is not recoverable validation of external input. Near comparisons express an application tolerance, not permission to conceal a backend precision bug.",
         "tr": "Başarısız assertion işlemi durdurur; dış girdinin kurtarılabilir doğrulaması değildir. Near uygulama toleransıdır; backend hassasiyet hatasını gizleme izni değildir."
@@ -797,7 +797,7 @@
         "en": "Shared coroutine/task handles, polling, cancellation, executor selection, structured scopes, channels and main-thread dispatch.",
         "tr": "Paylaşılan coroutine/task handle, poll, iptal, executor seçimi, yapısal kapsam, kanal ve main-thread yönlendirme."
       },
-      "sourceSha256": "89cb8f5c27fa7a423c3bc8f69f7b915eb4baa430037df5b6ca7bc298a35d9399",
+      "sourceSha256": "352fccd7cecfb5829672b743b3a211233f460cd99bd28d4631f7a4e38abb3ea2",
       "notes": {
         "en": "Pending is not a default T. Poll never waits; Block/WaitFor can block the caller. Existing u64 timer/timeout parameters are milliseconds. Native blocking work is cancelled cooperatively. Option-returning timeout compatibility APIs remain current.",
         "tr": "Pending varsayılan T değildir. Poll beklemez; Block/WaitFor çağıranı bloklayabilir. Mevcut u64 timer/timeout birimi milisaniyedir. Native blocking iş işbirlikli iptal edilir. Option timeout uyumluluk API'leri bugün korunur."
@@ -3890,7 +3890,7 @@
         "en": "Arbitrary-size signed integer values represented through normalized decimal data, with arithmetic, comparison and text conversion.",
         "tr": "Normalize ondalık veriyle gösterilen keyfi büyüklükte işaretli tamsayı, aritmetik, karşılaştırma ve metin dönüşümü."
       },
-      "sourceSha256": "9b2ae2c156eb3ad014ca74682bafc6f9be40d1355d7dad5a9d0afc195256a72d",
+      "sourceSha256": "ac4c5b9defcf51baea01cf12b7e2c8634849bb495aebe8247b458036a068754e",
       "notes": {
         "en": "Use the declared parse/divide failure contract instead of fixed-width overflow assumptions. This is an integer facility, not arbitrary-precision floating point.",
         "tr": "Sabit genişlik taşma varsayımı yerine parse/divide hata sözleşmesini kullanın. Bu tamsayı aracıdır; keyfi hassasiyetli kayan nokta değildir."
@@ -4195,7 +4195,7 @@
         "en": "Resizable byte storage, cursor-based reads/writes, little-endian integers and owner/generation-checked reusable pools.",
         "tr": "Büyüyebilir byte depolama, cursor tabanlı okuma/yazma, little-endian tamsayı ve owner/generation denetimli pool."
       },
-      "sourceSha256": "2ec3d68845c58c0f3719308ea8b87599220fb7242cfcbd630b45ff6966940800",
+      "sourceSha256": "4e7ec987995b61e7f6f03351b12b408c00df2d15af595c513bec8320880f7e73",
       "notes": {
         "en": "Core types are declared under std::heap with aliases elsewhere. Count, capacity and position differ. Returning a pool handle ends that rental; an old generation cannot access a reused slot. Try APIs remain current until the std migration.",
         "tr": "Çekirdek türler std::heap altında, takma adlar diğer kapsamlardadır. Count, capacity, position farklıdır. Handle iadesi kiralamayı bitirir; eski generation yeni slot'a erişemez. Try API geçişe kadar korunur."
@@ -5448,7 +5448,7 @@
         "en": "Byte/ASCII character classification, case conversion and digit decoding/creation.",
         "tr": "Byte/ASCII karakter sınıflandırma, harf dönüşümü ve basamak çözme/oluşturma."
       },
-      "sourceSha256": "cac18add949b666d1be12d7413d64f1cea00a16d19b99fa1b16de617285f95de",
+      "sourceSha256": "296b8f1db091d01bc4353385b2bdd05d12e0972958adc96d4c3d61afb291876a",
       "notes": {
         "en": "A char is not a Unicode grapheme. Use unicode/text for scalar or grapheme-aware operations. Digit/base boundaries follow the declared conversion helper.",
         "tr": "Char Unicode grapheme değildir. Skaler/grapheme işlemi için unicode/text kullanın. Basamak/taban sınırında somut dönüşüm yardımcısının sözleşmesi geçerlidir."
@@ -6264,7 +6264,7 @@
         "en": "Mutexes, condition variables, atomic integers, native threads, channels and future/promise coordination.",
         "tr": "Mutex, condition variable, atomik tamsayı, native thread, kanal ve future/promise eşgüdümü."
       },
-      "sourceSha256": "6e11af0dcff5f101576697be93e75988e1575639fb62ee29a4cb116ac8e027a3",
+      "sourceSha256": "2e61be5b49d4c425eca11f7e0c09c6e9c84c7314aa36fe4ea0ae7ac737c47b57",
       "notes": {
         "en": "Synchronization primitives own native state and need correct shutdown order. A notification is not the protected predicate. Shared object state is not synchronized by its reference count.",
         "tr": "Eşzamanlama araçları native durum taşır ve doğru kapanış sırası ister. Bildirim korunan koşulun kendisi değildir. Object durumu referans sayacıyla eşzamanlanmaz."
@@ -7347,7 +7347,7 @@
         "en": "Console output/input, formatting, terminal properties, cursor/window control, key events and structured status errors.",
         "tr": "Konsol çıktı/girdi, biçimlendirme, terminal özellikleri, cursor/pencere denetimi, tuş olayları ve yapısal status hataları."
       },
-      "sourceSha256": "9a548e90fb685c3ea7c93eb20e492a93d0289bd68535e9a2aa6055a4e3b591a7",
+      "sourceSha256": "a4c3139df997bda0c7156c91205847d2f165191d81b15bee3d41838b920955f1",
       "notes": {
         "en": "Terminal capabilities vary by platform and redirection. PrintLine returns Result; Raw/status/Try/Result-suffixed compatibility layers are not interchangeable. Clear is terminal control, not shell command execution.",
         "tr": "Terminal yeteneği platforma ve yönlendirmeye bağlıdır. PrintLine Result döndürür; Raw/status/Try/Result uyumluluk katmanları eşdeğer değildir. Clear terminal denetimidir; shell komutu çalıştırmak değildir."
@@ -11129,7 +11129,7 @@
         "en": "Typed numeric/boolean parsing, base formatting and generic value-to-string conversion.",
         "tr": "Türlü sayı/boolean ayrıştırma, taban biçimlendirme ve generic değerden string dönüşümü."
       },
-      "sourceSha256": "bdd68dbd1f319ee93f74156f455f59bf45731dc87eedeba3af8bea9f6d4141df",
+      "sourceSha256": "9669c9cb09e76ab67665494a0ee6364eeca584d66a48ebb69b36f1b0aa0abd9b",
       "notes": {
         "en": "Parsing is not the numeric fit operator. Inspect the current checked/direct return type and base argument. Generic ToString is source-defined; not every user type gains an intrinsic member automatically.",
         "tr": "Ayrıştırma sayısal fit değildir. Mevcut checked/doğrudan dönüşü ve taban argümanını inceleyin. Generic ToString kaynak tanımlıdır; her kullanıcı türü otomatik yerleşik metot kazanmaz."
@@ -12095,7 +12095,7 @@
         "en": "Hex, Base64 and URL byte-string encoding/decoding.",
         "tr": "Hex, Base64 ve URL byte-string kodlama/çözme."
       },
-      "sourceSha256": "67ebc17beaa3b10910042d661e81b35aeb9bec8e6d081294bcfd3ab668d66bc8",
+      "sourceSha256": "11f8a4bd194801a3e3f8a8800df9a004806a8e81c6b696f4edd7245635dfffcf",
       "notes": {
         "en": "Encoding is not encryption or Unicode normalization. Invalid encoded input must use the decoder's failure path. URL escaping is not a complete URI parser.",
         "tr": "Kodlama şifreleme veya Unicode normalizasyonu değildir. Bozuk girdi decoder hata yoluna gider. URL escape tam URI parser değildir."
@@ -12186,7 +12186,7 @@
         "en": "Process/user environment lookup, mutation, PATH management and conventional user/application directories.",
         "tr": "Process/kullanıcı ortamı arama, değiştirme, PATH yönetimi ve standart kullanıcı/uygulama dizinleri."
       },
-      "sourceSha256": "2e94a52558996dc40995cce0b91ef45de7104e16e41871eeb7deccb0c166f0f2",
+      "sourceSha256": "e5b0a0d68a9dabcf560c1f4ed9e6af4e60762ad65228a786331b94c2603372c3",
       "notes": {
         "en": "Process environment and persistent user environment differ; changes need not affect an existing unrelated shell. Preserve missing-value and OS failure distinctions. Do not overwrite unrelated PATH entries.",
         "tr": "Process ortamıyla kalıcı kullanıcı ortamı farklıdır; değişiklik açık ilgisiz terminale yansımayabilir. Eksik değer ile OS hatasını ayırın. İlgisiz PATH kayıtlarını ezmeyin."
@@ -12593,7 +12593,7 @@
         "en": "Filesystem queries, text/line I/O, directory traversal, copying/moving/atomic replacement and asynchronous file operations.",
         "tr": "Dosya sistemi sorgusu, metin/satır G/Ç, dizin dolaşma, kopyalama/taşıma/atomik değiştirme ve asenkron dosya işlemleri."
       },
-      "sourceSha256": "17550826d9bacd564f256892113a2b1b2701f85e20fafeab1f2476239fdc71c2",
+      "sourceSha256": "a517644e4a8136f3d155e75f58bbf745f131ff9815d604c0b0f3ce5673690571",
       "notes": {
         "en": "Use Result-returning operations for recoverable OS errors. RemoveAll is recursive and destructive. Ensure-parent helpers change directory state; raw/Or compatibility fallbacks can hide missing-file distinctions. Async portable I/O uses a bounded worker backend, not guaranteed kernel-native completion.",
         "tr": "Kurtarılabilir OS hatasında Result kullanın. RemoveAll recursive ve yıkıcıdır. Ensure-parent dizin durumunu değiştirir; raw/Or uyumluluk yedekleri eksik dosya ayrımını gizleyebilir. Portable async G/Ç sınırlı worker kullanır; kernel-native completion garantisi değildir."
@@ -14123,7 +14123,7 @@
         "en": "Fast FNV-1a hashing and SHA-256 digest/text output.",
         "tr": "Hızlı FNV-1a hash ile SHA-256 digest/metin çıktısı."
       },
-      "sourceSha256": "78ca54a5f843f0ce072230ec695763e96df0622daac65aef64e92ff7b31ffef2",
+      "sourceSha256": "593c83667bcb8eb5e540077ca258547a614108fd316210ea69fa8af38926a9ef",
       "notes": {
         "en": "Hash defaults to FNV-1a for lookup; it is not cryptographic integrity/authentication. Use the distinct SHA-256 API when that digest is required. A digest alone does not establish publisher identity.",
         "tr": "Hash arama için varsayılan FNV-1a kullanır; kriptografik doğrulama değildir. Gerektiğinde ayrı SHA-256 API kullanın. Digest tek başına yayıncı kimliği kurmaz."
@@ -14364,7 +14364,7 @@
         "en": "Native file handles, open modes, byte/text reads and writes, cursors and structured I/O errors.",
         "tr": "Native file handle, açma modları, byte/metin okuma-yazma, cursor ve yapısal G/Ç hataları."
       },
-      "sourceSha256": "10566b58af5a9f3923a3bc5dea96b5097114a54b1e4ac0a2a1b524a843191718",
+      "sourceSha256": "6985d5f69684b8615d68edcf97740901774cf20ef3989c18147ab489db2b0fda",
       "notes": {
         "en": "Ownership distinguishes Attach/Release/Close. A short read and EOF are not always OS errors; inspect the declared byte count/status. Binary bytes should not be round-tripped through numeric string formatting.",
         "tr": "Sahiplik Attach/Release/Close ayrımı yapar. Kısa okuma ve EOF her zaman OS hatası değildir; byte sayısı/status'a bakın. Binary byte'ı sayı string'inden geçirip geri çevirmeyin."
@@ -16122,7 +16122,7 @@
         "en": "JSON values, validated parsing, compact/pretty writing, numeric conversion, JSON Pointer and Merge Patch.",
         "tr": "JSON değeri, doğrulanan parse, sıkıştırılmış/okunabilir yazma, sayı dönüşümü, JSON Pointer ve Merge Patch."
       },
-      "sourceSha256": "c69ea4fa257d48ad442d15b587fa72557057fd83b12ab6c8ae46a96094620ab1",
+      "sourceSha256": "4119f93045acb3c6faa76bc1971f22cf1a0546e2bc3430f8317f698113cb76e4",
       "notes": {
         "en": "Null is a JSON value, distinct from a missing key or failed parse. Exact number text and bounded integer conversion matter for large values. Merge Patch is not RFC 6902 operation-list JSON Patch; full schema/derivation is not implied.",
         "tr": "Null JSON değeridir; eksik anahtar veya parse hatası değildir. Büyük sayıda tam sayı metni ve sınırlı tamsayı dönüşümü önemlidir. Merge Patch RFC 6902 işlem listeli JSON Patch değildir; tam schema/derive desteği çıkarılamaz."
@@ -17140,7 +17140,7 @@
         "en": "Structured log fields, levels, filtering, formatting and console/result-based emission.",
         "tr": "Yapısal log alanı, seviye, filtre, biçimlendirme ve konsol/Result tabanlı yazma."
       },
-      "sourceSha256": "e84cdcc021d97427958528838d94008538ea166248801c8c05dbc270c8284c07",
+      "sourceSha256": "9bed504d2a425abf33cb030fffe0f400f1501e729ccdc8ead9a8d1e60133ec4e",
       "notes": {
         "en": "Logging can fail when its output fails; use WriteResult when the caller needs that error. Do not use timestamps/log prefixes for normal CLI help text merely because a logger exists.",
         "tr": "Çıktı hatasında log da başarısız olabilir; hata gerekliyse WriteResult kullanın. Logger var diye normal CLI yardımına timestamp/log prefix eklemeyin."
@@ -17504,7 +17504,7 @@
         "en": "Scalar arithmetic helpers, transcendental functions, interpolation, angles, bit operations and saturating arithmetic.",
         "tr": "Skaler aritmetik, transandantal fonksiyon, interpolation, açı, bit işlemi ve saturating aritmetik."
       },
-      "sourceSha256": "7ecb39f4ec6827cc56a88e172738475015fb23d3b4e64d5d9eb4884c7ce10fc7",
+      "sourceSha256": "389d09aedab1fa20d16d633ef66a183529ef0040ae84800956b421d092a17d3d",
       "notes": {
         "en": "Overloads preserve declared widths. Fast approximations trade accuracy for implementation cost and are not synonyms for exact variants. Angle units are explicit in names; domain/non-finite behavior follows the concrete operation.",
         "tr": "Overload bildirilen genişliği korur. Fast yaklaşımlar doğruluk/maliyet değiş tokuşudur; tam varyantın eşanlamlısı değildir. Açı birimi isimde açıktır; tanım kümesi/sonlu olmayan değer davranışı somut işleme bağlıdır."
@@ -19929,7 +19929,7 @@
         "en": "Compile-time type/value pack queries and typed pack-storage access.",
         "tr": "Derleme zamanı tür/değer pack sorguları ve tür denetimli pack depolama erişimi."
       },
-      "sourceSha256": "2ccf3f1aa67f93e084407074d5d69a12d0d7e8483d13468deb1994441356ca90",
+      "sourceSha256": "e86bd8acf3b5e8888866ff59d3cbd32512e781f17ea7e1f0d409ffa131029d46",
       "notes": {
         "en": "A pack is not automatically a homogeneous runtime array. Empty/positional access needs its declared constraint. Const-generic values and ordinary runtime parameters are different.",
         "tr": "Pack otomatik olarak tek türde runtime dizi değildir. Boş/konumsal erişim kendi kısıtını ister. Const-generic değer ile runtime parametresi farklıdır."
@@ -20342,7 +20342,7 @@
         "en": "URI parsing, name resolution, TCP sockets/listeners, UDP datagrams and asynchronous network operations.",
         "tr": "URI ayrıştırma, ad çözümleme, TCP socket/listener, UDP datagram ve asenkron ağ işlemleri."
       },
-      "sourceSha256": "bd71f2c2f6450712f412a16377e4a986866e67408f650ff82a5a6f6adda0922e",
+      "sourceSha256": "53a8e5433d022e3dbbe28c5e42d84b7a276827f2495bfcf2ddb83ee32ba46e2f",
       "notes": {
         "en": "Socket resources must close exactly once; short send/receive and empty/closed states require their declared contract. This module does not imply TLS, HTTP or WebSocket support. Async cancellation does not authorize killing an arbitrary foreign thread.",
         "tr": "Socket tam bir kez kapanır; kısa send/receive ve boş/kapalı durum için somut sözleşmeye bakın. TLS, HTTP veya WebSocket desteği çıkarılamaz. Async iptal keyfi yabancı thread'i öldürme izni değildir."
@@ -21145,7 +21145,7 @@
         "en": "Checked and saturating fixed-width integer arithmetic.",
         "tr": "Sabit genişlikli tamsayıda denetimli ve saturating aritmetik."
       },
-      "sourceSha256": "032c2ae1a67bd63af4ea7f26c88aa5c772a73f1586fb2605b9a9bd593c97fe0c",
+      "sourceSha256": "c6de7dbd34c070bc0b2ca0b7ff7f0dd16498b92bac88ad7c429ef4e307c420d7",
       "notes": {
         "en": "Checked operations preserve overflow failure; saturating operations clamp; ordinary operators wrap according to language rules. Current Checked returns and Try out-parameters remain distinct until Result-first migration.",
         "tr": "Checked taşma hatasını korur; saturating sınıra çeker; normal operatör dil kuralıyla sarar. Checked dönüşü ve Try çıktı parametresi Result-first geçişine kadar ayrıdır."
@@ -22424,7 +22424,7 @@
         "en": "Path joining, normalization, components, absolute/relative/canonical resolution and filesystem equivalence.",
         "tr": "Yol birleştirme, normalize etme, bileşenler, absolute/relative/canonical çözümleme ve dosya sistemi eşdeğerliği."
       },
-      "sourceSha256": "1394f933324f9ba0d748df08afe997ff2232b5abd39662226afe2308cf24b88b",
+      "sourceSha256": "6d38db0b1aa681141a3f68f6eb4eedae72430e2f6b88544ee9bfe40325a3eb96",
       "notes": {
         "en": "Lexical normalization differs from resolving real symlinks or requiring an existing path. Use Result-returning resolution for recoverable failures. String equality alone does not prove two files differ: hard links and symlinks matter.",
         "tr": "Sözcüksel normalize, gerçek symlink çözmek veya var olan yol istemekten farklıdır. Kurtarılabilir hatada Result çözümlemesi kullanın. String eşitsizliği dosya farklılığını kanıtlamaz; hard link/symlink önemlidir."
@@ -22830,7 +22830,7 @@
         "en": "Operating-system/architecture identification, pointer width, byte order, thread capacity and native separators.",
         "tr": "İşletim sistemi/mimari tanıma, pointer genişliği, byte sırası, thread kapasitesi ve native ayırıcılar."
       },
-      "sourceSha256": "e0ed33a35203ca95a464d5b16428803995655f867f87afab5805b9ce750a7d08",
+      "sourceSha256": "a1e25d9b195d7c5903a0cb3772b947f14fe96cda5b1dd5cff2c8b1f2dc4cdab2",
       "notes": {
         "en": "Reported hardware concurrency is a capacity hint, not a promise all threads are available to the process. Portable file formats must not silently adopt native endian or pointer width.",
         "tr": "Hardware concurrency kapasite ipucudur; tüm thread'lerin process'e ayrıldığı vaadi değildir. Taşınabilir dosya biçimi native endian/pointer genişliğini sessizce benimsememelidir."
@@ -23107,7 +23107,7 @@
         "en": "Executable discovery, argument-vector launch, capture, managed child pipes, wait/termination and asynchronous process I/O.",
         "tr": "Executable keşfi, argüman listesiyle başlatma, capture, yönetilen child pipe, bekleme/sonlandırma ve async process G/Ç."
       },
-      "sourceSha256": "6f54229eb8dcd45cd7ede39e39d2995d7fe979cc5940a1054bee934583b07e12",
+      "sourceSha256": "56c0d35959a28a3c54f883b4d4aa5880dcaa9da3299a6c00676acbdf5b62433b",
       "notes": {
         "en": "Executable plus arguments is not an automatically interpreted shell command. Drain redirected output correctly to avoid pipe deadlock. Process close and process termination are different operations; check exit status separately from launch failure.",
         "tr": "Executable ve argümanlar otomatik yorumlanan shell komutu değildir. Pipe kilitlenmesini önlemek için yönlendirilmiş çıktıyı doğru drain edin. Process close ile terminate farklıdır; çıkış durumunu başlatma hatasından ayırın."
@@ -24234,7 +24234,7 @@
         "en": "Seeded MT19937, xoroshiro128+, LXM and Wichmann-Hill generators plus secure OS random bytes.",
         "tr": "Başlangıç değerli MT19937, xoroshiro128+, LXM, Wichmann-Hill ve güvenli OS rastgele byte kaynağı."
       },
-      "sourceSha256": "a3772abda5cc797a8e7892c094fe8c061825085eb704826b68597df0f6d7a7ce",
+      "sourceSha256": "7c209b89a14166f15319adb1bb38bacf049aef6261da0b8bbfccb5e6583e56ef",
       "notes": {
         "en": "The default alias is MT19937. Seeded PRNG output is for reproducibility/simulation, not secrets. SecureBytes is a separate OS facility. Preserve the exact bound/integer interval of each overload.",
         "tr": "Varsayılan takma ad MT19937'dir. Seeded PRNG tekrarlanabilirlik/simülasyon içindir; secret için değil. SecureBytes ayrı OS aracıdır. Her overload'ın tam sınır/tamsayı aralığını koruyun."
@@ -24961,7 +24961,7 @@
         "en": "Type, member, generic, attribute and behavioral-pipeline descriptions plus enum/flagset reflection.",
         "tr": "Tür, üye, generic, attribute, davranış hattı betimlemesi ve enum/flagset reflection."
       },
-      "sourceSha256": "5964aba71f39e17ea640e5fa83c2c906dff5477a867c2afc4b375a4e4f3bcfe6",
+      "sourceSha256": "402b8adde606ec9001d69fe9f989bca91c37cfdc8007b32bb3bd828756986192",
       "notes": {
         "en": "Metadata visibility is not permission to mutate private storage. Underlying enum value and ordinal index differ. Descriptors crossing a module boundary require the appropriate capability and live generation.",
         "tr": "Metadata görünürlüğü private depolamayı değiştirme izni değildir. Enum alt değeri ve sıra indisi farklıdır. Modül sınırındaki descriptor uygun capability ve canlı generation ister."
@@ -26020,7 +26020,7 @@
         "en": "Regular-expression matching/search/replacement/splitting, detailed captures and bounded-safety helpers.",
         "tr": "Regex eşleme/arama/değiştirme/bölme, ayrıntılı capture ve sınırlı güvenlik yardımcıları."
       },
-      "sourceSha256": "5a3ba970c86e12f8cfdcc8c2ccf5da2f66378ed0eb8263a70f9117593285125c",
+      "sourceSha256": "d442d2b3e66361c61bc71e3b6fc5eb9def8e5fff931319c326b1cd88fde51831",
       "notes": {
         "en": "A malformed pattern is not the same as no match. PatternLooksSafe is a heuristic, not a proof arbitrary patterns cannot consume excessive resources. Use limits and input policy; preserve capture offset/count units.",
         "tr": "Bozuk desen eşleşme bulunamaması değildir. PatternLooksSafe sezgiseldir; keyfi desenin fazla kaynak tüketmeyeceğini kanıtlamaz. Limit ve girdi politikası kullanın; capture offset/count birimini koruyun."
@@ -26795,7 +26795,7 @@
         "en": "Success/error values, UnitResult, structured error identity, mapping, chaining, collection and explicit inspection.",
         "tr": "Başarı/hata değeri, UnitResult, yapısal hata kimliği, map, zincirleme, toplama ve açık inceleme."
       },
-      "sourceSha256": "32083ed9d1987a745645d9d983786c346d34c4ba7fbf999c00be1be7ae76c3cc",
+      "sourceSha256": "0be39eb998afffaaee5f96c31c9e47ab899c6e57dce000a515eb587c87505666",
       "notes": {
         "en": "Ordinary calls preserve Result; ! unwraps/panics and ? preserves the failure across payload types. Use Ok/Err and OkUnit/ErrUnit; a single value constructor always means success, including ResultError payloads. Portable ResultCode belongs to domain standard (6); existing domain codes retain their meanings. WithContext preserves machine identity. ResultUnit remains the unit payload.",
         "tr": "Normal çağrı Result'ı korur; ! açar/panic üretir; ? farklı payload türüne aynı hatayı aktarır. Ok/Err ve OkUnit/ErrUnit kullanılır; tek değer constructor'ı ResultError payload'ı dahil başarıdır. Taşınabilir ResultCode standard (6) domain'ine aittir; eski domain kodlarının anlamı korunur. WithContext makine kimliğini korur. ResultUnit unit payload olarak kalır."
@@ -27572,7 +27572,7 @@
         "en": "Packed u64 semantic-version components, comparison, parsing and detailed semantic-version text.",
         "tr": "u64 içine paketlenen semantic version bileşenleri, karşılaştırma, parse ve ayrıntılı sürüm metni."
       },
-      "sourceSha256": "96e80e54c361271f00ba1fdcd4d0131f33c6b8b448749be52340d33bb85b47c3",
+      "sourceSha256": "eb4436bdcc60821a98b0119e5a7a56be1dca55a1f05eb87c0643571fcf0601f1",
       "notes": {
         "en": "Packed Version and detailed SemanticVersion have different payloads. Preserve bounds on major/minor/patch packing and prerelease/build semantics when comparing detailed versions. Do not order versions as plain strings.",
         "tr": "Paketlenmiş Version ve ayrıntılı SemanticVersion farklı payload taşır. Major/minor/patch paketleme sınırı ile prerelease/build kurallarını koruyun. Sürümleri düz string sırasıyla karşılaştırmayın."
@@ -27852,7 +27852,7 @@
         "en": "Reusable encode/decode codec functions and JSON scalar/array/object construction helpers.",
         "tr": "Tekrar kullanılabilir encode/decode codec ve JSON skaler/dizi/object oluşturma yardımcıları."
       },
-      "sourceSha256": "c3d8f4e3fcca5c6747102cb0cf7e6ad7fd5de999f950fa6e6833ee863b6b80d5",
+      "sourceSha256": "433e012a8fcc8ba11987cff2e873e6bbc677e7dc43678e3bef17ef0e65e37aa9",
       "notes": {
         "en": "A codec is an explicit pair of typed conversions, not reflection-driven serialization of every type. Numeric JSON formatting is locale-independent; invalid/non-finite values follow the concrete JSON contract.",
         "tr": "Codec açık türlendirilmiş dönüşüm çiftidir; her türün reflection tabanlı serileştirmesi değildir. Sayısal JSON biçimi locale bağımsızdır; geçersiz/sonlu olmayan değer somut sözleşmeyi izler."
@@ -29174,7 +29174,7 @@
         "en": "Byte-string searching, slicing, whitespace/case handling, splitting/joining and copy-producing edits.",
         "tr": "Byte-string arama, dilimleme, boşluk/harf işlemi, bölme/birleştirme ve kopya üreten düzenleme."
       },
-      "sourceSha256": "410c8261ae036bedb82cfdcb757258c9f059d3a7b20b00be0680318b4dd11c1f",
+      "sourceSha256": "c16d202f30d47bca1d7d16cd93b305c81d945f14a9d3636d148145927b7f7efa",
       "notes": {
         "en": "Indices/counts are byte-oriented. Case-insensitive helpers are not full Unicode collation. Get/At/Or variants differ on absence. Use text/unicode for scalar, normalization and grapheme semantics.",
         "tr": "İndis/sayı byte odaklıdır. Harf duyarsız yardımcı tam Unicode collation değildir. Get/At/Or yoklukta farklıdır. Skaler, normalizasyon ve grapheme için text/unicode kullanın."
@@ -29748,7 +29748,7 @@
         "en": "Duration/instant/date-time values, monotonic elapsed clocks, Unix timestamps, sleeping and formatting.",
         "tr": "Duration/instant/date-time, monoton geçen-zaman saati, Unix damgaları, bekleme ve biçimlendirme."
       },
-      "sourceSha256": "9108320470fe0b1e4c0cccb39101bc153be20e1229b0a06c65cb730f3d32c7e7",
+      "sourceSha256": "5afdc6851dde5dc68ef90b932d8a409d7392b5053e0a70ebc99311673d8b5e7d",
       "notes": {
         "en": "Unix and monotonic clocks are not interchangeable. Names specify nanoseconds/microseconds/milliseconds/seconds; sleep arguments use their explicit units. Current Duration is a std object, distinct from the planned literal-inferred language duration migration.",
         "tr": "Unix ile monoton saat birbirinin yerine geçmez. İsim nanosaniye/mikrosaniye/milisaniye/saniyeyi belirtir; sleep açık birimini kullanır. Mevcut Duration std object'idir; literalden çıkarılan dil duration geçişinden ayrıdır."
@@ -30152,7 +30152,7 @@
         "en": "Compiler-known category facts and the declaration model for user-defined generic traits/constraints.",
         "tr": "Derleyicinin tür kategori bilgileri ve kullanıcı generic trait/constraint bildirim modeli."
       },
-      "sourceSha256": "bd9a84b8ddcc918aacdbabec151c714575c954c3442f3ee4bc891a1783ff0bef",
+      "sourceSha256": "daa62026bddb5206ace9494f3316c08495bf3b4287a120bdadb5b4f7977b0242",
       "notes": {
         "en": "A user trait does not redefine primitive representation or make arbitrary native memory transfer-safe. Empty generic interfaces are current constraint declarations, not unfinished runtime objects.",
         "tr": "Kullanıcı trait primitive gösterimini değiştirmez veya keyfi native belleği aktarım güvenli yapmaz. Boş generic interface mevcut constraint bildirimidir; eksik runtime object değildir."
@@ -30592,7 +30592,7 @@
         "en": "Validated UTF-8/16/32 conversion, code points, graphemes, display width, classification, case folding and normalization.",
         "tr": "Doğrulanan UTF-8/16/32 dönüşümü, code point, grapheme, görüntü genişliği, sınıflandırma, case folding ve normalizasyon."
       },
-      "sourceSha256": "64073c832aefad3723cf5e32bc9104e42f3e07456c814f63a16105a252368c9a",
+      "sourceSha256": "40ce78656c89d9eea9ceb8b85ca30d95619c2207feb4d9108c05094e0d5f311c",
       "notes": {
         "en": "Reject malformed scalar/encoding input through the declared decoder contract. Normalization and case folding are explicit, not implicit equality. Display width is a column estimate under Unicode rules, not a font pixel measurement.",
         "tr": "Bozuk skaler/kodlama girdisini decoder sözleşmesiyle reddedin. Normalizasyon/case folding açıktır; eşitlikte örtük yapılmaz. Display width Unicode sütun hesabıdır; font piksel ölçümü değildir."
@@ -31003,7 +31003,7 @@
         "en": "Version-4 UUID generation, syntax validation, version/variant extraction and normalized text.",
         "tr": "Sürüm-4 UUID üretimi, biçim doğrulama, version/variant çıkarma ve normalize metin."
       },
-      "sourceSha256": "d4096713ca05c19d3c9ed1512da614f58bd8c82fbd997fd7564b9be62d635627",
+      "sourceSha256": "9faaea3ccd0e93cbd0cfcad4b98b3b237a952ee989b0a3053fe80ab6444894f2",
       "notes": {
         "en": "A UUID identifies a value; it is not authentication or an automatically secret access token. Validate externally supplied text before interpreting version/variant fields.",
         "tr": "UUID kimliktir; doğrulama veya otomatik gizli erişim token'ı değildir. Dış metnin version/variant alanını yorumlamadan biçimini doğrulayın."
@@ -31084,7 +31084,7 @@
         "en": "Vector2/3/4 component values with arithmetic extensions, geometry, interpolation and normalization.",
         "tr": "Aritmetik extension, geometri, interpolation ve normalize işlemleriyle Vector2/3/4 component değerleri."
       },
-      "sourceSha256": "d9ccea7c785bde700f8c8dba9f777e45d06428edb5e9ecf7d924d5b4274157ad",
+      "sourceSha256": "3e17a60631694520b049316ee82c2a6054ee6d76d4f0fc08d17b0a3b96f9c02c",
       "notes": {
         "en": "Current fields use their declared scalar types, not a guessed raylib ABI. Copying a vector copies value storage. Normalized/NormalizeInPlace and Fast variants have different mutation/accuracy contracts. Zero-length normalization needs the selected fallback behavior.",
         "tr": "Alanlar tahminî raylib ABI'si değil bildirilen skaler türü kullanır. Vector kopyası değer depolamasını kopyalar. Normalized/NormalizeInPlace/Fast farklı değişim/doğruluk sözleşmesine sahiptir. Sıfır uzunlukta seçilen yedek davranışı kullanın."

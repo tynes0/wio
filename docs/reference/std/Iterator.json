@@ -1,6 +1,6 @@
 {
   "name": "Iterator",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Iterator.wio",
   "sourceSha256": "a88d747e3f8a3c5684e197a9bdb42dd6abe6f93e5954e807b1492f5db3255a29",
   "overview": {

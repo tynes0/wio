@@ -18,7 +18,7 @@ realm Std {
         fn TextField(name: string, value: string) -> Field { return Field(name, Json::String(value)); }
         fn NumberField(name: string, value: i64) -> Field { return Field(name, Json::Number(value)); }
         fn BoolField(name: string, value: bool) -> Field { return Field(name, Json::Bool(value)); }
-        @Type(i32)
+        [Type(i32)]
         enum Level {
             trace = 0,
             debug = 1,

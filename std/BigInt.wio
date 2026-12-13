@@ -5,12 +5,23 @@ realm Std {
     realm BigInt {
         using cpp::header("std_bigint.h");
 
-        fn NormalizeNative(value: string) -> string with native, cpp::name(wio::runtime::std_bigint::Normalize);
-        fn AddNative(left: string, right: string) -> string with native, cpp::name(wio::runtime::std_bigint::Add);
-        fn SubtractNative(left: string, right: string) -> string with native, cpp::name(wio::runtime::std_bigint::Subtract);
-        fn MultiplyNative(left: string, right: string) -> string with native, cpp::name(wio::runtime::std_bigint::Multiply);
-        fn DivideNative(left: string, right: string) -> string with native, cpp::name(wio::runtime::std_bigint::Divide);
-        fn CompareNative(left: string, right: string) -> i32 with native, cpp::name(wio::runtime::std_bigint::Compare);
+        [Native, CppName(wio::runtime::std_bigint::Normalize)]
+        fn NormalizeNative(value: string) -> string;
+
+        [Native, CppName(wio::runtime::std_bigint::Add)]
+        fn AddNative(left: string, right: string) -> string;
+
+        [Native, CppName(wio::runtime::std_bigint::Subtract)]
+        fn SubtractNative(left: string, right: string) -> string;
+
+        [Native, CppName(wio::runtime::std_bigint::Multiply)]
+        fn MultiplyNative(left: string, right: string) -> string;
+
+        [Native, CppName(wio::runtime::std_bigint::Divide)]
+        fn DivideNative(left: string, right: string) -> string;
+
+        [Native, CppName(wio::runtime::std_bigint::Compare)]
+        fn CompareNative(left: string, right: string) -> i32;
 
         component BigInteger {
             text: string;

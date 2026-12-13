@@ -1,6 +1,6 @@
 {
   "name": "Queue",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Queue.wio",
   "sourceSha256": "36298d684c8438bc00329c5acecb9a86160622e62e90cfde9f84317032aa2426",
   "overview": {

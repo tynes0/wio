@@ -11,24 +11,19 @@ realm Std {
         type Last<Ts...> = Ts[Ts.size - 1usize];
         type Penultimate<Ts...> = Ts[Ts.size - PenultimateDistance];
 
-        @Native
-        @CppName(wio::meta::CountTypesValue)
+        [Native, CppName(wio::meta::CountTypesValue)]
         fn TypeCount<Ts...>() -> usize;
 
-        @Native
-        @CppName(wio::meta::ContainsTypeValue)
+        [Native, CppName(wio::meta::ContainsTypeValue)]
         fn ContainsType<T, Ts...>() -> bool;
 
-        @Native
-        @CppName(wio::meta::AllSameTypeValue)
+        [Native, CppName(wio::meta::AllSameTypeValue)]
         fn AllSame<Ts...>() -> bool;
 
-        @Native
-        @CppName(wio::meta::IndexOfTypeValue)
+        [Native, CppName(wio::meta::IndexOfTypeValue)]
         fn IndexOf<T, Ts...>() -> isize;
 
-        @Native
-        @CppName(wio::meta::UniqueTypeCountValue)
+        [Native, CppName(wio::meta::UniqueTypeCountValue)]
         fn UniqueCount<Ts...>() -> usize;
 
         fn CountValues<Args...>(args: Args...) -> usize {

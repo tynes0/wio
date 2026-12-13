@@ -2,68 +2,59 @@ realm Std {
     realm Environment {
         using cpp::header("std_process.h");
 
-        @Native
-        @CppName(wio::runtime::std_environment::TryGet)
+        [Native, CppName(wio::runtime::std_environment::TryGet)]
         fn TryGet(name: string, value: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::Set)
+        [Native, CppName(wio::runtime::std_environment::Set)]
         fn Set(name: string, value: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::Remove)
+        [Native, CppName(wio::runtime::std_environment::Remove)]
         fn Remove(name: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::TryGetUser)
+        [Native, CppName(wio::runtime::std_environment::TryGetUser)]
         fn TryGetUser(name: string, value: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::SetUser)
+        [Native, CppName(wio::runtime::std_environment::SetUser)]
         fn SetUser(name: string, value: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::RemoveUser)
+        [Native, CppName(wio::runtime::std_environment::RemoveUser)]
         fn RemoveUser(name: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::UserPathContains)
+        [Native, CppName(wio::runtime::std_environment::UserPathContains)]
         fn UserPathContains(entry: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::AddUserPath)
+        [Native, CppName(wio::runtime::std_environment::AddUserPath)]
         fn AddUserPath(entry: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::RemoveUserPath)
+        [Native, CppName(wio::runtime::std_environment::RemoveUserPath)]
         fn RemoveUserPath(entry: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_environment::DuplicateKeys)
+        [Native, CppName(wio::runtime::std_environment::DuplicateKeys)]
         fn DuplicateKeys() -> string[];
 
-        @Native
-        @CppName(wio::runtime::std_environment::TemporaryDirectory)
+        [Native, CppName(wio::runtime::std_environment::TemporaryDirectory)]
         fn TemporaryDirectory() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_environment::HomeDirectory)
+        [Native, CppName(wio::runtime::std_environment::HomeDirectory)]
         fn HomeDirectory() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_environment::CacheDirectory)
+        [Native, CppName(wio::runtime::std_environment::CacheDirectory)]
         fn CacheDirectory() -> string;
 
-        fn ConfigDirectory() -> string
-            with native, cpp::name(wio::runtime::std_environment::ConfigDirectory);
-        fn DataDirectory() -> string
-            with native, cpp::name(wio::runtime::std_environment::DataDirectory);
-        fn RuntimeDirectory() -> string
-            with native, cpp::name(wio::runtime::std_environment::RuntimeDirectory);
-        fn CurrentDirectory() -> string
-            with native, cpp::name(wio::runtime::std_environment::CurrentDirectory);
-        fn SetCurrentDirectory(path: string) -> bool
-            with native, cpp::name(wio::runtime::std_environment::SetCurrentDirectory);
+        [Native, CppName(wio::runtime::std_environment::ConfigDirectory)]
+        fn ConfigDirectory() -> string;
+
+        [Native, CppName(wio::runtime::std_environment::DataDirectory)]
+        fn DataDirectory() -> string;
+
+        [Native, CppName(wio::runtime::std_environment::RuntimeDirectory)]
+        fn RuntimeDirectory() -> string;
+
+        [Native, CppName(wio::runtime::std_environment::CurrentDirectory)]
+        fn CurrentDirectory() -> string;
+
+        [Native, CppName(wio::runtime::std_environment::SetCurrentDirectory)]
+        fn SetCurrentDirectory(path: string) -> bool;
 
         fn Get(name: string, fallback: string) -> string {
             mut value = "";

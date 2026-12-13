@@ -1,8 +1,8 @@
 {
   "name": "FileSystem",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/FileSystem.wio",
-  "sourceSha256": "17550826d9bacd564f256892113a2b1b2701f85e20fafeab1f2476239fdc71c2",
+  "sourceSha256": "a517644e4a8136f3d155e75f58bbf745f131ff9815d604c0b0f3ce5673690571",
   "overview": {
     "en": "Filesystem queries, text/line I/O, directory traversal, copying/moving/atomic replacement and asynchronous file operations.",
     "tr": "Dosya sistemi sorgusu, metin/satır G/Ç, dizin dolaşma, kopyalama/taşıma/atomik değiştirme ve asenkron dosya işlemleri."
@@ -529,13 +529,13 @@
       "qualified": "Std::FileSystem::Exists",
       "signature": "fn Exists(path: string) -> bool",
       "visibility": "public",
-      "line": 34,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Test filesystem existence under the native query contract.",
         "tr": "Native sorgu sözleşmesiyle dosya sistemi varlığını denetler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::Exists)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Exists)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -573,13 +573,13 @@
       "qualified": "Std::FileSystem::IsFile",
       "signature": "fn IsFile(path: string) -> bool",
       "visibility": "public",
-      "line": 35,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Test whether the path identifies a file.",
         "tr": "Yolun dosya göstermesini denetler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::IsFile)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::IsFile)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -617,13 +617,13 @@
       "qualified": "Std::FileSystem::IsDirectory",
       "signature": "fn IsDirectory(path: string) -> bool",
       "visibility": "public",
-      "line": 36,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Test whether the path identifies a directory.",
         "tr": "Yolun dizin göstermesini denetler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::IsDirectory)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::IsDirectory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -661,13 +661,13 @@
       "qualified": "Std::FileSystem::IsDirectoryEmpty",
       "signature": "fn IsDirectoryEmpty(path: string) -> bool",
       "visibility": "public",
-      "line": 37,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Test whether a directory has no entries under the query/error contract.",
         "tr": "Sorgu/hata sözleşmesiyle dizinin boşluğunu denetler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::IsDirectoryEmpty)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::IsDirectoryEmpty)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -705,13 +705,13 @@
       "qualified": "Std::FileSystem::IsExecutable",
       "signature": "fn IsExecutable(path: string) -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Test the platform's executable-file condition.",
         "tr": "Platformun yürütülebilir dosya koşulunu denetler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::IsExecutable)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::IsExecutable)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -749,13 +749,13 @@
       "qualified": "Std::FileSystem::TryCreateDirectories",
       "signature": "fn TryCreateDirectories(path: string) -> bool",
       "visibility": "public",
-      "line": 42,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Create the requested directory hierarchy. Inspect status and output parameters.",
         "tr": "İşlemi dener: İstenen dizin ağacını oluşturur. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::CreateDirectories)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::CreateDirectories)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -793,13 +793,13 @@
       "qualified": "Std::FileSystem::TryRemove",
       "signature": "fn TryRemove(path: string) -> bool",
       "visibility": "public",
-      "line": 43,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Remove the selected item/key according to the returned removal-status contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::Remove)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Remove)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -837,13 +837,13 @@
       "qualified": "Std::FileSystem::TryRemoveAll",
       "signature": "fn TryRemoveAll(path: string) -> bool",
       "visibility": "public",
-      "line": 44,
+      "line": 58,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Recursively remove the selected filesystem tree; this is destructive. Inspect status and output parameters.",
         "tr": "İşlemi dener: Seçilen dosya ağacını recursive kaldırır; yıkıcı işlemdir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::RemoveAll)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::RemoveAll)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -881,13 +881,13 @@
       "qualified": "Std::FileSystem::TryCopyFile",
       "signature": "fn TryCopyFile(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 45,
+      "line": 61,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Copy one file under the overwrite/error policy. Inspect status and output parameters.",
         "tr": "İşlemi dener: Ezme/hata politikasıyla tek dosya kopyalar. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::CopyFile)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::CopyFile)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -936,13 +936,13 @@
       "qualified": "Std::FileSystem::TryCopyRecursive",
       "signature": "fn TryCopyRecursive(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 46,
+      "line": 64,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Recursively copy the selected directory contents. Inspect status and output parameters.",
         "tr": "İşlemi dener: Seçilen dizin içeriğini recursive kopyalar. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::CopyRecursive)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::CopyRecursive)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -991,13 +991,13 @@
       "qualified": "Std::FileSystem::TryMoveFile",
       "signature": "fn TryMoveFile(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 67,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Move/rename the selected file under the filesystem error policy. Inspect status and output parameters.",
         "tr": "İşlemi dener: Dosyayı hata politikasıyla taşır/yeniden adlandırır. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::MoveFile)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::MoveFile)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1046,13 +1046,13 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveRaw",
       "signature": "fn ListFilesRecursiveRaw(path: string) -> string[]",
       "visibility": "public",
-      "line": 48,
+      "line": 70,
       "modifiers": [],
       "description": {
         "en": "Enumerate the selected tree's file paths.",
         "tr": "Seçilen ağacın dosya yollarını listeler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::ListFilesRecursive)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::ListFilesRecursive)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1090,13 +1090,13 @@
       "qualified": "Std::FileSystem::CurrentPathRaw",
       "signature": "fn CurrentPathRaw() -> string",
       "visibility": "public",
-      "line": 49,
+      "line": 73,
       "modifiers": [],
       "description": {
         "en": "Obtain the current filesystem working path.",
         "tr": "Mevcut dosya sistemi çalışma yolunu alır."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::CurrentPath)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::CurrentPath)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1122,13 +1122,13 @@
       "qualified": "Std::FileSystem::ReadTextRaw",
       "signature": "fn ReadTextRaw(path: string) -> string",
       "visibility": "public",
-      "line": 50,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result.",
         "tr": "Bildirilen hata sonucunu koruyarak dosya metnini okur."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::ReadText)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::ReadText)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1166,13 +1166,13 @@
       "qualified": "Std::FileSystem::TryWriteText",
       "signature": "fn TryWriteText(path: string, text: string) -> bool",
       "visibility": "public",
-      "line": 51,
+      "line": 79,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the file text under the overwrite/error contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Ezme/hata sözleşmesiyle dosya metnini yazar. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::WriteText)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::WriteText)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1221,13 +1221,13 @@
       "qualified": "Std::FileSystem::TryAppendText",
       "signature": "fn TryAppendText(path: string, text: string) -> bool",
       "visibility": "public",
-      "line": 52,
+      "line": 82,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Append text to the selected file. Inspect status and output parameters.",
         "tr": "İşlemi dener: Seçilen dosyaya metin ekler. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::AppendText)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::AppendText)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1276,13 +1276,13 @@
       "qualified": "Std::FileSystem::TrySetExecutable",
       "signature": "fn TrySetExecutable(path: string, executable: bool) -> bool",
       "visibility": "public",
-      "line": 53,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Set the platform-supported executable permission/state. Inspect status and output parameters.",
         "tr": "İşlemi dener: Platformun desteklediği yürütme izni/durumunu ayarlar. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::SetExecutable)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::SetExecutable)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1331,13 +1331,13 @@
       "qualified": "Std::FileSystem::FileSizeRaw",
       "signature": "fn FileSizeRaw(path: string) -> i64",
       "visibility": "public",
-      "line": 54,
+      "line": 88,
       "modifiers": [],
       "description": {
         "en": "Query the selected file's size in bytes.",
         "tr": "Seçilen dosyanın byte boyutunu sorgular."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::FileSize)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::FileSize)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1375,13 +1375,13 @@
       "qualified": "Std::FileSystem::LastWriteTimeRaw",
       "signature": "fn LastWriteTimeRaw(path: string) -> i64",
       "visibility": "public",
-      "line": 55,
+      "line": 91,
       "modifiers": [],
       "description": {
         "en": "Query the file's recorded modification time.",
         "tr": "Dosyanın kayıtlı değiştirme zamanını sorgular."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::LastWriteTime)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::LastWriteTime)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1419,13 +1419,13 @@
       "qualified": "Std::FileSystem::CurrentPathNative",
       "signature": "fn CurrentPathNative(value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 58,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Obtain the current filesystem working path.",
         "tr": "Mevcut dosya sistemi çalışma yolunu alır."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryCurrentPathResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryCurrentPathResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1496,13 +1496,13 @@
       "qualified": "Std::FileSystem::CreateDirectoriesNative",
       "signature": "fn CreateDirectoriesNative(path: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 60,
+      "line": 97,
       "modifiers": [],
       "description": {
         "en": "Create the requested directory hierarchy.",
         "tr": "İstenen dizin ağacını oluşturur."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryCreateDirectoriesResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryCreateDirectoriesResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1573,13 +1573,13 @@
       "qualified": "Std::FileSystem::RemoveNative",
       "signature": "fn RemoveNative(path: string, removed: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 62,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Remove the selected item/key according to the returned removal-status contract.",
         "tr": "Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryRemoveResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryRemoveResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1661,13 +1661,13 @@
       "qualified": "Std::FileSystem::RemoveAllNative",
       "signature": "fn RemoveAllNative(path: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 64,
+      "line": 103,
       "modifiers": [],
       "description": {
         "en": "Recursively remove the selected filesystem tree; this is destructive.",
         "tr": "Seçilen dosya ağacını recursive kaldırır; yıkıcı işlemdir."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryRemoveAllResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryRemoveAllResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1738,13 +1738,13 @@
       "qualified": "Std::FileSystem::CopyFileNative",
       "signature": "fn CopyFileNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 66,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Copy one file under the overwrite/error policy.",
         "tr": "Ezme/hata politikasıyla tek dosya kopyalar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryCopyFileResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryCopyFileResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1826,13 +1826,13 @@
       "qualified": "Std::FileSystem::CopyRecursiveNative",
       "signature": "fn CopyRecursiveNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 68,
+      "line": 109,
       "modifiers": [],
       "description": {
         "en": "Recursively copy the selected directory contents.",
         "tr": "Seçilen dizin içeriğini recursive kopyalar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryCopyRecursiveResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryCopyRecursiveResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1914,13 +1914,13 @@
       "qualified": "Std::FileSystem::MoveFileNative",
       "signature": "fn MoveFileNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 70,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Move/rename the selected file under the filesystem error policy.",
         "tr": "Dosyayı hata politikasıyla taşır/yeniden adlandırır."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryMoveFileResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryMoveFileResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2002,13 +2002,13 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicNative",
       "signature": "fn ReplaceFileAtomicNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 72,
+      "line": 115,
       "modifiers": [],
       "description": {
         "en": "Replace the destination through the module's atomic-replacement operation.",
         "tr": "Hedefi modülün atomik değiştirme işlemiyle yeniler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryReplaceFileAtomicResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryReplaceFileAtomicResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2090,13 +2090,13 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveNative",
       "signature": "fn ListFilesRecursiveNative(path: string, value: ref string[], error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 74,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Enumerate the selected tree's file paths.",
         "tr": "Seçilen ağacın dosya yollarını listeler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryListFilesRecursiveResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryListFilesRecursiveResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2178,13 +2178,13 @@
       "qualified": "Std::FileSystem::ReadTextNative",
       "signature": "fn ReadTextNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 76,
+      "line": 121,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result.",
         "tr": "Bildirilen hata sonucunu koruyarak dosya metnini okur."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryReadTextResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryReadTextResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2266,13 +2266,13 @@
       "qualified": "Std::FileSystem::WriteTextNative",
       "signature": "fn WriteTextNative(path: string, text: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 78,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Write the file text under the overwrite/error contract.",
         "tr": "Ezme/hata sözleşmesiyle dosya metnini yazar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryWriteTextResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryWriteTextResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2354,13 +2354,13 @@
       "qualified": "Std::FileSystem::AppendTextNative",
       "signature": "fn AppendTextNative(path: string, text: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 80,
+      "line": 127,
       "modifiers": [],
       "description": {
         "en": "Append text to the selected file.",
         "tr": "Seçilen dosyaya metin ekler."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryAppendTextResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryAppendTextResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2442,13 +2442,13 @@
       "qualified": "Std::FileSystem::SetExecutableNative",
       "signature": "fn SetExecutableNative(path: string, executable: bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 82,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Set the platform-supported executable permission/state.",
         "tr": "Platformun desteklediği yürütme izni/durumunu ayarlar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TrySetExecutableResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TrySetExecutableResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2530,13 +2530,13 @@
       "qualified": "Std::FileSystem::FileSizeNative",
       "signature": "fn FileSizeNative(path: string, value: ref i64, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 84,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Query the selected file's size in bytes.",
         "tr": "Seçilen dosyanın byte boyutunu sorgular."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryFileSizeResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryFileSizeResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2618,13 +2618,13 @@
       "qualified": "Std::FileSystem::LastWriteTimeNative",
       "signature": "fn LastWriteTimeNative(path: string, value: ref i64, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 86,
+      "line": 136,
       "modifiers": [],
       "description": {
         "en": "Query the file's recorded modification time.",
         "tr": "Dosyanın kayıtlı değiştirme zamanını sorgular."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryLastWriteTimeResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryLastWriteTimeResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2706,13 +2706,13 @@
       "qualified": "Std::FileSystem::MetadataNative",
       "signature": "fn MetadataNative(path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 88,
+      "line": 139,
       "modifiers": [],
       "description": {
         "en": "Query the structured filesystem metadata record.",
         "tr": "Yapısal dosya sistemi metadata kaydını sorgular."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryMetadataResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryMetadataResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2838,13 +2838,13 @@
       "qualified": "Std::FileSystem::ReadTextAsyncNative",
       "signature": "fn ReadTextAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 90,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Read the file's text while preserving the declared failure result.",
         "tr": "Asenkron biçim: Bildirilen hata sonucunu koruyarak dosya metnini okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::ReadText)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::ReadText)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2882,13 +2882,13 @@
       "qualified": "Std::FileSystem::WriteTextAsyncNative",
       "signature": "fn WriteTextAsyncNative(path: string, text: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 92,
+      "line": 145,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Write the file text under the overwrite/error contract.",
         "tr": "Asenkron biçim: Ezme/hata sözleşmesiyle dosya metnini yazar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::WriteText)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::WriteText)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2937,13 +2937,13 @@
       "qualified": "Std::FileSystem::AppendTextAsyncNative",
       "signature": "fn AppendTextAsyncNative(path: string, text: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 94,
+      "line": 148,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Append text to the selected file.",
         "tr": "Asenkron biçim: Seçilen dosyaya metin ekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::AppendText)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::AppendText)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2992,13 +2992,13 @@
       "qualified": "Std::FileSystem::CreateDirectoriesAsyncNative",
       "signature": "fn CreateDirectoriesAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 96,
+      "line": 151,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Create the requested directory hierarchy.",
         "tr": "Asenkron biçim: İstenen dizin ağacını oluşturur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::CreateDirectories)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::CreateDirectories)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3036,13 +3036,13 @@
       "qualified": "Std::FileSystem::RemoveAsyncNative",
       "signature": "fn RemoveAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 98,
+      "line": 154,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Remove the selected item/key according to the returned removal-status contract.",
         "tr": "Asenkron biçim: Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::Remove)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::Remove)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3080,13 +3080,13 @@
       "qualified": "Std::FileSystem::RemoveAllAsyncNative",
       "signature": "fn RemoveAllAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 100,
+      "line": 157,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Recursively remove the selected filesystem tree; this is destructive.",
         "tr": "Asenkron biçim: Seçilen dosya ağacını recursive kaldırır; yıkıcı işlemdir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::RemoveAll)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::RemoveAll)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3124,13 +3124,13 @@
       "qualified": "Std::FileSystem::CopyFileAsyncNative",
       "signature": "fn CopyFileAsyncNative(source: string, target: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 102,
+      "line": 160,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Copy one file under the overwrite/error policy.",
         "tr": "Asenkron biçim: Ezme/hata politikasıyla tek dosya kopyalar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::CopyFile)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::CopyFile)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3179,13 +3179,13 @@
       "qualified": "Std::FileSystem::MoveFileAsyncNative",
       "signature": "fn MoveFileAsyncNative(source: string, target: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 104,
+      "line": 163,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Move/rename the selected file under the filesystem error policy.",
         "tr": "Asenkron biçim: Dosyayı hata politikasıyla taşır/yeniden adlandırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::MoveFile)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::MoveFile)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3234,13 +3234,13 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicAsyncNative",
       "signature": "fn ReplaceFileAtomicAsyncNative(source: string, target: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 106,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Replace the destination through the module's atomic-replacement operation.",
         "tr": "Asenkron biçim: Hedefi modülün atomik değiştirme işlemiyle yeniler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::ReplaceFileAtomic)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::ReplaceFileAtomic)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3289,13 +3289,13 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveAsyncNative",
       "signature": "fn ListFilesRecursiveAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 108,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Enumerate the selected tree's file paths.",
         "tr": "Asenkron biçim: Seçilen ağacın dosya yollarını listeler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::ListFilesRecursive)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::ListFilesRecursive)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3333,13 +3333,13 @@
       "qualified": "Std::FileSystem::MetadataAsyncNative",
       "signature": "fn MetadataAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 110,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Query the structured filesystem metadata record.",
         "tr": "Asenkron biçim: Yapısal dosya sistemi metadata kaydını sorgular."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::Metadata)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::Metadata)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3377,13 +3377,13 @@
       "qualified": "Std::FileSystem::DecodeAsyncUnit",
       "signature": "fn DecodeAsyncUnit(payload: string, succeeded: ref bool, error: ref i32, nativeError: ref i64, message: ref string)",
       "visibility": "public",
-      "line": 112,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
         "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::DecodeUnit)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::DecodeUnit)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3465,13 +3465,13 @@
       "qualified": "Std::FileSystem::DecodeAsyncText",
       "signature": "fn DecodeAsyncText(payload: string, succeeded: ref bool, value: ref string, error: ref i32, nativeError: ref i64, message: ref string)",
       "visibility": "public",
-      "line": 115,
+      "line": 179,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
         "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::DecodeText)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::DecodeText)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3564,13 +3564,13 @@
       "qualified": "Std::FileSystem::DecodeAsyncBoolean",
       "signature": "fn DecodeAsyncBoolean(payload: string, succeeded: ref bool, value: ref bool, error: ref i32, nativeError: ref i64, message: ref string)",
       "visibility": "public",
-      "line": 118,
+      "line": 183,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
         "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::DecodeBoolean)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::DecodeBoolean)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3663,13 +3663,13 @@
       "qualified": "Std::FileSystem::DecodeAsyncTexts",
       "signature": "fn DecodeAsyncTexts(payload: string, succeeded: ref bool, values: ref string[], error: ref i32, nativeError: ref i64, message: ref string)",
       "visibility": "public",
-      "line": 121,
+      "line": 187,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
         "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::DecodeTexts)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::DecodeTexts)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3762,13 +3762,13 @@
       "qualified": "Std::FileSystem::DecodeAsyncMetadata",
       "signature": "fn DecodeAsyncMetadata(payload: string, succeeded: ref bool, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string)",
       "visibility": "public",
-      "line": 124,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
         "tr": "Tamamlanma, iptal ve sahipliği koruyarak bildirilen async/native payload'ı uyarlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_fs::DecodeMetadata)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_fs::DecodeMetadata)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3905,7 +3905,7 @@
       "qualified": "Std::FileSystem::Failure",
       "signature": "fn Failure<T>(code: i32, nativeCode: i64, message: string) -> Std::Result<T>",
       "visibility": "public",
-      "line": 128,
+      "line": 194,
       "modifiers": [],
       "description": {
         "en": "Return the declared failure payload/context.",
@@ -3973,7 +3973,7 @@
       "qualified": "Std::FileSystem::CreateDirectories",
       "signature": "fn CreateDirectories(path: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 132,
+      "line": 198,
       "modifiers": [],
       "description": {
         "en": "Create the requested directory hierarchy.",
@@ -4017,7 +4017,7 @@
       "qualified": "Std::FileSystem::Remove",
       "signature": "fn Remove(path: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 138,
+      "line": 204,
       "modifiers": [],
       "description": {
         "en": "Remove the selected item/key according to the returned removal-status contract.",
@@ -4061,7 +4061,7 @@
       "qualified": "Std::FileSystem::RemoveAll",
       "signature": "fn RemoveAll(path: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 144,
+      "line": 210,
       "modifiers": [],
       "description": {
         "en": "Recursively remove the selected filesystem tree; this is destructive.",
@@ -4105,7 +4105,7 @@
       "qualified": "Std::FileSystem::CopyFile",
       "signature": "fn CopyFile(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 150,
+      "line": 216,
       "modifiers": [],
       "description": {
         "en": "Copy one file under the overwrite/error policy.",
@@ -4160,7 +4160,7 @@
       "qualified": "Std::FileSystem::CopyRecursive",
       "signature": "fn CopyRecursive(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 156,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Recursively copy the selected directory contents.",
@@ -4215,7 +4215,7 @@
       "qualified": "Std::FileSystem::MoveFile",
       "signature": "fn MoveFile(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 162,
+      "line": 228,
       "modifiers": [],
       "description": {
         "en": "Move/rename the selected file under the filesystem error policy.",
@@ -4270,7 +4270,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomic",
       "signature": "fn ReplaceFileAtomic(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 168,
+      "line": 234,
       "modifiers": [],
       "description": {
         "en": "Replace the destination through the module's atomic-replacement operation.",
@@ -4325,7 +4325,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursive",
       "signature": "fn ListFilesRecursive(path: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 174,
+      "line": 240,
       "modifiers": [],
       "description": {
         "en": "Enumerate the selected tree's file paths.",
@@ -4369,7 +4369,7 @@
       "qualified": "Std::FileSystem::CurrentPath",
       "signature": "fn CurrentPath() -> Std::Result<string>",
       "visibility": "public",
-      "line": 180,
+      "line": 246,
       "modifiers": [],
       "description": {
         "en": "Obtain the current filesystem working path.",
@@ -4401,7 +4401,7 @@
       "qualified": "Std::FileSystem::ReadText",
       "signature": "fn ReadText(path: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 186,
+      "line": 252,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result.",
@@ -4445,7 +4445,7 @@
       "qualified": "Std::FileSystem::WriteText",
       "signature": "fn WriteText(path: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 192,
+      "line": 258,
       "modifiers": [],
       "description": {
         "en": "Write the file text under the overwrite/error contract.",
@@ -4500,7 +4500,7 @@
       "qualified": "Std::FileSystem::AppendText",
       "signature": "fn AppendText(path: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 198,
+      "line": 264,
       "modifiers": [],
       "description": {
         "en": "Append text to the selected file.",
@@ -4555,7 +4555,7 @@
       "qualified": "Std::FileSystem::SetExecutable",
       "signature": "fn SetExecutable(path: string, executable: bool) -> Std::UnitResult",
       "visibility": "public",
-      "line": 204,
+      "line": 270,
       "modifiers": [],
       "description": {
         "en": "Set the platform-supported executable permission/state.",
@@ -4610,7 +4610,7 @@
       "qualified": "Std::FileSystem::FileSize",
       "signature": "fn FileSize(path: string) -> Std::Result<i64>",
       "visibility": "public",
-      "line": 210,
+      "line": 276,
       "modifiers": [],
       "description": {
         "en": "Query the selected file's size in bytes.",
@@ -4654,7 +4654,7 @@
       "qualified": "Std::FileSystem::LastWriteTime",
       "signature": "fn LastWriteTime(path: string) -> Std::Result<i64>",
       "visibility": "public",
-      "line": 216,
+      "line": 282,
       "modifiers": [],
       "description": {
         "en": "Query the file's recorded modification time.",
@@ -4698,7 +4698,7 @@
       "qualified": "Std::FileSystem::Metadata",
       "signature": "fn Metadata(pathValue: string) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 222,
+      "line": 288,
       "modifiers": [],
       "description": {
         "en": "Query the structured filesystem metadata record.",
@@ -4742,7 +4742,7 @@
       "qualified": "Std::FileSystem::FinishAsyncUnit",
       "signature": "fn FinishAsyncUnit(payload: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 234,
+      "line": 300,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4786,7 +4786,7 @@
       "qualified": "Std::FileSystem::FinishAsyncText",
       "signature": "fn FinishAsyncText(payload: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 241,
+      "line": 307,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4830,7 +4830,7 @@
       "qualified": "Std::FileSystem::FinishAsyncBoolean",
       "signature": "fn FinishAsyncBoolean(payload: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 248,
+      "line": 314,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4874,7 +4874,7 @@
       "qualified": "Std::FileSystem::FinishAsyncTexts",
       "signature": "fn FinishAsyncTexts(payload: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 255,
+      "line": 321,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4918,7 +4918,7 @@
       "qualified": "Std::FileSystem::FinishAsyncMetadata",
       "signature": "fn FinishAsyncMetadata(pathValue: string, payload: string) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 263,
+      "line": 329,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4973,7 +4973,7 @@
       "qualified": "Std::FileSystem::ReadTextAsync",
       "signature": "async fn ReadTextAsync(pathValue: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 277,
+      "line": 343,
       "modifiers": [
         "async"
       ],
@@ -5019,7 +5019,7 @@
       "qualified": "Std::FileSystem::WriteTextAsync",
       "signature": "async fn WriteTextAsync(pathValue: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 281,
+      "line": 347,
       "modifiers": [
         "async"
       ],
@@ -5076,7 +5076,7 @@
       "qualified": "Std::FileSystem::AppendTextAsync",
       "signature": "async fn AppendTextAsync(pathValue: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 285,
+      "line": 351,
       "modifiers": [
         "async"
       ],
@@ -5133,7 +5133,7 @@
       "qualified": "Std::FileSystem::CreateDirectoriesAsync",
       "signature": "async fn CreateDirectoriesAsync(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 289,
+      "line": 355,
       "modifiers": [
         "async"
       ],
@@ -5179,7 +5179,7 @@
       "qualified": "Std::FileSystem::RemoveAsync",
       "signature": "async fn RemoveAsync(pathValue: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 293,
+      "line": 359,
       "modifiers": [
         "async"
       ],
@@ -5225,7 +5225,7 @@
       "qualified": "Std::FileSystem::RemoveAllAsync",
       "signature": "async fn RemoveAllAsync(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 297,
+      "line": 363,
       "modifiers": [
         "async"
       ],
@@ -5271,7 +5271,7 @@
       "qualified": "Std::FileSystem::CopyFileAsync",
       "signature": "async fn CopyFileAsync(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 301,
+      "line": 367,
       "modifiers": [
         "async"
       ],
@@ -5328,7 +5328,7 @@
       "qualified": "Std::FileSystem::MoveFileAsync",
       "signature": "async fn MoveFileAsync(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 305,
+      "line": 371,
       "modifiers": [
         "async"
       ],
@@ -5385,7 +5385,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicAsync",
       "signature": "async fn ReplaceFileAtomicAsync(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 309,
+      "line": 375,
       "modifiers": [
         "async"
       ],
@@ -5442,7 +5442,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveAsync",
       "signature": "async fn ListFilesRecursiveAsync(pathValue: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 313,
+      "line": 379,
       "modifiers": [
         "async"
       ],
@@ -5488,7 +5488,7 @@
       "qualified": "Std::FileSystem::MetadataAsync",
       "signature": "async fn MetadataAsync(pathValue: string) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 317,
+      "line": 383,
       "modifiers": [
         "async"
       ],
@@ -5534,7 +5534,7 @@
       "qualified": "Std::FileSystem::AwaitCancellablePayload",
       "signature": "async fn AwaitCancellablePayload(task: futures::Task<string>, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 321,
+      "line": 387,
       "modifiers": [
         "async"
       ],
@@ -5591,7 +5591,7 @@
       "qualified": "Std::FileSystem::ReadTextAsync",
       "signature": "async fn ReadTextAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 330,
+      "line": 396,
       "modifiers": [
         "async"
       ],
@@ -5648,7 +5648,7 @@
       "qualified": "Std::FileSystem::WriteTextAsync",
       "signature": "async fn WriteTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 336,
+      "line": 402,
       "modifiers": [
         "async"
       ],
@@ -5716,7 +5716,7 @@
       "qualified": "Std::FileSystem::AppendTextAsync",
       "signature": "async fn AppendTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 342,
+      "line": 408,
       "modifiers": [
         "async"
       ],
@@ -5784,7 +5784,7 @@
       "qualified": "Std::FileSystem::CreateDirectoriesAsync",
       "signature": "async fn CreateDirectoriesAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 348,
+      "line": 414,
       "modifiers": [
         "async"
       ],
@@ -5841,7 +5841,7 @@
       "qualified": "Std::FileSystem::RemoveAsync",
       "signature": "async fn RemoveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 354,
+      "line": 420,
       "modifiers": [
         "async"
       ],
@@ -5898,7 +5898,7 @@
       "qualified": "Std::FileSystem::RemoveAllAsync",
       "signature": "async fn RemoveAllAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 360,
+      "line": 426,
       "modifiers": [
         "async"
       ],
@@ -5955,7 +5955,7 @@
       "qualified": "Std::FileSystem::CopyFileAsync",
       "signature": "async fn CopyFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 366,
+      "line": 432,
       "modifiers": [
         "async"
       ],
@@ -6023,7 +6023,7 @@
       "qualified": "Std::FileSystem::MoveFileAsync",
       "signature": "async fn MoveFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 372,
+      "line": 438,
       "modifiers": [
         "async"
       ],
@@ -6091,7 +6091,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicAsync",
       "signature": "async fn ReplaceFileAtomicAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 378,
+      "line": 444,
       "modifiers": [
         "async"
       ],
@@ -6159,7 +6159,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveAsync",
       "signature": "async fn ListFilesRecursiveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 384,
+      "line": 450,
       "modifiers": [
         "async"
       ],
@@ -6216,7 +6216,7 @@
       "qualified": "Std::FileSystem::MetadataAsync",
       "signature": "async fn MetadataAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 390,
+      "line": 456,
       "modifiers": [
         "async"
       ],
@@ -6273,7 +6273,7 @@
       "qualified": "Std::FileSystem::IsMissing",
       "signature": "fn IsMissing(path: string) -> bool",
       "visibility": "public",
-      "line": 396,
+      "line": 462,
       "modifiers": [],
       "description": {
         "en": "Classify the filesystem error as a missing-path condition.",
@@ -6317,7 +6317,7 @@
       "qualified": "Std::FileSystem::CurrentDirectory",
       "signature": "fn CurrentDirectory() -> Std::Result<string>",
       "visibility": "public",
-      "line": 398,
+      "line": 464,
       "modifiers": [],
       "description": {
         "en": "Obtain the process working directory.",
@@ -6349,7 +6349,7 @@
       "qualified": "Std::FileSystem::EnsureDirectory",
       "signature": "fn EnsureDirectory(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 400,
+      "line": 466,
       "modifiers": [],
       "description": {
         "en": "Ensure the requested directory exists under the error contract.",
@@ -6393,7 +6393,7 @@
       "qualified": "Std::FileSystem::ReadTextOr",
       "signature": "fn ReadTextOr(pathValue: string, fallback: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 408,
+      "line": 474,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the supplied fallback under the declared failure/absence policy.",
@@ -6448,7 +6448,7 @@
       "qualified": "Std::FileSystem::ReadTextOrEmpty",
       "signature": "fn ReadTextOrEmpty(pathValue: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 415,
+      "line": 481,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the helper's empty fallback on its declared failure path.",
@@ -6492,7 +6492,7 @@
       "qualified": "Std::FileSystem::ReadTextTrimmed",
       "signature": "fn ReadTextTrimmed(pathValue: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 417,
+      "line": 483,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Trim the resulting text.",
@@ -6536,7 +6536,7 @@
       "qualified": "Std::FileSystem::EnsureParentDirectory",
       "signature": "fn EnsureParentDirectory(filePath: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 423,
+      "line": 489,
       "modifiers": [],
       "description": {
         "en": "Ensure the destination's parent directory exists.",
@@ -6580,7 +6580,7 @@
       "qualified": "Std::FileSystem::DeleteIfExists",
       "signature": "fn DeleteIfExists(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 429,
+      "line": 495,
       "modifiers": [],
       "description": {
         "en": "Remove the selected path when present under the helper's error policy.",
@@ -6624,7 +6624,7 @@
       "qualified": "Std::FileSystem::WriteTextEnsured",
       "signature": "fn WriteTextEnsured(filePath: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 436,
+      "line": 502,
       "modifiers": [],
       "description": {
         "en": "Write the file text under the overwrite/error contract. Ensure the required destination directories.",
@@ -6679,7 +6679,7 @@
       "qualified": "Std::FileSystem::AppendTextEnsured",
       "signature": "fn AppendTextEnsured(filePath: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 442,
+      "line": 508,
       "modifiers": [],
       "description": {
         "en": "Append text to the selected file. Ensure the required destination directories.",
@@ -6734,7 +6734,7 @@
       "qualified": "Std::FileSystem::MakeExecutable",
       "signature": "fn MakeExecutable(filePath: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 448,
+      "line": 514,
       "modifiers": [],
       "description": {
         "en": "Apply executable permissions/state through the convenience helper.",
@@ -6778,7 +6778,7 @@
       "qualified": "Std::FileSystem::AppendLine",
       "signature": "fn AppendLine(filePath: string, line: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 450,
+      "line": 516,
       "modifiers": [],
       "description": {
         "en": "Append text followed by the declared line ending.",
@@ -6833,7 +6833,7 @@
       "qualified": "Std::FileSystem::Touch",
       "signature": "fn Touch(filePath: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 462,
+      "line": 528,
       "modifiers": [],
       "description": {
         "en": "Create/update the selected file through the helper's touch contract.",
@@ -6877,7 +6877,7 @@
       "qualified": "Std::FileSystem::ReadLines",
       "signature": "fn ReadLines(pathValue: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 467,
+      "line": 533,
       "modifiers": [],
       "description": {
         "en": "Read text and split it into declared line values.",
@@ -6921,7 +6921,7 @@
       "qualified": "Std::FileSystem::WriteLines",
       "signature": "fn WriteLines(pathValue: string, lines: string[]) -> Std::UnitResult",
       "visibility": "public",
-      "line": 477,
+      "line": 543,
       "modifiers": [],
       "description": {
         "en": "Write the supplied lines using the line-ending contract.",
@@ -6976,7 +6976,7 @@
       "qualified": "Std::FileSystem::WriteLinesEnsured",
       "signature": "fn WriteLinesEnsured(pathValue: string, lines: string[]) -> Std::UnitResult",
       "visibility": "public",
-      "line": 479,
+      "line": 545,
       "modifiers": [],
       "description": {
         "en": "Write the supplied lines using the line-ending contract. Ensure the required destination directories.",
@@ -7031,7 +7031,7 @@
       "qualified": "Std::FileSystem::CopyFileEnsured",
       "signature": "fn CopyFileEnsured(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 485,
+      "line": 551,
       "modifiers": [],
       "description": {
         "en": "Copy one file under the overwrite/error policy. Ensure the required destination directories.",
@@ -7086,7 +7086,7 @@
       "qualified": "Std::FileSystem::MoveFileEnsured",
       "signature": "fn MoveFileEnsured(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 491,
+      "line": 557,
       "modifiers": [],
       "description": {
         "en": "Move/rename the selected file under the filesystem error policy. Ensure the required destination directories.",
@@ -7141,7 +7141,7 @@
       "qualified": "Std::FileSystem::HasText",
       "signature": "fn HasText(pathValue: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 497,
+      "line": 563,
       "modifiers": [],
       "description": {
         "en": "Test file text content according to the helper's read/failure policy.",
@@ -7185,7 +7185,7 @@
       "qualified": "Std::FileSystem::TryEnsureDirectory",
       "signature": "fn TryEnsureDirectory(pathValue: string) -> bool",
       "visibility": "public",
-      "line": 505,
+      "line": 571,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Ensure the requested directory exists under the error contract. Inspect status and output parameters.",
@@ -7229,7 +7229,7 @@
       "qualified": "Std::FileSystem::TryEnsureParentDirectory",
       "signature": "fn TryEnsureParentDirectory(filePath: string) -> bool",
       "visibility": "public",
-      "line": 506,
+      "line": 572,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Ensure the destination's parent directory exists. Inspect status and output parameters.",
@@ -7273,7 +7273,7 @@
       "qualified": "Std::FileSystem::TryWriteTextEnsured",
       "signature": "fn TryWriteTextEnsured(filePath: string, text: string) -> bool",
       "visibility": "public",
-      "line": 507,
+      "line": 573,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the file text under the overwrite/error contract. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7328,7 +7328,7 @@
       "qualified": "Std::FileSystem::TryAppendTextEnsured",
       "signature": "fn TryAppendTextEnsured(filePath: string, text: string) -> bool",
       "visibility": "public",
-      "line": 508,
+      "line": 574,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Append text to the selected file. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7383,7 +7383,7 @@
       "qualified": "Std::FileSystem::TryDeleteIfExists",
       "signature": "fn TryDeleteIfExists(pathValue: string) -> bool",
       "visibility": "public",
-      "line": 509,
+      "line": 575,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Remove the selected path when present under the helper's error policy. Inspect status and output parameters.",
@@ -7427,7 +7427,7 @@
       "qualified": "Std::FileSystem::TryAppendLine",
       "signature": "fn TryAppendLine(filePath: string, line: string) -> bool",
       "visibility": "public",
-      "line": 510,
+      "line": 576,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Append text followed by the declared line ending. Inspect status and output parameters.",
@@ -7482,7 +7482,7 @@
       "qualified": "Std::FileSystem::TryTouch",
       "signature": "fn TryTouch(filePath: string) -> bool",
       "visibility": "public",
-      "line": 511,
+      "line": 577,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Create/update the selected file through the helper's touch contract. Inspect status and output parameters.",
@@ -7526,7 +7526,7 @@
       "qualified": "Std::FileSystem::TryMakeExecutable",
       "signature": "fn TryMakeExecutable(filePath: string) -> bool",
       "visibility": "public",
-      "line": 512,
+      "line": 578,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Apply executable permissions/state through the convenience helper. Inspect status and output parameters.",
@@ -7570,7 +7570,7 @@
       "qualified": "Std::FileSystem::ReadTextOrRaw",
       "signature": "fn ReadTextOrRaw(pathValue: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 513,
+      "line": 579,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the supplied fallback under the declared failure/absence policy.",
@@ -7625,7 +7625,7 @@
       "qualified": "Std::FileSystem::ReadTextOrEmptyRaw",
       "signature": "fn ReadTextOrEmptyRaw(pathValue: string) -> string",
       "visibility": "public",
-      "line": 514,
+      "line": 580,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the helper's empty fallback on its declared failure path.",
@@ -7669,7 +7669,7 @@
       "qualified": "Std::FileSystem::ReadTextTrimmedRaw",
       "signature": "fn ReadTextTrimmedRaw(pathValue: string) -> string",
       "visibility": "public",
-      "line": 515,
+      "line": 581,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Trim the resulting text.",
@@ -7713,7 +7713,7 @@
       "qualified": "Std::FileSystem::ReadLinesRaw",
       "signature": "fn ReadLinesRaw(pathValue: string) -> string[]",
       "visibility": "public",
-      "line": 516,
+      "line": 582,
       "modifiers": [],
       "description": {
         "en": "Read text and split it into declared line values.",
@@ -7757,7 +7757,7 @@
       "qualified": "Std::FileSystem::TryWriteLines",
       "signature": "fn TryWriteLines(pathValue: string, lines: string[]) -> bool",
       "visibility": "public",
-      "line": 517,
+      "line": 583,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the supplied lines using the line-ending contract. Inspect status and output parameters.",
@@ -7812,7 +7812,7 @@
       "qualified": "Std::FileSystem::TryWriteLinesEnsured",
       "signature": "fn TryWriteLinesEnsured(pathValue: string, lines: string[]) -> bool",
       "visibility": "public",
-      "line": 518,
+      "line": 584,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the supplied lines using the line-ending contract. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7867,7 +7867,7 @@
       "qualified": "Std::FileSystem::TryCopyFileEnsured",
       "signature": "fn TryCopyFileEnsured(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 519,
+      "line": 585,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Copy one file under the overwrite/error policy. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7922,7 +7922,7 @@
       "qualified": "Std::FileSystem::TryMoveFileEnsured",
       "signature": "fn TryMoveFileEnsured(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 520,
+      "line": 586,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Move/rename the selected file under the filesystem error policy. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7977,7 +7977,7 @@
       "qualified": "Std::FileSystem::HasTextRaw",
       "signature": "fn HasTextRaw(pathValue: string) -> bool",
       "visibility": "public",
-      "line": 521,
+      "line": 587,
       "modifiers": [],
       "description": {
         "en": "Test file text content according to the helper's read/failure policy.",
@@ -8021,7 +8021,7 @@
       "qualified": "Std::FileSystemError",
       "signature": "type FileSystemError = FileSystem::Error",
       "visibility": "public",
-      "line": 523,
+      "line": 589,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -8045,7 +8045,7 @@
       "qualified": "Std::FileMetadata",
       "signature": "type FileMetadata = FileSystem::MetadataValue",
       "visibility": "public",
-      "line": 524,
+      "line": 590,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

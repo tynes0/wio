@@ -38,71 +38,57 @@ fn IngestGlobal(sensorId: i32, rawValue: f32, baseline: f32, timestampMs: u64, g
     return levelCode;
 }
 
-@ModuleApiVersion
+[ModuleApiVersion]
 fn RuntimeAbi() -> u32 {
     return 1u32;
 }
 
-@ModuleLoad
+[ModuleLoad]
 fn StartTelemetryPipeline() -> i32 {
     ResetGlobalPipeline();
     return 0;
 }
 
-@ModuleUpdate
+[ModuleUpdate]
 fn UpdateTelemetryPipeline(deltaTime: f32) {
 }
 
-@ModuleUnload
+[ModuleUnload]
 fn StopTelemetryPipeline() {
     ResetGlobalPipeline();
 }
 
-@Export
-@Command("telemetry.ingest")
-@CppName(WioTelemetryIngest)
+[Export, Command("telemetry.ingest"), CppName(WioTelemetryIngest)]
 fn TelemetryIngest(sensorId: i32, rawValue: f32, baseline: f32, timestampMs: u64, gain: f32, offset: f32) -> i32 {
     return IngestGlobal(sensorId, rawValue, baseline, timestampMs, gain, offset);
 }
 
-@Export
-@Command("telemetry.accepted")
-@CppName(WioTelemetryAccepted)
+[Export, Command("telemetry.accepted"), CppName(WioTelemetryAccepted)]
 fn TelemetryAccepted() -> i32 {
     return gAccepted;
 }
 
-@Export
-@Command("telemetry.warnings")
-@CppName(WioTelemetryWarnings)
+[Export, Command("telemetry.warnings"), CppName(WioTelemetryWarnings)]
 fn TelemetryWarnings() -> i32 {
     return gWarnings;
 }
 
-@Export
-@Command("telemetry.criticals")
-@CppName(WioTelemetryCriticals)
+[Export, Command("telemetry.criticals"), CppName(WioTelemetryCriticals)]
 fn TelemetryCriticals() -> i32 {
     return gCriticals;
 }
 
-@Export
-@Command("telemetry.last-score-1000")
-@CppName(WioTelemetryLastScore1000)
+[Export, Command("telemetry.last-score-1000"), CppName(WioTelemetryLastScore1000)]
 fn TelemetryLastScore1000() -> i32 {
     return gLastScore1000;
 }
 
-@Export
-@Command("telemetry.last-fingerprint")
-@CppName(WioTelemetryLastFingerprint)
+[Export, Command("telemetry.last-fingerprint"), CppName(WioTelemetryLastFingerprint)]
 fn TelemetryLastFingerprint() -> u64 {
     return gLastFingerprint;
 }
 
-@Export
-@Event("telemetry.sample")
-@CppName(WioTelemetrySampleEvent)
+[Export, Event("telemetry.sample"), CppName(WioTelemetrySampleEvent)]
 fn TelemetrySampleEvent(sensorId: i32, rawValue: f32, baseline: f32, timestampMs: u64) {
     IngestGlobal(sensorId, rawValue, baseline, timestampMs, 1.0f, 0.0f);
 }

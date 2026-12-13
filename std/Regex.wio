@@ -4,9 +4,7 @@ realm Std {
     realm RegularExpressions {
         using cpp::header("std_regex.h");
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::std_regex::RegexError)
+        [Native, Type(u8), CppName(wio::runtime::std_regex::RegexError)]
         enum Error {
             none = 0u8,
             invalid_pattern = 1u8,
@@ -30,16 +28,13 @@ realm Std {
             captures: Capture[];
         }
 
-        @Native
-        @CppName(wio::runtime::std_regex::ToString)
+        [Native, CppName(wio::runtime::std_regex::ToString)]
         fn ErrorName(error: Error) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_regex::ErrorValue)
+        [Native, CppName(wio::runtime::std_regex::ErrorValue)]
         fn ErrorCode(error: Error) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_regex::TryIsMatch)
+        [Native, CppName(wio::runtime::std_regex::TryIsMatch)]
         fn TryIsMatchNative(
             input: string,
             pattern: string,
@@ -48,8 +43,7 @@ realm Std {
             error: ref Error,
             message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_regex::TryFind)
+        [Native, CppName(wio::runtime::std_regex::TryFind)]
         fn TryFindNative(
             input: string,
             pattern: string,
@@ -62,8 +56,7 @@ realm Std {
             error: ref Error,
             message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_regex::TryFindAll)
+        [Native, CppName(wio::runtime::std_regex::TryFindAll)]
         fn TryFindAllNative(
             input: string,
             pattern: string,
@@ -72,6 +65,7 @@ realm Std {
             error: ref Error,
             message: ref string) -> bool;
 
+        [Native, CppName(wio::runtime::std_regex::TryFindAllDetailed)]
         fn TryFindAllDetailedNative(
             input: string,
             pattern: string,
@@ -87,11 +81,9 @@ realm Std {
             captureMatched: ref u8[],
             captureCounts: ref usize[],
             error: ref Error,
-            message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_regex::TryFindAllDetailed);
+            message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_regex::TryReplace)
+        [Native, CppName(wio::runtime::std_regex::TryReplace)]
         fn TryReplaceNative(
             input: string,
             pattern: string,
@@ -101,8 +93,7 @@ realm Std {
             error: ref Error,
             message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_regex::TrySplit)
+        [Native, CppName(wio::runtime::std_regex::TrySplit)]
         fn TrySplitNative(
             input: string,
             pattern: string,
@@ -111,12 +102,11 @@ realm Std {
             error: ref Error,
             message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_regex::Escape)
+        [Native, CppName(wio::runtime::std_regex::Escape)]
         fn Escape(value: string) -> string;
 
-        fn PatternLooksSafe(pattern: string) -> bool
-            with native, cpp::name(wio::runtime::std_regex::PatternLooksSafe);
+        [Native, CppName(wio::runtime::std_regex::PatternLooksSafe)]
+        fn PatternLooksSafe(pattern: string) -> bool;
 
         component Limits {
             maxInputBytes: usize;

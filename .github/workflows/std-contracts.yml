@@ -69,7 +69,7 @@ jobs:
         if: inputs.suite != 'result-followup'
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error -j 2
-          -R "^(wio_test_std_.*|wio_std_result_contract|wio_result_.*_parity|wio_invalid_result_.*|wio_test_sdk_014_(result|option)_host_interop|wio_wir_cpp_(backend|sdk)|wio_std_canonical_names|wio_std_import_spelling|wio_std_names_migration|wio_sdk_version_contract|wio_reference_inventory|wio_reference_links)$"
+          -R "^(wio_test_std_.*|wio_std_result_contract|wio_result_.*_parity|wio_invalid_result_.*|wio_test_sdk_014_(result|option)_host_interop|wio_wir_cpp_(backend|sdk)|wio_std_canonical_names|wio_std_import_spelling|wio_std_names_migration|wio_sdk_version_contract|wio_reference_inventory|wio_reference_links|wio_bracket_(sources|templates)|wio_test_binding_(import|manifest)_smoke|wio_test_attribute_(bracket_syntax_run|legacy_equivalence_run|migration_smoke))$"
       - name: Qualify affected Result, panic, cleanup and SDK contracts
         if: inputs.suite == 'result-followup'
         run: >-

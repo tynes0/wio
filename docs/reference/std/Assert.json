@@ -1,8 +1,8 @@
 {
   "name": "Assert",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Assert.wio",
-  "sourceSha256": "37cad8b4d5b739cab1e50600ebca077d194393ff09a9628813ae39f2c31b64b9",
+  "sourceSha256": "954f73fcbcab216a4e17c657db4a1670c395b5d3c4faf472f26058ef98eec088",
   "overview": {
     "en": "Assertions and explicit failures for invariants, tests, numeric tolerance, sequences and container expectations.",
     "tr": "Değişmezler, testler, sayısal tolerans, diziler ve koleksiyon beklentileri için assertion ve açık hata işlemleri."
@@ -72,13 +72,13 @@
       "qualified": "Std::Assert::Fail",
       "signature": "fn Fail(message: string)",
       "visibility": "public",
-      "line": 7,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Report a failure through this module's failure boundary.",
         "tr": "Modülün hata sınırından başarısızlığı bildirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_assert::Fail)]",
+      "attributes": "[Native, CppName(wio::runtime::std_assert::Fail)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -116,13 +116,13 @@
       "qualified": "Std::Assert::Require",
       "signature": "fn Require(condition: bool, message: string)",
       "visibility": "public",
-      "line": 11,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Require an invariant; fail when the condition is false.",
         "tr": "Değişmez ister; koşul false ise hata verir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_assert::Require)]",
+      "attributes": "[Native, CppName(wio::runtime::std_assert::Require)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -171,13 +171,13 @@
       "qualified": "Std::Assert::Unreachable",
       "signature": "fn Unreachable(message: string)",
       "visibility": "public",
-      "line": 15,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Report execution of a path declared unreachable.",
         "tr": "Ulaşılamaz denilen yolun yürütülmesini bildirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_assert::Unreachable)]",
+      "attributes": "[Native, CppName(wio::runtime::std_assert::Unreachable)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -215,7 +215,7 @@
       "qualified": "Std::Assert::That",
       "signature": "fn That(condition: bool, message: string)",
       "visibility": "public",
-      "line": 17,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Assert the supplied condition.",
@@ -270,7 +270,7 @@
       "qualified": "Std::Assert::FailIf",
       "signature": "fn FailIf(condition: bool, message: string)",
       "visibility": "public",
-      "line": 21,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Fail when the supplied condition holds.",
@@ -325,7 +325,7 @@
       "qualified": "Std::Assert::NotImplementedYet",
       "signature": "fn NotImplementedYet()",
       "visibility": "public",
-      "line": 27,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Fail explicitly for behavior not implemented by the application.",
@@ -357,7 +357,7 @@
       "qualified": "Std::Assert::NotImplementedYet",
       "signature": "fn NotImplementedYet(message: string)",
       "visibility": "public",
-      "line": 31,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Fail explicitly for behavior not implemented by the application.",
@@ -401,7 +401,7 @@
       "qualified": "Std::Assert::Equal",
       "signature": "fn Equal<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 35,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Assert equality under the overload's comparison contract.",
@@ -469,7 +469,7 @@
       "qualified": "Std::Assert::Equal",
       "signature": "fn Equal(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 41,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Assert equality under the overload's comparison contract.",
@@ -535,7 +535,7 @@
       "qualified": "Std::Assert::NotEqual",
       "signature": "fn NotEqual<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 47,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Assert inequality under the overload's comparison contract.",
@@ -603,7 +603,7 @@
       "qualified": "Std::Assert::NotEqual",
       "signature": "fn NotEqual(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 53,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Assert inequality under the overload's comparison contract.",
@@ -669,7 +669,7 @@
       "qualified": "Std::Assert::Expect",
       "signature": "fn Expect(condition: bool, message: string)",
       "visibility": "public",
-      "line": 59,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Assert the declared expectation and fail with context otherwise.",
@@ -724,7 +724,7 @@
       "qualified": "Std::Assert::ExpectTrue",
       "signature": "fn ExpectTrue(condition: bool, message: string)",
       "visibility": "public",
-      "line": 63,
+      "line": 60,
       "modifiers": [],
       "description": {
         "en": "Require a true condition.",
@@ -779,7 +779,7 @@
       "qualified": "Std::Assert::ExpectFalse",
       "signature": "fn ExpectFalse(condition: bool, message: string)",
       "visibility": "public",
-      "line": 67,
+      "line": 64,
       "modifiers": [],
       "description": {
         "en": "Require a false condition.",
@@ -834,7 +834,7 @@
       "qualified": "Std::Assert::ExpectEqual",
       "signature": "fn ExpectEqual<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 71,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Require the expected and actual values to compare equal.",
@@ -902,7 +902,7 @@
       "qualified": "Std::Assert::ExpectEqual",
       "signature": "fn ExpectEqual(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 75,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Require the expected and actual values to compare equal.",
@@ -968,7 +968,7 @@
       "qualified": "Std::Assert::ExpectNotEqual",
       "signature": "fn ExpectNotEqual<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 79,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Require the compared values to differ.",
@@ -1036,7 +1036,7 @@
       "qualified": "Std::Assert::ExpectNotEqual",
       "signature": "fn ExpectNotEqual(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 83,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Require the compared values to differ.",
@@ -1102,7 +1102,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string)",
       "visibility": "public",
-      "line": 87,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1179,7 +1179,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string)",
       "visibility": "public",
-      "line": 93,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1256,7 +1256,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string)",
       "visibility": "public",
-      "line": 99,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1333,7 +1333,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string)",
       "visibility": "public",
-      "line": 105,
+      "line": 102,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1410,7 +1410,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string)",
       "visibility": "public",
-      "line": 111,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1487,7 +1487,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string)",
       "visibility": "public",
-      "line": 115,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1564,7 +1564,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string)",
       "visibility": "public",
-      "line": 119,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1641,7 +1641,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string)",
       "visibility": "public",
-      "line": 123,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1718,7 +1718,7 @@
       "qualified": "Std::Assert::ExpectEmpty",
       "signature": "fn ExpectEmpty<T>(values: T[], message: string)",
       "visibility": "public",
-      "line": 127,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Assert the declared Empty condition and report the supplied diagnostic on failure.",
@@ -1775,7 +1775,7 @@
       "qualified": "Std::Assert::ExpectNotEmpty",
       "signature": "fn ExpectNotEmpty<T>(values: T[], message: string)",
       "visibility": "public",
-      "line": 133,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Assert the declared NotEmpty condition and report the supplied diagnostic on failure.",
@@ -1832,7 +1832,7 @@
       "qualified": "Std::Assert::ExpectStringEmpty",
       "signature": "fn ExpectStringEmpty(value: string, message: string)",
       "visibility": "public",
-      "line": 139,
+      "line": 136,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringEmpty condition and report the supplied diagnostic on failure.",
@@ -1887,7 +1887,7 @@
       "qualified": "Std::Assert::ExpectStringNotEmpty",
       "signature": "fn ExpectStringNotEmpty(value: string, message: string)",
       "visibility": "public",
-      "line": 145,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringNotEmpty condition and report the supplied diagnostic on failure.",
@@ -1942,7 +1942,7 @@
       "qualified": "Std::Assert::ExpectContains",
       "signature": "fn ExpectContains<T>(values: T[], target: T, message: string)",
       "visibility": "public",
-      "line": 151,
+      "line": 148,
       "modifiers": [],
       "description": {
         "en": "Assert the declared Contains condition and report the supplied diagnostic on failure.",
@@ -2010,7 +2010,7 @@
       "qualified": "Std::Assert::ExpectContains",
       "signature": "fn ExpectContains(values: string[], target: string, message: string)",
       "visibility": "public",
-      "line": 157,
+      "line": 154,
       "modifiers": [],
       "description": {
         "en": "Assert the declared Contains condition and report the supplied diagnostic on failure.",
@@ -2076,7 +2076,7 @@
       "qualified": "Std::Assert::ExpectNotContains",
       "signature": "fn ExpectNotContains<T>(values: T[], target: T, message: string)",
       "visibility": "public",
-      "line": 163,
+      "line": 160,
       "modifiers": [],
       "description": {
         "en": "Assert the declared NotContains condition and report the supplied diagnostic on failure.",
@@ -2144,7 +2144,7 @@
       "qualified": "Std::Assert::ExpectNotContains",
       "signature": "fn ExpectNotContains(values: string[], target: string, message: string)",
       "visibility": "public",
-      "line": 169,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Assert the declared NotContains condition and report the supplied diagnostic on failure.",
@@ -2210,7 +2210,7 @@
       "qualified": "Std::Assert::ExpectStringContains",
       "signature": "fn ExpectStringContains(value: string, target: string, message: string)",
       "visibility": "public",
-      "line": 175,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringContains condition and report the supplied diagnostic on failure.",
@@ -2276,7 +2276,7 @@
       "qualified": "Std::Assert::ExpectStringStartsWith",
       "signature": "fn ExpectStringStartsWith(value: string, prefix: string, message: string)",
       "visibility": "public",
-      "line": 181,
+      "line": 178,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringStartsWith condition and report the supplied diagnostic on failure.",
@@ -2342,7 +2342,7 @@
       "qualified": "Std::Assert::ExpectStringEndsWith",
       "signature": "fn ExpectStringEndsWith(value: string, suffix: string, message: string)",
       "visibility": "public",
-      "line": 187,
+      "line": 184,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringEndsWith condition and report the supplied diagnostic on failure.",
@@ -2408,7 +2408,7 @@
       "qualified": "Std::Assert::ExpectNear",
       "signature": "fn ExpectNear(left: f32, right: f32, epsilon: f32, message: string)",
       "visibility": "public",
-      "line": 193,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Require numeric values within the supplied tolerance.",
@@ -2485,7 +2485,7 @@
       "qualified": "Std::Assert::ExpectNear",
       "signature": "fn ExpectNear(left: f64, right: f64, epsilon: f64, message: string)",
       "visibility": "public",
-      "line": 204,
+      "line": 201,
       "modifiers": [],
       "description": {
         "en": "Require numeric values within the supplied tolerance.",
@@ -2562,7 +2562,7 @@
       "qualified": "Std::Assert::ExpectSequenceEqual",
       "signature": "fn ExpectSequenceEqual<T>(left: T[], right: T[], message: string)",
       "visibility": "public",
-      "line": 215,
+      "line": 212,
       "modifiers": [],
       "description": {
         "en": "Require matching lengths and corresponding sequence values.",
@@ -2630,7 +2630,7 @@
       "qualified": "Std::Assert::ExpectDictHasKey",
       "signature": "fn ExpectDictHasKey<K, V>(values: Dict<K, V>, key: K, message: string)",
       "visibility": "public",
-      "line": 230,
+      "line": 227,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictHasKey condition and report the supplied diagnostic on failure.",
@@ -2699,7 +2699,7 @@
       "qualified": "Std::Assert::ExpectDictHasKey",
       "signature": "fn ExpectDictHasKey<V>(values: Dict<string, V>, key: string, message: string)",
       "visibility": "public",
-      "line": 236,
+      "line": 233,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictHasKey condition and report the supplied diagnostic on failure.",
@@ -2767,7 +2767,7 @@
       "qualified": "Std::Assert::ExpectDictMissingKey",
       "signature": "fn ExpectDictMissingKey<K, V>(values: Dict<K, V>, key: K, message: string)",
       "visibility": "public",
-      "line": 242,
+      "line": 239,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictMissingKey condition and report the supplied diagnostic on failure.",
@@ -2836,7 +2836,7 @@
       "qualified": "Std::Assert::ExpectDictMissingKey",
       "signature": "fn ExpectDictMissingKey<V>(values: Dict<string, V>, key: string, message: string)",
       "visibility": "public",
-      "line": 248,
+      "line": 245,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictMissingKey condition and report the supplied diagnostic on failure.",
@@ -2904,7 +2904,7 @@
       "qualified": "Std::Assert::ExpectTreeCount",
       "signature": "fn ExpectTreeCount<K, V>(values: Tree<K, V>, expectedCount: usize, message: string)",
       "visibility": "public",
-      "line": 254,
+      "line": 251,
       "modifiers": [],
       "description": {
         "en": "Assert the declared TreeCount condition and report the supplied diagnostic on failure.",
@@ -2973,7 +2973,7 @@
       "qualified": "Std::Assert::Todo",
       "signature": "fn Todo(message: string)",
       "visibility": "public",
-      "line": 260,
+      "line": 257,
       "modifiers": [],
       "description": {
         "en": "Report the explicitly unfinished execution path.",

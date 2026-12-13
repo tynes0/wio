@@ -86,59 +86,84 @@ realm Std {
             return Std::Ok(result);
         }
 
-        fn ResolveNative(host: string, port: u16, addresses: ref string[], error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::Resolve);
-        fn ConnectNative(host: string, port: u16, timeout: u64, handle: ref opaque?, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::TcpConnect);
-        fn ListenNative(address: string, port: u16, backlog: i32, handle: ref opaque?, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::TcpListen);
-        fn AcceptNative(listener: opaque, handle: ref opaque?, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::TcpAccept);
-        fn SetTimeoutNative(handle: opaque, milliseconds: u64, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::SetTimeout);
-        fn LocalPortNative(handle: opaque) -> u16
-            with native, cpp::name(wio::runtime::std_net::LocalPort);
-        fn SendNative(handle: opaque, bytes: string, sent: ref usize, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::Send);
-        fn ReceiveNative(handle: opaque, maximumBytes: usize, bytes: ref string, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::Receive);
-        fn CloseNative(handle: opaque) with native, cpp::name(wio::runtime::std_net::Close);
-        fn LiveSocketCount() -> u64 with native, cpp::name(wio::runtime::std_net::LiveSocketCount);
-        fn UdpBindNative(address: string, port: u16, handle: ref opaque?, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::UdpBind);
+        [Native, CppName(wio::runtime::std_net::Resolve)]
+        fn ResolveNative(host: string, port: u16, addresses: ref string[], error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::TcpConnect)]
+        fn ConnectNative(host: string, port: u16, timeout: u64, handle: ref opaque?, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::TcpListen)]
+        fn ListenNative(address: string, port: u16, backlog: i32, handle: ref opaque?, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::TcpAccept)]
+        fn AcceptNative(listener: opaque, handle: ref opaque?, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::SetTimeout)]
+        fn SetTimeoutNative(handle: opaque, milliseconds: u64, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::LocalPort)]
+        fn LocalPortNative(handle: opaque) -> u16;
+
+        [Native, CppName(wio::runtime::std_net::Send)]
+        fn SendNative(handle: opaque, bytes: string, sent: ref usize, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::Receive)]
+        fn ReceiveNative(handle: opaque, maximumBytes: usize, bytes: ref string, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::Close)]
+        fn CloseNative(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_net::LiveSocketCount)]
+        fn LiveSocketCount() -> u64;
+
+        [Native, CppName(wio::runtime::std_net::UdpBind)]
+        fn UdpBindNative(address: string, port: u16, handle: ref opaque?, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::UdpSendTo)]
         fn UdpSendToNative(handle: opaque, host: string, port: u16, bytes: string,
-            sent: ref usize, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::UdpSendTo);
+            sent: ref usize, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_net::UdpReceiveFrom)]
         fn UdpReceiveFromNative(handle: opaque, maximumBytes: usize, bytes: ref string,
-            remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_net::UdpReceiveFrom);
-        fn ResolveAsyncNative(host: string, port: u16) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_net::Resolve);
-        fn SendAsyncNative(handle: opaque, bytes: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_net::Send);
-        fn ReceiveAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_net::Receive);
-        fn AcceptAsyncNative(handle: opaque) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_net::Accept);
-        fn UdpSendToAsyncNative(handle: opaque, host: string, port: u16, bytes: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_net::UdpSendTo);
-        fn UdpReceiveFromAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_net::UdpReceiveFrom);
+            remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_async_net::Resolve)]
+        fn ResolveAsyncNative(host: string, port: u16) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_net::Send)]
+        fn SendAsyncNative(handle: opaque, bytes: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_net::Receive)]
+        fn ReceiveAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_net::Accept)]
+        fn AcceptAsyncNative(handle: opaque) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_net::UdpSendTo)]
+        fn UdpSendToAsyncNative(handle: opaque, host: string, port: u16, bytes: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_net::UdpReceiveFrom)]
+        fn UdpReceiveFromAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_net::DecodeAddresses)]
         fn DecodeAsyncAddresses(payload: string, succeeded: ref bool,
-            addresses: ref string[], error: ref string)
-            with native, cpp::name(wio::runtime::std_async_net::DecodeAddresses);
+            addresses: ref string[], error: ref string);
+
+        [Native, CppName(wio::runtime::std_async_net::DecodeSend)]
         fn DecodeAsyncSend(payload: string, succeeded: ref bool,
-            count: ref usize, error: ref string)
-            with native, cpp::name(wio::runtime::std_async_net::DecodeSend);
+            count: ref usize, error: ref string);
+
+        [Native, CppName(wio::runtime::std_async_net::DecodeReceive)]
         fn DecodeAsyncReceive(payload: string, succeeded: ref bool,
-            bytes: ref string, error: ref string)
-            with native, cpp::name(wio::runtime::std_async_net::DecodeReceive);
+            bytes: ref string, error: ref string);
+
+        [Native, CppName(wio::runtime::std_async_net::DecodeAccept)]
         fn DecodeAsyncAccept(payload: string, succeeded: ref bool,
-            error: ref string)
-            with native, cpp::name(wio::runtime::std_async_net::DecodeAccept);
+            error: ref string);
+
+        [Native, CppName(wio::runtime::std_async_net::DecodeDatagram)]
         fn DecodeAsyncDatagram(payload: string, succeeded: ref bool, bytes: ref string,
-            remoteAddress: ref string, remotePort: ref u16, error: ref string)
-            with native, cpp::name(wio::runtime::std_async_net::DecodeDatagram);
+            remoteAddress: ref string, remotePort: ref u16, error: ref string);
 
         fn NetError(message: string) -> Std::ResultError {
             return Std::MakeResultError(Std::ResultDomain::runtime, 1, message);
