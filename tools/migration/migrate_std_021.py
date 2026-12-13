@@ -24,7 +24,7 @@ def excluded(path: Path) -> bool:
     parts = path.parts
     return (parts[0] in ('build', '.git') or parts[:2] in (('docs', 'evidence'), ('docs', 'releases'),
             ('tools', 'migration')) or path.name == 'COMPLETED.md'
-            or path.name.startswith(('WIO_0_', 'test_std_names_migration'))
+            or path.name.startswith(('WIO_0_', 'test_std_names_migration', 'test_std_import_spelling'))
             or (parts[0] == 'docs' and parts[1] not in ('en', 'tr', 'reference')))
 
 

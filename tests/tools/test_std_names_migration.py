@@ -139,6 +139,9 @@ fn Entry() -> i32 {{{{ console::PrintLine!(\"{prefix}\"); return 0; }}}}
         self.assertEqual(std_consumer_references.migrate_references(source),
                          r'`${print}\nuse Std::Async as tasks;\nstd::vector<int> values;`')
 
+    def test_negative_spelling_fixture_is_not_a_migration_candidate(self):
+        self.assertTrue(migrate_std_021.excluded(Path('tests/tools/test_std_import_spelling.py')))
+
 
 if __name__ == '__main__':
     unittest.main()
