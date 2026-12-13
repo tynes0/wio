@@ -119,13 +119,17 @@ if(NOT count EQUAL 2)
     message(FATAL_ERROR "Changed native bytes did not create a second generation: ${bridge_generations}")
 endif()
 
-# An external registry update repackages without recompiling the Wio producer.
+# An external registry update preserves producer bytes and reuses generated C++.
+# Toolchains with unclassified dependencies deliberately bypass the native cache;
+# that conservative path is not evidence of a native-cache hit.
 file(SHA256 "${build}/interop/vm_artifact_cli.vm-native${WIO_SHARED_SUFFIX}" producer_before)
 file(APPEND "${extra}" "wio-test-overlay")
 cli(0 project build --backend vm --build-dir "${build}")
 file(SHA256 "${build}/interop/vm_artifact_cli.vm-native${WIO_SHARED_SUFFIX}" producer_after)
-if(NOT "${output}${error}" MATCHES "Native adapter cache: hit" OR NOT producer_before STREQUAL producer_after)
-    message(FATAL_ERROR "External registry update unnecessarily rebuilt the producer: ${output}\n${error}")
+if(NOT "${output}${error}" MATCHES "Reused native adapter C\\+\\+" OR
+   NOT "${output}${error}" MATCHES "Native adapter cache: (hit|bypass \\(unclassified dependencies\\))" OR
+   NOT producer_before STREQUAL producer_after)
+    message(FATAL_ERROR "External registry update changed the producer or omitted its reuse/cache decision: ${output}\n${error}")
 endif()
 run_app("${app}" 43)
 
