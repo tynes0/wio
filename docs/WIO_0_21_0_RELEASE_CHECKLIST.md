@@ -25,6 +25,10 @@ train in [the v1 plan](WIO_V1_RELEASE_PLAN.md).
   historical release/benchmark evidence is unchanged.
 - [x] Web examples and VSCode language/snippet data migrated, not version-only.
 - [x] Wio version tool applied and verified 76 core/SDK/web/VSCode version files.
+- [x] VM executable warm packaging verifies cohort content rather than treating
+  newly written private bytecode/producer timestamps as changes. Runner and
+  manifest policy still invalidate the image; changed bytecode, dependency
+  hashes and missing deployed libraries still trigger safe repackaging.
 
 ## Verification receipts (not a full-suite claim)
 
@@ -46,7 +50,7 @@ train in [the v1 plan](WIO_V1_RELEASE_PLAN.md).
   in [run 49087124394](https://github.com/tynes0/wio/actions/runs/49087124394),
   at compiler/std commit `c64205da965b653773da60b3c6ff8c55b43d729c`.
 - [x] Sanitizers passed in that same baseline run.
-- [x] Broad Ubuntu freeze initially passed 387/392. Five stale fixtures failed:
+- [x] Broad Windows and Ubuntu freeze initially passed 387/392 each. Five stale fixtures failed:
   implicit Async/Time mock-import filtering, case-sensitive alias collision,
   the renamed CLI migration module, and mutable opaque narrowing across calls.
   Corrected fixture rerun: 5/5 locally. The opaque fixture now snapshots its
@@ -57,7 +61,15 @@ train in [the v1 plan](WIO_V1_RELEASE_PLAN.md).
   Initial ZIP/staging/install verification: 4332 exact file hashes matched.
 - [x] Website local/CI checks pass: 53 tests, 225 crawlable pages. Final editor
   checks pass on Windows/Linux; nine optional local integration skips retained.
-- [ ] Broad release/freeze and platform CI qualified at a recorded commit.
+- [x] Guarded fixture continuation at `adcd9755ddb8f29358e95b9fa2c0104ccc67d37d`
+  in [run 49091253359](https://github.com/tynes0/wio/actions/runs/49091253359):
+  corrected/adjacent contracts 14/14, core release matrix 57/57, ownership and
+  hosting 18/18, application 15/15, lowered C++ 12/12, native discovery 2/2 and
+  native/VM differential parity 26/26, on both Windows and Ubuntu.
+  The final artifact group was 19/21: two cases exposed warm executable reuse
+  and stale stdout/exit-code assertions. These failures are not a green-suite
+  claim; the CLI fix and strengthened artifact checks are qualified separately.
+- [ ] Affected VM/CLI artifact matrix qualified after the warm-packaging fix.
 - [x] Final native CLI, installed package/toolchain, SDK and VM acceptance.
 - [ ] Immutable publication assets, checksums, scans and download verification.
 - [ ] PR merged into main; public tag/release and companion alignment verified.
@@ -68,7 +80,12 @@ The fixture-only CI continuation enforces an explicit changed-path allowlist
 against `c64205da965b653773da60b3c6ff8c55b43d729c`. It rechecks corrected cases
 and runs previously unexecuted release matrices, rather than claiming the failed
 baseline run was green or silently repeating unchanged tests. Product source
-changes are rejected by this continuation and require the full path instead.
+changes are rejected by this continuation and require separate impact-qualified
+validation instead. The subsequent CLI packaging change is not covered by the
+fixture-only continuation: its VM/CLI artifact matrix runs separately. Its
+regressions check unchanged image hash and write time, changed bytecode without
+forced rebuild, repaired dependency hashes, failure preservation and the CLI's
+usage-error exit code 2 with diagnostics on stderr.
 
 The physical `std/` directory and C++ names (`std::vector`, native header paths,
 `wio::runtime::std_*`) do not change. Lowercase Wio standard imports are retired.
