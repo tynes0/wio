@@ -7,7 +7,7 @@ It demonstrates:
 - `hybrid-module` layout
 - a shared Wio module target
 - host-side C++ build from the same manifest
-- `@Command`, `@Event`, and module lifecycle hooks
+- `[Export, Command(...)]`, `[Export, Event(...)]`, and module lifecycle hooks
 - direct `wio project build` / `wio project run`
 
 ## Run

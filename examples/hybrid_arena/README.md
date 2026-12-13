@@ -8,10 +8,10 @@ It exercises:
 - multi-file Wio modules via `use`
 - nested `realm` declarations
 - `component` / `object` / `interface`
-- `@From`, `@GenerateCtors`, `self`, and `super`
+- `[From(...)]`, `[GenerateCtors]`, `self`, and `super`
 - `ref`, `view`, and `is ... fit`
 - `[Native]` calls from Wio into C++
-- `@Command` and `@Event` host discovery
+- `[Export, Command(...)]` and `[Export, Event(...)]` host discovery
 - shared-library lifecycle, save/restore, and reload
 
 Run it with:
