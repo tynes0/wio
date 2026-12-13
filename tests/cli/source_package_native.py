@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 
@@ -231,7 +232,16 @@ entry = "main.wio"
 
     def test_manifest_relative_relocation_and_unrelated_cwd(self):
         moved = self.root / "Moved workspace İstanbul"
-        self.workspace.rename(moved)
+        # Windows file watchers may transiently hold a newly written fixture.
+        # Retry only this test-owned move, never a failed Wio build/check.
+        for attempt in range(10):
+            try:
+                self.workspace.rename(moved)
+                break
+            except PermissionError as error:
+                if os.name != "nt" or error.winerror not in (5, 32, 33) or attempt == 9:
+                    raise
+                time.sleep(0.05)
         self.workspace = moved
         self.app, self.shared = moved / "app", moved / "shared"
         elsewhere = self.root / "elsewhere"
@@ -329,7 +339,12 @@ int main()
         self.run_program()
         output = Path(self.describe()["host"]["output"])
         before = hashlib.sha256(output.read_bytes()).hexdigest()
-        self.put(self.app / "host/main.cpp", "#error intentional host build failure\n")
+        warm = self.run_program()
+        self.assertIn("Project host compile: up to date", warm.stdout + warm.stderr)
+        host_source = self.app / "host/main.cpp"
+        stamp = host_source.stat()
+        self.put(self.app / "host/main.cpp", "extern int MissingHostSymbol();\nint main() { return MissingHostSymbol(); }\n")
+        os.utime(host_source, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
         self.execute("project", "build", "--project", self.app, "--backend", "native", success=False)
         self.assertEqual(hashlib.sha256(output.read_bytes()).hexdigest(), before)
         self.assertEqual(list(output.parent.glob("*.wio-host-*")), [])

@@ -107,6 +107,53 @@ realm SelfHostedProject {
         if (fs::IsFile(file)) fs::Remove(file);
     }
 
+    fn NativeHostSignature(info: ProjectInfo, arguments: string[]) -> std::Result<string>
+    {
+        let compiler = process::FindExecutable(info.hostCompiler);
+        if (compiler == "") return Failure<string>("Cannot resolve native host compiler: " + info.hostCompiler);
+
+        mut signature = "wio-native-host-v1\n" + serialization::QuoteJson(compiler) + "\n";
+        for argument in arguments
+        {
+            signature += serialization::QuoteJson(argument) + "\n";
+        }
+
+        mut files = [compiler, info.manifestFile, info.wioOutput];
+        AppendUnique(ref files, info.hostSourceFiles);
+        if (info.wioTarget == "static") AppendUnique(ref files, [info.runtimeStaticLibrary]);
+
+        mut directories = [info.sdkIncludeDirectory];
+        AppendUnique(ref directories, info.hostIncludeDirs);
+        AppendUnique(ref directories, info.hostLinkDirs);
+        for source in info.hostSourceFiles
+        {
+            AppendUnique(ref directories, [path::ParentPath(source)]);
+        }
+
+        for directory in directories
+        {
+            for file in fs::ListFilesRecursiveRaw(directory)
+            {
+                if (not PackagePathInside(file, info.buildDirectory) and not PackagePathInside(file, info.outputDirectory))
+                    AppendUnique(ref files, [file]);
+            }
+        }
+
+        for library in info.hostLinkLibraries
+        {
+            let file = path::AbsoluteFromRaw(info.projectRoot, library);
+            if (fs::IsFile(file)) AppendUnique(ref files, [file]);
+        }
+
+        files.Sort();
+        for file in files
+        {
+            signature += serialization::QuoteJson(file) + "\n" + hash::Sha256(fs::ReadText?(file)) + "\n";
+        }
+
+        return std::Ok(signature);
+    }
+
     fn OutputUpToDate(output: string, inputs: string[]) -> bool {
         let outputTime = fs::LastWriteTimeRaw(output);
         // GNU file-clock timestamps can be negative. Only -1 means failure.
@@ -658,22 +705,23 @@ realm SelfHostedProject {
         }
         if (not info.hostEnabled) { return std::Ok<i32>(0); }
 
-        mut hostArgs: string[] = ["-std=c++20", "-I", info.sdkIncludeDirectory];
-        for source in info.hostSourceFiles { hostArgs.Push(source); }
+        let aliases = process::ExecutableSuffix() == ".exe";
+        mut hostArgs: string[] = ["-std=c++20", "-I", VmDirectoryAlias(info.sdkIncludeDirectory, aliases)];
+        for source in info.hostSourceFiles { hostArgs.Push(VmInputPath(source, aliases)); }
         for directory in info.hostIncludeDirs {
             hostArgs.Push("-I");
-            hostArgs.Push(directory);
+            hostArgs.Push(VmDirectoryAlias(directory, aliases));
         }
         for directory in info.hostLinkDirs {
             hostArgs.Push("-L");
-            hostArgs.Push(directory);
+            hostArgs.Push(VmDirectoryAlias(directory, aliases));
         }
         if (info.wioTarget == "static") {
             if (info.runtimeStaticLibrary == "") {
                 return Failure<i32>("The Wio runtime static library could not be resolved.");
             }
-            hostArgs.Push(info.wioOutput);
-            hostArgs.Push(info.runtimeStaticLibrary);
+            hostArgs.Push(VmInputPath(info.wioOutput, aliases));
+            hostArgs.Push(VmInputPath(info.runtimeStaticLibrary, aliases));
         }
         for library in info.hostLinkLibraries {
             if (library.StartsWith("-")) {
@@ -683,7 +731,7 @@ realm SelfHostedProject {
                      library.EndsWith(".a") or library.EndsWith(".lib") or
                      library.EndsWith(".so") or library.EndsWith(".dll") or
                      library.EndsWith(".dylib")) {
-                hostArgs.Push(path::AbsoluteFromRaw(info.projectRoot, library));
+                hostArgs.Push(VmInputPath(path::AbsoluteFromRaw(info.projectRoot, library), aliases));
             }
             else {
                 hostArgs.Push("-l" + library);
@@ -695,15 +743,25 @@ realm SelfHostedProject {
         mut hostInputs: string[] = [info.manifestFile, info.wioOutput, info.sdkIncludeDirectory];
         for value in info.hostSourceFiles { hostInputs.Push(value); }
         for value in info.hostIncludeDirs { hostInputs.Push(value); }
-        if (forceRebuild or not OutputUpToDate(info.hostOutput, hostInputs)) {
-            let staged = info.hostOutput + ".wio-host-" + uuid::NewV4() + process::ExecutableSuffix();
+        let hostSignature = NativeHostSignature?(info, hostArgs);
+        let hostReceipt = info.hostOutput + ".build-args";
+        let cached = fs::IsFile(info.hostOutput) and fs::IsFile(hostReceipt) and
+            fs::ReadTextRaw(hostReceipt) == hostSignature + "artifact:" + hash::Sha256(fs::ReadText?(info.hostOutput));
+        if (forceRebuild or not cached or not OutputUpToDate(info.hostOutput, hostInputs)) {
+            let staged = path::Join(path::ParentPath(info.hostOutput), ".wio-host-" + uuid::NewV4() + process::ExecutableSuffix());
             let cleanup = resource::Owned<string>(staged, CleanupNativeHostFile);
+            let compileArguments = hostArgs;
             hostArgs.Push("-o");
-            hostArgs.Push(staged);
-            let built = RunProcess?(info.hostCompiler, hostArgs, info.projectRoot);
+            hostArgs.Push(VmInputPath(staged, aliases));
+            let built = RunProcess?(VmInputPath(process::FindExecutable(info.hostCompiler), aliases), hostArgs,
+                VmDirectoryAlias(info.projectRoot, aliases));
             if (built != 0) return std::Ok<i32>(built);
+            if (NativeHostSignature?(info, compileArguments) != hostSignature)
+                return Failure<i32>("Native host inputs changed during compilation; retry the build.");
 
+            let artifact = hash::Sha256(fs::ReadText?(staged));
             fs::ReplaceFileAtomic?(staged, info.hostOutput);
+            fs::WriteTextEnsured?(hostReceipt, hostSignature + "artifact:" + artifact);
             cleanup.Dispose();
             return std::Ok<i32>(0);
         }

@@ -72,6 +72,20 @@ The owner authorized PR/main merge and release after scoped qualification.
 
 ## Final gates (fill with actual receipts, never infer passes)
 
+The first 20-gate local run passed 18; it failed the test-owned Windows fixture
+rename and the timestamp-only native host freshness check. The original CI at
+`87b543f4` passes all 20 gates on Ubuntu and Intel macOS. Windows fails its native
+host gate because GNU ld cannot open the Unicode/long output path. These failed
+runs are preserved, not counted as green. A small native C++ probe confirms that
+the failed local source/executable, written 557ms apart, have identical MinGW
+`last_write_time` counts. Host freshness now checks content/argv/artifact receipts;
+the existing short ASCII aliases cover compiler/source/include/library/staging
+paths. The strengthened host regression preserves source mtime, checks warm reuse
+and deliberately fails at link time (not merely at C++ parsing), preserving the
+old executable. It passes VM-development orchestration in 13.197s. Final native
+gates below still require the rebuilt CLI. Unaffected evidence retains source
+and platform identity; this correction does not require another full suite.
+
 - [ ] Final VM-first native-package scenarios (one native-only host case is
   intentionally reserved for final native acceptance).
 - [ ] Rebuilt native production CLI, native archive/SDK-host final cases and
