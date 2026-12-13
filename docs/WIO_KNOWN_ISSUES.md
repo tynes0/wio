@@ -46,6 +46,27 @@ fixes. See the [0.20.x ledger](WIO_V1_RELEASE_PLAN.md#explicit-020x-remaining-wo
 0.21.x is accepted language/std/frontend contract completion and polish, not a
 default destination for these existing defects. No defect is fixed by this note.
 
+### KI-042 — Playground cache tests read the wrong output channel (0.20.35 candidate)
+
+Broad 0.20.34 Windows Debug and macOS Release closure reports two failed
+Playground profile/flag reuse assertions ([#72](https://github.com/tynes0/wio/issues/72)).
+The tests capture stdout/stderr separately but search only stdout for the CLI
+progress marker, which belongs to stderr. This is not evidence of a cache miss.
+The candidate correction checks stderr, independently verifies executable and
+receipt hashes/write times, preserves application stdout, and covers quiet reuse,
+changed flags, failed-build output retention and recovery. Its qualification is
+recorded in the [0.20.35 checklist](WIO_0_20_35_RELEASE_CHECKLIST.md).
+
+### KI-041 — Lowered model verifier links upward into a lowering archive (0.20.35 candidate)
+
+GNU ld fails resolving `lowerHierarchy` from the model verifier when linking
+certain consumers ([#71](https://github.com/tynes0/wio/issues/71)). The helper was
+owned by a higher lowering-pass target after the earlier stage separation. The
+candidate moves its unchanged implementation into the model target, forbids model
+dependencies on higher passes/backends and adds standalone model-only linkage and
+hierarchy-verification regression coverage. It does not add an archive cycle or
+whole-archive workaround. See the [checklist](WIO_0_20_35_RELEASE_CHECKLIST.md).
+
 ### KI-040 — Native directory quoting absorbs following arguments (fixed in 0.20.30)
 
 Found during WioWindow qualification on Windows, 2026-12-11, using 0.20.29.

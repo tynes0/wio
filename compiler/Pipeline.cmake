@@ -21,13 +21,13 @@ wio_pipeline_stage(wio_typed_wir_model
 target_link_libraries(wio_typed_wir_model PUBLIC wio_wir_core)
 wio_pipeline_stage(wio_lowered_wir_model
     "${pipeline_src}/wir/lowered_ir.cpp" "${pipeline_src}/wir/lowered_ir_verifier.cpp"
-    "${pipeline_src}/wir/lowered_ir_printer.cpp")
+    "${pipeline_src}/wir/lowered_ir_printer.cpp" "${pipeline_src}/wir/hierarchy_lowering.cpp")
 target_link_libraries(wio_lowered_wir_model PUBLIC wio_typed_wir_model)
 wio_pipeline_stage(wio_typed_wir "${pipeline_src}/wir/typed_ir_builder.cpp")
 target_link_libraries(wio_typed_wir PUBLIC wio_typed_wir_model wio_frontend coco)
 wio_pipeline_stage(wio_lowered_wir
     "${pipeline_src}/wir/lowering_pipeline.cpp" "${pipeline_src}/wir/generic_specializer.cpp"
-    "${pipeline_src}/wir/hierarchy_lowering.cpp" "${pipeline_src}/wir/canonical_optimizer.cpp"
+    "${pipeline_src}/wir/canonical_optimizer.cpp"
     "${pipeline_src}/wir/formatting_call_lowerer.cpp" "${pipeline_src}/wir/numeric_append_optimizer.cpp")
 target_link_libraries(wio_lowered_wir PUBLIC wio_lowered_wir_model wio_common coco)
 
@@ -52,6 +52,10 @@ function(wio_assert_ir_graph target visited)
         return()
     endif()
     list(APPEND visited "${target}")
+    if("wio_lowered_wir_model" IN_LIST visited AND
+       target MATCHES "^(wio_lowered_wir|wio_pipeline|wio_cpp_backend|wio_bytecode_compiler)$")
+        message(FATAL_ERROR "Lowered model must not link upward into passes/backends: ${visited}")
+    endif()
     if(target MATCHES "^(wio_compiler|wio_frontend|wio_sema|wio_ast|wio_typed_wir|wio_native_driver|wio_runtime.*|wio_vm.*|argonaut)$")
         message(FATAL_ERROR "Backend-neutral stage dependency violation: ${visited}")
     endif()
@@ -70,6 +74,11 @@ endforeach()
 list(REMOVE_ITEM WIO_SOURCES ${WIO_PIPELINE_SOURCES})
 
 if(BUILD_TESTING)
+    add_executable(wio_lowered_model_consumer_test "${CMAKE_SOURCE_DIR}/tests/lowered_model_consumer_test.cpp")
+    target_link_libraries(wio_lowered_model_consumer_test PRIVATE wio_lowered_wir_model)
+    add_test(NAME wio_lowered_model_consumer COMMAND wio_lowered_model_consumer_test)
+    set_tests_properties(wio_lowered_model_consumer PROPERTIES TIMEOUT 60 LABELS "pipeline;isolation;stage-boundary;wir")
+
     add_executable(wio_pipeline_api_test "${CMAKE_SOURCE_DIR}/tests/pipeline_api_test.cpp")
     target_link_libraries(wio_pipeline_api_test PRIVATE wio_pipeline)
     if(NOT WIN32)

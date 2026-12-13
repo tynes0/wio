@@ -528,6 +528,7 @@ packaging almost identical revisions.
 | **0.20.32** | Wio-written position-aware manifest parser and validated typed manifest model; public/internal module and symbol boundaries; canonical module identity and frontend/IR ownership metadata. |
 | **0.20.33** | Transitive dependency graph, diamond deduplication, cycles/version/source conflicts, optional exact SemVer edge requirements, direct-owner access and graph relocation/CWD behavior. |
 | **0.20.34** | Native build input/configuration/cache composition, real Window/Graphics consumers and installed native/VM acceptance. Early source-package core closes here, not in an additional evidence-only release. |
+| **0.20.35** | Owner-approved corrective closeout: fix Lowered model hierarchy helper ownership/GNU static linking (#71); repair Playground stdout/stderr cache assertions and independently verify real warm reuse, quiet output, flag invalidation and failed-build preservation (#72). Relevant platform CI and installed distribution acceptance precede publication. No new language/std scope. |
 
 20X-08 impact-based test selection was delivered in 0.20.11 and applies to every
 slice, not another future release. Keep the accepted macOS safe cache bypass;
