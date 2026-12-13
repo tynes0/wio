@@ -1,4 +1,4 @@
-use std::async as tasks;
+use Std::Async as tasks;
 
 async fn ValueLater() -> i32 {
     await tasks::Sleep(2u64);

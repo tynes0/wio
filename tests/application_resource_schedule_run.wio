@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 component SharedWorld {
     value: i32 = 0;
@@ -35,10 +35,10 @@ application ResourceApplication {
     }
 
     on update {
-        assert::ExpectEqual(self.world.value, 2, "mutable application resource injection");
-        assert::ExpectEqual(self.reader.observed, 2, "view application resource injection");
+        Assert::ExpectEqual(self.world.value, 2, "mutable application resource injection");
+        Assert::ExpectEqual(self.reader.observed, 2, "view application resource injection");
         self.Exit(0);
     }
 
-    on close { console::PrintLine("application-resource-schedule-ok"); }
+    on close { Console::PrintLine("application-resource-schedule-ok"); }
 }

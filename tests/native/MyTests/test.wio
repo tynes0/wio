@@ -1,4 +1,4 @@
-use std::io2 as console;
+use Std::io2 as console;
 use @CppHeader("test.h");
 
 @Native

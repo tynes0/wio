@@ -1,6 +1,6 @@
-use std::collections as collections;
+use Std::Collections as Collections;
 
 fn Entry() -> i32 {
-    let values: collections::Array<i32> = [10, 20, 30];
-    return collections::Count(values) == 3usize ? 0 : 1;
+    let values: Std::Array<i32> = [10, 20, 30];
+    return Collections::Count(values) == 3usize ? 0 : 1;
 }

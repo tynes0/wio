@@ -1,4 +1,4 @@
-use std::async as futures;
+use Std::Async as futures;
 
 object UnsafeWorker {
     private value: i32;

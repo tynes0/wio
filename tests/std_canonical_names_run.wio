@@ -1,0 +1,57 @@
+use Std::Builders as Build;
+use Std::Console as Console;
+use Std::Heap;
+use Std::Meta;
+use Std::Queue;
+use Std::Span as Windows;
+use Std::Traits as Traits;
+use Std::Vector as Vectors;
+
+fn ReadBuilder(value: Std::StringBuilder) -> string
+{
+    return value.ToString();
+}
+
+fn ReadNominal(value: Build::StringBuilder) -> string
+{
+    return value.ToString();
+}
+
+fn Entry() -> i32
+{
+    let builder = Std::StringBuilder("W");
+    builder.Append("io");
+    let alias: Build::StringBuilder = builder;
+    alias.Append("!");
+
+    if (ReadBuilder(alias) != "Wio!" or ReadNominal(builder) != "Wio!") return 1;
+    if (!Traits::IsSameType<Std::StringBuilder, Build::StringBuilder>()) return 2;
+
+    let boxed: Std::Box<i32> = Std::Box(7);
+    let nominal: Std::Heap::Box<i32> = boxed;
+    nominal.Set(9);
+    if (boxed.Get() != 9) return 3;
+    let inferred = Std::Box("inferred");
+    if (inferred.Get() != "inferred") return 9;
+
+    let queue = Std::Queue<i32>();
+    queue.Push(11);
+    if (queue.Pop() != 11) return 4;
+
+    // Transparent aliases retain contextual pack construction.
+    let types: Std::Types<i32, bool, string> = Std::Types();
+    if (types.Count() != 3usize or types.IndexOf<bool>() != 1isize) return 5;
+    let packed: Std::Values<i32, bool> = Std::Values(12, true);
+    if (packed.First() != 12 or !packed.Last()) return 10;
+
+    mut values: i32[] = [10, 20, 30];
+    let window: Std::Span = Windows::Make<i32>(ref values, 1usize, 2usize);
+    if (Windows::At<i32>(ref values, window, 0usize) != 20) return 6;
+
+    let point: Vectors::Vector2 = Std::Vector2(3.0f64, 4.0f64);
+    if (point.Length() != 5.0f64) return 7;
+    if (Std::Vector2Math::Zero().x != 0.0f64) return 8;
+
+    Console::PrintLine("canonical-std-names-ok");
+    return 0;
+}

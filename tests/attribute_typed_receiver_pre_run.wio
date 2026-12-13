@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::attribute as attr;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 interface Alive {
     fn IsAlive() -> bool;
@@ -31,8 +31,8 @@ fn Entry() -> i32 {
     live.Notify();
     let dead = Controller(false);
     dead.Notify();
-    assert::ExpectEqual(live.calls, 1, "live callback executes");
-    assert::ExpectEqual(dead.calls, 0, "dead callback is skipped");
-    console::PrintLine("attribute-typed-receiver-pre-ok");
+    Assert::ExpectEqual(live.calls, 1, "live callback executes");
+    Assert::ExpectEqual(dead.calls, 0, "dead callback is skipped");
+    Console::PrintLine("attribute-typed-receiver-pre-ok");
     return 0;
 }

@@ -1,41 +1,41 @@
 use domain;
-use std::fs as fs;
-use std::json as json;
-use std::result as result;
+use Std::FileSystem as FileSystem;
+use Std::Json as Json;
+use Std::Result as Results;
 
 realm atlas {
     fn DataPath() -> string { return "data/atlas-desk.json"; }
 
-    fn ReadInteger(value: json::Value, fallback: i64) -> i64 {
+    fn ReadInteger(value: Std::JsonValue, fallback: i64) -> i64 {
         let parsed = value.I64();
         return parsed.IsOk() ? parsed.Value() : fallback;
     }
 
-    fn IntegerField(value: json::Value, key: string, fallback: i64) -> i64 {
+    fn IntegerField(value: Std::JsonValue, key: string, fallback: i64) -> i64 {
         let field = value.Get(key);
         if (field.IsNone()) { return fallback; }
         return ReadInteger(field.Value(), fallback);
     }
 
-    fn StringField(value: json::Value, key: string, fallback: string = "") -> string {
+    fn StringField(value: Std::JsonValue, key: string, fallback: string = "") -> string {
         let field = value.Get(key);
         return field.IsSome() ? field.Value().StringOr(fallback) : fallback;
     }
 
-    fn BoolField(value: json::Value, key: string, fallback: bool = false) -> bool {
+    fn BoolField(value: Std::JsonValue, key: string, fallback: bool = false) -> bool {
         let field = value.Get(key);
         return field.IsSome() ? field.Value().BoolOr(fallback) : fallback;
     }
 
-    fn LoadPreferences() -> std::Result<Preferences> {
-        if (fs::IsMissing(DataPath())) { return std::Ok(DefaultPreferences()); }
-        let text = fs::ReadText(DataPath());
-        if (text.IsError()) { return std::Err<Preferences>(text.ErrorValue()); }
-        let parsed = json::Parse(text.Value());
-        if (parsed.IsError()) { return std::Err<Preferences>(parsed.ErrorValue()); }
+    fn LoadPreferences() -> Std::Result<Preferences> {
+        if (FileSystem::IsMissing(DataPath())) { return Std::Ok(DefaultPreferences()); }
+        let text = FileSystem::ReadText(DataPath());
+        if (text.IsError()) { return Std::Err<Preferences>(text.ErrorValue()); }
+        let parsed = Json::Parse(text.Value());
+        if (parsed.IsError()) { return Std::Err<Preferences>(parsed.ErrorValue()); }
         if (not parsed.Value().IsObject()) {
-            return std::Err<Preferences>(std::MakeResultError(
-                std::ResultDomain::custom, 1, "Atlas preferences must be a JSON object."));
+            return Std::Err<Preferences>(Std::MakeResultError(
+                Std::ResultDomain::custom, 1, "Atlas preferences must be a JSON object."));
         }
 
         mut preferences = DefaultPreferences();
@@ -43,30 +43,30 @@ realm atlas {
         preferences.workspacePath = StringField(root, "workspacePath", ".");
         preferences.search = StringField(root, "search", "");
         preferences.scanLimit = IntegerField(root, "scanLimit", 12000i64) fit u64;
-        return std::Ok(preferences);
+        return Std::Ok(preferences);
     }
 
-    fn SavePreferences(preferences: Preferences) -> std::UnitResult {
-        let root = json::ObjectValue({
-            "format": json::StringValue("atlas-desk-v1"),
-            "workspacePath": json::StringValue(preferences.workspacePath),
-            "search": json::StringValue(preferences.search),
-            "scanLimit": json::IntegerValue($"${preferences.scanLimit}")
+    fn SavePreferences(preferences: Preferences) -> Std::UnitResult {
+        let root = Json::ObjectValue({
+            "format": Json::StringValue("atlas-desk-v1"),
+            "workspacePath": Json::StringValue(preferences.workspacePath),
+            "search": Json::StringValue(preferences.search),
+            "scanLimit": Json::IntegerValue($"${preferences.scanLimit}")
         });
-        return fs::WriteText(DataPath(), json::WritePretty(root, 2usize));
+        return FileSystem::WriteText(DataPath(), Json::WritePretty(root, 2usize));
     }
 
-    fn ParseSnapshot(text: string) -> std::Result<WorkspaceSnapshot> {
-        let parsed = json::Parse(text);
-        if (parsed.IsError()) { return std::Err<WorkspaceSnapshot>(parsed.ErrorValue()); }
+    fn ParseSnapshot(text: string) -> Std::Result<WorkspaceSnapshot> {
+        let parsed = Json::Parse(text);
+        if (parsed.IsError()) { return Std::Err<WorkspaceSnapshot>(parsed.ErrorValue()); }
         let root = parsed.Value();
         if (not root.IsObject()) {
-            return std::Err<WorkspaceSnapshot>(std::MakeResultError(
-                std::ResultDomain::custom, 2, "Workspace scanner returned a non-object payload."));
+            return Std::Err<WorkspaceSnapshot>(Std::MakeResultError(
+                Std::ResultDomain::custom, 2, "Workspace scanner returned a non-object payload."));
         }
         if (not BoolField(root, "ok", false)) {
-            return std::Err<WorkspaceSnapshot>(std::MakeResultError(
-                std::ResultDomain::custom, 3, StringField(root, "error", "Workspace scan failed.")));
+            return Std::Err<WorkspaceSnapshot>(Std::MakeResultError(
+                Std::ResultDomain::custom, 3, StringField(root, "error", "Workspace scan failed.")));
         }
 
         mut snapshot = EmptySnapshot();
@@ -106,7 +106,7 @@ realm atlas {
             }
         }
 
-        return std::Ok(snapshot);
+        return Std::Ok(snapshot);
     }
 }
 

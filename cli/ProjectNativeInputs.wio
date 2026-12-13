@@ -1,0 +1,175 @@
+use ProjectNew;
+use ProjectSchema;
+use Std::FileSystem as FileSystem;
+use Std::Json as Json;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Result;
+using cpp::header("wio_source_package_paths.h");
+
+[Native, CppName(wio::source_package_paths::Canonical)]
+fn SourcePackageCanonicalNative(value: string, allowMissing: bool, output: ref string, error: ref string) -> bool;
+
+realm SelfHostedProject
+{
+    component PackageNativeInputs
+    {
+        includeDirs: string[];
+        linkDirs: string[];
+        sources: string[];
+        libraries: string[];
+        arguments: string[];
+        vmLibraries: string[];
+        runtimeLibraries: string[];
+        requirements: Makewio::NativeSettings;
+    }
+
+    fn PackagePathInside(candidate: string, root: string) -> bool
+    {
+        let relative = Path::RelativeRaw(candidate, root).Replace("\\", "/");
+        return relative != ".." and not relative.StartsWith("../") and not Path::IsAbsolute(relative);
+    }
+
+    fn PackageCanonical(value: string, allowMissing: bool = false) -> Std::Result<string>
+    {
+        mut output = "";
+        mut error = "";
+        if (not SourcePackageCanonicalNative(value, allowMissing, ref output, ref error))
+        {
+            return Failure<string>($"Cannot resolve package path '${value}': ${error}");
+        }
+
+        return Std::Ok(output);
+    }
+
+    fn NativeInputPaths(manifest: string, values: string[], directory: bool, required: bool = true) -> Std::Result<string[]>
+    {
+        mut result: string[] = [];
+        for value in values
+        {
+            let selected = Path::AbsoluteFromRaw(Path::ParentPath(manifest), value);
+            if (value == "" or (required and (directory ? not FileSystem::IsDirectory(selected) : not FileSystem::IsFile(selected))))
+            {
+                let kind = directory ? "directory" : "file";
+                return Failure<string[]>($"Native input in ${manifest} is not an existing ${kind}: ${value}");
+            }
+
+            let canonical = PackageCanonical?(selected, not required);
+            if (not result.Contains(canonical)) result.Push(canonical);
+        }
+
+        return Std::Ok(result);
+    }
+
+    fn PackageNativeArguments(manifest: string, values: string[]) -> Std::Result<string[]>
+    {
+        // Package arguments are global requirements of the one producer, not
+        // shell fragments or paths relative to the consumer's working directory.
+        let safeFeatures = ["-fPIC", "-fpic", "-fPIE", "-fpie", "-fexceptions", "-fno-exceptions",
+            "-frtti", "-fno-rtti", "-fomit-frame-pointer", "-fno-omit-frame-pointer", "-ffast-math",
+            "-fno-fast-math", "-fwrapv", "-fstrict-aliasing", "-fno-strict-aliasing",
+            "-ffunction-sections", "-fdata-sections"];
+        for value in values
+        {
+            let supported = value.StartsWith("-D") or value.StartsWith("-U") or value.StartsWith("-O") or
+                value.StartsWith("-g") or (value.StartsWith("-W") and not value.StartsWith("-Wl,") and
+                    not value.StartsWith("-Wp,") and not value.StartsWith("-Wa,")) or
+                safeFeatures.Contains(value) or value.StartsWith("-std=") or value == "-pthread";
+            if (not supported or value.ContainsChar('\n') or value.ContainsChar('\r'))
+            {
+                return Failure<string[]>($"Unsupported package backend argument '${value}' in ${manifest}. Use includeDirs/linkDirs/nativeSources/linkLibraries for paths; only self-contained -D/-U/-O/-g/-W/-f/-std= and -pthread requirements are supported.");
+            }
+        }
+
+        return Std::Ok(values);
+    }
+
+    fn NativeArgumentRequirement(argument: string) -> string
+    {
+        if (argument.StartsWith("-D") or argument.StartsWith("-U")) return "macro:" + argument.Slice(2usize).Split("=")[0usize];
+        if (argument.StartsWith("-std=")) return "C++ standard";
+        if (argument.StartsWith("-O")) return "optimization level";
+        if (argument.StartsWith("-fno-")) return "feature:" + argument.Slice(5usize);
+        if (argument.StartsWith("-f")) return "feature:" + argument.Slice(2usize);
+
+        return "";
+    }
+
+    fn ReadPackageNativeInputs(manifest: string, values: Makewio::ProjectManifest, dependency: bool = true) -> Std::Result<PackageNativeInputs>
+    {
+        mut result = PackageNativeInputs();
+        result.includeDirs = NativeInputPaths?(manifest, values.wio.includeDirs.value, true);
+        result.linkDirs = NativeInputPaths?(manifest, values.wio.linkDirs.value, true);
+        result.sources = NativeInputPaths?(manifest, values.wio.nativeSources.value, false);
+        result.vmLibraries = NativeInputPaths?(manifest, values.vm.nativeLibraries.value, false, false);
+        result.runtimeLibraries = NativeInputPaths?(manifest, values.vm.runtimeLibraries.value, false, false);
+        result.arguments = dependency ? PackageNativeArguments?(manifest, values.wio.backendArgs.value) : values.wio.backendArgs.value;
+        for library in values.wio.linkLibraries.value
+        {
+            if (library == "" or (dependency and library.StartsWith("-")))
+            {
+                return Failure<PackageNativeInputs>($"Package linkLibraries requires a bare library name or file path in ${manifest}: ${library}");
+            }
+
+            let file = library.Contains("/") or library.Contains("\\") or library.EndsWith(".a") or
+                library.EndsWith(".lib") or library.EndsWith(".so") or library.EndsWith(".dylib") or library.EndsWith(".dll");
+            if (file and not FileSystem::IsFile(Path::AbsoluteFromRaw(Path::ParentPath(manifest), library)))
+            {
+                return Failure<PackageNativeInputs>($"Package native library is not an existing file in ${manifest}: ${library}");
+            }
+
+            result.libraries.Push(file ? PackageCanonical?(Path::AbsoluteFromRaw(Path::ParentPath(manifest), library)) : library);
+        }
+
+        result.requirements = values.native;
+        return Std::Ok(result);
+    }
+
+    fn AppendUnique(destination: ref string[], values: string[])
+    {
+        for value in values
+        {
+            if (not destination.Contains(value)) destination.Push(value);
+        }
+    }
+
+    fn CheckNativeRequirement(owner: string, kind: string, allowed: string[], actual: string) -> Std::UnitResult
+    {
+        if (not allowed.Empty() and not allowed.Contains(actual))
+        {
+            return Failure<Std::ResultUnit>($"Native requirement mismatch in ${owner}: ${kind} '${actual}', requires [${allowed.Join(", ")}].");
+        }
+
+        return Std::OkUnit();
+    }
+
+    fn HasNativeTargetRequirements(requirements: Makewio::NativeSettings) -> bool
+    {
+        return not requirements.platforms.value.Empty() or not requirements.architectures.value.Empty() or
+            not requirements.toolchains.value.Empty() or not requirements.targets.value.Empty();
+    }
+
+    fn ReadNativeToolchain(compiler: string, cwd: string) -> Std::Result<Std::JsonValue>
+    {
+        let output = Processes::Capture?(compiler, ["--native-toolchain-info"], cwd);
+        if (output.exitCode != 0) return Failure<Std::JsonValue>("Cannot validate package native toolchain: " + output.text);
+
+        return Json::Parse(output.text);
+    }
+
+    fn ValidateNativeRequirements(owner: string, requirements: Makewio::NativeSettings,
+        config: string, backend: string, toolchain: Std::JsonValue) -> Std::UnitResult
+    {
+        CheckNativeRequirement?(owner, "configuration", requirements.configurations.value, config);
+        CheckNativeRequirement?(owner, "backend", requirements.backends.value, backend);
+        if (HasNativeTargetRequirements(requirements))
+        {
+            CheckNativeRequirement?(owner, "platform", requirements.platforms.value, toolchain.Get("platform").Value().StringOr("unknown"));
+            CheckNativeRequirement?(owner, "architecture", requirements.architectures.value, toolchain.Get("architecture").Value().StringOr("unknown"));
+            CheckNativeRequirement?(owner, "toolchain", requirements.toolchains.value, toolchain.Get("toolchain").Value().StringOr("unknown"));
+            CheckNativeRequirement?(owner, "target", requirements.targets.value, toolchain.Get("target").Value().StringOr("unknown"));
+        }
+
+        return Std::OkUnit();
+    }
+}

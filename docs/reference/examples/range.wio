@@ -1,4 +1,4 @@
-use std::range as ranges;
+use Std::Range as ranges;
 
 fn Entry() -> i32 {
     let indices = ranges::Make(0isize, 10isize);

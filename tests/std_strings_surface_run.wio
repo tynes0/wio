@@ -1,24 +1,24 @@
-use std::console as console;
-use std::strings as strings;
+use Std::Console as Console;
+use Std::Strings as Strings;
 
 fn Entry() -> i32 {
     let text = "  Wio Arena  ";
-    let trimmed = strings::Trim(text);
-    let count: i32 = strings::Count(trimmed) fit i32;
-    let hasArena = strings::Contains(trimmed, "Arena");
-    let arenaIndex: i32 = strings::IndexOf(trimmed, "Arena") fit i32;
-    let slice = strings::Slice(trimmed, 4, 5);
-    let lastWord = strings::Split(trimmed, " ").Last();
-    let reversed = strings::Reversed("abc");
-    let padded = strings::PadLeft("7", 3, '0');
+    let trimmed = Strings::Trim(text);
+    let count: i32 = Strings::Count(trimmed) fit i32;
+    let hasArena = Strings::Contains(trimmed, "Arena");
+    let arenaIndex: i32 = Strings::IndexOf(trimmed, "Arena") fit i32;
+    let slice = Strings::Slice(trimmed, 4, 5);
+    let lastWord = Strings::Split(trimmed, " ").Last();
+    let reversed = Strings::Reversed("abc");
+    let padded = Strings::PadLeft("7", 3, '0');
 
-    let build = strings::Reversed(
-        strings::Replace(
-            strings::ToUpper(
-                strings::Erased(
-                    strings::Inserted(
-                        strings::Pushed(
-                            strings::Appended("Wi", "o"),
+    let build = Strings::Reversed(
+        Strings::Replace(
+            Strings::ToUpper(
+                Strings::Erased(
+                    Strings::Inserted(
+                        Strings::Pushed(
+                            Strings::Appended("Wi", "o"),
                             '!'
                         ),
         3,
@@ -33,10 +33,10 @@ fn Entry() -> i32 {
         )
     );
 
-    let spaced = strings::Trim("  hi  ");
+    let spaced = Strings::Trim("  hi  ");
 
-    let blank = strings::IsNullOrWhiteSpace("   ");
+    let blank = Strings::IsNullOrWhiteSpace("   ");
 
-    console::Print($"Std strings surface: ${count}/${hasArena}/${arenaIndex}/${slice}/${lastWord}/${reversed}/${padded}/${build}/${spaced}/${blank}");
+    Console::Print($"Std strings surface: ${count}/${hasArena}/${arenaIndex}/${slice}/${lastWord}/${reversed}/${padded}/${build}/${spaced}/${blank}");
     return 0;
 }

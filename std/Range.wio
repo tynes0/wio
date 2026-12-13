@@ -1,0 +1,94 @@
+use Std::Option;
+
+realm Std {
+    realm Range {
+        component IndexRange {
+            start: isize;
+            end: isize;
+            stride: isize;
+        }
+
+        fn Make(start: isize, end: isize, stride: isize) -> IndexRange {
+            mut result = IndexRange();
+            result.start = start;
+            result.end = end;
+            result.stride = stride;
+            if (result.stride == 0isize) { result.stride = 1isize; }
+            return result;
+        }
+
+        fn Make(start: isize, end: isize) -> IndexRange {
+            return Make(start, end, 1isize);
+        }
+
+        fn Count(source: IndexRange) -> usize {
+            if (source.stride > 0isize and source.start >= source.end) { return 0usize; }
+            if (source.stride < 0isize and source.start <= source.end) { return 0usize; }
+            let distance = match (source.stride > 0isize) {
+                true: source.end - source.start;
+                assumed: source.start - source.end;
+            };
+            let stride = match (source.stride > 0isize) {
+                true: source.stride;
+                assumed: -source.stride;
+            };
+            return ((distance + stride - 1isize) / stride) fit usize;
+        }
+
+        fn Contains(source: IndexRange, value: isize) -> bool {
+            if (source.stride > 0isize and (value < source.start or value >= source.end)) { return false; }
+            if (source.stride < 0isize and (value > source.start or value <= source.end)) { return false; }
+            return (value - source.start) % source.stride == 0isize;
+        }
+
+        fn Empty(source: IndexRange) -> bool {
+            return Count(source) == 0usize;
+        }
+
+        fn At(source: IndexRange, index: usize) -> isize {
+            if (index >= Count(source)) {
+                Std::Panic("range::At index is out of range.");
+            }
+            return source.start + (index fit isize) * source.stride;
+        }
+
+        fn Get(source: IndexRange, index: usize) -> Std::Option<isize> {
+            if (index >= Count(source)) { return Std::None<isize>(); }
+            return Std::Some<isize>(source.start + (index fit isize) * source.stride);
+        }
+
+        fn First(source: IndexRange) -> Std::Option<isize> {
+            return Get(source, 0usize);
+        }
+
+        fn Last(source: IndexRange) -> Std::Option<isize> {
+            let count = Count(source);
+            if (count == 0usize) { return Std::None<isize>(); }
+            return Get(source, count - 1usize);
+        }
+
+        fn ToArray(source: IndexRange) -> isize[] {
+            mut output: isize[] = [];
+            mut value = source.start;
+            while ((source.stride > 0isize and value < source.end) or
+                   (source.stride < 0isize and value > source.end)) {
+                output.Push(value);
+                value += source.stride;
+            }
+            return output;
+        }
+
+        extension IndexRangeMethods for IndexRange {
+            public view fn Count() -> usize { return Range::Count(deref self); }
+            public view fn Empty() -> bool { return Range::Empty(deref self); }
+            public view fn Contains(value: isize) -> bool { return Range::Contains(deref self, value); }
+            public view fn At(index: usize) -> isize { return Range::At(deref self, index); }
+            public view fn Get(index: usize) -> Std::Option<isize> { return Range::Get(deref self, index); }
+            public view fn First() -> Std::Option<isize> { return Range::First(deref self); }
+            public view fn Last() -> Std::Option<isize> { return Range::Last(deref self); }
+            public view fn ToArray() -> isize[] { return Range::ToArray(deref self); }
+        }
+    }
+
+    type IndexRange = Range::IndexRange;
+}

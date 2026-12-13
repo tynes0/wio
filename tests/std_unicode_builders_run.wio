@@ -1,27 +1,27 @@
-use std::assert as assert;
-use std::builders as builders;
-use std::console as console;
-use std::unicode as unicode;
+use Std::Assert as Assert;
+use Std::Builders as Builders;
+use Std::Console as Console;
+use Std::Unicode as Unicode;
 
 fn Entry() -> i32 {
     let text = "Ağ🙂";
-    assert::Expect(unicode::IsValidUtf8(text), "valid UTF-8");
-    assert::ExpectEqual(unicode::CodePointCount(text), 3usize, "code point count");
-    assert::ExpectEqual(unicode::Slice(text, 1usize, 2usize), "ğ🙂", "safe code point slice");
-    let decoded = unicode::Decode!(text);
-    assert::ExpectEqual(decoded.Count(), 3usize, "decode count");
-    assert::ExpectEqual(unicode::Encode!(decoded), text, "UTF-8 roundtrip");
+    Assert::Expect(Unicode::IsValidUtf8(text), "valid UTF-8");
+    Assert::ExpectEqual(Unicode::CodePointCount(text), 3usize, "code point count");
+    Assert::ExpectEqual(Unicode::Slice(text, 1usize, 2usize), "ğ🙂", "safe code point slice");
+    let decoded = Unicode::Decode!(text);
+    Assert::ExpectEqual(decoded.Count(), 3usize, "decode count");
+    Assert::ExpectEqual(Unicode::Encode!(decoded), text, "UTF-8 roundtrip");
 
-    let builder = builders::StringBuilder("Wio ");
+    let builder = Std::StringBuilder("Wio ");
     builder.AppendCodePoint!(0x1f680u32);
-    assert::ExpectEqual(builder.ToString(), "Wio 🚀", "code point builder");
+    Assert::ExpectEqual(builder.ToString(), "Wio 🚀", "code point builder");
 
-    let writer = builders::ByteWriter();
+    let writer = Std::ByteWriter();
     writer.WriteU16LE(0x1234u16);
     writer.WriteU8(0x56u8);
-    let reader = builders::ByteReader(writer.ToArray());
-    assert::ExpectEqual(reader.ReadU16LE().Value(), 0x1234u16, "little-endian u16");
-    assert::ExpectEqual(reader.ReadU8().Value(), 0x56u8, "byte reader");
-    console::PrintLine!("std-unicode-builders-ok");
+    let reader = Std::ByteReader(writer.ToArray());
+    Assert::ExpectEqual(reader.ReadU16LE().Value(), 0x1234u16, "little-endian u16");
+    Assert::ExpectEqual(reader.ReadU8().Value(), 0x56u8, "byte reader");
+    Console::PrintLine!("std-unicode-builders-ok");
     return 0;
 }

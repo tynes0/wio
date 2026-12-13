@@ -5,7 +5,7 @@ or constraints. Neither should be confused with runtime string-based dispatch
 or permission to ignore visibility and lifetime.
 
 ```wio
-use std::reflect;
+use Std::Reflect;
 
 component Position {
     public x: f64;
@@ -13,8 +13,8 @@ component Position {
 }
 
 fn Entry() -> i32 {
-    let name = std::reflect::TypeName<Position>();
-    let fields = std::reflect::FieldCount<Position>();
+    let name = Std::Reflect::TypeName<Position>();
+    let fields = Std::Reflect::FieldCount<Position>();
     return fields == 2usize ? 0 : 1;
 }
 ```
@@ -56,7 +56,7 @@ from product version or reusing a stale descriptor after module unload/reload.
 ## Inspect a descriptor without bypassing access
 
 ```wio
-let info = std::reflect::Describe<Position>();
+let info = Std::Reflect::Describe<Position>();
 let fields = info.fields;
 for (field in fields) {
     // field.name, field.typeName and field.access describe the declaration.

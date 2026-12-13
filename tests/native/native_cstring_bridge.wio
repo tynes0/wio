@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -22,6 +22,6 @@ fn Entry() -> i32 {
     let count1 = ffi::CountChars(value);
     let count2 = ffi::CountCharsView(value);
     let starts = ffi::StartsWithWio(value);
-    console::Print($"Native cstring bridge: ${count1}, ${count2}, ${starts}");
+    Console::Print($"Native cstring bridge: ${count1}, ${count2}, ${starts}");
     return 0;
 }

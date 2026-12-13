@@ -1,7 +1,7 @@
-use std::encoding as encoding;
+use Std::Encoding as Encoding;
 
 fn Entry() -> i32 {
-    let encoded = encoding::HexEncode("Wio");
-    let decoded = encoding::HexDecode(encoded);
+    let encoded = Encoding::HexEncode("Wio");
+    let decoded = Encoding::HexDecode(encoded);
     return decoded == "Wio" ? 0 : 1;
 }

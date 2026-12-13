@@ -1,8 +1,8 @@
-realm std
+realm Std
 {
-    realm async {}
+    realm Async {}
 
-    realm attribute
+    realm Attribute
     {
         attribute NativeCallback(lifetime: string, thread: string) for parameter;
     }
@@ -12,7 +12,7 @@ realm std
 fn Sleep(milliseconds: u64) -> coroutine<void>;
 
 [native, CppName(wio::runtime::RunAsync), instantiate(i32), instantiate(string), instantiate(text)]
-fn Spawn<T>([std::attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
+fn Spawn<T>([Std::Attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
 
 [native, CppName(wio::runtime::RunAsync)]
 fn InvalidSpawn(action: fn() -> i32) -> coroutine<i32>;

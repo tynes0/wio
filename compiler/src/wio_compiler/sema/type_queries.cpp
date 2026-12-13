@@ -1,4 +1,5 @@
 #include "wio/sema/type_queries.h"
+#include "wio/common/standard_library.h"
 
 #include <algorithm>
 
@@ -20,7 +21,7 @@ namespace wio::sema::type_queries
 
     bool isStdLibraryScopePath(const std::string_view scopePath)
     {
-        return scopePath == "std" || scopePath.starts_with("std::") || scopePath.starts_with("std_");
+        return common::standard_library::isScopePath(scopePath);
     }
 
     Ref<StructType> getStdValueStructType(const Ref<Type>& type, const std::string_view expectedName)

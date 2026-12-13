@@ -1,6 +1,6 @@
-use std::csv as csv;
+use Std::Csv as Csv;
 
 fn Entry() -> i32 {
-    let rows = csv::Parse!("name,note\nWio,\"native, fast\"\n");
+    let rows = Csv::Parse!("name,note\nWio,\"native, fast\"\n");
     return rows[1][1] == "native, fast" ? 0 : 1;
 }

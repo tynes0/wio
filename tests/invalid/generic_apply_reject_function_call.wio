@@ -1,6 +1,6 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
-@Apply(traits::IsInteger<T>)
+@Apply(Traits::IsInteger<T>)
 fn Echo<T>(value: T) -> T {
     return value;
 }

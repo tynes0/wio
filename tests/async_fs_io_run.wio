@@ -1,39 +1,39 @@
-use std::assert as assert;
-use std::async as futures;
-use std::console as console;
-use std::fs as fs;
+use Std::Assert as Assert;
+use Std::Async as futures;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
 
 async fn Entry() -> i32 {
     let filePath = "tests/.wio-async-fs-io.tmp";
-    fs::DeleteIfExists(filePath);
+    FileSystem::DeleteIfExists(filePath);
 
-    assert::Expect(futures::IoWorkerCount() >= 1u64, "filesystem I/O owns a dedicated worker pool");
-    assert::Expect(futures::IoQueueCapacity() >= 1u64, "filesystem I/O queue capacity is observable");
+    Assert::Expect(futures::IoWorkerCount() >= 1u64, "filesystem I/O owns a dedicated worker pool");
+    Assert::Expect(futures::IoQueueCapacity() >= 1u64, "filesystem I/O queue capacity is observable");
 
-    let written = await fs::WriteTextAsync(filePath, "alpha");
-    assert::Expect(written.IsOk(), "async text write succeeds");
+    let written = await FileSystem::WriteTextAsync(filePath, "alpha");
+    Assert::Expect(written.IsOk(), "async text write succeeds");
 
-    let appended = await fs::AppendTextAsync(filePath, "-beta");
-    assert::Expect(appended.IsOk(), "async text append succeeds");
+    let appended = await FileSystem::AppendTextAsync(filePath, "-beta");
+    Assert::Expect(appended.IsOk(), "async text append succeeds");
 
-    let read = await fs::ReadTextAsync(filePath);
-    assert::Expect(read.IsOk(), "async text read succeeds");
-    assert::ExpectEqual(read.Value(), "alpha-beta", "async file contents round-trip");
+    let read = await FileSystem::ReadTextAsync(filePath);
+    Assert::Expect(read.IsOk(), "async text read succeeds");
+    Assert::ExpectEqual(read.Value(), "alpha-beta", "async file contents round-trip");
 
-    let metadata = await fs::MetadataAsync(filePath);
-    assert::Expect(metadata.IsOk(), "async metadata succeeds");
-    assert::Expect(metadata.Value().isFile, "async metadata identifies a file");
-    assert::ExpectEqual(metadata.Value().size, 10i64, "async metadata preserves file size");
+    let metadata = await FileSystem::MetadataAsync(filePath);
+    Assert::Expect(metadata.IsOk(), "async metadata succeeds");
+    Assert::Expect(metadata.Value().isFile, "async metadata identifies a file");
+    Assert::ExpectEqual(metadata.Value().size, 10i64, "async metadata preserves file size");
 
-    let removed = await fs::RemoveAsync(filePath);
-    assert::Expect(removed.IsOk() and removed.Value(), "async remove reports the removed file");
+    let removed = await FileSystem::RemoveAsync(filePath);
+    Assert::Expect(removed.IsOk() and removed.Value(), "async remove reports the removed file");
 
-    let missing = await fs::ReadTextAsync(filePath);
-    assert::Expect(missing.IsError(), "expected filesystem failures remain Result values");
-    assert::ExpectEqual(missing.ErrorValue().code, 2, "missing async file preserves the filesystem error code");
+    let missing = await FileSystem::ReadTextAsync(filePath);
+    Assert::Expect(missing.IsError(), "expected filesystem failures remain Result values");
+    Assert::ExpectEqual(missing.ErrorValue().code, 2, "missing async file preserves the filesystem error code");
 
-    assert::ExpectEqual(futures::IoPendingCount(), 0u64, "I/O queue drains accepted operations");
-    console::PrintLine("async-fs-io-ok");
+    Assert::ExpectEqual(futures::IoPendingCount(), 0u64, "I/O queue drains accepted operations");
+    Console::PrintLine("async-fs-io-ok");
     futures::ShutdownRuntime();
     return 0;
 }

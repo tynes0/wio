@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 attribute FrameStep(rate: f64) for handler
     compose [Update, Fixed(rate), Main];
@@ -14,7 +14,7 @@ application ComposedAttributeApplication {
     }
 
     fn Close() {
-        assert::ExpectEqual(self.frames, 1, "a composed lifecycle/schedule attribute is lowered once");
-        console::PrintLine("application-composed-attribute-ok");
+        Assert::ExpectEqual(self.frames, 1, "a composed lifecycle/schedule attribute is lowered once");
+        Console::PrintLine("application-composed-attribute-ok");
     }
 }

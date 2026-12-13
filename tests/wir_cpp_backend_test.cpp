@@ -237,7 +237,7 @@ namespace
         using namespace wio;
         Lexer lexer(
             customSource.empty() ? R"WIO(
-realm std {
+realm Std {
     object Option<T> {
         private present: bool;
         private value: T;
@@ -258,13 +258,13 @@ realm std {
 }
 enum State { Idle = 0, Ready = 7 };
 flagset Permission { None = 0u32, Read = 1u32, Write = 1u32 << 1u32 };
-fn TryValue() -> std::Result<i32> { return std::Result<i32>(7); }
-fn Forward() -> std::Result<i32> {
+fn TryValue() -> Std::Result<i32> { return Std::Result<i32>(7); }
+fn Forward() -> Std::Result<i32> {
     let value = TryValue?();
-    return std::Result<i32>(value + 2);
+    return Std::Result<i32>(value + 2);
 }
 fn Entry() -> i32 {
-    let option = std::Option<i32>(4);
+    let option = Std::Option<i32>(4);
     let fromOption = match (option) { Some(value): value; None(): 0; };
     let state = State::Ready;
     let permissions = Permission::Read | Permission::Write;

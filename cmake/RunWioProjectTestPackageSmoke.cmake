@@ -50,9 +50,9 @@ endif()
 
 file(MAKE_DIRECTORY "${project_root}/tests" "${project_root}/assets")
 file(WRITE "${project_root}/tests/lifecycle.wio"
-    "use std::console;\n\n"
+    "use Std::Console;\n\n"
     "fn Entry() -> i32 {\n"
-    "    std::console::Print(\"project-test-ok\");\n"
+    "    Std::Console::Print(\"project-test-ok\");\n"
     "    return 0;\n"
     "}\n"
 )

@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::resource as resource;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Resource as Resource;
 
 realm ffi {
     @Native
@@ -31,24 +31,24 @@ realm ffi {
 
 fn ExerciseAutomaticClose() {
     let handle = ffi::Open(41);
-    let owner = resource::MakeOwned<opaque>(handle, ffi::Close);
-    assert::ExpectEqual(ffi::Read(owner.Value()), 41, "Owned<opaque> preserves the native handle");
+    let owner = Resource::MakeOwned<opaque>(handle, ffi::Close);
+    Assert::ExpectEqual(ffi::Read(owner.Value()), 41, "Owned<opaque> preserves the native handle");
 }
 
 fn Entry() -> i32 {
     let missing = ffi::MaybeOpen(false, 0);
-    assert::ExpectTrue(missing == null, "native nullable opaque returns preserve null");
+    Assert::ExpectTrue(missing == null, "native nullable opaque returns preserve null");
 
     let available = ffi::MaybeOpen(true, 7);
     if (available != null) {
-        let temporaryOwner = resource::MakeOwned<opaque>(available, ffi::Close);
-        assert::ExpectEqual(ffi::Read(temporaryOwner.Value()), 7, "narrowed native handles enter owned resource management");
+        let temporaryOwner = Resource::MakeOwned<opaque>(available, ffi::Close);
+        Assert::ExpectEqual(ffi::Read(temporaryOwner.Value()), 7, "narrowed native handles enter owned resource management");
         temporaryOwner.Dispose();
     }
-    assert::ExpectEqual(ffi::CloseCount(), 1, "explicitly disposed native nullable handles close once");
+    Assert::ExpectEqual(ffi::CloseCount(), 1, "explicitly disposed native nullable handles close once");
 
     ExerciseAutomaticClose();
-    assert::ExpectEqual(ffi::CloseCount(), 2, "native handles close exactly once at final owner destruction");
-    console::PrintLine("native-resource-owned-ok");
+    Assert::ExpectEqual(ffi::CloseCount(), 2, "native handles close exactly once at final owner destruction");
+    Console::PrintLine("native-resource-owned-ok");
     return 0;
 }

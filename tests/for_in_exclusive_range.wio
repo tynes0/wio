@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     mut sum: i32 = 0;
@@ -7,6 +7,6 @@ fn Entry() -> i32 {
         sum += i;
     }
 
-    console::Print($"Exclusive range sum: ${sum}");
+    Console::Print($"Exclusive range sum: ${sum}");
     return 0;
 }

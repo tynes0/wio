@@ -28,7 +28,7 @@ def derive(source, output, repetitions=1000, vm_repetitions=20, checkpoint_inter
         sourceManifest=str(source.resolve()), sourceManifestSha256=hashlib.sha256(raw).hexdigest(),
         repetitions=repetitions, vmRepetitions=vm_repetitions, checkpointInterval=checkpoint_interval,
         policy="Independent process samples, no trimming/retries; VM in separate blocks; workload counts/checksums/flags/limits unchanged")
-    manifest["artifacts"] += [str(Path(__file__).resolve()), str(Path(__file__).with_name("main.wio").resolve())]
+    manifest["artifacts"] += [str(Path(__file__).resolve()), str(Path(__file__).with_name("Main.wio").resolve())]
     with output.open("x", encoding="utf-8") as stream:
         stream.write(json.dumps(manifest, indent=2) + "\n")
     print(output.resolve())

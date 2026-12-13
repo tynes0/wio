@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 fn First(values: ref i32[]) -> ref i32 {
     return ref values[0usize];
@@ -31,13 +31,13 @@ fn Entry() -> i32 {
     let explicit = deref Second(ref values);
     let returned = ReadFirstValue(ref values);
 
-    assert::ExpectEqual(copied, 10, "ref-returning expressions should auto-read into typed local values");
-    assert::ExpectEqual(inferred, 10, "ref-returning expressions should auto-read into inferred local values");
-    assert::ExpectEqual(incremented, 11, "ref-returning expressions should auto-read in function argument positions");
-    assert::ExpectEqual(combined, 15, "ref-returning expressions should participate in normal value calls");
-    assert::ExpectEqual(explicit, 20, "deref should explicitly dereference a readable reference");
-    assert::ExpectEqual(returned, 10, "ref-returning expressions should auto-read in return statements");
+    Assert::ExpectEqual(copied, 10, "ref-returning expressions should auto-read into typed local values");
+    Assert::ExpectEqual(inferred, 10, "ref-returning expressions should auto-read into inferred local values");
+    Assert::ExpectEqual(incremented, 11, "ref-returning expressions should auto-read in function argument positions");
+    Assert::ExpectEqual(combined, 15, "ref-returning expressions should participate in normal value calls");
+    Assert::ExpectEqual(explicit, 20, "deref should explicitly dereference a readable reference");
+    Assert::ExpectEqual(returned, 10, "ref-returning expressions should auto-read in return statements");
 
-    console::PrintLine("read-reference-flow-ok");
+    Console::PrintLine("read-reference-flow-ok");
     return 0;
 }

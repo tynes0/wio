@@ -1,11 +1,11 @@
-use std::console as console;
-use std::traits as traits;
+use Std::Console as Console;
+use Std::Traits as Traits;
 
 realm ffi {
     @Native
     @CppHeader("native_generic_math.h")
     @CppName(native_generic::DoubleValue)
-    @Instantiate(traits::IsInteger<T>)
+    @Instantiate(Traits::IsInteger<T>)
     fn DoubleValue<T>(value: T) -> T;
 }
 
@@ -13,6 +13,6 @@ fn Entry() -> i32 {
     let small = ffi::DoubleValue(7i16);
     let large = ffi::DoubleValue(9i64);
 
-    console::Print($"Generic native predicate: ${small fit i32}, ${large}");
+    Console::Print($"Generic native predicate: ${small fit i32}, ${large}");
     return 0;
 }

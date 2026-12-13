@@ -1,5 +1,5 @@
-use std::console as console;
-use std::assert as assert;
+use Std::Console as Console;
+use Std::Assert as Assert;
 
 fn AlwaysIfTrue() -> i32 {
     if (true) {
@@ -14,8 +14,8 @@ fn AlwaysLoopReturn() -> i32 {
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(AlwaysIfTrue(), 7, "constant if return analysis mismatch");
-    assert::ExpectEqual(AlwaysLoopReturn(), 9, "while(true) return analysis mismatch");
-    console::Print("Control-flow returns: ok");
+    Assert::ExpectEqual(AlwaysIfTrue(), 7, "constant if return analysis mismatch");
+    Assert::ExpectEqual(AlwaysLoopReturn(), 9, "while(true) return analysis mismatch");
+    Console::Print("Control-flow returns: ok");
     return 0;
 }

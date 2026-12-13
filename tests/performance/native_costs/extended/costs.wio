@@ -1,5 +1,5 @@
-use std::result;
-use std::async as futures;
+use Std::Result;
+use Std::Async as futures;
 
 using cpp::header("workloads.h");
 
@@ -23,9 +23,9 @@ async fn Ready(value: u64) -> u64
     return value;
 }
 
-fn Failure(code: i32) -> std::Result<u64>
+fn Failure(code: i32) -> Std::Result<u64>
 {
-    return std::Err<u64>(std::MakeResultError(std::ResultDomain::custom, code,
+    return Std::Err<u64>(Std::MakeResultError(Std::ResultDomain::custom, code,
         "expected diagnostic error payload longer than small string storage"));
 }
 

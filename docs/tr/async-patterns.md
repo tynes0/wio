@@ -8,7 +8,7 @@ kullanırlar; ayrı duration türüne geçiş `*` durumundadır.
 ## Eşzamanlı alt işleri sahiplenmek
 
 ```wio
-use std::async as tasks;
+use Std::Async as tasks;
 
 async fn Part(value: i32, milliseconds: u64) -> i32 {
     await tasks::Sleep(milliseconds);
@@ -67,7 +67,7 @@ beklemelerdir. Task'ın ilerlemek için ihtiyaç duyduğu executor'ı bloklamay�
 ## Mevcut kütüphaneyle ele alınabilir iptal
 
 ```wio
-use std::async as tasks;
+use Std::Async as tasks;
 
 async fn Slow() -> i32 {
     await tasks::Sleep(1000u64);
@@ -75,7 +75,7 @@ async fn Slow() -> i32 {
 }
 
 fn Entry() -> i32 {
-    let source = tasks::CancellationSource();
+    let source = Std::CancellationSource();
     source.Cancel();
     let outcome = tasks::TryWithCancellation<i32>(Slow(), source.Token()).Block();
     let cancelled = outcome.IsNone() and source.IsCancelled();

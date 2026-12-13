@@ -1,5 +1,5 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 mut Trace: string = "";
 
@@ -33,6 +33,6 @@ fn Work(useEarlyReturn: bool) -> i32 {
 
 fn Entry() -> i32 {
     let value = Work(true);
-    console::PrintLine(Trace);
+    Console::PrintLine(Trace);
     return value == 42 and Trace == "pre>body>post>finally" ? 0 : 1;
 }

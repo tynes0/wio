@@ -1,4 +1,4 @@
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 interface Named {
     fn Name() -> string;
@@ -6,7 +6,7 @@ interface Named {
 
 [From(attr::DeriveProcessor<Named>)]
 object NamedDerive {
-    [std::attribute::DeriveMember("Describe")]
+    [Std::Attribute::DeriveMember("Describe")]
     public fn Build(receiver: view Named) -> string {
         return receiver.Name();
     }

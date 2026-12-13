@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 component Counter {
     public value: i32;
@@ -18,15 +18,15 @@ extension CounterMath for Counter {
 fn Entry() -> i32 {
     mut counter = Counter(10);
 
-    assert::ExpectEqual(counter.Added(), 12, "view extension uses all defaults");
-    assert::ExpectEqual(counter.Added(3), 16, "view extension uses trailing default");
-    assert::ExpectEqual(counter.Added(3, 4), 22, "view extension uses explicit arguments");
+    Assert::ExpectEqual(counter.Added(), 12, "view extension uses all defaults");
+    Assert::ExpectEqual(counter.Added(3), 16, "view extension uses trailing default");
+    Assert::ExpectEqual(counter.Added(3, 4), 22, "view extension uses explicit arguments");
 
     counter.Add();
-    assert::ExpectEqual(counter.value, 11, "ref extension uses default");
+    Assert::ExpectEqual(counter.value, 11, "ref extension uses default");
     counter.Add(4);
-    assert::ExpectEqual(counter.value, 15, "ref extension uses explicit argument");
+    Assert::ExpectEqual(counter.value, 15, "ref extension uses explicit argument");
 
-    console::PrintLine("extension-default-parameters-ok");
+    Console::PrintLine("extension-default-parameters-ok");
     return 0;
 }

@@ -1,7 +1,7 @@
-use std::semver as semver;
+use Std::SemVer as SemVer;
 
 fn Entry() -> i32 {
-    let version = semver::Parse("1.2.3");
+    let version = SemVer::Parse("1.2.3");
     if (version.IsNone()) {
         return 1;
     }

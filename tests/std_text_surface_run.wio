@@ -1,34 +1,34 @@
-use std::chars as chars;
-use std::console as console;
-use std::strings as strings;
+use Std::Chars as Chars;
+use Std::Console as Console;
+use Std::Strings as Strings;
 
 fn Entry() -> i32 {
-    let words = strings::SplitWhitespace("  alpha\tbeta\n gamma  ");
+    let words = Strings::SplitWhitespace("  alpha\tbeta\n gamma  ");
     let joinedWords = words.Join("|");
-    let collapsed = strings::CollapseWhitespace("  alpha\tbeta\n gamma  ");
-    let insensitive = strings::EqualsIgnoreCase("Wio", "wIO");
-    let contains = strings::ContainsIgnoreCase("The Wio Language", "WIO");
+    let collapsed = Strings::CollapseWhitespace("  alpha\tbeta\n gamma  ");
+    let insensitive = Strings::EqualsIgnoreCase("Wio", "wIO");
+    let contains = Strings::ContainsIgnoreCase("The Wio Language", "WIO");
     let edgeMatches =
-        strings::StartsWithIgnoreCase("Wio Language", "wIO") and
-        strings::EndsWithIgnoreCase("Wio Language", "LANGUAGE");
-    let ordering = strings::CompareIgnoreCase("alpha", "BETA");
-    let count = strings::CountOccurrences("one::two::three", "::");
-    let removed = strings::RemovePrefix("std::convert", "std::");
-    let ensured = strings::EnsureSuffix("report", ".txt");
-    let before = strings::BeforeLast("a/b/c.txt", "/");
-    let afterText = strings::AfterLast("a/b/c.txt", "/");
-    let capitalized = strings::Capitalize("wio");
-    let truncated = strings::Truncate("abcdefgh", 6usize, "...");
-    let ascii = strings::IsAscii("wio");
+        Strings::StartsWithIgnoreCase("Wio Language", "wIO") and
+        Strings::EndsWithIgnoreCase("Wio Language", "LANGUAGE");
+    let ordering = Strings::CompareIgnoreCase("alpha", "BETA");
+    let count = Strings::CountOccurrences("one::two::three", "::");
+    let removed = Strings::RemovePrefix("std::convert", "std::");
+    let ensured = Strings::EnsureSuffix("report", ".txt");
+    let before = Strings::BeforeLast("a/b/c.txt", "/");
+    let afterText = Strings::AfterLast("a/b/c.txt", "/");
+    let capitalized = Strings::Capitalize("wio");
+    let truncated = Strings::Truncate("abcdefgh", 6usize, "...");
+    let ascii = Strings::IsAscii("wio");
 
     let charSurface =
-        chars::IsAlpha('Q') and
-        chars::IsAlphaNumeric('7') and
-        chars::IsHexDigit('f') and
-        chars::HexValue('F') == 15 and
-        chars::FromDigit(15, true) == 'F';
+        Chars::IsAlpha('Q') and
+        Chars::IsAlphaNumeric('7') and
+        Chars::IsHexDigit('f') and
+        Chars::HexValue('F') == 15 and
+        Chars::FromDigit(15, true) == 'F';
 
-    console::Print(
+    Console::Print(
         $"Std text: ${joinedWords}/${collapsed}/${insensitive}/${contains}/${edgeMatches}/${ordering}/${count}/" +
         removed + "/" + ensured + "/" + before + "/" + afterText + "/" + capitalized + "/" +
         truncated + $"/${charSurface}/${ascii}"

@@ -47,7 +47,7 @@ namespace wio
         };
         auto makeAsyncRuntimeCall = [&](std::string method)
         {
-            auto stdNamespace = makeNodePtr<MemberAccessExpression>(makeIdentifier("std"), makeIdentifier("async"),
+            auto stdNamespace = makeNodePtr<MemberAccessExpression>(makeIdentifier("Std"), makeIdentifier("Async"),
                                                                     TokenType::opScope, startToken.loc);
             auto function = makeNodePtr<MemberAccessExpression>(
                 std::move(stdNamespace), makeIdentifier(std::move(method)), TokenType::opScope, startToken.loc);
@@ -494,7 +494,7 @@ namespace wio
         entryStatements.push_back(makeNodePtr<ExpressionStatement>(makeAsyncRuntimeCall("DrainMain"), startToken.loc));
         auto makeClockCall = [&]()
         {
-            auto timeNamespace = makeNodePtr<MemberAccessExpression>(makeIdentifier("std"), makeIdentifier("time"),
+            auto timeNamespace = makeNodePtr<MemberAccessExpression>(makeIdentifier("Std"), makeIdentifier("Time"),
                                                                      TokenType::opScope, startToken.loc);
             auto function = makeNodePtr<MemberAccessExpression>(
                 std::move(timeNamespace), makeIdentifier("MonotonicNanoseconds"), TokenType::opScope, startToken.loc);

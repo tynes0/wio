@@ -1,7 +1,7 @@
 using cpp::header("vm_ownership_alias_fixture.h");
-use std::attribute as attribute;
-use std::heap as heap;
-use std::async as futures;
+use Std::Attribute as Attribute;
+use Std::Heap as Heap;
+use Std::Async as futures;
 
 object Resource
 {
@@ -32,21 +32,21 @@ fn Outstanding() -> i32;
 [Native, CppName(vm_ownership_alias::MakeNative), Instantiate(Resource)]
 fn MakeNative<T>(value: i32) -> T;
 [Native, CppName(vm_ownership_alias::NativeRead), Instantiate(Resource)]
-fn NativeRead<T>([attribute::NativeConsume] value: T) -> i32;
+fn NativeRead<T>([Attribute::NativeConsume] value: T) -> i32;
 [Native, CppName(vm_ownership_alias::Consume), Instantiate(Resource)]
-fn Consume<T>([attribute::NativeConsume] value: T) -> i32;
+fn Consume<T>([Attribute::NativeConsume] value: T) -> i32;
 [Native, CppName(vm_ownership_alias::Clear), Instantiate(Resource)]
 fn Clear<T>();
 [Native, CppName(vm_ownership_alias::Echo), Instantiate(i32[]), Instantiate(Dict<string, Resource>),
  Instantiate(Resource?), Instantiate(string), Instantiate(text), Instantiate(any)]
-fn Echo<T>([attribute::NativeConsume] value: T) -> T;
+fn Echo<T>([Attribute::NativeConsume] value: T) -> T;
 [Native, CppName(vm_ownership_alias::Fail), Instantiate(Resource), Instantiate(Resource[])]
-fn Fail<T>([attribute::NativeConsume] value: T);
+fn Fail<T>([Attribute::NativeConsume] value: T);
 [Native, CppName(vm_ownership_alias::Catch)]
 fn Catch(callback: fn()) -> i32;
-[Native, CppName(vm_ownership_alias::Box), Instantiate(heap::Box<i32[]>),
- Instantiate(heap::Box<Dict<string, i32>>), Instantiate(heap::Box<any>), Instantiate(heap::Box<Resource>)]
-fn Box<T>([attribute::NativeConsume] value: T) -> i32;
+[Native, CppName(vm_ownership_alias::Box), Instantiate(Std::Box<i32[]>),
+ Instantiate(Std::Box<Dict<string, i32>>), Instantiate(Std::Box<any>), Instantiate(Std::Box<Resource>)]
+fn Box<T>([Attribute::NativeConsume] value: T) -> i32;
 [Native, CppName(vm_ownership_alias::Aliases)]
 fn Aliases(first: ref i32, row: ref Row, grid: view Grid, point: ref Point,
            map: ref Map, second: ref i32) -> bool;
@@ -99,15 +99,15 @@ fn Entry() -> i32
         if (Echo<string>("a\0🌍") != "a\0🌍" || Echo<text>(u"İ🌍") != u"İ🌍") { return 6; }
         let anyValue: any = 17;
         if ((Echo<any>(anyValue) fit i32) != 17) { return 7; }
-        if (Box<heap::Box<i32[]>>(heap::Box<i32[]>([7, 11])) != 4) { return 8; }
-        if (Box<heap::Box<Dict<string, i32>>>(heap::Box<Dict<string, i32>>({"key": 7})) != 2) { return 9; }
-        if (Box<heap::Box<any>>(heap::Box<any>(anyValue)) != 17) { return 10; }
-        if (Box<heap::Box<Resource>>(heap::Box<Resource>(Resource(19))) != 38) { return 11; }
+        if (Box<Std::Box<i32[]>>(Std::Box<i32[]>([7, 11])) != 4) { return 8; }
+        if (Box<Std::Box<Dict<string, i32>>>(Std::Box<Dict<string, i32>>({"key": 7})) != 2) { return 9; }
+        if (Box<Std::Box<any>>(Std::Box<any>(anyValue)) != 17) { return 10; }
+        if (Box<Std::Box<Resource>>(Std::Box<Resource>(Resource(19))) != 38) { return 11; }
         let foreign = MakeNative<Resource>(23);
         if (NativeRead<Resource>(foreign) != 23) { return 16; }
         let foreignMap = Echo<Dict<string, Resource>>({"key": foreign});
         if (NativeRead<Resource>(foreignMap["key"]) != 23) { return 17; }
-        if (Box<heap::Box<Resource>>(heap::Box<Resource>(foreign)) != 46) { return 18; }
+        if (Box<Std::Box<Resource>>(Std::Box<Resource>(foreign)) != 46) { return 18; }
     }
     if (not Balanced()) { return 12; }
     if (Catch(HostFailure) != 1 || Catch(HostContainerFailure) != 2 || not Balanced()) { return 15; }

@@ -1,5 +1,5 @@
-use std::console as console;
-use std::math as math;
+use Std::Console as Console;
+use Std::Math as Math;
 
 using cpp::header("parity_native_pod.h");
 
@@ -34,11 +34,11 @@ fn Move(position: ref Point, speed: f32, delta: f32)
     while (remaining > 0.0f32)
     {
         let center = (position.x + 0.5) fit i32;
-        let atCenter = math::Abs(position.x - center) < 1.0e-9;
+        let atCenter = Math::Abs(position.x - center) < 1.0e-9;
         if (atCenter and center >= 21) break;
         mut target = deref position;
         target.x = (((position.x fit i32) + 1) fit f32);
-        let distance = math::Abs(target.x - position.x);
+        let distance = Math::Abs(target.x - position.x);
         if (remaining >= distance)
         {
             position.x = target.x;
@@ -78,20 +78,20 @@ fn Entry() -> i32
         {
             let actual = FloatOperation(left[index], right[index], operation) fit f64;
             let expected = FloatReference(left[index], right[index], operation);
-            if (DoubleBits(actual) != DoubleBits(expected)) std::Panic("f32 operation bit pattern differs");
+            if (DoubleBits(actual) != DoubleBits(expected)) Std::Panic("f32 operation bit pattern differs");
         }
     }
 
     if (DoubleBits(0.1f32 fit f64) != DoubleBits(FloatReference(0.1f32, 0.0f32, 0)))
     {
-        std::Panic("f32 constant retained double precision");
+        Std::Panic("f32 constant retained double precision");
     }
 
     // Wio f32 arithmetic must round at its declared width before promotion.
     let rounded = Add(100000000.0f32, 1.0f32) fit f64;
-    if (rounded != 100000000.0) std::Panic("f32 operation retained double precision");
+    if (rounded != 100000000.0) Std::Panic("f32 operation retained double precision");
     let single = Trace(1, 0.04f32);
-    if (single != 13.699999988079071) std::Panic("single movement step differs");
-    console::PrintLine!($"movement-parity-ok ${DoubleBits(Trace(500, 0.002f32))} ${DoubleBits(Trace(25, 0.04f32))} ${DoubleBits(single)}");
+    if (single != 13.699999988079071) Std::Panic("single movement step differs");
+    Console::PrintLine!($"movement-parity-ok ${DoubleBits(Trace(500, 0.002f32))} ${DoubleBits(Trace(25, 0.04f32))} ${DoubleBits(single)}");
     return 0;
 }

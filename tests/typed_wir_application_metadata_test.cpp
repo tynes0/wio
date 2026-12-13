@@ -95,8 +95,8 @@ int main()
                   });
     ok &= expect(findApplicationEntry(program) == nullptr,
                  "Parser must not freeze an application lifecycle before imported types resolve");
-    Lexer stdLexer("realm std { realm async { fn BindMain() {} fn DrainMain() {} } "
-                   "realm time { fn MonotonicNanoseconds() -> u64 { return 0; } } }",
+    Lexer stdLexer("realm Std { realm Async { fn BindMain() {} fn DrainMain() {} } "
+                   "realm Time { fn MonotonicNanoseconds() -> u64 { return 0; } } }",
                    "application_metadata_std_fixture.wio");
     Parser stdParser(stdLexer.lex());
     auto stdProgram = stdParser.parseProgram();

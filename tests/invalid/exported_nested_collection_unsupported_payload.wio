@@ -1,4 +1,4 @@
-use std::option;
+use Std::Option;
 
 interface IWorker {
     fn Run() -> i32;
@@ -6,5 +6,5 @@ interface IWorker {
 
 @Export
 object BadNestedCollection {
-    public workers: std::Option<IWorker>[];
+    public workers: Std::Option<IWorker>[];
 }

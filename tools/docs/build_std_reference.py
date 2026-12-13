@@ -261,28 +261,27 @@ def build(output):
     output.mkdir(parents=True, exist_ok=True)
     for path in sorted((ROOT / 'std').glob('*.wio')):
         module = path.stem
+        # Public module identity follows the source spelling. Authored guide
+        # and example keys are stable editorial slugs, not Wio import names.
+        guide_key = {'FileSystem': 'fs'}.get(module, module.lower())
         source = path.read_text(encoding='utf-8-sig')
         entries = inventory(source, module)
         kinds = {entry['qualified']: entry['kind'] for entry in entries}
         owners = {entry['qualified']: entry for entry in entries}
-        guide = GUIDES[module]
+        guide = GUIDES[guide_key]
         document = dict(name=module, baseline=version, sourcePath=f'std/{path.name}',
                         sourceSha256=hashlib.sha256(source.replace('\r\n', '\n').encode('utf-8')).hexdigest(),
                         overview=dict(en=guide[0], tr=guide[1]), notes=dict(en=guide[2], tr=guide[3]),
                         nativeHeaders=sorted(set(re.findall(r'(?:cpp::header|CppHeader)\("([^"]+)"\)', source))),
                         entries=[], examples=[])
-        if module == 'tuple':
+        if module == 'Tuple':
             document['development'] = dict(
                 en='* Ordinary empty/singleton/multi-element construction and positional calls are supported. Taking an available generic-owner instance method as a callable value remains KI-033; this is separate from ordinary method invocation.',
                 tr='* Boş/tek/çok elemanlı oluşturma ve konumsal method çağrıları desteklenir. Kullanılabilir generic-owner instance methodunu callable değere bağlama KI-033 kapsamında açıktır; sıradan method çağrısından ayrıdır.')
-        if module == 'attribute':
-            document['development'] = dict(
-                en='* The combined Around/Pre/Post handbook recipe currently executes only its body in VM (KI-030). Metadata composition and checked derive recipes pass both backends; this is not a claim that all attributes are unavailable.',
-                tr='* Birleşik Around/Pre/Post rehber örneği mevcut VM\'de yalnızca gövdeyi çalıştırır (KI-030). Metadata birleşimi ve checked derive örnekleri iki backend\'de geçer; bütün attribute\'ların kullanılamadığı iddia edilmez.')
         for entry in entries:
             kind = entry['kind']
-            prose = describe(module, entry['name'], entry['signature']) if kind in {'function', 'method'} else KIND_TEXT.get(kind)
-            if module == 'attribute' and kind == 'attribute':
+            prose = describe(guide_key, entry['name'], entry['signature']) if kind in {'function', 'method'} else KIND_TEXT.get(kind)
+            if module == 'Attribute' and kind == 'attribute':
                 prose = ATTRIBUTE_TEXT.get(entry['name'])
             if not prose:
                 raise ValueError(f'Missing reviewed prose: {module} {entry["qualified"]} ({kind})')
@@ -298,7 +297,7 @@ def build(output):
             cpp = re.search(r'(?:CppName|cpp::name)\(([^\n]+?)\)', prefix)
             entry['nativeSymbol'] = cpp[1].strip().strip('"') if cpp else None
             entry['compatibility'] = bool(entry['name'].startswith('Try') or entry['name'].endswith(('Raw', 'ResultValue')))
-            if module == 'attribute' and entry['name'] == 'Worker' and kind == 'attribute':
+            if module == 'Attribute' and entry['name'] == 'Worker' and kind == 'attribute':
                 entry['development'] = dict(en='* Reserved application worker scheduling; currently rejected.',
                                             tr='* Ayrılmış application worker zamanlaması; şu an reddedilir.')
             if kind in {'enum_case', 'flagset_case'} and entry['ownerNative']:
@@ -333,8 +332,8 @@ def build(output):
             else:
                 entry['usage'] = 'receiver.' + entry['name'] if kind == 'field' else entry['qualified']
             document['entries'].append(entry)
-        if module in samples:
-            _, sample_path, sample_code = samples[module]
+        if guide_key in samples:
+            _, sample_path, sample_code = samples[guide_key]
             document['examples'].append(dict(sourcePath=sample_path.relative_to(ROOT).as_posix(),
                                               code=canonical_attributes(sample_code).strip() + '\n'))
         index['modules'].append(dict(name=module, count=len(entries),

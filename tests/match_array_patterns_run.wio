@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 fn SumPair(values: i32[]) -> i32 {
     return match (values) {
@@ -10,9 +10,9 @@ fn SumPair(values: i32[]) -> i32 {
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(SumPair([4, 7]), 11, "array destructuring and guard");
-    assert::ExpectEqual(SumPair([9]), 9, "single array destructuring");
-    assert::ExpectEqual(SumPair([]), 0, "array fallback");
-    console::PrintLine("match-array-patterns-ok");
+    Assert::ExpectEqual(SumPair([4, 7]), 11, "array destructuring and guard");
+    Assert::ExpectEqual(SumPair([9]), 9, "single array destructuring");
+    Assert::ExpectEqual(SumPair([]), 0, "array fallback");
+    Console::PrintLine("match-array-patterns-ok");
     return 0;
 }

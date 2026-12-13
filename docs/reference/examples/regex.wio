@@ -1,7 +1,7 @@
-use std::regex as regex;
+use Std::Regex as RegularExpressions;
 
 fn Entry() -> i32 {
-    let matched = regex::IsMatch("Wio", "^Wio$");
+    let matched = RegularExpressions::IsMatch("Wio", "^Wio$");
     if (matched.IsError()) {
         return 1;
     }

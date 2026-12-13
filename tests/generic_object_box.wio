@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 object Box<T> {
     public value: T;
@@ -18,6 +18,6 @@ fn ReadBox<T>(box: view Box<T>) -> T {
 
 fn Entry() -> i32 {
     let box: Box<i32> = Box<i32>(7);
-    console::Print($"Generic object: ${box.Get()}, ${ReadBox(box)}");
+    Console::Print($"Generic object: ${box.Get()}, ${ReadBox(box)}");
     return 0;
 }

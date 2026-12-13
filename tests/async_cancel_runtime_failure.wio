@@ -1,4 +1,4 @@
-use std::async as futures;
+use Std::Async as futures;
 
 async fn SlowValue() -> i32 {
     await futures::Sleep(20u64);

@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 type Score = i32;
 type Ordered<K, V> = Tree<K, V>;
@@ -15,6 +15,6 @@ fn Entry() -> i32 {
         total += key + value;
     }
 
-    console::Print($"Generic alias nested: ${score}, ${total}");
+    Console::Print($"Generic alias nested: ${score}, ${total}");
     return 0;
 }

@@ -1,6 +1,6 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry(args: string[]) -> i32 {
-    console::Print("Alias import works.");
+    Console::Print("Alias import works.");
     return 0;
 }

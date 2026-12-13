@@ -576,7 +576,7 @@ wio_test_labels(wio_invalid_attribute_builtin_requires_any_missing invalid freez
 add_wio_failure_test(
     wio_invalid_attribute_builtin_conflict
     "${CMAKE_SOURCE_DIR}/tests/invalid/attribute_builtin_conflict.wio"
-    "conflicts with attribute 'std::attribute::Export'"
+    "conflicts with attribute 'Std::Attribute::Export'"
 )
 wio_test_labels(wio_invalid_attribute_builtin_conflict invalid freeze)
 
@@ -819,7 +819,7 @@ set_tests_properties(
 add_wio_failure_test(
     wio_invalid_match_pattern_wrong_type
     "${CMAKE_SOURCE_DIR}/tests/invalid/match_pattern_wrong_type.wio"
-    "requires a matching std::Option or std::Result"
+    "requires a matching Std::Option or Std::Result"
 )
 wio_test_labels(wio_invalid_match_pattern_wrong_type invalid freeze)
 
@@ -1079,7 +1079,7 @@ wio_test_labels(wio_invalid_opaque_is_not_supported invalid traceability)
 add_wio_failure_test_clean(
     wio_invalid_result_unwrap_requires_result
     "${CMAKE_SOURCE_DIR}/tests/invalid/result_unwrap_requires_result.wio"
-    "The '!\\(\\)' unwrap syntax requires the called function to return std::Result<T>\\."
+    "The '!\\(\\)' unwrap syntax requires the called function to return Std::Result<T>\\."
     "Generated C\\+\\+ output:"
 )
 wio_test_labels(wio_invalid_result_unwrap_requires_result invalid)
@@ -1087,7 +1087,7 @@ wio_test_labels(wio_invalid_result_unwrap_requires_result invalid)
 add_wio_failure_test_clean(
     wio_invalid_result_propagate_requires_result_context
     "${CMAKE_SOURCE_DIR}/tests/invalid/result_propagate_requires_result_context.wio"
-    "The '\\?\\(\\)' propagation syntax requires the enclosing function to return std::Result<T>\\."
+    "The '\\?\\(\\)' propagation syntax requires the enclosing function to return Std::Result<T>\\."
     "Generated C\\+\\+ output:"
 )
 wio_test_labels(wio_invalid_result_propagate_requires_result_context invalid)
@@ -1095,7 +1095,7 @@ wio_test_labels(wio_invalid_result_propagate_requires_result_context invalid)
 add_wio_failure_test_clean(
     wio_invalid_result_propagate_requires_result_call
     "${CMAKE_SOURCE_DIR}/tests/invalid/result_propagate_requires_result_call.wio"
-    "The '\\?\\(\\)' propagation syntax requires the called function to return std::Result<T>\\."
+    "The '\\?\\(\\)' propagation syntax requires the called function to return Std::Result<T>\\."
     "Generated C\\+\\+ output:"
 )
 wio_test_labels(wio_invalid_result_propagate_requires_result_call invalid)
@@ -2337,7 +2337,7 @@ wio_test_labels(wio_invalid_generic_instantiate_argument_count_mismatch invalid 
 add_wio_failure_test(
     wio_invalid_generic_instantiate_non_concrete
     "${CMAKE_SOURCE_DIR}/tests/invalid/generic_instantiate_non_concrete.wio"
-    "@Instantiate must use fully concrete type constraints or supported predicates like std::traits::IsInteger<T>\\."
+    "@Instantiate must use fully concrete type constraints or supported predicates like Std::Traits::IsInteger<T>\\."
 )
 wio_test_labels(wio_invalid_generic_instantiate_non_concrete invalid)
 
@@ -2624,14 +2624,14 @@ wio_test_labels(wio_invalid_exported_nested_collection_unsupported_payload inval
 add_wio_failure_test(
     wio_invalid_exported_queue_unsupported_payload
     "${CMAKE_SOURCE_DIR}/tests/invalid/exported_queue_unsupported_payload.wio"
-    "@Export object 'BadQueueProfile' exposes public field 'workers' with type 'std::Queue<Option<IWorker>>' that is not yet SDK-exportable\\."
+    "@Export object 'BadQueueProfile' exposes public field 'workers' with type 'Std::Queue<Option<IWorker>>' that is not yet SDK-exportable\\."
 )
 wio_test_labels(wio_invalid_exported_queue_unsupported_payload invalid)
 
 add_wio_failure_test(
     wio_invalid_exported_tuple_unsupported_payload
     "${CMAKE_SOURCE_DIR}/tests/invalid/exported_tuple_unsupported_payload.wio"
-    "@Export object 'BadTupleProfile' exposes public field 'worker' with type 'std::Tuple<i32, IWorker>' that is not yet SDK-exportable\\."
+    "@Export object 'BadTupleProfile' exposes public field 'worker' with type 'Std::Tuple<i32, IWorker>' that is not yet SDK-exportable\\."
 )
 wio_test_labels(wio_invalid_exported_tuple_unsupported_payload invalid)
 

@@ -1,0 +1,3558 @@
+{
+  "name": "Collections",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Collections.wio",
+  "sourceSha256": "5ff1f295d560e3d59a39d7f30560db8c775bb90a44799cb2a85a6124d0e2b8c0",
+  "overview": {
+    "en": "Convenience aliases and functions for arrays, hash/ordered dictionaries, tuples, queues and sets.",
+    "tr": "Dizi, hash/sıralı sözlük, tuple, kuyruk ve set için kolaylık takma adları ve fonksiyonlar."
+  },
+  "notes": {
+    "en": "Names ending in ed/Clone commonly produce a copy; inspect the exact signature. Do not assume ordered and unordered traversal agree. Current Get/At/TryGet variants retain distinct failure contracts.",
+    "tr": "ed/Clone adlı işlemler çoğunlukla kopya üretir; somut imzayı inceleyin. Sıralı ve sırasız dolaşımın aynı olduğunu varsaymayın. Get/At/TryGet farklı hata sözleşmesini korur."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "b56a8930a3344ecf",
+      "module": "Collections",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "a122bb1f830c364d",
+      "module": "Collections",
+      "kind": "realm",
+      "name": "Collections",
+      "owner": "Std",
+      "qualified": "Std::Collections",
+      "signature": "realm Collections",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections"
+    },
+    {
+      "id": "d664dc475a201aab",
+      "module": "Collections",
+      "kind": "type",
+      "name": "Array",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Array",
+      "signature": "type Array<T> = T[]",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::Array"
+    },
+    {
+      "id": "b48ccb0bb6c2c5a3",
+      "module": "Collections",
+      "kind": "type",
+      "name": "DynArray",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::DynArray",
+      "signature": "type DynArray<T> = T[]",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::DynArray"
+    },
+    {
+      "id": "6027c306db10a671",
+      "module": "Collections",
+      "kind": "type",
+      "name": "Dictionary",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Dictionary",
+      "signature": "type Dictionary<K, V> = Dict<K, V>",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::Dictionary"
+    },
+    {
+      "id": "4dc4ed74f4aab237",
+      "module": "Collections",
+      "kind": "type",
+      "name": "Map",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Map",
+      "signature": "type Map<K, V> = Dict<K, V>",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::Map"
+    },
+    {
+      "id": "c036793a285ea2d6",
+      "module": "Collections",
+      "kind": "type",
+      "name": "OrderedDictionary",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::OrderedDictionary",
+      "signature": "type OrderedDictionary<K, V> = Tree<K, V>",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::OrderedDictionary"
+    },
+    {
+      "id": "1da6acd744335b77",
+      "module": "Collections",
+      "kind": "type",
+      "name": "OrderedMap",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::OrderedMap",
+      "signature": "type OrderedMap<K, V> = Tree<K, V>",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::OrderedMap"
+    },
+    {
+      "id": "e739557494b88f9b",
+      "module": "Collections",
+      "kind": "type",
+      "name": "TreeMap",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::TreeMap",
+      "signature": "type TreeMap<K, V> = Tree<K, V>",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::TreeMap"
+    },
+    {
+      "id": "3c5532d0ce964f65",
+      "module": "Collections",
+      "kind": "type",
+      "name": "Tuple",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Tuple",
+      "signature": "type Tuple<Args...> = Std::Tuples::Tuple<Args...>",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "Args..."
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Collections::Tuple"
+    },
+    {
+      "id": "33e3c10b1f2f88f7",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Count",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Count",
+      "signature": "fn Count<T>(values: T[]) -> usize",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count<T>(values: T[]) -> usize {\n            return values.Count();\n        \n}",
+      "usage": "Std::Collections::Count<T>(values)"
+    },
+    {
+      "id": "bb02a202f7f3dc06",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Count",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Count",
+      "signature": "fn Count<K, V>(values: Dict<K, V>) -> usize",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count<K, V>(values: Dict<K, V>) -> usize {\n            return values.Count();\n        \n}",
+      "usage": "Std::Collections::Count<K, V>(values)"
+    },
+    {
+      "id": "65f073dc9aac8923",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Count",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Count",
+      "signature": "fn Count<K, V>(values: Tree<K, V>) -> usize",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count<K, V>(values: Tree<K, V>) -> usize {\n            return values.Count();\n        \n}",
+      "usage": "Std::Collections::Count<K, V>(values)"
+    },
+    {
+      "id": "a6df6b6bd3d4e167",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Empty",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Empty",
+      "signature": "fn Empty<T>(values: T[]) -> bool",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty<T>(values: T[]) -> bool {\n            return values.Empty();\n        \n}",
+      "usage": "Std::Collections::Empty<T>(values)"
+    },
+    {
+      "id": "1292e271920b2360",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Empty",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Empty",
+      "signature": "fn Empty<K, V>(values: Dict<K, V>) -> bool",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty<K, V>(values: Dict<K, V>) -> bool {\n            return values.Empty();\n        \n}",
+      "usage": "Std::Collections::Empty<K, V>(values)"
+    },
+    {
+      "id": "607a920af106bc33",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Empty",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Empty",
+      "signature": "fn Empty<K, V>(values: Tree<K, V>) -> bool",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty<K, V>(values: Tree<K, V>) -> bool {\n            return values.Empty();\n        \n}",
+      "usage": "Std::Collections::Empty<K, V>(values)"
+    },
+    {
+      "id": "ca5ff70fa1ab75a7",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Capacity",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Capacity",
+      "signature": "fn Capacity<T>(values: T[]) -> usize",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Report reserved storage capacity, distinct from the current count.",
+        "tr": "Mevcut sayıdan farklı olan ayrılmış kapasiteyi bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Capacity<T>(values: T[]) -> usize {\n            return values.Capacity();\n        \n}",
+      "usage": "Std::Collections::Capacity<T>(values)"
+    },
+    {
+      "id": "50cdffa019a2ebd9",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Contains",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Contains",
+      "signature": "fn Contains<T>(values: T[], target: T) -> bool",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains<T>(values: T[], target: T) -> bool {\n            return values.Contains(target);\n        \n}",
+      "usage": "Std::Collections::Contains<T>(values, target)"
+    },
+    {
+      "id": "d8b7fa20edfdd72d",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Contains",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Contains",
+      "signature": "fn Contains(values: string[], target: string) -> bool",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(values: string[], target: string) -> bool {\n            return values.Contains(target);\n        \n}",
+      "usage": "Std::Collections::Contains(values, target)"
+    },
+    {
+      "id": "a685612b3438d49b",
+      "module": "Collections",
+      "kind": "function",
+      "name": "IndexOf",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::IndexOf",
+      "signature": "fn IndexOf<T>(values: T[], target: T) -> usize",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Find the first matching position under this sequence's index contract.",
+        "tr": "Dizinin indis sözleşmesine göre ilk eşleşme konumunu bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IndexOf<T>(values: T[], target: T) -> usize {\n            return values.IndexOf(target) fit usize;\n        \n}",
+      "usage": "Std::Collections::IndexOf<T>(values, target)"
+    },
+    {
+      "id": "5b7451fd1021730d",
+      "module": "Collections",
+      "kind": "function",
+      "name": "LastIndexOf",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::LastIndexOf",
+      "signature": "fn LastIndexOf<T>(values: T[], target: T) -> usize",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [],
+      "description": {
+        "en": "Find the last matching position under this sequence's index contract.",
+        "tr": "Dizinin indis sözleşmesine göre son eşleşme konumunu bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastIndexOf<T>(values: T[], target: T) -> usize {\n            return values.LastIndexOf(target) fit usize;\n        \n}",
+      "usage": "Std::Collections::LastIndexOf<T>(values, target)"
+    },
+    {
+      "id": "034f494d2945454b",
+      "module": "Collections",
+      "kind": "function",
+      "name": "FirstOr",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::FirstOr",
+      "signature": "fn FirstOr<T>(values: T[], fallback: T) -> T",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element, or the supplied fallback when empty.",
+        "tr": "İlk elemanı, boşsa verilen yedeği alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FirstOr<T>(values: T[], fallback: T) -> T {\n            return values.GetOr(0usize, fallback);\n        \n}",
+      "usage": "Std::Collections::FirstOr<T>(values, fallback)"
+    },
+    {
+      "id": "4fb240db7c0c18fc",
+      "module": "Collections",
+      "kind": "function",
+      "name": "LastOr",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::LastOr",
+      "signature": "fn LastOr<T>(values: T[], fallback: T) -> T",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element, or the supplied fallback when empty.",
+        "tr": "Son elemanı, boşsa verilen yedeği alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastOr<T>(values: T[], fallback: T) -> T {\n            if (values.Empty()) {\n                return fallback;\n            }\n            return values.Last();\n        \n}",
+      "usage": "Std::Collections::LastOr<T>(values, fallback)"
+    },
+    {
+      "id": "5f1ad274ab1d23fb",
+      "module": "Collections",
+      "kind": "function",
+      "name": "GetOr",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::GetOr",
+      "signature": "fn GetOr<T>(values: T[], index: usize, fallback: T) -> T",
+      "visibility": "public",
+      "line": 72,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected value or use the supplied fallback.",
+        "tr": "Seçilen değeri alır veya verilen yedeği kullanır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GetOr<T>(values: T[], index: usize, fallback: T) -> T {\n            return values.GetOr(index, fallback);\n        \n}",
+      "usage": "Std::Collections::GetOr<T>(values, index, fallback)"
+    },
+    {
+      "id": "5b28356279f0aff2",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Get",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Get",
+      "signature": "fn Get<T>(values: T[], index: usize) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 76,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get<T>(values: T[], index: usize) -> Std::Option<T> {\n            return values.Get(index);\n        \n}",
+      "usage": "Std::Collections::Get<T>(values, index)"
+    },
+    {
+      "id": "e857fa8e4f858edb",
+      "module": "Collections",
+      "kind": "function",
+      "name": "At",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::At",
+      "signature": "fn At<T>(values: T[], index: usize) -> T",
+      "visibility": "public",
+      "line": 80,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At<T>(values: T[], index: usize) -> T {\n            return values.At(index);\n        \n}",
+      "usage": "Std::Collections::At<T>(values, index)"
+    },
+    {
+      "id": "cb17dfb51e06d2c9",
+      "module": "Collections",
+      "kind": "function",
+      "name": "First",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::First",
+      "signature": "fn First<T>(values: T[]) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 84,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn First<T>(values: T[]) -> Std::Option<T> {\n            return values.Get(0usize);\n        \n}",
+      "usage": "Std::Collections::First<T>(values)"
+    },
+    {
+      "id": "be41a3ec76d93585",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Last",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Last",
+      "signature": "fn Last<T>(values: T[]) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 88,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Last<T>(values: T[]) -> Std::Option<T> {\n            if (values.Empty()) { return Std::None<T>(); }\n            return values.Get(values.Count() - 1usize);\n        \n}",
+      "usage": "Std::Collections::Last<T>(values)"
+    },
+    {
+      "id": "ad9de4e464573789",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Clone",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Clone",
+      "signature": "fn Clone<T>(values: T[]) -> T[]",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
+        "tr": "Bildirilen kopyayı üretir; saklı object handle normal kimlik sözleşmesini korur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Clone<T>(values: T[]) -> T[] {\n            return values.Clone();\n        \n}",
+      "usage": "Std::Collections::Clone<T>(values)"
+    },
+    {
+      "id": "681d270ab6025284",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Slice",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Slice",
+      "signature": "fn Slice<T>(values: T[], start: usize) -> T[]",
+      "visibility": "public",
+      "line": 97,
+      "modifiers": [],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Slice<T>(values: T[], start: usize) -> T[] {\n            return values.Slice(start);\n        \n}",
+      "usage": "Std::Collections::Slice<T>(values, start)"
+    },
+    {
+      "id": "12c3991e92f4b8e2",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Slice",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Slice",
+      "signature": "fn Slice<T>(values: T[], start: usize, count: usize) -> T[]",
+      "visibility": "public",
+      "line": 101,
+      "modifiers": [],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Slice<T>(values: T[], start: usize, count: usize) -> T[] {\n            return values.Slice(start, count);\n        \n}",
+      "usage": "Std::Collections::Slice<T>(values, start, count)"
+    },
+    {
+      "id": "6aeb4792dba00626",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Take",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Take",
+      "signature": "fn Take<T>(values: T[], count: usize) -> T[]",
+      "visibility": "public",
+      "line": 105,
+      "modifiers": [],
+      "description": {
+        "en": "Select up to the requested number of leading elements.",
+        "tr": "İstenen sayıya kadar baştaki elemanları seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Take<T>(values: T[], count: usize) -> T[] {\n            return values.Take(count);\n        \n}",
+      "usage": "Std::Collections::Take<T>(values, count)"
+    },
+    {
+      "id": "a4a003dc1ff61fd0",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Skip",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Skip",
+      "signature": "fn Skip<T>(values: T[], count: usize) -> T[]",
+      "visibility": "public",
+      "line": 109,
+      "modifiers": [],
+      "description": {
+        "en": "Skip the requested leading elements and retain the remainder.",
+        "tr": "İstenen baştaki elemanları atlayıp kalanı tutar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Skip<T>(values: T[], count: usize) -> T[] {\n            return values.Skip(count);\n        \n}",
+      "usage": "Std::Collections::Skip<T>(values, count)"
+    },
+    {
+      "id": "8f84e4c112ca1b51",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Concat",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Concat",
+      "signature": "fn Concat<T>(left: T[], right: T[]) -> T[]",
+      "visibility": "public",
+      "line": 113,
+      "modifiers": [],
+      "description": {
+        "en": "Combine sequences in source order into the declared result.",
+        "tr": "Dizileri kaynak sırasında bildirilen sonuçta birleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Concat<T>(left: T[], right: T[]) -> T[] {\n            return left.Concat(right);\n        \n}",
+      "usage": "Std::Collections::Concat<T>(left, right)"
+    },
+    {
+      "id": "9db1bd6a60c2451b",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Reversed",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Reversed",
+      "signature": "fn Reversed<T>(values: T[]) -> T[]",
+      "visibility": "public",
+      "line": 117,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a copy in reverse sequence order.",
+        "tr": "Ters sırada kopya üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Reversed<T>(values: T[]) -> T[] {\n            return values.Reversed();\n        \n}",
+      "usage": "Std::Collections::Reversed<T>(values)"
+    },
+    {
+      "id": "f283332e061134be",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Join",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Join",
+      "signature": "fn Join(values: string[], separator: string) -> string",
+      "visibility": "public",
+      "line": 121,
+      "modifiers": [],
+      "description": {
+        "en": "Combine values using the declared separator or join owned work according to the owner type.",
+        "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The separator input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde separator girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Join(values: string[], separator: string) -> string {\n            return values.Join(separator);\n        \n}",
+      "usage": "Std::Collections::Join(values, separator)"
+    },
+    {
+      "id": "368c587ab204e4a0",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Pushed",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Pushed",
+      "signature": "fn Pushed<T>(values: T[], value: T) -> T[]",
+      "visibility": "public",
+      "line": 125,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Add an item according to the container's insertion convention.",
+        "tr": "Kopya üreten işlem. Koleksiyonun ekleme sözleşmesine göre öğe ekler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Pushed<T>(values: T[], value: T) -> T[] {\n            mut current = values;\n            current.Push(value);\n            return current;\n        \n}",
+      "usage": "Std::Collections::Pushed<T>(values, value)"
+    },
+    {
+      "id": "e01b49a7a1d2bd9c",
+      "module": "Collections",
+      "kind": "function",
+      "name": "PushedFront",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::PushedFront",
+      "signature": "fn PushedFront<T>(values: T[], value: T) -> T[]",
+      "visibility": "public",
+      "line": 131,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Insert an item at the front.",
+        "tr": "Kopya üreten işlem. Başa öğe ekler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PushedFront<T>(values: T[], value: T) -> T[] {\n            mut current = values;\n            current.PushFront(value);\n            return current;\n        \n}",
+      "usage": "Std::Collections::PushedFront<T>(values, value)"
+    },
+    {
+      "id": "df736eacd93f505c",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Inserted",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Inserted",
+      "signature": "fn Inserted<T>(values: T[], index: usize, value: T) -> T[]",
+      "visibility": "public",
+      "line": 137,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Insert an item/value at the supplied position or into a set.",
+        "tr": "Kopya üreten işlem. Verilen konuma veya set içine öğe/değer ekler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Inserted<T>(values: T[], index: usize, value: T) -> T[] {\n            mut current = values;\n            current.Insert(index, value);\n            return current;\n        \n}",
+      "usage": "Std::Collections::Inserted<T>(values, index, value)"
+    },
+    {
+      "id": "0cdce3e2b6d0c5eb",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Cleared",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Cleared",
+      "signature": "fn Cleared<T>(values: T[]) -> T[]",
+      "visibility": "public",
+      "line": 143,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "Kopya üreten işlem. İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Cleared<T>(values: T[]) -> T[] {\n            mut current = values;\n            current.Clear();\n            return current;\n        \n}",
+      "usage": "Std::Collections::Cleared<T>(values)"
+    },
+    {
+      "id": "8e308ccc41f75b86",
+      "module": "Collections",
+      "kind": "function",
+      "name": "RemovedAt",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::RemovedAt",
+      "signature": "fn RemovedAt<T>(values: T[], index: usize) -> T[]",
+      "visibility": "public",
+      "line": 149,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Remove the item at the supplied position.",
+        "tr": "Kopya üreten işlem. Verilen konumdaki öğeyi kaldırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RemovedAt<T>(values: T[], index: usize) -> T[] {\n            mut current = values;\n            current.RemoveAt(index);\n            return current;\n        \n}",
+      "usage": "Std::Collections::RemovedAt<T>(values, index)"
+    },
+    {
+      "id": "718f1dfc90c2cac6",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Removed",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Removed",
+      "signature": "fn Removed<T>(values: T[], value: T) -> T[]",
+      "visibility": "public",
+      "line": 155,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Remove the selected item/key according to the returned removal-status contract.",
+        "tr": "Kopya üreten işlem. Dönen kaldırma-durumu sözleşmesine göre seçilen öğe/anahtarı kaldırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Removed<T>(values: T[], value: T) -> T[] {\n            mut current = values;\n            current.Remove(value);\n            return current;\n        \n}",
+      "usage": "Std::Collections::Removed<T>(values, value)"
+    },
+    {
+      "id": "068a51f5193ea40e",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Extended",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Extended",
+      "signature": "fn Extended<T>(values: T[], extra: T[]) -> T[]",
+      "visibility": "public",
+      "line": 161,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Append/merge the supplied contents into the target.",
+        "tr": "Kopya üreten işlem. Verilen içeriği hedefe ekler/birleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "extra",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The extra input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde extra girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Extended<T>(values: T[], extra: T[]) -> T[] {\n            mut current = values;\n            current.Extend(extra);\n            return current;\n        \n}",
+      "usage": "Std::Collections::Extended<T>(values, extra)"
+    },
+    {
+      "id": "8799736b54c71527",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Filled",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Filled",
+      "signature": "fn Filled<T>(values: T[], value: T) -> T[]",
+      "visibility": "public",
+      "line": 167,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Replace existing elements with the supplied value.",
+        "tr": "Kopya üreten işlem. Mevcut elemanları verilen değerle doldurur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Filled<T>(values: T[], value: T) -> T[] {\n            mut current = values;\n            current.Fill(value);\n            return current;\n        \n}",
+      "usage": "Std::Collections::Filled<T>(values, value)"
+    },
+    {
+      "id": "bea5c513601dbfe7",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Sorted",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Sorted",
+      "signature": "fn Sorted<T>(values: T[]) -> T[]",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [],
+      "description": {
+        "en": "Produce an ordered copy of the declared values.",
+        "tr": "Bildirilen değerlerin sıralı kopyasını üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sorted<T>(values: T[]) -> T[] {\n            return values.Sorted();\n        \n}",
+      "usage": "Std::Collections::Sorted<T>(values)"
+    },
+    {
+      "id": "cd854ffcabefea0f",
+      "module": "Collections",
+      "kind": "function",
+      "name": "ContainsKey",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::ContainsKey",
+      "signature": "fn ContainsKey<K, V>(values: Dict<K, V>, key: K) -> bool",
+      "visibility": "public",
+      "line": 177,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the supplied key exists.",
+        "tr": "Verilen anahtarın bulunup bulunmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ContainsKey<K, V>(values: Dict<K, V>, key: K) -> bool {\n            return values.ContainsKey(key);\n        \n}",
+      "usage": "Std::Collections::ContainsKey<K, V>(values, key)"
+    },
+    {
+      "id": "fdc18187421007f3",
+      "module": "Collections",
+      "kind": "function",
+      "name": "ContainsKey",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::ContainsKey",
+      "signature": "fn ContainsKey<V>(values: Dict<string, V>, key: string) -> bool",
+      "visibility": "public",
+      "line": 181,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the supplied key exists.",
+        "tr": "Verilen anahtarın bulunup bulunmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<string, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<string, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<string, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ContainsKey<V>(values: Dict<string, V>, key: string) -> bool {\n            return values.ContainsKey(key);\n        \n}",
+      "usage": "Std::Collections::ContainsKey<V>(values, key)"
+    },
+    {
+      "id": "f068c533a105fc9a",
+      "module": "Collections",
+      "kind": "function",
+      "name": "ContainsValue",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::ContainsValue",
+      "signature": "fn ContainsValue<K, V>(values: Dict<K, V>, target: V) -> bool",
+      "visibility": "public",
+      "line": 185,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether a matching value exists.",
+        "tr": "Eşleşen değerin bulunup bulunmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "V",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared V type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen V türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ContainsValue<K, V>(values: Dict<K, V>, target: V) -> bool {\n            return values.ContainsValue(target);\n        \n}",
+      "usage": "Std::Collections::ContainsValue<K, V>(values, target)"
+    },
+    {
+      "id": "28ec714c1760d8b9",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Get",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Get",
+      "signature": "fn Get<K, V>(values: Dict<K, V>, key: K) -> Std::Option<V>",
+      "visibility": "public",
+      "line": 189,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get<K, V>(values: Dict<K, V>, key: K) -> Std::Option<V> {\n            return values.Get(key);\n        \n}",
+      "usage": "Std::Collections::Get<K, V>(values, key)"
+    },
+    {
+      "id": "3acd5d7bd300b886",
+      "module": "Collections",
+      "kind": "function",
+      "name": "At",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::At",
+      "signature": "fn At<K, V>(values: Dict<K, V>, key: K) -> V",
+      "visibility": "public",
+      "line": 193,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "V",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns V directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan V döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At<K, V>(values: Dict<K, V>, key: K) -> V {\n            return values.At(key);\n        \n}",
+      "usage": "Std::Collections::At<K, V>(values, key)"
+    },
+    {
+      "id": "5d109aacf4eddf39",
+      "module": "Collections",
+      "kind": "function",
+      "name": "GetOr",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::GetOr",
+      "signature": "fn GetOr<K, V>(values: Dict<K, V>, key: K, fallback: V) -> V",
+      "visibility": "public",
+      "line": 197,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected value or use the supplied fallback.",
+        "tr": "Seçilen değeri alır veya verilen yedeği kullanır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "V",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "V",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns V directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan V döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GetOr<K, V>(values: Dict<K, V>, key: K, fallback: V) -> V {\n            return values.GetOr(key, fallback);\n        \n}",
+      "usage": "Std::Collections::GetOr<K, V>(values, key, fallback)"
+    },
+    {
+      "id": "9cf2b85bb4d2676c",
+      "module": "Collections",
+      "kind": "function",
+      "name": "TryGet",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::TryGet",
+      "signature": "fn TryGet<K, V>(values: Dict<K, V>, key: K, outValue: ref V) -> bool",
+      "visibility": "public",
+      "line": 201,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Retrieve the selected payload/element using this overload's checked or direct contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "outValue",
+          "type": "ref V",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryGet<K, V>(values: Dict<K, V>, key: K, outValue: ref V) -> bool {\n            return values.TryGet(key, outValue);\n        \n}",
+      "usage": "Std::Collections::TryGet<K, V>(values, key, outValue)"
+    },
+    {
+      "id": "0b549b3fcb0b0200",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Keys",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Keys",
+      "signature": "fn Keys<K, V>(values: Dict<K, V>) -> K[]",
+      "visibility": "public",
+      "line": 205,
+      "modifiers": [],
+      "description": {
+        "en": "Return the dictionary's keys under its traversal-order contract.",
+        "tr": "Sözlük anahtarlarını dolaşım sırası sözleşmesiyle döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "K[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns K[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan K[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Keys<K, V>(values: Dict<K, V>) -> K[] {\n            return values.Keys();\n        \n}",
+      "usage": "Std::Collections::Keys<K, V>(values)"
+    },
+    {
+      "id": "a1ec7a0d4d99b4cc",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Values",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Values",
+      "signature": "fn Values<K, V>(values: Dict<K, V>) -> V[]",
+      "visibility": "public",
+      "line": 209,
+      "modifiers": [],
+      "description": {
+        "en": "Return the stored values under the owner's traversal contract.",
+        "tr": "Saklanan değerleri sahibin dolaşım sözleşmesiyle döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "V[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns V[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan V[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Values<K, V>(values: Dict<K, V>) -> V[] {\n            return values.Values();\n        \n}",
+      "usage": "Std::Collections::Values<K, V>(values)"
+    },
+    {
+      "id": "d5cd6b4b9c21eb1d",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Clone",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Clone",
+      "signature": "fn Clone<K, V>(values: Dict<K, V>) -> Dict<K, V>",
+      "visibility": "public",
+      "line": 213,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
+        "tr": "Bildirilen kopyayı üretir; saklı object handle normal kimlik sözleşmesini korur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<K, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<K, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<K, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Clone<K, V>(values: Dict<K, V>) -> Dict<K, V> {\n            return values.Clone();\n        \n}",
+      "usage": "Std::Collections::Clone<K, V>(values)"
+    },
+    {
+      "id": "bf3c29ac7895d3cd",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Merge",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Merge",
+      "signature": "fn Merge<K, V>(left: Dict<K, V>, right: Dict<K, V>) -> Dict<K, V>",
+      "visibility": "public",
+      "line": 217,
+      "modifiers": [],
+      "description": {
+        "en": "Combine dictionaries; inspect duplicate-key precedence in the module contract.",
+        "tr": "Sözlükleri birleştirir; aynı anahtar önceliği için modül sözleşmesine bakın."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<K, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<K, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<K, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Merge<K, V>(left: Dict<K, V>, right: Dict<K, V>) -> Dict<K, V> {\n            return left.Merge(right);\n        \n}",
+      "usage": "Std::Collections::Merge<K, V>(left, right)"
+    },
+    {
+      "id": "ee41bce6bb453e92",
+      "module": "Collections",
+      "kind": "function",
+      "name": "With",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::With",
+      "signature": "fn With<K, V>(values: Dict<K, V>, key: K, value: V) -> Dict<K, V>",
+      "visibility": "public",
+      "line": 221,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value containing the specified addition.",
+        "tr": "Belirtilen eklemeyi içeren değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "V",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared V type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen V türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<K, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<K, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<K, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn With<K, V>(values: Dict<K, V>, key: K, value: V) -> Dict<K, V> {\n            mut current = values.Clone();\n            current.Set(key, value);\n            return current;\n        \n}",
+      "usage": "Std::Collections::With<K, V>(values, key, value)"
+    },
+    {
+      "id": "5db9d8f4b737f8c8",
+      "module": "Collections",
+      "kind": "function",
+      "name": "With",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::With",
+      "signature": "fn With<V>(values: Dict<string, V>, key: string, value: V) -> Dict<string, V>",
+      "visibility": "public",
+      "line": 227,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value containing the specified addition.",
+        "tr": "Belirtilen eklemeyi içeren değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<string, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<string, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<string, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "V",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared V type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen V türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<string, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<string, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<string, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn With<V>(values: Dict<string, V>, key: string, value: V) -> Dict<string, V> {\n            return With<string, V>(values, key, value);\n        \n}",
+      "usage": "Std::Collections::With<V>(values, key, value)"
+    },
+    {
+      "id": "9ba9fab6ba10db58",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Extended",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Extended",
+      "signature": "fn Extended<K, V>(values: Dict<K, V>, extra: Dict<K, V>) -> Dict<K, V>",
+      "visibility": "public",
+      "line": 231,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Append/merge the supplied contents into the target.",
+        "tr": "Kopya üreten işlem. Verilen içeriği hedefe ekler/birleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "extra",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The extra input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde extra girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<K, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<K, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<K, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Extended<K, V>(values: Dict<K, V>, extra: Dict<K, V>) -> Dict<K, V> {\n            mut current = values.Clone();\n            current.Extend(extra);\n            return current;\n        \n}",
+      "usage": "Std::Collections::Extended<K, V>(values, extra)"
+    },
+    {
+      "id": "e44e7a3fe7b34290",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Cleared",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Cleared",
+      "signature": "fn Cleared<K, V>(values: Dict<K, V>) -> Dict<K, V>",
+      "visibility": "public",
+      "line": 237,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "Kopya üreten işlem. İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<K, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<K, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<K, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Cleared<K, V>(values: Dict<K, V>) -> Dict<K, V> {\n            mut current = values.Clone();\n            current.Clear();\n            return current;\n        \n}",
+      "usage": "Std::Collections::Cleared<K, V>(values)"
+    },
+    {
+      "id": "96ec1623ba0de20b",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Without",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Without",
+      "signature": "fn Without<K, V>(values: Dict<K, V>, key: K) -> Dict<K, V>",
+      "visibility": "public",
+      "line": 243,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value without the specified member/bits.",
+        "tr": "Belirtilen üye/bitler olmadan değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<K, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<K, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<K, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Without<K, V>(values: Dict<K, V>, key: K) -> Dict<K, V> {\n            mut current = values.Clone();\n            current.Remove(key);\n            return current;\n        \n}",
+      "usage": "Std::Collections::Without<K, V>(values, key)"
+    },
+    {
+      "id": "e73ba7bb5477df9c",
+      "module": "Collections",
+      "kind": "function",
+      "name": "Without",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::Without",
+      "signature": "fn Without<V>(values: Dict<string, V>, key: string) -> Dict<string, V>",
+      "visibility": "public",
+      "line": 249,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value without the specified member/bits.",
+        "tr": "Belirtilen üye/bitler olmadan değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Dict<string, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Dict<string, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Dict<string, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Dict<string, V>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Dict<string, V> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Dict<string, V> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Without<V>(values: Dict<string, V>, key: string) -> Dict<string, V> {\n            return Without<string, V>(values, key);\n        \n}",
+      "usage": "Std::Collections::Without<V>(values, key)"
+    },
+    {
+      "id": "3cb924c0d6cbc918",
+      "module": "Collections",
+      "kind": "function",
+      "name": "FirstKey",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::FirstKey",
+      "signature": "fn FirstKey<K, V>(values: Tree<K, V>) -> K",
+      "visibility": "public",
+      "line": 253,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the smallest ordered key under the empty-tree contract.",
+        "tr": "Boş-ağaç sözleşmesiyle en küçük sıralı anahtarı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "K",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns K directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan K döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FirstKey<K, V>(values: Tree<K, V>) -> K {\n            return values.FirstKey();\n        \n}",
+      "usage": "Std::Collections::FirstKey<K, V>(values)"
+    },
+    {
+      "id": "9733ae5a02e346d5",
+      "module": "Collections",
+      "kind": "function",
+      "name": "FirstValue",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::FirstValue",
+      "signature": "fn FirstValue<K, V>(values: Tree<K, V>) -> V",
+      "visibility": "public",
+      "line": 257,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the value belonging to the smallest key.",
+        "tr": "En küçük anahtarın değerini alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "V",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns V directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan V döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FirstValue<K, V>(values: Tree<K, V>) -> V {\n            return values.FirstValue();\n        \n}",
+      "usage": "Std::Collections::FirstValue<K, V>(values)"
+    },
+    {
+      "id": "d5b071971248764b",
+      "module": "Collections",
+      "kind": "function",
+      "name": "LastKey",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::LastKey",
+      "signature": "fn LastKey<K, V>(values: Tree<K, V>) -> K",
+      "visibility": "public",
+      "line": 261,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the largest ordered key under the empty-tree contract.",
+        "tr": "Boş-ağaç sözleşmesiyle en büyük sıralı anahtarı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "K",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns K directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan K döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastKey<K, V>(values: Tree<K, V>) -> K {\n            return values.LastKey();\n        \n}",
+      "usage": "Std::Collections::LastKey<K, V>(values)"
+    },
+    {
+      "id": "b8e9657f8b61297a",
+      "module": "Collections",
+      "kind": "function",
+      "name": "LastValue",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::LastValue",
+      "signature": "fn LastValue<K, V>(values: Tree<K, V>) -> V",
+      "visibility": "public",
+      "line": 265,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the value belonging to the largest key.",
+        "tr": "En büyük anahtarın değerini alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "V",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns V directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan V döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastValue<K, V>(values: Tree<K, V>) -> V {\n            return values.LastValue();\n        \n}",
+      "usage": "Std::Collections::LastValue<K, V>(values)"
+    },
+    {
+      "id": "0c5f3330203b9e6c",
+      "module": "Collections",
+      "kind": "function",
+      "name": "FloorKeyOr",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::FloorKeyOr",
+      "signature": "fn FloorKeyOr<K, V>(values: Tree<K, V>, key: K, fallback: K) -> K",
+      "visibility": "public",
+      "line": 269,
+      "modifiers": [],
+      "description": {
+        "en": "Find the greatest key not exceeding the request, or return the fallback.",
+        "tr": "İsteneni aşmayan en büyük anahtarı, yoksa yedeği bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "K",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns K directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan K döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FloorKeyOr<K, V>(values: Tree<K, V>, key: K, fallback: K) -> K {\n            return values.FloorKeyOr(key, fallback);\n        \n}",
+      "usage": "Std::Collections::FloorKeyOr<K, V>(values, key, fallback)"
+    },
+    {
+      "id": "2105ba25dd4145f8",
+      "module": "Collections",
+      "kind": "function",
+      "name": "CeilKeyOr",
+      "owner": "Std::Collections",
+      "qualified": "Std::Collections::CeilKeyOr",
+      "signature": "fn CeilKeyOr<K, V>(values: Tree<K, V>, key: K, fallback: K) -> K",
+      "visibility": "public",
+      "line": 273,
+      "modifiers": [],
+      "description": {
+        "en": "Find the smallest key not below the request, or return the fallback.",
+        "tr": "İstenenden küçük olmayan en küçük anahtarı, yoksa yedeği bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "Tree<K, V>",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared Tree<K, V> type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Tree<K, V> türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "key",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The key input, with the exact declared K type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen K türünde key girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "K",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "K",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns K directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan K döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CeilKeyOr<K, V>(values: Tree<K, V>, key: K, fallback: K) -> K {\n            return values.CeilKeyOr(key, fallback);\n        \n}",
+      "usage": "Std::Collections::CeilKeyOr<K, V>(values, key, fallback)"
+    },
+    {
+      "id": "b106ac383aaa2723",
+      "module": "Collections",
+      "kind": "type",
+      "name": "Array",
+      "owner": "Std",
+      "qualified": "Std::Array",
+      "signature": "type Array<T> = Collections::Array<T>",
+      "visibility": "public",
+      "line": 277,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Array"
+    },
+    {
+      "id": "75d1bb5848edfcad",
+      "module": "Collections",
+      "kind": "type",
+      "name": "Dictionary",
+      "owner": "Std",
+      "qualified": "Std::Dictionary",
+      "signature": "type Dictionary<K, V> = Collections::Dictionary<K, V>",
+      "visibility": "public",
+      "line": 278,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Dictionary"
+    },
+    {
+      "id": "0138f5b6ff53af7e",
+      "module": "Collections",
+      "kind": "type",
+      "name": "OrderedDictionary",
+      "owner": "Std",
+      "qualified": "Std::OrderedDictionary",
+      "signature": "type OrderedDictionary<K, V> = Collections::OrderedDictionary<K, V>",
+      "visibility": "public",
+      "line": 279,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "K",
+        "V"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::OrderedDictionary"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/collections.wio",
+      "code": "use Std::Collections as Collections;\n\nfn Entry() -> i32 {\n    let values: Std::Array<i32> = [10, 20, 30];\n    return Collections::Count(values) == 3usize ? 0 : 1;\n}\n"
+    }
+  ]
+}

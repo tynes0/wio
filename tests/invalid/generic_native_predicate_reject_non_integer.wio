@@ -1,10 +1,10 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
 realm ffi {
     @Native
     @CppHeader("native_generic_math.h")
     @CppName(native_generic::DoubleValue)
-    @Instantiate(traits::IsInteger<T>)
+    @Instantiate(Traits::IsInteger<T>)
     fn DoubleValue<T>(value: T) -> T;
 }
 

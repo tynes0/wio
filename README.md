@@ -12,8 +12,8 @@ or embed Wio modules in an existing C++ application.
 
 > **Reading this README:** this is the product-oriented introduction to the
 > intended Wio 1.0 surface, not an announcement that 1.0 has shipped. The release
-> line covered here is **0.20.35**; see Downloads for published artifacts.
-> Remaining 0.20.x family goals are not all completed by this first slice.
+> line covered here is **0.21.0**; see Downloads for published artifacts.
+> The std-first 0.21.x cleanup is in progress; later slices retain their own scope.
 > **`*` means development is ongoing:** marked contracts may be absent or
 > partially implemented. Examples use implemented syntax; performance figures are
 > dated measurements, not promises about every program or the latest release.
@@ -87,11 +87,11 @@ require the Wio compiler or a C++ compiler.
 Save this as `hello.wio`:
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32
 {
-    console::PrintLine!("Hello, Wio!");
+    Console::PrintLine!("Hello, Wio!");
     return 0;
 }
 ```
@@ -138,7 +138,7 @@ See [Getting started](docs/en/getting-started.md),
 preserve concrete types, and component extensions distinguish reads from mutation.
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 component Counter
 {
@@ -167,7 +167,7 @@ fn Entry() -> i32
 {
     mut counter = Counter(Identity<i32>(40));
     counter.Add(2);
-    console::PrintLine!($"count=${counter.Read()}");
+    Console::PrintLine!($"count=${counter.Read()}");
     return 0;
 }
 ```
@@ -187,7 +187,7 @@ Use `string` for the byte-oriented string model and `text` for Unicode text.
 A `u"…"` literal constructs text; `u$"…"` interpolates it.
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 const Greeting: text = u"Hello 🌍";
 
@@ -195,7 +195,7 @@ fn Entry() -> i32
 {
     let count = 3;
     let message: text = u$"${Greeting} — ${count} messages";
-    console::PrintLine!(message);
+    Console::PrintLine!(message);
     return 0;
 }
 ```
@@ -203,7 +203,7 @@ fn Entry() -> i32
 Unicode text is not a synonym for C++ `wchar_t*`. Encoding, scalar/grapheme
 operations, normalization, and native conversions have explicit contracts.
 See the [standard library](docs/en/stdlib.md) and
-[Unicode text contract](https://github.com/tynes0/wio/blob/v0.20.8/docs/spec/WIO_LANGUAGE_SPEC_0_13.md).
+[Unicode text contract](docs/en/text.md).
 
 ### Result-based failure handling
 
@@ -211,30 +211,30 @@ A plain call returns the Result, `?()` propagates an error, and `!()` unwraps
 success or panics. Propagation requires a compatible Result-returning context.
 
 ```wio
-use std::console as console;
-use std::result;
+use Std::Console as Console;
+use Std::Result;
 
-fn Wrap<T>(value: T) -> std::Result<T>
+fn Wrap<T>(value: T) -> Std::Result<T>
 {
-    return std::Ok<T>(value);
+    return Std::Ok<T>(value);
 }
 
-fn Answer() -> std::Result<i32>
+fn Answer() -> Std::Result<i32>
 {
     let value = Wrap?(42);
-    return std::Ok<i32>(value);
+    return Std::Ok<i32>(value);
 }
 
 fn Entry() -> i32
 {
     let answer = Answer!();
-    console::PrintLine!(answer);
+    Console::PrintLine!(answer);
     return 0;
 }
 ```
 
-`std::UnitResult` is the alias for a Result with no useful success payload.
-`std::Option<T>` remains available for explicitly optional data.
+`Std::UnitResult` is the alias for a Result with no useful success payload.
+`Std::Option<T>` remains available for explicitly optional data.
 
 **Result-first standard APIs** are the intended uniform contract
 **\***. Current
@@ -244,8 +244,8 @@ releases still contain Option-returning retrieval APIs and compatibility
 ### Async functions and coroutines
 
 ```wio
-use std::async as futures;
-use std::console as console;
+use Std::Async as futures;
+use Std::Console as Console;
 
 async fn AnswerLater() -> i32
 {
@@ -256,7 +256,7 @@ async fn AnswerLater() -> i32
 async fn Entry() -> i32
 {
     let answer = await AnswerLater();
-    console::PrintLine!(answer);
+    Console::PrintLine!(answer);
     return 0;
 }
 ```
@@ -291,7 +291,7 @@ writing an entry function and loop manually. This complete application exits
 after three updates:
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 application Demo
 {
@@ -300,7 +300,7 @@ application Demo
     [Start]
     fn Boot()
     {
-        console::PrintLine!("Starting");
+        Console::PrintLine!("Starting");
     }
 
     [Update]
@@ -317,7 +317,7 @@ application Demo
     [Close]
     fn Shutdown()
     {
-        console::PrintLine!("Closed");
+        Console::PrintLine!("Closed");
     }
 }
 ```
@@ -389,7 +389,7 @@ namespace native_math
 A complete `bridge.wio`:
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 using cpp::header("native_math.h");
 
@@ -398,7 +398,7 @@ fn Multiply(lhs: i32, rhs: i32) -> i32;
 
 fn Entry() -> i32
 {
-    console::PrintLine!(Multiply(6, 7));
+    Console::PrintLine!(Multiply(6, 7));
     return 0;
 }
 ```

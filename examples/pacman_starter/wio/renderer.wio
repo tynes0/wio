@@ -24,7 +24,7 @@ realm pac {
         // The only viewport-level layout calculation. Everything drawn below
         // receives a local area, never a window x/y plus a hand-maintained offset.
         fn Arrange(viewport: ui::Area, columns: i32, rows: i32) -> Layout {
-            if (columns <= 0 or rows <= 0) std::Panic("Maze dimensions must be positive.");
+            if (columns <= 0 or rows <= 0) Std::Panic("Maze dimensions must be positive.");
             let pageArea = viewport.Inset(metrics::PagePadding);
             mut page = pageArea.Column(metrics::SectionGap);
             let header = page.Take(metrics::HeaderHeight);

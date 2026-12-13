@@ -1,5 +1,5 @@
 using cpp::header("vm_callback_borrow_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(vm_callback_borrow::Packet)]
 component Packet
@@ -71,11 +71,11 @@ fn Reverse(callback: fn(ref i32, view i32) -> i32) -> i32;
 [Native, CppName(vm_callback_borrow::Pod)]
 fn Pod(callback: fn(view Packet, ref Packet) -> i32) -> i32;
 [Native, CppName(vm_callback_borrow::Remember)]
-fn Remember([attribute::NativeCallback("retained", "caller")] callback: fn(view i32, ref i32) -> i32);
+fn Remember([Attribute::NativeCallback("retained", "caller")] callback: fn(view i32, ref i32) -> i32);
 [Native, CppName(vm_callback_borrow::Capture)]
-fn Capture([attribute::NativeCallback("retained", "caller")] callback: fn(view i32, ref i32) -> i32);
+fn Capture([Attribute::NativeCallback("retained", "caller")] callback: fn(view i32, ref i32) -> i32);
 [Native, CppName(vm_callback_borrow::Capture)]
-fn CaptureMixed([attribute::NativeCallback("retained", "caller")] callback: fn(ref i32, view u32) -> i32);
+fn CaptureMixed([Attribute::NativeCallback("retained", "caller")] callback: fn(ref i32, view u32) -> i32);
 [Native, CppName(vm_callback_borrow::Run)]
 fn Run() -> i32;
 [Native, CppName(vm_callback_borrow::Clear)]

@@ -1,4 +1,4 @@
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 fn DefaultValue() -> i32 { return 0; }
 mut EscapedProceed: fn() -> i32 = DefaultValue;

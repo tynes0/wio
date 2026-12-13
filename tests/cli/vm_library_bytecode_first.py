@@ -46,7 +46,7 @@ class StandardLibraries(unittest.TestCase):
     def write_module(self, offset=2):
         declarations = '''using cpp::header("fixture.h");
 [Native, CppName(AddOffset)] fn NativeAdd(value: i32, offset: i32) -> i32;
-''' if self.native else "use std::math as math;\n"
+''' if self.native else "use Std::Math as Math;\n"
         answer = f"NativeAdd(value, {offset})" if self.native else f"math::Abs(-value) + {offset}"
         (self.project / "wio/module.wio").write_text(declarations + f'''[export]
 fn Answer(value: i32) -> i32

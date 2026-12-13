@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 attribute route(method: string, path: string = "/")
     for fn
@@ -11,6 +11,6 @@ fn Health() -> string
 }
 
 fn Entry() -> i32 {
-    console::PrintLine($"attribute-declaration-${Health()}");
+    Console::PrintLine($"attribute-declaration-${Health()}");
     return 0;
 }

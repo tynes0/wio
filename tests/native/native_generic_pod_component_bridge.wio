@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 @Native
 @CppHeader("native_generic_pod_components.h")
@@ -47,6 +47,6 @@ fn Entry() -> i32 {
     let wrappedSum = ffi::SumWrapperI32(wrapped);
     let made = ffi::MakeI32(4, 5);
 
-    console::Print($"Generic native POD component: ${sum}, ${scaled.first}, ${scaled.second}, ${wrappedSum}, ${made.first}, ${made.second}");
+    Console::Print($"Generic native POD component: ${sum}, ${scaled.first}, ${scaled.second}, ${wrappedSum}, ${made.first}, ${made.second}");
     return 0;
 }

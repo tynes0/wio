@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::reflect as reflect;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 realm ffi {
     use @CppHeader("native_enum_flagset_bridge.h");
@@ -47,12 +47,12 @@ fn Entry() -> i32 {
     }
 
     let unknown = ffi::UnknownState();
-    assert::ExpectEqual(unknown.Value(), 99u8, "native unknown raw value");
-    assert::Expect(not unknown.IsValid(), "native unknown value validity");
-    assert::Expect(not reflect::IsValid(unknown), "generic native unknown validity");
-    assert::ExpectEqual(unknown.Name(), "<unknown>", "native unknown name");
-    assert::Expect(reflect::TryFromValue<ffi::State>(99u8).IsNone(), "unknown native TryFromValue");
+    Assert::ExpectEqual(unknown.Value(), 99u8, "native unknown raw value");
+    Assert::Expect(not unknown.IsValid(), "native unknown value validity");
+    Assert::Expect(not Reflect::IsValid(unknown), "generic native unknown validity");
+    Assert::ExpectEqual(unknown.Name(), "<unknown>", "native unknown name");
+    Assert::Expect(Reflect::TryFromValue<ffi::State>(99u8).IsNone(), "unknown native TryFromValue");
 
-    console::PrintLine("native-enum-flagset-ok");
+    Console::PrintLine("native-enum-flagset-ok");
     return 0;
 }

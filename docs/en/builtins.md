@@ -27,7 +27,7 @@ Count and indices are bytes. Slice uses start/count, not start/end, and clamps t
 | `LastIndexOfChar(value: char) -> isize` | Last char index, or `-1`.  |
 | `First() -> char` | First byte; an empty string is an error.  |
 | `Last() -> char` | Last byte; an empty string is an error.  |
-| `Get(index: usize) -> std::Option<char>` | `Some` for a valid index, otherwise `None`.  |
+| `Get(index: usize) -> Std::Option<char>` | `Some` for a valid index, otherwise `None`.  |
 | `At(index: usize) -> char` | Direct byte access; an invalid index is an error.  |
 | `GetOr(index: usize, fallback: char) -> char` | Fallback char for an invalid index.  |
 ### Operations producing new values — no mutable receiver required
@@ -127,7 +127,7 @@ A is the exact receiver type: Clone/Sorted/Reversed preserve a fixed extent; Sli
 | `LastIndexOf(value: T) -> isize` | Requires equality support; last index, or `-1`.  |
 | `First() -> T` | First element; an empty array is an error.  |
 | `Last() -> T` | Last element; an empty array is an error.  |
-| `Get(index: usize) -> std::Option<T>` | `Some` for a valid index, otherwise `None`, including an empty array. Returned components/arrays are value snapshots; object payloads retain their identity. `At` remains strict and is not the same absence contract. Object-return field chains evaluate each receiver once and preserve the temporary owner's lifetime.  |
+| `Get(index: usize) -> Std::Option<T>` | `Some` for a valid index, otherwise `None`, including an empty array. Returned components/arrays are value snapshots; object payloads retain their identity. `At` remains strict and is not the same absence contract. Object-return field chains evaluate each receiver once and preserve the temporary owner's lifetime.  |
 | `At(index: usize) -> T` | An invalid index is an error.  |
 | `GetOr(index: usize, fallback: T) -> T` | Fallback value for an invalid index.  |
 | `Clone() -> A` | Copies the array value; does not automatically deep-clone elements.  |
@@ -174,7 +174,7 @@ Dict traversal is unordered; Tree traversal follows key order. D is the exact re
 | `Empty() -> bool` | Whether the dictionary is empty.  |
 | `ContainsKey(key: K) -> bool` | Whether the key exists.  |
 | `ContainsValue(value: V) -> bool` | Requires intrinsic equality support for `V`.  |
-| `Get(key: K) -> std::Option<V>` | `Some` if the key exists, otherwise `None`.  |
+| `Get(key: K) -> Std::Option<V>` | `Some` if the key exists, otherwise `None`.  |
 | `At(key: K) -> V` | A missing key is an error.  |
 | `GetOr(key: K, fallback: V) -> V` | Fallback value for a missing key.  |
 | `TryGet(key: K, outValue: ref V) -> bool` | Writes to the output and returns `true` if found; otherwise leaves the output unchanged.  |
@@ -228,7 +228,7 @@ F is the concrete flagset type. All listed operations return a value or observat
 
 ## Coroutine members
 
-Timeout arguments are milliseconds. No mut requirement does not mean purity: handles share task state. WaitFor/Block synchronously wait on the calling thread; Poll does not. Within returns a task, uses Option for a value result, and requests source cancellation on timeout. Failure/cancellation is not successful None. Poll/Within require their std::async declarations, and value Within also requires Option. Coroutine<void> overrides the listed result signatures; other members match the value task.
+Timeout arguments are milliseconds. No mut requirement does not mean purity: handles share task state. WaitFor/Block synchronously wait on the calling thread; Poll does not. Within returns a task, uses Option for a value result, and requests source cancellation on timeout. Failure/cancellation is not successful None. Poll/Within require their Std::Async declarations, and value Within also requires Option. Coroutine<void> overrides the listed result signatures; other members match the value task.
 
 | Signature | Behavior and return |
 | --- | --- |
@@ -239,13 +239,13 @@ Timeout arguments are milliseconds. No mut requirement does not mean purity: han
 | `IsFaulted() -> bool` | Whether the task completed with a non-cancellation failure.  |
 | `WaitFor(milliseconds: u64) -> bool` | Timed wait on the calling thread; `true` if ready.  |
 | `Block() -> T` | Blocks the calling thread until the result is available.  |
-| `Poll() -> std::async::TaskPoll<T>` | Retrieves status, optional result and failure information without waiting.  |
-| `Within(milliseconds: u64) -> coroutine<std::Option<T>>` | Async operation producing `Some` on success or `None` on timeout.  |
+| `Poll() -> Std::Async::TaskPoll<T>` | Retrieves status, optional result and failure information without waiting.  |
+| `Within(milliseconds: u64) -> coroutine<Std::Option<T>>` | Async operation producing `Some` on success or `None` on timeout.  |
 | `CancelAfter(milliseconds: u64) -> coroutine<void>` | Async operation requesting cancellation after the delay if the task is still incomplete.  |
 | `Detach() -> void` | Leaves the task running detached.  |
 | `Start() -> coroutine<void>` | Starts the void task.  |
 | `Block() -> void` | Blocks until completion without producing a value.  |
-| `Poll() -> std::async::VoidTaskPoll` | Status and failure information without a result value.  |
+| `Poll() -> Std::Async::VoidTaskPoll` | Status and failure information without a result value.  |
 | `Within(milliseconds: u64) -> coroutine<bool>` | `true` if completed within the timeout, otherwise `false`.  |
 
 ## Pack members

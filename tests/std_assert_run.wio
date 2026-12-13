@@ -1,5 +1,5 @@
-use std::console as console;
-use std::assert as assert;
+use Std::Console as Console;
+use Std::Assert as Assert;
 
 fn Entry() -> i32 {
     let values: i32[] = [1, 2, 3];
@@ -13,41 +13,41 @@ fn Entry() -> i32 {
 
     let ordered: Tree<i32, i32> = {< 1: 10, 3: 30 >};
 
-    assert::ExpectTrue(values.Contains(2), "values should contain 2");
-    assert::ExpectFalse(values.Contains(9), "values should not contain 9");
-    assert::ExpectEqual(values.Count() fit i32, 3, "values count mismatch");
-    assert::ExpectNotEqual(values.Count() fit i32, 4, "values count should differ from 4");
-    assert::ExpectContains(values, 3, "values should contain 3");
-    assert::ExpectNotContains(values, 5, "values should not contain 5");
-    assert::ExpectSequenceEqual(values, other, "arrays should match");
-    assert::ExpectEmpty(empty, "empty array should be empty");
-    assert::ExpectNotEmpty(values, "values should not be empty");
+    Assert::ExpectTrue(values.Contains(2), "values should contain 2");
+    Assert::ExpectFalse(values.Contains(9), "values should not contain 9");
+    Assert::ExpectEqual(values.Count() fit i32, 3, "values count mismatch");
+    Assert::ExpectNotEqual(values.Count() fit i32, 4, "values count should differ from 4");
+    Assert::ExpectContains(values, 3, "values should contain 3");
+    Assert::ExpectNotContains(values, 5, "values should not contain 5");
+    Assert::ExpectSequenceEqual(values, other, "arrays should match");
+    Assert::ExpectEmpty(empty, "empty array should be empty");
+    Assert::ExpectNotEmpty(values, "values should not be empty");
 
-    assert::ExpectStringNotEmpty("wio", "string should not be empty");
-    assert::ExpectStringEmpty("", "empty string mismatch");
-    assert::ExpectStringContains("wio arena", "arena", "missing arena");
-    assert::ExpectStringStartsWith("wio arena", "wio", "prefix mismatch");
-    assert::ExpectStringEndsWith("wio arena", "arena", "suffix mismatch");
+    Assert::ExpectStringNotEmpty("wio", "string should not be empty");
+    Assert::ExpectStringEmpty("", "empty string mismatch");
+    Assert::ExpectStringContains("wio arena", "arena", "missing arena");
+    Assert::ExpectStringStartsWith("wio arena", "wio", "prefix mismatch");
+    Assert::ExpectStringEndsWith("wio arena", "arena", "suffix mismatch");
     let label = "wio arena";
-    assert::ExpectEqual(label, "wio arena", "string literal equality mismatch");
-    assert::ExpectNotEqual(label, "other arena", "string literal inequality mismatch");
+    Assert::ExpectEqual(label, "wio arena", "string literal equality mismatch");
+    Assert::ExpectNotEqual(label, "other arena", "string literal inequality mismatch");
 
-    assert::ExpectNear(10.0f, 10.05f, 0.1f, "f32 near mismatch");
-    assert::ExpectNear(10.0, 10.005, 0.01, "f64 near mismatch");
-    assert::ExpectRangeInclusive(7, 1, 9, "i32 range mismatch");
-    assert::ExpectRangeInclusive(7i64, 1i64, 9i64, "i64 range mismatch");
-    assert::ExpectRangeInclusive(1.5f32, 1.0f32, 2.0f32, "f32 range mismatch");
-    assert::ExpectRangeInclusive(1.5, 1.0, 2.0, "f64 range mismatch");
+    Assert::ExpectNear(10.0f, 10.05f, 0.1f, "f32 near mismatch");
+    Assert::ExpectNear(10.0, 10.005, 0.01, "f64 near mismatch");
+    Assert::ExpectRangeInclusive(7, 1, 9, "i32 range mismatch");
+    Assert::ExpectRangeInclusive(7i64, 1i64, 9i64, "i64 range mismatch");
+    Assert::ExpectRangeInclusive(1.5f32, 1.0f32, 2.0f32, "f32 range mismatch");
+    Assert::ExpectRangeInclusive(1.5, 1.0, 2.0, "f64 range mismatch");
 
     if (false) {
-        assert::NotImplementedYet();
-        assert::NotImplementedYet("std assert smoke");
+        Assert::NotImplementedYet();
+        Assert::NotImplementedYet("std assert smoke");
     }
 
-    assert::ExpectDictHasKey(scores, "hp", "hp should exist");
-    assert::ExpectDictMissingKey(scores, "armor", "armor should be missing");
-    assert::ExpectTreeCount(ordered, 2, "tree count mismatch");
+    Assert::ExpectDictHasKey(scores, "hp", "hp should exist");
+    Assert::ExpectDictMissingKey(scores, "armor", "armor should be missing");
+    Assert::ExpectTreeCount(ordered, 2, "tree count mismatch");
 
-    console::Print("Std assert: ok");
+    Console::Print("Std assert: ok");
     return 0;
 }

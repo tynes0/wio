@@ -150,11 +150,11 @@ namespace wio
                                     [](const NodePtr<Statement>& statement)
                                     {
                                         const auto* use = statement ? statement->as<UseStatement>() : nullptr;
-                                        return use && use->isStdLib && use->modulePath == "async";
+                                        return use && use->isStdLib && use->modulePath == "Async";
                                     });
             if (!alreadyImported)
             {
-                statements.insert(statements.begin(), makeNodePtr<UseStatement>("async", "async", "", true, false,
+                statements.insert(statements.begin(), makeNodePtr<UseStatement>("Async", "Async", "", true, false,
                                                                                 false, Location::invalid()));
             }
         }
@@ -164,11 +164,11 @@ namespace wio
                                  [](const NodePtr<Statement>& statement)
                                  {
                                      const auto* use = statement ? statement->as<UseStatement>() : nullptr;
-                                     return use && use->isStdLib && use->modulePath == "time";
+                                     return use && use->isStdLib && use->modulePath == "Time";
                                  }))
         {
             statements.insert(statements.begin(),
-                              makeNodePtr<UseStatement>("time", "time", "", true, false, false, Location::invalid()));
+                              makeNodePtr<UseStatement>("Time", "Time", "", true, false, false, Location::invalid()));
         }
 
         return makeNodePtr<Program>(std::move(statements));
@@ -1465,9 +1465,9 @@ namespace wio
         for (auto& statement : body->statements)
             rewriteReturns(statement);
 
-        auto stdNamespace = makeSyntheticIdentifier("std", asyncToken.loc);
+        auto stdNamespace = makeSyntheticIdentifier("Std", asyncToken.loc);
         auto asyncNamespace = makeNodePtr<MemberAccessExpression>(std::move(stdNamespace),
-                                                                  makeSyntheticIdentifier("async", asyncToken.loc),
+                                                                    makeSyntheticIdentifier("Async", asyncToken.loc),
                                                                   TokenType::opScope, asyncToken.loc);
         auto scopeConstructor = makeNodePtr<MemberAccessExpression>(std::move(asyncNamespace),
                                                                     makeSyntheticIdentifier("Scope", asyncToken.loc),
@@ -3786,6 +3786,10 @@ namespace wio
                     utError("'self' may appear only at the beginning of a use path.", tok.loc);
             }
             else if (tok.value == "std" && isFirstPart)
+            {
+                utError("Standard library imports use the case-sensitive 'Std' root, not 'std'.", tok.loc);
+            }
+            else if (tok.value == "Std" && isFirstPart)
             {
                 isStdLib = true;
             }

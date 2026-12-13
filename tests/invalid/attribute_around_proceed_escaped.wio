@@ -1,4 +1,4 @@
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 fn Noop() {}
 mut EscapedProceed: fn() = Noop;

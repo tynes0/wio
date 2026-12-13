@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 mut evaluations: i32 = 0;
 
@@ -14,7 +14,7 @@ object Score
 
 fn Require(value: bool)
 {
-    if (not value) std::Panic("nullable flow assertion");
+    if (not value) Std::Panic("nullable flow assertion");
 }
 
 fn Double(value: i32) -> i32
@@ -113,6 +113,6 @@ fn Entry() -> i32
     Require(not (missing != null and callback != null and callback(missing.points) == 42));
     Require(not (value != null and absent != null and absent(value.points) == 42));
     Require(evaluations == before);
-    console::PrintLine("nullable-flow-ok");
+    Console::PrintLine("nullable-flow-ok");
     return 0;
 }

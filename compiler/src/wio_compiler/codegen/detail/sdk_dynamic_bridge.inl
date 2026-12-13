@@ -592,8 +592,8 @@
                     return std::nullopt;
 
                 const std::string cppStructType = mangleStructTypeName(resultType);
-                const std::string resultErrorType = Mangler::mangleStruct("ResultError", "std");
-                const std::string resultDomainType = Mangler::mangleStruct("ResultDomain", "std");
+                const std::string resultErrorType = Mangler::mangleStruct("ResultError", "Std");
+                const std::string resultDomainType = Mangler::mangleStruct("ResultDomain", "Std");
                 return common::formatString(
                     "([&]() -> wio::runtime::Ref<{}> {{ const auto& {} = {}; "
                     "if ({}.is_error()) {{ const auto& _wio_host_error = {}.error_value(); "

@@ -1,5 +1,5 @@
 using cpp::header("vm_callback_fixed_array_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 type Matrix = [[i32; 2]; 2];
 type DynamicPair = [i32[]; 2];
@@ -104,7 +104,7 @@ fn Hosted(value: Processor) -> i32;
 [Native, CppName(vm_callback_fixed_array::Probe), Instantiate(Triple), Instantiate(Empty)]
 fn Probe<T>(value: T) -> i32;
 [Native, CppName(vm_callback_fixed_array::Capture)]
-fn Capture([attribute::NativeCallback("retained", "caller")]
+fn Capture([Attribute::NativeCallback("retained", "caller")]
            callback: fn(view Triple, ref Triple) -> Triple, initial: Triple);
 
 fn Change(readonly: view Triple, writable: ref Triple) -> Triple

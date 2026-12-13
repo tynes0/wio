@@ -1,4 +1,4 @@
-use std::convert;
+use Std::Convert;
 
 object Trace
 {
@@ -68,7 +68,7 @@ fn Entry() -> i32
     if (trace.Value() != "Eab") return 2;
     if ($"prefix\0${a}|${b}|${17i64}|${true}" != "prefix\0a:2|b:2|17|true") return 3;
     if (Generic(a) != "a:3") return 4;
-    if (std::ToString(a) != "a:4") return 5;
+    if (Std::ToString(a) != "a:4") return 5;
     if ($"${Label("t", trace)}" != "t:1") return 7;
     if (trace.Value() != "Eababaat") return 8;
     if (Read(ref a) != "a:5") return 9;

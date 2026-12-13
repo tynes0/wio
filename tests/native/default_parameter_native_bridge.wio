@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -11,6 +11,6 @@ fn Entry() -> i32 {
     let a = ffi::Add(7);
     let b = ffi::Add(7, 9);
 
-    console::Print($"Native default parameters: ${a}, ${b}");
+    Console::Print($"Native default parameters: ${a}, ${b}");
     return 0;
 }

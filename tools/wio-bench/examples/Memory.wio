@@ -1,0 +1,37 @@
+use Std::Benchmark as bench;
+use Std::Console as Console;
+use Std::Hash as Hash;
+use Std::Json as Json;
+
+fn Work() -> u64
+{
+    mut value = "";
+    for (index in 0..<128)
+    {
+        value += "payload";
+    }
+
+    let snapshot = value;
+    return Hash::Fnv1a64(snapshot);
+}
+
+fn Entry() -> i32
+{
+    if (not bench::AllocationAvailable())
+    {
+        Console::PrintLine("Compile this single generated C++ file with -DWIO_BENCHMARK_ALLOCATIONS.");
+        return 2;
+    }
+
+    let before = bench::Memory();
+    if (bench::BeginAllocations().IsError()) return 1;
+    let checksum = Work();
+    let counters = bench::EndAllocations();
+    let after = bench::Memory();
+    bench::Consume(checksum);
+    if (checksum != 12315153952189776677u64 or counters.liveBlocks != 0u64) return 3;
+    Console::PrintLine(Json::WritePretty(bench::AllocationJson(counters)));
+    Console::PrintLine(Json::WritePretty(bench::MemoryJson(before)));
+    Console::PrintLine(Json::WritePretty(bench::MemoryJson(after)));
+    return 0;
+}

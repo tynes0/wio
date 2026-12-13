@@ -31,7 +31,7 @@ gizleyemez. Hata, iptal ve temizlik de karşılaştırma gerektirir.
 
 ## wio-bench
 
-`std::benchmark` process içi ölçüm/istatistik ve rapor yardımcılarını sağlar.
+`Std::Benchmark` process içi ölçüm/istatistik ve rapor yardımcılarını sağlar.
 Wio ile yazılmış `wio-bench`, eşdeğer Wio native, VM, C++, C# işlerini
 derleyip çalıştırır; Python ek karşılaştırma olabilir. Çalışma protokolü ve
 manifest şeması için `tools/wio-bench/README.md` dosyasına bakın. Isınma, örnek,

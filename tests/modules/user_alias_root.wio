@@ -1,7 +1,7 @@
-use std::console as console;
+use Std::Console as Console;
 use helper as gp;
 
 fn Entry(args: string[]) -> i32 {
-    console::Print($"Value: ${gp::GetValue()}");
+    Console::Print($"Value: ${gp::GetValue()}");
     return 0;
 }

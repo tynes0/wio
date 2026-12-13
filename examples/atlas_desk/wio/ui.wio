@@ -1,6 +1,6 @@
 use native;
 use domain;
-use std::unicode as unicode;
+use Std::Unicode as Unicode;
 
 realm atlas {
     fn Ink() -> native::Color { return native::Rgb(31u8, 38u8, 55u8); }
@@ -72,14 +72,14 @@ realm atlas {
         if (active) {
             mut codePoint = native::Character();
             while (codePoint > 0) {
-                if (unicode::CodePointCount(value) < 180usize) {
-                    unicode::AppendCodePoint(value, codePoint fit u32);
+                if (Unicode::CodePointCount(value) < 180usize) {
+                    Unicode::AppendCodePoint(value, codePoint fit u32);
                 }
                 codePoint = native::Character();
             }
             if (native::KeyPressed(259)) {
-                let count = unicode::CodePointCount(value);
-                if (count > 0usize) { value = unicode::Slice(value, 0usize, count - 1usize); }
+                let count = Unicode::CodePointCount(value);
+                if (count > 0usize) { value = Unicode::Slice(value, 0usize, count - 1usize); }
             }
         }
 

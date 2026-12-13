@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -12,6 +12,6 @@ realm ffi {
 fn Entry() -> i32 {
     let small = ffi::DoubleValue(21);
     let large = ffi::DoubleValue<i64>(21);
-    console::Print($"Generic native double: ${small}, ${large}");
+    Console::Print($"Generic native double: ${small}, ${large}");
     return 0;
 }

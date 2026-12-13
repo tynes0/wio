@@ -37,10 +37,10 @@ int main(int argc, char** argv)
             !labelInfo.supports_dynamic_value() ||
             labelInfo.type.stable_id() != WioStableTypeId("text") ||
             !selectedInfo.type.is_option() ||
-            selectedInfo.type.logical_name() != "std::Option" ||
+            selectedInfo.type.logical_name() != "Std::Option" ||
             selectedInfo.type.generic_argument_count() != 1u ||
             !selectedInfo.type.generic_argument(0u).is_i32() ||
-            selectedInfo.type.stable_id() != WioStableTypeId("std::Option<i32>"))
+            selectedInfo.type.stable_id() != WioStableTypeId("Std::Option<i32>"))
         {
             std::cerr << "Generated 0.13 type metadata is incomplete.\n";
             return EXIT_FAILURE;

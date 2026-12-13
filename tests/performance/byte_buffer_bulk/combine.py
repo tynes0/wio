@@ -39,11 +39,11 @@ def combine(before, after, output):
     snapshots = [before / "buffer.before.wio", before / "std_utility.before.h",
                  after / "buffer.after.wio", after / "std_utility.after.h"]
     assert all(path.is_file() for path in snapshots)
-    mutable_sources = {str((ROOT / name).resolve()) for name in ("std/buffer.wio", "runtime/include/std_utility.h")}
+    mutable_sources = {str((ROOT / name).resolve()) for name in ("std/Buffer.wio", "runtime/include/std_utility.h")}
     artifacts = sorted({str(Path(path).resolve()) for manifest in (old, new) for path in manifest["artifacts"]
                         if str(Path(path).resolve()) not in mutable_sources})
     artifacts += [str(path) for path in snapshots]
-    artifacts += [str(Path(__file__).resolve()), str(ROOT / "tools/wio-bench/main.wio")]
+    artifacts += [str(Path(__file__).resolve()), str(ROOT / "tools/wio-bench/Main.wio")]
     result = dict(new, name="N04 legacy Write versus borrowed WriteBlock / sampling-1000-vm-20",
                   repetitions=1000, finalRepetitions=1000,
                   implementationRepetitions={"wio-vm": 20}, implementationFinalRepetitions={"wio-vm": 20},

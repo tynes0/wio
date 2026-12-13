@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 object BaseAccess {
     protected power: i32 = 10;
@@ -26,6 +26,6 @@ fn Entry(args: string[]) -> i32 {
     if (unit.Boost() != 15) return 1;
     if (unit.Reveal() != 2) return 2;
     if (stats.hp != 7) return 3;
-    console::Print($"Object/component access semantics: ${unit.Boost() + unit.Reveal() + stats.hp}");
+    Console::Print($"Object/component access semantics: ${unit.Boost() + unit.Reveal() + stats.hp}");
     return 0;
 }

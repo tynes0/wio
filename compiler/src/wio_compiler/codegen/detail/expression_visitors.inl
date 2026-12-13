@@ -1360,7 +1360,7 @@
                 declarationParams = {declarationTaskType, typeContext.getU64()};
             }
 
-            emit(Mangler::mangleFunction(functionName, declarationParams, "std_async"));
+            emit(Mangler::mangleFunction(functionName, declarationParams, "Std_Async"));
             if (!isVoidTask)
             {
                 emit("<");
@@ -1398,7 +1398,7 @@
         const bool returnsStdOption = resolvedReturnType &&
             resolvedReturnType->kind() == sema::TypeKind::Struct &&
             resolvedReturnType.AsFast<sema::StructType>()->name == "Option" &&
-            resolvedReturnType.AsFast<sema::StructType>()->scopePath == "std";
+            resolvedReturnType.AsFast<sema::StructType>()->scopePath == "Std";
 
         if (returnsStdOption &&
             (node.intrinsicMember == IntrinsicMember::ArrayGet ||
@@ -1432,13 +1432,13 @@
             if (node.intrinsicMember == IntrinsicMember::DictGet)
             {
                 emit("; auto _wio_it = _wio_values.find(_wio_arg0); ");
-                emit("if (_wio_it != _wio_values.end()) return _WF_std_Some_T<" + cppValueType + ">(_wio_it->second); ");
+                emit("if (_wio_it != _wio_values.end()) return _WF_Std_Some_T<" + cppValueType + ">(_wio_it->second); ");
             }
             else
             {
-                emit("; if (_wio_arg0 < _wio_values.size()) return _WF_std_Some_T<" + cppValueType + ">(wio::intrinsics::Index(_wio_values, _wio_arg0)); ");
+                emit("; if (_wio_arg0 < _wio_values.size()) return _WF_Std_Some_T<" + cppValueType + ">(wio::intrinsics::Index(_wio_values, _wio_arg0)); ");
             }
-            emit("return _WF_std_None<" + cppValueType + ">(); })");
+            emit("return _WF_Std_None<" + cppValueType + ">(); })");
             return true;
         }
 

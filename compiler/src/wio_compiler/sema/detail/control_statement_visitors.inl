@@ -511,9 +511,11 @@ void SemanticAnalyzer::visit(UseStatement& node)
     {
         std::vector<std::string> namespaceParts;
         if (node.isStdLib)
-            namespaceParts.emplace_back("std");
+            namespaceParts.emplace_back(common::standard_library::Root);
 
         auto moduleParts = splitModulePath(node.modulePath);
+        if (node.isStdLib && !moduleParts.empty())
+            moduleParts.back() = common::standard_library::moduleRealm(moduleParts.back());
         namespaceParts.insert(namespaceParts.end(), moduleParts.begin(), moduleParts.end());
 
         if (namespaceParts.empty())
@@ -584,9 +586,9 @@ void SemanticAnalyzer::visit(UseStatement& node)
         return;
     }
 
-    if (node.isStdLib)
+    if (node.isStdLib && node.importedSymbols.empty())
     {
-        WIO_LOG_ADD_ERROR(node.location(), "Standard library module 'std::{}' could not be resolved after merge.",
+        WIO_LOG_ADD_ERROR(node.location(), "Standard library module 'Std::{}' could not be resolved after merge.",
                           node.modulePath);
         return;
     }
@@ -599,7 +601,8 @@ void SemanticAnalyzer::visit(UseStatement& node)
 
     for (const auto& importedName : node.importedSymbols)
     {
-        auto importedSymbol = currentScope_->resolveLocally(importedName);
+        auto importedSymbol = node.isStdLib ? resolveQualifiedSymbol(currentScope_, importedName)
+                                            : currentScope_->resolveLocally(importedName);
         if (!importedSymbol)
         {
             WIO_LOG_ADD_ERROR(node.location(),
@@ -614,6 +617,27 @@ void SemanticAnalyzer::visit(UseStatement& node)
 
     if (!node.aliasName.empty())
     {
+        if (node.isStdLib)
+        {
+            if (const auto existing = currentScope_->resolveLocally(node.aliasName))
+            {
+                const auto scope = existing->innerScope;
+                const bool sameExports = existing->kind == SymbolKind::Namespace && scope &&
+                                         scope->getSymbols().size() == importedSymbols.size() &&
+                                         std::ranges::all_of(importedSymbols, [&](const Ref<Symbol>& symbol)
+                                         {
+                                             return symbol && scope->resolveLocally(symbol->name) == symbol;
+                                         });
+                if (!sameExports)
+                {
+                    WIO_LOG_ADD_ERROR(node.location(),
+                                      "Symbol '{}' already exists and cannot be used as an import alias.",
+                                      node.aliasName);
+                    return;
+                }
+            }
+        }
+
         Ref<Symbol> aliasNamespace = getOrCreateNamespace(currentScope_, node.aliasName);
         if (!aliasNamespace || !aliasNamespace->innerScope)
             return;

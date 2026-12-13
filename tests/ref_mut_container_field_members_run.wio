@@ -1,4 +1,4 @@
-use std::assert as assert;
+use Std::Assert as Assert;
 
 object ContainerBox {
     public values: string[];
@@ -19,8 +19,8 @@ fn Entry(args: string[]) -> i32 {
     mut box: ContainerBox = ContainerBox();
     Mutate(ref box);
 
-    assert::ExpectEqual(box.values.Count(), 1usize, "field-backed ref array should allow mutating members");
-    assert::ExpectEqual(box.values[0usize], "item", "field-backed ref array should mutate in place");
-    assert::ExpectEqual(box.counts.At("answer"), 42, "field-backed ref dict should allow mutating members");
+    Assert::ExpectEqual(box.values.Count(), 1usize, "field-backed ref array should allow mutating members");
+    Assert::ExpectEqual(box.values[0usize], "item", "field-backed ref array should mutate in place");
+    Assert::ExpectEqual(box.counts.At("answer"), 42, "field-backed ref dict should allow mutating members");
     return 0;
 }

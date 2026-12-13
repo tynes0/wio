@@ -1,0 +1,4591 @@
+{
+  "name": "Reflect",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Reflect.wio",
+  "sourceSha256": "5964aba71f39e17ea640e5fa83c2c906dff5477a867c2afc4b375a4e4f3bcfe6",
+  "overview": {
+    "en": "Type, member, generic, attribute and behavioral-pipeline descriptions plus enum/flagset reflection.",
+    "tr": "Tür, üye, generic, attribute, davranış hattı betimlemesi ve enum/flagset reflection."
+  },
+  "notes": {
+    "en": "Metadata visibility is not permission to mutate private storage. Underlying enum value and ordinal index differ. Descriptors crossing a module boundary require the appropriate capability and live generation.",
+    "tr": "Metadata görünürlüğü private depolamayı değiştirme izni değildir. Enum alt değeri ve sıra indisi farklıdır. Modül sınırındaki descriptor uygun capability ve canlı generation ister."
+  },
+  "nativeHeaders": [
+    "enum_reflection.h",
+    "type_reflection.h"
+  ],
+  "entries": [
+    {
+      "id": "c85f281e5ee94e9e",
+      "module": "Reflect",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "26ba2570194563c5",
+      "module": "Reflect",
+      "kind": "realm",
+      "name": "Reflect",
+      "owner": "Std",
+      "qualified": "Std::Reflect",
+      "signature": "realm Reflect",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect"
+    },
+    {
+      "id": "6e56c9448db67913",
+      "module": "Reflect",
+      "kind": "enum",
+      "name": "Kind",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Kind",
+      "signature": "enum Kind",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Native]\n        [Type(u8)]\n        [CppName(wio::runtime::ReflectedTypeKind)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeKind",
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind"
+    },
+    {
+      "id": "8b37d5f9e94ba1ff",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "unknown",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::unknown",
+      "signature": "unknown = 0u8",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::unknown"
+    },
+    {
+      "id": "ddbaeac8609bd190",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "primitive_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::primitive_type",
+      "signature": "primitive_type = 1u8",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::primitive_type"
+    },
+    {
+      "id": "9ee16a071786cd54",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "enum_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::enum_type",
+      "signature": "enum_type = 2u8",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::enum_type"
+    },
+    {
+      "id": "8706db1a24b6ad96",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "flagset_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::flagset_type",
+      "signature": "flagset_type = 3u8",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::flagset_type"
+    },
+    {
+      "id": "7b8458aff7fee404",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "component_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::component_type",
+      "signature": "component_type = 4u8",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::component_type"
+    },
+    {
+      "id": "677dae9287c01b73",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "object_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::object_type",
+      "signature": "object_type = 5u8",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::object_type"
+    },
+    {
+      "id": "acd64f1cefaa8c5e",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "interface_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::interface_type",
+      "signature": "interface_type = 6u8",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::interface_type"
+    },
+    {
+      "id": "adc7cf6c6d74aa25",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "array_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::array_type",
+      "signature": "array_type = 7u8",
+      "visibility": "public",
+      "line": 19,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::array_type"
+    },
+    {
+      "id": "855e0629026cbc19",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "dictionary_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::dictionary_type",
+      "signature": "dictionary_type = 8u8",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::dictionary_type"
+    },
+    {
+      "id": "4c6151d0ffcc0a3d",
+      "module": "Reflect",
+      "kind": "enum_case",
+      "name": "reference_type",
+      "owner": "Std::Reflect::Kind",
+      "qualified": "Std::Reflect::Kind::reference_type",
+      "signature": "reference_type = 9u8",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
+        "tr": "Yabancı enum/flag üyesi. Bağlı native değerinin Wio sıra indisine eşit olduğu varsayılmaz."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": true,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::Kind::reference_type"
+    },
+    {
+      "id": "367e474893c98773",
+      "module": "Reflect",
+      "kind": "component",
+      "name": "FieldInfo",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldInfo",
+      "signature": "component FieldInfo",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::FieldInfo"
+    },
+    {
+      "id": "439e5bbcf366d796",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "name",
+      "owner": "Std::Reflect::FieldInfo",
+      "qualified": "Std::Reflect::FieldInfo::name",
+      "signature": "name: string",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "09b4e64cbbde0e83",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "typeName",
+      "owner": "Std::Reflect::FieldInfo",
+      "qualified": "Std::Reflect::FieldInfo::typeName",
+      "signature": "typeName: string",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.typeName"
+    },
+    {
+      "id": "6a36d8b1f558613b",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "access",
+      "owner": "Std::Reflect::FieldInfo",
+      "qualified": "Std::Reflect::FieldInfo::access",
+      "signature": "access: string",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.access"
+    },
+    {
+      "id": "9f492bb2c1edf33c",
+      "module": "Reflect",
+      "kind": "component",
+      "name": "BehavioralProcessorInfo",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::BehavioralProcessorInfo",
+      "signature": "component BehavioralProcessorInfo",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::BehavioralProcessorInfo"
+    },
+    {
+      "id": "e6f3f8a244183406",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "attributeName",
+      "owner": "Std::Reflect::BehavioralProcessorInfo",
+      "qualified": "Std::Reflect::BehavioralProcessorInfo::attributeName",
+      "signature": "attributeName: string",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.attributeName"
+    },
+    {
+      "id": "8e422a077bd7cca7",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "processorType",
+      "owner": "Std::Reflect::BehavioralProcessorInfo",
+      "qualified": "Std::Reflect::BehavioralProcessorInfo::processorType",
+      "signature": "processorType: string",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.processorType"
+    },
+    {
+      "id": "d2b536c2e5f78d8f",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "phase",
+      "owner": "Std::Reflect::BehavioralProcessorInfo",
+      "qualified": "Std::Reflect::BehavioralProcessorInfo::phase",
+      "signature": "phase: string",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.phase"
+    },
+    {
+      "id": "ef5f514469b082ce",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "hook",
+      "owner": "Std::Reflect::BehavioralProcessorInfo",
+      "qualified": "Std::Reflect::BehavioralProcessorInfo::hook",
+      "signature": "hook: string",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.hook"
+    },
+    {
+      "id": "e18075a3218ad11d",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "mode",
+      "owner": "Std::Reflect::BehavioralProcessorInfo",
+      "qualified": "Std::Reflect::BehavioralProcessorInfo::mode",
+      "signature": "mode: string",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.mode"
+    },
+    {
+      "id": "2fc0aa2f14eb3304",
+      "module": "Reflect",
+      "kind": "component",
+      "name": "MethodInfo",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodInfo",
+      "signature": "component MethodInfo",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::MethodInfo"
+    },
+    {
+      "id": "0cc3a174853751f1",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "name",
+      "owner": "Std::Reflect::MethodInfo",
+      "qualified": "Std::Reflect::MethodInfo::name",
+      "signature": "name: string",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "3f1602b9d686b2fe",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "signature",
+      "owner": "Std::Reflect::MethodInfo",
+      "qualified": "Std::Reflect::MethodInfo::signature",
+      "signature": "signature: string",
+      "visibility": "public",
+      "line": 40,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.signature"
+    },
+    {
+      "id": "a3d357a01bccb61f",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "access",
+      "owner": "Std::Reflect::MethodInfo",
+      "qualified": "Std::Reflect::MethodInfo::access",
+      "signature": "access: string",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.access"
+    },
+    {
+      "id": "8a6c14e650e198d7",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "behavioralPipeline",
+      "owner": "Std::Reflect::MethodInfo",
+      "qualified": "Std::Reflect::MethodInfo::behavioralPipeline",
+      "signature": "behavioralPipeline: BehavioralProcessorInfo[]",
+      "visibility": "public",
+      "line": 42,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.behavioralPipeline"
+    },
+    {
+      "id": "de268425d9da8c46",
+      "module": "Reflect",
+      "kind": "component",
+      "name": "TypeInfo",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeInfo",
+      "signature": "component TypeInfo",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::TypeInfo"
+    },
+    {
+      "id": "614365480d21a8df",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "name",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::name",
+      "signature": "name: string",
+      "visibility": "public",
+      "line": 46,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "104ac828f4191e24",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "kind",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::kind",
+      "signature": "kind: Kind",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.kind"
+    },
+    {
+      "id": "43caf6388a0b2aa5",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "size",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::size",
+      "signature": "size: usize",
+      "visibility": "public",
+      "line": 48,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.size"
+    },
+    {
+      "id": "cd36d591a92b7e72",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "alignment",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::alignment",
+      "signature": "alignment: usize",
+      "visibility": "public",
+      "line": 49,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.alignment"
+    },
+    {
+      "id": "6efbb66b4dacdae5",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "genericParameters",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::genericParameters",
+      "signature": "genericParameters: string[]",
+      "visibility": "public",
+      "line": 50,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.genericParameters"
+    },
+    {
+      "id": "0cab13e1adf0ac51",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "genericArguments",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::genericArguments",
+      "signature": "genericArguments: string[]",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.genericArguments"
+    },
+    {
+      "id": "e3c6b790e7e0a7a9",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "fields",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::fields",
+      "signature": "fields: FieldInfo[]",
+      "visibility": "public",
+      "line": 52,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.fields"
+    },
+    {
+      "id": "50517290c4b90f47",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "methods",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::methods",
+      "signature": "methods: MethodInfo[]",
+      "visibility": "public",
+      "line": 53,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.methods"
+    },
+    {
+      "id": "73523355f50ae1f1",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "baseTypes",
+      "owner": "Std::Reflect::TypeInfo",
+      "qualified": "Std::Reflect::TypeInfo::baseTypes",
+      "signature": "baseTypes: string[]",
+      "visibility": "public",
+      "line": 54,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.baseTypes"
+    },
+    {
+      "id": "b873c0d49d259774",
+      "module": "Reflect",
+      "kind": "component",
+      "name": "AttributeArgumentInfo",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::AttributeArgumentInfo",
+      "signature": "component AttributeArgumentInfo",
+      "visibility": "public",
+      "line": 57,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::AttributeArgumentInfo"
+    },
+    {
+      "id": "646eacd878210505",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "name",
+      "owner": "Std::Reflect::AttributeArgumentInfo",
+      "qualified": "Std::Reflect::AttributeArgumentInfo::name",
+      "signature": "name: string",
+      "visibility": "public",
+      "line": 58,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "2c7484ede96de51b",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "typeName",
+      "owner": "Std::Reflect::AttributeArgumentInfo",
+      "qualified": "Std::Reflect::AttributeArgumentInfo::typeName",
+      "signature": "typeName: string",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.typeName"
+    },
+    {
+      "id": "a6577c63a0f689ea",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "value",
+      "owner": "Std::Reflect::AttributeArgumentInfo",
+      "qualified": "Std::Reflect::AttributeArgumentInfo::value",
+      "signature": "value: string",
+      "visibility": "public",
+      "line": 60,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "f0485506588e4c1d",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "usedDefault",
+      "owner": "Std::Reflect::AttributeArgumentInfo",
+      "qualified": "Std::Reflect::AttributeArgumentInfo::usedDefault",
+      "signature": "usedDefault: bool",
+      "visibility": "public",
+      "line": 61,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.usedDefault"
+    },
+    {
+      "id": "55442f37079d4bcc",
+      "module": "Reflect",
+      "kind": "component",
+      "name": "AttributeInfo",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::AttributeInfo",
+      "signature": "component AttributeInfo",
+      "visibility": "public",
+      "line": 64,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Reflect::AttributeInfo"
+    },
+    {
+      "id": "4265a2bb0a7e4837",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "name",
+      "owner": "Std::Reflect::AttributeInfo",
+      "qualified": "Std::Reflect::AttributeInfo::name",
+      "signature": "name: string",
+      "visibility": "public",
+      "line": 65,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.name"
+    },
+    {
+      "id": "5e04c03f4d8ffcea",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "stableTypeId",
+      "owner": "Std::Reflect::AttributeInfo",
+      "qualified": "Std::Reflect::AttributeInfo::stableTypeId",
+      "signature": "stableTypeId: u64",
+      "visibility": "public",
+      "line": 66,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.stableTypeId"
+    },
+    {
+      "id": "0e244d8d97cba26c",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "retention",
+      "owner": "Std::Reflect::AttributeInfo",
+      "qualified": "Std::Reflect::AttributeInfo::retention",
+      "signature": "retention: string",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.retention"
+    },
+    {
+      "id": "be7429e56db53c9b",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "origin",
+      "owner": "Std::Reflect::AttributeInfo",
+      "qualified": "Std::Reflect::AttributeInfo::origin",
+      "signature": "origin: string",
+      "visibility": "public",
+      "line": 68,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.origin"
+    },
+    {
+      "id": "516b42f176d8224a",
+      "module": "Reflect",
+      "kind": "field",
+      "name": "arguments",
+      "owner": "Std::Reflect::AttributeInfo",
+      "qualified": "Std::Reflect::AttributeInfo::arguments",
+      "signature": "arguments: AttributeArgumentInfo[]",
+      "visibility": "public",
+      "line": 69,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.arguments"
+    },
+    {
+      "id": "54813dbf2cd6e121",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeName",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeName",
+      "signature": "fn TypeName<T>() -> string",
+      "visibility": "public",
+      "line": 74,
+      "modifiers": [],
+      "description": {
+        "en": "Return the reflected type name without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden reflected tür adı bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedTypeName)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeName",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeName<T>() -> string;",
+      "usage": "Std::Reflect::TypeName<T>()"
+    },
+    {
+      "id": "7f10fc89e48bf557",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeKind",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeKind",
+      "signature": "fn TypeKind<T>() -> Kind",
+      "visibility": "public",
+      "line": 78,
+      "modifiers": [],
+      "description": {
+        "en": "Return the reflected type category without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden reflected tür kategorisi bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedKind)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedKind",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Kind",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Kind directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Kind döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeKind<T>() -> Kind;",
+      "usage": "Std::Reflect::TypeKind<T>()"
+    },
+    {
+      "id": "747d96e17caa0cc6",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeSize",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeSize",
+      "signature": "fn TypeSize<T>() -> usize",
+      "visibility": "public",
+      "line": 82,
+      "modifiers": [],
+      "description": {
+        "en": "Return the target type storage size without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden hedef tür depolama boyutu bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedSize)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedSize",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeSize<T>() -> usize;",
+      "usage": "Std::Reflect::TypeSize<T>()"
+    },
+    {
+      "id": "fec148f85eb75972",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAlignment",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAlignment",
+      "signature": "fn TypeAlignment<T>() -> usize",
+      "visibility": "public",
+      "line": 86,
+      "modifiers": [],
+      "description": {
+        "en": "Return the target type alignment without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden hedef tür hizalaması bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedAlignment)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedAlignment",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAlignment<T>() -> usize;",
+      "usage": "Std::Reflect::TypeAlignment<T>()"
+    },
+    {
+      "id": "0a3ed8a55fedb4a9",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FieldCount",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldCount",
+      "signature": "fn FieldCount<T>() -> usize",
+      "visibility": "public",
+      "line": 90,
+      "modifiers": [],
+      "description": {
+        "en": "Return the declared field count without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden bildirilen alan sayısı bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldCount)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedFieldCount",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldCount<T>() -> usize;",
+      "usage": "Std::Reflect::FieldCount<T>()"
+    },
+    {
+      "id": "8a27327a19eddeb0",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FieldNames",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldNames",
+      "signature": "fn FieldNames<T>() -> string[]",
+      "visibility": "public",
+      "line": 94,
+      "modifiers": [],
+      "description": {
+        "en": "Return field names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden alan adları bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldNames)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedFieldNames",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldNames<T>() -> string[];",
+      "usage": "Std::Reflect::FieldNames<T>()"
+    },
+    {
+      "id": "1227166e8a0db601",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FieldTypes",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldTypes",
+      "signature": "fn FieldTypes<T>() -> string[]",
+      "visibility": "public",
+      "line": 98,
+      "modifiers": [],
+      "description": {
+        "en": "Return field type names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden alan tür adları bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldTypes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedFieldTypes",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldTypes<T>() -> string[];",
+      "usage": "Std::Reflect::FieldTypes<T>()"
+    },
+    {
+      "id": "bd5e32e78bd442af",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FieldAccess",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldAccess",
+      "signature": "fn FieldAccess<T>() -> string[]",
+      "visibility": "public",
+      "line": 102,
+      "modifiers": [],
+      "description": {
+        "en": "Return field visibility without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden alan görünürlüğü bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedFieldAccess)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedFieldAccess",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldAccess<T>() -> string[];",
+      "usage": "Std::Reflect::FieldAccess<T>()"
+    },
+    {
+      "id": "97cf12110bcb7673",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodCount",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodCount",
+      "signature": "fn MethodCount<T>() -> usize",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Return the declared method count without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden bildirilen metot sayısı bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodCount)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodCount",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodCount<T>() -> usize;",
+      "usage": "Std::Reflect::MethodCount<T>()"
+    },
+    {
+      "id": "d0b769540e43c5ef",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodNames",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodNames",
+      "signature": "fn MethodNames<T>() -> string[]",
+      "visibility": "public",
+      "line": 110,
+      "modifiers": [],
+      "description": {
+        "en": "Return method names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden metot adları bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodNames)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodNames",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodNames<T>() -> string[];",
+      "usage": "Std::Reflect::MethodNames<T>()"
+    },
+    {
+      "id": "e0c16c8e62f663dd",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodSignatures",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodSignatures",
+      "signature": "fn MethodSignatures<T>() -> string[]",
+      "visibility": "public",
+      "line": 114,
+      "modifiers": [],
+      "description": {
+        "en": "Return method signatures without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden metot imzaları bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodSignatures)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodSignatures",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodSignatures<T>() -> string[];",
+      "usage": "Std::Reflect::MethodSignatures<T>()"
+    },
+    {
+      "id": "b9221b021d545b95",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodAccess",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodAccess",
+      "signature": "fn MethodAccess<T>() -> string[]",
+      "visibility": "public",
+      "line": 118,
+      "modifiers": [],
+      "description": {
+        "en": "Return method visibility without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden metot görünürlüğü bilgisini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedMethodAccess)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodAccess",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodAccess<T>() -> string[];",
+      "usage": "Std::Reflect::MethodAccess<T>()"
+    },
+    {
+      "id": "f4df69ffa028d8f8",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodBehaviorAttributeNamesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodBehaviorAttributeNamesNative",
+      "signature": "fn MethodBehaviorAttributeNamesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 121,
+      "modifiers": [],
+      "description": {
+        "en": "Return behavioral attribute names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden davranışsal attribute adları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodBehaviorAttributeNames)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodBehaviorAttributeNames",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodBehaviorAttributeNamesNative<T>() -> string[];",
+      "usage": "Std::Reflect::MethodBehaviorAttributeNamesNative<T>()"
+    },
+    {
+      "id": "f2c3591e0dbea30b",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodBehaviorProcessorTypesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodBehaviorProcessorTypesNative",
+      "signature": "fn MethodBehaviorProcessorTypesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 124,
+      "modifiers": [],
+      "description": {
+        "en": "Return selected behavioral processor type names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden seçilen davranış işlemcisi tür adları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodBehaviorProcessorTypes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodBehaviorProcessorTypes",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodBehaviorProcessorTypesNative<T>() -> string[];",
+      "usage": "Std::Reflect::MethodBehaviorProcessorTypesNative<T>()"
+    },
+    {
+      "id": "1e03ba60a24d616c",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodBehaviorPhasesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodBehaviorPhasesNative",
+      "signature": "fn MethodBehaviorPhasesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 127,
+      "modifiers": [],
+      "description": {
+        "en": "Return behavioral processor phases without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden davranış işlemcisi aşamaları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodBehaviorPhases)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodBehaviorPhases",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodBehaviorPhasesNative<T>() -> string[];",
+      "usage": "Std::Reflect::MethodBehaviorPhasesNative<T>()"
+    },
+    {
+      "id": "ce7060913478770d",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodBehaviorHooksNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodBehaviorHooksNative",
+      "signature": "fn MethodBehaviorHooksNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 130,
+      "modifiers": [],
+      "description": {
+        "en": "Return behavioral hook names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden davranış hook adları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodBehaviorHooks)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodBehaviorHooks",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodBehaviorHooksNative<T>() -> string[];",
+      "usage": "Std::Reflect::MethodBehaviorHooksNative<T>()"
+    },
+    {
+      "id": "ebf0338e035a3284",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodBehaviorModesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodBehaviorModesNative",
+      "signature": "fn MethodBehaviorModesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 133,
+      "modifiers": [],
+      "description": {
+        "en": "Return behavioral processor modes without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden davranış işlemcisi modları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodBehaviorModes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodBehaviorModes",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodBehaviorModesNative<T>() -> string[];",
+      "usage": "Std::Reflect::MethodBehaviorModesNative<T>()"
+    },
+    {
+      "id": "9b5b1efa0a077ec7",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodBehaviorOffsetsNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodBehaviorOffsetsNative",
+      "signature": "fn MethodBehaviorOffsetsNative<T>() -> usize[]",
+      "visibility": "public",
+      "line": 136,
+      "modifiers": [],
+      "description": {
+        "en": "Return method boundaries in flattened pipeline data without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden düz hat verisinde metot sınırları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedMethodBehaviorOffsets)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedMethodBehaviorOffsets",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodBehaviorOffsetsNative<T>() -> usize[];",
+      "usage": "Std::Reflect::MethodBehaviorOffsetsNative<T>()"
+    },
+    {
+      "id": "d606fa09c9208ca4",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "BaseTypes",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::BaseTypes",
+      "signature": "fn BaseTypes<T>() -> string[]",
+      "visibility": "public",
+      "line": 140,
+      "modifiers": [],
+      "description": {
+        "en": "Return reflected base/interface type identities.",
+        "tr": "Reflected taban/interface tür kimliklerini döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::ReflectedBaseTypes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedBaseTypes",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BaseTypes<T>() -> string[];",
+      "usage": "Std::Reflect::BaseTypes<T>()"
+    },
+    {
+      "id": "c462b85cc9b94fce",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "GenericParameterNames",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::GenericParameterNames",
+      "signature": "fn GenericParameterNames<T>() -> string[]",
+      "visibility": "public",
+      "line": 142,
+      "modifiers": [],
+      "description": {
+        "en": "Return declared generic parameter names.",
+        "tr": "Bildirilen generic parametre adlarını döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::ReflectedGenericParameterNames)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedGenericParameterNames",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GenericParameterNames<T>() -> string[];",
+      "usage": "Std::Reflect::GenericParameterNames<T>()"
+    },
+    {
+      "id": "ee9d24e936de5997",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "GenericArguments",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::GenericArguments",
+      "signature": "fn GenericArguments<T>() -> string[]",
+      "visibility": "public",
+      "line": 145,
+      "modifiers": [],
+      "description": {
+        "en": "Return the concrete reflected generic arguments.",
+        "tr": "Somut reflected generic argümanları döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::ReflectedGenericArguments)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedGenericArguments",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GenericArguments<T>() -> string[];",
+      "usage": "Std::Reflect::GenericArguments<T>()"
+    },
+    {
+      "id": "0b06024f6a14de19",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributes",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributes",
+      "signature": "fn TypeAttributes<T>() -> string[]",
+      "visibility": "public",
+      "line": 148,
+      "modifiers": [],
+      "description": {
+        "en": "Return retained type attributes without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden tutulan tür attribute kayıtları bilgisini döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::ReflectedTypeAttributes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributes",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributes<T>() -> string[];",
+      "usage": "Std::Reflect::TypeAttributes<T>()"
+    },
+    {
+      "id": "3b0f566c8f474897",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeNamesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeNamesNative",
+      "signature": "fn TypeAttributeNamesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 152,
+      "modifiers": [],
+      "description": {
+        "en": "Return retained attribute names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden tutulan attribute adları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeNames)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeNames",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeNamesNative<T>() -> string[];",
+      "usage": "Std::Reflect::TypeAttributeNamesNative<T>()"
+    },
+    {
+      "id": "8e3432047518f432",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeStableIdsNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeStableIdsNative",
+      "signature": "fn TypeAttributeStableIdsNative<T>() -> u64[]",
+      "visibility": "public",
+      "line": 155,
+      "modifiers": [],
+      "description": {
+        "en": "Return stable attribute type identities without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden sabit attribute tür kimlikleri bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeStableIds)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeStableIds",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u64[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u64[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u64[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeStableIdsNative<T>() -> u64[];",
+      "usage": "Std::Reflect::TypeAttributeStableIdsNative<T>()"
+    },
+    {
+      "id": "7ad9e39e7ddc6161",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeRetentionsNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeRetentionsNative",
+      "signature": "fn TypeAttributeRetentionsNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 158,
+      "modifiers": [],
+      "description": {
+        "en": "Return attribute retention categories without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden attribute retention kategorileri bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeRetentions)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeRetentions",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeRetentionsNative<T>() -> string[];",
+      "usage": "Std::Reflect::TypeAttributeRetentionsNative<T>()"
+    },
+    {
+      "id": "974475fb10e43da7",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeOriginsNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeOriginsNative",
+      "signature": "fn TypeAttributeOriginsNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 161,
+      "modifiers": [],
+      "description": {
+        "en": "Return attribute origin/composition metadata without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden attribute köken/birleşim metadata bilgisi bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeOrigins)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeOrigins",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeOriginsNative<T>() -> string[];",
+      "usage": "Std::Reflect::TypeAttributeOriginsNative<T>()"
+    },
+    {
+      "id": "84c4b061331a8c61",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeArgumentNamesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeArgumentNamesNative",
+      "signature": "fn TypeAttributeArgumentNamesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 164,
+      "modifiers": [],
+      "description": {
+        "en": "Return flattened attribute argument names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden düzleştirilmiş attribute argüman adları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeArgumentNames)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeArgumentNames",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeArgumentNamesNative<T>() -> string[];",
+      "usage": "Std::Reflect::TypeAttributeArgumentNamesNative<T>()"
+    },
+    {
+      "id": "dfa5127397800e4d",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeArgumentTypesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeArgumentTypesNative",
+      "signature": "fn TypeAttributeArgumentTypesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 167,
+      "modifiers": [],
+      "description": {
+        "en": "Return flattened attribute argument types without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden düzleştirilmiş attribute argüman türleri bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeArgumentTypes)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeArgumentTypes",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeArgumentTypesNative<T>() -> string[];",
+      "usage": "Std::Reflect::TypeAttributeArgumentTypesNative<T>()"
+    },
+    {
+      "id": "e82055e46f287ab5",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeArgumentValuesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeArgumentValuesNative",
+      "signature": "fn TypeAttributeArgumentValuesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 170,
+      "modifiers": [],
+      "description": {
+        "en": "Return serialized attribute argument values without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden serileştirilmiş attribute argüman değerleri bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeArgumentValues)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeArgumentValues",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeArgumentValuesNative<T>() -> string[];",
+      "usage": "Std::Reflect::TypeAttributeArgumentValuesNative<T>()"
+    },
+    {
+      "id": "8d2463c291bbbbe3",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeArgumentUsedDefaultsNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeArgumentUsedDefaultsNative",
+      "signature": "fn TypeAttributeArgumentUsedDefaultsNative<T>() -> u8[]",
+      "visibility": "public",
+      "line": 173,
+      "modifiers": [],
+      "description": {
+        "en": "Return which attribute arguments used defaults without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden hangi attribute argümanlarının varsayılan kullandığı bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeArgumentUsedDefaults)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeArgumentUsedDefaults",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "u8[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns u8[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan u8[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeArgumentUsedDefaultsNative<T>() -> u8[];",
+      "usage": "Std::Reflect::TypeAttributeArgumentUsedDefaultsNative<T>()"
+    },
+    {
+      "id": "539ab9f9df9a4dd8",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeArgumentOffsetsNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeArgumentOffsetsNative",
+      "signature": "fn TypeAttributeArgumentOffsetsNative<T>() -> usize[]",
+      "visibility": "public",
+      "line": 176,
+      "modifiers": [],
+      "description": {
+        "en": "Return argument boundaries per attribute without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden attribute başına argüman sınırları bilgisini döndürür."
+      },
+      "attributes": "[Native, CppName(wio::runtime::ReflectedTypeAttributeArgumentOffsets)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedTypeAttributeArgumentOffsets",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeArgumentOffsetsNative<T>() -> usize[];",
+      "usage": "Std::Reflect::TypeAttributeArgumentOffsetsNative<T>()"
+    },
+    {
+      "id": "b2148fdfd254344a",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TypeAttributeInfo",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TypeAttributeInfo",
+      "signature": "fn TypeAttributeInfo<T>() -> AttributeInfo[]",
+      "visibility": "public",
+      "line": 178,
+      "modifiers": [],
+      "description": {
+        "en": "Return structured type-attribute records without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden yapısal tür-attribute kayıtları bilgisini döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "AttributeInfo[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns AttributeInfo[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan AttributeInfo[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TypeAttributeInfo<T>() -> AttributeInfo[] {\n            let names = TypeAttributeNamesNative<T>();\n            let stableIds = TypeAttributeStableIdsNative<T>();\n            let retentions = TypeAttributeRetentionsNative<T>();\n            let origins = TypeAttributeOriginsNative<T>();\n            let argumentNames = TypeAttributeArgumentNamesNative<T>();\n            let argumentTypes = TypeAttributeArgumentTypesNative<T>();\n            let argumentValues = TypeAttributeArgumentValuesNative<T>();\n            let argumentDefaults = TypeAttributeArgumentUsedDefaultsNative<T>();\n            let argumentOffsets = TypeAttributeArgumentOffsetsNative<T>();\n\n            mut result: AttributeInfo[] = [];\n            mut attributeIndex = 0usize;\n            while (attributeIndex < names.Count()) {\n                mut info = AttributeInfo();\n                info.name = names[attributeIndex];\n                info.stableTypeId = stableIds[attributeIndex];\n                info.retention = retentions[attributeIndex];\n                info.origin = origins[attributeIndex];\n\n                mut argumentIndex = argumentOffsets[attributeIndex];\n                while (argumentIndex < argumentOffsets[attributeIndex + 1usize]) {\n                    mut argument = AttributeArgumentInfo();\n                    argument.name = argumentNames[argumentIndex];\n                    argument.typeName = argumentTypes[argumentIndex];\n                    argument.value = argumentValues[argumentIndex];\n                    argument.usedDefault = argumentDefaults[argumentIndex] != 0u8;\n                    info.arguments.Push(argument);\n                    argumentIndex += 1usize;\n                }\n                result.Push(info);\n                attributeIndex += 1usize;\n            }\n            return result;\n        \n}",
+      "usage": "Std::Reflect::TypeAttributeInfo<T>()"
+    },
+    {
+      "id": "80d2cd7172fa64e9",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FieldAttributeNamesNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldAttributeNamesNative",
+      "signature": "fn FieldAttributeNamesNative<T>() -> string[]",
+      "visibility": "public",
+      "line": 214,
+      "modifiers": [],
+      "description": {
+        "en": "Return flattened field-attribute names without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden düzleştirilmiş alan-attribute adları bilgisini döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::ReflectedFieldAttributeNames)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedFieldAttributeNames",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldAttributeNamesNative<T>() -> string[];",
+      "usage": "Std::Reflect::FieldAttributeNamesNative<T>()"
+    },
+    {
+      "id": "2169be51a3ec8a99",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FieldAttributeOffsetsNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldAttributeOffsetsNative",
+      "signature": "fn FieldAttributeOffsetsNative<T>() -> usize[]",
+      "visibility": "public",
+      "line": 217,
+      "modifiers": [],
+      "description": {
+        "en": "Return field boundaries in flattened attribute data without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden düz attribute verisinde alan sınırları bilgisini döndürür."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::ReflectedFieldAttributeOffsets)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::ReflectedFieldAttributeOffsets",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldAttributeOffsetsNative<T>() -> usize[];",
+      "usage": "Std::Reflect::FieldAttributeOffsetsNative<T>()"
+    },
+    {
+      "id": "8c20be19371e8020",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FieldAttributes",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FieldAttributes",
+      "signature": "fn FieldAttributes<T>(fieldName: string) -> string[]",
+      "visibility": "public",
+      "line": 220,
+      "modifiers": [],
+      "description": {
+        "en": "Return retained field attributes without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden tutulan alan attribute kayıtları bilgisini döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "fieldName",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fieldName input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde fieldName girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FieldAttributes<T>(fieldName: string) -> string[] {\n            let fields = FieldNames<T>();\n            let names = FieldAttributeNamesNative<T>();\n            let offsets = FieldAttributeOffsetsNative<T>();\n            mut index = 0usize;\n            while (index < fields.Count()) {\n                if (fields[index] == fieldName and offsets.Count() > index + 1usize) {\n                    mut result: string[] = [];\n                    mut cursor = offsets[index];\n                    while (cursor < offsets[index + 1usize]) {\n                        result.Push(names[cursor]);\n                        cursor += 1usize;\n                    }\n                    return result;\n                }\n                index += 1usize;\n            }\n            return [];\n        \n}",
+      "usage": "Std::Reflect::FieldAttributes<T>(fieldName)"
+    },
+    {
+      "id": "c4bce3a45b00f37b",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "MethodBehavioralPipeline",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::MethodBehavioralPipeline",
+      "signature": "fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[]",
+      "visibility": "public",
+      "line": 240,
+      "modifiers": [],
+      "description": {
+        "en": "Return the normalized method behavioral pipeline without granting additional access to stored values.",
+        "tr": "Saklı değerlere ek erişim vermeden normalize metot davranış hattı bilgisini döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "methodName",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The methodName input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde methodName girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "BehavioralProcessorInfo[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns BehavioralProcessorInfo[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan BehavioralProcessorInfo[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[] {\n            let methods = MethodNames<T>();\n            let attributeNames = MethodBehaviorAttributeNamesNative<T>();\n            let processorTypes = MethodBehaviorProcessorTypesNative<T>();\n            let phases = MethodBehaviorPhasesNative<T>();\n            let hooks = MethodBehaviorHooksNative<T>();\n            let modes = MethodBehaviorModesNative<T>();\n            let offsets = MethodBehaviorOffsetsNative<T>();\n\n            mut methodIndex = 0usize;\n            while (methodIndex < methods.Count()) {\n                if (methods[methodIndex] == methodName and offsets.Count() > methodIndex + 1usize) {\n                    mut result: BehavioralProcessorInfo[] = [];\n                    mut cursor = offsets[methodIndex];\n                    while (cursor < offsets[methodIndex + 1usize]) {\n                        mut processor = BehavioralProcessorInfo();\n                        processor.attributeName = attributeNames[cursor];\n                        processor.processorType = processorTypes[cursor];\n                        processor.phase = phases[cursor];\n                        processor.hook = hooks[cursor];\n                        processor.mode = modes[cursor];\n                        result.Push(processor);\n                        cursor += 1usize;\n                    }\n                    return result;\n                }\n                methodIndex += 1usize;\n            }\n            return [];\n        \n}",
+      "usage": "Std::Reflect::MethodBehavioralPipeline<T>(methodName)"
+    },
+    {
+      "id": "b302868be55f654e",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Describe",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Describe",
+      "signature": "fn Describe<T>() -> TypeInfo",
+      "visibility": "public",
+      "line": 271,
+      "modifiers": [],
+      "description": {
+        "en": "Build the reflected type descriptor from the declared metadata.",
+        "tr": "Metadata'dan reflected tür betimleyicisi oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "TypeInfo",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns TypeInfo directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan TypeInfo döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Describe<T>() -> TypeInfo {\n            mut result = TypeInfo();\n            result.name = TypeName<T>();\n            result.kind = TypeKind<T>();\n            result.size = TypeSize<T>();\n            result.alignment = TypeAlignment<T>();\n            result.genericParameters = GenericParameterNames<T>();\n            result.genericArguments = GenericArguments<T>();\n            result.baseTypes = BaseTypes<T>();\n\n            let fieldNames = FieldNames<T>();\n            let fieldTypes = FieldTypes<T>();\n            let fieldAccess = FieldAccess<T>();\n            mut fieldIndex = 0usize;\n            while (fieldIndex < fieldNames.Count()) {\n                mut field = FieldInfo();\n                field.name = fieldNames[fieldIndex];\n                field.typeName = fieldTypes[fieldIndex];\n                field.access = fieldAccess[fieldIndex];\n                result.fields.Push(field);\n                fieldIndex += 1usize;\n            }\n\n            let methodNames = MethodNames<T>();\n            let methodSignatures = MethodSignatures<T>();\n            let methodAccess = MethodAccess<T>();\n            mut methodIndex = 0usize;\n            while (methodIndex < methodNames.Count()) {\n                mut method = MethodInfo();\n                method.name = methodNames[methodIndex];\n                method.signature = methodSignatures[methodIndex];\n                method.access = methodAccess[methodIndex];\n                method.behavioralPipeline = MethodBehavioralPipeline<T>(method.name);\n                result.methods.Push(method);\n                methodIndex += 1usize;\n            }\n            return result;\n        \n}",
+      "usage": "Std::Reflect::Describe<T>()"
+    },
+    {
+      "id": "ccc97c8e8ed3ba9e",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Count",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Count",
+      "signature": "fn Count<T>() -> usize",
+      "visibility": "public",
+      "line": 312,
+      "modifiers": [],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumCount)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumCount",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count<T>() -> usize;",
+      "usage": "Std::Reflect::Count<T>()"
+    },
+    {
+      "id": "2cc724c7ee2b1877",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Name",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Name",
+      "signature": "fn Name<T>(value: T) -> string",
+      "visibility": "public",
+      "line": 316,
+      "modifiers": [],
+      "description": {
+        "en": "Return the declared stored/reflected name.",
+        "tr": "Bildirilen saklı/reflected adı döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumName)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumName",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Name<T>(value: T) -> string;",
+      "usage": "Std::Reflect::Name<T>(value)"
+    },
+    {
+      "id": "b3c53d238bdbf815",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Value",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Value",
+      "signature": "fn Value<T>(index: usize) -> T",
+      "visibility": "public",
+      "line": 320,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
+        "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumValue)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumValue",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Value<T>(index: usize) -> T;",
+      "usage": "Std::Reflect::Value<T>(index)"
+    },
+    {
+      "id": "0685e1223da588ac",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Index",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Index",
+      "signature": "fn Index<T>(value: T) -> isize",
+      "visibility": "public",
+      "line": 324,
+      "modifiers": [],
+      "description": {
+        "en": "Return the declared selected/reflected position.",
+        "tr": "Bildirilen seçilmiş/reflected konumu döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumIndex)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumIndex",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "isize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Index<T>(value: T) -> isize;",
+      "usage": "Std::Reflect::Index<T>(value)"
+    },
+    {
+      "id": "3c2664ccfaea5555",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "UnderlyingType",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::UnderlyingType",
+      "signature": "fn UnderlyingType<T>() -> string",
+      "visibility": "public",
+      "line": 328,
+      "modifiers": [],
+      "description": {
+        "en": "Return the declared underlying enum/flagset type metadata.",
+        "tr": "Bildirilen enum/flagset alt tür metadata'sını döndürür."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumUnderlyingTypeName)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumUnderlyingTypeName",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn UnderlyingType<T>() -> string;",
+      "usage": "Std::Reflect::UnderlyingType<T>()"
+    },
+    {
+      "id": "7f598409237cee51",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Size",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Size",
+      "signature": "fn Size<T>() -> usize",
+      "visibility": "public",
+      "line": 332,
+      "modifiers": [],
+      "description": {
+        "en": "Report the owner's size under the declared units.",
+        "tr": "Sahibin boyutunu belirtilen birimle bildirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumSize)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumSize",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Size<T>() -> usize;",
+      "usage": "Std::Reflect::Size<T>()"
+    },
+    {
+      "id": "8d7ed928b7a0bec6",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "IsValid",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::IsValid",
+      "signature": "fn IsValid<T>(value: T) -> bool",
+      "visibility": "public",
+      "line": 336,
+      "modifiers": [],
+      "description": {
+        "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
+        "tr": "Her bit desenini geçerli saymadan handle/değeri doğrular."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumIsValid)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumIsValid",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsValid<T>(value: T) -> bool;",
+      "usage": "Std::Reflect::IsValid<T>(value)"
+    },
+    {
+      "id": "c835a07f200449b4",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: i8, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 340,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i8 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: i8, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "e409ae4c9a4a18ec",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: i8) -> T",
+      "visibility": "public",
+      "line": 344,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i8 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: i8) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "e32213caec8464d6",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: i16, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 348,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: i16, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "49b1a33c437d0724",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: i16) -> T",
+      "visibility": "public",
+      "line": 352,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: i16) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "6c87b37c747ee4f1",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: i32, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 356,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: i32, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "51e029eafcf17b1f",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: i32) -> T",
+      "visibility": "public",
+      "line": 360,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: i32) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "3869673e7af014fe",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: i64, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 364,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: i64, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "e4fc9c732be724f0",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: i64) -> T",
+      "visibility": "public",
+      "line": 368,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: i64) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "b270a64d6efbae43",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: isize, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 372,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: isize, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "4f84ea4cfe7d872d",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: isize) -> T",
+      "visibility": "public",
+      "line": 376,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: isize) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "df73ffa4873d9c83",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: u8, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 380,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: u8, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "0cdca5c81c6a55a4",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: u8) -> T",
+      "visibility": "public",
+      "line": 384,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: u8) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "d435972b7b2d6e5b",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: u16, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 388,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: u16, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "2eebb830fb80b708",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: u16) -> T",
+      "visibility": "public",
+      "line": 392,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: u16) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "47305d5fcb2e2b5e",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: u32, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 396,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: u32, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "e9203c9d552c7690",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: u32) -> T",
+      "visibility": "public",
+      "line": 400,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: u32) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "1afda42cd1dc7f8c",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: u64, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 404,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: u64, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "7759a782ec397af5",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: u64) -> T",
+      "visibility": "public",
+      "line": 408,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: u64) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "c9dc448a4eb0220d",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValueNative",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValueNative",
+      "signature": "fn TryFromValueNative<T>(value: usize, output: ref T) -> bool",
+      "visibility": "public",
+      "line": 412,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumTryFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumTryFromRaw",
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "output",
+          "type": "ref T",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TryFromValueNative<T>(value: usize, output: ref T) -> bool;",
+      "usage": "Std::Reflect::TryFromValueNative<T>(value, output)"
+    },
+    {
+      "id": "1c898278e5666a6c",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "FromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::FromValue",
+      "signature": "fn FromValue<T>(value: usize) -> T",
+      "visibility": "public",
+      "line": 416,
+      "modifiers": [],
+      "description": {
+        "en": "Convert an underlying enum/flagset representation through the validation contract.",
+        "tr": "Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::EnumFromRaw)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": true,
+      "nativeSymbol": "wio::runtime::EnumFromRaw",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FromValue<T>(value: usize) -> T;",
+      "usage": "Std::Reflect::FromValue<T>(value)"
+    },
+    {
+      "id": "e8b036eed8b27384",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: i8) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 418,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i8 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: i8) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "25ed4c72aa15f7e2",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: i16) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 424,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: i16) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "82c7420d0c82707c",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: i32) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 430,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: i32) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "65c8d7926ec7b2a4",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: i64) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 436,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: i64) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "a414c7d5432d8070",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: isize) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 442,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: isize) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "db91146fc751625e",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: u8) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 448,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: u8) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "1fc69e89f1115b5a",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: u16) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 454,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: u16) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "77e8ccbfa0d385ba",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: u32) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 460,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u32 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: u32) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "27ba554973d56497",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: u64) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 466,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: u64) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "1de94c1ccc83bbec",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "TryFromValue",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::TryFromValue",
+      "signature": "fn TryFromValue<T>(value: usize) -> Std::Option<T>",
+      "visibility": "public",
+      "line": 472,
+      "modifiers": [],
+      "description": {
+        "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
+        "tr": "İşlemi dener: Alttaki enum/flagset gösterimini doğrulama sözleşmesiyle çevirir. Status ve çıktı parametrelerini inceleyin."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": true,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn TryFromValue<T>(value: usize) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "usage": "Std::Reflect::TryFromValue<T>(value)"
+    },
+    {
+      "id": "294c598c96a33b55",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Has",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Has",
+      "signature": "fn Has<T>(value: T, mask: T) -> bool",
+      "visibility": "public",
+      "line": 478,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether all requested members/bits are present.",
+        "tr": "İstenen üye/bitlerin tümünün varlığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "mask",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The mask input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde mask girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Has<T>(value: T, mask: T) -> bool {\n            return (value & mask) == mask;\n        \n}",
+      "usage": "Std::Reflect::Has<T>(value, mask)"
+    },
+    {
+      "id": "1fd0c056c14b8f45",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "HasAny",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::HasAny",
+      "signature": "fn HasAny<T>(value: T, mask: T) -> bool",
+      "visibility": "public",
+      "line": 482,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether at least one requested bit is present.",
+        "tr": "İstenen bitlerden en az birinin varlığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "mask",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The mask input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde mask girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn HasAny<T>(value: T, mask: T) -> bool {\n            return (value & mask) != (mask ^ mask);\n        \n}",
+      "usage": "Std::Reflect::HasAny<T>(value, mask)"
+    },
+    {
+      "id": "adf8e51bcf2b641f",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "With",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::With",
+      "signature": "fn With<T>(value: T, mask: T) -> T",
+      "visibility": "public",
+      "line": 486,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value containing the specified addition.",
+        "tr": "Belirtilen eklemeyi içeren değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "mask",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The mask input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde mask girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn With<T>(value: T, mask: T) -> T {\n            return value | mask;\n        \n}",
+      "usage": "Std::Reflect::With<T>(value, mask)"
+    },
+    {
+      "id": "a21a0d07212ebd2d",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Without",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Without",
+      "signature": "fn Without<T>(value: T, mask: T) -> T",
+      "visibility": "public",
+      "line": 490,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value without the specified member/bits.",
+        "tr": "Belirtilen üye/bitler olmadan değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "mask",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The mask input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde mask girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Without<T>(value: T, mask: T) -> T {\n            return value ^ (value & mask);\n        \n}",
+      "usage": "Std::Reflect::Without<T>(value, mask)"
+    },
+    {
+      "id": "8e7866fe8dd8cf8b",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Toggle",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Toggle",
+      "signature": "fn Toggle<T>(value: T, mask: T) -> T",
+      "visibility": "public",
+      "line": 494,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the flagset value with the supplied bits inverted.",
+        "tr": "Verilen bitleri terslenmiş flagset değeri üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "mask",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The mask input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde mask girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Toggle<T>(value: T, mask: T) -> T {\n            return value ^ mask;\n        \n}",
+      "usage": "Std::Reflect::Toggle<T>(value, mask)"
+    },
+    {
+      "id": "f8101de954b0aedd",
+      "module": "Reflect",
+      "kind": "function",
+      "name": "Clear",
+      "owner": "Std::Reflect",
+      "qualified": "Std::Reflect::Clear",
+      "signature": "fn Clear<T>(value: T) -> T",
+      "visibility": "public",
+      "line": 498,
+      "modifiers": [],
+      "description": {
+        "en": "Clear the receiver or produce the cleared value as its signature specifies.",
+        "tr": "İmzasına göre alıcıyı temizler veya temizlenmiş değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Clear<T>(value: T) -> T {\n            return value ^ value;\n        \n}",
+      "usage": "Std::Reflect::Clear<T>(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/reflect.wio",
+      "code": "use Std::Reflect as Reflect;\n\ncomponent Position {\n    public x: f64;\n    public y: f64;\n}\n\nfn Entry() -> i32 {\n    return Reflect::FieldCount<Position>() == 2usize ? 0 : 1;\n}\n"
+    }
+  ]
+}

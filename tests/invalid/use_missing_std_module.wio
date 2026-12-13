@@ -1,4 +1,4 @@
-use std::missing_std_module as missing;
+use Std::missing_std_module as missing;
 
 fn Entry(args: string[]) -> i32 {
     return 0;

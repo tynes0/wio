@@ -29,13 +29,13 @@ class ManifestParser(unittest.TestCase):
         options.scratch.mkdir(parents=True, exist_ok=True)
         self.root = Path(tempfile.mkdtemp(prefix=self._testMethodName + "-", dir=options.scratch))
         self.manifest = self.root / "wio.makewio"
-        (self.root / "main.wio").write_text('''use std::console as console;
+        (self.root / "main.wio").write_text('''use Std::Console as Console;
 fn Entry(args: string[]) -> i32
 {
-    console::PrintLine!(args[1usize]);
-    console::PrintLine!(args[2usize]);
-    console::PrintLine!(args[3usize]);
-    console::PrintLine!(args[4usize]);
+    Console::PrintLine!(args[1usize]);
+    Console::PrintLine!(args[2usize]);
+    Console::PrintLine!(args[3usize]);
+    Console::PrintLine!(args[4usize]);
     return 0;
 }
 ''', encoding="utf-8")

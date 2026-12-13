@@ -17,7 +17,7 @@ fn FrameCount() -> u64;
 Attribute bildirimi parametre, hedef ve retention belirtir. Politikalar tekrar,
 kalıtım, gereksinim, çakışma, özel grup, birlikte kullanılabilirlik ve işlemci
 sırasını sınırlar. Native/export dahil derleyicinin tanıdığı tüm mevcut bildirimler
-`std::attribute` içindedir. İşlemci interface'i uygulanan sözleşmedir; derleyici
+`Std::Attribute` içindedir. İşlemci interface'i uygulanan sözleşmedir; derleyici
 içine keyfi müdahale izni değildir.
 
 ## Davranış aşamaları
@@ -31,7 +31,7 @@ reddedilir; async pre/post/finally desteklenen askıya alma/temizlik sözleşmes
 Canlılık koruması, payload döndürmeyen callback öncesi native eşi denetleyebilir:
 
 ```wio
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 interface Alive {
     fn IsAlive() -> bool;
@@ -125,7 +125,7 @@ tekrar kuralını atlayamaz.
 | `Start`, `Update`, `Close` | Birbiriyle denetlenen application yaşam döngüsü rolleri |
 | `Fixed`, `Main`, `Worker` | Sabit adım frekansı ve handler bağlılığı; Main/Worker çakışır |
 
-[Std referansı](stdlib.md), `std::attribute` içindeki her bildirim, parametre,
+[Std referansı](stdlib.md), `Std::Attribute` içindeki her bildirim, parametre,
 varsayılan, hedef ve politikayı içerir. Belgelenen built-in takma adlar kabul
 edilir; kullanıcı adları normal büyük/küçük harf duyarlı kimliğini korur.
 

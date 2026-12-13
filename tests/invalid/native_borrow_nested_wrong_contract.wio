@@ -1,4 +1,4 @@
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 [Native]
 fn Wrong(value: ref u32[]) -> ref i32[];
 fn Entry() -> i32 { return 0; }

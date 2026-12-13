@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::reflect as reflect;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 attribute entity(name: string) for component retain runtime scoped;
 
@@ -18,10 +18,10 @@ realm Bounded {
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(reflect::TypeAttributes<Persistent::First>()[0usize], "entity(persistent)", "persistent scoped attribute");
-    assert::ExpectEqual(reflect::TypeAttributes<Persistent::Second>()[0usize], "entity(persistent)", "persistent scope remainder");
-    assert::ExpectEqual(reflect::TypeAttributes<Bounded::Inside>()[0usize], "entity(bounded)", "bounded scoped attribute");
-    assert::Expect(reflect::TypeAttributes<Bounded::Outside>().Empty(), "bounded attribute does not leak");
-    console::PrintLine("attribute-scoped-activation-ok");
+    Assert::ExpectEqual(Reflect::TypeAttributes<Persistent::First>()[0usize], "entity(persistent)", "persistent scoped attribute");
+    Assert::ExpectEqual(Reflect::TypeAttributes<Persistent::Second>()[0usize], "entity(persistent)", "persistent scope remainder");
+    Assert::ExpectEqual(Reflect::TypeAttributes<Bounded::Inside>()[0usize], "entity(bounded)", "bounded scoped attribute");
+    Assert::Expect(Reflect::TypeAttributes<Bounded::Outside>().Empty(), "bounded attribute does not leak");
+    Console::PrintLine("attribute-scoped-activation-ok");
     return 0;
 }

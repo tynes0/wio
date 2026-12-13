@@ -124,7 +124,7 @@
     {
       "section": "string",
       "group": "Reading and searching — no mutable receiver required",
-      "signature": "Get(index: usize) -> std::Option<char>",
+      "signature": "Get(index: usize) -> Std::Option<char>",
       "description": "`Some` for a valid index, otherwise `None`.",
       "requirement": "",
       "descriptionTr": "Geçerli indiste `Some`; aksi durumda `None`."
@@ -700,7 +700,7 @@
     {
       "section": "Arrays: T[] and [T; N]",
       "group": "Shared by both array types — no mutable receiver required",
-      "signature": "Get(index: usize) -> std::Option<T>",
+      "signature": "Get(index: usize) -> Std::Option<T>",
       "description": "`Some` for a valid index, otherwise `None`, including an empty array. Returned components/arrays are value snapshots; object payloads retain their identity. `At` remains strict and is not the same absence contract. Object-return field chains evaluate each receiver once and preserve the temporary owner's lifetime.",
       "requirement": "",
       "descriptionTr": "Geçerli indiste `Some`; boş dizi dahil diğer durumlarda `None`. Dönen component/diziler değer kopyasıdır; object payload'ları kimliğini korur. `At` katı sınır denetimi yapar; aynı yokluk sözleşmesi değildir. Object döndüren alan zincirlerinde her alıcı bir kez değerlendirilir ve geçici sahibin yaşam süresi korunur."
@@ -940,7 +940,7 @@
     {
       "section": "Dictionaries: Dict<K, V> and Tree<K, V>",
       "group": "Shared — no mutable receiver required",
-      "signature": "Get(key: K) -> std::Option<V>",
+      "signature": "Get(key: K) -> Std::Option<V>",
       "description": "`Some` if the key exists, otherwise `None`.",
       "requirement": "",
       "descriptionTr": "Anahtar varsa `Some`; aksi durumda `None`."
@@ -1228,7 +1228,7 @@
     {
       "section": "Async: coroutine<T> and coroutine<void>",
       "group": "",
-      "signature": "Poll() -> std::async::TaskPoll<T>",
+      "signature": "Poll() -> Std::Async::TaskPoll<T>",
       "description": "Retrieves status, optional result and failure information without waiting.",
       "requirement": "",
       "descriptionTr": "Beklemeden durum, isteğe bağlı sonuç ve hata bilgisini alır."
@@ -1236,7 +1236,7 @@
     {
       "section": "Async: coroutine<T> and coroutine<void>",
       "group": "",
-      "signature": "Within(milliseconds: u64) -> coroutine<std::Option<T>>",
+      "signature": "Within(milliseconds: u64) -> coroutine<Std::Option<T>>",
       "description": "Async operation producing `Some` on success or `None` on timeout.",
       "requirement": "",
       "descriptionTr": "Başarıda `Some`, timeout'ta `None` üreten async işlem."
@@ -1276,7 +1276,7 @@
     {
       "section": "Async: coroutine<T> and coroutine<void>",
       "group": "",
-      "signature": "Poll() -> std::async::VoidTaskPoll",
+      "signature": "Poll() -> Std::Async::VoidTaskPoll",
       "description": "Status and failure information without a result value.",
       "requirement": "",
       "descriptionTr": "Sonuç değeri olmadan durum ve hata bilgisi."

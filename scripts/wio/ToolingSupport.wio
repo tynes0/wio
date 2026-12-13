@@ -1,0 +1,110 @@
+realm ToolingSupport {
+    use Std::Result as Results;
+    use Std::FileSystem as FileSystem;
+    use Std::Path as Path;
+
+    component ToolchainInfo {
+        repoRoot: string;
+        buildDir: string;
+        config: string;
+        buildRoot: string;
+        interopDir: string;
+        wioExe: string;
+        runtimeStaticLibrary: string;
+    }
+
+    fn ToolError<T>(message: string) -> Std::Result<T> {
+        return Std::Err<T>(Std::MakeResultError(Std::ResultDomain::runtime, 1, message));
+    }
+
+    fn HasFlag(args: string[], name: string) -> bool {
+        for arg in args {
+            if (arg == name) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    fn OptionValueOr(args: string[], name: string, fallback: string) -> string {
+        mut index = 0usize;
+        while (index < args.Count()) {
+            if (args[index] == name) {
+                let nextIndex = index + 1usize;
+                if (nextIndex < args.Count()) {
+                    return args[nextIndex];
+                }
+
+                return fallback;
+            }
+
+            index += 1usize;
+        }
+
+        return fallback;
+    }
+
+    fn RequireOption(args: string[], name: string, label: string) -> Std::Result<string> {
+        mut index = 0usize;
+        while (index < args.Count()) {
+            if (args[index] == name) {
+                let nextIndex = index + 1usize;
+                if (nextIndex < args.Count()) {
+                    return Std::Ok<string>(args[nextIndex]);
+                }
+
+                return ToolError<string>($"Missing value for ${label}.");
+            }
+
+            index += 1usize;
+        }
+
+        return ToolError<string>($"Missing required ${label} option.");
+    }
+
+    fn CollectOptionValues(args: string[], name: string) -> string[] {
+        mut values: string[] = [];
+        mut index = 0usize;
+        while (index < args.Count()) {
+            if (args[index] == name) {
+                let nextIndex = index + 1usize;
+                if (nextIndex < args.Count()) {
+                    values.Push(args[nextIndex]);
+                    index = nextIndex + 1usize;
+                    continue;
+                }
+            }
+
+            index += 1usize;
+        }
+
+        return values;
+    }
+
+    fn ResolveExistingFile(repoRoot: string, value: string, label: string) -> Std::Result<string> {
+        let resolved = Path::AbsoluteFromRaw(repoRoot, value);
+        if (not FileSystem::Exists(resolved) or not FileSystem::IsFile(resolved)) {
+            return ToolError<string>($"${label} was not found: ${resolved}");
+        }
+
+        return Std::Ok<string>(resolved);
+    }
+
+    fn FindExistingPath(candidates: string[]) -> string {
+        for candidate in candidates {
+            if (candidate != "" and FileSystem::Exists(candidate)) {
+                return candidate;
+            }
+        }
+
+        return "";
+    }
+
+    fn FindRuntimeStaticLibrary(repoRoot: string, buildDir: string) -> string {
+        return FindExistingPath([
+            Path::JoinAll([repoRoot, buildDir, "runtime", "backend", "libwio_runtime.a"]),
+            Path::JoinAll([repoRoot, buildDir, "runtime", "libwio_runtime.a"])
+        ]);
+    }
+}

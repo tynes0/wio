@@ -1,8 +1,8 @@
-use std::builders as builders;
+use Std::Builders as Builders;
 
 fn Entry() -> i32
 {
-    let builder = builders::StringBuilder();
+    let builder = Std::StringBuilder();
     builder.Append<string>("explicit numeric specialization must reject strings");
     return 0;
 }

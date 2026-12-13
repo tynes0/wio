@@ -1,7 +1,7 @@
-use std::net as net;
+use Std::Net as Net;
 
 fn Entry() -> i32 {
     // Parsing a URI does not open a network connection.
-    let uri = net::ParseUri!("https://example.com:443/path");
+    let uri = Net::ParseUri!("https://example.com:443/path");
     return uri.host == "example.com" and uri.port == 443u16 ? 0 : 1;
 }

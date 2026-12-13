@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 object Box<T> {
     public value: T;
@@ -13,7 +13,7 @@ object Box<T> {
 
     public fn Mirror<U>(incoming: U) -> T {
         let chosen = self.Select(incoming);
-        console::Print($"Generic method inner: ${chosen}\n");
+        Console::Print($"Generic method inner: ${chosen}\n");
         return self.value;
     }
 }
@@ -23,6 +23,6 @@ fn Entry() -> i32 {
     let explicit = box.Select<string>("wio");
     let deduced = box.Select(42);
     let mirrored = box.Mirror<bool>(true);
-    console::Print($"Generic methods: ${explicit}, ${deduced}, ${mirrored}");
+    Console::Print($"Generic methods: ${explicit}, ${deduced}, ${mirrored}");
     return 0;
 }

@@ -12,7 +12,7 @@ Wio 0.10.
 - default initialization for components
 - `Result<T>` for filesystem, JSON, regex, and report failures
 - `Option<T>` for JSON fields, semantic versions, arrays, and collections
-- packed `std::semver::Version` plus component extensions
+- packed `Std::SemVer::Version` plus component extensions
 - ordinary integer const generics through `FixedWindow<T, const N>`
 - ordinary component extensions through `FileAudit.Summary()`
 - declaration-level native POD components

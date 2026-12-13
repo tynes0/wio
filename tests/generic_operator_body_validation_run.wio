@@ -1,8 +1,8 @@
-use std::assert as assert;
-use std::console as console;
-use std::traits as traits;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Traits as Traits;
 
-@Apply(traits::IsNumeric<T>)
+@Apply(Traits::IsNumeric<T>)
 component Vector2Base<T> {
     x: T;
     y: T;
@@ -16,8 +16,8 @@ component Vector2Base<T> {
 fn Entry() -> i32 {
     let vecValue = Vector2Base<f32>(12.0f, 15.0f);
     let vec = -vecValue;
-    assert::ExpectEqual(vec.x, -12.0f, "generic component operator bodies should validate with concrete numeric instantiations");
-    assert::ExpectEqual(vec.y, -15.0f, "generic component operator bodies should preserve concrete owner bindings");
-    console::PrintLine("generic-operator-body-validation-ok");
+    Assert::ExpectEqual(vec.x, -12.0f, "generic component operator bodies should validate with concrete numeric instantiations");
+    Assert::ExpectEqual(vec.y, -15.0f, "generic component operator bodies should preserve concrete owner bindings");
+    Console::PrintLine("generic-operator-body-validation-ok");
     return 0;
 }

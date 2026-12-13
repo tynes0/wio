@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 component Counter {
     value: i32;
@@ -19,13 +19,13 @@ fn Entry() -> i32 {
     mut counter = Counter();
     let lazy = true ? Bump(ref counter, 4) : Bump(ref counter, 100);
 
-    assert::ExpectEqual(low, 10, "true branch should be selected");
-    assert::ExpectEqual(high, 20, "false branch should be selected");
-    assert::ExpectEqual(nested, 2, "conditional operator should associate right-to-left");
-    assert::ExpectEqual(logicalPrecedence, "yes", "logical OR should bind before conditional");
-    assert::ExpectEqual(lazy, 4, "selected expression should produce the value");
-    assert::ExpectEqual(counter.value, 4, "unselected branch must not be evaluated");
+    Assert::ExpectEqual(low, 10, "true branch should be selected");
+    Assert::ExpectEqual(high, 20, "false branch should be selected");
+    Assert::ExpectEqual(nested, 2, "conditional operator should associate right-to-left");
+    Assert::ExpectEqual(logicalPrecedence, "yes", "logical OR should bind before conditional");
+    Assert::ExpectEqual(lazy, 4, "selected expression should produce the value");
+    Assert::ExpectEqual(counter.value, 4, "unselected branch must not be evaluated");
 
-    console::Print("Conditional operator: ok");
+    Console::Print("Conditional operator: ok");
     return 0;
 }

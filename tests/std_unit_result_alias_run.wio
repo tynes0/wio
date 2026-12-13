@@ -1,49 +1,49 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
-fn RootSuccess() -> std::UnitResult {
-    return std::OkUnit();
+fn RootSuccess() -> Std::UnitResult {
+    return Std::OkUnit();
 }
 
-fn RootFailure() -> std::UnitResult {
-    return std::ErrUnit(std::MakeResultError(
-        std::ResultDomain::custom,
+fn RootFailure() -> Std::UnitResult {
+    return Std::ErrUnit(Std::MakeResultError(
+        Std::ResultDomain::custom,
         77,
         "unit failure"
     ));
 }
 
-fn RealmSuccess() -> std::result::UnitResult {
-    return std::result::OkUnit();
+fn RealmSuccess() -> Std::UnitResult {
+    return Std::Results::OkUnit();
 }
 
-fn RealmFailure() -> std::result::UnitResult {
-    return std::result::ErrUnit(std::result::MakeError(
-        std::ResultDomain::custom,
+fn RealmFailure() -> Std::UnitResult {
+    return Std::Results::ErrUnit(Std::Results::MakeError(
+        Std::ResultDomain::custom,
         78,
         "realm unit failure"
     ));
 }
 
-fn PropagateSuccess() -> std::UnitResult {
+fn PropagateSuccess() -> Std::UnitResult {
     RootSuccess?();
     RealmSuccess?();
-    return std::OkUnit();
+    return Std::OkUnit();
 }
 
 fn Entry() -> i32 {
-    assert::Expect(RootSuccess().IsOk(), "root UnitResult should preserve success");
-    assert::Expect(RealmSuccess().IsOk(), "realm UnitResult should preserve success");
-    assert::Expect(PropagateSuccess().IsOk(), "UnitResult should support propagation sugar");
+    Assert::Expect(RootSuccess().IsOk(), "root UnitResult should preserve success");
+    Assert::Expect(RealmSuccess().IsOk(), "realm UnitResult should preserve success");
+    Assert::Expect(PropagateSuccess().IsOk(), "UnitResult should support propagation sugar");
 
     let rootError = RootFailure();
-    assert::Expect(rootError.IsError(), "root ErrUnit should preserve failure");
-    assert::ExpectEqual(rootError.ErrorValue().code, 77, "root ErrUnit should preserve the error code");
+    Assert::Expect(rootError.IsError(), "root ErrUnit should preserve failure");
+    Assert::ExpectEqual(rootError.ErrorValue().code, 77, "root ErrUnit should preserve the error code");
 
     let realmError = RealmFailure();
-    assert::Expect(realmError.IsError(), "realm ErrUnit should preserve failure");
-    assert::ExpectEqual(realmError.ErrorValue().code, 78, "realm ErrUnit should preserve the error code");
+    Assert::Expect(realmError.IsError(), "realm ErrUnit should preserve failure");
+    Assert::ExpectEqual(realmError.ErrorValue().code, 78, "realm ErrUnit should preserve the error code");
 
-    console::PrintLine!("std-unit-result-alias-ok");
+    Console::PrintLine!("std-unit-result-alias-ok");
     return 0;
 }

@@ -6,10 +6,10 @@ and into Wio itself.
 Run these tools through the repo-local CLI:
 
 ```powershell
-build\app\Debug\wio.exe file run .\scripts\wio\print_file.wio
-build\app\Debug\wio.exe file run .\scripts\wio\line_count.wio
-build\app\Debug\wio.exe file run .\scripts\wio\run_host_interop.wio -- --help
-build\app\Debug\wio.exe file run .\scripts\wio\run_hybrid_arena_demo.wio -- --help
+build\app\Debug\wio.exe file run .\scripts\wio\PrintFile.wio
+build\app\Debug\wio.exe file run .\scripts\wio\LineCount.wio
+build\app\Debug\wio.exe file run .\scripts\wio\RunHostInterop.wio -- --help
+build\app\Debug\wio.exe file run .\scripts\wio\RunHybridArenaDemo.wio -- --help
 ```
 
 Current intent:

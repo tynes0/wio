@@ -1,4 +1,4 @@
-use std::assert as assert;
+use Std::Assert as Assert;
 
 fn Append(values: ref string[]) {
     values.Push("c");
@@ -11,11 +11,11 @@ fn Put(values: ref Dict<string, i32>) {
 fn Entry(args: string[]) -> i32 {
     mut values: string[] = ["a", "b"];
     Append(ref values);
-    assert::ExpectEqual(values.Count(), 3usize, "ref mut array receiver should allow Push");
-    assert::ExpectEqual(values.Last(), "c", "ref mut array receiver should update content");
+    Assert::ExpectEqual(values.Count(), 3usize, "ref mut array receiver should allow Push");
+    Assert::ExpectEqual(values.Last(), "c", "ref mut array receiver should update content");
 
     mut dict: Dict<string, i32> = {};
     Put(ref dict);
-    assert::ExpectEqual(dict.At("answer"), 42, "ref mut dict receiver should allow Set");
+    Assert::ExpectEqual(dict.At("answer"), 42, "ref mut dict receiver should allow Set");
     return 0;
 }

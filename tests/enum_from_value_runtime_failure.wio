@@ -1,4 +1,4 @@
-use std::reflect as reflect;
+use Std::Reflect as Reflect;
 
 enum State {
     idle = 0,
@@ -6,6 +6,6 @@ enum State {
 };
 
 fn Entry() -> i32 {
-    let state = reflect::FromValue<State>(99);
+    let state = Reflect::FromValue<State>(99);
     return state.Value();
 }

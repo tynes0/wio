@@ -1,5 +1,5 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 mut trace = "";
 
@@ -69,6 +69,6 @@ fn Entry() -> i32
 {
     Skipped(Owner());
     let result = Changed(Owner());
-    console::PrintLine(trace);
+    Console::PrintLine(trace);
     return result == 99 and trace == "owner>guard>guard-drop>owner-drop>owner>replace>replace-drop>owner-drop>" ? 0 : 1;
 }

@@ -1,39 +1,39 @@
-use std::collections as collections;
-use std::console as console;
-use std::fs as fs;
-use std::path as path;
+use Std::Collections as Collections;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
 
 fn Entry() -> i32 {
-    let base = path::Join4("build", "wio_std", "path_fs", "surface");
-    let sourcePath = path::Join3(base, "data", "note.txt");
+    let base = Path::Join4("build", "wio_std", "path_fs", "surface");
+    let sourcePath = Path::Join3(base, "data", "note.txt");
 
-    let ensured = fs::EnsureParentDirectory(sourcePath).IsOk();
-    let wrote = fs::WriteTextEnsured(sourcePath, "alpha\nbeta").IsOk();
-    let appended = fs::AppendLine(sourcePath, "gamma").IsOk();
-    let lines = fs::ReadLines!(sourcePath);
+    let ensured = FileSystem::EnsureParentDirectory(sourcePath).IsOk();
+    let wrote = FileSystem::WriteTextEnsured(sourcePath, "alpha\nbeta").IsOk();
+    let appended = FileSystem::AppendLine(sourcePath, "gamma").IsOk();
+    let lines = FileSystem::ReadLines!(sourcePath);
     let lineCount: i32 = lines.Count() fit i32;
     let empty: string = "";
-    let lastLine = collections::LastOr(lines, empty);
+    let lastLine = Collections::LastOr(lines, empty);
 
-    let copiedPath = path::ChangeExtension(sourcePath, ".log");
-    let copied = fs::CopyFileEnsured(sourcePath, copiedPath).IsOk();
+    let copiedPath = Path::ChangeExtension(sourcePath, ".log");
+    let copied = FileSystem::CopyFileEnsured(sourcePath, copiedPath).IsOk();
 
-    let movedPath = path::Join3(base, "logs", "final.log");
-    let moved = fs::MoveFileEnsured(copiedPath, movedPath).IsOk();
+    let movedPath = Path::Join3(base, "logs", "final.log");
+    let moved = FileSystem::MoveFileEnsured(copiedPath, movedPath).IsOk();
 
-    let absoluteBase = path::Absolute!(base);
-    let absoluteMoved = path::Absolute!(movedPath);
-    let relative = path::RelativeTo!(absoluteMoved, absoluteBase);
-    let segments = path::Segments(relative);
-    let lastSegment = collections::LastOr(segments, empty);
-    let depth: i32 = path::Depth(relative) fit i32;
-    let parentName = path::FileName(path::Ancestor(absoluteMoved, 1));
-    let rebuilt = path::AbsoluteFrom!(absoluteBase, relative);
-    let same = path::Equivalent(absoluteMoved, rebuilt);
+    let absoluteBase = Path::Absolute!(base);
+    let absoluteMoved = Path::Absolute!(movedPath);
+    let relative = Path::RelativeTo!(absoluteMoved, absoluteBase);
+    let segments = Path::Segments(relative);
+    let lastSegment = Collections::LastOr(segments, empty);
+    let depth: i32 = Path::Depth(relative) fit i32;
+    let parentName = Path::FileName(Path::Ancestor(absoluteMoved, 1));
+    let rebuilt = Path::AbsoluteFrom!(absoluteBase, relative);
+    let same = Path::Equivalent(absoluteMoved, rebuilt);
 
-    let summary = fs::ReadTextTrimmed!(movedPath).Replace("\n", "|");
-    let deleted = fs::DeleteIfExists(sourcePath).IsOk() and fs::DeleteIfExists(movedPath).IsOk();
+    let summary = FileSystem::ReadTextTrimmed!(movedPath).Replace("\n", "|");
+    let deleted = FileSystem::DeleteIfExists(sourcePath).IsOk() and FileSystem::DeleteIfExists(movedPath).IsOk();
 
-    console::Print($"Std path/fs surface: ${ensured}/${wrote}/${appended}/${lineCount}/${lastLine}/${copied}/${moved}/${relative}/${lastSegment}/${depth}/${parentName}/${same}/${summary}/${deleted}");
+    Console::Print($"Std path/fs surface: ${ensured}/${wrote}/${appended}/${lineCount}/${lastLine}/${copied}/${moved}/${relative}/${lastSegment}/${depth}/${parentName}/${same}/${summary}/${deleted}");
     return 0;
 }

@@ -6,7 +6,7 @@ duyarlıdır. Yerleşik attribute takma adları belgelenmiş bir istisnadır; t�
 isimlerin harf duyarsız olduğu anlamına gelmez.
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 // A realm qualifies names; it does not allocate an object.
 realm demo {
@@ -16,7 +16,7 @@ realm demo {
 }
 
 fn Entry() -> i32 {
-    console::PrintLine!(demo::Twice(21));
+    Console::PrintLine!(demo::Twice(21));
     return 0;
 }
 ```
@@ -25,7 +25,7 @@ fn Entry() -> i32 {
 
 `realm::Name`, realm veya tür düzeyindeki ismi; `value.member`, bir örneğin alanını
 ya da metodunu seçer. İçe aktarılan modül yolu ile bildirilen realm aynı olmak
-zorunda değildir. `use std::vector` ifadesinden `std::vector` adlı realm bulunduğu
+zorunda değildir. `use Std::Vector` ifadesinden `Std::Vector` adlı realm bulunduğu
 sonucunu çıkarmayın; API'nin tam sahibine bakın. [Import](modules.md) bölümü ad
 çözümleme ve takma adları açıklar.
 

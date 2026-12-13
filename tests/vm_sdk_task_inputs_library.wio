@@ -1,6 +1,6 @@
-realm std
+realm Std
 {
-    realm async {}
+    realm Async {}
 }
 
 [native, CppName(wio::runtime::AsyncSleep)]

@@ -27,7 +27,7 @@ Count ve indisler byte birimindedir. Slice başlangıç/sayı alır; başlangı�
 | `LastIndexOfChar(value: char) -> isize` | Son char indisi; yoksa `-1`.  |
 | `First() -> char` | İlk byte; boş string hatadır.  |
 | `Last() -> char` | Son byte; boş string hatadır.  |
-| `Get(index: usize) -> std::Option<char>` | Geçerli indiste `Some`; aksi durumda `None`.  |
+| `Get(index: usize) -> Std::Option<char>` | Geçerli indiste `Some`; aksi durumda `None`.  |
 | `At(index: usize) -> char` | Doğrudan byte erişimi; geçersiz indis hatadır.  |
 | `GetOr(index: usize, fallback: char) -> char` | Geçersiz indiste kullanılan yedek char.  |
 ### Yeni değer üreten işlemler — mut alıcı gerekmez
@@ -127,7 +127,7 @@ A tam alıcı türüdür: Clone/Sorted/Reversed sabit boyutu korur; Slice/Take/S
 | `LastIndexOf(value: T) -> isize` | Eşitlik desteği ister; son indis veya `-1`.  |
 | `First() -> T` | İlk eleman; boş dizi hatadır.  |
 | `Last() -> T` | Son eleman; boş dizi hatadır.  |
-| `Get(index: usize) -> std::Option<T>` | Geçerli indiste `Some`; boş dizi dahil diğer durumlarda `None`. Dönen component/diziler değer kopyasıdır; object payload'ları kimliğini korur. `At` katı sınır denetimi yapar; aynı yokluk sözleşmesi değildir. Object döndüren alan zincirlerinde her alıcı bir kez değerlendirilir ve geçici sahibin yaşam süresi korunur.  |
+| `Get(index: usize) -> Std::Option<T>` | Geçerli indiste `Some`; boş dizi dahil diğer durumlarda `None`. Dönen component/diziler değer kopyasıdır; object payload'ları kimliğini korur. `At` katı sınır denetimi yapar; aynı yokluk sözleşmesi değildir. Object döndüren alan zincirlerinde her alıcı bir kez değerlendirilir ve geçici sahibin yaşam süresi korunur.  |
 | `At(index: usize) -> T` | Geçersiz indis hatadır.  |
 | `GetOr(index: usize, fallback: T) -> T` | Geçersiz indiste kullanılan yedek değer.  |
 | `Clone() -> A` | Dizi değerini kopyalar; elemanları otomatik derin kopyalamaz.  |
@@ -174,7 +174,7 @@ Dict dolaşımı sırasızdır; Tree anahtar sırasını izler. D tam alıcı s�
 | `Empty() -> bool` | Sözlüğün boş olup olmadığı.  |
 | `ContainsKey(key: K) -> bool` | Anahtarın var olup olmadığı.  |
 | `ContainsValue(value: V) -> bool` | `V` için yerleşik eşitlik desteği ister.  |
-| `Get(key: K) -> std::Option<V>` | Anahtar varsa `Some`; aksi durumda `None`.  |
+| `Get(key: K) -> Std::Option<V>` | Anahtar varsa `Some`; aksi durumda `None`.  |
 | `At(key: K) -> V` | Eksik anahtar hatadır.  |
 | `GetOr(key: K, fallback: V) -> V` | Eksik anahtarda kullanılan yedek değer.  |
 | `TryGet(key: K, outValue: ref V) -> bool` | Bulunursa çıktı parametresine yazar ve `true` döndürür; yoksa çıktıyı değiştirmez.  |
@@ -228,7 +228,7 @@ F somut flagset türüdür. İşlemler mut istemeden değer veya gözlem döndü
 
 ## Coroutine üyeleri
 
-Timeout argümanı milisaniyedir. Mut gerekmemesi saflık demek değildir; handle'lar task durumunu paylaşır. WaitFor/Block çağıran thread'i bekletir; Poll beklemez. Within task döndürür; değer sonucunda Option kullanır ve timeout'ta kaynağa iptal ister. Hata/iptal başarılı None değildir. Poll/Within std::async bildirimlerini, değer Within ayrıca Option ister. Coroutine<void> belirtilen dönüşleri değiştirir; diğer üyeler değer task'ıyla aynıdır.
+Timeout argümanı milisaniyedir. Mut gerekmemesi saflık demek değildir; handle'lar task durumunu paylaşır. WaitFor/Block çağıran thread'i bekletir; Poll beklemez. Within task döndürür; değer sonucunda Option kullanır ve timeout'ta kaynağa iptal ister. Hata/iptal başarılı None değildir. Poll/Within Std::Async bildirimlerini, değer Within ayrıca Option ister. Coroutine<void> belirtilen dönüşleri değiştirir; diğer üyeler değer task'ıyla aynıdır.
 
 | İmza | Davranış ve dönüş |
 | --- | --- |
@@ -239,13 +239,13 @@ Timeout argümanı milisaniyedir. Mut gerekmemesi saflık demek değildir; handl
 | `IsFaulted() -> bool` | Task'ın iptal dışı bir hatayla tamamlanıp tamamlanmadığı.  |
 | `WaitFor(milliseconds: u64) -> bool` | Çağıran thread'de süreli bekler; hazırsa `true`.  |
 | `Block() -> T` | Sonuç gelene kadar çağıran thread'i bloklar.  |
-| `Poll() -> std::async::TaskPoll<T>` | Beklemeden durum, isteğe bağlı sonuç ve hata bilgisini alır.  |
-| `Within(milliseconds: u64) -> coroutine<std::Option<T>>` | Başarıda `Some`, timeout'ta `None` üreten async işlem.  |
+| `Poll() -> Std::Async::TaskPoll<T>` | Beklemeden durum, isteğe bağlı sonuç ve hata bilgisini alır.  |
+| `Within(milliseconds: u64) -> coroutine<Std::Option<T>>` | Başarıda `Some`, timeout'ta `None` üreten async işlem.  |
 | `CancelAfter(milliseconds: u64) -> coroutine<void>` | Task hâlâ tamamlanmadıysa süre sonunda iptal isteyen async işlem.  |
 | `Detach() -> void` | Task'ı detached olarak çalışır bırakır.  |
 | `Start() -> coroutine<void>` | Void task'ı başlatır.  |
 | `Block() -> void` | Değer üretmeden tamamlanana kadar bloklar.  |
-| `Poll() -> std::async::VoidTaskPoll` | Sonuç değeri olmadan durum ve hata bilgisi.  |
+| `Poll() -> Std::Async::VoidTaskPoll` | Sonuç değeri olmadan durum ve hata bilgisi.  |
 | `Within(milliseconds: u64) -> coroutine<bool>` | Süre içinde tamamlanırsa `true`; aksi durumda `false`.  |
 
 ## Pack üyeleri

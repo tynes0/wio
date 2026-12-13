@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ImportedSystems
 {
@@ -10,7 +10,7 @@ realm ImportedSystems
 
             fn Start()
             {
-                console::Print("pulse-start ");
+                Console::Print("pulse-start ");
             }
 
             fn Update(delta: f64)
@@ -20,7 +20,7 @@ realm ImportedSystems
 
             fn Close()
             {
-                console::Print("pulse-close ");
+                Console::Print("pulse-close ");
             }
         }
     }

@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 component Pair<T, U> {
     public left: T;
@@ -13,6 +13,6 @@ component Pair<T, U> {
 fn Entry() -> i32 {
     let numbers = Pair(7, 9);
     let words = Pair("wio", true);
-    console::Print($"Generic component ctor deduction: ${numbers.left}/${numbers.right}, ${words.left}/${words.right}");
+    Console::Print($"Generic component ctor deduction: ${numbers.left}/${numbers.right}, ${words.left}/${words.right}");
     return 0;
 }

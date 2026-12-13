@@ -1,6 +1,6 @@
-use std::traits as traits;
+use Std::Traits as Traits;
 
-@Apply(traits::IsNumeric<T>)
+@Apply(Traits::IsNumeric<T>)
 object NumberBox<T> {
     public value: T;
 

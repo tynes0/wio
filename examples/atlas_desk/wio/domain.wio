@@ -1,5 +1,5 @@
 use native;
-use std::unicode as unicode;
+use Std::Unicode as Unicode;
 
 realm atlas {
     attribute persisted(name: string) for field retain runtime;
@@ -55,11 +55,11 @@ realm atlas {
         }
 
         public view fn FilterRecent(query: string) -> RecentFile[] {
-            let needle = unicode::CaseFold(query.Trim());
+            let needle = Unicode::CaseFold(query.Trim());
             if (needle == "") { return self.recent.Clone(); }
             mut values: RecentFile[] = [];
             for file in self.recent {
-                if (unicode::CaseFold(file.path).Contains(needle)) { values.Push(file); }
+                if (Unicode::CaseFold(file.path).Contains(needle)) { values.Push(file); }
             }
             return values;
         }
@@ -149,10 +149,10 @@ realm atlas {
     }
 
     fn ClipText(value: string, maxCodePoints: usize) -> string {
-        let count = unicode::CodePointCount(value);
+        let count = Unicode::CodePointCount(value);
         if (count <= maxCodePoints) { return value; }
-        if (maxCodePoints <= 3usize) { return unicode::Slice(value, 0usize, maxCodePoints); }
-        return unicode::Slice(value, 0usize, maxCodePoints - 3usize) + "...";
+        if (maxCodePoints <= 3usize) { return Unicode::Slice(value, 0usize, maxCodePoints); }
+        return Unicode::Slice(value, 0usize, maxCodePoints - 3usize) + "...";
     }
 }
 

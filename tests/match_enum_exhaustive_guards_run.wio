@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 enum State {
     idle = 0,
@@ -25,13 +25,13 @@ fn Classify(value: i32, includeBoundary: bool) -> string {
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(Describe(State::idle, false), "idle", "enum member arm");
-    assert::ExpectEqual(Describe(State::ready, true), "urgent", "guarded enum arm");
-    assert::ExpectEqual(Describe(State::ready, false), "ready", "guard fallthrough");
-    assert::ExpectEqual(Describe(State::closed, false), "closed", "exhaustive enum arm");
-    assert::ExpectEqual(Classify(4, true), "bounded", "range guard");
-    assert::ExpectEqual(Classify(5, false), "middle", "alternative guard");
-    assert::ExpectEqual(Classify(4, false), "other", "literal guard fallthrough");
-    console::PrintLine("match-enum-exhaustive-guards-ok");
+    Assert::ExpectEqual(Describe(State::idle, false), "idle", "enum member arm");
+    Assert::ExpectEqual(Describe(State::ready, true), "urgent", "guarded enum arm");
+    Assert::ExpectEqual(Describe(State::ready, false), "ready", "guard fallthrough");
+    Assert::ExpectEqual(Describe(State::closed, false), "closed", "exhaustive enum arm");
+    Assert::ExpectEqual(Classify(4, true), "bounded", "range guard");
+    Assert::ExpectEqual(Classify(5, false), "middle", "alternative guard");
+    Assert::ExpectEqual(Classify(4, false), "other", "literal guard fallthrough");
+    Console::PrintLine("match-enum-exhaustive-guards-ok");
     return 0;
 }

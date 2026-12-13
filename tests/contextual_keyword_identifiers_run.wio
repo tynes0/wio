@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::path as path;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Path as Path;
 
 realm program {
     component Record {
@@ -25,13 +25,13 @@ fn Entry() -> i32 {
     record.return = program::return();
 
     let service = program::Service();
-    let nativeExtension = path::Extension("archive.tar.gz");
+    let nativeExtension = Path::Extension("archive.tar.gz");
 
-    assert::ExpectEqual(record.extension, 1, "keyword-shaped field should remain accessible");
-    assert::ExpectEqual(record.return, 40, "keyword-shaped qualified function should remain callable");
-    assert::ExpectEqual(service.Extension(1), 2, "keyword-shaped method should remain callable");
-    assert::ExpectEqual(nativeExtension, ".gz", "imported native keyword-shaped API should remain callable");
+    Assert::ExpectEqual(record.extension, 1, "keyword-shaped field should remain accessible");
+    Assert::ExpectEqual(record.return, 40, "keyword-shaped qualified function should remain callable");
+    Assert::ExpectEqual(service.Extension(1), 2, "keyword-shaped method should remain callable");
+    Assert::ExpectEqual(nativeExtension, ".gz", "imported native keyword-shaped API should remain callable");
 
-    console::Print("Contextual keyword identifiers: ok");
+    Console::Print("Contextual keyword identifiers: ok");
     return 0;
 }

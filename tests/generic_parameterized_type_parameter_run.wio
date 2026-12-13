@@ -1,4 +1,4 @@
-use std::assert as assert;
+use Std::Assert as Assert;
 
 component Pair<T> {
     x: T;
@@ -11,6 +11,6 @@ fn First<T>(value: Pair<T>) -> T {
 
 fn Entry(args: string[]) -> i32 {
     let value = Pair<i32>(3, 4);
-    assert::ExpectEqual(First<i32>(value), 3, "generic parameterized type parameters should resolve");
+    Assert::ExpectEqual(First<i32>(value), 3, "generic parameterized type parameters should resolve");
     return 0;
 }

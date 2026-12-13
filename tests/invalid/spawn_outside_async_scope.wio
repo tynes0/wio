@@ -1,4 +1,4 @@
-use std::async as futures;
+use Std::Async as futures;
 
 async fn Work() -> i32 { return 1; }
 

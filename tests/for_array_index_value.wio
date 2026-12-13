@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let values: i32[] = [5, 7, 9];
@@ -8,6 +8,6 @@ fn Entry() -> i32 {
         score += (idx fit i32) * 10 + value;
     }
 
-    console::Print($"Array index/value score: ${score}");
+    Console::Print($"Array index/value score: ${score}");
     return 0;
 }

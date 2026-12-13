@@ -1,31 +1,31 @@
-set(WIO_SELFHOST_CLI_SOURCE "${CMAKE_SOURCE_DIR}/cli/main.wio")
+set(WIO_SELFHOST_CLI_SOURCE "${CMAKE_SOURCE_DIR}/cli/Main.wio")
 
-set(WIO_SELFHOST_PROJECT_NEW_SOURCE "${CMAKE_SOURCE_DIR}/cli/project_new.wio")
+set(WIO_SELFHOST_PROJECT_NEW_SOURCE "${CMAKE_SOURCE_DIR}/cli/ProjectNew.wio")
 
-set(WIO_SELFHOST_PROJECT_MANIFEST_SOURCE "${CMAKE_SOURCE_DIR}/cli/project_manifest.wio")
+set(WIO_SELFHOST_PROJECT_MANIFEST_SOURCE "${CMAKE_SOURCE_DIR}/cli/ProjectManifest.wio")
 
-set(WIO_SELFHOST_PROJECT_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/project_commands.wio")
-set(WIO_SELFHOST_PROJECT_VM_SOURCE "${CMAKE_SOURCE_DIR}/cli/project_vm.wio")
+set(WIO_SELFHOST_PROJECT_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/ProjectCommands.wio")
+set(WIO_SELFHOST_PROJECT_VM_SOURCE "${CMAKE_SOURCE_DIR}/cli/ProjectVm.wio")
 
-set(WIO_SELFHOST_COMMON_SOURCE "${CMAKE_SOURCE_DIR}/cli/common.wio")
+set(WIO_SELFHOST_COMMON_SOURCE "${CMAKE_SOURCE_DIR}/cli/Common.wio")
 
-set(WIO_SELFHOST_GLOBAL_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/global_commands.wio")
+set(WIO_SELFHOST_GLOBAL_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/GlobalCommands.wio")
 
-set(WIO_SELFHOST_ENV_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/env_commands.wio")
+set(WIO_SELFHOST_ENV_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/EnvCommands.wio")
 
-set(WIO_SELFHOST_BIND_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/bind_commands.wio")
+set(WIO_SELFHOST_BIND_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/BindCommands.wio")
 
-set(WIO_SELFHOST_PACKAGE_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/package_commands.wio")
+set(WIO_SELFHOST_PACKAGE_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/PackageCommands.wio")
 
-set(WIO_SELFHOST_FILE_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/file_commands.wio")
+set(WIO_SELFHOST_FILE_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/FileCommands.wio")
 
-set(WIO_SELFHOST_DEV_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/dev_commands.wio")
+set(WIO_SELFHOST_DEV_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/DevCommands.wio")
 
-set(WIO_SELFHOST_PERF_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/perf_commands.wio")
+set(WIO_SELFHOST_PERF_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/PerfCommands.wio")
 
-set(WIO_SELFHOST_MIGRATE_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/migrate_commands.wio")
+set(WIO_SELFHOST_MIGRATE_COMMANDS_SOURCE "${CMAKE_SOURCE_DIR}/cli/MigrateCommands.wio")
 
-set(WIO_SELFHOST_ARGONAUT_SOURCE "${CMAKE_SOURCE_DIR}/cli/vendor/argonaut.wio")
+set(WIO_SELFHOST_ARGONAUT_SOURCE "${CMAKE_SOURCE_DIR}/cli/vendor/Argonaut.wio")
 
 add_executable(wio_app
     main.cpp
@@ -95,16 +95,16 @@ endif()
 add_custom_command(
     OUTPUT "${WIO_VM_STD_NATIVE_OUTPUT}" "${WIO_VM_STD_NATIVE_BYTECODE}"
     COMMAND ${CMAKE_COMMAND} -E env "WIO_ROOT=${CMAKE_SOURCE_DIR}"
-        $<TARGET_FILE:wio_app> "${CMAKE_SOURCE_DIR}/vm/stdlib/native.wio"
+        $<TARGET_FILE:wio_app> "${CMAKE_SOURCE_DIR}/vm/stdlib/Native.wio"
         --target shared --native-bridge-only --bytecode-sidecar-kind library
         --bytecode-sidecar "${WIO_VM_STD_NATIVE_BYTECODE}" --output "${WIO_VM_STD_NATIVE_OUTPUT}"
         ${WIO_VM_STD_NATIVE_LINK_ARGUMENTS}
     DEPENDS wio_app "${WIO_BACKEND_RUNTIME_LIBRARY}"
-        "${CMAKE_SOURCE_DIR}/vm/stdlib/native.wio" ${WIO_VM_STD_NATIVE_INPUTS}
+        "${CMAKE_SOURCE_DIR}/vm/stdlib/Native.wio" ${WIO_VM_STD_NATIVE_INPUTS}
     COMMENT "Building reusable VM standard-library native adapter..."
     VERBATIM)
 add_custom_target(wio_vm_std_native ALL DEPENDS "${WIO_VM_STD_NATIVE_OUTPUT}" "${WIO_VM_STD_NATIVE_BYTECODE}"
-    SOURCES "${CMAKE_SOURCE_DIR}/vm/stdlib/native.wio")
+    SOURCES "${CMAKE_SOURCE_DIR}/vm/stdlib/Native.wio")
 set_target_properties(wio_vm_std_native PROPERTIES FOLDER "runtime")
 install(FILES "${WIO_VM_STD_NATIVE_OUTPUT}" "${WIO_VM_STD_NATIVE_BYTECODE}"
     DESTINATION bin COMPONENT WioVmRuntime)
@@ -114,10 +114,10 @@ if(EXISTS "${WIO_SELFHOST_CLI_SOURCE}" AND EXISTS "${WIO_SELFHOST_ARGONAUT_SOURC
         "${WIO_SELFHOST_CLI_SOURCE}"
         "${WIO_SELFHOST_PROJECT_NEW_SOURCE}"
         "${WIO_SELFHOST_PROJECT_MANIFEST_SOURCE}"
-        "${CMAKE_SOURCE_DIR}/cli/makewio_parser.wio"
-        "${CMAKE_SOURCE_DIR}/cli/project_schema.wio"
-        "${CMAKE_SOURCE_DIR}/cli/project_package_graph.wio"
-        "${CMAKE_SOURCE_DIR}/cli/project_native_inputs.wio"
+        "${CMAKE_SOURCE_DIR}/cli/MakewioParser.wio"
+        "${CMAKE_SOURCE_DIR}/cli/ProjectSchema.wio"
+        "${CMAKE_SOURCE_DIR}/cli/ProjectPackageGraph.wio"
+        "${CMAKE_SOURCE_DIR}/cli/ProjectNativeInputs.wio"
         "${WIO_SELFHOST_PROJECT_COMMANDS_SOURCE}"
         "${WIO_SELFHOST_PROJECT_VM_SOURCE}"
         "${WIO_SELFHOST_COMMON_SOURCE}"

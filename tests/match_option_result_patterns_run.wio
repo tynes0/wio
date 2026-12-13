@@ -1,9 +1,9 @@
-use std::assert as assert;
-use std::console as console;
-use std::option as option;
-use std::result as result;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Option as Options;
+use Std::Result as Results;
 
-fn DescribeOption(value: std::Option<i32>) -> string {
+fn DescribeOption(value: Std::Option<i32>) -> string {
     return match (value) {
         Some(number) if number > 10: "large";
         Some(number): $"value=${number}";
@@ -11,7 +11,7 @@ fn DescribeOption(value: std::Option<i32>) -> string {
     };
 }
 
-fn DescribeResult(value: std::Result<i32>) -> string {
+fn DescribeResult(value: Std::Result<i32>) -> string {
     return match (value) {
         Ok(number): $"ok=${number}";
         Err(error): $"error=${error.code}";
@@ -19,15 +19,15 @@ fn DescribeResult(value: std::Result<i32>) -> string {
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(DescribeOption(option::Some(14)), "large", "guarded Some pattern");
-    assert::ExpectEqual(DescribeOption(option::Some(4)), "value=4", "Some binding");
-    assert::ExpectEqual(DescribeOption(option::None<i32>()), "none", "None pattern");
-    assert::ExpectEqual(DescribeResult(std::Ok(7)), "ok=7", "Ok binding");
-    assert::ExpectEqual(
-        DescribeResult(std::Err<i32>(std::MakeResultError(std::ResultDomain::custom, 9, "bad"))),
+    Assert::ExpectEqual(DescribeOption(Options::Some(14)), "large", "guarded Some pattern");
+    Assert::ExpectEqual(DescribeOption(Options::Some(4)), "value=4", "Some binding");
+    Assert::ExpectEqual(DescribeOption(Options::None<i32>()), "none", "None pattern");
+    Assert::ExpectEqual(DescribeResult(Std::Ok(7)), "ok=7", "Ok binding");
+    Assert::ExpectEqual(
+        DescribeResult(Std::Err<i32>(Std::MakeResultError(Std::ResultDomain::custom, 9, "bad"))),
         "error=9",
         "Err binding"
     );
-    console::PrintLine!("match-option-result-patterns-ok");
+    Console::PrintLine!("match-option-result-patterns-ok");
     return 0;
 }

@@ -1,8 +1,8 @@
-use std::tuple as tuples;
+use Std::Tuple as tuples;
 
-fn Wrong<Args...>(args: Args...) -> tuples::Tuple<Args...>
+fn Wrong<Args...>(args: Args...) -> Std::Tuple<Args...>
 {
-    return tuples::Tuple<string, string>("wrong", "types");
+    return Std::Tuple<string, string>("wrong", "types");
 }
 
 fn Entry() -> i32

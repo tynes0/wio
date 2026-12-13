@@ -38,7 +38,7 @@ namespace playground_flags
 }
 ]=])
 file(WRITE "${root}/wio/main.wio" [=[
-use std::console as console;
+use Std::Console as Console;
 using cpp::header("flags.h");
 [native, CppName(playground_flags::IsRelease)]
 fn IsRelease() -> bool;
@@ -47,7 +47,7 @@ fn Entry(args: string[]) -> i32
     if (args.Count() != 5usize) return 21;
     if (IsRelease() != (args[1usize] == "Release")) return 22;
     if (args[2usize] != "two words" or args[3usize] != "--vm" or args[4usize] != "") return 23;
-    console::PrintLine!("LauncherProbe:OK");
+    Console::PrintLine!("LauncherProbe:OK");
     return 0;
 }
 ]=])

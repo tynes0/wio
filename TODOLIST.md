@@ -409,7 +409,7 @@ cycle collection retain their separately documented future scope.
     Standardize naming, overloads, ownership, Unicode/bounds/error behavior.
     Accepted 2026-11-30: all realms, including the standard root, use PascalCase
     (`Std::Console`, `Std::Math`, `Std::Result<T>`). Remove repeated namespace/type
-    qualification such as `std::span::Span`; `Std::Span::Span` is not a solution.
+    qualification such as `Std::Spans::Span`; `Std::Span::Span` is not a solution.
     Audit module paths versus actual exported names and settle the std exposure
     model separately; removing realm support itself is not decided. Deliver the
     naming/API migration separately from formatting, with lookup, SDK/IDE,
@@ -537,7 +537,7 @@ cycle collection retain their separately documented future scope.
    and maintained GUI/event-loop packages.
 
 7. [~] Extend native resource ownership beyond the shipped common model.
-   `std::resource::Owned<T>` / `Borrowed<T>` now provide deterministic,
+   `Std::Resource::Owned<T>` / `Borrowed<T>` now provide deterministic,
    idempotent disposal, final-owner cleanup, release, and live-resource
    diagnostics. The 0.16 ABI adds `WioOwnedNativeResource`, borrowed views, and
    the move-only C++ `UniqueNativeResource` wrapper with exactly-once transfer.

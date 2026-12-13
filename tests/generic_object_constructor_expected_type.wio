@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 object Box<T> {
     OnConstruct() {
@@ -19,6 +19,6 @@ fn Entry() -> i32 {
     assigned = Box();
     let made = MakeBox();
 
-    console::Print($"Generic ctor expected type: ${box.Echo(7)}, ${assigned.Echo(9)}, ${made.Echo(11)}");
+    Console::Print($"Generic ctor expected type: ${box.Echo(7)}, ${assigned.Echo(9)}, ${made.Echo(11)}");
     return 0;
 }

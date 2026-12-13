@@ -226,11 +226,11 @@ fn Value() -> i32 { return Read() + Helper::Value(); }
 
     def test_run_preserves_flag_values_separator_empty_args_and_exit_code(self):
         self.manifest('[run]\nargs = ["manifest"]\n')
-        self.put("wio/Start.wio", '''use std::console as console;
+        self.put("wio/Start.wio", '''use Std::Console as Console;
 fn Entry(args: string[]) -> i32 {
     for (mut index = 1usize; index < args.Count(); index += 1usize) {
         let value = args[index];
-        console::Print!($"${value.Count()}:${value}|");
+        Console::Print!($"${value.Count()}:${value}|");
     }
     return 17;
 }

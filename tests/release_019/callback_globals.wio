@@ -1,8 +1,8 @@
 using cpp::header("release_probe.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [native, cpp::name(release_probe::OnThread)]
-fn OnThread([attribute::NativeCallback("retained", "any")] callback: fn() -> i32) -> i32;
+fn OnThread([Attribute::NativeCallback("retained", "any")] callback: fn() -> i32) -> i32;
 
 let first: i32 = 10;
 let second: i32 = 20;

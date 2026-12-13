@@ -1,7 +1,7 @@
-use std::buffer;
+use Std::Buffer;
 
 fn Entry() -> i32 {
-    let bytes = std::heap::ByteBuffer();
+    let bytes = Std::ByteBuffer();
     bytes.WriteU16LE(513u16);
     bytes.Rewind();
     let first = bytes.Read();

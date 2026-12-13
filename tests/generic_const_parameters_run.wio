@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 const BaseExtent: usize = 2usize;
 const DerivedExtent: usize = BaseExtent + 3usize;
@@ -53,16 +53,16 @@ fn Entry() -> i32 {
     let box = SizedBox<string, 9>("value");
     let evaluated: Buffer<i32, DerivedExtent> = Buffer<i32, DerivedExtent>([1, 2, 3, 4, 5]);
 
-    assert::ExpectEqual(three.values.Count(), 3usize, "const generic component extent should substitute");
-    assert::ExpectEqual(defaults.values.Count(), 4usize, "const generic defaults should substitute");
-    assert::ExpectEqual(pair.Count(), 2usize, "const generic aliases should substitute");
-    assert::Expect(tagged.quartet, "const-value partial specialization should be selected");
-    assert::ExpectEqual(box.Capacity(), 9usize, "object methods should see their const generic values");
-    assert::ExpectEqual(ReadCapacity<9>(box), 9usize, "interfaces should preserve const generic identity");
-    assert::ExpectEqual(evaluated.values.Count(), 5usize, "const declarations should evaluate in generic argument positions");
+    Assert::ExpectEqual(three.values.Count(), 3usize, "const generic component extent should substitute");
+    Assert::ExpectEqual(defaults.values.Count(), 4usize, "const generic defaults should substitute");
+    Assert::ExpectEqual(pair.Count(), 2usize, "const generic aliases should substitute");
+    Assert::Expect(tagged.quartet, "const-value partial specialization should be selected");
+    Assert::ExpectEqual(box.Capacity(), 9usize, "object methods should see their const generic values");
+    Assert::ExpectEqual(ReadCapacity<9>(box), 9usize, "interfaces should preserve const generic identity");
+    Assert::ExpectEqual(evaluated.values.Count(), 5usize, "const declarations should evaluate in generic argument positions");
     if Capacity<7>() != 7usize {
         return 1;
     }
-    console::Print("Const generics: ok");
+    Console::Print("Const generics: ok");
     return 0;
 }

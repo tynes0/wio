@@ -1225,7 +1225,7 @@ namespace detail
                     info.kindExpr = "WIO_MODULE_TYPE_DESC_SPAN";
                 else if (isStdLibraryScopePath(structType->scopePath) && structType->name == "ByteBuffer")
                     info.kindExpr = "WIO_MODULE_TYPE_DESC_BYTE_BUFFER";
-                else if (isStdLibraryScopePath(structType->scopePath) && structType->name == "box")
+                else if (isStdLibraryScopePath(structType->scopePath) && structType->name == "Box")
                     info.kindExpr = "WIO_MODULE_TYPE_DESC_BOX";
                 else if (objectDeclarations.contains(structType.Get()))
                     info.kindExpr = "WIO_MODULE_TYPE_DESC_OBJECT";

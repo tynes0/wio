@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::reflect as reflect;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 enum State {
     Menu = 0,
@@ -20,61 +20,61 @@ const DefaultState: State = State::Playing;
 const DefaultFlags: Feature = Feature::Audio | Feature::Debug;
 
 fn Entry() -> i32 {
-    if (reflect::Count<State>() != 3usize) {
+    if (Reflect::Count<State>() != 3usize) {
         return 1;
     }
 
-    if (reflect::Name(DefaultState) != "Playing") {
+    if (Reflect::Name(DefaultState) != "Playing") {
         return 2;
     }
 
-    if (reflect::UnderlyingType<State>() != "i32") {
+    if (Reflect::UnderlyingType<State>() != "i32") {
         return 3;
     }
 
-    if (reflect::UnderlyingType<Feature>() != "u32") {
+    if (Reflect::UnderlyingType<Feature>() != "u32") {
         return 4;
     }
 
-    if (reflect::Value<State>(0usize) != State::Menu) {
+    if (Reflect::Value<State>(0usize) != State::Menu) {
         return 5;
     }
 
-    if (reflect::Value<Feature>(4usize) != Feature::All) {
+    if (Reflect::Value<Feature>(4usize) != Feature::All) {
         return 6;
     }
 
-    if (reflect::Index(DefaultState) != 1isize) {
+    if (Reflect::Index(DefaultState) != 1isize) {
         return 7;
     }
 
-    assert::ExpectEqual(DefaultState.Value(), 1, "enum member raw value");
-    assert::Expect(DefaultState.IsValid(), "declared enum value validity");
-    assert::Expect(reflect::IsValid(DefaultState), "generic enum validity");
-    assert::ExpectEqual(reflect::TryFromValue<State>(2).Value(), State::Paused, "try enum from value");
-    assert::Expect(reflect::TryFromValue<State>(99).IsNone(), "try enum rejects unknown value");
-    assert::ExpectEqual(reflect::FromValue<State>(0), State::Menu, "enum from value");
+    Assert::ExpectEqual(DefaultState.Value(), 1, "enum member raw value");
+    Assert::Expect(DefaultState.IsValid(), "declared enum value validity");
+    Assert::Expect(Reflect::IsValid(DefaultState), "generic enum validity");
+    Assert::ExpectEqual(Reflect::TryFromValue<State>(2).Value(), State::Paused, "try enum from value");
+    Assert::Expect(Reflect::TryFromValue<State>(99).IsNone(), "try enum rejects unknown value");
+    Assert::ExpectEqual(Reflect::FromValue<State>(0), State::Menu, "enum from value");
 
-    if (reflect::Index(Feature::All) != 4isize) {
+    if (Reflect::Index(Feature::All) != 4isize) {
         return 8;
     }
 
-    assert::ExpectTrue(reflect::Has(DefaultFlags, Feature::Audio), "Has should report present flag bits");
-    assert::ExpectTrue(reflect::HasAny(DefaultFlags, Feature::Audio | Feature::Cheats), "HasAny should report partial overlap");
-    assert::ExpectFalse(reflect::Has(DefaultFlags, Feature::All), "Has should require the full mask");
+    Assert::ExpectTrue(Reflect::Has(DefaultFlags, Feature::Audio), "Has should report present flag bits");
+    Assert::ExpectTrue(Reflect::HasAny(DefaultFlags, Feature::Audio | Feature::Cheats), "HasAny should report partial overlap");
+    Assert::ExpectFalse(Reflect::Has(DefaultFlags, Feature::All), "Has should require the full mask");
 
-    let expanded = reflect::With(DefaultFlags, Feature::Cheats);
-    assert::ExpectEqual(expanded, Feature::All, "With should add new bits");
+    let expanded = Reflect::With(DefaultFlags, Feature::Cheats);
+    Assert::ExpectEqual(expanded, Feature::All, "With should add new bits");
 
-    let trimmed = reflect::Without(expanded, Feature::Debug);
-    assert::ExpectEqual(trimmed, Feature::Audio | Feature::Cheats, "Without should clear selected bits");
+    let trimmed = Reflect::Without(expanded, Feature::Debug);
+    Assert::ExpectEqual(trimmed, Feature::Audio | Feature::Cheats, "Without should clear selected bits");
 
-    let toggled = reflect::Toggle(trimmed, Feature::Audio | Feature::Debug);
-    assert::ExpectEqual(toggled, Feature::Debug | Feature::Cheats, "Toggle should flip each requested bit");
+    let toggled = Reflect::Toggle(trimmed, Feature::Audio | Feature::Debug);
+    Assert::ExpectEqual(toggled, Feature::Debug | Feature::Cheats, "Toggle should flip each requested bit");
 
-    let cleared = reflect::Clear(expanded);
-    assert::ExpectEqual(cleared, Feature::None, "Clear should yield the zero value of the same flagset type");
+    let cleared = Reflect::Clear(expanded);
+    Assert::ExpectEqual(cleared, Feature::None, "Clear should yield the zero value of the same flagset type");
 
-    console::PrintLine("enum-flagset-surface-ok");
+    Console::PrintLine("enum-flagset-surface-ok");
     return 0;
 }

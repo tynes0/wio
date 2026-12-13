@@ -1,7 +1,7 @@
-use std::log as log;
+use Std::Log as Log;
 
 fn Entry() -> i32 {
-    let logger = log::Logger("example");
+    let logger = Std::Logger("example");
     logger.Info("Application started");
     return 0;
 }

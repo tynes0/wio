@@ -1116,7 +1116,7 @@ namespace wio::codegen
                     descriptor.kind = "WIO_MODULE_TYPE_DESC_ORDERED_SET";
                 else if (shortName == "ByteBuffer")
                     descriptor.kind = "WIO_MODULE_TYPE_DESC_BYTE_BUFFER";
-                else if (shortName == "box")
+                else if (shortName == "Box")
                     descriptor.kind = "WIO_MODULE_TYPE_DESC_BOX";
                 else if (valueType.nominalKind == NominalKind::Object)
                     descriptor.kind = "WIO_MODULE_TYPE_DESC_OBJECT";

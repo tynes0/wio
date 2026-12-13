@@ -1,11 +1,11 @@
-use std::buffer as buffer;
+use Std::Buffer as Buffers;
 
 @Export
 object Sdk14BufferProfile {
-    public payload: std::ByteBuffer;
+    public payload: Std::ByteBuffer;
 
     public OnConstruct() {
-        self.payload = buffer::ByteBuffer(16usize);
+        self.payload = Std::ByteBuffer(16usize);
         self.payload.WriteU32LE(0x12345678u32);
         self.payload.Seek(2usize);
     }

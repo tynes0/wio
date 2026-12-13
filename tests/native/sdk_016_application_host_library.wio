@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 system HostedCounter {
     mut ticks: i32;
@@ -14,7 +14,7 @@ system HostedCounter {
     }
 
     on close {
-        console::PrintLine("hosted-system-close");
+        Console::PrintLine("hosted-system-close");
     }
 }
 
@@ -31,6 +31,6 @@ application HostedApplication {
     }
 
     on close {
-        console::PrintLine("hosted-application-close");
+        Console::PrintLine("hosted-application-close");
     }
 }

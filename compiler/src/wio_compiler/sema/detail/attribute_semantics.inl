@@ -861,7 +861,7 @@ void SemanticAnalyzer::registerDerivedMethods(std::vector<NodePtr<AttributeState
                 if (marker && marker->kind == SymbolKind::Attribute)
                     canonicalName = marker->attributeCanonicalName;
             }
-            if (canonicalName == "std::attribute::DeriveMember")
+            if (canonicalName == "Std::Attribute::DeriveMember")
                 return application.Get();
         }
         return nullptr;
@@ -1082,7 +1082,7 @@ void SemanticAnalyzer::registerDerivedMethods(std::vector<NodePtr<AttributeState
             {
                 WIO_LOG_ADD_ERROR(
                     application->location(),
-                    "DeriveProcessor '{}' must expose at least one method with [std::attribute::DeriveMember].",
+                    "DeriveProcessor '{}' must expose at least one method with [Std::Attribute::DeriveMember].",
                     processorName);
             }
         }

@@ -1,6 +1,6 @@
 // Standalone compiler fixture: provide the namespace normally merged by the
 // project module loader for `await main`; bind the exercised runtime slice below.
-realm std { realm async {} }
+realm Std { realm Async {} }
 [native, CppName("wio::runtime::AsyncSleep")] fn Sleep(milliseconds: u64) -> coroutine<void>;
 [native, CppName("wio::runtime::AsyncYield")] fn Yield() -> coroutine<void>;
 [native, CppName("wio::runtime::IsAsyncMainThread")] fn IsMain() -> bool;

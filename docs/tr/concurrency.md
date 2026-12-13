@@ -45,18 +45,18 @@ unload kabulü `*` olarak sürer; dil eşzamanlanmamış yazmaların belirli sı
 ## Join edilen atomik sayaç
 
 ```wio
-use std::concurrency as threads;
+use Std::Concurrency as threads;
 
 fn Entry() -> i32 {
-    let total = threads::AtomicI64(0i64);
-    let first = threads::Thread(() => {
+    let total = Std::AtomicI64(0i64);
+    let first = Std::Thread(() => {
         mut index = 0;
         while (index < 100) {
             total.Add(1i64);
             index += 1;
         }
     });
-    let second = threads::Thread(() => {
+    let second = Std::Thread(() => {
         mut index = 0;
         while (index < 100) {
             total.Add(1i64);

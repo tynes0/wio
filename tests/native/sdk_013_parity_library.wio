@@ -1,12 +1,12 @@
-use std::option as option;
+use Std::Option as Options;
 
 @Export
 object Sdk13State {
     public label: text;
-    public selected: std::Option<i32>;
+    public selected: Std::Option<i32>;
 
     public OnConstruct() {
         self.label = u"Başlangıç 🚀";
-        self.selected = option::Some<i32>(13);
+        self.selected = Options::Some<i32>(13);
     }
 }

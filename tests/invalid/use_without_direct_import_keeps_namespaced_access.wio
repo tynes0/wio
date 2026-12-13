@@ -1,4 +1,4 @@
-use std::math;
+use Std::Math;
 
 fn Entry(args: string[]) -> i32 {
     return Abs(-5);

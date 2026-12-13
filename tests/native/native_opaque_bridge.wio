@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -49,7 +49,7 @@ fn Entry() -> i32 {
         let tagView = ffi::ReadTagView(ref handle);
         let notNull = true;
 
-        console::Print($"Opaque bridge: ${wasNull}, ${stillNull}, ${sameFirst}, ${sameSecond}, ${tag}, ${tagView}, ${notNull}");
+        Console::Print($"Opaque bridge: ${wasNull}, ${stillNull}, ${sameFirst}, ${sameSecond}, ${tag}, ${tagView}, ${notNull}");
         return 0;
     }
 

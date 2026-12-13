@@ -1,0 +1,1037 @@
+{
+  "name": "Range",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Range.wio",
+  "sourceSha256": "23b6d5ddd7e0a5f17edbdd110128265368f2b907eaa68bed4acfbcd79555102b",
+  "overview": {
+    "en": "Checked index-range values, membership, positional access and array materialization.",
+    "tr": "Denetimli indis aralığı, üyelik, konumsal erişim ve diziye dönüştürme."
+  },
+  "notes": {
+    "en": "Use the explicit Make/Contains contract rather than assuming draft range-membership syntax is implemented. A range token does not own an unrelated collection. Current At/Get/First/Last failures retain their declared forms.",
+    "tr": "Taslak range-membership sözdizimini uygulanmış saymak yerine açık Make/Contains sözleşmesini kullanın. Range token ilgisiz koleksiyona sahip değildir. At/Get/First/Last hataları mevcut biçimlerini korur."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "3ffccc4ad412c8ea",
+      "module": "Range",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "63106c16405ea8c7",
+      "module": "Range",
+      "kind": "realm",
+      "name": "Range",
+      "owner": "Std",
+      "qualified": "Std::Range",
+      "signature": "realm Range",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Range"
+    },
+    {
+      "id": "d7c7b08e8b3e8d14",
+      "module": "Range",
+      "kind": "component",
+      "name": "IndexRange",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::IndexRange",
+      "signature": "component IndexRange",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Range::IndexRange"
+    },
+    {
+      "id": "4e4616f4cbdfd1bb",
+      "module": "Range",
+      "kind": "field",
+      "name": "start",
+      "owner": "Std::Range::IndexRange",
+      "qualified": "Std::Range::IndexRange::start",
+      "signature": "start: isize",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.start"
+    },
+    {
+      "id": "453b2109902bfd80",
+      "module": "Range",
+      "kind": "field",
+      "name": "end",
+      "owner": "Std::Range::IndexRange",
+      "qualified": "Std::Range::IndexRange::end",
+      "signature": "end: isize",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.end"
+    },
+    {
+      "id": "c6728fd5b3bc75fa",
+      "module": "Range",
+      "kind": "field",
+      "name": "stride",
+      "owner": "Std::Range::IndexRange",
+      "qualified": "Std::Range::IndexRange::stride",
+      "signature": "stride: isize",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.stride"
+    },
+    {
+      "id": "282cace9a112661a",
+      "module": "Range",
+      "kind": "function",
+      "name": "Make",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::Make",
+      "signature": "fn Make(start: isize, end: isize, stride: isize) -> IndexRange",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a value after applying the helper's validation/default policy.",
+        "tr": "Yardımcının doğrulama/varsayılan politikasıyla değer oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "start",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "end",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The end input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde end girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "stride",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The stride input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde stride girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "IndexRange",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns IndexRange directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan IndexRange döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Make(start: isize, end: isize, stride: isize) -> IndexRange {\n            mut result = IndexRange();\n            result.start = start;\n            result.end = end;\n            result.stride = stride;\n            if (result.stride == 0isize) { result.stride = 1isize; }\n            return result;\n        \n}",
+      "usage": "Std::Range::Make(start, end, stride)"
+    },
+    {
+      "id": "628436ab541d1651",
+      "module": "Range",
+      "kind": "function",
+      "name": "Make",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::Make",
+      "signature": "fn Make(start: isize, end: isize) -> IndexRange",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a value after applying the helper's validation/default policy.",
+        "tr": "Yardımcının doğrulama/varsayılan politikasıyla değer oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "start",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "end",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The end input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde end girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "IndexRange",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns IndexRange directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan IndexRange döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Make(start: isize, end: isize) -> IndexRange {\n            return Make(start, end, 1isize);\n        \n}",
+      "usage": "Std::Range::Make(start, end)"
+    },
+    {
+      "id": "560a41d840ace734",
+      "module": "Range",
+      "kind": "function",
+      "name": "Count",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::Count",
+      "signature": "fn Count(source: IndexRange) -> usize",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count(source: IndexRange) -> usize {\n            if (source.stride > 0isize and source.start >= source.end) { return 0usize; }\n            if (source.stride < 0isize and source.start <= source.end) { return 0usize; }\n            let distance = match (source.stride > 0isize) {\n                true: source.end - source.start;\n                assumed: source.start - source.end;\n            };\n            let stride = match (source.stride > 0isize) {\n                true: source.stride;\n                assumed: -source.stride;\n            };\n            return ((distance + stride - 1isize) / stride) fit usize;\n        \n}",
+      "usage": "Std::Range::Count(source)"
+    },
+    {
+      "id": "d27cdcbe9920e0e6",
+      "module": "Range",
+      "kind": "function",
+      "name": "Contains",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::Contains",
+      "signature": "fn Contains(source: IndexRange, value: isize) -> bool",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(source: IndexRange, value: isize) -> bool {\n            if (source.stride > 0isize and (value < source.start or value >= source.end)) { return false; }\n            if (source.stride < 0isize and (value > source.start or value <= source.end)) { return false; }\n            return (value - source.start) % source.stride == 0isize;\n        \n}",
+      "usage": "Std::Range::Contains(source, value)"
+    },
+    {
+      "id": "cb8f245caf153b0d",
+      "module": "Range",
+      "kind": "function",
+      "name": "Empty",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::Empty",
+      "signature": "fn Empty(source: IndexRange) -> bool",
+      "visibility": "public",
+      "line": 44,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty(source: IndexRange) -> bool {\n            return Count(source) == 0usize;\n        \n}",
+      "usage": "Std::Range::Empty(source)"
+    },
+    {
+      "id": "91ebc626cf9526d7",
+      "module": "Range",
+      "kind": "function",
+      "name": "At",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::At",
+      "signature": "fn At(source: IndexRange, index: usize) -> isize",
+      "visibility": "public",
+      "line": 48,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "isize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At(source: IndexRange, index: usize) -> isize {\n            if (index >= Count(source)) {\n                Std::Panic(\"range::At index is out of range.\");\n            }\n            return source.start + (index fit isize) * source.stride;\n        \n}",
+      "usage": "Std::Range::At(source, index)"
+    },
+    {
+      "id": "6cb8db379d21b8bd",
+      "module": "Range",
+      "kind": "function",
+      "name": "Get",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::Get",
+      "signature": "fn Get(source: IndexRange, index: usize) -> Std::Option<isize>",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<isize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get(source: IndexRange, index: usize) -> Std::Option<isize> {\n            if (index >= Count(source)) { return Std::None<isize>(); }\n            return Std::Some<isize>(source.start + (index fit isize) * source.stride);\n        \n}",
+      "usage": "Std::Range::Get(source, index)"
+    },
+    {
+      "id": "336a7ff6cee657d1",
+      "module": "Range",
+      "kind": "function",
+      "name": "First",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::First",
+      "signature": "fn First(source: IndexRange) -> Std::Option<isize>",
+      "visibility": "public",
+      "line": 60,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<isize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn First(source: IndexRange) -> Std::Option<isize> {\n            return Get(source, 0usize);\n        \n}",
+      "usage": "Std::Range::First(source)"
+    },
+    {
+      "id": "d345cdc46212bece",
+      "module": "Range",
+      "kind": "function",
+      "name": "Last",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::Last",
+      "signature": "fn Last(source: IndexRange) -> Std::Option<isize>",
+      "visibility": "public",
+      "line": 64,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<isize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Last(source: IndexRange) -> Std::Option<isize> {\n            let count = Count(source);\n            if (count == 0usize) { return Std::None<isize>(); }\n            return Get(source, count - 1usize);\n        \n}",
+      "usage": "Std::Range::Last(source)"
+    },
+    {
+      "id": "dc5e81bd6c7408ae",
+      "module": "Range",
+      "kind": "function",
+      "name": "ToArray",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::ToArray",
+      "signature": "fn ToArray(source: IndexRange) -> isize[]",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "IndexRange",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The source input, with the exact declared IndexRange type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen IndexRange türünde source girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "isize[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToArray(source: IndexRange) -> isize[] {\n            mut output: isize[] = [];\n            mut value = source.start;\n            while ((source.stride > 0isize and value < source.end) or\n                   (source.stride < 0isize and value > source.end)) {\n                output.Push(value);\n                value += source.stride;\n            }\n            return output;\n        \n}",
+      "usage": "Std::Range::ToArray(source)"
+    },
+    {
+      "id": "5026d7995e8e5ce6",
+      "module": "Range",
+      "kind": "extension",
+      "name": "IndexRangeMethods",
+      "owner": "Std::Range",
+      "qualified": "Std::Range::IndexRangeMethods",
+      "signature": "extension IndexRangeMethods for IndexRange",
+      "visibility": "public",
+      "line": 81,
+      "modifiers": [],
+      "description": {
+        "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
+        "tr": "Bildirilen alıcıya haricî üye benzeri işlemler; ek object kimliği oluşmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Range::IndexRangeMethods"
+    },
+    {
+      "id": "d7f0b3e122016810",
+      "module": "Range",
+      "kind": "method",
+      "name": "Count",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::Count",
+      "signature": "view fn Count() -> usize",
+      "visibility": "public",
+      "line": 82,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Count() -> usize {\n return Range::Count(deref self); \n}",
+      "usage": "receiver.Count()"
+    },
+    {
+      "id": "d31bdd3a8854de3f",
+      "module": "Range",
+      "kind": "method",
+      "name": "Empty",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::Empty",
+      "signature": "view fn Empty() -> bool",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Empty() -> bool {\n return Range::Empty(deref self); \n}",
+      "usage": "receiver.Empty()"
+    },
+    {
+      "id": "a61ae2be93494954",
+      "module": "Range",
+      "kind": "method",
+      "name": "Contains",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::Contains",
+      "signature": "view fn Contains(value: isize) -> bool",
+      "visibility": "public",
+      "line": 84,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "isize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared isize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen isize türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Contains(value: isize) -> bool {\n return Range::Contains(deref self, value); \n}",
+      "usage": "receiver.Contains(value)"
+    },
+    {
+      "id": "74b47bc031e8bfd4",
+      "module": "Range",
+      "kind": "method",
+      "name": "At",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::At",
+      "signature": "view fn At(index: usize) -> isize",
+      "visibility": "public",
+      "line": 85,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "isize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn At(index: usize) -> isize {\n return Range::At(deref self, index); \n}",
+      "usage": "receiver.At(index)"
+    },
+    {
+      "id": "0d4bcdf3a355e0e8",
+      "module": "Range",
+      "kind": "method",
+      "name": "Get",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::Get",
+      "signature": "view fn Get(index: usize) -> Std::Option<isize>",
+      "visibility": "public",
+      "line": 86,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<isize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "view fn Get(index: usize) -> Std::Option<isize> {\n return Range::Get(deref self, index); \n}",
+      "usage": "receiver.Get(index)"
+    },
+    {
+      "id": "9ca16fe4e9cff066",
+      "module": "Range",
+      "kind": "method",
+      "name": "First",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::First",
+      "signature": "view fn First() -> Std::Option<isize>",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Option<isize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "view fn First() -> Std::Option<isize> {\n return Range::First(deref self); \n}",
+      "usage": "receiver.First()"
+    },
+    {
+      "id": "402b19e957ba3acc",
+      "module": "Range",
+      "kind": "method",
+      "name": "Last",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::Last",
+      "signature": "view fn Last() -> Std::Option<isize>",
+      "visibility": "public",
+      "line": 88,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Option<isize>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "view fn Last() -> Std::Option<isize> {\n return Range::Last(deref self); \n}",
+      "usage": "receiver.Last()"
+    },
+    {
+      "id": "0439dd8d4a7316cc",
+      "module": "Range",
+      "kind": "method",
+      "name": "ToArray",
+      "owner": "Std::Range::IndexRangeMethods",
+      "qualified": "Std::Range::IndexRangeMethods::ToArray",
+      "signature": "view fn ToArray() -> isize[]",
+      "visibility": "public",
+      "line": 89,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Materialize the declared contents as an array.",
+        "tr": "Bildirilen içeriği dizi olarak oluşturur."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "isize[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns isize[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan isize[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn ToArray() -> isize[] {\n return Range::ToArray(deref self); \n}",
+      "usage": "receiver.ToArray()"
+    },
+    {
+      "id": "289eb260c5ead1ea",
+      "module": "Range",
+      "kind": "type",
+      "name": "IndexRange",
+      "owner": "Std",
+      "qualified": "Std::IndexRange",
+      "signature": "type IndexRange = Range::IndexRange",
+      "visibility": "public",
+      "line": 93,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::IndexRange"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/range.wio",
+      "code": "use Std::Range as ranges;\n\nfn Entry() -> i32 {\n    let indices = ranges::Make(0isize, 10isize);\n    return ranges::Contains(indices, 5isize) ? 0 : 1;\n}\n"
+    }
+  ]
+}

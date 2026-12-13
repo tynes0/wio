@@ -7,9 +7,14 @@ bildirim kategorilerini kapsar. İç/private kayıtlar etiketlidir; önerilen ge
 
 ## Import yolu ve tam sahip
 
-`use std::buffer;` dosyayı yükler. Bildirimin realm'i tam adını belirler.
-Bazı modüller doğrudan `std` altında, bazıları iç realm'de tür bildirir.
-Dosya adından isim uydurmak yerine imzanın yanında gösterilen sahibi kullanın.
+`use Std::Buffer;`, `std/Buffer.wio` dosyasını yükler; standart import yazımı
+her platformda büyük/küçük harfe duyarlıdır. Genel türler `Std::ByteBuffer`,
+`Std::StringBuilder`, `Std::Vector2` ve `Std::Span` gibi kısa adlarla sunulur.
+Şeffaf alias alttaki nominal türü ve sahipliği korur. Fonksiyon aileleri realm
+olarak kalır; `use Std::Span as Windows;` gibi açık alias, yeni bir tür değil
+`Std::Spans` işlemlerini seçer. Dosya adıyla fonksiyon realm'i aynı olmak
+zorunda değildir. İmzanın yanında gösterilen tam sahibi kullanın.
+Bakımı yapılan std/tool Wio dosyalarının adları PascalCase'dir.
 
 ## Bir kaydı okumak
 
@@ -38,7 +43,7 @@ işlemin sözleşmesini okuyun.
 
 ## Dikkat edilmesi gereken mevcut sözleşmeler
 
-`std::span::Span` denetimli start/count aralık token'ıdır. View referansı alan
+`Std::Span` generic olmayan denetimli start/count aralık token'ıdır. View referansı alan
 olarak saklanıp kaçamadığından ödünç dizi ayrıca geçirilir. C++ span adı altında
 sarkık pointer saklamaz. Varsayılan hash FNV-1a; SHA-256 ayrı kriptografik API'dir.
 Varsayılan random MT19937'dir; belirli PRNG güvenli rastgele byte kaynağı değildir.

@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 object Box {
     public value: i32;
@@ -19,7 +19,7 @@ fn Entry() -> i32 {
     mut value = Box();
     AssignBox(ref value);
 
-    assert::ExpectEqual(value.value, 42, "ref object assignment failed");
-    console::Print("WIR ref object assignment: ok");
+    Assert::ExpectEqual(value.value, 42, "ref object assignment failed");
+    Console::Print("WIR ref object assignment: ok");
     return 0;
 }

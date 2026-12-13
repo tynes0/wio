@@ -1,5 +1,5 @@
 using cpp::header("vm_pod_default_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 // Deliberately reordered relative to C++.
 [Native, CppName(vm_pod_default::Settings)]

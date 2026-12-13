@@ -1,5 +1,5 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 mut trace: string = "";
 
@@ -44,6 +44,6 @@ fn Work()
 fn Entry() -> i32
 {
     Work();
-    console::PrintLine!(trace);
+    Console::PrintLine!(trace);
     return trace == "around>pre>body>post>exit" ? 0 : 1;
 }

@@ -560,6 +560,48 @@ permission to omit affected ownership, ABI or cancellation consumers.
 The later **0.24.x / 0.25.x / 0.26.x** heavy optimization families do not move
 forward; they are distinct from patches **0.20.24 / 0.20.25 / 0.20.26** here.
 
+### Accepted std-first 0.21.x patch train (2026-12-13)
+
+Owner approved the reordered 21 implementation slices below after 0.20.35.
+The scope is preserved; std API/contracts precede the remaining language work.
+Numbers are delivery targets, not permission for empty evidence-only releases.
+Every change migrates affected current consumers, tests and EN/TR references
+together. Heavy optimization retains 0.24.x/0.25.x/0.26.x.
+
+| Release | Implementation boundary |
+| --- | --- |
+| **0.21.0** | Canonical PascalCase Std realms/public exposure, nonredundant type paths, case-sensitive imports and consumer migration. PascalCase .wio filenames in std and maintained tooling/CLI/scripts; native C/C++ names are unchanged. |
+| **0.21.1** | Result/error-domain/code/UnitResult and ordinary/forced/propagating call consistency. Explicit user Option remains supported. |
+| **0.21.2** | Bracket-attribute source migration in std and maintained consumers; do not yet remove legacy parser acceptance. |
+| **0.21.3** | Result-first builtin/container retrieval for arrays, dictionaries, spans/views and string/text. |
+| **0.21.4** | Remaining fallible std APIs: I/O, parsing, serialization/JSON; replace redundant Try/Result/Raw alternatives while preserving distinct capabilities. |
+| **0.21.5** | Rune/scalar literals, Unicode-safe text indexing/editing and nonallocating scalar/grapheme iteration; include required language support atomically. |
+| **0.21.6** | Duration/literal sugar and time/async timeout, cancellation and Await/Block/Poll contracts. |
+| **0.21.7** | Remove proven unused std helpers, wrappers and files after consumer review. |
+| **0.21.8** | Justified std module/implementation consolidation, including sort/algorithms. |
+| **0.21.9** | Organize surviving public/internal/native std declarations and physical sources. |
+| **0.21.10** | Enforceable std style profile and explicit visibility/private object defaults. |
+| **0.21.11** | Remaining mechanical std formatting, separate from API/semantic edits. New/touched code follows the accepted profile from the start. |
+| **0.21.12** | Fit/cast conversion matrix and defined checked numeric operations. |
+| **0.21.13** | Literal inference, defaults, fixed-array sizing, empty arrays and const string/text completion. |
+| **0.21.14** | Explicit ref/view depth, deref, borrow/lifetime/cleanup and invalidation rules. |
+| **0.21.15** | Static members/global initialization, specialization identity and teardown. |
+| **0.21.16** | Loop/while migration, range membership and genuine marker-flag use. |
+| **0.21.17** | Retire legacy attribute attachment and close typed interfaces/composition/Pre/Post/Around contracts. Scoped using cpp::header stays. |
+| **0.21.18** | Typed compile-time target/features/const-if, selected dependencies, cache/ABI/portable-bytecode identity. |
+| **0.21.19** | Pure bounded const-fn evaluation and explicit operation/recursion/memory limits. |
+| **0.21.20** | Retire remaining temporary compatibility paths, close real migration gaps and integrated acceptance. Do not create a release containing only evidence. |
+
+Later language changes must update affected std consumers in the same patch,
+not accumulate another deferred std migration. Existing behavior is audited,
+not reimplemented merely to fill a row. Outstanding exact syntax/API choices in
+the decision record stay explicit until resolved; no arbitrary metaprogramming,
+Unicode identifiers, cycle collector or full SDK/IDE implementation is implied.
+
+The PascalCase filename convention applies to maintained std/tooling sources
+(including CLI and scripts/wio), not arbitrary user project files, C/C++ headers,
+native symbol names, historical releases or a mandatory physical Std directory.
+
 ### Manifest and CLI product sugar (owner approved 2026-12-05)
 
 Track **CLI-M01**, **CLI-T01** and **CLI-U01** in TODOLIST as explicit work,

@@ -18,7 +18,7 @@ fn FrameCount() -> u64;
 An attribute declaration specifies parameters, targets and retention. Policies
 can constrain repetition, inheritance, dependencies, conflicts, exclusive groups,
 allowed companions and processor ordering. The complete current declaration
-inventory is in `std::attribute`, including compiler-known native/export policies.
+inventory is in `Std::Attribute`, including compiler-known native/export policies.
 An interface declaration is the contract a processor implements, not arbitrary
 permission to mutate compiler internals.
 
@@ -34,7 +34,7 @@ pre/post/finally follow the supported suspension and cleanup contract.
 The liveness-guard pattern checks a native peer before a unit-returning callback:
 
 ```wio
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 interface Alive {
     fn IsAlive() -> bool;
@@ -129,7 +129,7 @@ target restrictions, required companions or duplicate rules.
 | `Fixed`, `Main`, `Worker` | Fixed-step frequency and handler affinity; Main and Worker conflict |
 
 The [std reference](stdlib.md) includes every declaration, parameter, default,
-target and policy in `std::attribute`. The compiler accepts documented built-in
+target and policy in `Std::Attribute`. The compiler accepts documented built-in
 aliases, but user-defined names keep ordinary case-sensitive identity.
 
 ## Processor execution boundaries

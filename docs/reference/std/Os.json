@@ -1,0 +1,672 @@
+{
+  "name": "Os",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Os.wio",
+  "sourceSha256": "f653f76cf024d335ffa6eb857e325a555b7a5379d554dd760e8e446eb36895c5",
+  "overview": {
+    "en": "Portable file-change watching and change records exposed as asynchronous work.",
+    "tr": "Asenkron iş olarak sunulan taşınabilir dosya değişim izleme ve olay kayıtları."
+  },
+  "notes": {
+    "en": "Portable observation may poll rather than use a native OS watcher. Cancellation and resource shutdown remain explicit; a change record is not a transactional filesystem snapshot.",
+    "tr": "Portable izleme native OS watcher yerine poll kullanabilir. İptal ve kaynak kapanışı açıktır; değişim kaydı transactional dosya sistemi snapshot'ı değildir."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "1d400defdf76e636",
+      "module": "Os",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "50376da0ce8637ed",
+      "module": "Os",
+      "kind": "realm",
+      "name": "Os",
+      "owner": "Std",
+      "qualified": "Std::Os",
+      "signature": "realm Os",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Os"
+    },
+    {
+      "id": "6a34b1b2fc6bbd33",
+      "module": "Os",
+      "kind": "enum",
+      "name": "FileChangeKind",
+      "owner": "Std::Os",
+      "qualified": "Std::Os::FileChangeKind",
+      "signature": "enum FileChangeKind",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Os::FileChangeKind"
+    },
+    {
+      "id": "16e08854997b2da7",
+      "module": "Os",
+      "kind": "enum_case",
+      "name": "created",
+      "owner": "Std::Os::FileChangeKind",
+      "qualified": "Std::Os::FileChangeKind::created",
+      "signature": "created",
+      "visibility": "public",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Os::FileChangeKind::created"
+    },
+    {
+      "id": "d449fa2b78ef739f",
+      "module": "Os",
+      "kind": "enum_case",
+      "name": "modified",
+      "owner": "Std::Os::FileChangeKind",
+      "qualified": "Std::Os::FileChangeKind::modified",
+      "signature": "modified",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Os::FileChangeKind::modified"
+    },
+    {
+      "id": "a5fa2865bbd35439",
+      "module": "Os",
+      "kind": "enum_case",
+      "name": "removed",
+      "owner": "Std::Os::FileChangeKind",
+      "qualified": "Std::Os::FileChangeKind::removed",
+      "signature": "removed",
+      "visibility": "public",
+      "line": 10,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Os::FileChangeKind::removed"
+    },
+    {
+      "id": "895303d9fc0379eb",
+      "module": "Os",
+      "kind": "component",
+      "name": "FileChange",
+      "owner": "Std::Os",
+      "qualified": "Std::Os::FileChange",
+      "signature": "component FileChange",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
+        "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Os::FileChange"
+    },
+    {
+      "id": "9cb53297f6e2abe7",
+      "module": "Os",
+      "kind": "field",
+      "name": "path",
+      "owner": "Std::Os::FileChange",
+      "qualified": "Std::Os::FileChange::path",
+      "signature": "path: string",
+      "visibility": "public",
+      "line": 14,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.path"
+    },
+    {
+      "id": "8484c7dd8e010f55",
+      "module": "Os",
+      "kind": "field",
+      "name": "kind",
+      "owner": "Std::Os::FileChange",
+      "qualified": "Std::Os::FileChange::kind",
+      "signature": "kind: FileChangeKind",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.kind"
+    },
+    {
+      "id": "597dc8e3abebe320",
+      "module": "Os",
+      "kind": "field",
+      "name": "metadata",
+      "owner": "Std::Os::FileChange",
+      "qualified": "Std::Os::FileChange::metadata",
+      "signature": "metadata: FileSystem::MetadataValue",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.metadata"
+    },
+    {
+      "id": "b5293d7e67c42099",
+      "module": "Os",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Os::FileChange",
+      "qualified": "Std::Os::FileChange::OnConstruct",
+      "signature": "OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue)",
+      "visibility": "public",
+      "line": 18,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "component",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        },
+        {
+          "name": "kind",
+          "type": "FileChangeKind",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The kind input, with the exact declared FileChangeKind type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen FileChangeKind türünde kind girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "metadata",
+          "type": "FileSystem::MetadataValue",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The metadata input, with the exact declared FileSystem::MetadataValue type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen FileSystem::MetadataValue türünde metadata girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue) {\n                self.path = path;\n                self.kind = kind;\n                self.metadata = metadata;\n            \n}",
+      "usage": "Std::Os::FileChange(path, kind, metadata)"
+    },
+    {
+      "id": "2915d820aa053dba",
+      "module": "Os",
+      "kind": "object",
+      "name": "FileWatcher",
+      "owner": "Std::Os",
+      "qualified": "Std::Os::FileWatcher",
+      "signature": "object FileWatcher",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Os::FileWatcher"
+    },
+    {
+      "id": "f618e435a50a9d7e",
+      "module": "Os",
+      "kind": "field",
+      "name": "path",
+      "owner": "Std::Os::FileWatcher",
+      "qualified": "Std::Os::FileWatcher::path",
+      "signature": "path: string",
+      "visibility": "private",
+      "line": 26,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.path"
+    },
+    {
+      "id": "1ae125ed08aaa430",
+      "module": "Os",
+      "kind": "field",
+      "name": "previousWriteTime",
+      "owner": "Std::Os::FileWatcher",
+      "qualified": "Std::Os::FileWatcher::previousWriteTime",
+      "signature": "previousWriteTime: i64",
+      "visibility": "private",
+      "line": 27,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.previousWriteTime"
+    },
+    {
+      "id": "c4b3da0bea09ff92",
+      "module": "Os",
+      "kind": "field",
+      "name": "previousSize",
+      "owner": "Std::Os::FileWatcher",
+      "qualified": "Std::Os::FileWatcher::previousSize",
+      "signature": "previousSize: i64",
+      "visibility": "private",
+      "line": 28,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.previousSize"
+    },
+    {
+      "id": "5ff4921ca7bed708",
+      "module": "Os",
+      "kind": "field",
+      "name": "initialized",
+      "owner": "Std::Os::FileWatcher",
+      "qualified": "Std::Os::FileWatcher::initialized",
+      "signature": "initialized: bool",
+      "visibility": "private",
+      "line": 29,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.initialized"
+    },
+    {
+      "id": "89bb09007cd03128",
+      "module": "Os",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Os::FileWatcher",
+      "qualified": "Std::Os::FileWatcher::OnConstruct",
+      "signature": "fn OnConstruct(path: string)",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Filesystem path; relative paths use the operation's working/base directory.",
+            "tr": "Dosya sistemi yolu; relative yol işlemin çalışma/taban dizinine göredir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn OnConstruct(path: string) {\n                self.path = path;\n                self.previousWriteTime = 0i64;\n                self.previousSize = -1i64;\n                self.initialized = false;\n            \n}",
+      "usage": "Std::Os::FileWatcher(path)"
+    },
+    {
+      "id": "354e5c7974abda42",
+      "module": "Os",
+      "kind": "method",
+      "name": "Poll",
+      "owner": "Std::Os::FileWatcher",
+      "qualified": "Std::Os::FileWatcher::Poll",
+      "signature": "fn Poll() -> Std::Result<bool>",
+      "visibility": "public",
+      "line": 38,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Observe state without waiting for future completion.",
+        "tr": "Gelecek tamamlanmayı beklemeden durumu gözler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Std::Result<bool>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
+        "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
+      },
+      "implementation": "fn Poll() -> Std::Result<bool> {\n                let current = FileSystem::Metadata(self.path);\n                if (current.IsError()) { return Std::Err<bool>(current.ErrorValue()); }\n                if (not self.initialized) {\n                    self.previousWriteTime = current.Value().lastWriteTime;\n                    self.previousSize = current.Value().size;\n                    self.initialized = true;\n                    return Std::Ok(false);\n                }\n                let changed = current.Value().lastWriteTime != self.previousWriteTime or\n                    current.Value().size != self.previousSize;\n                self.previousWriteTime = current.Value().lastWriteTime;\n                self.previousSize = current.Value().size;\n                return Std::Ok(changed);\n            \n}",
+      "usage": "receiver.Poll()"
+    },
+    {
+      "id": "f2aefaa4c7a678c9",
+      "module": "Os",
+      "kind": "function",
+      "name": "WatchFileAsync",
+      "owner": "Std::Os",
+      "qualified": "Std::Os::WatchFileAsync",
+      "signature": "async fn WatchFileAsync(pathValue: string, pollMilliseconds: u64) -> Std::Result<FileChange>",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [
+        "async"
+      ],
+      "description": {
+        "en": "Asynchronous form: Observe file changes through the portable asynchronous watcher.",
+        "tr": "Asenkron biçim: Portable async watcher ile dosya değişimini gözler."
+      },
+      "attributes": "async",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "pathValue",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The pathValue input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde pathValue girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "pollMilliseconds",
+          "type": "u64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The pollMilliseconds input, with the exact declared u64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u64 türünde pollMilliseconds girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Result<FileChange>",
+      "asynchronous": true,
+      "returnContract": {
+        "en": "Calling produces coroutine<Std::Result<FileChange>>; await observes the eventual Std::Result<FileChange>, not a placeholder.",
+        "tr": "Çağrı coroutine<Std::Result<FileChange>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<FileChange> değerini gözler."
+      },
+      "implementation": "async fn WatchFileAsync(pathValue: string, pollMilliseconds: u64) -> Std::Result<FileChange> {\n            mut interval = pollMilliseconds;\n            if (interval == 0u64) { interval = 1u64; }\n\n            let initial = await FileSystem::MetadataAsync(pathValue);\n            mut existed = initial.IsOk();\n            mut modificationPending = false;\n            mut previous = FileSystem::MetadataValue();\n            if (existed) {\n                previous = initial.Value();\n            } else if (initial.ErrorValue().code != 2) {\n                return Std::Err<FileChange>(initial.ErrorValue());\n            }\n\n            while (true) {\n                await futures::Sleep(interval);\n                let current = await FileSystem::MetadataAsync(pathValue);\n                if (current.IsError()) {\n                    if (current.ErrorValue().code == 2) {\n                        if (existed) {\n                            return Std::Ok<FileChange>(FileChange(\n                                pathValue, FileChangeKind::removed, FileSystem::MetadataValue()));\n                        }\n                        continue;\n                    }\n                    return Std::Err<FileChange>(current.ErrorValue());\n                }\n\n                if (not existed) {\n                    return Std::Ok<FileChange>(FileChange(\n                        pathValue, FileChangeKind::created, current.Value()));\n                }\n\n                let changed = current.Value().lastWriteTime != previous.lastWriteTime or\n                    current.Value().size != previous.size;\n                if (changed) {\n                    previous = current.Value();\n                    modificationPending = true;\n                    continue;\n                }\n                if (modificationPending) {\n                    return Std::Ok<FileChange>(FileChange(\n                        pathValue, FileChangeKind::modified, current.Value()));\n                }\n                previous = current.Value();\n            }\n\n            return Std::Err<FileChange>(Std::MakeResultError(\n                Std::ResultDomain::runtime, 1, \"File watcher stopped unexpectedly.\"));\n        \n}",
+      "usage": "Std::Os::WatchFileAsync(pathValue, pollMilliseconds)"
+    },
+    {
+      "id": "151bfa3329714153",
+      "module": "Os",
+      "kind": "type",
+      "name": "FileChangeKind",
+      "owner": "Std",
+      "qualified": "Std::FileChangeKind",
+      "signature": "type FileChangeKind = Os::FileChangeKind",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::FileChangeKind"
+    },
+    {
+      "id": "b7e776abec933fdd",
+      "module": "Os",
+      "kind": "type",
+      "name": "FileChange",
+      "owner": "Std",
+      "qualified": "Std::FileChange",
+      "signature": "type FileChange = Os::FileChange",
+      "visibility": "public",
+      "line": 107,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::FileChange"
+    },
+    {
+      "id": "46578a414b06dfeb",
+      "module": "Os",
+      "kind": "type",
+      "name": "FileWatcher",
+      "owner": "Std",
+      "qualified": "Std::FileWatcher",
+      "signature": "type FileWatcher = Os::FileWatcher",
+      "visibility": "public",
+      "line": 108,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::FileWatcher"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/os.wio",
+      "code": "use Std::Os as Os;\nuse Std::Console as Console;\n\nfn Entry() -> i32 {\n    // No file is created. An absent file is a recoverable Result error.\n    let watcher = Std::FileWatcher(\"example.txt\");\n    let observation = watcher.Poll();\n    if (observation.IsError()) {\n        Console::PrintLine!(\"Create example.txt before observing changes.\");\n        return 0;\n    }\n\n    Console::PrintLine!(observation.Value());\n    return 0;\n}\n"
+    }
+  ]
+}

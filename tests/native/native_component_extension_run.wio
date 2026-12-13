@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 @Native
 @CppHeader("native_pod_components.h")
@@ -41,15 +41,15 @@ extension Vector2Native for Vector2 {
 
 fn Entry() -> i32 {
     mut value = Vector2(3.0f, 4.0f);
-    assert::ExpectEqual(value.Sum(), 7.0f, "view native extension should bind self as const T&");
+    Assert::ExpectEqual(value.Sum(), 7.0f, "view native extension should bind self as const T&");
     value.Translate(1.0f, 2.0f);
-    assert::ExpectEqual(value.NativeIdentity(), 4.0f, "native extension should default to its public method name");
-    assert::ExpectEqual(value.PointerSum(), 10.0f, "view native extension should fall back to const T*");
+    Assert::ExpectEqual(value.NativeIdentity(), 4.0f, "native extension should default to its public method name");
+    Assert::ExpectEqual(value.PointerSum(), 10.0f, "view native extension should fall back to const T*");
     let other = Vector2(2.0f, 3.0f);
-    assert::ExpectEqual(value.DotPointerSelf(ref other), 26.0f, "receiver fallback should not change explicit ref arguments");
+    Assert::ExpectEqual(value.DotPointerSelf(ref other), 26.0f, "receiver fallback should not change explicit ref arguments");
     value.ScalePointer(2.0f);
-    assert::ExpectEqual(value.x, 8.0f, "ref native extension pointer fallback should mutate x");
-    assert::ExpectEqual(value.y, 12.0f, "ref native extension pointer fallback should mutate y");
-    console::Print("Native component extension: ok");
+    Assert::ExpectEqual(value.x, 8.0f, "ref native extension pointer fallback should mutate x");
+    Assert::ExpectEqual(value.y, 12.0f, "ref native extension pointer fallback should mutate y");
+    Console::Print("Native component extension: ok");
     return 0;
 }

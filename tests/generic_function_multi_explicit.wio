@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn MakeLabel<T, U>(left: T, right: U) -> string {
     return $"${left}|${right}";
@@ -13,6 +13,6 @@ fn Entry() -> i32 {
     let explicitLabel = MakeLabel<i32, string>(8, "explicit");
     let word = Identity<string>("wio");
 
-    console::Print($"Generic multi: ${deduced}, ${explicitLabel}, ${word}");
+    Console::Print($"Generic multi: ${deduced}, ${explicitLabel}, ${word}");
     return 0;
 }

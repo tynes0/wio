@@ -1,7 +1,7 @@
-use std::console as console;
+use Std::Console as Console;
 use combat::mathops as mathops;
 
 fn Entry(args: string[]) -> i32 {
-    console::Print($"Import path threat: ${mathops::ComputeThreat(4, 9)}");
+    Console::Print($"Import path threat: ${mathops::ComputeThreat(4, 9)}");
     return 0;
 }

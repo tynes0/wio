@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm demo {
     object Reader {
@@ -16,6 +16,6 @@ const GlobalScale: i32 = 9;
 
 fn Entry(args: string[]) -> i32 {
     let reader: demo::Reader = demo::Reader();
-    console::PrintLine(reader.Sum());
+    Console::PrintLine(reader.Sum());
     return 0;
 }

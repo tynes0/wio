@@ -19,3 +19,8 @@
   cleanup audit/plan/review/apply workflow and explicit validated paths.
 - Patch tests are selected by impact. A selective run is not a full-suite pass;
   preserve failing reproducers and disclose skipped/unqualified cases.
+- Standard-library and maintained tool/CLI/script Wio source filenames use
+  PascalCase (including Main.wio). Public/internal realms use PascalCase,
+  including the canonical Std root. This is a repository convention, not a
+  restriction on filenames or realm identifiers in user projects. Do not rename
+  native C/C++ std namespaces/headers or rewrite historical release evidence.

@@ -1,6 +1,6 @@
-use std::assert as assert;
-use std::console as console;
-use std::span as span;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::Span as Spans;
 
 component Cell {
     public value: i32;
@@ -65,51 +65,51 @@ fn CopyArray(values: view i32[]) -> i32[] {
     return values.Clone();
 }
 
-fn WholeSpan(values: view i32[]) -> span::Span {
-    return span::Full<i32>(values);
+fn WholeSpan(values: view i32[]) -> Std::Span {
+    return Spans::Full<i32>(values);
 }
 
 fn Entry() -> i32 {
-    assert::ExpectEqual(Cell(7).Read(), 7, "a temporary component view is valid for the complete call");
+    Assert::ExpectEqual(Cell(7).Read(), 7, "a temporary component view is valid for the complete call");
 
     mut cell = Cell(10);
     let sameCell: ref Cell = cell.AddOne();
     sameCell.value += 4;
-    assert::ExpectEqual(cell.value, 15, "a reference returned from a stable receiver keeps that receiver's lifetime");
+    Assert::ExpectEqual(cell.value, 15, "a reference returned from a stable receiver keeps that receiver's lifetime");
 
     let observed: view Cell = cell.AsView();
-    assert::ExpectEqual(observed.value, 15, "a view returned from a stable receiver can be stored");
+    Assert::ExpectEqual(observed.value, 15, "a view returned from a stable receiver can be stored");
 
     let copied = cell.Copy();
     cell.value = 20;
-    assert::ExpectEqual(copied.value, 15, "deref self copies a component value");
+    Assert::ExpectEqual(copied.value, 15, "deref self copies a component value");
 
     mut holder = Holder(Cell(3));
     let nested: ref i32 = BorrowNested(ref holder);
     nested += 6;
-    assert::ExpectEqual(holder.cell.value, 9, "nested member borrows inherit their container lifetime");
+    Assert::ExpectEqual(holder.cell.value, 9, "nested member borrows inherit their container lifetime");
 
     mut values = [11, 22];
     let first: ref i32 = First(ref values);
     first += 5;
-    assert::ExpectEqual(values[0usize], 16, "array element borrows inherit their array lifetime");
+    Assert::ExpectEqual(values[0usize], 16, "array element borrows inherit their array lifetime");
 
     let arrayCopy = CopyArray(ref values);
     let full = WholeSpan(ref values);
     values[1usize] = 99;
-    assert::ExpectEqual(arrayCopy[1usize], 22, "returned arrays own their storage");
-    assert::ExpectEqual(span::At<i32>(ref values, full, 1usize), 99, "returned spans are range tokens applied to caller-owned arrays");
+    Assert::ExpectEqual(arrayCopy[1usize], 22, "returned arrays own their storage");
+    Assert::ExpectEqual(Spans::At<i32>(ref values, full, 1usize), 99, "returned spans are range tokens applied to caller-owned arrays");
 
     let box = Boxed(30);
     let boxRef: ref Boxed = box.AsRef();
     let boxView: view Boxed = box.AsView();
-    assert::ExpectEqual(boxRef.value, 30, "object refs can borrow a stable handle");
-    assert::ExpectEqual(boxView.value, 30, "object views can borrow a stable handle");
-    assert::ExpectEqual(Boxed(40).AsView().Read(), 40, "a temporary object borrow can be consumed in the same expression");
+    Assert::ExpectEqual(boxRef.value, 30, "object refs can borrow a stable handle");
+    Assert::ExpectEqual(boxView.value, 30, "object views can borrow a stable handle");
+    Assert::ExpectEqual(Boxed(40).AsView().Read(), 40, "a temporary object borrow can be consumed in the same expression");
 
     let survivor = Boxed(50).AsValue();
-    assert::ExpectEqual(survivor.value, 50, "deref self returns an owning object handle");
+    Assert::ExpectEqual(survivor.value, 50, "deref self returns an owning object handle");
 
-    console::PrintLine("ref-view-lifetime-matrix-ok");
+    Console::PrintLine("ref-view-lifetime-matrix-ok");
     return 0;
 }

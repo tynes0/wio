@@ -49,8 +49,8 @@ def main(args):
         return executable
 
     try:
-        before = m.snapshot([ROOT / "std/benchmark.wio", ROOT / "runtime/include/std_benchmark.h",
-                             ROOT / "tools/wio-bench/main.wio", args.wio, args.runtime])
+        before = m.snapshot([ROOT / "std/Benchmark.wio", ROOT / "runtime/include/std_benchmark.h",
+                             ROOT / "tools/wio-bench/Main.wio", args.wio, args.runtime])
         source = folder / "library.wio"
         shutil.copyfile(ROOT / "tests/benchmark/library.wio", source)
         checked([args.wio.resolve(), source, "--emit-cpp"])

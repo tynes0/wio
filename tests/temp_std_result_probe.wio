@@ -1,7 +1,7 @@
-use std::result as result;
+use Std::Result as Results;
 
 fn Entry() -> i32 {
-    let value = result::Ok(7);
+    let value = Results::Ok(7);
     if (value.IsOk()) {
         return value.Value();
     }

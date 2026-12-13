@@ -1,11 +1,11 @@
 using cpp::header("probe.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(module_globals_probe::Record)]
 fn Record(value: i32) -> i32;
 
 [Native, CppName(module_globals_probe::OnThread)]
-fn OnThread([attribute::NativeCallback("retained", "any")] callback: fn() -> i32) -> i32;
+fn OnThread([Attribute::NativeCallback("retained", "any")] callback: fn() -> i32) -> i32;
 
 object Resource
 {

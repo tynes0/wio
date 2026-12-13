@@ -1,0 +1,3648 @@
+{
+  "name": "Strings",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Strings.wio",
+  "sourceSha256": "410c8261ae036bedb82cfdcb757258c9f059d3a7b20b00be0680318b4dd11c1f",
+  "overview": {
+    "en": "Byte-string searching, slicing, whitespace/case handling, splitting/joining and copy-producing edits.",
+    "tr": "Byte-string arama, dilimleme, boşluk/harf işlemi, bölme/birleştirme ve kopya üreten düzenleme."
+  },
+  "notes": {
+    "en": "Indices/counts are byte-oriented. Case-insensitive helpers are not full Unicode collation. Get/At/Or variants differ on absence. Use text/unicode for scalar, normalization and grapheme semantics.",
+    "tr": "İndis/sayı byte odaklıdır. Harf duyarsız yardımcı tam Unicode collation değildir. Get/At/Or yoklukta farklıdır. Skaler, normalizasyon ve grapheme için text/unicode kullanın."
+  },
+  "nativeHeaders": [
+    "std_text.h"
+  ],
+  "entries": [
+    {
+      "id": "b18301b3f86baac1",
+      "module": "Strings",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "f69190305f7bde97",
+      "module": "Strings",
+      "kind": "realm",
+      "name": "Strings",
+      "owner": "Std",
+      "qualified": "Std::Strings",
+      "signature": "realm Strings",
+      "visibility": "public",
+      "line": 4,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Strings"
+    },
+    {
+      "id": "2b825f8fba520c4d",
+      "module": "Strings",
+      "kind": "function",
+      "name": "IsAscii",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::IsAscii",
+      "signature": "fn IsAscii(value: string) -> bool",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Test the ASCII range of the declared character/text input.",
+        "tr": "Karakter/metin girdisinin ASCII aralığını denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringIsAscii)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringIsAscii",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsAscii(value: string) -> bool;",
+      "usage": "Std::Strings::IsAscii(value)"
+    },
+    {
+      "id": "23536e05e119c90d",
+      "module": "Strings",
+      "kind": "function",
+      "name": "EqualsIgnoreCase",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::EqualsIgnoreCase",
+      "signature": "fn EqualsIgnoreCase(left: string, right: string) -> bool",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Test byte-string equality ignoring case under this module's rules.",
+        "tr": "Modül kurallarıyla harf duyarsız byte-string eşitliği denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringEqualsIgnoreCase)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringEqualsIgnoreCase",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EqualsIgnoreCase(left: string, right: string) -> bool;",
+      "usage": "Std::Strings::EqualsIgnoreCase(left, right)"
+    },
+    {
+      "id": "94e12d111b61c6d5",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Compare",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Compare",
+      "signature": "fn Compare(left: string, right: string) -> i32",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Compare values using the module's declared ordering result.",
+        "tr": "Modülün sıralama sonucuyla değerleri karşılaştırır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCompare)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringCompare",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Compare(left: string, right: string) -> i32;",
+      "usage": "Std::Strings::Compare(left, right)"
+    },
+    {
+      "id": "f18ca36ba5bf5a4e",
+      "module": "Strings",
+      "kind": "function",
+      "name": "CompareIgnoreCase",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::CompareIgnoreCase",
+      "signature": "fn CompareIgnoreCase(left: string, right: string) -> i32",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Compare byte strings without case distinction under this module's rules.",
+        "tr": "Modül kurallarıyla byte string'i harf duyarsız karşılaştırır."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCompareIgnoreCase)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringCompareIgnoreCase",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CompareIgnoreCase(left: string, right: string) -> i32;",
+      "usage": "Std::Strings::CompareIgnoreCase(left, right)"
+    },
+    {
+      "id": "2308bf7552ed0a3a",
+      "module": "Strings",
+      "kind": "function",
+      "name": "ContainsIgnoreCase",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::ContainsIgnoreCase",
+      "signature": "fn ContainsIgnoreCase(value: string, target: string) -> bool",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Search byte strings ignoring case under this module's rules.",
+        "tr": "Modül kurallarıyla harf duyarsız byte-string arar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringContainsIgnoreCase)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringContainsIgnoreCase",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ContainsIgnoreCase(value: string, target: string) -> bool;",
+      "usage": "Std::Strings::ContainsIgnoreCase(value, target)"
+    },
+    {
+      "id": "e1af42b708da28eb",
+      "module": "Strings",
+      "kind": "function",
+      "name": "StartsWithIgnoreCase",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::StartsWithIgnoreCase",
+      "signature": "fn StartsWithIgnoreCase(value: string, prefix: string) -> bool",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Test the prefix under the module's case-insensitive rules.",
+        "tr": "Modülün harf duyarsız kurallarıyla öneki denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringStartsWithIgnoreCase)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringStartsWithIgnoreCase",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The prefix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde prefix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn StartsWithIgnoreCase(value: string, prefix: string) -> bool;",
+      "usage": "Std::Strings::StartsWithIgnoreCase(value, prefix)"
+    },
+    {
+      "id": "30e0cebc344c0d06",
+      "module": "Strings",
+      "kind": "function",
+      "name": "EndsWithIgnoreCase",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::EndsWithIgnoreCase",
+      "signature": "fn EndsWithIgnoreCase(value: string, suffix: string) -> bool",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Test the suffix under the module's case-insensitive rules.",
+        "tr": "Modülün harf duyarsız kurallarıyla soneki denetler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringEndsWithIgnoreCase)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringEndsWithIgnoreCase",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The suffix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde suffix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EndsWithIgnoreCase(value: string, suffix: string) -> bool;",
+      "usage": "Std::Strings::EndsWithIgnoreCase(value, suffix)"
+    },
+    {
+      "id": "7d7a96f799a2bd9f",
+      "module": "Strings",
+      "kind": "function",
+      "name": "CountOccurrences",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::CountOccurrences",
+      "signature": "fn CountOccurrences(value: string, needle: string) -> usize",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Count matches under the declared occurrence/overlap policy.",
+        "tr": "Bildirilen oluşum/örtüşme politikasıyla eşleşmeleri sayar."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCountOccurrences)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringCountOccurrences",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "needle",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The needle input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde needle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CountOccurrences(value: string, needle: string) -> usize;",
+      "usage": "Std::Strings::CountOccurrences(value, needle)"
+    },
+    {
+      "id": "8dfb8e180e546058",
+      "module": "Strings",
+      "kind": "function",
+      "name": "SplitWhitespace",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::SplitWhitespace",
+      "signature": "fn SplitWhitespace(value: string) -> string[]",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [],
+      "description": {
+        "en": "Split using the module's whitespace classification.",
+        "tr": "Modülün boşluk sınıflandırmasıyla böler."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringSplitWhitespace)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringSplitWhitespace",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SplitWhitespace(value: string) -> string[];",
+      "usage": "Std::Strings::SplitWhitespace(value)"
+    },
+    {
+      "id": "96b415e7a13dd44c",
+      "module": "Strings",
+      "kind": "function",
+      "name": "CollapseWhitespace",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::CollapseWhitespace",
+      "signature": "fn CollapseWhitespace(value: string) -> string",
+      "visibility": "public",
+      "line": 45,
+      "modifiers": [],
+      "description": {
+        "en": "Collapse whitespace runs under the module's byte rules.",
+        "tr": "Modülün byte kurallarıyla boşluk dizilerini birleştirir."
+      },
+      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCollapseWhitespace)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_text::StringCollapseWhitespace",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn CollapseWhitespace(value: string) -> string;",
+      "usage": "Std::Strings::CollapseWhitespace(value)"
+    },
+    {
+      "id": "451cd20e5487ba7c",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Count",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Count",
+      "signature": "fn Count(value: string) -> usize",
+      "visibility": "public",
+      "line": 47,
+      "modifiers": [],
+      "description": {
+        "en": "Report the number of contained items.",
+        "tr": "İçerilen öğe sayısını bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Count(value: string) -> usize {\n            return value.Count();\n        \n}",
+      "usage": "Std::Strings::Count(value)"
+    },
+    {
+      "id": "aa10f77e15bd7dd6",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Empty",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Empty",
+      "signature": "fn Empty(value: string) -> bool",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the contained sequence has no items.",
+        "tr": "İçerilen dizinin boş olup olmadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Empty(value: string) -> bool {\n            return value.Empty();\n        \n}",
+      "usage": "Std::Strings::Empty(value)"
+    },
+    {
+      "id": "bed77d9897faed2e",
+      "module": "Strings",
+      "kind": "function",
+      "name": "IsEmpty",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::IsEmpty",
+      "signature": "fn IsEmpty(value: string) -> bool",
+      "visibility": "public",
+      "line": 55,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the value has no available payload/items.",
+        "tr": "Değerin kullanılabilir payload/öğe içerip içermediğini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsEmpty(value: string) -> bool {\n            return value.Empty();\n        \n}",
+      "usage": "Std::Strings::IsEmpty(value)"
+    },
+    {
+      "id": "00c776d753d46657",
+      "module": "Strings",
+      "kind": "function",
+      "name": "IsNullOrWhiteSpace",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::IsNullOrWhiteSpace",
+      "signature": "fn IsNullOrWhiteSpace(value: string) -> bool",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Test empty/whitespace string content according to the actual string type contract.",
+        "tr": "Gerçek string sözleşmesine göre boş/boşluk içeriğini denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsNullOrWhiteSpace(value: string) -> bool {\n            return value.Trim().Empty();\n        \n}",
+      "usage": "Std::Strings::IsNullOrWhiteSpace(value)"
+    },
+    {
+      "id": "8fd11cf87d2352b6",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Contains",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Contains",
+      "signature": "fn Contains(value: string, target: string) -> bool",
+      "visibility": "public",
+      "line": 63,
+      "modifiers": [],
+      "description": {
+        "en": "Test membership using the supported comparison contract.",
+        "tr": "Desteklenen karşılaştırma sözleşmesiyle üyeliği denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Contains(value: string, target: string) -> bool {\n            return value.Contains(target);\n        \n}",
+      "usage": "Std::Strings::Contains(value, target)"
+    },
+    {
+      "id": "2d17650fbc4ebaf7",
+      "module": "Strings",
+      "kind": "function",
+      "name": "ContainsChar",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::ContainsChar",
+      "signature": "fn ContainsChar(value: string, target: char) -> bool",
+      "visibility": "public",
+      "line": 67,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the byte character occurs.",
+        "tr": "Byte karakterinin bulunmasını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ContainsChar(value: string, target: char) -> bool {\n            return value.ContainsChar(target);\n        \n}",
+      "usage": "Std::Strings::ContainsChar(value, target)"
+    },
+    {
+      "id": "8934ec1337b9b624",
+      "module": "Strings",
+      "kind": "function",
+      "name": "StartsWith",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::StartsWith",
+      "signature": "fn StartsWith(value: string, prefix: string) -> bool",
+      "visibility": "public",
+      "line": 71,
+      "modifiers": [],
+      "description": {
+        "en": "Test the supplied prefix.",
+        "tr": "Verilen öneki denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The prefix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde prefix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn StartsWith(value: string, prefix: string) -> bool {\n            return value.StartsWith(prefix);\n        \n}",
+      "usage": "Std::Strings::StartsWith(value, prefix)"
+    },
+    {
+      "id": "0ced88acf681061d",
+      "module": "Strings",
+      "kind": "function",
+      "name": "EndsWith",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::EndsWith",
+      "signature": "fn EndsWith(value: string, suffix: string) -> bool",
+      "visibility": "public",
+      "line": 75,
+      "modifiers": [],
+      "description": {
+        "en": "Test the supplied suffix.",
+        "tr": "Verilen soneki denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The suffix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde suffix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EndsWith(value: string, suffix: string) -> bool {\n            return value.EndsWith(suffix);\n        \n}",
+      "usage": "Std::Strings::EndsWith(value, suffix)"
+    },
+    {
+      "id": "6c73bf542961ef49",
+      "module": "Strings",
+      "kind": "function",
+      "name": "IndexOf",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::IndexOf",
+      "signature": "fn IndexOf(value: string, target: string) -> usize",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Find the first matching position under this sequence's index contract.",
+        "tr": "Dizinin indis sözleşmesine göre ilk eşleşme konumunu bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IndexOf(value: string, target: string) -> usize {\n            return value.IndexOf(target) fit usize;\n        \n}",
+      "usage": "Std::Strings::IndexOf(value, target)"
+    },
+    {
+      "id": "452bc2cebf34fb87",
+      "module": "Strings",
+      "kind": "function",
+      "name": "LastIndexOf",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::LastIndexOf",
+      "signature": "fn LastIndexOf(value: string, target: string) -> usize",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Find the last matching position under this sequence's index contract.",
+        "tr": "Dizinin indis sözleşmesine göre son eşleşme konumunu bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastIndexOf(value: string, target: string) -> usize {\n            return value.LastIndexOf(target) fit usize;\n        \n}",
+      "usage": "Std::Strings::LastIndexOf(value, target)"
+    },
+    {
+      "id": "7b138bfb083968f7",
+      "module": "Strings",
+      "kind": "function",
+      "name": "IndexOfChar",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::IndexOfChar",
+      "signature": "fn IndexOfChar(value: string, target: char) -> usize",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Find the first byte-character position or the declared not-found value.",
+        "tr": "İlk byte-karakter konumunu veya bulunamama değerini bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IndexOfChar(value: string, target: char) -> usize {\n            return value.IndexOfChar(target) fit usize;\n        \n}",
+      "usage": "Std::Strings::IndexOfChar(value, target)"
+    },
+    {
+      "id": "0c3bb9e59f0d6477",
+      "module": "Strings",
+      "kind": "function",
+      "name": "LastIndexOfChar",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::LastIndexOfChar",
+      "signature": "fn LastIndexOfChar(value: string, target: char) -> usize",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [],
+      "description": {
+        "en": "Find the last byte-character position or the not-found value.",
+        "tr": "Son byte-karakter konumunu veya bulunamama değerini bulur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "target",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastIndexOfChar(value: string, target: char) -> usize {\n            return value.LastIndexOfChar(target) fit usize;\n        \n}",
+      "usage": "Std::Strings::LastIndexOfChar(value, target)"
+    },
+    {
+      "id": "5830f192d08658b1",
+      "module": "Strings",
+      "kind": "function",
+      "name": "FirstOr",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::FirstOr",
+      "signature": "fn FirstOr(value: string, fallback: char) -> char",
+      "visibility": "public",
+      "line": 95,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element, or the supplied fallback when empty.",
+        "tr": "İlk elemanı, boşsa verilen yedeği alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn FirstOr(value: string, fallback: char) -> char {\n            return value.GetOr(0usize, fallback);\n        \n}",
+      "usage": "Std::Strings::FirstOr(value, fallback)"
+    },
+    {
+      "id": "c56717993ad8b55a",
+      "module": "Strings",
+      "kind": "function",
+      "name": "LastOr",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::LastOr",
+      "signature": "fn LastOr(value: string, fallback: char) -> char",
+      "visibility": "public",
+      "line": 99,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element, or the supplied fallback when empty.",
+        "tr": "Son elemanı, boşsa verilen yedeği alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LastOr(value: string, fallback: char) -> char {\n            if (value.Empty()) {\n                return fallback;\n            }\n            return value.Last();\n        \n}",
+      "usage": "Std::Strings::LastOr(value, fallback)"
+    },
+    {
+      "id": "cb400c784df4c1d3",
+      "module": "Strings",
+      "kind": "function",
+      "name": "GetOr",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::GetOr",
+      "signature": "fn GetOr(value: string, index: usize, fallback: char) -> char",
+      "visibility": "public",
+      "line": 106,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected value or use the supplied fallback.",
+        "tr": "Seçilen değeri alır veya verilen yedeği kullanır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "fallback",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Caller-selected replacement for the declared absence/failure path.",
+            "tr": "Bildirilen yokluk/hata yolu için çağıranın seçtiği yedek."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn GetOr(value: string, index: usize, fallback: char) -> char {\n            return value.GetOr(index, fallback);\n        \n}",
+      "usage": "Std::Strings::GetOr(value, index, fallback)"
+    },
+    {
+      "id": "30c7cd8e81c260b8",
+      "module": "Strings",
+      "kind": "function",
+      "name": "First",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::First",
+      "signature": "fn First(value: string) -> Std::Option<char>",
+      "visibility": "public",
+      "line": 110,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the first element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle ilk elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<char>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn First(value: string) -> Std::Option<char> {\n            if (value.Empty()) { return Std::None<char>(); }\n            return Std::Some<char>(value[0usize]);\n        \n}",
+      "usage": "Std::Strings::First(value)"
+    },
+    {
+      "id": "aa091055e9b71951",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Last",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Last",
+      "signature": "fn Last(value: string) -> Std::Option<char>",
+      "visibility": "public",
+      "line": 115,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the last element using the declared empty-value contract.",
+        "tr": "Bildirilen boş-değer sözleşmesiyle son elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<char>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Last(value: string) -> Std::Option<char> {\n            if (value.Empty()) { return Std::None<char>(); }\n            return Std::Some<char>(value.Last());\n        \n}",
+      "usage": "Std::Strings::Last(value)"
+    },
+    {
+      "id": "d1b65c0a98414ddb",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Get",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Get",
+      "signature": "fn Get(value: string, index: usize) -> Std::Option<char>",
+      "visibility": "public",
+      "line": 120,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
+        "tr": "Bu overload'ın denetimli/doğrudan sözleşmesiyle seçilen payload/elemanı alır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<char>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn Get(value: string, index: usize) -> Std::Option<char> {\n            return value.Get(index);\n        \n}",
+      "usage": "Std::Strings::Get(value, index)"
+    },
+    {
+      "id": "4916cb46101aaa81",
+      "module": "Strings",
+      "kind": "function",
+      "name": "At",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::At",
+      "signature": "fn At(value: string, index: usize) -> char",
+      "visibility": "public",
+      "line": 124,
+      "modifiers": [],
+      "description": {
+        "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
+        "tr": "Belirtilen konumdan alır; geçersiz konum sözleşmesine bakın."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "char",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns char directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan char döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn At(value: string, index: usize) -> char {\n            return value.At(index);\n        \n}",
+      "usage": "Std::Strings::At(value, index)"
+    },
+    {
+      "id": "abbda2f575d8a474",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Slice",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Slice",
+      "signature": "fn Slice(value: string, start: usize) -> string",
+      "visibility": "public",
+      "line": 128,
+      "modifiers": [],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Slice(value: string, start: usize) -> string {\n            return value.Slice(start);\n        \n}",
+      "usage": "Std::Strings::Slice(value, start)"
+    },
+    {
+      "id": "7a31f38f20bafcdd",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Slice",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Slice",
+      "signature": "fn Slice(value: string, start: usize, count: usize) -> string",
+      "visibility": "public",
+      "line": 132,
+      "modifiers": [],
+      "description": {
+        "en": "Select a bounded start/count region; count is not an end index.",
+        "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Slice(value: string, start: usize, count: usize) -> string {\n            return value.Slice(start, count);\n        \n}",
+      "usage": "Std::Strings::Slice(value, start, count)"
+    },
+    {
+      "id": "d05cb9bbb949c028",
+      "module": "Strings",
+      "kind": "function",
+      "name": "SliceFrom",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::SliceFrom",
+      "signature": "fn SliceFrom(value: string, start: usize) -> string",
+      "visibility": "public",
+      "line": 136,
+      "modifiers": [],
+      "description": {
+        "en": "Select contents from the supplied starting index.",
+        "tr": "Verilen başlangıç indisinden içeriği seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "start",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn SliceFrom(value: string, start: usize) -> string {\n            return value.SliceFrom(start);\n        \n}",
+      "usage": "Std::Strings::SliceFrom(value, start)"
+    },
+    {
+      "id": "71cea68946aa283e",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Take",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Take",
+      "signature": "fn Take(value: string, count: usize) -> string",
+      "visibility": "public",
+      "line": 140,
+      "modifiers": [],
+      "description": {
+        "en": "Select up to the requested number of leading elements.",
+        "tr": "İstenen sayıya kadar baştaki elemanları seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Take(value: string, count: usize) -> string {\n            return value.Take(count);\n        \n}",
+      "usage": "Std::Strings::Take(value, count)"
+    },
+    {
+      "id": "2cc894c00f273b18",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Skip",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Skip",
+      "signature": "fn Skip(value: string, count: usize) -> string",
+      "visibility": "public",
+      "line": 144,
+      "modifiers": [],
+      "description": {
+        "en": "Skip the requested leading elements and retain the remainder.",
+        "tr": "İstenen baştaki elemanları atlayıp kalanı tutar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Skip(value: string, count: usize) -> string {\n            return value.Skip(count);\n        \n}",
+      "usage": "Std::Strings::Skip(value, count)"
+    },
+    {
+      "id": "f3834d565042a366",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Left",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Left",
+      "signature": "fn Left(value: string, count: usize) -> string",
+      "visibility": "public",
+      "line": 148,
+      "modifiers": [],
+      "description": {
+        "en": "Return the leftward vector or leading string segment according to the owner.",
+        "tr": "Sahibine göre sol vector yönü veya baştaki string parçasını döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Left(value: string, count: usize) -> string {\n            return value.Left(count);\n        \n}",
+      "usage": "Std::Strings::Left(value, count)"
+    },
+    {
+      "id": "8618290e89e0ae38",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Right",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Right",
+      "signature": "fn Right(value: string, count: usize) -> string",
+      "visibility": "public",
+      "line": 152,
+      "modifiers": [],
+      "description": {
+        "en": "Return the rightward vector or trailing string segment according to the owner.",
+        "tr": "Sahibine göre sağ vector yönü veya sondaki string parçasını döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Right(value: string, count: usize) -> string {\n            return value.Right(count);\n        \n}",
+      "usage": "Std::Strings::Right(value, count)"
+    },
+    {
+      "id": "f940aa7143f29aef",
+      "module": "Strings",
+      "kind": "function",
+      "name": "RemovePrefix",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::RemovePrefix",
+      "signature": "fn RemovePrefix(value: string, prefix: string) -> string",
+      "visibility": "public",
+      "line": 156,
+      "modifiers": [],
+      "description": {
+        "en": "Remove a matching prefix under this helper's unchanged-input policy.",
+        "tr": "Yardımcının kaynak-koruma politikasıyla eşleşen öneki kaldırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The prefix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde prefix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RemovePrefix(value: string, prefix: string) -> string {\n            if (value.StartsWith(prefix)) {\n                return value.Skip(prefix.Count());\n            }\n            return value;\n        \n}",
+      "usage": "Std::Strings::RemovePrefix(value, prefix)"
+    },
+    {
+      "id": "9def8c3685bce041",
+      "module": "Strings",
+      "kind": "function",
+      "name": "RemoveSuffix",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::RemoveSuffix",
+      "signature": "fn RemoveSuffix(value: string, suffix: string) -> string",
+      "visibility": "public",
+      "line": 163,
+      "modifiers": [],
+      "description": {
+        "en": "Remove a matching suffix under this helper's unchanged-input policy.",
+        "tr": "Yardımcının kaynak-koruma politikasıyla eşleşen soneki kaldırır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The suffix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde suffix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn RemoveSuffix(value: string, suffix: string) -> string {\n            if (value.EndsWith(suffix)) {\n                return value.Take(value.Count() - suffix.Count());\n            }\n            return value;\n        \n}",
+      "usage": "Std::Strings::RemoveSuffix(value, suffix)"
+    },
+    {
+      "id": "b74a96039f5a7e6a",
+      "module": "Strings",
+      "kind": "function",
+      "name": "EnsurePrefix",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::EnsurePrefix",
+      "signature": "fn EnsurePrefix(value: string, prefix: string) -> string",
+      "visibility": "public",
+      "line": 170,
+      "modifiers": [],
+      "description": {
+        "en": "Return content with the prefix present without blindly duplicating it.",
+        "tr": "Öneki körlemesine tekrarlamadan içerikte bulunmasını sağlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The prefix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde prefix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EnsurePrefix(value: string, prefix: string) -> string {\n            if (value.StartsWith(prefix)) {\n                return value;\n            }\n            return prefix + value;\n        \n}",
+      "usage": "Std::Strings::EnsurePrefix(value, prefix)"
+    },
+    {
+      "id": "d4c6993adf3d023d",
+      "module": "Strings",
+      "kind": "function",
+      "name": "EnsureSuffix",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::EnsureSuffix",
+      "signature": "fn EnsureSuffix(value: string, suffix: string) -> string",
+      "visibility": "public",
+      "line": 177,
+      "modifiers": [],
+      "description": {
+        "en": "Return content with the suffix present without blindly duplicating it.",
+        "tr": "Soneki körlemesine tekrarlamadan içerikte bulunmasını sağlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The suffix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde suffix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn EnsureSuffix(value: string, suffix: string) -> string {\n            if (value.EndsWith(suffix)) {\n                return value;\n            }\n            return value + suffix;\n        \n}",
+      "usage": "Std::Strings::EnsureSuffix(value, suffix)"
+    },
+    {
+      "id": "042cdf759a7703a1",
+      "module": "Strings",
+      "kind": "function",
+      "name": "BeforeFirst",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::BeforeFirst",
+      "signature": "fn BeforeFirst(value: string, separator: string) -> string",
+      "visibility": "public",
+      "line": 184,
+      "modifiers": [],
+      "description": {
+        "en": "Select text before the first delimiter under the missing-delimiter policy.",
+        "tr": "Eksik-ayırıcı politikasıyla ilk ayırıcı öncesini seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The separator input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde separator girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BeforeFirst(value: string, separator: string) -> string {\n            let index = value.IndexOf(separator);\n            if (index < 0isize) {\n                return value;\n            }\n            return value.Take(index fit usize);\n        \n}",
+      "usage": "Std::Strings::BeforeFirst(value, separator)"
+    },
+    {
+      "id": "d76308d14ea40bdb",
+      "module": "Strings",
+      "kind": "function",
+      "name": "AfterFirst",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::AfterFirst",
+      "signature": "fn AfterFirst(value: string, separator: string) -> string",
+      "visibility": "public",
+      "line": 192,
+      "modifiers": [],
+      "description": {
+        "en": "Select text after the first delimiter under the missing-delimiter policy.",
+        "tr": "Eksik-ayırıcı politikasıyla ilk ayırıcı sonrasını seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The separator input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde separator girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AfterFirst(value: string, separator: string) -> string {\n            let index = value.IndexOf(separator);\n            if (index < 0isize) {\n                return \"\";\n            }\n            return value.Skip((index fit usize) + separator.Count());\n        \n}",
+      "usage": "Std::Strings::AfterFirst(value, separator)"
+    },
+    {
+      "id": "932aacc5043903c8",
+      "module": "Strings",
+      "kind": "function",
+      "name": "BeforeLast",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::BeforeLast",
+      "signature": "fn BeforeLast(value: string, separator: string) -> string",
+      "visibility": "public",
+      "line": 200,
+      "modifiers": [],
+      "description": {
+        "en": "Select text before the last delimiter under the missing-delimiter policy.",
+        "tr": "Eksik-ayırıcı politikasıyla son ayırıcı öncesini seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The separator input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde separator girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn BeforeLast(value: string, separator: string) -> string {\n            let index = value.LastIndexOf(separator);\n            if (index < 0isize) {\n                return value;\n            }\n            return value.Take(index fit usize);\n        \n}",
+      "usage": "Std::Strings::BeforeLast(value, separator)"
+    },
+    {
+      "id": "432f23e73a25b4a2",
+      "module": "Strings",
+      "kind": "function",
+      "name": "AfterLast",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::AfterLast",
+      "signature": "fn AfterLast(value: string, separator: string) -> string",
+      "visibility": "public",
+      "line": 208,
+      "modifiers": [],
+      "description": {
+        "en": "Select text after the last delimiter under the missing-delimiter policy.",
+        "tr": "Eksik-ayırıcı politikasıyla son ayırıcı sonrasını seçer."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The separator input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde separator girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn AfterLast(value: string, separator: string) -> string {\n            let index = value.LastIndexOf(separator);\n            if (index < 0isize) {\n                return \"\";\n            }\n            return value.Skip((index fit usize) + separator.Count());\n        \n}",
+      "usage": "Std::Strings::AfterLast(value, separator)"
+    },
+    {
+      "id": "6dbc2aa3019af75a",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Trim",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Trim",
+      "signature": "fn Trim(value: string) -> string",
+      "visibility": "public",
+      "line": 216,
+      "modifiers": [],
+      "description": {
+        "en": "Remove whitespace at both ends and return the result.",
+        "tr": "İki uçtaki boşlukları kaldırıp sonucu döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Trim(value: string) -> string {\n            return value.Trim();\n        \n}",
+      "usage": "Std::Strings::Trim(value)"
+    },
+    {
+      "id": "fa52bc93972dd507",
+      "module": "Strings",
+      "kind": "function",
+      "name": "TrimStart",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::TrimStart",
+      "signature": "fn TrimStart(value: string) -> string",
+      "visibility": "public",
+      "line": 220,
+      "modifiers": [],
+      "description": {
+        "en": "Remove leading whitespace and return the result.",
+        "tr": "Baştaki boşlukları kaldırıp sonucu döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TrimStart(value: string) -> string {\n            return value.TrimStart();\n        \n}",
+      "usage": "Std::Strings::TrimStart(value)"
+    },
+    {
+      "id": "d52973b7b437a8c8",
+      "module": "Strings",
+      "kind": "function",
+      "name": "TrimEnd",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::TrimEnd",
+      "signature": "fn TrimEnd(value: string) -> string",
+      "visibility": "public",
+      "line": 224,
+      "modifiers": [],
+      "description": {
+        "en": "Remove trailing whitespace and return the result.",
+        "tr": "Sondaki boşlukları kaldırıp sonucu döndürür."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn TrimEnd(value: string) -> string {\n            return value.TrimEnd();\n        \n}",
+      "usage": "Std::Strings::TrimEnd(value)"
+    },
+    {
+      "id": "f3a5f92aed164913",
+      "module": "Strings",
+      "kind": "function",
+      "name": "ToLower",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::ToLower",
+      "signature": "fn ToLower(value: string) -> string",
+      "visibility": "public",
+      "line": 228,
+      "modifiers": [],
+      "description": {
+        "en": "Produce lowercase under the module's byte/Unicode contract.",
+        "tr": "Modülün byte/Unicode sözleşmesiyle küçük harf üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToLower(value: string) -> string {\n            return value.ToLower();\n        \n}",
+      "usage": "Std::Strings::ToLower(value)"
+    },
+    {
+      "id": "7950de0d8115db88",
+      "module": "Strings",
+      "kind": "function",
+      "name": "ToUpper",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::ToUpper",
+      "signature": "fn ToUpper(value: string) -> string",
+      "visibility": "public",
+      "line": 232,
+      "modifiers": [],
+      "description": {
+        "en": "Produce uppercase under the module's byte/Unicode contract.",
+        "tr": "Modülün byte/Unicode sözleşmesiyle büyük harf üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ToUpper(value: string) -> string {\n            return value.ToUpper();\n        \n}",
+      "usage": "Std::Strings::ToUpper(value)"
+    },
+    {
+      "id": "925ac63a37877041",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Capitalize",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Capitalize",
+      "signature": "fn Capitalize(value: string) -> string",
+      "visibility": "public",
+      "line": 236,
+      "modifiers": [],
+      "description": {
+        "en": "Apply the module's initial-character capitalization.",
+        "tr": "Modülün ilk-karakter büyük harf dönüşümünü uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Capitalize(value: string) -> string {\n            if (value.Empty()) {\n                return value;\n            }\n            return value.Take(1usize).ToUpper() + value.Skip(1usize);\n        \n}",
+      "usage": "Std::Strings::Capitalize(value)"
+    },
+    {
+      "id": "efabd44a6fb97b3f",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Uncapitalize",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Uncapitalize",
+      "signature": "fn Uncapitalize(value: string) -> string",
+      "visibility": "public",
+      "line": 243,
+      "modifiers": [],
+      "description": {
+        "en": "Apply the module's initial-character lowercasing.",
+        "tr": "Modülün ilk-karakter küçük harf dönüşümünü uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Uncapitalize(value: string) -> string {\n            if (value.Empty()) {\n                return value;\n            }\n            return value.Take(1usize).ToLower() + value.Skip(1usize);\n        \n}",
+      "usage": "Std::Strings::Uncapitalize(value)"
+    },
+    {
+      "id": "97b18ab65451eef3",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Truncate",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Truncate",
+      "signature": "fn Truncate(value: string, maxLength: usize) -> string",
+      "visibility": "public",
+      "line": 250,
+      "modifiers": [],
+      "description": {
+        "en": "Limit string content under the declared length/suffix policy.",
+        "tr": "String içeriğini uzunluk/sonek politikasıyla sınırlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxLength",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxLength input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maxLength girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Truncate(value: string, maxLength: usize) -> string {\n            if (value.Count() <= maxLength) {\n                return value;\n            }\n            return value.Take(maxLength);\n        \n}",
+      "usage": "Std::Strings::Truncate(value, maxLength)"
+    },
+    {
+      "id": "923218723d9288c3",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Truncate",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Truncate",
+      "signature": "fn Truncate(value: string, maxLength: usize, suffix: string) -> string",
+      "visibility": "public",
+      "line": 257,
+      "modifiers": [],
+      "description": {
+        "en": "Limit string content under the declared length/suffix policy.",
+        "tr": "String içeriğini uzunluk/sonek politikasıyla sınırlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "maxLength",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The maxLength input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde maxLength girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The suffix input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde suffix girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Truncate(value: string, maxLength: usize, suffix: string) -> string {\n            if (value.Count() <= maxLength) {\n                return value;\n            }\n            if (suffix.Count() >= maxLength) {\n                return suffix.Take(maxLength);\n            }\n            return value.Take(maxLength - suffix.Count()) + suffix;\n        \n}",
+      "usage": "Std::Strings::Truncate(value, maxLength, suffix)"
+    },
+    {
+      "id": "431f49a7b436bb29",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Replace",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Replace",
+      "signature": "fn Replace(value: string, needle: string, replacement: string) -> string",
+      "visibility": "public",
+      "line": 267,
+      "modifiers": [],
+      "description": {
+        "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
+        "tr": "Bu overload'ın alıcı/sonuç sözleşmesine göre değiştirmeyi üretir veya uygular."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "needle",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The needle input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde needle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The replacement input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde replacement girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Replace(value: string, needle: string, replacement: string) -> string {\n            return value.Replace(needle, replacement);\n        \n}",
+      "usage": "Std::Strings::Replace(value, needle, replacement)"
+    },
+    {
+      "id": "56f27c9435956b04",
+      "module": "Strings",
+      "kind": "function",
+      "name": "ReplaceFirst",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::ReplaceFirst",
+      "signature": "fn ReplaceFirst(value: string, needle: string, replacement: string) -> string",
+      "visibility": "public",
+      "line": 271,
+      "modifiers": [],
+      "description": {
+        "en": "Replace the first matching substring.",
+        "tr": "İlk eşleşen alt string'i değiştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "needle",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The needle input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde needle girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The replacement input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde replacement girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn ReplaceFirst(value: string, needle: string, replacement: string) -> string {\n            return value.ReplaceFirst(needle, replacement);\n        \n}",
+      "usage": "Std::Strings::ReplaceFirst(value, needle, replacement)"
+    },
+    {
+      "id": "f4750ca3a8097e68",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Repeat",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Repeat",
+      "signature": "fn Repeat(value: string, count: usize) -> string",
+      "visibility": "public",
+      "line": 275,
+      "modifiers": [],
+      "description": {
+        "en": "Repeat the supplied value/content the requested number of times.",
+        "tr": "Verilen değer/içeriği istenen sayıda tekrarlar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Repeat(value: string, count: usize) -> string {\n            return value.Repeat(count);\n        \n}",
+      "usage": "Std::Strings::Repeat(value, count)"
+    },
+    {
+      "id": "68a1b77b93623078",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Split",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Split",
+      "signature": "fn Split(value: string, separator: string) -> string[]",
+      "visibility": "public",
+      "line": 279,
+      "modifiers": [],
+      "description": {
+        "en": "Split contents according to the declared delimiter/pattern contract.",
+        "tr": "Bildirilen ayırıcı/desen sözleşmesiyle içeriği böler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The separator input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde separator girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Split(value: string, separator: string) -> string[] {\n            return value.Split(separator);\n        \n}",
+      "usage": "Std::Strings::Split(value, separator)"
+    },
+    {
+      "id": "f788233facb4e2b9",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Lines",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Lines",
+      "signature": "fn Lines(value: string) -> string[]",
+      "visibility": "public",
+      "line": 283,
+      "modifiers": [],
+      "description": {
+        "en": "Split text into line values.",
+        "tr": "Metni satır değerlerine böler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Lines(value: string) -> string[] {\n            return value.Lines();\n        \n}",
+      "usage": "Std::Strings::Lines(value)"
+    },
+    {
+      "id": "90891163f53bc04d",
+      "module": "Strings",
+      "kind": "function",
+      "name": "PadLeft",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::PadLeft",
+      "signature": "fn PadLeft(value: string, width: usize, fill: char) -> string",
+      "visibility": "public",
+      "line": 287,
+      "modifiers": [],
+      "description": {
+        "en": "Pad the leading side up to the requested byte width.",
+        "tr": "Başı istenen byte genişliğine kadar doldurur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "width",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The width input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde width girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fill",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fill input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde fill girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PadLeft(value: string, width: usize, fill: char) -> string {\n            return value.PadLeft(width, fill);\n        \n}",
+      "usage": "Std::Strings::PadLeft(value, width, fill)"
+    },
+    {
+      "id": "069c8e80b4478dee",
+      "module": "Strings",
+      "kind": "function",
+      "name": "PadRight",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::PadRight",
+      "signature": "fn PadRight(value: string, width: usize, fill: char) -> string",
+      "visibility": "public",
+      "line": 291,
+      "modifiers": [],
+      "description": {
+        "en": "Pad the trailing side up to the requested byte width.",
+        "tr": "Sonu istenen byte genişliğine kadar doldurur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "width",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The width input, with the exact declared usize type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen usize türünde width girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "fill",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The fill input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde fill girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn PadRight(value: string, width: usize, fill: char) -> string {\n            return value.PadRight(width, fill);\n        \n}",
+      "usage": "Std::Strings::PadRight(value, width, fill)"
+    },
+    {
+      "id": "c7e4778d33f9edc9",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Reversed",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Reversed",
+      "signature": "fn Reversed(value: string) -> string",
+      "visibility": "public",
+      "line": 295,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a copy in reverse sequence order.",
+        "tr": "Ters sırada kopya üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Reversed(value: string) -> string {\n            return value.Reversed();\n        \n}",
+      "usage": "Std::Strings::Reversed(value)"
+    },
+    {
+      "id": "97bdfed330916219",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Join",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Join",
+      "signature": "fn Join(values: string[], separator: string) -> string",
+      "visibility": "public",
+      "line": 299,
+      "modifiers": [],
+      "description": {
+        "en": "Combine values using the declared separator or join owned work according to the owner type.",
+        "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The separator input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde separator girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Join(values: string[], separator: string) -> string {\n            return values.Join(separator);\n        \n}",
+      "usage": "Std::Strings::Join(values, separator)"
+    },
+    {
+      "id": "65439a17191b154a",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Concat",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Concat",
+      "signature": "fn Concat(values: string[]) -> string",
+      "visibility": "public",
+      "line": 303,
+      "modifiers": [],
+      "description": {
+        "en": "Combine sequences in source order into the declared result.",
+        "tr": "Dizileri kaynak sırasında bildirilen sonuçta birleştirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "string[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared string[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Concat(values: string[]) -> string {\n            return values.Join(\"\");\n        \n}",
+      "usage": "Std::Strings::Concat(values)"
+    },
+    {
+      "id": "517059ca0504bd91",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Appended",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Appended",
+      "signature": "fn Appended(target: string, value: string) -> string",
+      "visibility": "public",
+      "line": 307,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a value with the supplied content appended.",
+        "tr": "Verilen içerik sona eklenmiş değer üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Appended(target: string, value: string) -> string {\n            mut current = target;\n            current.Append(value);\n            return current;\n        \n}",
+      "usage": "Std::Strings::Appended(target, value)"
+    },
+    {
+      "id": "8ce5cb5fb6407065",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Pushed",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Pushed",
+      "signature": "fn Pushed(target: string, value: char) -> string",
+      "visibility": "public",
+      "line": 313,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Add an item according to the container's insertion convention.",
+        "tr": "Kopya üreten işlem. Koleksiyonun ekleme sözleşmesine göre öğe ekler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "char",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared char type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen char türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Pushed(target: string, value: char) -> string {\n            mut current = target;\n            current.Push(value);\n            return current;\n        \n}",
+      "usage": "Std::Strings::Pushed(target, value)"
+    },
+    {
+      "id": "281b97e8915648d5",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Inserted",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Inserted",
+      "signature": "fn Inserted(target: string, index: usize, value: string) -> string",
+      "visibility": "public",
+      "line": 319,
+      "modifiers": [],
+      "description": {
+        "en": "Copy-producing operation. Insert an item/value at the supplied position or into a set.",
+        "tr": "Kopya üreten işlem. Verilen konuma veya set içine öğe/değer ekler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Inserted(target: string, index: usize, value: string) -> string {\n            mut current = target;\n            current.Insert(index, value);\n            return current;\n        \n}",
+      "usage": "Std::Strings::Inserted(target, index, value)"
+    },
+    {
+      "id": "b0ac096d67aa6d1b",
+      "module": "Strings",
+      "kind": "function",
+      "name": "Erased",
+      "owner": "Std::Strings",
+      "qualified": "Std::Strings::Erased",
+      "signature": "fn Erased(target: string, index: usize, count: usize) -> string",
+      "visibility": "public",
+      "line": 325,
+      "modifiers": [],
+      "description": {
+        "en": "Produce a copy with the supplied byte range removed.",
+        "tr": "Verilen byte aralığı kaldırılmış kopya üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The target input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde target girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "index",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Position in the module's declared units; distinguish bytes, elements and code points.",
+            "tr": "Modülün belirtilen biriminde konum; byte, eleman ve code point'i ayırın."
+          }
+        },
+        {
+          "name": "count",
+          "type": "usize",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Requested amount in the declared units, not an end index. Inspect available/bounded behavior.",
+            "tr": "Bildirilen birimde istenen miktar; bitiş indisi değildir. Mevcut/sınır davranışına bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Erased(target: string, index: usize, count: usize) -> string {\n            mut current = target;\n            current.Erase(index, count);\n            return current;\n        \n}",
+      "usage": "Std::Strings::Erased(target, index, count)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/strings.wio",
+      "code": "use Std::Strings as Strings;\n\nfn Entry() -> i32 {\n    let clean = Strings::Trim(\"  Wio  \");\n    return Strings::StartsWith(clean, \"Wi\") ? 0 : 1;\n}\n"
+    }
+  ]
+}

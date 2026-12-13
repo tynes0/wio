@@ -51,7 +51,7 @@ if (-not (Test-Path -LiteralPath $wioExe)) {
     throw "Compiled wio executable was not found under '$BuildDir'."
 }
 
-$toolScript = Join-Path $repoRoot "scripts\\wio\\run_hybrid_arena_demo.wio"
+$toolScript = Join-Path $repoRoot "scripts\\wio\\RunHybridArenaDemo.wio"
 $toolArgs = @(
     "file", "run", $toolScript, "--",
     "--build-dir", $BuildDir,

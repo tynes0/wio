@@ -5,13 +5,13 @@ Byte odaklı metin API'leri için `string`, Unicode skaler odaklı işlemler iç
 görüntü sütunu farklı birimlerdir.
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let name = "Ada";
     let message = $"Hello, ${name}; result = ${2 + 3}";
     let greeting: text = u"Merhaba 🌍";
-    console::PrintLine!(message);
+    Console::PrintLine!(message);
     return 0;
 }
 ```
@@ -45,7 +45,7 @@ dilimleme ve görüntü genişliği için gerçek Unicode API'lerini kullanın.
 Dış byte'ları Unicode'a çevirmek doğrulama ister; byte sayısını code-point sayısı
 yerine sessizce koymak yerine hatayı koruyun.
 
-String `ToI32` gibi dönüşümler ile `std::convert` ailesinin belirli hata
+String `ToI32` gibi dönüşümler ile `Std::Convert` ailesinin belirli hata
 sözleşmeleri vardır. Normal, `!` veya `?` çağrısını seçmeden bugünkü yerleşik/std
 imzasına bakın. Result-first birleştirmesi `*` olarak sürer.
 

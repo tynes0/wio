@@ -1,6 +1,6 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() {
-    console::PrintLine!("Hello from the plain Wio app example.");
+    Console::PrintLine!("Hello from the plain Wio app example.");
 }
 

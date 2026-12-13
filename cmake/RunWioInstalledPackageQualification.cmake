@@ -184,7 +184,7 @@ foreach(std_file IN LISTS public_std_files)
     get_filename_component(module_name "${std_file}" NAME_WE)
     math(EXPR module_index "${module_index} + 1")
     string(CONCAT import_source
-        "use std::${module_name};\n\n"
+        "use Std::${module_name};\n\n"
         "fn Entry() -> i32 {\n"
         "    return 0;\n"
         "}\n"
@@ -196,7 +196,7 @@ foreach(std_file IN LISTS public_std_files)
         "${external_root}"
         file check "${import_file}"
     )
-    string(APPEND combined_imports "use std::${module_name};\n")
+    string(APPEND combined_imports "use Std::${module_name};\n")
 endforeach()
 
 set(combined_file "${external_root}/all-std-modules.wio")
@@ -237,7 +237,7 @@ set(project_root "${external_root}/QualifiedApp")
 file(WRITE "${project_root}/wio/module.wio"
     "${combined_imports}\n"
     "fn Entry(args: string[]) -> i32 {\n"
-    "    std::console::Print(\"installed-project-ok\");\n"
+    "    Std::Console::Print(\"installed-project-ok\");\n"
     "    return 0;\n"
     "}\n"
 )
@@ -261,8 +261,8 @@ endif()
 file(MAKE_DIRECTORY "${project_root}/tests")
 set(external_test "${project_root}/tests/installed-toolchain-test.wio")
 file(WRITE "${external_test}"
-    "use std::assert as qualification_assert;\n"
-    "use std::console as qualification_console;\n\n"
+    "use Std::Assert as qualification_assert;\n"
+    "use Std::Console as qualification_console;\n\n"
     "fn Entry() -> i32 {\n"
     "    qualification_assert::ExpectEqual(6 * 7, 42, \"installed test arithmetic\");\n"
     "    qualification_console::Print(\"installed-test-ok\");\n"

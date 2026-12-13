@@ -1,5 +1,5 @@
-use std::console as console;
-use std::assert as assert;
+use Std::Console as Console;
+use Std::Assert as Assert;
 
 realm ffi {
     @Native
@@ -27,11 +27,11 @@ fn Entry() -> i32 {
     let b = ForwardCount(1i32, 2i32, 3i32);
     let c = ForwardHead(7i32, 1i32, 2i32);
 
-    assert::ExpectEqual(zero, 0, "empty parameter pack failed");
-    assert::ExpectEqual(a, 3, "native parameter pack count failed");
-    assert::ExpectEqual(b, 3, "forwarded parameter pack count failed");
-    assert::ExpectEqual(c, 3, "mixed head + parameter pack forwarding failed");
+    Assert::ExpectEqual(zero, 0, "empty parameter pack failed");
+    Assert::ExpectEqual(a, 3, "native parameter pack count failed");
+    Assert::ExpectEqual(b, 3, "forwarded parameter pack count failed");
+    Assert::ExpectEqual(c, 3, "mixed head + parameter pack forwarding failed");
 
-    console::Print("Function packs: ok");
+    Console::Print("Function packs: ok");
     return 0;
 }

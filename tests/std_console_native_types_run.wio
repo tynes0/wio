@@ -1,35 +1,35 @@
-use std::console as console;
-use std::reflect as reflect;
+use Std::Console as Console;
+use Std::Reflect as Reflect;
 
 fn Entry() -> i32 {
-    let combo = console::ModifierAlt | console::ModifierShift;
+    let combo = Console::ModifierAlt | Console::ModifierShift;
 
-    if (console::StatusName(console::Status::FormatError) != "FormatError") {
+    if (Console::StatusName(Std::ConsoleStatus::FormatError) != "FormatError") {
         return 1;
     }
 
-    if (console::ErrorDomainName(console::ErrorDomain::Formatting) != "Formatting") {
+    if (Console::ErrorDomainName(Std::ConsoleErrorDomain::Formatting) != "Formatting") {
         return 2;
     }
 
-    if (reflect::Count<console::Status>() != 17usize) {
+    if (Reflect::Count<Std::ConsoleStatus>() != 17usize) {
         return 3;
     }
 
-    if (reflect::Name(console::StatusOk) != "Ok") {
+    if (Reflect::Name(Console::StatusOk) != "Ok") {
         return 4;
     }
 
-    if (reflect::Name(combo) != "Alt|Shift") {
+    if (Reflect::Name(combo) != "Alt|Shift") {
         return 5;
     }
 
-    if (not console::HasModifier(combo, console::ModifierShift)) {
+    if (not Console::HasModifier(combo, Console::ModifierShift)) {
         return 6;
     }
 
-    console::WriteBuffer!("WIO", 1, 2);
-    console::PrintSpace!();
-    console::PrintLine("std-console-native-ok");
+    Console::WriteBuffer!("WIO", 1, 2);
+    Console::PrintSpace!();
+    Console::PrintLine("std-console-native-ok");
     return 0;
 }

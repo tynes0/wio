@@ -1,0 +1,391 @@
+use Argonaut;
+use Common;
+use Std::Console as Console;
+use Std::Environment as Environment;
+use Std::FileSystem as FileSystem;
+use Std::Path as Path;
+use Std::Platform as Platform;
+use Std::Process as Processes;
+use Std::Result as Results;
+use Std::Serialization as Serialization;
+use Std::Time as Time;
+use Std::Resource as Resource;
+using cpp::header("wio_package_transaction.h");
+
+[Native, CppName(wio::package_transaction::Begin)]
+fn BeginPackageTransaction(directory: string, name: string, clean: bool) -> opaque;
+
+[Native, CppName(wio::package_transaction::Workspace)]
+fn PackageWorkspace(handle: opaque) -> string;
+
+[Native, CppName(wio::package_transaction::Commit)]
+fn CommitPackageTransaction(handle: opaque, zip: bool);
+
+[Native, CppName(wio::package_transaction::End)]
+fn EndPackageTransaction(handle: opaque);
+
+realm SelfHostedPackage {
+    fn AddOption(
+        parser: ref Argonaut::Parser,
+        id: string,
+        alias: string,
+        fallback: string,
+        description: string
+    ) -> Std::UnitResult {
+        mut argument = Argonaut::Argument(id);
+        argument.AddAlias(alias).SetDefaultValue(fallback).SetDescription(description);
+        parser.Add?(argument);
+        return Std::OkUnit();
+    }
+
+    fn AddFlag(parser: ref Argonaut::Parser, id: string, alias: string, description: string)
+        -> Std::UnitResult {
+        mut argument = Argonaut::Argument(id);
+        argument.AddAlias(alias).SetDescription(description);
+        parser.Add?(argument.Flag?());
+        return Std::OkUnit();
+    }
+
+    fn Parser() -> Std::Result<Argonaut::Parser> {
+        mut parser = Argonaut::Parser();
+        AddOption?(
+            ref parser,
+            "BUILD-DIR",
+            "--build-dir",
+            "build",
+            "Repo build directory used to configure and stage the package."
+        );
+        AddOption?(ref parser, "CONFIG", "--config", "Release", "Build configuration used for the package.");
+        AddOption?(
+            ref parser,
+            "OUTPUT-DIR",
+            "--output-dir",
+            "artifacts\\packages",
+            "Directory where the versioned package folder will be written."
+        );
+        AddOption?(
+            ref parser,
+            "VERSION-SUFFIX",
+            "--version-suffix",
+            "",
+            "Optional suffix appended to the package name."
+        );
+        AddOption?(ref parser, "GENERATOR", "--generator", "", "Optional CMake generator override.");
+        AddFlag?(
+            ref parser,
+            "VISUAL-INSTALLER",
+            "--visual-installer",
+            "Build the Windows visual installer .exe when supported."
+        );
+        AddFlag?(
+            ref parser,
+            "NO-VISUAL-INSTALLER",
+            "--no-visual-installer",
+            "Skip building the Windows visual installer .exe."
+        );
+        AddOption?(
+            ref parser,
+            "INNO-COMPILER",
+            "--inno-compiler",
+            "",
+            "Optional path to ISCC.exe used for the Windows visual installer."
+        );
+        AddFlag?(ref parser, "NO-ZIP", "--no-zip", "Skip creating the .zip archive.");
+        AddFlag?(ref parser, "CLEAN", "--clean", "Replace previous package outputs.");
+        AddFlag?(ref parser, "HELP", "--help", "Show this help menu.");
+        AddFlag?(ref parser, "HELP-SHORT", "-h", "Show this help menu.");
+        AddFlag?(ref parser, "VERSION", "--version", "Show the Wio version.");
+        AddFlag?(ref parser, "VERSION-SHORT", "-v", "Show the Wio version.");
+        return Std::Ok<Argonaut::Parser>(parser);
+    }
+
+    fn CommandArgs(args: string[]) -> string[] {
+        mut values: string[] = ["wio package"];
+        mut index = 2usize;
+        while (index < args.Count()) {
+            values.Push(args[index]);
+            index += 1usize;
+        }
+        return values;
+    }
+
+    fn Failure<T>(message: string) -> Std::Result<T> {
+        return SelfHostedCli::Failure<T>($"Package creation failed: ${message}");
+    }
+
+    fn Version(repositoryRoot: string) -> Std::Result<string> {
+        for line in FileSystem::ReadLinesRaw(Path::Join(repositoryRoot, "CMakeLists.txt")) {
+            let trimmed = line.Trim();
+            if (trimmed.StartsWith("VERSION ")) {
+                return Std::Ok<string>(trimmed.Slice(8usize).Trim());
+            }
+        }
+        return Failure<string>("Could not resolve the Wio version from CMakeLists.txt.");
+    }
+
+    fn NormalizeTag(value: string) -> string {
+        mut normalized = "";
+        mut index = 0usize;
+        while (index < value.Count()) {
+            let ch = value[index];
+            let alphaNumeric = (ch >= 'a' and ch <= 'z') or (ch >= 'A' and ch <= 'Z') or
+                (ch >= '0' and ch <= '9');
+            normalized.Append(alphaNumeric or ch == '.' or ch == '_' or ch == '-' ? value.Slice(index, 1usize) : "-");
+            index += 1usize;
+        }
+        return normalized;
+    }
+
+    fn PlatformTag() -> string {
+        return Platform::OperatingSystemName(Platform::CurrentOperatingSystem());
+    }
+
+    fn ArchitectureTag() -> string {
+        return Platform::ArchitectureName(Platform::CurrentArchitecture());
+    }
+
+    fn PortableBackendRoot() -> string {
+        let explicitRoot = Environment::Get("WIO_PORTABLE_BACKEND_ROOT", "");
+        if (explicitRoot != "" and FileSystem::IsDirectory(Path::Join(explicitRoot, "bin"))) {
+            return Path::AbsoluteRaw(explicitRoot);
+        }
+        let compiler = Processes::FindExecutable(Platform::IsWindows() ? "g++.exe" : "g++");
+        let archiver = Processes::FindExecutable(Platform::IsWindows() ? "ar.exe" : "ar");
+        if (compiler == "" or archiver == "") { return ""; }
+        let compilerRoot = Path::ParentPath(Path::ParentPath(compiler));
+        let archiverRoot = Path::ParentPath(Path::ParentPath(archiver));
+        return Path::Equivalent(compilerRoot, archiverRoot) ? compilerRoot : "";
+    }
+
+    fn CopyPortableBackend(packageRoot: string) -> Std::Result<string> {
+        if (not Platform::IsWindows()) {
+            return Std::Ok<string>("");
+        }
+        let sourceRoot = PortableBackendRoot();
+        if (sourceRoot == "") {
+            return Failure<string>("Could not resolve a portable backend compiler root. Ensure g++ and ar are on PATH or set WIO_PORTABLE_BACKEND_ROOT.");
+        }
+        let targetRoot = Path::JoinAll([
+            packageRoot,
+            "toolchains",
+            Platform::IsWindows() ? "windows-x64-mingw" : "host-backend"
+        ]);
+        if (FileSystem::Exists(targetRoot) and not FileSystem::TryRemoveAll(targetRoot)) {
+            return Failure<string>($"Could not replace bundled backend: ${targetRoot}");
+        }
+        if (not FileSystem::TryEnsureDirectory(targetRoot)) {
+            return Failure<string>($"Could not create bundled backend: ${targetRoot}");
+        }
+        for name in ["bin", "include", "lib", "libexec", "x86_64-w64-mingw32"] {
+            let source = Path::Join(sourceRoot, name);
+            if (FileSystem::Exists(source)) {
+                let copied = FileSystem::CopyRecursive(source, Path::Join(targetRoot, name));
+                if (copied.IsError()) {
+                    return Std::Err<string>(copied.ErrorValue());
+                }
+            }
+        }
+        for name in ["build-info.txt", "COPYING", "COPYING.txt", "LICENSE", "LICENSE.txt"] {
+            let source = Path::Join(sourceRoot, name);
+            if (FileSystem::IsFile(source) and not FileSystem::TryCopyFileEnsured(source, Path::Join(targetRoot, name))) {
+                return Failure<string>($"Could not copy backend metadata: ${source}");
+            }
+        }
+        return Std::Ok<string>(targetRoot);
+    }
+
+    fn PackageTemplate(repositoryRoot: string, name: string) -> Std::Result<string> {
+        let templatePath = Path::JoinAll([repositoryRoot, "tools", "package", name]);
+        if (not FileSystem::IsFile(templatePath)) {
+            return Failure<string>($"Package template was not found: ${templatePath}");
+        }
+        return Std::Ok<string>(FileSystem::ReadTextRaw(templatePath));
+    }
+
+    fn Quickstart(packageName: string) -> string {
+        let lines: string[] = [
+            "# Wio Package Quickstart\n\n",
+            $"This packaged toolchain was staged as `${packageName}`.\n\n",
+            "## 1. Try the CLI directly\n\n",
+            "```powershell\nbin\\wio.exe --help\nbin\\wio.exe env print --wio-root . --shell powershell --add-path\n```\n\n",
+            "```sh\n./bin/wio --help\n./bin/wio env print --wio-root . --shell sh --add-path\n```\n\n",
+            "## 2. Install\n\nRun `Install-Wio.ps1` on Windows or `install-wio.sh` on POSIX.\n\n",
+            "Windows packages bundle the supported MinGW backend. POSIX packages use `g++` and `ar` from the host `PATH`.\n\n",
+            "## 3. Create and run a project\n\n",
+            "```powershell\nwio project new MyApp --output-dir C:\\Projects --template wio-app\ncd C:\\Projects\\MyApp\nwio project build\nwio project run\n```\n\n",
+            "Environment setup is available through `wio env setup`; cleanup uses `wio env remove`.\n"
+        ];
+        return lines.Join("");
+    }
+
+    fn WritePackageFiles(
+        repositoryRoot: string,
+        packageRoot: string,
+        packageName: string,
+        version: string,
+        config: string,
+        buildDirectory: string,
+        backendRoot: string,
+        publishedRoot: string
+    ) -> Std::UnitResult {
+        for pair in [
+            "LICENSE|LICENSE",
+            "README.md|README.md",
+            "docs/WIO_ASYNC_MODEL.md|docs/WIO_ASYNC_MODEL.md",
+            "docs/WIO_ASYNC_EVOLUTION_PLAN.md|docs/WIO_ASYNC_EVOLUTION_PLAN.md",
+            "docs/WIO_LANGUAGE_DRAFT.md|docs/WIO_LANGUAGE_DRAFT.md",
+            "docs/README.md|docs/README.md",
+            "docs/WIO_PROJECT_SYSTEM.md|docs/WIO_PROJECT_SYSTEM.md",
+            "docs/WIO_STD.md|docs/WIO_STD.md",
+            "docs/WIO_V1_FREEZE.md|docs/WIO_V1_FREEZE.md"
+        ] {
+            let parts = pair.Split("|");
+            let source = Path::Join(repositoryRoot, parts[0usize]);
+            if (FileSystem::IsFile(source) and not FileSystem::TryCopyFileEnsured(source, Path::Join(packageRoot, parts[1usize]))) {
+                return Failure<Std::ResultUnit>($"Could not copy package document: ${source}");
+            }
+        }
+        let generatedAt = Time::UtcNow().ToIso8601();
+        let installPowerShell = PackageTemplate?(repositoryRoot, "Install-Wio.ps1");
+        let uninstallPowerShell = PackageTemplate?(repositoryRoot, "Uninstall-Wio.ps1");
+        let installShell = PackageTemplate?(repositoryRoot, "install-wio.sh");
+        let uninstallShell = PackageTemplate?(repositoryRoot, "uninstall-wio.sh");
+        let fields: string[] = [
+            "  \"name\": " + Serialization::QuoteJson(packageName),
+            "  \"version\": " + Serialization::QuoteJson(version),
+            "  \"platform\": " + Serialization::QuoteJson(PlatformTag()),
+            "  \"architecture\": " + Serialization::QuoteJson(ArchitectureTag()),
+            "  \"config\": " + Serialization::QuoteJson(config),
+            "  \"buildDir\": " + Serialization::QuoteJson(buildDirectory),
+            "  \"packageRoot\": " + Serialization::QuoteJson(publishedRoot),
+            "  \"bundledBackendRoot\": " + Serialization::QuoteJson(backendRoot == "" ? ""
+                : Path::JoinAll([publishedRoot, "toolchains", "windows-x64-mingw"])),
+            "  \"generatedAtUtc\": " + Serialization::QuoteJson(generatedAt)
+        ];
+        if (not FileSystem::TryWriteTextEnsured(Path::Join(packageRoot, "WIO_PACKAGE_INFO.json"), "{\n" + fields.Join(",\n") + "\n}\n") or
+            not FileSystem::TryWriteText(Path::Join(packageRoot, "Install-Wio.ps1"), installPowerShell) or
+            not FileSystem::TryWriteText(Path::Join(packageRoot, "Uninstall-Wio.ps1"), uninstallPowerShell) or
+            not FileSystem::TryWriteText(Path::Join(packageRoot, "install-wio.sh"), installShell) or
+            not FileSystem::TryWriteText(Path::Join(packageRoot, "uninstall-wio.sh"), uninstallShell) or
+            not FileSystem::TryWriteText(Path::Join(packageRoot, "QUICKSTART.md"), Quickstart(packageName))) {
+            return Failure<Std::ResultUnit>("Could not write package metadata or installer scripts.");
+        }
+        return Std::OkUnit();
+    }
+
+    fn BuildPackage(args: string[], parser: ref Argonaut::Parser) -> Std::Result<i32> {
+        let repositoryRoot = SelfHostedCli::FindRepositoryRoot(args[0usize]);
+        if (repositoryRoot == "") { return Failure<i32>("Could not resolve the Wio repository root."); }
+        let buildDirectory = Path::AbsoluteFromRaw(repositoryRoot, parser.GetStringOr("BUILD-DIR", "build"));
+        let outputDirectory = Path::AbsoluteFromRaw(repositoryRoot, parser.GetStringOr("OUTPUT-DIR", "artifacts\\packages"));
+        let config = parser.GetStringOr("CONFIG", "Release");
+        let version = Version?(repositoryRoot);
+        let suffix = NormalizeTag(parser.GetStringOr("VERSION-SUFFIX", ""));
+        let packageName = "wio-" + version + "-" + PlatformTag() + "-" + ArchitectureTag() + "-" +
+            config.ToLower() + (suffix == "" ? "" : "-" + suffix);
+        let transaction = Std::Owned<opaque>(
+            BeginPackageTransaction(outputDirectory, packageName, parser.GetFlag("CLEAN")), EndPackageTransaction);
+        let workspace = PackageWorkspace(transaction.Value());
+        let packageRoot = Path::Join(workspace, packageName);
+        let distRoot = Path::Join(workspace, "dist");
+        let archive = Path::Join(workspace, packageName + ".zip");
+        if (Path::Equivalent(packageRoot, repositoryRoot) or packageRoot == Path::RootPath(packageRoot)) {
+            return Failure<i32>($"Refusing unsafe package directory: ${packageRoot}");
+        }
+        if (not FileSystem::TryEnsureDirectory(outputDirectory)) {
+            return Failure<i32>($"Could not create output directory: ${outputDirectory}");
+        }
+        if (FileSystem::Exists(distRoot) and not FileSystem::TryRemoveAll(distRoot)) {
+            return Failure<i32>($"Could not clean dist directory: ${distRoot}");
+        }
+
+        // --install has its own private prefix. Do not persist that temporary
+        // transaction path in the user's WIO_DIST_DIR build configuration.
+        mut configureArgs: string[] = ["-S", repositoryRoot, "-B", buildDirectory];
+        let generator = parser.GetStringOr("GENERATOR", "");
+        if (generator != "") { configureArgs.Push("-G"); configureArgs.Push(generator); }
+        let configured = SelfHostedCli::Run?("cmake", configureArgs, repositoryRoot);
+        if (configured != 0) { return Std::Ok<i32>(configured); }
+        // This command is running inside wio-selfhost. Building wio_dist here
+        // would try to replace the currently executing companion on Windows.
+        // Build the native deliverables, then stage the already-running
+        // companion and the rest of the install tree in a separate step.
+        let built = SelfHostedCli::Run?(
+            "cmake", ["--build", buildDirectory, "--target", "wio_app", "wio_runtime_backend", "wio_vm_runner", "wio_vm_std_native", "wio_version", "--config", config], repositoryRoot);
+        if (built != 0) { return Std::Ok<i32>(built); }
+        let installed = SelfHostedCli::Run?(
+            "cmake", ["--install", buildDirectory, "--config", config, "--prefix", distRoot], repositoryRoot);
+        if (installed != 0) { return Std::Ok<i32>(installed); }
+        if (FileSystem::Exists(packageRoot) and not FileSystem::TryRemoveAll(packageRoot)) {
+            return Failure<i32>($"Could not replace package root: ${packageRoot}");
+        }
+        if (not FileSystem::TryCopyRecursive(distRoot, packageRoot)) {
+            return Failure<i32>($"Could not copy staged distribution: ${distRoot}");
+        }
+        let backendRoot = CopyPortableBackend?(packageRoot);
+        WritePackageFiles?(repositoryRoot, packageRoot, packageName, version, config, buildDirectory,
+            backendRoot, Path::Join(outputDirectory, packageName));
+
+        let bootstrapInstaller = Path::Join(workspace, packageName + "-installer.ps1");
+        if (Platform::IsWindows()) {
+            let bootstrap = PackageTemplate?(repositoryRoot, "Bootstrap-Wio.ps1").Replace("__PACKAGE_NAME__", packageName);
+            if (not FileSystem::TryWriteText(bootstrapInstaller, bootstrap)) {
+                return Failure<i32>($"Could not write bootstrap installer: ${bootstrapInstaller}");
+            }
+        }
+        if (not parser.GetFlag("NO-ZIP")) {
+            let zipped = SelfHostedCli::Run?(
+                "cmake", ["-E", "tar", "cf", Path::FileName(archive), "--format=zip", packageName], workspace);
+            if (zipped != 0) { return Std::Ok<i32>(zipped); }
+        }
+
+        CommitPackageTransaction(transaction.Value(), not parser.GetFlag("NO-ZIP"));
+        let publishedRoot = Path::Join(outputDirectory, packageName);
+        if (Platform::IsWindows() and not parser.GetFlag("NO-VISUAL-INSTALLER")) {
+            let script = Path::JoinAll([repositoryRoot, "tools", "Build-WioVisualInstaller.ps1"]);
+            if (FileSystem::IsFile(script)) {
+                mut visualArgs: string[] = ["-ExecutionPolicy", "Bypass", "-File", script, "-Version", version,
+                    "-PackageRoot", publishedRoot, "-OutputDir", outputDirectory];
+                let inno = parser.GetStringOr("INNO-COMPILER", "");
+                if (inno != "") { visualArgs.Push("-InnoCompiler"); visualArgs.Push(inno); }
+                let visual = SelfHostedCli::Run?("powershell", visualArgs, repositoryRoot);
+                if (visual != 0 and parser.GetFlag("VISUAL-INSTALLER")) { return Std::Ok<i32>(visual); }
+            }
+            else if (parser.GetFlag("VISUAL-INSTALLER")) {
+                return Failure<i32>("Visual installer script was not found.");
+            }
+        }
+
+        Console::PrintLine!($"Wio package root : ${publishedRoot}");
+        if (not parser.GetFlag("NO-ZIP")) { Console::PrintLine!($"Wio package zip  : ${Path::Join(outputDirectory, packageName + ".zip")}"); }
+        if (Platform::IsWindows()) { Console::PrintLine!($"Wio installer    : ${Path::Join(outputDirectory, packageName + "-installer.ps1")}"); }
+        let quickstartPath = Path::Join(publishedRoot, "QUICKSTART.md");
+        let portableWio = Path::JoinAll([publishedRoot, "bin", "wio" + Processes::ExecutableSuffix()]);
+        Console::PrintLine!($"Next steps:\n  1. Open ${quickstartPath}\n  2. Run the platform installer script\n  3. Portable use stays available via ${portableWio}");
+        return Std::Ok<i32>(0);
+    }
+
+    fn Execute(args: string[]) -> Std::Result<i32> {
+        mut parser = Parser?();
+        parser.Parse?(CommandArgs(args));
+        if (parser.GetFlag("HELP") or parser.GetFlag("HELP-SHORT")) {
+            Console::Print(parser.Help());
+            return Std::Ok<i32>(0);
+        }
+        if (parser.GetFlag("VERSION") or parser.GetFlag("VERSION-SHORT")) {
+            return SelfHostedCli::RunNativeVersion(args[0usize]);
+        }
+        if (parser.GetFlag("VISUAL-INSTALLER") and parser.GetFlag("NO-VISUAL-INSTALLER")) {
+            return SelfHostedCli::Failure<i32>(
+                "Package options --visual-installer and --no-visual-installer cannot be used together."
+            );
+        }
+        if (parser.GetStringOr("INNO-COMPILER", "") != "" and
+            parser.GetFlag("NO-VISUAL-INSTALLER")) {
+            return SelfHostedCli::Failure<i32>(
+                "Package option --inno-compiler cannot be combined with --no-visual-installer."
+            );
+        }
+        return BuildPackage(args, ref parser);
+    }
+}

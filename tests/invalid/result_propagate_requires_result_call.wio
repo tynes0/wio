@@ -1,9 +1,9 @@
 fn MakeLabel() -> string {
     return "plain";
 }
-fn WrapLabel() -> std::Result<string> {
+fn WrapLabel() -> Std::Result<string> {
     let label = MakeLabel?();
-    return std::Ok<string>(label);
+    return Std::Ok<string>(label);
 }
 
 fn Entry() -> i32 {

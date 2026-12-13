@@ -1,20 +1,20 @@
 # Results and failure
 
-`std::Result<T>` carries either a successful T or a `ResultError`. Ordinary calls
+`Std::Result<T>` carries either a successful T or a `ResultError`. Ordinary calls
 preserve that Result so the caller can choose recovery. `Option<T>` carries
 presence/absence without that error contract; it remains an explicitly chosen
 utility rather than the v1 standard failure model.
 
 ```wio
-use std::result;
+use Std::Result;
 
-fn DoubleNonnegative(value: i32) -> std::Result<i32> {
+fn DoubleNonnegative(value: i32) -> Std::Result<i32> {
     if (value < 0) {
-        return std::Err<i32>(std::MakeResultError(
-            std::ResultDomain::custom, 1, 0i64, "Expected a nonnegative value"));
+        return Std::Err<i32>(Std::MakeResultError(
+            Std::ResultDomain::custom, 1, 0i64, "Expected a nonnegative value"));
     }
 
-    return std::Ok<i32>(value * 2);
+    return Std::Ok<i32>(value * 2);
 }
 
 fn Entry() -> i32 {
@@ -35,7 +35,7 @@ really should terminate that path, not merely to avoid writing recovery.
 Result-returning caller. Propagation still cleans up locals leaving scope.
 Neither modifier turns an infallible function into a Result function.
 
-`std::UnitResult` aliases `Result<ResultUnit>` for success without payload.
+`Std::UnitResult` aliases `Result<ResultUnit>` for success without payload.
 Use it instead of repeating the nested spelling. The current std still has
 compatibility aliases; the cleanup pass removes redundant public spellings `*`.
 

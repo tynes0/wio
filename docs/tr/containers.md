@@ -42,7 +42,7 @@ sayısı sınırı aynıdır. Olmayan konumlar Option sonucu değil analiz hatas
 Count, Empty ve Set boş tuple üzerinde de çalışır.
 
 ```wio
-use std::tuple as tuples;
+use Std::Tuple as tuples;
 
 fn Entry() -> i32
 {

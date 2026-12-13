@@ -1,0 +1,281 @@
+{
+  "name": "Uuid",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Uuid.wio",
+  "sourceSha256": "d4096713ca05c19d3c9ed1512da614f58bd8c82fbd997fd7564b9be62d635627",
+  "overview": {
+    "en": "Version-4 UUID generation, syntax validation, version/variant extraction and normalized text.",
+    "tr": "Sürüm-4 UUID üretimi, biçim doğrulama, version/variant çıkarma ve normalize metin."
+  },
+  "notes": {
+    "en": "A UUID identifies a value; it is not authentication or an automatically secret access token. Validate externally supplied text before interpreting version/variant fields.",
+    "tr": "UUID kimliktir; doğrulama veya otomatik gizli erişim token'ı değildir. Dış metnin version/variant alanını yorumlamadan biçimini doğrulayın."
+  },
+  "nativeHeaders": [
+    "std_utility.h"
+  ],
+  "entries": [
+    {
+      "id": "882a8db5c8d90735",
+      "module": "Uuid",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "cafc695498f5ca17",
+      "module": "Uuid",
+      "kind": "realm",
+      "name": "Uuid",
+      "owner": "Std",
+      "qualified": "Std::Uuid",
+      "signature": "realm Uuid",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Uuid"
+    },
+    {
+      "id": "2bf97ef6ff161529",
+      "module": "Uuid",
+      "kind": "function",
+      "name": "NewV4",
+      "owner": "Std::Uuid",
+      "qualified": "Std::Uuid::NewV4",
+      "signature": "fn NewV4() -> string",
+      "visibility": "public",
+      "line": 6,
+      "modifiers": [],
+      "description": {
+        "en": "Generate a version-4 UUID through the declared random source.",
+        "tr": "Bildirilen rastgele kaynaktan sürüm-4 UUID üretir."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_uuid::NewV4)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_uuid::NewV4",
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn NewV4() -> string;",
+      "usage": "Std::Uuid::NewV4()"
+    },
+    {
+      "id": "1340f7229249c24c",
+      "module": "Uuid",
+      "kind": "function",
+      "name": "IsValid",
+      "owner": "Std::Uuid",
+      "qualified": "Std::Uuid::IsValid",
+      "signature": "fn IsValid(value: string) -> bool",
+      "visibility": "public",
+      "line": 9,
+      "modifiers": [],
+      "description": {
+        "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
+        "tr": "Her bit desenini geçerli saymadan handle/değeri doğrular."
+      },
+      "attributes": "[Native] [CppName(wio::runtime::std_uuid::IsValid)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_uuid::IsValid",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsValid(value: string) -> bool;",
+      "usage": "Std::Uuid::IsValid(value)"
+    },
+    {
+      "id": "e5344f2b33dd0036",
+      "module": "Uuid",
+      "kind": "function",
+      "name": "Version",
+      "owner": "Std::Uuid",
+      "qualified": "Std::Uuid::Version",
+      "signature": "fn Version(value: string) -> i32",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the UUID/version field under its text/value contract.",
+        "tr": "Metin/değer sözleşmesiyle UUID/version alanını çıkarır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_uuid::Version)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_uuid::Version",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "i32",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Version(value: string) -> i32;",
+      "usage": "Std::Uuid::Version(value)"
+    },
+    {
+      "id": "523609a6af62d4a3",
+      "module": "Uuid",
+      "kind": "function",
+      "name": "Variant",
+      "owner": "Std::Uuid",
+      "qualified": "Std::Uuid::Variant",
+      "signature": "fn Variant(value: string) -> string",
+      "visibility": "public",
+      "line": 13,
+      "modifiers": [],
+      "description": {
+        "en": "Extract the UUID variant classification.",
+        "tr": "UUID variant sınıfını çıkarır."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_uuid::Variant)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_uuid::Variant",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Variant(value: string) -> string;",
+      "usage": "Std::Uuid::Variant(value)"
+    },
+    {
+      "id": "1474868d097a3abb",
+      "module": "Uuid",
+      "kind": "function",
+      "name": "Normalize",
+      "owner": "Std::Uuid",
+      "qualified": "Std::Uuid::Normalize",
+      "signature": "fn Normalize(value: string) -> string",
+      "visibility": "public",
+      "line": 15,
+      "modifiers": [],
+      "description": {
+        "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
+        "tr": "Sahibin açık politikasıyla kanonik/normalize gösterim üretir."
+      },
+      "attributes": "[native, cpp::name(wio::runtime::std_uuid::Normalize)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": true,
+      "nativeSymbol": "wio::runtime::std_uuid::Normalize",
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "string",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Normalize(value: string) -> string;",
+      "usage": "Std::Uuid::Normalize(value)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/uuid.wio",
+      "code": "use Std::Uuid as Uuid;\n\nfn Entry() -> i32 {\n    let value = Uuid::NewV4();\n    return Uuid::IsValid(value) and Uuid::Version(value) == 4 ? 0 : 1;\n}\n"
+    }
+  ]
+}

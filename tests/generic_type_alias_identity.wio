@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 type Id<T> = T;
 type Buffer<T> = T[];
@@ -18,6 +18,6 @@ fn Entry() -> i32 {
     let label: Id<string> = "alias";
     let values: Buffer<i32> = [1, 2, 3, 4];
 
-    console::Print($"Generic alias: ${value}, ${label}, ${Sum(values)}");
+    Console::Print($"Generic alias: ${value}, ${label}, ${Sum(values)}");
     return 0;
 }

@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 component Snapshot {
     value: i32;
@@ -33,12 +33,12 @@ fn Entry() -> i32 {
     shared.value = 31;
     borrowed = 41;
 
-    assert::ExpectEqual(readNumber(), 10, "primitive lambda capture is a snapshot");
-    assert::ExpectEqual(readSnapshot(), 20, "component lambda capture is a snapshot");
-    assert::ExpectEqual(readShared(), 31, "object lambda capture preserves shared identity");
-    assert::ExpectEqual(readBorrow(), 41, "an explicitly captured ref remains a borrow");
-    assert::ExpectEqual(readTemporarySelf(), 50, "an escaping lambda retains its object self");
+    Assert::ExpectEqual(readNumber(), 10, "primitive lambda capture is a snapshot");
+    Assert::ExpectEqual(readSnapshot(), 20, "component lambda capture is a snapshot");
+    Assert::ExpectEqual(readShared(), 31, "object lambda capture preserves shared identity");
+    Assert::ExpectEqual(readBorrow(), 41, "an explicitly captured ref remains a borrow");
+    Assert::ExpectEqual(readTemporarySelf(), 50, "an escaping lambda retains its object self");
 
-    console::PrintLine("lambda-capture-value-ok");
+    Console::PrintLine("lambda-capture-value-ok");
     return 0;
 }

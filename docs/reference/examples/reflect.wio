@@ -1,4 +1,4 @@
-use std::reflect as reflect;
+use Std::Reflect as Reflect;
 
 component Position {
     public x: f64;
@@ -6,5 +6,5 @@ component Position {
 }
 
 fn Entry() -> i32 {
-    return reflect::FieldCount<Position>() == 2usize ? 0 : 1;
+    return Reflect::FieldCount<Position>() == 2usize ? 0 : 1;
 }

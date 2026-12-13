@@ -121,10 +121,10 @@ int main()
 
     const WioModuleTypeDescriptor* optionArguments[] = { &i32Descriptor };
     WioModuleTypeDescriptor optionDescriptor{};
-    optionDescriptor.displayName = "std::Option<i32>";
-    optionDescriptor.logicalTypeName = "std::Option";
+    optionDescriptor.displayName = "Std::Option<i32>";
+    optionDescriptor.logicalTypeName = "Std::Option";
     optionDescriptor.kind = WIO_MODULE_TYPE_DESC_OPTION;
-    optionDescriptor.stableTypeId = WioStableTypeId("std::Option<i32>");
+    optionDescriptor.stableTypeId = WioStableTypeId("Std::Option<i32>");
     optionDescriptor.genericArgumentCount = 1u;
     optionDescriptor.genericArguments = optionArguments;
 
@@ -132,7 +132,7 @@ int main()
     assert(optionView.is_option());
     assert(optionView.generic_argument_count() == 1u);
     assert(optionView.generic_argument(0u).is_i32());
-    assert(optionView.stable_id() == WioStableTypeId("std::Option<i32>"));
+    assert(optionView.stable_id() == WioStableTypeId("Std::Option<i32>"));
 
     WioModuleApi api{};
     api.descriptorVersion = WIO_MODULE_API_DESCRIPTOR_VERSION;

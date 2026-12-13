@@ -1,16 +1,16 @@
-use std::console as console;
+use Std::Console as Console;
 
 system ReadySystem {
-    on start { console::PrintLine("rollback-ready-start"); }
-    on close { console::PrintLine("rollback-ready-close"); }
+    on start { Console::PrintLine("rollback-ready-start"); }
+    on close { Console::PrintLine("rollback-ready-close"); }
 }
 
 system FailingSystem {
     on start {
-        console::PrintLine("rollback-failing-start");
-        std::Panic("intentional application start failure");
+        Console::PrintLine("rollback-failing-start");
+        Std::Panic("intentional application start failure");
     }
-    on close { console::PrintLine("rollback-failing-close-unexpected"); }
+    on close { Console::PrintLine("rollback-failing-close-unexpected"); }
 }
 
 application RollbackApplication {
@@ -18,5 +18,5 @@ application RollbackApplication {
     system failing: FailingSystem;
 
     on update { self.Exit(99); }
-    on close { console::PrintLine("rollback-application-close"); }
+    on close { Console::PrintLine("rollback-application-close"); }
 }

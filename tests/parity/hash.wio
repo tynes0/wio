@@ -1,21 +1,21 @@
-use std::hash as hash;
-use std::console as console;
+use Std::Hash as Hash;
+use Std::Console as Console;
 
 fn Require(value: bool)
 {
-    if (not value) std::Panic("hash parity failed");
+    if (not value) Std::Panic("hash parity failed");
 }
 
 fn Entry() -> i32
 {
     let empty = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     let abc = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
-    Require(hash::Sha256("") == empty);
-    Require(hash::Sha256("abc") == abc);
+    Require(Hash::Sha256("") == empty);
+    Require(Hash::Sha256("abc") == abc);
     let bytes: byte[] = [97, 98, 99];
-    Require(hash::Sha256(bytes) == abc);
-    let fromString = hash::Sha256Digest("abc");
-    let fromBytes = hash::Sha256Digest(bytes);
+    Require(Hash::Sha256(bytes) == abc);
+    let fromString = Hash::Sha256Digest("abc");
+    let fromBytes = Hash::Sha256Digest(bytes);
     Require(fromString.Count() == 32usize and fromBytes.Count() == 32usize);
     mut index: usize = 0;
     while (index < fromString.Count())
@@ -24,6 +24,6 @@ fn Entry() -> i32
         index += 1;
     }
 
-    console::PrintLine(abc);
+    Console::PrintLine(abc);
     return 0;
 }

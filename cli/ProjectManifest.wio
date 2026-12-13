@@ -1,0 +1,741 @@
+use Argonaut;
+use ProjectNew;
+use ProjectSchema;
+use ProjectPackageGraph;
+use Std::Console as Console;
+use Std::Convert as Convert;
+use Std::Environment as Environment;
+use Std::FileSystem as FileSystem;
+use Std::Json as Json;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Result as Results;
+use Std::Serialization as Serialization;
+
+realm SelfHostedProject {
+    component ProjectInfo {
+        manifestFile: string;
+        projectRoot: string;
+        name: string;
+        templateName: string;
+        config: string;
+        backend: string;
+        buildDirectory: string;
+        outputDirectory: string;
+        wioEntry: string;
+        wioTarget: string;
+        wioOutput: string;
+        toolchainRoot: string;
+        nativeCore: string;
+        sdkIncludeDirectory: string;
+        runtimeStaticLibrary: string;
+        wioSourceRoots: string[];
+        sourcePackages: SourcePackageInfo[];
+        wioIncludeDirs: string[];
+        wioLinkDirs: string[];
+        wioNativeSources: string[];
+        wioLinkLibraries: string[];
+        wioBackendArgs: string[];
+        vmBytecodeOutput: string;
+        vmBridgeOutput: string;
+        vmNativeRequirementsOutput: string;
+        vmNativeDependenciesOutput: string;
+        vmNativeAdapterCacheDirectory: string;
+        vmExecutableOutput: string;
+        vmRunner: string;
+        vmStandardNativeLibrary: string;
+        vmStandardNativeCatalog: string;
+        vmInstructionLimit: u64;
+        vmNativeLibraries: string[];
+        vmRuntimeLibraries: string[];
+        vmModuleOutput: string;
+        vmHostOutput: string;
+        vmGetter: string;
+        vmRuntimePrefix: string;
+        vmCmake: string;
+        vmGenerator: string;
+        vmGeneratorPlatform: string;
+        vmCxxCompiler: string;
+        hostEnabled: bool;
+        hostCompiler: string;
+        hostSourceFiles: string[];
+        hostIncludeDirs: string[];
+        hostLinkDirs: string[];
+        hostLinkLibraries: string[];
+        hostCompilerArgs: string[];
+        hostLinkerArgs: string[];
+        hostOutput: string;
+        runArgs: string[];
+        runWorkingDirectory: string;
+        passLibraryPath: bool;
+        testFiles: string[];
+        testWorkingDirectory: string;
+        packageAssets: string[];
+        packageFiles: string[];
+    }
+
+    fn ComposePackageNativeInputs(info: ref ProjectInfo, manifest: Makewio::ProjectManifest, args: string[]) -> Std::UnitResult
+    {
+        let backend = info.backend;
+        mut needsToolchain = HasNativeTargetRequirements(manifest.native);
+        for package in info.sourcePackages
+        {
+            needsToolchain = needsToolchain or HasNativeTargetRequirements(package.native.requirements);
+        }
+
+        mut toolchain = Json::NullValue();
+        if (needsToolchain) toolchain = ReadNativeToolchain?(info.nativeCore, info.projectRoot);
+
+        ValidateNativeRequirements?(info.manifestFile, manifest.native, info.config, backend, toolchain);
+        let ordered = NativePackageOrder?(info.sourcePackages);
+        for package in ordered
+        {
+            ValidateNativeRequirements?(package.manifestFile, package.native.requirements, info.config, backend, toolchain);
+            if (backend == "vm")
+            {
+                mut libraries = package.native.vmLibraries;
+                AppendUnique(ref libraries, package.native.runtimeLibraries);
+                for library in libraries
+                {
+                    if (not FileSystem::IsFile(library)) return Failure<Std::ResultUnit>($"Missing VM native/runtime library in ${package.manifestFile}: ${library}");
+                }
+            }
+
+            if (package.project) continue;
+
+            AppendUnique(ref info.wioIncludeDirs, package.native.includeDirs);
+            AppendUnique(ref info.wioLinkDirs, package.native.linkDirs);
+            AppendUnique(ref info.wioNativeSources, package.native.sources);
+            if (backend == "vm")
+            {
+                AppendUnique(ref info.vmNativeLibraries, package.native.vmLibraries);
+                AppendUnique(ref info.vmRuntimeLibraries, package.native.runtimeLibraries);
+            }
+            for library in package.native.libraries
+            {
+                info.wioLinkLibraries.Push(library);
+            }
+
+            for argument in package.native.arguments
+            {
+                info.wioBackendArgs.Push(argument);
+                if (backend == "native" and info.wioTarget == "static") info.hostCompilerArgs.Push(argument);
+            }
+        }
+
+        if (backend == "native" and info.wioTarget == "static" and not info.sourcePackages.Empty())
+        {
+            AppendUnique(ref info.hostLinkDirs, info.wioLinkDirs);
+            for library in info.wioLinkLibraries
+            {
+                info.hostLinkLibraries.Push(library);
+            }
+        }
+
+        if (not info.sourcePackages.Empty())
+        {
+            mut definitions: Dict<string, string> = {};
+            for argument in info.wioBackendArgs
+            {
+                if (argument == "-m32" or argument == "-m64" or argument.StartsWith("--target") or
+                    argument.StartsWith("-target") or argument.StartsWith("--sysroot") or
+                    argument == "-arch" or argument.StartsWith("-isysroot") or argument.StartsWith("-mabi="))
+                {
+                    return Failure<Std::ResultUnit>("Source-package native composition supports the selected host toolchain only; target-changing backend arguments are not supported: " + argument);
+                }
+
+                let requirement = NativeArgumentRequirement(argument);
+                if (requirement != "")
+                {
+                    if (definitions.ContainsKey(requirement) and definitions.At(requirement) != argument)
+                    {
+                        return Failure<Std::ResultUnit>($"Conflicting native ${requirement} requirements: ${definitions.At(requirement)} and ${argument}.");
+                    }
+
+                    definitions.Set(requirement, argument);
+                }
+            }
+        }
+
+        return Std::OkUnit();
+    }
+
+    fn ValidateNativePackageOutputs(info: ProjectInfo) -> Std::UnitResult
+    {
+        let outputs = [info.wioOutput, info.vmBridgeOutput, info.vmBytecodeOutput, info.vmExecutableOutput,
+            info.vmModuleOutput, info.vmHostOutput, info.hostOutput];
+        for package in info.sourcePackages
+        {
+            mut protectedFiles = package.native.sources;
+            if (info.backend == "vm")
+            {
+                AppendUnique(ref protectedFiles, package.native.vmLibraries);
+                AppendUnique(ref protectedFiles, package.native.runtimeLibraries);
+            }
+            for library in package.native.libraries
+            {
+                if (FileSystem::IsFile(library)) AppendUnique(ref protectedFiles, [library]);
+            }
+
+            mut protectedDirs = package.native.includeDirs;
+            AppendUnique(ref protectedDirs, package.native.linkDirs);
+            for directory in protectedDirs
+            {
+                for output in outputs
+                {
+                    if (PackagePathInside(PackageCanonical?(output, true), directory))
+                    {
+                        return Failure<Std::ResultUnit>($"Output overlaps native inputs of package '${package.name}': ${output}");
+                    }
+                }
+
+                if (PackagePathInside(PackageCanonical?(info.outputDirectory, true), directory))
+                {
+                    return Failure<Std::ResultUnit>($"Output directory overlaps native inputs of package '${package.name}': ${info.outputDirectory}");
+                }
+            }
+
+            for input in protectedFiles
+            {
+                if (PackagePathInside(input, PackageCanonical?(info.outputDirectory, true)))
+                {
+                    return Failure<Std::ResultUnit>($"Native input belongs to the output directory of package '${package.name}': ${input}");
+                }
+
+                for output in outputs
+                {
+                    let canonical = PackageCanonical?(output, true);
+                    if (canonical == input or (Processes::ExecutableSuffix() == ".exe" and canonical.ToLower() == input.ToLower()))
+                    {
+                        return Failure<Std::ResultUnit>($"Output replaces native input of package '${package.name}': ${output}");
+                    }
+                }
+            }
+        }
+
+        return Std::OkUnit();
+    }
+
+    fn ResolvePaths(root: string, values: string[]) -> string[] {
+        mut resolved: string[] = [];
+        for value in values {
+            if (value != "") {
+                resolved.Push(Path::AbsoluteFromRaw(root, value));
+            }
+        }
+        return resolved;
+    }
+
+    fn ExistingPaths(root: string, values: string[]) -> string[] {
+        mut resolved: string[] = [];
+        for value in values {
+            let candidate = Path::AbsoluteFromRaw(root, value);
+            if (FileSystem::Exists(candidate)) {
+                resolved.Push(candidate);
+            }
+        }
+        return resolved;
+    }
+
+    fn FilesWithExtensions(roots: string[], extensions: string[]) -> string[] {
+        mut files: string[] = [];
+        for root in roots {
+            for file in FileSystem::ListFilesRecursiveRaw(root) {
+                let extension = Path::Extension(file).ToLower();
+                if (extensions.Contains(extension)) {
+                    files.Push(file);
+                }
+            }
+        }
+        return files;
+    }
+
+    fn FindToolchainRoot(selfPath: string) -> string {
+        let configuredRoot = Environment::Get("WIO_ROOT", "");
+        if (configuredRoot != "") {
+            let resolvedRoot = Path::AbsoluteRaw(configuredRoot);
+            if (FileSystem::IsDirectory(Path::Join3(resolvedRoot, "sdk", "include")) and
+                FileSystem::IsDirectory(Path::Join3(resolvedRoot, "runtime", "include")) and
+                FileSystem::IsDirectory(Path::Join(resolvedRoot, "std"))) {
+                return resolvedRoot;
+            }
+        }
+
+        mut candidate = Path::ParentPath(Path::AbsoluteRaw(selfPath));
+        mut remaining = 5usize;
+        while (remaining > 0usize and candidate != "") {
+            if (FileSystem::IsDirectory(Path::Join3(candidate, "sdk", "include")) and
+                FileSystem::IsDirectory(Path::Join3(candidate, "runtime", "include")) and
+                FileSystem::IsDirectory(Path::Join(candidate, "std"))) {
+                return candidate;
+            }
+            let parent = Path::ParentPath(candidate);
+            if (parent == candidate) {
+                break;
+            }
+            candidate = parent;
+            remaining -= 1usize;
+        }
+        return "";
+    }
+
+    fn FindRuntimeStaticLibrary(root: string) -> string {
+        let candidates = [
+            Path::JoinAll([root, "runtime", "lib", "libwio_runtime.a"]),
+            Path::JoinAll([root, "build", "current", "runtime", "backend", "libwio_runtime.a"]),
+            Path::JoinAll([root, "build", "runtime", "backend", "libwio_runtime.a"]),
+            Path::JoinAll([root, "build-codex-learn-mingw", "runtime", "backend", "libwio_runtime.a"])
+        ];
+        for candidate in candidates {
+            if (FileSystem::IsFile(candidate)) {
+                return candidate;
+            }
+        }
+        return "";
+    }
+
+    fn FindHostCompiler(root: string, configured: string, projectRoot: string) -> string {
+        if (configured.Contains("/") or configured.Contains("\\")) {
+            return Path::AbsoluteFromRaw(projectRoot, configured);
+        }
+        let windowsBundled = Path::JoinAll([
+            root, "toolchains", "windows-x64-mingw", "bin",
+            "g++" + Processes::ExecutableSuffix()
+        ]);
+        if ((configured == "g++" or configured == "bundled") and FileSystem::IsFile(windowsBundled)) {
+            return windowsBundled;
+        }
+        return configured;
+    }
+
+    fn OptionValue(args: string[], option: string, fallback: string) -> string {
+        let values = OptionValues(args, option);
+        if (values.Count() != 0usize) return values[0usize];
+        return fallback;
+    }
+
+    fn ProjectOptionHasValue(value: string) -> bool
+    {
+        return value == "--project" or value == "--config" or value == "--build-dir" or value == "--cwd" or
+            value == "--working-directory" or value == "--arg" or value == "--filter" or
+            value == "--output-dir" or value == "--backend" or value == "--cpp-backend" or
+            value == "--ir-output" or value == "--bytecode-output" or
+            value == "--backend-arg" or value == "--vm-runner" or value == "--vm-instruction-limit" or
+            value == "--color";
+    }
+
+    fn SeparatorIndex(args: string[]) -> usize {
+        mut index = 3usize;
+        while (index < args.Count()) {
+            if (args[index] == "--") return index;
+            index += ProjectOptionHasValue(args[index]) ? 2usize : 1usize;
+        }
+
+        return args.Count();
+    }
+
+    fn OptionValues(args: string[], name: string) -> string[]
+    {
+        mut values: string[] = [];
+        mut index = 3usize;
+        while (index < args.Count())
+        {
+            if (args[index] == "--") break;
+            if (args[index] == name and index + 1usize < args.Count())
+            {
+                values.Push(args[index + 1usize]);
+                index += 2usize;
+                continue;
+            }
+
+            if (args[index].StartsWith(name + "="))
+            {
+                values.Push(args[index].Skip(name.Count() + 1usize));
+            }
+
+            index += ProjectOptionHasValue(args[index]) ? 2usize : 1usize;
+        }
+
+        return values;
+    }
+
+    fn ProjectValue(args: string[]) -> Std::Result<string> {
+        let explicitProjects = OptionValues(args, "--project");
+        mut positional = "";
+        mut index = 3usize;
+        while (index < args.Count()) {
+            let value = args[index];
+            if (value == "--") {
+                break;
+            }
+            if (ProjectOptionHasValue(value)) {
+                index += 2usize;
+                continue;
+            }
+            if (not value.StartsWith("-")) {
+                if (value == "") {
+                    return Argonaut::Fail<string>(Argonaut::ErrorKind::Parse,
+                        "A positional project path must not be empty.");
+                }
+                positional = value;
+                break;
+            }
+            index += 1usize;
+        }
+        if (explicitProjects.Count() != 0usize and positional != "") {
+            return Argonaut::Fail<string>(Argonaut::ErrorKind::Parse,
+                "Choose a positional project path or --project, not both.");
+        }
+
+        if (explicitProjects.Count() != 0usize) {
+            if (explicitProjects[0usize] == "") {
+                return Argonaut::Fail<string>(Argonaut::ErrorKind::Parse, "--project requires a non-empty path.");
+            }
+
+            return Std::Ok<string>(explicitProjects[0usize]);
+        }
+
+        return Std::Ok<string>(positional);
+    }
+
+    fn VmInstructionLimit(value: string) -> Std::Result<u64>
+    {
+        if (value == "") return Failure<u64>("VM instruction limit requires an unsigned decimal 64-bit value (0 = unlimited).");
+        mut index = 0usize;
+        while (index < value.Count())
+        {
+            let digit = value[index];
+            if (digit < '0' or digit > '9') return Failure<u64>("VM instruction limit requires an unsigned decimal 64-bit value (0 = unlimited).");
+            index += 1usize;
+        }
+
+        return Convert::ParseU64(value);
+    }
+
+    fn ResolveInfo(args: string[]) -> Std::Result<ProjectInfo> {
+        mut info = ProjectInfo();
+        info.manifestFile = ResolveManifest?(ProjectValue?(args));
+        info.projectRoot = Path::ParentPath(info.manifestFile);
+        info.backend = OptionValue(args, "--backend", "native");
+        let manifest = ParseManifest?(info.manifestFile);
+        info.sourcePackages = ReadSourcePackages?(info.manifestFile, manifest);
+        info.name = Makewio::Or(manifest.project.name, Makewio::Or(manifest.package.name, ""));
+        if (info.name == "") {
+            return Failure<ProjectInfo>("Project manifest is missing a non-empty 'name'.");
+        }
+        info.templateName = Makewio::Or(manifest.project.templateName, "");
+        info.config = OptionValue(args, "--config",
+            Makewio::Or(manifest.build.config, Makewio::Or(manifest.toolchain.config, "Debug")));
+        if (info.config.Trim() == "") {
+            return Argonaut::Fail<ProjectInfo>(Argonaut::ErrorKind::Parse, "Build configuration must not be empty.");
+        }
+        let buildOverride = OptionValue(args, "--build-dir", "");
+        let buildValue = buildOverride == "" ? Makewio::Or(manifest.build.buildDir, ".wio-build") : buildOverride;
+        info.buildDirectory = Path::AbsoluteFromRaw(info.projectRoot, buildValue);
+        let outputValue = Makewio::Or(manifest.outputs.directory, "");
+        info.outputDirectory = outputValue == ""
+            ? Path::Join(info.buildDirectory, "interop")
+            : Path::AbsoluteFromRaw(info.projectRoot, outputValue);
+        info.wioEntry = Path::AbsoluteFromRaw(
+            info.projectRoot,
+            Makewio::Or(manifest.wio.entry, "wio/module.wio")
+        );
+        for package in info.sourcePackages
+        {
+            if (package.project)
+            {
+                if (not manifest.wio.entry.present) info.wioEntry = package.facade;
+
+                if (not FileSystem::IsFile(info.wioEntry) or not PackagePathInside(PackageCanonical?(info.wioEntry), package.sourceRoot))
+                {
+                    return Failure<ProjectInfo>("wio.entry must belong to the project's package.sourceRoot.");
+                }
+            }
+        }
+        info.wioTarget = Makewio::Or(manifest.wio.target, "shared");
+        let budgetOverrides = OptionValues(args, "--vm-instruction-limit");
+        if (budgetOverrides.Count() > 1usize) return Failure<ProjectInfo>("--vm-instruction-limit may only be specified once.");
+        if (budgetOverrides.Count() != 0usize and OptionValue(args, "--backend", "native") != "vm")
+        {
+            return Failure<ProjectInfo>("--vm-instruction-limit requires --backend vm.");
+        }
+
+        info.vmInstructionLimit = VmInstructionLimit?(OptionValue(args, "--vm-instruction-limit",
+            Std::ToString<u64>(Makewio::Or(manifest.vm.instructionLimit, 0u64))));
+        if (info.wioTarget != "exe" and (info.vmInstructionLimit != 0u64 or budgetOverrides.Count() != 0usize))
+        {
+            return Failure<ProjectInfo>("vm.instructionLimit applies to executables only; VM library hosts select MachineOptions themselves.");
+        }
+        if (info.wioTarget != "exe" and info.wioTarget != "shared" and info.wioTarget != "static") {
+            return Failure<ProjectInfo>(
+                $"Unsupported wio.target '${info.wioTarget}'. Expected exe, shared, or static."
+            );
+        }
+        let baseName = Makewio::Or(manifest.outputs.baseName, SafeName(info.name));
+        let wioName = Makewio::Or(manifest.outputs.wioName, baseName);
+        let hostName = Makewio::Or(manifest.outputs.hostName, baseName + ".host");
+        mut wioSuffix = Processes::SharedLibrarySuffix();
+        if (info.wioTarget == "exe") { wioSuffix = Processes::ExecutableSuffix(); }
+        if (info.wioTarget == "static") { wioSuffix = Processes::StaticLibrarySuffix(); }
+        info.wioOutput = Path::Join(info.outputDirectory, wioName + wioSuffix);
+        info.nativeCore = Path::Join(Path::ParentPath(Path::AbsoluteRaw(args[0usize])), "wio" + Processes::ExecutableSuffix());
+        info.vmRunner = Path::Join(Path::ParentPath(info.nativeCore), "wio-vm" + Processes::ExecutableSuffix());
+        info.vmStandardNativeLibrary = Path::Join(Path::ParentPath(info.nativeCore),
+            "wio-std-native" + Processes::SharedLibrarySuffix());
+        info.vmStandardNativeCatalog = Path::Join(Path::ParentPath(info.nativeCore), "wio-std-native.wiob");
+        let runnerOverride = OptionValue(args, "--vm-runner", "");
+        if (runnerOverride != "")
+        {
+            info.vmRunner = Path::AbsoluteFromRaw(info.projectRoot, runnerOverride);
+        }
+        info.toolchainRoot = FindToolchainRoot(args[0usize]);
+        if (info.toolchainRoot == "") {
+            return Failure<ProjectInfo>(
+                "Could not resolve the Wio toolchain root from the self-hosted CLI location."
+            );
+        }
+        if (not FileSystem::IsFile(info.nativeCore)) {
+            return Failure<ProjectInfo>($"Could not resolve the Wio compiler executable: ${info.nativeCore}");
+        }
+        info.sdkIncludeDirectory = Path::Join3(info.toolchainRoot, "sdk", "include");
+        info.runtimeStaticLibrary = FindRuntimeStaticLibrary(info.toolchainRoot);
+
+        if (manifest.wio.sourceRoots.present) {
+            info.wioSourceRoots = ResolvePaths(info.projectRoot, manifest.wio.sourceRoots.value);
+        }
+        else if (manifest.wio.usePaths.present) {
+            info.wioSourceRoots = ResolvePaths(info.projectRoot, manifest.wio.usePaths.value);
+        }
+        else if (manifest.wio.moduleDirs.present) {
+            info.wioSourceRoots = ResolvePaths(info.projectRoot, manifest.wio.moduleDirs.value);
+        }
+        else {
+            info.wioSourceRoots = ExistingPaths(info.projectRoot, ["wio", "src"]);
+            info.wioSourceRoots.Push(Path::ParentPath(info.wioEntry));
+        }
+
+        for package in info.sourcePackages
+        {
+            if (package.project and not info.wioSourceRoots.Contains(package.sourceRoot))
+            {
+                info.wioSourceRoots.Push(package.sourceRoot);
+            }
+        }
+
+        if (manifest.wio.includeDirs.present) {
+            info.wioIncludeDirs = ResolvePaths(info.projectRoot, manifest.wio.includeDirs.value);
+        }
+        else {
+            info.wioIncludeDirs = ExistingPaths(info.projectRoot, ["native/include"]);
+        }
+        if (manifest.wio.linkDirs.present) {
+            info.wioLinkDirs = ResolvePaths(info.projectRoot, manifest.wio.linkDirs.value);
+        }
+        else {
+            info.wioLinkDirs = ExistingPaths(info.projectRoot, ["native/lib"]);
+        }
+        if (manifest.wio.nativeSources.present) {
+            info.wioNativeSources = ResolvePaths(info.projectRoot, manifest.wio.nativeSources.value);
+        }
+        else {
+            info.wioNativeSources = FilesWithExtensions(
+                ExistingPaths(info.projectRoot, ["native/src"]),
+                [".c", ".cc", ".cpp", ".cxx"]
+            );
+        }
+        info.wioLinkLibraries = manifest.wio.linkLibraries.value;
+        info.wioBackendArgs = manifest.wio.backendArgs.value;
+        for argument in OptionValues(args, "--backend-arg")
+        {
+            info.wioBackendArgs.Push(argument);
+        }
+        info.vmBytecodeOutput = Path::AbsoluteFromRaw(
+            info.projectRoot,
+            Makewio::Or(manifest.vm.bytecodeOutput, Path::Join(info.outputDirectory, wioName + ".wiob"))
+        );
+        info.vmBridgeOutput = Path::AbsoluteFromRaw(
+            info.projectRoot,
+            Makewio::Or(manifest.vm.bridgeOutput, Path::Join(info.outputDirectory, wioName + ".vm-native" + Processes::SharedLibrarySuffix())
+            )
+        );
+        info.vmNativeRequirementsOutput = info.vmBridgeOutput + ".requirements.json";
+        info.vmNativeDependenciesOutput = info.vmBridgeOutput + ".dependencies.json";
+        info.vmNativeAdapterCacheDirectory = info.vmBridgeOutput + ".cache";
+        info.vmNativeLibraries = ResolvePaths(info.projectRoot, manifest.vm.nativeLibraries.value);
+        info.vmExecutableOutput = Path::AbsoluteFromRaw(
+            info.projectRoot,
+            Makewio::Or(manifest.vm.executableOutput, Path::Join3(info.outputDirectory, "vm", wioName + Processes::ExecutableSuffix()))
+        );
+
+        info.hostEnabled = Makewio::Or(manifest.host.enabled, info.templateName == "hybrid-module");
+        if (info.wioTarget == "exe" and info.hostEnabled) {
+            return Failure<ProjectInfo>("host.enabled cannot be true when wio.target is 'exe'.");
+        }
+        info.hostCompiler = FindHostCompiler(
+            info.toolchainRoot,
+            Makewio::Or(manifest.host.compiler, "g++"),
+            info.projectRoot
+        );
+        if (info.hostEnabled) {
+            if (manifest.host.sources.present) {
+                info.hostSourceFiles = ResolvePaths(info.projectRoot, manifest.host.sources.value);
+            }
+            else if (manifest.host.source.present) {
+                info.hostSourceFiles = ResolvePaths(
+                    info.projectRoot,
+                    [Makewio::Or(manifest.host.source, "")]
+                );
+            }
+            else if (manifest.host.sourceRoots.present) {
+                info.hostSourceFiles = FilesWithExtensions(
+                    ResolvePaths(info.projectRoot, manifest.host.sourceRoots.value),
+                    [".c", ".cc", ".cpp", ".cxx"]
+                );
+            }
+            else {
+                info.hostSourceFiles = FilesWithExtensions(
+                    ExistingPaths(info.projectRoot, ["host"]),
+                    [".c", ".cc", ".cpp", ".cxx"]
+                );
+            }
+            if (info.hostSourceFiles.Empty()) {
+                return Failure<ProjectInfo>("No host source files were found.");
+            }
+        }
+        info.hostIncludeDirs = manifest.host.includeDirs.present
+            ? ResolvePaths(info.projectRoot, manifest.host.includeDirs.value)
+            : ExistingPaths(info.projectRoot, ["host/include", "native/include"]);
+        info.hostLinkDirs = manifest.host.linkDirs.present
+            ? ResolvePaths(info.projectRoot, manifest.host.linkDirs.value)
+            : ExistingPaths(info.projectRoot, ["native/lib"]);
+        info.hostLinkLibraries = manifest.host.linkLibraries.value;
+        info.hostCompilerArgs = manifest.host.compilerArgs.value;
+        info.hostLinkerArgs = manifest.host.linkerArgs.value;
+        info.hostOutput = Path::Join(info.outputDirectory, hostName + Processes::ExecutableSuffix());
+        let vmStaticSuffix = Processes::ExecutableSuffix() == ".exe" ? ".lib" : ".a";
+        let vmModuleSuffix = info.wioTarget == "static" ? vmStaticSuffix : Processes::SharedLibrarySuffix();
+        info.vmModuleOutput = Path::AbsoluteFromRaw(info.projectRoot, Makewio::Or(manifest.vm.moduleOutput, Path::Join3(info.outputDirectory, "vm", wioName + vmModuleSuffix)));
+        info.vmHostOutput = Path::AbsoluteFromRaw(info.projectRoot, Makewio::Or(manifest.vm.hostOutput, Path::Join3(info.outputDirectory, "vm", hostName + Processes::ExecutableSuffix())));
+        info.vmGetter = Makewio::Or(manifest.vm.getter, "WioGetStaticModuleContract");
+        info.vmRuntimePrefix = Path::AbsoluteFromRaw(info.projectRoot,
+            Makewio::Or(manifest.vm.runtimePrefix, info.toolchainRoot));
+        info.vmCmake = Makewio::Or(manifest.vm.cmake, "cmake");
+        info.vmGenerator = Makewio::Or(manifest.vm.generator, "");
+        info.vmGeneratorPlatform = Makewio::Or(manifest.vm.generatorPlatform, "");
+        info.vmCxxCompiler = Makewio::Or(manifest.vm.cxxCompiler, manifest.host.compiler.present ? info.hostCompiler : "");
+        if (info.vmCxxCompiler.Contains("/") or info.vmCxxCompiler.Contains("\\"))
+        {
+            info.vmCxxCompiler = Path::AbsoluteFromRaw(info.projectRoot, info.vmCxxCompiler);
+        }
+
+        info.vmRuntimeLibraries = ResolvePaths(info.projectRoot, manifest.vm.runtimeLibraries.value);
+        info.runArgs = manifest.run.args.value;
+        info.runWorkingDirectory = Path::AbsoluteFromRaw(
+            info.projectRoot,
+            Makewio::Or(manifest.run.workingDirectory, ".")
+        );
+        info.passLibraryPath = Makewio::Or(manifest.run.passLibraryPath, info.wioTarget == "shared");
+        if (manifest.test.files.present) {
+            info.testFiles = ResolvePaths(info.projectRoot, manifest.test.files.value);
+        }
+        else {
+            mut testRoots = ResolvePaths(info.projectRoot, manifest.test.sourceRoots.value);
+            if (testRoots.Empty()) {
+                testRoots = ExistingPaths(info.projectRoot, ["tests"]);
+            }
+            info.testFiles = FilesWithExtensions(testRoots, [".wio"]);
+        }
+        info.testWorkingDirectory = Path::AbsoluteFromRaw(
+            info.projectRoot,
+            Makewio::Or(manifest.test.workingDirectory, ".")
+        );
+        info.packageAssets = manifest.package.assets.present
+            ? ResolvePaths(info.projectRoot, manifest.package.assets.value)
+            : ExistingPaths(info.projectRoot, ["assets"]);
+        info.packageFiles = ResolvePaths(info.projectRoot, manifest.package.files.value);
+        ComposePackageNativeInputs?(ref info, manifest, args);
+        ValidateNativePackageOutputs?(info);
+        return Std::Ok<ProjectInfo>(info);
+    }
+
+    fn DescribeNativeStrings(values: string[]) -> string
+    {
+        mut encoded: string[] = [];
+        for value in values
+        {
+            encoded.Push(Serialization::QuoteJson(value));
+        }
+
+        return Serialization::ArrayJson(encoded);
+    }
+
+    fn Describe(args: string[]) -> Std::Result<i32> {
+        let info = ResolveInfo?(args);
+        let hostEnabled = info.hostEnabled ? "true" : "false";
+        mut description = "{\n";
+        description += "  \"manifest\": " + Serialization::QuoteJson(info.manifestFile) + ",\n";
+        description += "  \"projectRoot\": " + Serialization::QuoteJson(info.projectRoot) + ",\n";
+        description += "  \"name\": " + Serialization::QuoteJson(info.name) + ",\n";
+        description += "  \"sourcePackages\": [";
+        mut firstPackage = true;
+        for package in info.sourcePackages
+        {
+            if (not firstPackage) description += ", ";
+
+            firstPackage = false;
+            description += "{\"name\":" + Serialization::QuoteJson(package.name);
+            description += ",\"version\":" + Serialization::QuoteJson(package.version);
+            description += ",\"manifest\":" + Serialization::QuoteJson(package.manifestFile);
+            description += ",\"sourceRoot\":" + Serialization::QuoteJson(package.sourceRoot);
+            description += ",\"facade\":" + Serialization::QuoteJson(package.facade);
+            description += ",\"direct\":" + (package.direct ? "true" : "false");
+            mut dependencies: string[] = [];
+            for dependency in package.dependencies
+            {
+                dependencies.Push(Serialization::QuoteJson(dependency));
+            }
+            description += ",\"dependencies\":[" + dependencies.Join(",") + "]";
+            description += ",\"project\":" + (package.project ? "true" : "false") + "}";
+        }
+
+        description += "],\n";
+        description += "  \"template\": " + Serialization::QuoteJson(info.templateName) + ",\n";
+        description += "  \"config\": " + Serialization::QuoteJson(info.config) + ",\n";
+        description += "  \"backend\": " + Serialization::QuoteJson(info.backend) + ",\n";
+        description += "  \"buildDirectory\": " + Serialization::QuoteJson(info.buildDirectory) + ",\n";
+        description += "  \"outputDirectory\": " + Serialization::QuoteJson(info.outputDirectory) + ",\n";
+        description += "  \"wio\": {\"entry\": " + Serialization::QuoteJson(info.wioEntry);
+        description += ", \"target\": " + Serialization::QuoteJson(info.wioTarget);
+        description += ", \"output\": " + Serialization::QuoteJson(info.wioOutput) + "},\n";
+        description += "  \"nativeInputs\": {\"includeDirs\":" + DescribeNativeStrings(info.wioIncludeDirs);
+        description += ",\"linkDirs\":" + DescribeNativeStrings(info.wioLinkDirs);
+        description += ",\"sources\":" + DescribeNativeStrings(info.wioNativeSources);
+        description += ",\"libraries\":" + DescribeNativeStrings(info.wioLinkLibraries);
+        description += ",\"arguments\":" + DescribeNativeStrings(info.wioBackendArgs);
+        description += ",\"vmLibraries\":" + DescribeNativeStrings(info.vmNativeLibraries);
+        description += ",\"runtimeLibraries\":" + DescribeNativeStrings(info.vmRuntimeLibraries) + "},\n";
+        description += "  \"vm\": {\"bytecode\": " + Serialization::QuoteJson(info.vmBytecodeOutput);
+        description += ", \"bridge\": " + Serialization::QuoteJson(info.vmBridgeOutput);
+        description += ", \"nativeRequirements\": " + Serialization::QuoteJson(info.vmNativeRequirementsOutput);
+        description += ", \"nativeDependencies\": " + Serialization::QuoteJson(info.vmNativeDependenciesOutput);
+        description += ", \"nativeAdapterCache\": " + Serialization::QuoteJson(info.vmNativeAdapterCacheDirectory);
+        description += ", \"executable\": " + Serialization::QuoteJson(info.vmExecutableOutput);
+        description += ", \"runner\": " + Serialization::QuoteJson(info.vmRunner);
+        description += ", \"standardNativeLibrary\": " + Serialization::QuoteJson(info.vmStandardNativeLibrary);
+        description += ", \"standardNativeCatalog\": " + Serialization::QuoteJson(info.vmStandardNativeCatalog);
+        description += $", \"instructionLimit\": ${info.vmInstructionLimit}";
+        description += ", \"module\": " + Serialization::QuoteJson(info.vmModuleOutput);
+        description += ", \"host\": " + Serialization::QuoteJson(info.vmHostOutput);
+        description += ", \"runtimePrefix\": " + Serialization::QuoteJson(info.vmRuntimePrefix);
+        description += ", \"getter\": " + Serialization::QuoteJson(info.vmGetter) + "},\n";
+        description += "  \"host\": {\"enabled\": " + hostEnabled;
+        description += ", \"output\": " + Serialization::QuoteJson(info.hostOutput) + "},\n";
+        description += "  \"runtime\": {\"staticLibrary\": " + Serialization::QuoteJson(info.runtimeStaticLibrary) + "},\n";
+        description += "  \"sdk\": {\"includeDirectory\": " + Serialization::QuoteJson(info.sdkIncludeDirectory) + "},\n";
+        description += "  \"run\": {\"workingDirectory\": ";
+        description += Serialization::QuoteJson(info.runWorkingDirectory) + "}\n";
+        description += "}";
+        Console::PrintLine!(description);
+        return Std::Ok<i32>(0);
+    }
+}

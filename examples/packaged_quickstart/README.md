@@ -40,10 +40,10 @@ wio file run .\test.wio
 Example source:
 
 ```wio
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() {
-    console::PrintLine!("Hello from packaged Wio.");
+    Console::PrintLine!("Hello from packaged Wio.");
 }
 ```
 

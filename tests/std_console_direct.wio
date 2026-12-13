@@ -1,8 +1,8 @@
-use std::console;
+use Std::Console;
 
 fn Entry(args: string[]) -> i32 {
-    std::console::PrintLine("Std direct: hello");
-    std::console::Print("Std direct value: ");
-    std::console::Print(7);
+    Std::Console::PrintLine("Std direct: hello");
+    Std::Console::Print("Std direct value: ");
+    Std::Console::Print(7);
     return 0;
 }

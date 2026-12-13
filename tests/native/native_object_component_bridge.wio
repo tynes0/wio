@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 @Default(public)
 object NativeCounter {
@@ -56,10 +56,10 @@ fn Entry() -> i32 {
 
         {
             let point = NativePoint(3, 4);
-            console::Print($"Native struct interop: ${total}, ${point.x}, ${point.y}");
+            Console::Print($"Native struct interop: ${total}, ${point.x}, ${point.y}");
         }
     }
 
-    console::Print($" / ${GetDestroyedCounterCount()}, ${GetDestroyedPointCount()}, ${GetLastPointSum()}");
+    Console::Print($" / ${GetDestroyedCounterCount()}, ${GetDestroyedPointCount()}, ${GetLastPointSum()}");
     return 0;
 }

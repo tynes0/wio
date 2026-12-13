@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 realm nf {
     object Game {
@@ -23,7 +23,7 @@ realm nf {
 
 fn Entry(args: string[]) -> i32 {
     let game = nf::Game();
-    assert::ExpectEqual(game.ResetGame(), 7, "realm object methods should call sibling methods without realm-qualified mangling");
-    console::Print("Realm object method sum: 7");
+    Assert::ExpectEqual(game.ResetGame(), 7, "realm object methods should call sibling methods without realm-qualified mangling");
+    Console::Print("Realm object method sum: 7");
     return 0;
 }

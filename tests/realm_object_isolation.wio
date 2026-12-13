@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm alpha {
     @GenerateCtors
@@ -26,6 +26,6 @@ fn Entry(args: string[]) -> i32 {
     let left = alpha::Make();
     let right = beta::Make();
 
-    console::Print($"Realm counters: ${left.value + right.value}");
+    Console::Print($"Realm counters: ${left.value + right.value}");
     return 0;
 }

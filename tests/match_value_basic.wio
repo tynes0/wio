@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Describe(value: i32) -> string {
     return match (value) {
@@ -10,6 +10,6 @@ fn Describe(value: i32) -> string {
 }
 
 fn Entry() -> i32 {
-    console::Print($"Match value: ${Describe(0)} / ${Describe(2)} / ${Describe(5)} / ${Describe(9)}");
+    Console::Print($"Match value: ${Describe(0)} / ${Describe(2)} / ${Describe(5)} / ${Describe(9)}");
     return 0;
 }

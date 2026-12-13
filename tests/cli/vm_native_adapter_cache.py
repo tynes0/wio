@@ -122,14 +122,14 @@ class NativeAdapterCache(NativeFixture, unittest.TestCase):
 [Native, CppName(Answer)] fn Answer(value: i32) -> i32;
 ''')
         self.write("main.wio", '''use bindings;
-use std::console as console;
-fn Entry() -> i32 { console::PrintLine!("cache-probe"); return Answer(41) == 42 ? 0 : 9; }
+use Std::Console as Console;
+fn Entry() -> i32 { Console::PrintLine!("cache-probe"); return Answer(41) == 42 ? 0 : 9; }
 ''')
         before = self.warm()
         self.write("main.wio", '''use bindings;
-use std::console as console;
+use Std::Console as Console;
 fn Increment(value: i32) -> i32 { return value + 1; }
-fn Entry() -> i32 { console::PrintLine!("cache-probe"); return Answer(41) == 42 and Increment(41) == 42 ? 5 : 9; }
+fn Entry() -> i32 { Console::PrintLine!("cache-probe"); return Answer(41) == 42 and Increment(41) == 42 ? 5 : 9; }
 ''')
         _, after, cohort = self.compile()
         self.assertEqual(before["requirementsSha256"], after["requirementsSha256"])

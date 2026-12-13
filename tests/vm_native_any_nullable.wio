@@ -1,5 +1,5 @@
 using cpp::header("vm_nullable_any_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 interface IRead {
     fn Read() -> i32;

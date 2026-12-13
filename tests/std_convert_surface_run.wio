@@ -1,5 +1,5 @@
-use std::console as console;
-use std::convert as convert;
+use Std::Console as Console;
+use Std::Convert as Convert;
 
 @Type(i32)
 enum ConvertMode {
@@ -18,7 +18,7 @@ object Printable {
 }
 
 fn Stringify<T>(value: T) -> string {
-    return convert::ToString<T>(value);
+    return Convert::ToString<T>(value);
 }
 
 fn Entry() -> i32 {
@@ -29,24 +29,24 @@ fn Entry() -> i32 {
     let boolValue = "YES".ToBool();
 
     mut parsed = 0u16;
-    let tried = convert::TryToU16("65535", ref parsed);
-    let rejected = convert::ParseI8("128");
-    let trailing = convert::ParseI32("42x");
-    let invalidBase = convert::ParseI32("42", 1);
+    let tried = Convert::TryToU16("65535", ref parsed);
+    let rejected = Convert::ParseI8("128");
+    let trailing = Convert::ParseI32("42x");
+    let invalidBase = Convert::ParseI32("42", 1);
 
     let genericInt = Stringify<i32>(42);
     let genericBool = Stringify<bool>(false);
     let genericText = Stringify<string>("wio");
-    let upperHex = convert::ToHexUpper(48879u64);
-    let binary = convert::ToBinary(10i64);
+    let upperHex = Convert::ToHexUpper(48879u64);
+    let binary = Convert::ToBinary(10i64);
     let enumText = Stringify<ConvertMode>(ConvertMode::fast);
     let tinyEnumText = Stringify<TinyMode>(TinyMode::ready);
     let numbers: i32[] = [1, 2, 3];
     let arrayText = Stringify<i32[]>(numbers);
     let answer: Dict<string, i32> = { "answer": 42 };
-    let mapText = convert::ToString(answer);
+    let mapText = Convert::ToString(answer);
     let printableText = Stringify<Printable>(Printable());
-    let rootText = std::ToString<bool>(true);
+    let rootText = Std::ToString<bool>(true);
     let genericSurface =
         enumText == "7" and
         tinyEnumText == "7" and
@@ -69,21 +69,21 @@ fn Entry() -> i32 {
         "2.5".ToF64() == 2.5f64 and
         "off".ToBool() == false;
     let boundarySurface =
-        convert::ParseI8("-128").ValueOr(0i8) == -128i8 and
-        convert::ParseI16("-32768").ValueOr(0i16) == -32768i16 and
-        convert::ParseI64("-9223372036854775808").ValueOr(0i64) == -9223372036854775808i64 and
-        convert::ParseU8("255").ValueOr(0u8) == 255u8 and
-        convert::ParseU32("4294967295").ValueOr(0u32) == 4294967295u32 and
-        convert::ParseU64("18446744073709551615").ValueOr(0u64) == 18446744073709551615u64 and
-        convert::ParseISize("11").ValueOr(0isize) == 11isize and
-        convert::ParseUSize("12").ValueOr(0usize) == 12usize and
-        convert::ParseF32("1.25").IsOk() and
-        convert::ParseF64("1e999").IsError() and
-        convert::ParseBool("perhaps").IsError() and
-        convert::ParseU8("-1").IsError() and
-        convert::ParseI32("z", 36).ValueOr(0) == 35;
+        Convert::ParseI8("-128").ValueOr(0i8) == -128i8 and
+        Convert::ParseI16("-32768").ValueOr(0i16) == -32768i16 and
+        Convert::ParseI64("-9223372036854775808").ValueOr(0i64) == -9223372036854775808i64 and
+        Convert::ParseU8("255").ValueOr(0u8) == 255u8 and
+        Convert::ParseU32("4294967295").ValueOr(0u32) == 4294967295u32 and
+        Convert::ParseU64("18446744073709551615").ValueOr(0u64) == 18446744073709551615u64 and
+        Convert::ParseISize("11").ValueOr(0isize) == 11isize and
+        Convert::ParseUSize("12").ValueOr(0usize) == 12usize and
+        Convert::ParseF32("1.25").IsOk() and
+        Convert::ParseF64("1e999").IsError() and
+        Convert::ParseBool("perhaps").IsError() and
+        Convert::ParseU8("-1").IsError() and
+        Convert::ParseI32("z", 36).ValueOr(0) == 35;
 
-    console::Print(
+    Console::Print(
         $"Std convert: ${minValue}/${hexValue}/${binaryValue}/${floatValue}/${boolValue}/" +
         $"${tried}/${parsed}/${rejected.IsError()}/${trailing.IsError()}/${invalidBase.IsError()}/" +
         genericInt + "/" + genericBool + "/" + genericText + "/" + upperHex + "/" + binary +

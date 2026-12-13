@@ -1,5 +1,5 @@
-use std::console as console;
-use std::tuple as tuples;
+use Std::Console as Console;
+use Std::Tuple as tuples;
 
 mut drops = 0;
 mut calls = 0;
@@ -47,7 +47,7 @@ object Box<T>
 
 fn Check(value: bool)
 {
-    if (not value) std::Panic("bound method mismatch");
+    if (not value) Std::Panic("bound method mismatch");
 }
 
 fn Make() -> Box<i32>
@@ -106,6 +106,6 @@ fn Entry() -> i32
     Check(second() == "tuple" and second() == "tuple");
     Scope();
     Check(drops == 2);
-    console::PrintLine("bound-methods-ok: generic-owner/arguments/void/result/identity/escape/drop=2");
+    Console::PrintLine("bound-methods-ok: generic-owner/arguments/void/result/identity/escape/drop=2");
     return 0;
 }

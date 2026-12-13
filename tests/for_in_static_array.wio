@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
     let values: [i32; 5] = [1, 2, 3, 4, 5];
@@ -13,6 +13,6 @@ fn Entry() -> i32 {
         sum += value;
     }
 
-    console::Print($"For in static sum: ${sum}");
+    Console::Print($"For in static sum: ${sum}");
     return 0;
 }

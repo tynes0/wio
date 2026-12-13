@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 object Box<T> {
     public value: T;
@@ -25,6 +25,6 @@ object EchoBox<T> {
 fn Entry() -> i32 {
     let box: EchoBox<i32> = EchoBox<i32>();
     box.value = 11;
-    console::Print($"Generic object inheritance: ${box.Echo()} / ${box.Get()}");
+    Console::Print($"Generic object inheritance: ${box.Echo()} / ${box.Get()}");
     return 0;
 }

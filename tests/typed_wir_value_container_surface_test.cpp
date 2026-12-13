@@ -32,7 +32,7 @@ int main()
     namespace typed = wio::wir::typed;
 
     Lexer lexer(
-        "realm std { component ResultError { public code: i32; } } "
+        "realm Std { component ResultError { public code: i32; } } "
         "object Option<T> {} "
         "object Result<T> {} "
         "object Boxed { "

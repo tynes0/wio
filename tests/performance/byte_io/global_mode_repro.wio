@@ -1,10 +1,10 @@
-use std::io as io;
+use Std::Io as Io;
 
 fn Entry() -> i32
 {
     // The named constant is initialized from other globals and flagset ORs.
     // A valid native OpenRaw call uses this same expected mode value.
-    let expected = io::OpenMode::read | io::OpenMode::share_read |
-        io::OpenMode::sequential | io::OpenMode::binary;
-    return io::OpenReadBinary == expected ? 0 : 17;
+    let expected = Std::FileOpenMode::read | Std::FileOpenMode::share_read |
+        Std::FileOpenMode::sequential | Std::FileOpenMode::binary;
+    return Io::OpenReadBinary == expected ? 0 : 17;
 }

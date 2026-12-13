@@ -87,17 +87,17 @@ baseName = "bytecode_first"
         self.project("run", "--no-build")
 
     def test_console_convert_filesystem_and_unicode(self):
-        self.write("main.wio", '''use std::console as console;
-use std::convert as convert;
-use std::fs as fs;
+        self.write("main.wio", '''use Std::Console as Console;
+use Std::Convert as Convert;
+use Std::FileSystem as FileSystem;
 fn Entry() -> i32 {
-    let number = convert::ToI32("42");
-    fs::WriteText!("result.txt", "standard-adapter");
-    console::PrintLine!($"bytecode-first:${number}");
-    console::PrintLine!(u"Unicode 🌍");
-    console::PrintLine!(42usize);
-    console::Print!(-42isize);
-    console::PrintLine!(18446744073709551615usize);
+    let number = Convert::ToI32("42");
+    FileSystem::WriteText!("result.txt", "standard-adapter");
+    Console::PrintLine!($"bytecode-first:${number}");
+    Console::PrintLine!(u"Unicode 🌍");
+    Console::PrintLine!(42usize);
+    Console::Print!(-42isize);
+    Console::PrintLine!(18446744073709551615usize);
     return number == 42 ? 0 : 9;
 }
 ''')
@@ -118,25 +118,25 @@ async fn Entry() -> i32 {
         self.assert_no_project_cpp(self.project("run"))
 
     def test_standard_hash_math_and_regex_array_results(self):
-        self.write("main.wio", '''use std::hash as hash;
-use std::math as math;
-use std::regex as regex;
+        self.write("main.wio", '''use Std::Hash as Hash;
+use Std::Math as Math;
+use Std::Regex as RegularExpressions;
 fn Entry() -> i32 {
-    let digest = hash::Sha256("abc");
+    let digest = Hash::Sha256("abc");
     if (digest != "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad") return 5;
-    if (hash::Sha256Digest("abc").Count() != 32usize) return 6;
-    if (math::Sqrt(9f64) != 3f64) return 7;
-    let matches = regex::FindAll!("abc12def34", "[0-9]+");
+    if (Hash::Sha256Digest("abc").Count() != 32usize) return 6;
+    if (Math::Sqrt(9f64) != 3f64) return 7;
+    let matches = RegularExpressions::FindAll!("abc12def34", "[0-9]+");
     return matches.Count() == 2usize and matches[0usize] == "12" and matches[1usize] == "34" ? 0 : 8;
 }
 ''')
         self.assert_no_project_cpp(self.project("run"))
 
     def test_standard_random_object_and_mutable_array_state(self):
-        self.write("main.wio", '''use std::random as random;
+        self.write("main.wio", '''use Std::Random as RandomEngines;
 fn Entry() -> i32 {
-    let first = random::Mt19937(42u64);
-    let second = random::Mt19937(42u64);
+    let first = Std::Mt19937(42u64);
+    let second = Std::Mt19937(42u64);
     let value = first.NextU32();
     if (value != 1608637542u32 or value != second.NextU32()) return 5;
     return first.NextU32() == second.NextU32() ? 0 : 6;
@@ -145,7 +145,7 @@ fn Entry() -> i32 {
         self.assert_no_project_cpp(self.project("run"))
 
     def test_imported_native_generic_templates_are_not_missing_specializations(self):
-        self.write("main.wio", "use std::console;\nfn Entry() -> i32 { return 0; }\n")
+        self.write("main.wio", "use Std::Console;\nfn Entry() -> i32 { return 0; }\n")
         self.assert_no_project_cpp(self.project("build"))
 
     def test_explicit_canonical_backend_and_no_builtin_do_not_force_cpp(self):
@@ -157,9 +157,9 @@ fn Entry() -> i32 {
         harness = self.root.parent / "harness"
         harness.mkdir()
         shim_source = harness / "fail_compiler.wio"
-        shim_source.write_text(f'''use std::fs as fs;
+        shim_source.write_text(f'''use Std::FileSystem as FileSystem;
 fn Entry() -> i32 {{
-    fs::WriteText!({json.dumps(str(marker), ensure_ascii=False)}, "invoked");
+    FileSystem::WriteText!({json.dumps(str(marker), ensure_ascii=False)}, "invoked");
     return 91;
 }}
 ''', encoding="utf-8")

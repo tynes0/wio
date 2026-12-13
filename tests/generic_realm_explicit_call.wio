@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 realm util {
     fn Join<T, U>(left: T, right: U) -> string {
@@ -8,6 +8,6 @@ realm util {
 
 fn Entry() -> i32 {
     let label = util::Join<i32, string>(5, "hp");
-    console::Print($"Realm generic: ${label}");
+    Console::Print($"Realm generic: ${label}");
     return 0;
 }

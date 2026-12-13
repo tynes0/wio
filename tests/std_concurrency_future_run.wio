@@ -1,25 +1,25 @@
-use std::assert as assert;
-use std::concurrency as concurrency;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Concurrency as Concurrency;
+use Std::Console as Console;
 
 fn Entry() -> i32 {
-    let promise = concurrency::Promise<i32>();
+    let promise = Std::Promise<i32>();
     let future = promise.GetFuture();
-    let worker = concurrency::Thread(() => {
-        concurrency::Sleep(10u64);
+    let worker = Std::Thread(() => {
+        Concurrency::Sleep(10u64);
         promise.Complete(42);
     });
     let value = future.AwaitFor(2000u64);
     worker.Join();
-    assert::Expect(value.IsSome(), "future completed before timeout");
-    assert::ExpectEqual(value.Value(), 42, "future result");
-    assert::Expect(not promise.Complete(9), "promise completes once");
+    Assert::Expect(value.IsSome(), "future completed before timeout");
+    Assert::ExpectEqual(value.Value(), 42, "future result");
+    Assert::Expect(not promise.Complete(9), "promise completes once");
 
-    let channel = concurrency::BlockingChannel<string>();
-    let sender = concurrency::Thread(() => { channel.Send("ready"); channel.Close(); });
-    assert::ExpectEqual(channel.Receive().Value(), "ready", "blocking channel receive");
+    let channel = Std::BlockingChannel<string>();
+    let sender = Std::Thread(() => { channel.Send("ready"); channel.Close(); });
+    Assert::ExpectEqual(channel.Receive().Value(), "ready", "blocking channel receive");
     sender.Join();
-    assert::Expect(channel.Receive().IsNone(), "closed drained channel");
-    console::PrintLine("std-concurrency-future-ok");
+    Assert::Expect(channel.Receive().IsNone(), "closed drained channel");
+    Console::PrintLine("std-concurrency-future-ok");
     return 0;
 }

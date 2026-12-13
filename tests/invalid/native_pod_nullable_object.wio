@@ -1,4 +1,4 @@
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 object Resource {}
 

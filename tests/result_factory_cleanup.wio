@@ -1,4 +1,4 @@
-use std::result;
+use Std::Result;
 
 mut drops: i32 = 0;
 
@@ -14,14 +14,14 @@ object Resource {
     }
 }
 
-fn Create() -> std::Result<Resource> {
+fn Create() -> Std::Result<Resource> {
     let resource = Resource();
-    return std::Ok<Resource>(resource);
+    return Std::Ok<Resource>(resource);
 }
 
-fn Propagate() -> std::Result<i32> {
+fn Propagate() -> Std::Result<i32> {
     let resource = Create?();
-    return std::Ok<i32>(resource.Identity());
+    return Std::Ok<i32>(resource.Identity());
 }
 
 fn Unwrap() -> i32 {
@@ -40,14 +40,14 @@ fn PreserveAlias() -> i32 {
     return 0;
 }
 
-fn FailAfterCreate() -> std::Result<i32> {
+fn FailAfterCreate() -> Std::Result<i32> {
     let resource = Create?();
     let value = Failure?();
-    return std::Ok<i32>(value);
+    return Std::Ok<i32>(value);
 }
 
-fn Failure() -> std::Result<i32> {
-    return std::Err<i32>(std::MakeResultError(std::ResultDomain::custom, 42, "expected"));
+fn Failure() -> Std::Result<i32> {
+    return Std::Err<i32>(Std::MakeResultError(Std::ResultDomain::custom, 42, "expected"));
 }
 
 fn Entry() -> i32 {

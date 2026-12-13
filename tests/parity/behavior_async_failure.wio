@@ -1,12 +1,12 @@
-use std::attribute as attr;
-use std::async as tasks;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Async as tasks;
+use Std::Console as Console;
 
 object BodyOwner
 {
     public fn OnDestruct()
     {
-        console::PrintLine("body-owner-drop");
+        Console::PrintLine("body-owner-drop");
     }
 }
 
@@ -15,7 +15,7 @@ object After
 {
     public fn After()
     {
-        console::PrintLine("unexpected-post");
+        Console::PrintLine("unexpected-post");
     }
 }
 
@@ -24,12 +24,12 @@ object Exit
 {
     public fn Finally(succeeded: bool)
     {
-        console::PrintLine(succeeded ? "unexpected-success" : "finally-failure");
+        Console::PrintLine(succeeded ? "unexpected-success" : "finally-failure");
     }
 
     public fn OnDestruct()
     {
-        console::PrintLine("processor-drop");
+        Console::PrintLine("processor-drop");
     }
 }
 
@@ -40,9 +40,9 @@ attribute Pipeline() for fn;
 async fn Work()
 {
     let owner = BodyOwner();
-    console::PrintLine("body-entered");
+    Console::PrintLine("body-entered");
     await tasks::Sleep(1u64);
-    std::Panic("pipeline-intentional-failure");
+    Std::Panic("pipeline-intentional-failure");
 }
 
 fn Entry() -> i32

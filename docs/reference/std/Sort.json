@@ -1,0 +1,347 @@
+{
+  "name": "Sort",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Sort.wio",
+  "sourceSha256": "75e954d05c0ff0694c9428af93d305eb1feabfd22cc7844b13a875589bc175bd",
+  "overview": {
+    "en": "General sorting, sortedness checks and explicit insertion/selection/stable algorithms.",
+    "tr": "Genel sıralama, sıralılık kontrolü ve açık insertion/selection/stable algoritmalar."
+  },
+  "notes": {
+    "en": "Sort mutates the ref sequence; Sorted produces a result. Comparator ordering must be consistent. Planned module consolidation may move these APIs into algorithms, but current import/signatures remain documented here.",
+    "tr": "Sort ref diziyi değiştirir; Sorted sonuç üretir. Comparator tutarlı sıra vermelidir. Planlı birleştirme API'yi algorithms altına taşıyabilir; bugünkü import/imza burada korunur."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "a57b3c490c007e86",
+      "module": "Sort",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "896ba0337135f977",
+      "module": "Sort",
+      "kind": "realm",
+      "name": "Sort",
+      "owner": "Std",
+      "qualified": "Std::Sort",
+      "signature": "realm Sort",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Sort"
+    },
+    {
+      "id": "7c97bacb670d366e",
+      "module": "Sort",
+      "kind": "function",
+      "name": "Sort",
+      "owner": "Std::Sort",
+      "qualified": "Std::Sort::Sort",
+      "signature": "fn Sort<T>(values: ref T[])",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Order the supplied mutable sequence using the supported ordering contract.",
+        "tr": "Desteklenen sıra sözleşmesiyle değiştirilebilir diziyi sıralar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "ref T[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn Sort<T>(values: ref T[]) {\n            values.Sort();\n        \n}",
+      "usage": "Std::Sort::Sort<T>(values)"
+    },
+    {
+      "id": "84a7325410caaae6",
+      "module": "Sort",
+      "kind": "function",
+      "name": "Sorted",
+      "owner": "Std::Sort",
+      "qualified": "Std::Sort::Sorted",
+      "signature": "fn Sorted<T>(values: T[]) -> T[]",
+      "visibility": "public",
+      "line": 7,
+      "modifiers": [],
+      "description": {
+        "en": "Produce an ordered copy of the declared values.",
+        "tr": "Bildirilen değerlerin sıralı kopyasını üretir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "T[]",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Sorted<T>(values: T[]) -> T[] {\n            return values.Sorted();\n        \n}",
+      "usage": "Std::Sort::Sorted<T>(values)"
+    },
+    {
+      "id": "58f63aafed0e72e4",
+      "module": "Sort",
+      "kind": "function",
+      "name": "IsSorted",
+      "owner": "Std::Sort",
+      "qualified": "Std::Sort::IsSorted",
+      "signature": "fn IsSorted<T>(values: T[]) -> bool",
+      "visibility": "public",
+      "line": 11,
+      "modifiers": [],
+      "description": {
+        "en": "Test whether the sequence already satisfies the ordering contract.",
+        "tr": "Dizinin sıra sözleşmesini sağlayıp sağlamadığını denetler."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "T[]",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The values input, with the exact declared T[] type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T[] türünde values girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsSorted<T>(values: T[]) -> bool {\n            if (values.Count() < 2usize) {\n                return true;\n            }\n            mut index = 1usize;\n            while (index < values.Count()) {\n                if (values[index] < values[index - 1usize]) {\n                    return false;\n                }\n                index += 1usize;\n            }\n            return true;\n        \n}",
+      "usage": "Std::Sort::IsSorted<T>(values)"
+    },
+    {
+      "id": "726c6f0de461318d",
+      "module": "Sort",
+      "kind": "function",
+      "name": "InsertionSort",
+      "owner": "Std::Sort",
+      "qualified": "Std::Sort::InsertionSort",
+      "signature": "fn InsertionSort<T>(values: ref T[])",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Sort by inserting each item into its ordered prefix.",
+        "tr": "Her öğeyi sıralı öneke yerleştirerek sıralar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "ref T[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn InsertionSort<T>(values: ref T[]) {\n            mut index = 1usize;\n            while (index < values.Count()) {\n                let value = values[index];\n                mut position = index;\n                while (position > 0usize and value < values[position - 1usize]) {\n                    values[position] = values[position - 1usize];\n                    position -= 1usize;\n                }\n                values[position] = value;\n                index += 1usize;\n            }\n        \n}",
+      "usage": "Std::Sort::InsertionSort<T>(values)"
+    },
+    {
+      "id": "3c68a74d55ba9ff1",
+      "module": "Sort",
+      "kind": "function",
+      "name": "SelectionSort",
+      "owner": "Std::Sort",
+      "qualified": "Std::Sort::SelectionSort",
+      "signature": "fn SelectionSort<T>(values: ref T[])",
+      "visibility": "public",
+      "line": 39,
+      "modifiers": [],
+      "description": {
+        "en": "Sort by selecting the next ordered item.",
+        "tr": "Sıradaki öğeyi seçerek sıralar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "ref T[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn SelectionSort<T>(values: ref T[]) {\n            mut index = 0usize;\n            while (index < values.Count()) {\n                mut minimum = index;\n                mut candidate = index + 1usize;\n                while (candidate < values.Count()) {\n                    if (values[candidate] < values[minimum]) {\n                        minimum = candidate;\n                    }\n                    candidate += 1usize;\n                }\n                if (minimum != index) {\n                    let previous = values[index];\n                    values[index] = values[minimum];\n                    values[minimum] = previous;\n                }\n                index += 1usize;\n            }\n        \n}",
+      "usage": "Std::Sort::SelectionSort<T>(values)"
+    },
+    {
+      "id": "4ec5a74fc2b53319",
+      "module": "Sort",
+      "kind": "function",
+      "name": "StableSort",
+      "owner": "Std::Sort",
+      "qualified": "Std::Sort::StableSort",
+      "signature": "fn StableSort<T>(values: ref T[])",
+      "visibility": "public",
+      "line": 59,
+      "modifiers": [],
+      "description": {
+        "en": "Sort while preserving equivalent-element order under a valid comparator.",
+        "tr": "Geçerli comparator ile eşdeğer eleman sırasını koruyarak sıralar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "values",
+          "type": "ref T[]",
+          "mode": "ref",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Writable borrowed argument; provide live addressable storage. It can be an output parameter according to the operation.",
+            "tr": "Yazılabilir ödünç argüman; canlı adreslenebilir depolama verin. İşleme göre çıktı parametresi olabilir."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "fn StableSort<T>(values: ref T[]) {\n            if (values.Count() < 2usize) {\n                return;\n            }\n\n            mut width = 1usize;\n            while (width < values.Count()) {\n                mut start = 0usize;\n                while (start < values.Count()) {\n                    let middle = start + width;\n                    mut end = middle + width;\n                    if (middle >= values.Count()) {\n                        start = values.Count();\n                    } else {\n                        if (end > values.Count()) {\n                            end = values.Count();\n                        }\n\n                        mut merged: T[] = [];\n                        merged.Reserve(end - start);\n                        mut left = start;\n                        mut right = middle;\n                        while (left < middle and right < end) {\n                            if (values[right] < values[left]) {\n                                merged.Push(values[right]);\n                                right += 1usize;\n                            } else {\n                                merged.Push(values[left]);\n                                left += 1usize;\n                            }\n                        }\n                        while (left < middle) {\n                            merged.Push(values[left]);\n                            left += 1usize;\n                        }\n                        while (right < end) {\n                            merged.Push(values[right]);\n                            right += 1usize;\n                        }\n\n                        mut offset = 0usize;\n                        while (offset < merged.Count()) {\n                            values[start + offset] = merged[offset];\n                            offset += 1usize;\n                        }\n                        start = end;\n                    }\n                }\n                width *= 2usize;\n            }\n        \n}",
+      "usage": "Std::Sort::StableSort<T>(values)"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/sort.wio",
+      "code": "use Std::Sort as Sort;\n\nfn Entry() -> i32 {\n    mut values: i32[] = [3, 1, 2];\n    Sort::Sort<i32>(ref values);\n    return values[0] == 1 and values[2] == 3 ? 0 : 1;\n}\n"
+    }
+  ]
+}

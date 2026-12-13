@@ -1,4 +1,4 @@
-use std::console as console;
+use Std::Console as Console;
 
 fn Score(value: i32) -> i32 {
     mut total: i32 = 0;
@@ -16,6 +16,6 @@ fn Score(value: i32) -> i32 {
 }
 
 fn Entry() -> i32 {
-    console::Print($"Match statement: ${Score(0)} / ${Score(2)} / ${Score(7)}");
+    Console::Print($"Match statement: ${Score(0)} / ${Score(2)} / ${Score(7)}");
     return 0;
 }

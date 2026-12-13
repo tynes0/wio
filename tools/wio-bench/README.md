@@ -1,6 +1,6 @@
 # Wio benchmark library and wio-bench
 
-`std::benchmark` is a Wio library. `main.wio` is the benchmark controller: manifest
+`std::benchmark` is a Wio library. `Main.wio` is the benchmark controller: manifest
 validation, ordering, verification, statistics, checkpoints, comparison and final
 Wio runs are Wio code. Native C++ implements only the OS/clock/allocator boundary.
 Python bootstraps the tool and independently tests the implementation; it is not
@@ -224,8 +224,8 @@ is a runtime argument and Python computes the expected recurrence independently.
 ## Wio library usage
 
 ```wio
-use std::benchmark as bench;
-use std::console as console;
+use Std::Benchmark as bench;
+use Std::Console as Console;
 
 fn Sum(count: usize) -> u64
 {
@@ -243,7 +243,7 @@ fn Entry() -> i32
     let measured = bench::Run("sum", 1000usize, 3usize, 15usize, Sum, 499500u64);
     if (measured.IsError()) return 1;
     let report = measured.Value();
-    console::Print(report.NanosecondsPerOperation());
+    Console::Print(report.NanosecondsPerOperation());
     return 0;
 }
 ```
@@ -320,7 +320,7 @@ long-lived local can create a tracked local cell after activation. Consume that
 Result immediately as above when measuring only the scoped worker; do not hide
 such cells from whole-program allocation accounting.
 
-`examples/memory.wio` is a complete scoped append/snapshot/hash diagnostic. Emit
+`examples/Memory.wio` is a complete scoped append/snapshot/hash diagnostic. Emit
 its C++ into a scratch folder, compile that one file with the opt-in macro and
 your usual runtime/include/link settings, and run it. Without the macro it exits
 2 with a clear instruction; with it, it verifies the fingerprint and zero live

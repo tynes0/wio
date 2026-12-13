@@ -1,0 +1,773 @@
+{
+  "name": "Resource",
+  "baseline": "0.21.0",
+  "sourcePath": "std/Resource.wio",
+  "sourceSha256": "4473a0cd91dde53658d03e9f7caa61b453039451b47d529b1a7470dd63976d62",
+  "overview": {
+    "en": "Explicit owned/borrowed native-resource wrappers and disposal/borrowing operations.",
+    "tr": "Açık sahip/ödünç native kaynak sarmalları ve dispose/borrow işlemleri."
+  },
+  "notes": {
+    "en": "Owned releases once; Borrowed does not acquire release authority. Dispose/Release semantics differ from copying a raw pointer. Never use a disposed resource merely because its wrapper still exists.",
+    "tr": "Owned bir kez bırakır; Borrowed bırakma yetkisi almaz. Dispose/Release ham pointer kopyasından farklıdır. Wrapper duruyor diye dispose edilmiş kaynağı kullanmayın."
+  },
+  "nativeHeaders": [],
+  "entries": [
+    {
+      "id": "606ccebee6a937b5",
+      "module": "Resource",
+      "kind": "realm",
+      "name": "Std",
+      "owner": "",
+      "qualified": "Std",
+      "signature": "realm Std",
+      "visibility": "public",
+      "line": 1,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std"
+    },
+    {
+      "id": "31c8a8638452f4c0",
+      "module": "Resource",
+      "kind": "realm",
+      "name": "Resource",
+      "owner": "Std",
+      "qualified": "Std::Resource",
+      "signature": "realm Resource",
+      "visibility": "public",
+      "line": 2,
+      "modifiers": [],
+      "description": {
+        "en": "Namespace for qualified declarations; importing a file does not create an instance.",
+        "tr": "Tam adlandırılmış bildirim kapsamı; dosya import etmek örnek oluşturmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Resource"
+    },
+    {
+      "id": "6730786518448f34",
+      "module": "Resource",
+      "kind": "variable",
+      "name": "liveResourceCount",
+      "owner": "Std::Resource",
+      "qualified": "Std::Resource::liveResourceCount",
+      "signature": "mut liveResourceCount: usize = 0usize",
+      "visibility": "public",
+      "line": 3,
+      "modifiers": [],
+      "description": {
+        "en": "Stored binding under the declared let/mut initialization and visibility contract; do not confuse module state with a constant.",
+        "tr": "Let/mut başlatma ve görünürlük sözleşmeli saklı bağlama; modül durumu sabit değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Resource::liveResourceCount"
+    },
+    {
+      "id": "c401e401e8096172",
+      "module": "Resource",
+      "kind": "object",
+      "name": "Borrowed",
+      "owner": "Std::Resource",
+      "qualified": "Std::Resource::Borrowed",
+      "signature": "object Borrowed<T>",
+      "visibility": "public",
+      "line": 5,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Resource::Borrowed"
+    },
+    {
+      "id": "1fd6ba8a36d9dd17",
+      "module": "Resource",
+      "kind": "field",
+      "name": "value",
+      "owner": "Std::Resource::Borrowed",
+      "qualified": "Std::Resource::Borrowed::value",
+      "signature": "value: T",
+      "visibility": "private",
+      "line": 6,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "4568d5a95ccedea0",
+      "module": "Resource",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Resource::Borrowed",
+      "qualified": "Std::Resource::Borrowed::OnConstruct",
+      "signature": "OnConstruct(value: T)",
+      "visibility": "private",
+      "line": 8,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(value: T) {\n                self.value = value;\n            \n}",
+      "usage": "Std::Resource::Borrowed<T>(value)"
+    },
+    {
+      "id": "99f7e1ab5e8f3904",
+      "module": "Resource",
+      "kind": "method",
+      "name": "Value",
+      "owner": "Std::Resource::Borrowed",
+      "qualified": "Std::Resource::Borrowed::Value",
+      "signature": "fn Value() -> T",
+      "visibility": "public",
+      "line": 12,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
+        "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Value() -> T {\n                return self.value;\n            \n}",
+      "usage": "receiver.Value()"
+    },
+    {
+      "id": "6618de3455271fc9",
+      "module": "Resource",
+      "kind": "object",
+      "name": "Owned",
+      "owner": "Std::Resource",
+      "qualified": "Std::Resource::Owned",
+      "signature": "object Owned<T>",
+      "visibility": "public",
+      "line": 17,
+      "modifiers": [],
+      "description": {
+        "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
+        "tr": "Yönetilen kimlik türü. Handle kopyası nesneyi paylaşır; üye erişimi bildirildiği gibi kalır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Resource::Owned"
+    },
+    {
+      "id": "cc236848d54a2e59",
+      "module": "Resource",
+      "kind": "field",
+      "name": "value",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::value",
+      "signature": "value: T",
+      "visibility": "private",
+      "line": 18,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.value"
+    },
+    {
+      "id": "2fe5601c27d12e37",
+      "module": "Resource",
+      "kind": "field",
+      "name": "closer",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::closer",
+      "signature": "closer: fn(T)",
+      "visibility": "private",
+      "line": 19,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.closer"
+    },
+    {
+      "id": "4f7a7b9ad984db0b",
+      "module": "Resource",
+      "kind": "field",
+      "name": "disposed",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::disposed",
+      "signature": "disposed: bool",
+      "visibility": "private",
+      "line": 20,
+      "modifiers": [
+        "private"
+      ],
+      "description": {
+        "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
+        "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "receiver.disposed"
+    },
+    {
+      "id": "85f63b434032e9ee",
+      "module": "Resource",
+      "kind": "constructor",
+      "name": "OnConstruct",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::OnConstruct",
+      "signature": "OnConstruct(value: T, closer: fn(T))",
+      "visibility": "private",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
+        "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "closer",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnConstruct(value: T, closer: fn(T)) {\n                self.value = value;\n                self.closer = closer;\n                self.disposed = false;\n                liveResourceCount += 1usize;\n            \n}",
+      "usage": "Std::Resource::Owned<T>(value, closer)"
+    },
+    {
+      "id": "078d830ecda3500f",
+      "module": "Resource",
+      "kind": "destructor",
+      "name": "OnDestruct",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::OnDestruct",
+      "signature": "OnDestruct()",
+      "visibility": "private",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Release the enclosing type's lifecycle-owned state when destruction runs.",
+        "tr": "Yok etme çalışırken türün sahip olduğu yaşam döngüsü durumunu bırakır."
+      },
+      "attributes": "",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "void",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "No payload is returned. Side effects and failures still follow the operation contract.",
+        "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
+      },
+      "implementation": "OnDestruct() {\n                if (not self.disposed) {\n                    self.disposed = true;\n                    liveResourceCount -= 1usize;\n                    self.closer(self.value);\n                }\n            \n}",
+      "usage": "// Runs through lifecycle cleanup; do not manually double-release."
+    },
+    {
+      "id": "751a5018c4657d95",
+      "module": "Resource",
+      "kind": "method",
+      "name": "IsDisposed",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::IsDisposed",
+      "signature": "fn IsDisposed() -> bool",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test whether the resource has already been disposed.",
+        "tr": "Kaynağın önceden dispose edildiğini denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsDisposed() -> bool {\n                return self.disposed;\n            \n}",
+      "usage": "receiver.IsDisposed()"
+    },
+    {
+      "id": "3681da264203b1df",
+      "module": "Resource",
+      "kind": "method",
+      "name": "Dispose",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::Dispose",
+      "signature": "fn Dispose() -> bool",
+      "visibility": "public",
+      "line": 41,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "End use of the owned native resource once.",
+        "tr": "Sahip native kaynak kullanımını bir kez bitirir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Dispose() -> bool {\n                if (self.disposed) {\n                    return false;\n                }\n\n                self.disposed = true;\n                liveResourceCount -= 1usize;\n                self.closer(self.value);\n                return true;\n            \n}",
+      "usage": "receiver.Dispose()"
+    },
+    {
+      "id": "343a8f1914b9c4b2",
+      "module": "Resource",
+      "kind": "method",
+      "name": "Value",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::Value",
+      "signature": "fn Value() -> T",
+      "visibility": "public",
+      "line": 52,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
+        "tr": "Bildirilen payload'ı alır; eksik/hatalı durum keyfi varsayılan değer değildir."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Value() -> T {\n                if (self.disposed) {\n                    Std::Panic(\"resource::Owned<T>.Value cannot access a disposed resource.\");\n                }\n\n                return self.value;\n            \n}",
+      "usage": "receiver.Value()"
+    },
+    {
+      "id": "bf8808dd62207817",
+      "module": "Resource",
+      "kind": "method",
+      "name": "Release",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::Release",
+      "signature": "fn Release() -> T",
+      "visibility": "public",
+      "line": 60,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Release/transfer the stored resource claim according to its owner type.",
+        "tr": "Sahip türüne göre saklı kaynak yetkisini bırakır/devreder."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "T",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Release() -> T {\n                if (self.disposed) {\n                    Std::Panic(\"resource::Owned<T>.Release cannot release a disposed resource.\");\n                }\n\n                self.disposed = true;\n                liveResourceCount -= 1usize;\n                return self.value;\n            \n}",
+      "usage": "receiver.Release()"
+    },
+    {
+      "id": "3ba739d2d15641d0",
+      "module": "Resource",
+      "kind": "method",
+      "name": "Borrow",
+      "owner": "Std::Resource::Owned",
+      "qualified": "Std::Resource::Owned::Borrow",
+      "signature": "fn Borrow() -> Borrowed<T>",
+      "visibility": "public",
+      "line": 70,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Create supported non-owning access to the live resource.",
+        "tr": "Canlı kaynağa desteklenen sahip olmayan erişimi oluşturur."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "Borrowed<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Borrowed<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Borrowed<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn Borrow() -> Borrowed<T> {\n                if (self.disposed) {\n                    Std::Panic(\"resource::Owned<T>.Borrow cannot borrow a disposed resource.\");\n                }\n\n                return Borrowed<T>(self.value);\n            \n}",
+      "usage": "receiver.Borrow()"
+    },
+    {
+      "id": "1c1acf00d287cbdb",
+      "module": "Resource",
+      "kind": "function",
+      "name": "MakeOwned",
+      "owner": "Std::Resource",
+      "qualified": "Std::Resource::MakeOwned",
+      "signature": "fn MakeOwned<T>(value: T, closer: fn(T)) -> Owned<T>",
+      "visibility": "public",
+      "line": 79,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a wrapper with explicit release authority.",
+        "tr": "Açık bırakma yetkili sarmal oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "closer",
+          "type": "fn(T)",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "Typed callback. Match its argument/result and capture lifetime/transfer contract.",
+            "tr": "Türlü callback. Argüman/sonuç ve capture lifetime/aktarım sözleşmesini sağlayın."
+          }
+        }
+      ],
+      "returnType": "Owned<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Owned<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Owned<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeOwned<T>(value: T, closer: fn(T)) -> Owned<T> {\n            return Owned<T>(value, closer);\n        \n}",
+      "usage": "Std::Resource::MakeOwned<T>(value, closer)"
+    },
+    {
+      "id": "2e7cf05b11384e2c",
+      "module": "Resource",
+      "kind": "function",
+      "name": "MakeBorrowed",
+      "owner": "Std::Resource",
+      "qualified": "Std::Resource::MakeBorrowed",
+      "signature": "fn MakeBorrowed<T>(value: T) -> Borrowed<T>",
+      "visibility": "public",
+      "line": 83,
+      "modifiers": [],
+      "description": {
+        "en": "Construct a non-owning resource wrapper.",
+        "tr": "Sahip olmayan kaynak sarmalı oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The value input, with the exact declared T type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen T türünde value girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Borrowed<T>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Borrowed<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Borrowed<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeBorrowed<T>(value: T) -> Borrowed<T> {\n            return Borrowed<T>(value);\n        \n}",
+      "usage": "Std::Resource::MakeBorrowed<T>(value)"
+    },
+    {
+      "id": "de97e81472c06a05",
+      "module": "Resource",
+      "kind": "function",
+      "name": "LiveResourceCount",
+      "owner": "Std::Resource",
+      "qualified": "Std::Resource::LiveResourceCount",
+      "signature": "fn LiveResourceCount() -> usize",
+      "visibility": "public",
+      "line": 87,
+      "modifiers": [],
+      "description": {
+        "en": "Report the runtime's live tracked native-resource count.",
+        "tr": "Runtime'ın izlediği canlı native-kaynak sayısını bildirir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [],
+      "returnType": "usize",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn LiveResourceCount() -> usize {\n            return liveResourceCount;\n        \n}",
+      "usage": "Std::Resource::LiveResourceCount()"
+    },
+    {
+      "id": "e017d4eb144aeabf",
+      "module": "Resource",
+      "kind": "type",
+      "name": "Borrowed",
+      "owner": "Std",
+      "qualified": "Std::Borrowed",
+      "signature": "type Borrowed<T> = Resource::Borrowed<T>",
+      "visibility": "public",
+      "line": 91,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Borrowed"
+    },
+    {
+      "id": "d41de42d1596e213",
+      "module": "Resource",
+      "kind": "type",
+      "name": "Owned",
+      "owner": "Std",
+      "qualified": "Std::Owned",
+      "signature": "type Owned<T> = Resource::Owned<T>",
+      "visibility": "public",
+      "line": 92,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [
+        "T"
+      ],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Owned"
+    }
+  ],
+  "examples": [
+    {
+      "sourcePath": "docs/reference/examples/resource.wio",
+      "code": "use Std::Resource as Resource;\n\nmut released: i32 = 0;\n\nfn Close(value: i32) {\n    released = value;\n}\n\nfn Entry() -> i32 {\n    let owned = Resource::MakeOwned<i32>(42, Close);\n    owned.Dispose();\n    let secondDispose = owned.Dispose();\n    return released == 42 and not secondDispose ? 0 : 1;\n}\n"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 using cpp::header("vm_differential_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(vm_differential::Point)]
 component Point { public x: f32; public y: f32; }
@@ -30,7 +30,7 @@ extension PointInterop for Point {
 [Native, CppName(vm_differential::CallString)] fn CallString(callback: fn(string) -> string) -> string;
 [Native, CppName(vm_differential::CallText)] fn CallText(callback: fn(text) -> text) -> text;
 [Native, CppName(vm_differential::StoreText)]
-fn StoreText([attribute::NativeCallback("retained", "any")] callback: fn(string) -> string);
+fn StoreText([Attribute::NativeCallback("retained", "any")] callback: fn(string) -> string);
 [Native, CppName(vm_differential::RunStoredText)] fn RunStoredText() -> string;
 [Native, CppName(vm_differential::Store)] fn Store(callback: fn(i32) -> i32);
 [Native, CppName(vm_differential::Expired)] fn Expired() -> bool;

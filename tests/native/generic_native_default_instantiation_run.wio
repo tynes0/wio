@@ -1,5 +1,5 @@
-use std::assert as assert;
-use std::console as console;
+use Std::Assert as Assert;
+use Std::Console as Console;
 
 realm ffi {
     @Native
@@ -18,8 +18,8 @@ realm ffi {
 fn Entry() -> i32 {
     let result = ffi::DoubleDefault(21);
     let dependent = ffi::PickDefault(34, 55);
-    assert::ExpectEqual(result, 42, "defaulted @Instantiate should materialize i32");
-    assert::ExpectEqual(dependent, 34, "dependent defaults should materialize before native instantiation");
-    console::Print("Generic native defaults: ok");
+    Assert::ExpectEqual(result, 42, "defaulted @Instantiate should materialize i32");
+    Assert::ExpectEqual(dependent, 34, "dependent defaults should materialize before native instantiation");
+    Console::Print("Generic native defaults: ok");
     return 0;
 }

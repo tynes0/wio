@@ -1,45 +1,45 @@
-use std::assert as assert;
-use std::console as console;
-use std::fs as fs;
-use std::io as io;
-use std::path as path;
-use std::result as result;
+use Std::Assert as Assert;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Io as Io;
+use Std::Path as Path;
+use Std::Result as Results;
 
 fn Entry() -> i32 {
-    let printResult = console::Print("std-result-console-io");
-    assert::ExpectTrue(printResult.IsOk(), "Print should succeed");
+    let printResult = Console::Print("std-result-console-io");
+    Assert::ExpectTrue(printResult.IsOk(), "Print should succeed");
 
-    let filePath = path::JoinAll(["build", "wio_std", "result", "surface", "data.txt"]);
-    if (fs::EnsureParentDirectory(filePath).IsError()) {
+    let filePath = Path::JoinAll(["build", "wio_std", "result", "surface", "data.txt"]);
+    if (FileSystem::EnsureParentDirectory(filePath).IsError()) {
         return 1;
     }
 
-    let openResult = io::Open(filePath, io::OpenWrite);
-    assert::ExpectTrue(openResult.IsOk(), "Open should succeed for writable file");
+    let openResult = Io::Open(filePath, Io::OpenWrite);
+    Assert::ExpectTrue(openResult.IsOk(), "Open should succeed for writable file");
 
     mut writer = openResult.Value();
-    let writeResult = io::Write(ref writer, "hello-result");
-    assert::ExpectTrue(writeResult.IsOk(), "Write should succeed");
-    assert::ExpectEqual(writeResult.Value() fit i32, 12, "Write should report written bytes");
+    let writeResult = Io::Write(ref writer, "hello-result");
+    Assert::ExpectTrue(writeResult.IsOk(), "Write should succeed");
+    Assert::ExpectEqual(writeResult.Value() fit i32, 12, "Write should report written bytes");
 
-    let closeResult = io::Close(ref writer);
-    assert::ExpectTrue(closeResult.IsOk(), "Close should succeed");
+    let closeResult = Io::Close(ref writer);
+    Assert::ExpectTrue(closeResult.IsOk(), "Close should succeed");
 
-    let readerResult = io::Open(filePath, io::OpenRead);
-    assert::ExpectTrue(readerResult.IsOk(), "Open should support read path");
+    let readerResult = Io::Open(filePath, Io::OpenRead);
+    Assert::ExpectTrue(readerResult.IsOk(), "Open should support read path");
 
     mut reader = readerResult.Value();
-    let readResult = io::ReadAll(ref reader);
-    assert::ExpectTrue(readResult.IsOk(), "ReadAll should succeed");
-    assert::ExpectEqual(readResult.Value(), "hello-result", "ReadAll should preserve file contents");
+    let readResult = Io::ReadAll(ref reader);
+    Assert::ExpectTrue(readResult.IsOk(), "ReadAll should succeed");
+    Assert::ExpectEqual(readResult.Value(), "hello-result", "ReadAll should preserve file contents");
 
-    let sizeResult = io::Size(reader);
-    assert::ExpectTrue(sizeResult.IsOk(), "Size should succeed");
-    assert::ExpectEqual(sizeResult.Value() fit i32, 12, "Size should match bytes written");
+    let sizeResult = Io::Size(reader);
+    Assert::ExpectTrue(sizeResult.IsOk(), "Size should succeed");
+    Assert::ExpectEqual(sizeResult.Value() fit i32, 12, "Size should match bytes written");
 
-    let closeReaderResult = io::Close(ref reader);
-    assert::ExpectTrue(closeReaderResult.IsOk(), "Close should close reader");
+    let closeReaderResult = Io::Close(ref reader);
+    Assert::ExpectTrue(closeReaderResult.IsOk(), "Close should close reader");
 
-    console::PrintLine("std-result-console-io-ok");
+    Console::PrintLine("std-result-console-io-ok");
     return 0;
 }

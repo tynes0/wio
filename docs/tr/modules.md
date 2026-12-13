@@ -5,8 +5,8 @@ işlerdir. Bir dosya iç içe realm bildirebilir; modül dosyasının adı tüm 
 isimlerin aynı adlı realm altında olmasını gerektirmez.
 
 ```wio
-use std::console as console;
-use std::result;
+use Std::Console as Console;
+use Std::Result;
 
 realm example {
     fn Answer() -> i32 {
@@ -15,7 +15,7 @@ realm example {
 }
 
 fn Entry() -> i32 {
-    console::PrintLine!(example::Answer());
+    Console::PrintLine!(example::Answer());
     return 0;
 }
 ```

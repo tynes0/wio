@@ -8,7 +8,7 @@ scoped import mechanism. See [attribute rules](attributes.md) for every policy.
 ## Compose reusable metadata
 
 ```wio
-use std::reflect as reflect;
+use Std::Reflect as Reflect;
 
 attribute Entity(name: string, version: i32 = 1)
     for component retain runtime;
@@ -24,7 +24,7 @@ component User {
 }
 
 fn Entry() -> i32 {
-    let attributes = reflect::TypeAttributes<User>();
+    let attributes = Reflect::TypeAttributes<User>();
     return attributes.Count() == 2usize ? 0 : 1;
 }
 ```
@@ -43,8 +43,8 @@ another processor when existing contracts already express the behavior.
 ## Wrap a synchronous invocation
 
 ```wio
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 mut trace: string = "";
 
@@ -81,7 +81,7 @@ fn Work() {
 
 fn Entry() -> i32 {
     Work();
-    console::PrintLine!(trace);
+    Console::PrintLine!(trace);
     return trace == "around>pre>body>post>exit" ? 0 : 1;
 }
 ```
@@ -111,7 +111,7 @@ compatible unit-returning target; it cannot invent a missing i32 result.
 ## Derive a checked member
 
 ```wio
-use std::attribute as attr;
+use Std::Attribute as attr;
 
 interface Named {
     fn Name() -> string;
@@ -119,7 +119,7 @@ interface Named {
 
 [From(attr::DeriveProcessor<Named>)]
 object Description {
-    [std::attribute::DeriveMember("Describe")]
+    [Std::Attribute::DeriveMember("Describe")]
     public fn Build(receiver: view Named, prefix: string) -> string {
         return prefix + receiver.Name();
     }

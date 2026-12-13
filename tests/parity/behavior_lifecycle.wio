@@ -1,5 +1,5 @@
-use std::attribute as attr;
-use std::console as console;
+use Std::Attribute as attr;
+use Std::Console as Console;
 
 mut trace = "";
 mut observed = 0;
@@ -136,7 +136,7 @@ fn Entry() -> i32
 {
     let call: fn(Owner) -> i32 = Work;
     let result = call(Owner());
-    console::PrintLine(trace);
+    Console::PrintLine(trace);
     let expected = "owner-create>c1>c2>cp>co>cf>a>b>p7>body>owner-drop>post39>finally-ok>y>z>df>do>dp>d2>d1>";
     return result == 42 and observed == 39 and trace == expected ? 0 : 1;
 }

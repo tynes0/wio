@@ -3,8 +3,8 @@ use native_metrics;
 use policy;
 use audit;
 use report;
-use std::console as console;
-use std::json as json;
+use Std::Console as Console;
+use Std::Json as Json;
 
 fn Entry(args: string[]) -> i32 {
     let policyPath = args.Count() > 1usize ? args[1usize] : "data/policy.json";
@@ -13,39 +13,39 @@ fn Entry(args: string[]) -> i32 {
 
     let loadedPolicy = observatory::LoadPolicy(policyPath);
     if (loadedPolicy.IsError()) {
-        console::PrintLine!($"Policy error: ${loadedPolicy.ErrorValue().message}");
+        Console::PrintLine!($"Policy error: ${loadedPolicy.ErrorValue().message}");
         return 2;
     }
 
     let policyValue = loadedPolicy.Value();
     let audited = observatory::AuditWorkspace(workspace, policyValue);
     if (audited.IsError()) {
-        console::PrintLine!($"Audit error: ${audited.ErrorValue().message}");
+        Console::PrintLine!($"Audit error: ${audited.ErrorValue().message}");
         return 3;
     }
 
     let result = audited.Value();
     let written = observatory::WriteReport(outputPath, policyValue, result);
     if (written.IsError()) {
-        console::PrintLine!($"Report error: ${written.ErrorValue().message}");
+        Console::PrintLine!($"Report error: ${written.ErrorValue().message}");
         return 4;
     }
 
     let reportDocument = observatory::BuildReport(policyValue, result);
-    let roundTrip = json::Parse(reportDocument);
+    let roundTrip = Json::Parse(reportDocument);
     if (roundTrip.IsError()) {
-        console::PrintLine!("Report round-trip validation failed.");
+        Console::PrintLine!("Report round-trip validation failed.");
         return 5;
     }
 
     let healthy = result.metrics.MeetsThreshold(policyValue.minimumScore);
     let status = healthy ? "HEALTHY" : "ATTENTION";
-    console::PrintLine!("Wio Observatory");
-    console::PrintLine!($"Project ${policyValue.project} v${policyValue.version.ToString()}");
-    console::PrintLine!($"${result.metrics.files} files, ${result.metrics.bytes} bytes, ${result.metrics.warnings} warnings");
-    console::PrintLine!($"Score ${result.metrics.score}, risk ${result.metrics.Risk()}, status ${status}");
-    console::PrintLine!($"Digest ${result.contentDigest}");
-    console::PrintLine!($"Report ${outputPath}");
-    console::PrintLine!("OBSERVATORY AUDIT COMPLETE");
+    Console::PrintLine!("Wio Observatory");
+    Console::PrintLine!($"Project ${policyValue.project} v${policyValue.version.ToString()}");
+    Console::PrintLine!($"${result.metrics.files} files, ${result.metrics.bytes} bytes, ${result.metrics.warnings} warnings");
+    Console::PrintLine!($"Score ${result.metrics.score}, risk ${result.metrics.Risk()}, status ${status}");
+    Console::PrintLine!($"Digest ${result.contentDigest}");
+    Console::PrintLine!($"Report ${outputPath}");
+    Console::PrintLine!("OBSERVATORY AUDIT COMPLETE");
     return healthy ? 0 : 6;
 }

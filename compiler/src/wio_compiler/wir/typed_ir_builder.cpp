@@ -652,7 +652,7 @@ namespace wio::wir::typed
                     const std::string_view name = attribute->canonicalName.empty()
                                                       ? std::string_view{attribute->qualifiedName}
                                                       : std::string_view{attribute->canonicalName};
-                    if (name == "std::attribute::NativeConsume" || name == "attribute::NativeConsume" ||
+                    if (name == "Std::Attribute::NativeConsume" || name == "attribute::NativeConsume" ||
                         name == "NativeConsume")
                     {
                         auto& parameter = binding.parameters[index];
@@ -665,7 +665,7 @@ namespace wio::wir::typed
                             parameter.passing = NativePassingMode::Consume;
                         continue;
                     }
-                    if (name != "std::attribute::NativeCallback" && name != "attribute::NativeCallback" &&
+                    if (name != "Std::Attribute::NativeCallback" && name != "attribute::NativeCallback" &&
                         name != "NativeCallback")
                         continue;
 
@@ -1514,7 +1514,7 @@ namespace wio::wir::typed
                 if (canonicalName.empty())
                     canonicalName = canonicalBuiltinAttributeName(attribute->attribute);
                 if (canonicalName.empty())
-                    canonicalName = "std::attribute::Unknown";
+                    canonicalName = "Std::Attribute::Unknown";
 
                 AttributeApplicationDescriptor descriptor;
                 descriptor.canonicalName = std::move(canonicalName);
@@ -3332,7 +3332,7 @@ namespace wio::wir::typed
                             const std::string_view name = attribute->canonicalName.empty()
                                                               ? std::string_view{attribute->qualifiedName}
                                                               : std::string_view{attribute->canonicalName};
-                            if (name == "std::attribute::NativeConsume" || name == "attribute::NativeConsume" ||
+                            if (name == "Std::Attribute::NativeConsume" || name == "attribute::NativeConsume" ||
                                 name == "NativeConsume")
                                 report("WIR2404", "NativeConsume is only supported on native function parameters.",
                                        attribute.Get());
@@ -3781,7 +3781,7 @@ namespace wio::wir::typed
             if (!result || result->kind != TypeKind::Named || result->nominalValueModel != NominalValueModel::Result ||
                 result->arguments.empty())
             {
-                report("WIR2350", "Result unwrap/propagation requires a canonical std::Result<T> value.", &call);
+                report("WIR2350", "Result unwrap/propagation requires a canonical Std::Result<T> value.", &call);
                 return {};
             }
             const TypeId payloadType = result->arguments.front();

@@ -1,9 +1,9 @@
-use std::console as console;
-use std::fs as fs;
-use std::process as process;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Process as Processes;
 
 fn Entry() -> i32 {
-    let executable = process::ExecutablePath();
-    console::Print($"Std process executable path: ${executable != ""}/${fs::IsFile(executable)}");
+    let executable = Processes::ExecutablePath();
+    Console::Print($"Std process executable path: ${executable != ""}/${FileSystem::IsFile(executable)}");
     return 0;
 }

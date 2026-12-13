@@ -44,7 +44,7 @@ The Replace variants have the same arity limits. Invalid positions are analysis
 errors, not Option results. Count, Empty and Set also work on an empty tuple.
 
 ```wio
-use std::tuple as tuples;
+use Std::Tuple as tuples;
 
 fn Entry() -> i32
 {

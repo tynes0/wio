@@ -1,5 +1,5 @@
 using cpp::header("vm_native_task_inputs_fixture.h");
-use std::attribute as attribute;
+use Std::Attribute as Attribute;
 
 [Native, CppName(vm_task_inputs::Point)] component Point { public x: i32; }
 object Item {
@@ -38,9 +38,9 @@ fn EchoTasks(tasks: coroutine<i32>[]) -> coroutine<i32>[];
 [Native, CppName(wio::runtime::Race), Instantiate(i32)] fn Race<T>(tasks: coroutine<T>[]) -> coroutine<T>;
 [Native, CppName(wio::runtime::WithTimeout), Instantiate(i32)] fn Timeout<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<T>;
 [Native, CppName(wio::runtime::RunAsync), Instantiate(i32)]
-fn Run<T>([attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
+fn Run<T>([Attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
 [Native, CppName(wio::runtime::RunBlockingAsync), Instantiate(i32)]
-fn RunBlocking<T>([attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
+fn RunBlocking<T>([Attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
 [Native, CppName(wio::runtime::AsyncWaitFor), Instantiate(i32)]
 fn WaitFor<T>(task: coroutine<T>, milliseconds: u64) -> bool;
 [Native, CppName(wio::runtime::CancelAfter), Instantiate(i32)]

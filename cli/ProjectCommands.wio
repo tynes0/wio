@@ -1,0 +1,1241 @@
+use ProjectManifest;
+use ProjectVm;
+use Std::Console as Console;
+use Std::FileSystem as FileSystem;
+use Std::Hash as Hash;
+use Std::Path as Path;
+use Std::Process as Processes;
+use Std::Regex as RegularExpressions;
+use Std::Resource as Resource;
+use Std::Result as Results;
+use Std::Serialization as Serialization;
+use Std::Uuid as Uuid;
+
+realm SelfHostedProject {
+    fn HasFlag(args: string[], name: string) -> bool {
+        mut index = 3usize;
+        while (index < args.Count()) {
+            let value = args[index];
+            if (value == "--") break;
+            if (value == name) return true;
+            index += ProjectOptionHasValue(value) ? 2usize : 1usize;
+        }
+        return false;
+    }
+
+    fn ArgumentsAfterSeparator(args: string[]) -> string[] {
+        mut values: string[] = [];
+        mut index = SeparatorIndex(args) + 1usize;
+        while (index < args.Count()) {
+            values.Push(args[index]);
+            index += 1usize;
+        }
+        return values;
+    }
+
+    fn AppendFrontendArguments(command: ref string[], info: ProjectInfo, extraModuleDirectory: string) {
+        for package in info.sourcePackages
+        {
+            command.Push("--package-source");
+            command.Push(package.name + "=" + package.sourceRoot);
+            command.Push("--package-facade");
+            command.Push(package.name + "=" + package.facade);
+            for module in package.exports
+            {
+                command.Push("--package-export");
+                command.Push(package.name + "=" + module);
+            }
+            if (package.project)
+            {
+                command.Push("--package-project");
+                command.Push(package.name);
+            }
+            if (package.direct)
+            {
+                command.Push("--package-dependency");
+                command.Push(".=" + package.name);
+            }
+            for dependency in package.dependencies
+            {
+                command.Push("--package-dependency");
+                command.Push(package.name + "=" + dependency);
+            }
+        }
+
+        if (extraModuleDirectory != "") {
+            command.Push("--module-dir");
+            command.Push(extraModuleDirectory);
+        }
+        for directory in info.wioSourceRoots {
+            command.Push("--module-dir");
+            command.Push(directory);
+        }
+        for directory in info.wioIncludeDirs {
+            command.Push("--include-dir");
+            command.Push(directory);
+        }
+    }
+
+    fn AppendCompilerArguments(command: ref string[], info: ProjectInfo, extraModuleDirectory: string) {
+        AppendFrontendArguments(command, info, extraModuleDirectory);
+        for directory in info.wioLinkDirs {
+            command.Push("--link-dir");
+            command.Push(directory);
+        }
+        for library in info.wioLinkLibraries {
+            command.Push("--link-lib");
+            command.Push((library.Contains("/") or library.Contains("\\"))
+                ? Path::AbsoluteFromRaw(info.projectRoot, library)
+                : library);
+        }
+        for source in info.wioNativeSources {
+            command.Push("--backend-arg");
+            command.Push(source);
+        }
+        for argument in info.wioBackendArgs {
+            command.Push("--backend-arg");
+            command.Push(argument);
+        }
+    }
+
+    fn RunProcess(command: string, args: string[], workingDirectory: string) -> Std::Result<i32> {
+        return SelfHostedCli::RunTool(command, args, workingDirectory);
+    }
+
+    fn CleanupNativeHostFile(file: string)
+    {
+        if (FileSystem::IsFile(file)) FileSystem::Remove(file);
+    }
+
+    fn NativeHostSignature(info: ProjectInfo, arguments: string[]) -> Std::Result<string>
+    {
+        let compiler = Processes::FindExecutable(info.hostCompiler);
+        if (compiler == "") return Failure<string>("Cannot resolve native host compiler: " + info.hostCompiler);
+
+        mut signature = "wio-native-host-v1\n" + Serialization::QuoteJson(compiler) + "\n";
+        for argument in arguments
+        {
+            signature += Serialization::QuoteJson(argument) + "\n";
+        }
+
+        mut files = [compiler, info.manifestFile, info.wioOutput];
+        AppendUnique(ref files, info.hostSourceFiles);
+        if (info.wioTarget == "static") AppendUnique(ref files, [info.runtimeStaticLibrary]);
+
+        mut directories = [info.sdkIncludeDirectory];
+        AppendUnique(ref directories, info.hostIncludeDirs);
+        AppendUnique(ref directories, info.hostLinkDirs);
+        for source in info.hostSourceFiles
+        {
+            AppendUnique(ref directories, [Path::ParentPath(source)]);
+        }
+
+        for directory in directories
+        {
+            for file in FileSystem::ListFilesRecursiveRaw(directory)
+            {
+                if (not PackagePathInside(file, info.buildDirectory) and not PackagePathInside(file, info.outputDirectory))
+                    AppendUnique(ref files, [file]);
+            }
+        }
+
+        for library in info.hostLinkLibraries
+        {
+            let file = Path::AbsoluteFromRaw(info.projectRoot, library);
+            if (FileSystem::IsFile(file)) AppendUnique(ref files, [file]);
+        }
+
+        files.Sort();
+        for file in files
+        {
+            signature += Serialization::QuoteJson(file) + "\n" + Hash::Sha256(FileSystem::ReadText?(file)) + "\n";
+        }
+
+        return Std::Ok(signature);
+    }
+
+    fn OutputUpToDate(output: string, inputs: string[]) -> bool {
+        let outputTime = FileSystem::LastWriteTimeRaw(output);
+        // GNU file-clock timestamps can be negative. Only -1 means failure.
+        if (outputTime == -1i64) { return false; }
+        for input in inputs {
+            let inputTime = FileSystem::LastWriteTimeRaw(input);
+            if (inputTime == -1i64 or inputTime > outputTime) { return false; }
+        }
+        return true;
+    }
+
+    fn ProjectCompilerInputs(info: ProjectInfo, entry: string) -> string[] {
+        mut inputs: string[] = [
+            info.manifestFile, info.nativeCore, entry,
+            Path::Join(info.toolchainRoot, "std"),
+            Path::Join3(info.toolchainRoot, "runtime", "include"),
+            info.sdkIncludeDirectory
+        ];
+        for value in info.wioSourceRoots { inputs.Push(value); }
+        for package in info.sourcePackages
+        {
+            inputs.Push(package.manifestFile);
+            inputs.Push(package.sourceRoot);
+        }
+        for value in info.wioIncludeDirs { inputs.Push(value); }
+        for value in info.wioLinkDirs { inputs.Push(value); }
+        for value in info.wioNativeSources { inputs.Push(value); }
+        // LastWriteTimeRaw already scans directory contents recursively.
+        for value in info.wioLinkLibraries {
+            let candidate = Path::AbsoluteFromRaw(info.projectRoot, value);
+            if (FileSystem::IsFile(candidate)) { inputs.Push(candidate); }
+        }
+        if (info.runtimeStaticLibrary != "") { inputs.Push(info.runtimeStaticLibrary); }
+        return inputs;
+    }
+
+    fn SourcePackageContentSignature(info: ProjectInfo) -> Std::Result<string>
+    {
+        mut signature = "";
+        if (info.sourcePackages.Empty()) return Std::Ok(signature);
+
+        signature += Serialization::QuoteJson(info.manifestFile) + "\n";
+        signature += Hash::Sha256(FileSystem::ReadText?(info.manifestFile)) + "\n";
+        for package in info.sourcePackages
+        {
+            signature += Serialization::QuoteJson(package.manifestFile) + "\n";
+            signature += Hash::Sha256(FileSystem::ReadText?(package.manifestFile)) + "\n";
+            mut sources = FilesWithExtensions([package.sourceRoot], [".wio"]);
+            sources.Sort();
+            for source in sources
+            {
+                signature += Serialization::QuoteJson(source) + "\n";
+                signature += Hash::Sha256(FileSystem::ReadText?(source)) + "\n";
+            }
+
+        }
+
+        // Hash the effective native closure once, including the owning project's
+        // legacy auto-discovered sources. A shared include/library directory is
+        // not re-read once per package; mtimes are never the content authority.
+        mut nativeFiles: string[] = [];
+        for directory in info.wioIncludeDirs
+        {
+            AppendUnique(ref nativeFiles, FileSystem::ListFilesRecursiveRaw(directory));
+        }
+
+        for directory in info.wioLinkDirs
+        {
+            AppendUnique(ref nativeFiles, FileSystem::ListFilesRecursiveRaw(directory));
+        }
+
+        AppendUnique(ref nativeFiles, info.wioNativeSources);
+        if (info.backend == "vm")
+        {
+            AppendUnique(ref nativeFiles, info.vmNativeLibraries);
+            AppendUnique(ref nativeFiles, info.vmRuntimeLibraries);
+        }
+
+        for library in info.wioLinkLibraries
+        {
+            let candidate = Path::AbsoluteFromRaw(info.projectRoot, library);
+            if (FileSystem::IsFile(candidate)) AppendUnique(ref nativeFiles, [candidate]);
+        }
+
+        nativeFiles.Sort();
+        for file in nativeFiles
+        {
+            signature += Serialization::QuoteJson(file) + "\n";
+            signature += Hash::Sha256(FileSystem::ReadText?(file)) + "\n";
+        }
+
+        return Std::Ok(signature);
+    }
+
+    fn SameOutputPath(left: string, right: string) -> bool
+    {
+        if (Path::Equivalent(left, right)) return true;
+
+        if (Processes::ExecutableSuffix() == ".exe")
+        {
+            return Path::AbsoluteRaw(left).ToLower() == Path::AbsoluteRaw(right).ToLower();
+        }
+
+        return false;
+    }
+
+    fn ValidateVmProject(info: ProjectInfo) -> Std::UnitResult
+    {
+        if (info.wioTarget != "exe" and not FileSystem::IsFile(Path::Join(VmRuntimePackage(info), "WioVmRuntimeConfig.cmake")))
+        {
+            return Failure<Std::ResultUnit>("VM library builds require an installed WioVmRuntime. Set vm.runtimePrefix to its prefix; its C++ toolchain and configuration must match the wrapper/host.");
+        }
+
+        if (info.wioTarget == "exe" and not FileSystem::IsFile(info.vmRunner))
+        {
+            return Failure<Std::ResultUnit>($"The standalone VM runner is missing: ${info.vmRunner}. Install or build wio-vm beside wio.");
+        }
+
+        mut outputs: string[] = [info.vmBytecodeOutput, info.vmBridgeOutput, info.vmNativeRequirementsOutput, info.vmNativeDependenciesOutput, VmBytecodeCandidate(info),
+            VmBytecodeCandidate(info) + ".publish", VmBytecodeCandidate(info) + ".build-args"];
+        outputs.Push(info.wioTarget == "exe" ? info.vmExecutableOutput : info.vmModuleOutput);
+        if (info.hostEnabled) { outputs.Push(info.vmHostOutput); }
+
+        let protectedInputs: string[] = [info.wioEntry, info.manifestFile, info.nativeCore, info.vmRunner,
+            info.vmStandardNativeLibrary, info.vmStandardNativeCatalog, info.wioOutput, info.hostOutput];
+        mut index = 0usize;
+        while (index < outputs.Count())
+        {
+            for input in protectedInputs
+            {
+                if (SameOutputPath(outputs[index], input))
+                {
+                    return Failure<Std::ResultUnit>($"VM output collides with a source, toolchain or native output: ${outputs[index]}");
+                }
+
+            }
+
+            mut other = index + 1usize;
+            while (other < outputs.Count())
+            {
+                if (SameOutputPath(outputs[index], outputs[other]))
+                {
+                    return Failure<Std::ResultUnit>($"VM artifact outputs must be distinct: ${outputs[index]}");
+                }
+
+                other += 1usize;
+            }
+
+            index += 1usize;
+        }
+
+        return Std::OkUnit();
+    }
+
+    fn BytecodeCompilerInputs(info: ProjectInfo) -> string[]
+    {
+        mut inputs: string[] = [info.manifestFile, info.nativeCore, info.wioEntry];
+        for source in FilesWithExtensions([Path::Join(info.toolchainRoot, "std")], [".wio"])
+        {
+            inputs.Push(source);
+        }
+
+        // Module roots may contain the build directory. Track source files, not
+        // directory timestamps that include our own bytecode/package outputs.
+        for source in FilesWithExtensions(info.wioSourceRoots, [".wio"])
+        {
+            inputs.Push(source);
+        }
+
+        // Relative imports beside the entry remain legal even when the
+        // manifest supplies a different explicit module search root.
+        for source in FilesWithExtensions([Path::ParentPath(info.wioEntry)], [".wio"])
+        {
+            if (not inputs.Contains(source)) inputs.Push(source);
+        }
+
+        for package in info.sourcePackages
+        {
+            inputs.Push(package.manifestFile);
+            for source in FilesWithExtensions([package.sourceRoot], [".wio"])
+            {
+                if (not inputs.Contains(source)) inputs.Push(source);
+            }
+        }
+
+        return inputs;
+    }
+
+    fn VmBytecodeCandidate(info: ProjectInfo) -> string
+    {
+        // Keep the final filename: it determines the logical bytecode module name.
+        return Path::Join3(Path::ParentPath(info.vmBytecodeOutput), ".vm-bytecode-stage",
+            Path::FileName(info.vmBytecodeOutput));
+    }
+
+    fn VmBytecodeArguments(info: ProjectInfo, noBuiltin: bool, output: string) -> string[]
+    {
+        mut arguments: string[] = [info.wioEntry, "--target", info.wioTarget, "--emit-bytecode",
+            "--bytecode-output", output];
+        AppendFrontendArguments(ref arguments, info, "");
+        if (noBuiltin) arguments.Push("--no-builtin");
+        return arguments;
+    }
+
+    fn VmBytecodeSignature(info: ProjectInfo, noBuiltin: bool) -> string
+    {
+        let arguments = VmBytecodeArguments(info, noBuiltin, info.vmBytecodeOutput);
+        mut signature = Serialization::QuoteJson(info.config) + "\n";
+        for argument in arguments
+        {
+            signature += Serialization::QuoteJson(argument) + "\n";
+        }
+
+        for input in BytecodeCompilerInputs(info)
+        {
+            signature += Serialization::QuoteJson(input) + "\n";
+            if (FileSystem::IsFile(input)) signature += Hash::Sha256(FileSystem::ReadTextRaw(input)) + "\n";
+        }
+
+        return signature;
+    }
+
+    fn PrepareVmBytecode(info: ProjectInfo, forceRebuild: bool, noBuiltin: bool, working: string) -> Std::Result<i32>
+    {
+        let signature = VmBytecodeSignature(info, noBuiltin);
+        let candidate = VmBytecodeCandidate(info);
+        let signatureFile = candidate + ".build-args";
+        if (not forceRebuild)
+        {
+            let cached = FileSystem::ReadText(candidate);
+            let metadata = FileSystem::ReadText(signatureFile);
+            if (cached.IsOk() and metadata.IsOk() and
+                metadata.Value() == signature + "bytecode:" + Hash::Sha256(cached.Value()))
+            {
+                FileSystem::WriteText?(working, cached.Value());
+                SelfHostedCli::Progress("Project VM bytecode: up to date, skipping compiler invocation.");
+                return Std::Ok<i32>(0);
+            }
+        }
+
+        let compiled = RunProcess?(info.nativeCore, VmBytecodeArguments(info, noBuiltin, working), info.projectRoot);
+        if (compiled != 0) return Std::Ok<i32>(compiled);
+        if (VmBytecodeSignature(info, noBuiltin) != signature)
+        {
+            return Failure<i32>("Project inputs changed during bytecode compilation; retry the build.");
+        }
+
+        // Each invocation owns its working module. A concurrent cache update
+        // can only cause a benign miss: metadata includes the exact byte digest.
+        if (FileSystem::EnsureDirectory(Path::ParentPath(candidate)).IsOk())
+        {
+            let cacheCopy = working + ".cache";
+            let cacheMetadata = working + ".signature";
+            if (FileSystem::CopyFile(working, cacheCopy).IsOk() and FileSystem::ReplaceFileAtomic(cacheCopy, candidate).IsOk())
+            {
+                if (FileSystem::WriteText(cacheMetadata, signature + "bytecode:" + Hash::Sha256(FileSystem::ReadTextRaw(working))).IsOk())
+                {
+                    FileSystem::ReplaceFileAtomic(cacheMetadata, signatureFile);
+                }
+            }
+        }
+        return Std::Ok<i32>(0);
+    }
+
+    fn PublishVmBytecode(info: ProjectInfo, working: string) -> Std::UnitResult
+    {
+        if (FileSystem::IsFile(info.vmBytecodeOutput) and
+            Hash::Sha256(FileSystem::ReadTextRaw(working)) == Hash::Sha256(FileSystem::ReadTextRaw(info.vmBytecodeOutput)))
+        {
+            return Std::OkUnit();
+        }
+
+        let publication = working + ".publish";
+        FileSystem::CopyFile?(working, publication);
+        FileSystem::ReplaceFileAtomic?(publication, info.vmBytecodeOutput);
+        return Std::OkUnit();
+    }
+
+    fn CleanupVmBytecodeStage(directory: string)
+    {
+        FileSystem::TryRemoveAll(directory);
+    }
+
+    fn BuildVmStandardWorking(info: ProjectInfo, forceRebuild: bool, noBuiltin: bool, working: string) -> Std::Result<i32>
+    {
+        let bytecodeResult = PrepareVmBytecode?(info, forceRebuild, noBuiltin, working);
+        if (bytecodeResult != 0) return Std::Ok<i32>(bytecodeResult);
+        let supported = Processes::Capture?(info.vmRunner,
+            ["--check-native", working, "--standard-library", info.vmStandardNativeLibrary], info.projectRoot);
+        if (supported.exitCode == 0)
+        {
+            PublishVmBytecode?(info, working);
+            if (info.wioTarget == "exe")
+            {
+                SelfHostedCli::Progress("Project VM native support: reusing the standard adapter; no project C++ build.");
+                return PackageVmExecutable(info, forceRebuild, info.vmStandardNativeLibrary, working);
+            }
+
+            SelfHostedCli::Progress("Project VM native support: reusing the standard adapter; no project C++ adapter build.");
+            SelfHostedCli::Progress($"Project VM ${info.wioTarget} wrapper: building the embedded-bytecode module and host incrementally.");
+            return BuildVmLibrary(info, forceRebuild, info.vmStandardNativeLibrary);
+        }
+
+        SelfHostedCli::ToolOutput(supported.text, supported.exitCode != 0);
+        return Std::Ok<i32>(supported.exitCode);
+    }
+
+    fn BuildVmStandard(info: ProjectInfo, forceRebuild: bool, noBuiltin: bool) -> Std::Result<i32>
+    {
+        let directory = Path::Join3(Path::ParentPath(info.vmBytecodeOutput), ".wbc", Uuid::NewV4());
+        let cleanup = Std::Owned<string>(directory, CleanupVmBytecodeStage);
+        FileSystem::EnsureDirectory?(directory);
+        let outcome = BuildVmStandardWorking(info, forceRebuild, noBuiltin,
+            Path::Join(directory, Path::FileName(info.vmBytecodeOutput)));
+        cleanup.Dispose();
+        return outcome;
+    }
+
+    fn PackageVmExecutable(info: ProjectInfo, forceRebuild: bool, producer: string, bytecode: string) -> Std::Result<i32>
+    {
+        mut inputs: string[] = [info.manifestFile, info.vmRunner, info.vmBytecodeOutput, producer];
+        for library in info.vmNativeLibraries
+        {
+            inputs.Push(library);
+        }
+
+        for library in info.vmRuntimeLibraries
+        {
+            inputs.Push(library);
+        }
+
+        if (not forceRebuild and OutputUpToDate(info.vmExecutableOutput, inputs))
+        {
+            mut verification: string[] = ["--verify", info.vmExecutableOutput,
+                "--expect-instruction-limit", $"${info.vmInstructionLimit}", "--expect-bytecode", bytecode,
+                "--expect-native-library", producer];
+            for library in info.vmNativeLibraries
+            {
+                verification.Push("--expect-native-library");
+                verification.Push(library);
+            }
+
+            for library in info.vmRuntimeLibraries
+            {
+                verification.Push("--expect-runtime-library");
+                verification.Push(library);
+            }
+
+            let verified = Processes::Capture?(info.vmRunner, verification, info.projectRoot);
+            if (verified.exitCode == 0)
+            {
+                SelfHostedCli::Progress("Project VM executable: up to date, skipping package invocation.");
+                return Std::Ok<i32>(0);
+            }
+
+            SelfHostedCli::Progress("Project VM executable needs repair; packaging the current build outputs.");
+        }
+
+        mut arguments: string[] = [
+            "--package", bytecode, "--output", info.vmExecutableOutput,
+            "--replace", "--version-libraries", "--native-library", producer,
+            "--instruction-limit", $"${info.vmInstructionLimit}"
+        ];
+        for library in info.vmNativeLibraries
+        {
+            arguments.Push("--native-library");
+            arguments.Push(library);
+        }
+
+        for library in info.vmRuntimeLibraries
+        {
+            arguments.Push("--runtime-library");
+            arguments.Push(library);
+        }
+
+        return RunProcess(info.vmRunner, arguments, info.projectRoot);
+    }
+
+    fn BuildResolved(
+        info: ProjectInfo,
+        forceRebuild: bool,
+        emitMode: string,
+        irOutput: string,
+        noBuiltin: bool,
+        cppBackend: string,
+        backend: string
+    ) -> Std::Result<i32>
+    {
+        if (backend != "vm")
+            return BuildResolvedWorking(info, forceRebuild, emitMode, irOutput, noBuiltin, cppBackend, backend, "");
+
+        let directory = Path::Join3(info.outputDirectory, ".vnc", Uuid::NewV4());
+        let cleanup = Std::Owned<string>(directory, CleanupVmBytecodeStage);
+        let outcome = BuildResolvedWorking(info, forceRebuild, emitMode, irOutput, noBuiltin, cppBackend, backend,
+            Path::Join(directory, "cohort"));
+        cleanup.Dispose();
+        return outcome;
+    }
+
+    fn BuildResolvedWorking(
+        info: ProjectInfo,
+        forceRebuild: bool,
+        emitMode: string,
+        irOutput: string,
+        noBuiltin: bool,
+        cppBackend: string,
+        backend: string,
+        nativeCohort: string
+    ) -> Std::Result<i32> {
+        if (not FileSystem::IsFile(info.wioEntry)) {
+            return Failure<i32>($"Wio entry file was not found: ${info.wioEntry}");
+        }
+        if (not FileSystem::TryEnsureDirectory(info.outputDirectory)) {
+            return Failure<i32>($"Could not create project output directory: ${info.outputDirectory}");
+        }
+        if (backend != "native" and backend != "vm") {
+            return Failure<i32>($"Unknown project backend '${backend}'. Expected native or vm.");
+        }
+        if (backend == "vm" and emitMode != "") {
+            return Failure<i32>("--backend vm cannot be combined with an explicit emit mode.");
+        }
+        if (backend == "vm" and cppBackend == "legacy") {
+            return Failure<i32>("The VM backend requires canonical Lowered WIR; --cpp-backend legacy is unsupported.");
+        }
+        if (backend == "vm") {
+            ValidateVmProject?(info);
+        }
+
+        // Explicit native build inputs retain their established producer path.
+        // Standard-covered projects first compile bytecode, then query the
+        // trusted, reusable standard adapter without executing application code.
+        let standardToolsAvailable = backend == "vm" and (info.wioTarget == "exe" or
+            (FileSystem::IsFile(info.vmRunner) and FileSystem::IsFile(info.vmStandardNativeLibrary) and
+             FileSystem::IsFile(info.vmStandardNativeCatalog)));
+        if (backend == "vm" and standardToolsAvailable and info.wioNativeSources.Count() == 0usize and
+            info.wioLinkLibraries.Count() == 0usize and info.wioBackendArgs.Count() == 0usize and
+            info.vmNativeLibraries.Count() == 0usize and (cppBackend == "" or cppBackend == "wir"))
+        {
+            let standard = BuildVmStandard?(info, forceRebuild, noBuiltin);
+            if (standard != 3) return Std::Ok<i32>(standard);
+            SelfHostedCli::Progress("Project VM native support: building a project-specific adapter.");
+        }
+        let compileTarget = backend == "vm" ? "shared" : info.wioTarget;
+        let nativeCache = backend == "vm";
+        if (nativeCache)
+            FileSystem::EnsureDirectory?(Path::ParentPath(nativeCohort));
+        let compileOutput = backend == "vm" ? info.vmBridgeOutput : info.wioOutput;
+        mut compileArgs: string[] = [
+            info.wioEntry, "--target", compileTarget, "--output", compileOutput
+        ];
+        AppendCompilerArguments(ref compileArgs, info, "");
+        if (noBuiltin) { compileArgs.Push("--no-builtin"); }
+        if (cppBackend != "") {
+            compileArgs.Push("--cpp-backend");
+            compileArgs.Push(cppBackend);
+        }
+        if (backend == "vm") {
+            compileArgs.Push("--native-bridge-only");
+            compileArgs.Push("--bytecode-sidecar");
+            compileArgs.Push(info.vmBytecodeOutput);
+            compileArgs.Push("--native-requirements-output");
+            compileArgs.Push(info.vmNativeRequirementsOutput);
+            if (emitMode == "")
+            {
+                compileArgs.Push("--native-dependencies-output");
+                compileArgs.Push(info.vmNativeDependenciesOutput);
+                if (nativeCache)
+                {
+                    compileArgs.Push("--native-adapter-cache");
+                    compileArgs.Push(info.vmNativeAdapterCacheDirectory);
+                    compileArgs.Push("--native-cohort-output");
+                    compileArgs.Push(nativeCohort);
+                    if (forceRebuild)
+                        compileArgs.Push("--native-adapter-rebuild");
+                }
+            }
+            if (info.wioTarget != "exe")
+            {
+                compileArgs.Push("--bytecode-sidecar-kind");
+                compileArgs.Push("library");
+            }
+        }
+        if (emitMode != "") {
+            compileArgs.Push("--intermediate-dir");
+            compileArgs.Push(info.outputDirectory);
+            if (emitMode == "cpp") { compileArgs.Push("--emit-cpp"); }
+            else if (emitMode == "typed-wir") { compileArgs.Push("--emit-typed-wir"); }
+            else if (emitMode == "lowered-wir") { compileArgs.Push("--emit-lowered-wir"); }
+            else if (emitMode == "bytecode") { compileArgs.Push("--emit-bytecode"); }
+            else { return Failure<i32>($"Unknown compiler emission mode: ${emitMode}"); }
+            if (irOutput != "") {
+                compileArgs.Push(emitMode == "bytecode" ? "--bytecode-output" : "--ir-output");
+                compileArgs.Push(Path::AbsoluteFromRaw(info.projectRoot, irOutput));
+            }
+        }
+        let compilerInputs = ProjectCompilerInputs(info, info.wioEntry);
+        mut outputCurrent = OutputUpToDate(info.wioOutput, compilerInputs);
+        if (backend == "vm") {
+            outputCurrent = OutputUpToDate(info.vmBytecodeOutput, compilerInputs) and
+                OutputUpToDate(info.vmBridgeOutput, compilerInputs) and FileSystem::IsFile(info.vmNativeRequirementsOutput) and
+                FileSystem::IsFile(info.vmNativeDependenciesOutput);
+        }
+        mut signature = Serialization::QuoteJson(info.config) + "\n";
+        for argument in compileArgs
+        {
+            signature += Serialization::QuoteJson(argument) + "\n";
+        }
+
+        signature += SourcePackageContentSignature?(info);
+        let signatureFile = compileOutput + ".build-args";
+        outputCurrent = outputCurrent and FileSystem::IsFile(signatureFile) and FileSystem::ReadTextRaw(signatureFile) == signature;
+        if (nativeCache or emitMode != "" or cppBackend != "" or noBuiltin or forceRebuild or not outputCurrent) {
+            if (emitMode == "" and not FileSystem::TryWriteTextEnsured(signatureFile, ""))
+            {
+                return Failure<i32>($"Could not invalidate project compiler arguments: ${signatureFile}");
+            }
+
+            let compileResult = RunProcess?(info.nativeCore, compileArgs, info.projectRoot);
+            if (compileResult != 0) { return Std::Ok<i32>(compileResult); }
+            if (emitMode == "" and not FileSystem::TryWriteTextEnsured(signatureFile, signature))
+            {
+                return Failure<i32>($"Could not record project compiler arguments: ${signatureFile}");
+            }
+        }
+        else {
+            SelfHostedCli::Progress("Project Wio compile: up to date, skipping compiler invocation.");
+        }
+        if (emitMode != "") { return Std::Ok<i32>(0); }
+        if (backend == "vm")
+        {
+            if (nativeCache)
+            {
+                let receipt = FileSystem::ReadTextRaw(Path::Join(nativeCohort, "receipt-v1")).Split("\n");
+                if (receipt.Count() != 4usize or receipt[0usize] != "wio-native-cohort-v1")
+                    return Failure<i32>("Native compiler did not publish a complete private build cohort.");
+
+                let producer = Serialization::UnquoteJson(receipt[1usize]);
+                let bytecode = Serialization::UnquoteJson(receipt[2usize]);
+                if (not SameOutputPath(producer, Path::Join(nativeCohort, Path::FileName(info.vmBridgeOutput))) or
+                    not SameOutputPath(bytecode, Path::Join(nativeCohort, "module.wiob")) or
+                    not FileSystem::IsFile(producer) or not FileSystem::IsFile(bytecode))
+                    return Failure<i32>("Native build cohort receipt contains invalid paths.");
+
+                return info.wioTarget == "exe"
+                    ? PackageVmExecutable(info, forceRebuild, producer, bytecode)
+                    : BuildVmLibrary(info, forceRebuild, producer, bytecode, nativeCohort);
+            }
+            return info.wioTarget == "exe" ? PackageVmExecutable(info, forceRebuild, info.vmBridgeOutput, info.vmBytecodeOutput) : BuildVmLibrary(info, forceRebuild, info.vmBridgeOutput);
+        }
+        if (not info.hostEnabled) { return Std::Ok<i32>(0); }
+
+        let aliases = Processes::ExecutableSuffix() == ".exe";
+        mut hostArgs: string[] = ["-std=c++20", "-I", VmDirectoryAlias(info.sdkIncludeDirectory, aliases)];
+        for source in info.hostSourceFiles { hostArgs.Push(VmInputPath(source, aliases)); }
+        for directory in info.hostIncludeDirs {
+            hostArgs.Push("-I");
+            hostArgs.Push(VmDirectoryAlias(directory, aliases));
+        }
+        for directory in info.hostLinkDirs {
+            hostArgs.Push("-L");
+            hostArgs.Push(VmDirectoryAlias(directory, aliases));
+        }
+        if (info.wioTarget == "static") {
+            if (info.runtimeStaticLibrary == "") {
+                return Failure<i32>("The Wio runtime static library could not be resolved.");
+            }
+            hostArgs.Push(VmInputPath(info.wioOutput, aliases));
+            hostArgs.Push(VmInputPath(info.runtimeStaticLibrary, aliases));
+        }
+        for library in info.hostLinkLibraries {
+            if (library.StartsWith("-")) {
+                hostArgs.Push(library);
+            }
+            else if (library.Contains("/") or library.Contains("\\") or
+                     library.EndsWith(".a") or library.EndsWith(".lib") or
+                     library.EndsWith(".so") or library.EndsWith(".dll") or
+                     library.EndsWith(".dylib")) {
+                hostArgs.Push(VmInputPath(Path::AbsoluteFromRaw(info.projectRoot, library), aliases));
+            }
+            else {
+                hostArgs.Push("-l" + library);
+            }
+        }
+        if (Processes::ExecutableSuffix() == ".exe") { hostArgs.Push("-static"); }
+        for argument in info.hostCompilerArgs { hostArgs.Push(argument); }
+        for argument in info.hostLinkerArgs { hostArgs.Push(argument); }
+        mut hostInputs: string[] = [info.manifestFile, info.wioOutput, info.sdkIncludeDirectory];
+        for value in info.hostSourceFiles { hostInputs.Push(value); }
+        for value in info.hostIncludeDirs { hostInputs.Push(value); }
+        let hostSignature = NativeHostSignature?(info, hostArgs);
+        let hostReceipt = info.hostOutput + ".build-args";
+        let cached = FileSystem::IsFile(info.hostOutput) and FileSystem::IsFile(hostReceipt) and
+            FileSystem::ReadTextRaw(hostReceipt) == hostSignature + "artifact:" + Hash::Sha256(FileSystem::ReadText?(info.hostOutput));
+        if (forceRebuild or not cached or not OutputUpToDate(info.hostOutput, hostInputs)) {
+            let staged = Path::Join(Path::ParentPath(info.hostOutput), ".wio-host-" + Uuid::NewV4() + Processes::ExecutableSuffix());
+            let cleanup = Std::Owned<string>(staged, CleanupNativeHostFile);
+            let compileArguments = hostArgs;
+            hostArgs.Push("-o");
+            hostArgs.Push(VmInputPath(staged, aliases));
+            let built = RunProcess?(VmInputPath(Processes::FindExecutable(info.hostCompiler), aliases), hostArgs,
+                VmDirectoryAlias(info.projectRoot, aliases));
+            if (built != 0) return Std::Ok<i32>(built);
+            if (NativeHostSignature?(info, compileArguments) != hostSignature)
+                return Failure<i32>("Native host inputs changed during compilation; retry the build.");
+
+            let artifact = Hash::Sha256(FileSystem::ReadText?(staged));
+            FileSystem::ReplaceFileAtomic?(staged, info.hostOutput);
+            FileSystem::WriteTextEnsured?(hostReceipt, hostSignature + "artifact:" + artifact);
+            cleanup.Dispose();
+            return Std::Ok<i32>(0);
+        }
+        SelfHostedCli::Progress("Project host compile: up to date, skipping host compiler invocation.");
+        return Std::Ok<i32>(0);
+    }
+
+    fn Check(args: string[]) -> Std::Result<i32>
+    {
+        let info = ResolveInfo?(args);
+        if (not FileSystem::IsFile(info.wioEntry))
+        {
+            return Failure<i32>($"Wio entry file was not found: ${info.wioEntry}");
+        }
+
+        let backend = OptionValue(args, "--backend", "native");
+        if (backend != "native" and backend != "vm")
+        {
+            return Failure<i32>($"Unknown project backend '${backend}'. Expected native or vm.");
+        }
+
+        mut command: string[] = [info.wioEntry, "--target", info.wioTarget, "--dry-run"];
+        AppendFrontendArguments(ref command, info, "");
+        let cppBackend = OptionValue(args, "--cpp-backend", "");
+        if (cppBackend != "")
+        {
+            command.Push("--cpp-backend");
+            command.Push(cppBackend);
+        }
+
+        if (HasFlag(args, "--no-builtin") or HasFlag(args, "-B"))
+        {
+            command.Push("--no-builtin");
+        }
+
+        // No output/cache directories, signatures, native bridge or host build.
+        // The compiler checks syntax/semantics and declared header availability;
+        // WIR/backend, C++ type checking and linking remain explicit build work.
+        return RunProcess(info.nativeCore, command, info.projectRoot);
+    }
+
+    fn Build(args: string[]) -> Std::Result<i32> {
+        let emitCpp = HasFlag(args, "--emit-cpp");
+        let emitTypedWir = HasFlag(args, "--emit-typed-wir");
+        let emitLoweredWir = HasFlag(args, "--emit-lowered-wir");
+        let emitBytecode = HasFlag(args, "--emit-bytecode");
+        let emitCount = (emitCpp ? 1i32 : 0i32) +
+            (emitTypedWir ? 1i32 : 0i32) +
+            (emitLoweredWir ? 1i32 : 0i32) +
+            (emitBytecode ? 1i32 : 0i32);
+        if (emitCount > 1i32) {
+            return Failure<i32>("Choose only one of --emit-cpp, --emit-typed-wir, --emit-lowered-wir, or --emit-bytecode.");
+        }
+        let irOutput = OptionValue(args, "--ir-output", "");
+        let bytecodeOutput = OptionValue(args, "--bytecode-output", "");
+        if ((not emitTypedWir and not emitLoweredWir) and irOutput != "") {
+            return Failure<i32>("--ir-output requires --emit-typed-wir or --emit-lowered-wir.");
+        }
+        if (not emitBytecode and bytecodeOutput != "") {
+            return Failure<i32>("--bytecode-output requires --emit-bytecode.");
+        }
+        let emitMode = emitCpp
+            ? "cpp"
+            : (emitTypedWir ? "typed-wir" : (emitLoweredWir ? "lowered-wir" : (emitBytecode ? "bytecode" : "")));
+        return BuildResolved(
+            ResolveInfo?(args),
+            HasFlag(args, "--rebuild") or HasFlag(args, "--configure"),
+            emitMode,
+            emitBytecode ? bytecodeOutput : irOutput,
+            HasFlag(args, "--no-builtin") or HasFlag(args, "-B"),
+            OptionValue(args, "--cpp-backend", ""),
+            OptionValue(args, "--backend", "native")
+        );
+    }
+
+    fn QuoteCommandArgument(value: string) -> string {
+        if (value.Contains(" ") or value.Contains("\t") or value.Contains("\"")) {
+            return "\"" + value.Replace("\"", "\\\"") + "\"";
+        }
+        return value;
+    }
+
+    fn FormatCommand(command: string, args: string[]) -> string {
+        mut values: string[] = [QuoteCommandArgument(command)];
+        for argument in args { values.Push(QuoteCommandArgument(argument)); }
+        return values.Join(" ");
+    }
+
+    fn Run(args: string[]) -> Std::Result<i32> {
+        let info = ResolveInfo?(args);
+        let backend = OptionValue(args, "--backend", "native");
+        if (backend != "native" and backend != "vm") {
+            return Failure<i32>($"Unknown project backend '${backend}'. Expected native or vm.");
+        }
+        if (backend == "vm") {
+            ValidateVmProject?(info);
+            if (info.wioTarget != "exe" and not info.hostEnabled)
+            {
+                return Failure<i32>("A VM library is not executable. Enable host.enabled or use project build/package.");
+            }
+        }
+        let noBuild = HasFlag(args, "--no-build");
+        if (noBuild and (HasFlag(args, "--rebuild") or HasFlag(args, "--configure"))) {
+            return Failure<i32>("--no-build cannot be combined with --rebuild or --configure.");
+        }
+        if (not noBuild) {
+            let buildResult = BuildResolved?(
+                info,
+                HasFlag(args, "--rebuild") or HasFlag(args, "--configure"),
+                "",
+                "",
+                false,
+                OptionValue(args, "--cpp-backend", ""),
+                backend
+            );
+            if (buildResult != 0) { return Std::Ok<i32>(buildResult); }
+        }
+
+        mut executable = "";
+        mut runArgs: string[] = [];
+        if (backend == "vm") {
+            executable = info.wioTarget == "exe" ? info.vmExecutableOutput : info.vmHostOutput;
+            let verified = info.wioTarget == "exe"
+                ? RunProcess?(info.vmRunner,
+                    ["--verify", executable, "--expect-instruction-limit", $"${info.vmInstructionLimit}"], info.projectRoot)
+                : VerifyVmLibrary?(info);
+            if (verified != 0) { return Std::Ok<i32>(verified); }
+            if (info.hostEnabled and info.passLibraryPath and info.wioTarget == "shared")
+            {
+                runArgs.Push(info.vmModuleOutput);
+            }
+        }
+        else if (info.hostEnabled) {
+            executable = info.hostOutput;
+            if (info.passLibraryPath and info.wioTarget == "shared") { runArgs.Push(info.wioOutput); }
+        }
+        else if (info.wioTarget == "exe") {
+            executable = info.wioOutput;
+        }
+        if (executable == "") { return Failure<i32>("This project does not define a runnable executable."); }
+        if (not FileSystem::IsFile(executable)) {
+            return Failure<i32>($"Expected project executable does not exist: ${executable}");
+        }
+        if (not HasFlag(args, "--no-manifest-args")) {
+            for argument in info.runArgs { runArgs.Push(argument); }
+        }
+        for argument in OptionValues(args, "--arg") { runArgs.Push(argument); }
+        for argument in ArgumentsAfterSeparator(args) { runArgs.Push(argument); }
+
+        let workingOverride = OptionValue(args, "--cwd", OptionValue(args, "--working-directory", ""));
+        let workingDirectory = workingOverride == ""
+            ? info.runWorkingDirectory
+            : Path::AbsoluteFromRaw(info.projectRoot, workingOverride);
+        if (not FileSystem::IsDirectory(workingDirectory)) {
+            return Failure<i32>($"Run working directory does not exist: ${workingDirectory}");
+        }
+        if (HasFlag(args, "--print-command")) {
+            let formattedCommand = FormatCommand(executable, runArgs);
+            SelfHostedCli::Progress($"Working directory: ${workingDirectory}");
+            SelfHostedCli::Progress($"Command: ${formattedCommand}");
+        }
+        return SelfHostedCli::Run(executable, runArgs, workingDirectory);
+    }
+
+    fn ProjectRelative(info: ProjectInfo, file: string) -> string {
+        let relative = Path::RelativeRaw(file, info.projectRoot);
+        return relative.StartsWith("..") ? file : relative;
+    }
+
+    fn TestOutput(info: ProjectInfo, file: string) -> string {
+        return Path::ChangeExtension(
+            Path::Join3(info.buildDirectory, "tests", ProjectRelative(info, file)),
+            Processes::ExecutableSuffix()
+        );
+    }
+
+    fn Test(args: string[]) -> Std::Result<i32> {
+        let info = ResolveInfo?(args);
+        let filter = OptionValue(args, "--filter", "");
+        mut selected: string[] = [];
+        for file in info.testFiles {
+            let display = ProjectRelative(info, file);
+            if (filter == "" or RegularExpressions::IsMatch?(display, filter)) { selected.Push(file); }
+        }
+        if (HasFlag(args, "--list")) {
+            for file in selected { Console::PrintLine!(ProjectRelative(info, file)); }
+            let selectedCount = selected.Count();
+            Console::PrintLine!($"${selectedCount} project test(s) matched.");
+            return Std::Ok<i32>(0);
+        }
+        if (selected.Empty()) {
+            Console::PrintLine!(
+                "No project tests matched. Add .wio tests under 'tests/' or configure test.files/test.sourceRoots."
+            );
+            return Std::Ok<i32>(0);
+        }
+        if (not FileSystem::IsDirectory(info.testWorkingDirectory)) {
+            return Failure<i32>($"Test working directory does not exist: ${info.testWorkingDirectory}");
+        }
+        let noBuild = HasFlag(args, "--no-build");
+        let forceRebuild = HasFlag(args, "--rebuild") or HasFlag(args, "--configure");
+        let cppBackend = OptionValue(args, "--cpp-backend", "");
+        mut passed = 0usize;
+        let packageSignature = SourcePackageContentSignature?(info);
+        for file in selected {
+            let display = ProjectRelative(info, file);
+            let output = TestOutput(info, file);
+            let packageSignatureFile = output + ".packages";
+            let packageInputsCurrent = packageSignature == "" or
+                (FileSystem::IsFile(packageSignatureFile) and FileSystem::ReadTextRaw(packageSignatureFile) == packageSignature);
+            if (not noBuild and
+                (cppBackend != "" or forceRebuild or not packageInputsCurrent or
+                 not OutputUpToDate(output, ProjectCompilerInputs(info, file)))) {
+                FileSystem::TryEnsureParentDirectory(output);
+                mut compileArgs: string[] = [file, "--target", "exe", "--output", output];
+                AppendCompilerArguments(ref compileArgs, info, Path::ParentPath(file));
+                if (cppBackend != "") {
+                    compileArgs.Push("--cpp-backend");
+                    compileArgs.Push(cppBackend);
+                }
+                SelfHostedCli::Progress($"[ BUILD ] ${display}");
+                let compileResult = RunProcess?(info.nativeCore, compileArgs, info.projectRoot);
+                if (compileResult != 0) {
+                    SelfHostedCli::ReportError($"[ FAIL  ] ${display} (compile)");
+                    return Std::Ok<i32>(compileResult);
+                }
+
+                if (packageSignature != "") FileSystem::WriteTextEnsured?(packageSignatureFile, packageSignature);
+            }
+            if (not FileSystem::IsFile(output)) {
+                return Failure<i32>($"Expected project test executable does not exist: ${output}");
+            }
+            SelfHostedCli::Progress($"[ RUN   ] ${display}");
+            let testResult = SelfHostedCli::Run?(output, [], info.testWorkingDirectory);
+            if (testResult != 0) {
+                SelfHostedCli::ReportError($"[ FAIL  ] ${display} (exit ${testResult})");
+                return Std::Ok<i32>(testResult);
+            }
+            passed += 1usize;
+            SelfHostedCli::Progress($"[ PASS  ] ${display}");
+        }
+        let selectedCount = selected.Count();
+        Console::PrintLine!($"${passed}/${selectedCount} project test(s) passed.");
+        return Std::Ok<i32>(0);
+    }
+
+    fn CopyRequired(source: string, target: string) -> Std::UnitResult {
+        if (not FileSystem::Exists(source)) {
+            return Failure<Std::ResultUnit>($"Package input does not exist: ${source}");
+        }
+        if (not FileSystem::TryCopyRecursive(source, target)) {
+            return Failure<Std::ResultUnit>($"Could not package '${source}' as '${target}'.");
+        }
+        return Std::OkUnit();
+    }
+
+    fn Package(args: string[]) -> Std::Result<i32> {
+        let info = ResolveInfo?(args);
+        let backend = OptionValue(args, "--backend", "native");
+        if (backend != "native" and backend != "vm") {
+            return Failure<i32>($"Unknown project backend '${backend}'. Expected native or vm.");
+        }
+        if (backend == "vm") { ValidateVmProject?(info); }
+        let noBuild = HasFlag(args, "--no-build");
+        if (noBuild and (HasFlag(args, "--rebuild") or HasFlag(args, "--configure"))) {
+            return Failure<i32>("--no-build cannot be combined with --rebuild or --configure.");
+        }
+        if (not noBuild) {
+            let buildResult = BuildResolved?(
+                info,
+                HasFlag(args, "--rebuild") or HasFlag(args, "--configure"),
+                "",
+                "",
+                false,
+                OptionValue(args, "--cpp-backend", ""),
+                backend
+            );
+            if (buildResult != 0) { return Std::Ok<i32>(buildResult); }
+        }
+        let parentValue = OptionValue(args, "--output-dir", Path::Join(info.buildDirectory, "packages"));
+        let packageParent = Path::AbsoluteFromRaw(info.projectRoot, parentValue);
+        let packageRoot = Path::Join(packageParent, SafeName(info.name));
+        let packageDestination = info.sourcePackages.Empty() ? packageRoot : PackageCanonical?(packageRoot, true);
+        for package in info.sourcePackages
+        {
+            if (PackagePathInside(packageDestination, package.sourceRoot) or PackagePathInside(package.sourceRoot, packageDestination) or
+                PackagePathInside(package.manifestFile, packageDestination))
+            {
+                return Failure<i32>($"Package output overlaps source package '${package.name}': ${packageRoot}");
+            }
+        }
+
+        if (Path::Equivalent(packageRoot, info.projectRoot) or packageRoot == Path::RootPath(packageRoot)) {
+            return Failure<i32>($"Refusing to use unsafe package directory: ${packageRoot}");
+        }
+        if (backend == "vm")
+        {
+            let verified = info.wioTarget == "exe"
+                ? RunProcess?(info.vmRunner,
+                    ["--verify", info.vmExecutableOutput, "--expect-instruction-limit", $"${info.vmInstructionLimit}"], info.projectRoot)
+                : VerifyVmLibrary?(info);
+            if (verified != 0) return Std::Ok<i32>(verified);
+
+            mut protectedFiles: string[] = [
+                info.manifestFile, info.wioEntry, info.nativeCore, info.vmRunner,
+                info.vmExecutableOutput, info.vmBytecodeOutput, info.vmBridgeOutput, info.vmNativeRequirementsOutput, info.vmNativeDependenciesOutput, info.vmStandardNativeLibrary,
+                info.vmStandardNativeCatalog, info.sdkIncludeDirectory
+            ];
+            protectedFiles.Push(info.vmModuleOutput);
+            protectedFiles.Push(info.vmHostOutput);
+            protectedFiles.Push(VmProjectDirectory(info));
+            protectedFiles.Push(info.vmRuntimePrefix);
+            protectedFiles.Push(VmRuntimePackage(info));
+            for value in info.packageAssets { protectedFiles.Push(value); }
+            for value in info.packageFiles { protectedFiles.Push(value); }
+            for value in info.wioSourceRoots { protectedFiles.Push(value); }
+            for value in info.wioIncludeDirs { protectedFiles.Push(value); }
+            for value in info.wioLinkDirs { protectedFiles.Push(value); }
+            for value in info.wioNativeSources { protectedFiles.Push(value); }
+            for value in info.vmNativeLibraries { protectedFiles.Push(value); }
+            for value in info.vmRuntimeLibraries { protectedFiles.Push(value); }
+            for file in protectedFiles
+            {
+                mut ancestor = FileSystem::IsDirectory(file) ? file : Path::ParentPath(file);
+                while (ancestor != "")
+                {
+                    if (SameOutputPath(packageRoot, ancestor))
+                    {
+                        return Failure<i32>($"Refusing to package over a source, toolchain or VM artifact directory: ${packageRoot}");
+                    }
+
+                    let parent = Path::ParentPath(ancestor);
+                    if (parent == ancestor) break;
+
+                    ancestor = parent;
+                }
+
+            }
+
+        }
+        if (FileSystem::Exists(packageRoot)) {
+            if (not HasFlag(args, "--clean")) {
+                return Failure<i32>(
+                    $"Package directory already exists: ${packageRoot}. Pass --clean to replace it."
+                );
+            }
+            if (not FileSystem::TryRemoveAll(packageRoot)) {
+                return Failure<i32>($"Could not clean package directory: ${packageRoot}");
+            }
+        }
+        if (not FileSystem::TryEnsureDirectory(packageRoot)) {
+            return Failure<i32>($"Could not create package directory: ${packageRoot}");
+        }
+
+        mut entrypoint = "";
+        mut packageArguments: string[] = [];
+        mut artifacts: string[] = [];
+        if (backend == "vm") {
+            if (info.wioTarget == "exe")
+            {
+                entrypoint = Path::Join("bin", Path::FileName(info.vmExecutableOutput));
+                let deployed = RunProcess?(
+                    info.vmRunner, ["--deploy", info.vmExecutableOutput, "--output", Path::Join(packageRoot, entrypoint)], info.projectRoot);
+                if (deployed != 0) return Std::Ok<i32>(deployed);
+
+                artifacts.Push(entrypoint);
+            }
+            else
+            {
+                let installed = InstallVmLibrary?(info, packageRoot);
+                if (installed != 0) return Std::Ok<i32>(installed);
+
+                let library = Path::Join("lib", Path::FileName(info.vmModuleOutput));
+                if (info.hostEnabled)
+                {
+                    entrypoint = Path::Join("bin", Path::FileName(info.vmHostOutput));
+                    artifacts.Push(entrypoint);
+                    if (info.wioTarget == "shared" and info.passLibraryPath) { packageArguments.Push(library); }
+                }
+
+                if (info.wioTarget == "shared" or not info.hostEnabled) { artifacts.Push(library); }
+            }
+        }
+        else if (info.hostEnabled) {
+            entrypoint = Path::Join("bin", Path::FileName(info.hostOutput));
+            CopyRequired?(info.hostOutput, Path::Join(packageRoot, entrypoint));
+            artifacts.Push(entrypoint);
+            if (info.wioTarget == "shared") {
+                let library = Path::Join("lib", Path::FileName(info.wioOutput));
+                CopyRequired?(info.wioOutput, Path::Join(packageRoot, library));
+                packageArguments.Push(library);
+                artifacts.Push(library);
+            }
+        }
+        else if (info.wioTarget == "exe") {
+            entrypoint = Path::Join("bin", Path::FileName(info.wioOutput));
+            CopyRequired?(info.wioOutput, Path::Join(packageRoot, entrypoint));
+            artifacts.Push(entrypoint);
+        }
+        else {
+            let library = Path::Join("lib", Path::FileName(info.wioOutput));
+            CopyRequired?(info.wioOutput, Path::Join(packageRoot, library));
+            artifacts.Push(library);
+        }
+        for asset in info.packageAssets {
+            let destination = Path::FileName(asset) == "assets"
+                ? Path::Join(packageRoot, "assets")
+                : Path::Join3(packageRoot, "assets", Path::FileName(asset));
+            CopyRequired?(asset, destination);
+        }
+        for file in info.packageFiles {
+            mut relative = Path::RelativeRaw(file, info.projectRoot);
+            if (relative.StartsWith("..")) { relative = Path::FileName(file); }
+            CopyRequired?(file, Path::Join(packageRoot, relative));
+        }
+
+        if (entrypoint != "") {
+            if (Processes::ExecutableSuffix() == ".exe") {
+                mut launcher = "@echo off\r\n\"%~dp0";
+                launcher.Append(entrypoint.Replace("/", "\\"));
+                launcher.Append("\"");
+                for argument in packageArguments {
+                    launcher.Append(" \"%~dp0");
+                    launcher.Append(argument.Replace("/", "\\"));
+                    launcher.Append("\"");
+                }
+                launcher.Append(" %*\r\n");
+                if (not FileSystem::TryWriteText(Path::Join(packageRoot, "run.cmd"), launcher)) {
+                    return Failure<i32>("Could not write the package launcher.");
+                }
+            }
+            else {
+                mut launcher = "#!/usr/bin/env sh\n";
+                launcher += "package_root=$(CDPATH= cd -- \"$(dirname -- \"$0\")\" && pwd)\n";
+                launcher += "exec \"$package_root/" + entrypoint + "\"";
+                for argument in packageArguments
+                {
+                    launcher += " \"$package_root/" + argument + "\"";
+                }
+
+                launcher += " \"$@\"\n";
+                let launcherPath = Path::Join(packageRoot, "run.sh");
+                if (not FileSystem::TryWriteText(launcherPath, launcher) or not FileSystem::TryMakeExecutable(launcherPath)) {
+                    return Failure<i32>("Could not write the package launcher.");
+                }
+            }
+        }
+        let hostEnabled = info.hostEnabled ? "true" : "false";
+        let entrypointJson = entrypoint == "" ? "null" : Serialization::QuoteJson(entrypoint);
+        mut metadata = "{\n";
+        metadata += "  \"schemaVersion\": 1,\n";
+        metadata += "  \"name\": " + Serialization::QuoteJson(info.name) + ",\n";
+        metadata += "  \"configuration\": " + Serialization::QuoteJson(info.config) + ",\n";
+        metadata += "  \"backend\": " + Serialization::QuoteJson(backend) + ",\n";
+        metadata += "  \"target\": " + Serialization::QuoteJson(info.wioTarget) + ",\n";
+        metadata += "  \"hostEnabled\": " + hostEnabled + ",\n";
+        metadata += "  \"entrypoint\": " + entrypointJson + "\n";
+        metadata += "}\n";
+        if (not FileSystem::TryWriteText(Path::Join(packageRoot, "wio-package.json"), metadata)) {
+            return Failure<i32>("Could not write package metadata.");
+        }
+        Console::PrintLine!($"Packaged project: ${packageRoot}");
+        let artifactCount = artifacts.Count();
+        Console::PrintLine!($"Artifacts       : ${artifactCount}");
+        return Std::Ok<i32>(0);
+    }
+
+    fn Execute(command: string, args: string[]) -> Std::Result<i32> {
+        if (command == "describe") { return Describe(args); }
+        if (command == "check") { return Check(args); }
+        if (command == "build") { return Build(args); }
+        if (command == "run") { return Run(args); }
+        if (command == "test") { return Test(args); }
+        if (command == "package") { return Package(args); }
+        return Failure<i32>($"Unsupported project command: ${command}");
+    }
+}
