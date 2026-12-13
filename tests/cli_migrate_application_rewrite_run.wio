@@ -1,4 +1,4 @@
-use migrate_commands;
+use MigrateCommands;
 use Std::Assert as Assert;
 use Std::Console as Console;
 

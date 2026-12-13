@@ -2,7 +2,7 @@ fn console() -> i32 {
     return 0;
 }
 
-use Std::Console as Console;
+use Std::Console as console;
 
 fn Entry(args: string[]) -> i32 {
     return 0;

@@ -1,5 +1,5 @@
-use makewio_parser;
-use project_schema;
+use MakewioParser;
+use ProjectSchema;
 use Std::Assert as Assert;
 use Std::Console as Console;
 
