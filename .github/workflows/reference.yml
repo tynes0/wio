@@ -3,6 +3,10 @@ name: bilingual reference
 on:
   workflow_dispatch:
     inputs:
+      std_contracts_only:
+        description: "Qualify canonical Std imports, alias identity, source paths and native/VM consumers"
+        type: boolean
+        default: false
       frontend_correctness_only:
         description: "Qualify declaration/signature ordering and shared imported-system lifecycle"
         type: boolean
@@ -117,6 +121,9 @@ permissions:
   contents: read
 
 jobs:
+  std-contracts:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.std_contracts_only }}
+    uses: ./.github/workflows/std-contracts.yml
   frontend-correctness:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.frontend_correctness_only }}
     uses: ./.github/workflows/frontend-correctness.yml

@@ -1,6 +1,11 @@
 name: canonical Std contracts
 
 on:
+  workflow_call:
+    inputs:
+      platform:
+        type: string
+        default: all
   workflow_dispatch:
     inputs:
       platform:
