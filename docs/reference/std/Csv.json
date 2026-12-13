@@ -1,6 +1,6 @@
 {
   "name": "Csv",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Csv.wio",
   "sourceSha256": "2d0ca2007e5b87ad7d7258bde7a5298ca6051dc7e9318d497414156938568a4b",
   "overview": {

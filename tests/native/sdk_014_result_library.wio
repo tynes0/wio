@@ -23,6 +23,10 @@ object Sdk14Results {
         return self.calculation.ErrorValue().code;
     }
 
+    public fn CalculationMissing() -> bool {
+        return self.calculation.IsError(Std::ResultCode::NotFound);
+    }
+
     public fn CompletionOk() -> bool {
         return self.completion.IsOk();
     }

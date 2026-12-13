@@ -1,6 +1,6 @@
 {
   "name": "Numeric",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Numeric.wio",
   "sourceSha256": "032c2ae1a67bd63af4ea7f26c88aa5c772a73f1586fb2605b9a9bd593c97fe0c",
   "overview": {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourceDigestFormat": "sha256-utf8-lf",
   "modules": [
     {
@@ -7347,7 +7347,7 @@
         "en": "Console output/input, formatting, terminal properties, cursor/window control, key events and structured status errors.",
         "tr": "Konsol çıktı/girdi, biçimlendirme, terminal özellikleri, cursor/pencere denetimi, tuş olayları ve yapısal status hataları."
       },
-      "sourceSha256": "cefe6aeba8a3855224f4faff8671102ad00ce12dbd84c4523483c5d7c4e8f997",
+      "sourceSha256": "9a548e90fb685c3ea7c93eb20e492a93d0289bd68535e9a2aa6055a4e3b591a7",
       "notes": {
         "en": "Terminal capabilities vary by platform and redirection. PrintLine returns Result; Raw/status/Try/Result-suffixed compatibility layers are not interchangeable. Clear is terminal control, not shell command execution.",
         "tr": "Terminal yeteneği platforma ve yönlendirmeye bağlıdır. PrintLine Result döndürür; Raw/status/Try/Result uyumluluk katmanları eşdeğer değildir. Clear terminal denetimidir; shell komutu çalıştırmak değildir."
@@ -14364,7 +14364,7 @@
         "en": "Native file handles, open modes, byte/text reads and writes, cursors and structured I/O errors.",
         "tr": "Native file handle, açma modları, byte/metin okuma-yazma, cursor ve yapısal G/Ç hataları."
       },
-      "sourceSha256": "d833f6a0fd801bb2d09d15a222cf682f803adfa0de318d5bad994f6bfd442003",
+      "sourceSha256": "10566b58af5a9f3923a3bc5dea96b5097114a54b1e4ac0a2a1b524a843191718",
       "notes": {
         "en": "Ownership distinguishes Attach/Release/Close. A short read and EOF are not always OS errors; inspect the declared byte count/status. Binary bytes should not be round-tripped through numeric string formatting.",
         "tr": "Sahiplik Attach/Release/Close ayrımı yapar. Kısa okuma ve EOF her zaman OS hatası değildir; byte sayısı/status'a bakın. Binary byte'ı sayı string'inden geçirip geri çevirmeyin."
@@ -26776,27 +26776,29 @@
     },
     {
       "name": "Result",
-      "count": 64,
+      "count": 94,
       "kinds": {
         "component": 2,
         "constructor": 2,
-        "enum": 1,
-        "enum_case": 6,
+        "enum": 2,
+        "enum_case": 24,
+        "extension": 1,
         "field": 7,
-        "function": 23,
-        "method": 13,
+        "flag": 1,
+        "function": 27,
+        "method": 17,
         "object": 1,
         "realm": 2,
-        "type": 7
+        "type": 8
       },
       "overview": {
         "en": "Success/error values, UnitResult, structured error identity, mapping, chaining, collection and explicit inspection.",
         "tr": "Başarı/hata değeri, UnitResult, yapısal hata kimliği, map, zincirleme, toplama ve açık inceleme."
       },
-      "sourceSha256": "6aa3f00c4f576274ce4e475b7c0cace77a6d23e144337b249e28a98a02a53d15",
+      "sourceSha256": "32083ed9d1987a745645d9d983786c346d34c4ba7fbf999c00be1be7ae76c3cc",
       "notes": {
-        "en": "Ordinary calls preserve Result; ! unwraps/panics and ? propagates from a compatible caller. ErrorValue is meaningful on the error path. ResultUnit is the current unit payload, not a silently substituted marker flag.",
-        "tr": "Normal çağrı Result'ı korur; ! açar/panic üretir; ? uyumlu çağırandan aktarır. ErrorValue hata yolunda anlamlıdır. ResultUnit mevcut unit payload'dır; sessizce flag'e çevrilmez."
+        "en": "Ordinary calls preserve Result; ! unwraps/panics and ? preserves the failure across payload types. Use Ok/Err and OkUnit/ErrUnit; a single value constructor always means success, including ResultError payloads. Portable ResultCode belongs to domain standard (6); existing domain codes retain their meanings. WithContext preserves machine identity. ResultUnit remains the unit payload.",
+        "tr": "Normal çağrı Result'ı korur; ! açar/panic üretir; ? farklı payload türüne aynı hatayı aktarır. Ok/Err ve OkUnit/ErrUnit kullanılır; tek değer constructor'ı ResultError payload'ı dahil başarıdır. Taşınabilir ResultCode standard (6) domain'ine aittir; eski domain kodlarının anlamı korunur. WithContext makine kimliğini korur. ResultUnit unit payload olarak kalır."
       },
       "symbols": [
         {
@@ -26872,12 +26874,172 @@
           "signature": "custom = 5"
         },
         {
+          "id": "b7d3b75d5b502a5a",
+          "name": "standard",
+          "qualified": "Std::ResultDomain::standard",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "standard = 6"
+        },
+        {
+          "id": "7cd0c15f7af07398",
+          "name": "ResultCode",
+          "qualified": "Std::ResultCode",
+          "kind": "enum",
+          "visibility": "public",
+          "signature": "enum ResultCode"
+        },
+        {
+          "id": "67d7a2d29e892f91",
+          "name": "Unknown",
+          "qualified": "Std::ResultCode::Unknown",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "Unknown = 1"
+        },
+        {
+          "id": "3badd9edccf634e8",
+          "name": "InvalidArgument",
+          "qualified": "Std::ResultCode::InvalidArgument",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "InvalidArgument = 2"
+        },
+        {
+          "id": "e7915e1fdc4d6340",
+          "name": "OutOfRange",
+          "qualified": "Std::ResultCode::OutOfRange",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "OutOfRange = 3"
+        },
+        {
+          "id": "cf2733e861eb7bd3",
+          "name": "NotFound",
+          "qualified": "Std::ResultCode::NotFound",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "NotFound = 4"
+        },
+        {
+          "id": "5fdff235af3a90dc",
+          "name": "AlreadyExists",
+          "qualified": "Std::ResultCode::AlreadyExists",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "AlreadyExists = 5"
+        },
+        {
+          "id": "3151a5db59ee94f6",
+          "name": "PermissionDenied",
+          "qualified": "Std::ResultCode::PermissionDenied",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "PermissionDenied = 6"
+        },
+        {
+          "id": "fdb27639334cd193",
+          "name": "IoFailure",
+          "qualified": "Std::ResultCode::IoFailure",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "IoFailure = 7"
+        },
+        {
+          "id": "e0b22304984fb59b",
+          "name": "InvalidEncoding",
+          "qualified": "Std::ResultCode::InvalidEncoding",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "InvalidEncoding = 8"
+        },
+        {
+          "id": "d97ede4a5af49ae3",
+          "name": "ParseFailure",
+          "qualified": "Std::ResultCode::ParseFailure",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "ParseFailure = 9"
+        },
+        {
+          "id": "61cf7d866a6a330b",
+          "name": "Timeout",
+          "qualified": "Std::ResultCode::Timeout",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "Timeout = 10"
+        },
+        {
+          "id": "f16b278cae012976",
+          "name": "Cancelled",
+          "qualified": "Std::ResultCode::Cancelled",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "Cancelled = 11"
+        },
+        {
+          "id": "3a21d3128e74a678",
+          "name": "Unsupported",
+          "qualified": "Std::ResultCode::Unsupported",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "Unsupported = 12"
+        },
+        {
+          "id": "c330b33a33c7a86e",
+          "name": "InvalidState",
+          "qualified": "Std::ResultCode::InvalidState",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "InvalidState = 13"
+        },
+        {
+          "id": "bccce3ea4f0a293e",
+          "name": "Overflow",
+          "qualified": "Std::ResultCode::Overflow",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "Overflow = 14"
+        },
+        {
+          "id": "63a00c4637a4de8f",
+          "name": "EndOfStream",
+          "qualified": "Std::ResultCode::EndOfStream",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "EndOfStream = 15"
+        },
+        {
+          "id": "87e3dfee1654c9d8",
+          "name": "ResourceExhausted",
+          "qualified": "Std::ResultCode::ResourceExhausted",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "ResourceExhausted = 16"
+        },
+        {
+          "id": "6850138b59e67da2",
+          "name": "WouldBlock",
+          "qualified": "Std::ResultCode::WouldBlock",
+          "kind": "enum_case",
+          "visibility": "public",
+          "signature": "WouldBlock = 17"
+        },
+        {
           "id": "c75aad95aa287ee0",
           "name": "ResultUnit",
           "qualified": "Std::ResultUnit",
           "kind": "component",
           "visibility": "public",
           "signature": "component ResultUnit"
+        },
+        {
+          "id": "9c9513910ab26321",
+          "name": "ResultFailure",
+          "qualified": "Std::ResultFailure",
+          "kind": "flag",
+          "visibility": "public",
+          "signature": "flag ResultFailure"
         },
         {
           "id": "4787dac22e9160f7",
@@ -26920,6 +27082,38 @@
           "signature": "message: string"
         },
         {
+          "id": "baec72f7d75f90cc",
+          "name": "ResultErrorMethods",
+          "qualified": "Std::ResultErrorMethods",
+          "kind": "extension",
+          "visibility": "public",
+          "signature": "extension ResultErrorMethods for ResultError"
+        },
+        {
+          "id": "f6aa1b3ed2c5c74d",
+          "name": "Matches",
+          "qualified": "Std::ResultErrorMethods::Matches",
+          "kind": "method",
+          "visibility": "public",
+          "signature": "view fn Matches(domain: ResultDomain, code: i32) -> bool"
+        },
+        {
+          "id": "9f0a0ad75256abf0",
+          "name": "Is",
+          "qualified": "Std::ResultErrorMethods::Is",
+          "kind": "method",
+          "visibility": "public",
+          "signature": "view fn Is(code: ResultCode) -> bool"
+        },
+        {
+          "id": "78bcea37ac377ee6",
+          "name": "WithContext",
+          "qualified": "Std::ResultErrorMethods::WithContext",
+          "kind": "method",
+          "visibility": "public",
+          "signature": "view fn WithContext(context: string) -> ResultError"
+        },
+        {
           "id": "09a28ba7ab8616f2",
           "name": "Result",
           "qualified": "Std::Result",
@@ -26956,16 +27150,16 @@
           "name": "OnConstruct",
           "qualified": "Std::Result::OnConstruct",
           "kind": "constructor",
-          "visibility": "private",
+          "visibility": "public",
           "signature": "OnConstruct(value: T)"
         },
         {
-          "id": "08771da0453b7d19",
+          "id": "9da6f9e3fd79df94",
           "name": "OnConstruct",
           "qualified": "Std::Result::OnConstruct",
           "kind": "constructor",
-          "visibility": "private",
-          "signature": "OnConstruct(error: ResultError)"
+          "visibility": "public",
+          "signature": "OnConstruct(error: ResultError, tag: ResultFailure)"
         },
         {
           "id": "982623ea19bda18d",
@@ -26982,6 +27176,14 @@
           "kind": "method",
           "visibility": "public",
           "signature": "fn IsError() -> bool"
+        },
+        {
+          "id": "80faaccc47de63f6",
+          "name": "IsError",
+          "qualified": "Std::Result::IsError",
+          "kind": "method",
+          "visibility": "public",
+          "signature": "fn IsError(code: ResultCode) -> bool"
         },
         {
           "id": "46fc4abbf53f0ea8",
@@ -27086,6 +27288,22 @@
           "kind": "type",
           "visibility": "public",
           "signature": "type UnitResult = Result<ResultUnit>"
+        },
+        {
+          "id": "a54935c3f39d0e6f",
+          "name": "MakeResultError",
+          "qualified": "Std::MakeResultError",
+          "kind": "function",
+          "visibility": "public",
+          "signature": "fn MakeResultError(code: ResultCode, message: string) -> ResultError"
+        },
+        {
+          "id": "99989e37b5792eaa",
+          "name": "MakeResultError",
+          "qualified": "Std::MakeResultError",
+          "kind": "function",
+          "visibility": "public",
+          "signature": "fn MakeResultError(code: ResultCode, nativeCode: i64, message: string) -> ResultError"
         },
         {
           "id": "a2da126af3200ce1",
@@ -27208,6 +27426,14 @@
           "signature": "type Domain = ResultDomain"
         },
         {
+          "id": "acfe8b08b0253f8a",
+          "name": "Code",
+          "qualified": "Std::Results::Code",
+          "kind": "type",
+          "visibility": "public",
+          "signature": "type Code = ResultCode"
+        },
+        {
           "id": "07c6007f66cb3886",
           "name": "Unit",
           "qualified": "Std::Results::Unit",
@@ -27238,6 +27464,22 @@
           "kind": "type",
           "visibility": "public",
           "signature": "type UnitResult = Std::UnitResult"
+        },
+        {
+          "id": "e5d9879e3baf3f5a",
+          "name": "MakeError",
+          "qualified": "Std::Results::MakeError",
+          "kind": "function",
+          "visibility": "public",
+          "signature": "fn MakeError(code: Code, message: string) -> Error"
+        },
+        {
+          "id": "76cf8a59d87ee6d0",
+          "name": "MakeError",
+          "qualified": "Std::Results::MakeError",
+          "kind": "function",
+          "visibility": "public",
+          "signature": "fn MakeError(code: Code, nativeCode: i64, message: string) -> Error"
         },
         {
           "id": "aa497562b6d8bd16",
@@ -33099,5 +33341,5 @@
       ]
     }
   ],
-  "declarations": 3965
+  "declarations": 3995
 }

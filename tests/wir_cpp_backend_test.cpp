@@ -926,7 +926,7 @@ int main(int argc, char** argv)
             "enum/flagset and Option/Result WIR should generate C++");
         ok &= expect(languageGenerated.code().find("_wio_enum_name") != std::string::npos,
             "enum reflection helpers should be emitted from canonical layout metadata");
-        ok &= expect(languageGenerated.code().find("Result does not contain a success value") != std::string::npos,
+        ok &= expect(languageGenerated.code().find("Result<T> does not contain a success value") != std::string::npos,
             "Result unwrap should preserve its checked failure boundary");
         ok &= expect(languageGenerated.code().find("goto _b") != std::string::npos &&
                          languageGenerated.code().find("switch (_block)") == std::string::npos,

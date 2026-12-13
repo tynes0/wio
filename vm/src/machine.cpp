@@ -6096,7 +6096,13 @@ namespace wio::vm
                     const bool errorPayload = instruction.opcode == bytecode::Opcode::VariantPayload &&
                                               module.string(instruction.selector) == "Err";
                     if (instruction.opcode == bytecode::Opcode::ResultUnwrap && !hasValue)
-                        return fail("WVM1189", "Result does not contain a success value");
+                    {
+                        const Value* error = storedValue(variant->field(2));
+                        const Value* message = error ? storedValue(error->field(3)) : nullptr;
+                        if (message && message->kind() == Value::Kind::String && !message->asString().empty())
+                            return fail("WVM1189", std::string(message->asString()));
+                        return fail("WVM1189", "Result<T> does not contain a success value.");
+                    }
                     const Value* payload = variant->field(errorPayload ? 2 : 1);
                     if (!payload)
                         return fail("WVM1190", "Variant payload is outside its canonical field layout");

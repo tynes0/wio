@@ -1,6 +1,6 @@
 {
   "name": "Assert",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Assert.wio",
   "sourceSha256": "37cad8b4d5b739cab1e50600ebca077d194393ff09a9628813ae39f2c31b64b9",
   "overview": {

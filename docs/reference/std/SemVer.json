@@ -1,6 +1,6 @@
 {
   "name": "SemVer",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/SemVer.wio",
   "sourceSha256": "96e80e54c361271f00ba1fdcd4d0131f33c6b8b448749be52340d33bb85b47c3",
   "overview": {

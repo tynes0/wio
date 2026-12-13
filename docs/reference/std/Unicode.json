@@ -1,6 +1,6 @@
 {
   "name": "Unicode",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Unicode.wio",
   "sourceSha256": "64073c832aefad3723cf5e32bc9104e42f3e07456c814f63a16105a252368c9a",
   "overview": {

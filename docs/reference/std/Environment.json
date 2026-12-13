@@ -1,6 +1,6 @@
 {
   "name": "Environment",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Environment.wio",
   "sourceSha256": "2e94a52558996dc40995cce0b91ef45de7104e16e41871eeb7deccb0c166f0f2",
   "overview": {

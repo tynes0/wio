@@ -8,6 +8,14 @@ include("${CMAKE_SOURCE_DIR}/tests/cmake/ImpactTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/VersionToolTests.cmake")
 include("${CMAKE_SOURCE_DIR}/tests/cmake/WorkspaceCleanupTests.cmake")
 if(Python3_Interpreter_FOUND)
+    add_test(NAME wio_result_force_failure_parity
+        COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_SOURCE_DIR}/tests/cli/result_force_failure.py"
+            --wio "$<TARGET_FILE:wio_app>" --root "${CMAKE_SOURCE_DIR}"
+            --output "${CMAKE_BINARY_DIR}/result-force-failure")
+    wio_test_labels(wio_result_force_failure_parity std result native vm differential panic release-gate)
+    set_tests_properties(wio_result_force_failure_parity PROPERTIES TIMEOUT 420)
+
     add_test(NAME wio_makewio_manifest_parser
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/cli/manifest_parser.py"
             --wio "$<TARGET_FILE:wio_app>" --runner "$<TARGET_FILE:wio_vm_runner>"

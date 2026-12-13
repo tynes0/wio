@@ -1,6 +1,6 @@
 {
   "name": "Buffer",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Buffer.wio",
   "sourceSha256": "2ec3d68845c58c0f3719308ea8b87599220fb7242cfcbd630b45ff6966940800",
   "overview": {

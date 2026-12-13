@@ -146,6 +146,9 @@ OkUnit|Construct successful completion without a data payload.|Veri payload'ı o
 Err|Construct a failed Result with the supplied structured error.|Verilen yapısal hatayla başarısız Result oluşturur.
 ErrUnit|Construct payload-free Result failure.|Payload'sız Result hatası oluşturur.
 MakeResultError|Construct structured domain/code/native-code/message error data.|Domain/code/native-code/message hata verisi oluşturur.
+WithContext|Return an error copy with human context while preserving domain, code and native code.|Domain, code ve native code alanlarını koruyup insan bağlamı eklenmiş hata kopyası döndürür.
+Matches|Compare the error's domain and numeric code as one machine identity.|Hatanın domain ve sayısal code alanlarını birlikte makine kimliği olarak karşılaştırır.
+Is|Test a portable ResultCode only in the standard error domain.|Taşınabilir ResultCode değerini yalnızca standard hata domain'inde denetler.
 MakeError|Construct this module's structured error value.|Modülün yapısal hata değerini oluşturur.
 Panic|Stop the operation through the Wio panic path.|İşlemi Wio panic yoluyla durdurur.
 Fail|Report a failure through this module's failure boundary.|Modülün hata sınırından başarısızlığı bildirir.

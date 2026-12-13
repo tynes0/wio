@@ -1,6 +1,6 @@
 {
   "name": "Platform",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Platform.wio",
   "sourceSha256": "e0ed33a35203ca95a464d5b16428803995655f867f87afab5805b9ce750a7d08",
   "overview": {

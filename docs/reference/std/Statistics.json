@@ -1,6 +1,6 @@
 {
   "name": "Statistics",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Statistics.wio",
   "sourceSha256": "a000dfa0c06b11a1ac693aa5cacfa641a7e066745e0b1f57afe8a6a900147ba0",
   "overview": {

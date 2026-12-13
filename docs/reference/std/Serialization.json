@@ -1,6 +1,6 @@
 {
   "name": "Serialization",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Serialization.wio",
   "sourceSha256": "c3d8f4e3fcca5c6747102cb0cf7e6ad7fd5de999f950fa6e6833ee863b6b80d5",
   "overview": {

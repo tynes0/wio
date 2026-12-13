@@ -52,11 +52,11 @@ jobs:
       - name: Configure
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build compiler, native CLI, VM producer and SDK version gate
-        run: cmake --build build --target wio_selfhost_cli wio_sdk_version_contract_test
+        run: cmake --build build --target wio_selfhost_cli wio_sdk_version_contract_test wio_wir_cpp_backend_test
       - name: Qualify actual Std consumers and both backends
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error -j 2
-          -R "^(wio_test_std_.*|wio_std_canonical_names|wio_std_import_spelling|wio_std_names_migration|wio_sdk_version_contract|wio_reference_inventory|wio_reference_links)$"
+          -R "^(wio_test_std_.*|wio_std_result_contract|wio_result_.*_parity|wio_invalid_result_.*|wio_test_sdk_014_(result|option)_host_interop|wio_wir_cpp_(backend|sdk)|wio_std_canonical_names|wio_std_import_spelling|wio_std_names_migration|wio_sdk_version_contract|wio_reference_inventory|wio_reference_links)$"
       - name: Preserve test output
         if: always()
         uses: actions/upload-artifact@v4

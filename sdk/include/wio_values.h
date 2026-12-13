@@ -305,7 +305,29 @@ namespace wio::sdk
         Io = 2,
         FileSystem = 3,
         Runtime = 4,
-        Custom = 5
+        Custom = 5,
+        Standard = 6
+    };
+
+    enum class WioResultCode : std::int32_t
+    {
+        Unknown = 1,
+        InvalidArgument = 2,
+        OutOfRange = 3,
+        NotFound = 4,
+        AlreadyExists = 5,
+        PermissionDenied = 6,
+        IoFailure = 7,
+        InvalidEncoding = 8,
+        ParseFailure = 9,
+        Timeout = 10,
+        Cancelled = 11,
+        Unsupported = 12,
+        InvalidState = 13,
+        Overflow = 14,
+        EndOfStream = 15,
+        ResourceExhausted = 16,
+        WouldBlock = 17
     };
 
     struct WioResultError

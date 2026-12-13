@@ -409,7 +409,7 @@ realm Std {
                 return Result<File>(file);
             }
 
-            return Result<File>(FileResultError(error, nativeError, message));
+            return Std::Err<File>(FileResultError(error, nativeError, message));
         }
 
         fn Close(file: ref File) -> UnitResult {
@@ -421,7 +421,7 @@ realm Std {
                 return UnitResult(ResultUnit());
             }
 
-            return UnitResult(FileResultError(error, nativeError, message));
+            return Std::ErrUnit(FileResultError(error, nativeError, message));
         }
 
         fn Size(file: File) -> Result<u64> {
@@ -434,7 +434,7 @@ realm Std {
                 return Result<u64>(value);
             }
 
-            return Result<u64>(FileResultError(error, nativeError, message));
+            return Std::Err<u64>(FileResultError(error, nativeError, message));
         }
 
         fn Read(file: ref File, size: usize) -> Result<string> {
@@ -447,7 +447,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(ReadResultError(error, nativeError, message));
+            return Std::Err<string>(ReadResultError(error, nativeError, message));
         }
 
         fn ReadAll(file: ref File) -> Result<string> {
@@ -460,7 +460,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(ReadResultError(error, nativeError, message));
+            return Std::Err<string>(ReadResultError(error, nativeError, message));
         }
 
         fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string> {
@@ -473,7 +473,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(ReadResultError(error, nativeError, message));
+            return Std::Err<string>(ReadResultError(error, nativeError, message));
         }
 
         fn ReadLine(file: ref File) -> Result<string> {
@@ -490,7 +490,7 @@ realm Std {
                 return Result<usize>(written);
             }
 
-            return Result<usize>(WriteResultError(error, nativeError, message));
+            return Std::Err<usize>(WriteResultError(error, nativeError, message));
         }
 
         fn WriteLine(file: ref File) -> Result<usize> {
@@ -503,7 +503,7 @@ realm Std {
                 return Result<usize>(written);
             }
 
-            return Result<usize>(WriteResultError(error, nativeError, message));
+            return Std::Err<usize>(WriteResultError(error, nativeError, message));
         }
 
         fn WriteLine(file: ref File, value: string) -> Result<usize> {
@@ -516,7 +516,7 @@ realm Std {
                 return Result<usize>(written);
             }
 
-            return Result<usize>(WriteResultError(error, nativeError, message));
+            return Std::Err<usize>(WriteResultError(error, nativeError, message));
         }
 
         fn OpenResult(path: string, mode: OpenMode) -> Result<File> {

@@ -1,0 +1,144 @@
+use Std::Result;
+use Std::Option;
+use Std::Console;
+
+type IntResult = Std::Result<i32>;
+
+mut calls: i32 = 0;
+mut reached: i32 = 0;
+
+fn Read(fail: bool) -> IntResult
+{
+    calls += 1;
+    if (fail) return Std::Err<i32>(Std::MakeResultError(Std::ResultCode::NotFound, -71i64, "missing"));
+
+    return Std::Ok<i32>(42);
+}
+
+fn Describe(fail: bool) -> Std::Result<string>
+{
+    let value = Read?(fail);
+    reached += 1;
+    return Std::Ok<string>(value == 42 ? "42" : "unexpected");
+}
+
+fn ErrorPayload(fail: bool) -> Std::Result<Std::ResultError>
+{
+    let value = Read?(fail);
+    return Std::Ok<Std::ResultError>(Std::MakeResultError(Std::ResultDomain::custom, value, "payload"));
+}
+
+fn Complete(fail: bool) -> Std::UnitResult
+{
+    Read?(fail);
+    return Std::OkUnit();
+}
+
+fn ForwardUnit(fail: bool) -> Std::UnitResult
+{
+    Complete?(fail);
+    return Std::OkUnit();
+}
+
+fn Nested() -> Std::Result<IntResult>
+{
+    return Std::Ok<IntResult>(Read(true));
+}
+
+object Service
+{
+    public fn Load(fail: bool) -> IntResult
+    {
+        return Read(fail);
+    }
+}
+
+component Reader
+{
+    fail: bool;
+}
+
+extension ReaderMethods for Reader
+{
+    public view fn Load() -> IntResult
+    {
+        return Read(self.fail);
+    }
+}
+
+fn Entry() -> i32
+{
+    let ordinary = Read(false);
+    if (not ordinary.IsOk() or ordinary.Value() != 42 or calls != 1) return 1;
+
+    if (Read!(false) != 42 or calls != 2) return 2;
+
+    if (Describe!(false) != "42" or reached != 1 or calls != 3) return 3;
+
+    let failed = Describe(true);
+    let error = failed.ErrorValue();
+    if (not failed.IsError(Std::ResultCode::NotFound) or reached != 1 or calls != 4) return 4;
+
+    if (error.domain != Std::ResultDomain::standard or error.code != 4 or error.nativeCode != -71i64) return 5;
+
+    let context = error.WithContext("load").WithContext("request");
+    if (not context.Is(Std::ResultCode::NotFound) or context.message != "request: load: missing") return 6;
+
+    if (error.message != "missing" or context.nativeCode != error.nativeCode) return 7;
+
+    if (context.WithContext("").message != context.message) return 8;
+
+    let custom = Std::MakeResultError(Std::ResultDomain::custom, 4, "same integer, different domain");
+    if (custom.Is(Std::ResultCode::NotFound) or not custom.Matches(Std::ResultDomain::custom, 4)) return 9;
+
+    let payload = ErrorPayload!(false);
+    if (payload.code != 42 or payload.domain != Std::ResultDomain::custom) return 10;
+
+    let propagatedPayload = ErrorPayload(true);
+    if (not propagatedPayload.IsError(Std::ResultCode::NotFound)) return 11;
+
+    let directPayload = Std::Result<Std::ResultError>(custom);
+    if (not directPayload.IsOk() or directPayload.Value().code != 4) return 12;
+
+    let explicitError = Std::Err<Std::ResultError>(custom);
+    if (not explicitError.IsError() or explicitError.ErrorValue().message != custom.message) return 13;
+
+    let nested = Nested!();
+    if (not nested.IsError(Std::ResultCode::NotFound)) return 14;
+
+    if (not ForwardUnit(false).IsOk() or not ForwardUnit(true).IsError()) return 15;
+
+    Complete!(false);
+    let service = Service();
+    if (service.Load!(false) != 42 or not service.Load(true).IsError()) return 16;
+
+    mut reader = Reader();
+    reader.fail = false;
+    if (reader.Load!() != 42) return 17;
+
+    reader.fail = true;
+    if (not reader.Load().IsError()) return 18;
+
+    let callback: fn(bool) -> IntResult = Read;
+    if (callback!(false) != 42 or not callback(true).IsError()) return 19;
+
+    if (not Std::Some<i32>(42).IsSome() or not Std::None<i32>().IsNone()) return 20;
+
+    let codes = [Std::ResultCode::Unknown, Std::ResultCode::InvalidArgument, Std::ResultCode::OutOfRange,
+        Std::ResultCode::NotFound, Std::ResultCode::AlreadyExists, Std::ResultCode::PermissionDenied,
+        Std::ResultCode::IoFailure, Std::ResultCode::InvalidEncoding, Std::ResultCode::ParseFailure,
+        Std::ResultCode::Timeout, Std::ResultCode::Cancelled, Std::ResultCode::Unsupported,
+        Std::ResultCode::InvalidState, Std::ResultCode::Overflow, Std::ResultCode::EndOfStream,
+        Std::ResultCode::ResourceExhausted, Std::ResultCode::WouldBlock];
+    mut expected = 1;
+    for (code in codes)
+    {
+        let typed = Std::Results::MakeError(code, "typed");
+        if (typed.code != expected or not typed.Is(code)) return 21;
+
+        expected += 1;
+    }
+
+    Std::Console::PrintLine!("std-result-contract-ok");
+    return 0;
+}

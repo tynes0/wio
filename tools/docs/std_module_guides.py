@@ -234,8 +234,8 @@ GUIDES = {
     'result': (
         'Success/error values, UnitResult, structured error identity, mapping, chaining, collection and explicit inspection.',
         'Başarı/hata değeri, UnitResult, yapısal hata kimliği, map, zincirleme, toplama ve açık inceleme.',
-        'Ordinary calls preserve Result; ! unwraps/panics and ? propagates from a compatible caller. ErrorValue is meaningful on the error path. ResultUnit is the current unit payload, not a silently substituted marker flag.',
-        'Normal çağrı Result\'ı korur; ! açar/panic üretir; ? uyumlu çağırandan aktarır. ErrorValue hata yolunda anlamlıdır. ResultUnit mevcut unit payload\'dır; sessizce flag\'e çevrilmez.'),
+        'Ordinary calls preserve Result; ! unwraps/panics and ? preserves the failure across payload types. Use Ok/Err and OkUnit/ErrUnit; a single value constructor always means success, including ResultError payloads. Portable ResultCode belongs to domain standard (6); existing domain codes retain their meanings. WithContext preserves machine identity. ResultUnit remains the unit payload.',
+        'Normal çağrı Result\'ı korur; ! açar/panic üretir; ? farklı payload türüne aynı hatayı aktarır. Ok/Err ve OkUnit/ErrUnit kullanılır; tek değer constructor\'ı ResultError payload\'ı dahil başarıdır. Taşınabilir ResultCode standard (6) domain\'ine aittir; eski domain kodlarının anlamı korunur. WithContext makine kimliğini korur. ResultUnit unit payload olarak kalır.'),
     'semver': (
         'Packed u64 semantic-version components, comparison, parsing and detailed semantic-version text.',
         'u64 içine paketlenen semantic version bileşenleri, karşılaştırma, parse ve ayrıntılı sürüm metni.',

@@ -1,6 +1,6 @@
 {
   "name": "Benchmark",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Benchmark.wio",
   "sourceSha256": "a49d96fd6f2a8cecd799751a0a9825381450f99408ce474441004ac692e743f2",
   "overview": {

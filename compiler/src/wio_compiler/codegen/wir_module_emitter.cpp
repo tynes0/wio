@@ -1620,7 +1620,8 @@ namespace wio::codegen
                            ".error_value().domain));_error._f1=_source" + std::to_string(depth) +
                            ".error_value().code;_error._f2=_source" + std::to_string(depth) +
                            ".error_value().native_code;_error._f3=_source" + std::to_string(depth) +
-                           ".error_value().message;return " + type(id) + "::Create(std::move(_error));}())";
+                           ".error_value().message;return " + type(id) +
+                           "::Create(std::move(_error), wio::wir_backend::ResultFailure{});}())";
                 }
                 if (descriptor.kind == "WIO_MODULE_TYPE_DESC_TUPLE")
                 {

@@ -1,14 +1,22 @@
 use Std::Result;
 
-fn Answer() -> Std::Result<i32> {
-    return Std::Ok<i32>(42);
+fn Answer(value: i32) -> Std::Result<i32>
+{
+    if (value < 0) return Std::Err<i32>(Std::MakeResultError(Std::ResultCode::InvalidArgument, "negative input"));
+
+    return Std::Ok<i32>(value);
 }
 
-fn Entry() -> i32 {
-    let result = Answer();
-    if (result.IsError()) {
-        return 1;
-    }
+fn Validate(value: i32) -> Std::UnitResult
+{
+    Answer?(value);
+    return Std::OkUnit();
+}
 
-    return result.Value() == 42 ? 0 : 1;
+fn Entry() -> i32
+{
+    let result = Validate(-1);
+    if (not result.IsError(Std::ResultCode::InvalidArgument)) return 1;
+
+    return Answer!(42) == 42 ? 0 : 2;
 }

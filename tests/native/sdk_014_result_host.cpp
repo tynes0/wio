@@ -1,3 +1,4 @@
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
@@ -17,6 +18,22 @@ int main(int argc, char** argv)
         using IntResult = wio::sdk::WioResult<std::int32_t>;
         using UnitResult = wio::sdk::WioUnitResult;
 
+        using Code = wio::sdk::WioResultCode;
+        constexpr std::array codes{Code::Unknown, Code::InvalidArgument, Code::OutOfRange, Code::NotFound,
+                                   Code::AlreadyExists, Code::PermissionDenied, Code::IoFailure, Code::InvalidEncoding,
+                                   Code::ParseFailure, Code::Timeout, Code::Cancelled, Code::Unsupported,
+                                   Code::InvalidState, Code::Overflow, Code::EndOfStream, Code::ResourceExhausted,
+                                   Code::WouldBlock};
+        std::int32_t expectedCode = 1;
+        for (const auto code : codes)
+        {
+            if (static_cast<std::int32_t>(code) != expectedCode++)
+            {
+                std::cerr << "Portable Result code identity changed.\n";
+                return EXIT_FAILURE;
+            }
+        }
+
         auto module = wio::sdk::Module::load(argv[1]);
         auto state = module.load_object("Sdk14Results").create();
         auto calculation = state.field("calculation");
@@ -31,6 +48,25 @@ int main(int argc, char** argv)
             !(marker.get_as<wio::sdk::WioUnit>() == wio::sdk::WioUnit{}))
         {
             std::cerr << "Initial Result values did not cross the SDK bridge.\n";
+            return EXIT_FAILURE;
+        }
+
+        const wio::sdk::WioResultError standardError{
+            wio::sdk::WioResultDomain::Standard,
+            static_cast<std::int32_t>(wio::sdk::WioResultCode::NotFound),
+            -71,
+            "missing from host"
+        };
+        calculation.set_as(IntResult::error(standardError));
+        const auto standardAfter = calculation.get_as<IntResult>();
+        if (!standardAfter.is_error() ||
+            standardAfter.error_value().domain != wio::sdk::WioResultDomain::Standard ||
+            standardAfter.error_value().code != 4 ||
+            standardAfter.error_value().native_code != -71 ||
+            standardAfter.error_value().message != "missing from host" ||
+            !state.method<bool()>("CalculationMissing")())
+        {
+            std::cerr << "Standard Result error identity did not cross the SDK bridge.\n";
             return EXIT_FAILURE;
         }
 

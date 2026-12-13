@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "product": "wio",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "channel": "stable",
   "moduleAbiDescriptorVersion": 11,
   "components": {
-    "compiler": "0.21.0",
-    "runtime": "0.21.0",
-    "standardLibrary": "0.21.0",
-    "cli": "0.21.0",
-    "sdk": "0.21.0",
-    "vscode": "0.21.0",
-    "documentation": "0.21.0"
+    "compiler": "0.21.1",
+    "runtime": "0.21.1",
+    "standardLibrary": "0.21.1",
+    "cli": "0.21.1",
+    "sdk": "0.21.1",
+    "vscode": "0.21.1",
+    "documentation": "0.21.1"
   }
 }

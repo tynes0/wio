@@ -1,6 +1,6 @@
 {
   "name": "Span",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Span.wio",
   "sourceSha256": "0b5e78113a9a51f0e9563697b2bf63b97fa88de2bb81b9b2e9cc5f7dacebcee9",
   "overview": {
