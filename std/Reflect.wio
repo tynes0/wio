@@ -5,9 +5,7 @@ realm Std {
         using cpp::header("enum_reflection.h");
         using cpp::header("type_reflection.h");
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::ReflectedTypeKind)
+        [Native, Type(u8), CppName(wio::runtime::ReflectedTypeKind)]
         enum Kind {
             unknown = 0u8,
             primitive_type = 1u8,
@@ -69,52 +67,40 @@ realm Std {
             arguments: AttributeArgumentInfo[];
         }
 
-        @Native
-        @CppName(wio::runtime::ReflectedTypeName)
+        [Native, CppName(wio::runtime::ReflectedTypeName)]
         fn TypeName<T>() -> string;
 
-        @Native
-        @CppName(wio::runtime::ReflectedKind)
+        [Native, CppName(wio::runtime::ReflectedKind)]
         fn TypeKind<T>() -> Kind;
 
-        @Native
-        @CppName(wio::runtime::ReflectedSize)
+        [Native, CppName(wio::runtime::ReflectedSize)]
         fn TypeSize<T>() -> usize;
 
-        @Native
-        @CppName(wio::runtime::ReflectedAlignment)
+        [Native, CppName(wio::runtime::ReflectedAlignment)]
         fn TypeAlignment<T>() -> usize;
 
-        @Native
-        @CppName(wio::runtime::ReflectedFieldCount)
+        [Native, CppName(wio::runtime::ReflectedFieldCount)]
         fn FieldCount<T>() -> usize;
 
-        @Native
-        @CppName(wio::runtime::ReflectedFieldNames)
+        [Native, CppName(wio::runtime::ReflectedFieldNames)]
         fn FieldNames<T>() -> string[];
 
-        @Native
-        @CppName(wio::runtime::ReflectedFieldTypes)
+        [Native, CppName(wio::runtime::ReflectedFieldTypes)]
         fn FieldTypes<T>() -> string[];
 
-        @Native
-        @CppName(wio::runtime::ReflectedFieldAccess)
+        [Native, CppName(wio::runtime::ReflectedFieldAccess)]
         fn FieldAccess<T>() -> string[];
 
-        @Native
-        @CppName(wio::runtime::ReflectedMethodCount)
+        [Native, CppName(wio::runtime::ReflectedMethodCount)]
         fn MethodCount<T>() -> usize;
 
-        @Native
-        @CppName(wio::runtime::ReflectedMethodNames)
+        [Native, CppName(wio::runtime::ReflectedMethodNames)]
         fn MethodNames<T>() -> string[];
 
-        @Native
-        @CppName(wio::runtime::ReflectedMethodSignatures)
+        [Native, CppName(wio::runtime::ReflectedMethodSignatures)]
         fn MethodSignatures<T>() -> string[];
 
-        @Native
-        @CppName(wio::runtime::ReflectedMethodAccess)
+        [Native, CppName(wio::runtime::ReflectedMethodAccess)]
         fn MethodAccess<T>() -> string[];
 
         [Native, CppName(wio::runtime::ReflectedMethodBehaviorAttributeNames)]
@@ -135,18 +121,17 @@ realm Std {
         [Native, CppName(wio::runtime::ReflectedMethodBehaviorOffsets)]
         fn MethodBehaviorOffsetsNative<T>() -> usize[];
 
-        @Native
-        @CppName(wio::runtime::ReflectedBaseTypes)
+        [Native, CppName(wio::runtime::ReflectedBaseTypes)]
         fn BaseTypes<T>() -> string[];
 
-        fn GenericParameterNames<T>() -> string[]
-            with native, cpp::name(wio::runtime::ReflectedGenericParameterNames);
+        [Native, CppName(wio::runtime::ReflectedGenericParameterNames)]
+        fn GenericParameterNames<T>() -> string[];
 
-        fn GenericArguments<T>() -> string[]
-            with native, cpp::name(wio::runtime::ReflectedGenericArguments);
+        [Native, CppName(wio::runtime::ReflectedGenericArguments)]
+        fn GenericArguments<T>() -> string[];
 
-        fn TypeAttributes<T>() -> string[]
-            with native, cpp::name(wio::runtime::ReflectedTypeAttributes);
+        [Native, CppName(wio::runtime::ReflectedTypeAttributes)]
+        fn TypeAttributes<T>() -> string[];
 
         [Native, CppName(wio::runtime::ReflectedTypeAttributeNames)]
         fn TypeAttributeNamesNative<T>() -> string[];
@@ -211,11 +196,11 @@ realm Std {
             return result;
         }
 
-        fn FieldAttributeNamesNative<T>() -> string[]
-            with native, cpp::name(wio::runtime::ReflectedFieldAttributeNames);
+        [Native, CppName(wio::runtime::ReflectedFieldAttributeNames)]
+        fn FieldAttributeNamesNative<T>() -> string[];
 
-        fn FieldAttributeOffsetsNative<T>() -> usize[]
-            with native, cpp::name(wio::runtime::ReflectedFieldAttributeOffsets);
+        [Native, CppName(wio::runtime::ReflectedFieldAttributeOffsets)]
+        fn FieldAttributeOffsetsNative<T>() -> usize[];
 
         fn FieldAttributes<T>(fieldName: string) -> string[] {
             let fields = FieldNames<T>();
@@ -307,112 +292,85 @@ realm Std {
             return result;
         }
 
-        @Native
-        @CppName(wio::runtime::EnumCount)
+        [Native, CppName(wio::runtime::EnumCount)]
         fn Count<T>() -> usize;
 
-        @Native
-        @CppName(wio::runtime::EnumName)
+        [Native, CppName(wio::runtime::EnumName)]
         fn Name<T>(value: T) -> string;
 
-        @Native
-        @CppName(wio::runtime::EnumValue)
+        [Native, CppName(wio::runtime::EnumValue)]
         fn Value<T>(index: usize) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumIndex)
+        [Native, CppName(wio::runtime::EnumIndex)]
         fn Index<T>(value: T) -> isize;
 
-        @Native
-        @CppName(wio::runtime::EnumUnderlyingTypeName)
+        [Native, CppName(wio::runtime::EnumUnderlyingTypeName)]
         fn UnderlyingType<T>() -> string;
 
-        @Native
-        @CppName(wio::runtime::EnumSize)
+        [Native, CppName(wio::runtime::EnumSize)]
         fn Size<T>() -> usize;
 
-        @Native
-        @CppName(wio::runtime::EnumIsValid)
+        [Native, CppName(wio::runtime::EnumIsValid)]
         fn IsValid<T>(value: T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: i8, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: i8) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: i16, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: i16) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: i32, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: i32) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: i64, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: i64) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: isize, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: isize) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: u8, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: u8) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: u16, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: u16) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: u32, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: u32) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: u64, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: u64) -> T;
 
-        @Native
-        @CppName(wio::runtime::EnumTryFromRaw)
+        [Native, CppName(wio::runtime::EnumTryFromRaw)]
         fn TryFromValueNative<T>(value: usize, output: ref T) -> bool;
 
-        @Native
-        @CppName(wio::runtime::EnumFromRaw)
+        [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: usize) -> T;
 
         fn TryFromValue<T>(value: i8) -> Std::Option<T> {

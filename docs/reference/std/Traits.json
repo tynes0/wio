@@ -1,8 +1,8 @@
 {
   "name": "Traits",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Traits.wio",
-  "sourceSha256": "bd9a84b8ddcc918aacdbabec151c714575c954c3442f3ee4bc891a1783ff0bef",
+  "sourceSha256": "daa62026bddb5206ace9494f3316c08495bf3b4287a120bdadb5b4f7977b0242",
   "overview": {
     "en": "Compiler-known category facts and the declaration model for user-defined generic traits/constraints.",
     "tr": "Derleyicinin tür kategori bilgileri ve kullanıcı generic trait/constraint bildirim modeli."
@@ -384,13 +384,13 @@
       "qualified": "Std::Traits::IsIntegerType",
       "signature": "fn IsIntegerType<T>() -> bool",
       "visibility": "public",
-      "line": 46,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Integer type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Integer tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsIntegerValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsIntegerValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -418,13 +418,13 @@
       "qualified": "Std::Traits::IsNumericType",
       "signature": "fn IsNumericType<T>() -> bool",
       "visibility": "public",
-      "line": 50,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Numeric type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Numeric tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsNumericValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsNumericValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -452,13 +452,13 @@
       "qualified": "Std::Traits::IsFloatingType",
       "signature": "fn IsFloatingType<T>() -> bool",
       "visibility": "public",
-      "line": 54,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Floating type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Floating tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsFloatingValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsFloatingValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -486,13 +486,13 @@
       "qualified": "Std::Traits::IsSignedType",
       "signature": "fn IsSignedType<T>() -> bool",
       "visibility": "public",
-      "line": 58,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Signed type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Signed tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsSignedValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsSignedValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -520,13 +520,13 @@
       "qualified": "Std::Traits::IsUnsignedType",
       "signature": "fn IsUnsignedType<T>() -> bool",
       "visibility": "public",
-      "line": 62,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Unsigned type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Unsigned tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsUnsignedValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsUnsignedValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -554,13 +554,13 @@
       "qualified": "Std::Traits::IsArrayType",
       "signature": "fn IsArrayType<T>() -> bool",
       "visibility": "public",
-      "line": 66,
+      "line": 60,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Array type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Array tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsArrayValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsArrayValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -588,13 +588,13 @@
       "qualified": "Std::Traits::IsPrimitiveType",
       "signature": "fn IsPrimitiveType<T>() -> bool",
       "visibility": "public",
-      "line": 70,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Primitive type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Primitive tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsPrimitiveValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsPrimitiveValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -622,13 +622,13 @@
       "qualified": "Std::Traits::IsStringType",
       "signature": "fn IsStringType<T>() -> bool",
       "visibility": "public",
-      "line": 74,
+      "line": 66,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported String type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği String tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsStringValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsStringValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -656,13 +656,13 @@
       "qualified": "Std::Traits::IsTextType",
       "signature": "fn IsTextType<T>() -> bool",
       "visibility": "public",
-      "line": 78,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Text type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Text tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsTextValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsTextValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -690,13 +690,13 @@
       "qualified": "Std::Traits::IsDictionaryType",
       "signature": "fn IsDictionaryType<T>() -> bool",
       "visibility": "public",
-      "line": 82,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Dictionary type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Dictionary tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsDictionaryValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsDictionaryValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -724,13 +724,13 @@
       "qualified": "Std::Traits::IsEnumType",
       "signature": "fn IsEnumType<T>() -> bool",
       "visibility": "public",
-      "line": 86,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Enum type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Enum tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsEnumValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsEnumValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -758,13 +758,13 @@
       "qualified": "Std::Traits::IsFlagsetType",
       "signature": "fn IsFlagsetType<T>() -> bool",
       "visibility": "public",
-      "line": 90,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Flagset type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Flagset tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsFlagsetValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsFlagsetValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -792,13 +792,13 @@
       "qualified": "Std::Traits::IsObjectType",
       "signature": "fn IsObjectType<T>() -> bool",
       "visibility": "public",
-      "line": 94,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Object type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Object tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsObjectValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsObjectValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -826,13 +826,13 @@
       "qualified": "Std::Traits::IsComponentType",
       "signature": "fn IsComponentType<T>() -> bool",
       "visibility": "public",
-      "line": 98,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Component type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Component tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsComponentValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsComponentValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -860,13 +860,13 @@
       "qualified": "Std::Traits::IsInterfaceType",
       "signature": "fn IsInterfaceType<T>() -> bool",
       "visibility": "public",
-      "line": 102,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Interface type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Interface tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsInterfaceValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsInterfaceValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -894,13 +894,13 @@
       "qualified": "Std::Traits::IsSameType",
       "signature": "fn IsSameType<Left, Right>() -> bool",
       "visibility": "public",
-      "line": 106,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Same type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği Same tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsSameValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsSameValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -929,13 +929,13 @@
       "qualified": "Std::Traits::IsDefaultConstructible",
       "signature": "fn IsDefaultConstructible<T>() -> bool",
       "visibility": "public",
-      "line": 110,
+      "line": 93,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported DefaultConstructible type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği DefaultConstructible tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsDefaultConstructibleValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsDefaultConstructibleValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -963,13 +963,13 @@
       "qualified": "Std::Traits::IsCopyConstructible",
       "signature": "fn IsCopyConstructible<T>() -> bool",
       "visibility": "public",
-      "line": 114,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported CopyConstructible type fact for the generic argument.",
         "tr": "Generic argüman için derleyicinin desteklediği CopyConstructible tür bilgisini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::traits::IsCopyConstructibleValue)]",
+      "attributes": "[Native, CppName(wio::runtime::traits::IsCopyConstructibleValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [

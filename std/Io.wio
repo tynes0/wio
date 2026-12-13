@@ -4,15 +4,12 @@ realm Std {
     realm Io {
         using cpp::header("std_io.h");
 
-        @Native
-        @CppName(wio::runtime::std_io::File)
+        [Native, CppName(wio::runtime::std_io::File)]
         component File {}
 
         type NativeErrorCode = u64;
 
-        @Native
-        @Type(u32)
-        @CppName(wio::runtime::std_io::OpenMode)
+        [Native, Type(u32), CppName(wio::runtime::std_io::OpenMode)]
         flagset OpenMode {
             none = 0u32,
             read = 1u32 << 0u32,
@@ -34,9 +31,7 @@ realm Std {
             inheritable = 1u32 << 16u32
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::std_io::FileError)
+        [Native, Type(u8), CppName(wio::runtime::std_io::FileError)]
         enum FileError {
             none = 0u8,
             null_path = 1u8,
@@ -57,18 +52,14 @@ realm Std {
             size_failed = 16u8
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::std_io::SeekOrigin)
+        [Native, Type(u8), CppName(wio::runtime::std_io::SeekOrigin)]
         enum SeekOrigin {
             begin = 0u8,
             current = 1u8,
             end = 2u8
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::detail::io::ReadError)
+        [Native, Type(u8), CppName(wio::runtime::detail::io::ReadError)]
         enum ReadError {
             none = 0u8,
             null_file = 1u8,
@@ -79,9 +70,7 @@ realm Std {
             platform_error = 6u8
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::detail::io::WriteError)
+        [Native, Type(u8), CppName(wio::runtime::detail::io::WriteError)]
         enum WriteError {
             none = 0u8,
             null_file = 1u8,
@@ -161,108 +150,83 @@ realm Std {
             return (value & mask) != OpenMode::none;
         }
 
-        @Native
-        @CppName(wio::runtime::std_io::ToString)
+        [Native, CppName(wio::runtime::std_io::ToString)]
         fn FileErrorName(error: FileError) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::ToString)
+        [Native, CppName(wio::runtime::std_io::ToString)]
         fn ReadErrorName(error: ReadError) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::ToString)
+        [Native, CppName(wio::runtime::std_io::ToString)]
         fn WriteErrorName(error: WriteError) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::FileErrorValue)
+        [Native, CppName(wio::runtime::std_io::FileErrorValue)]
         fn FileErrorCode(error: FileError) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadErrorValue)
+        [Native, CppName(wio::runtime::std_io::ReadErrorValue)]
         fn ReadErrorCode(error: ReadError) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_io::WriteErrorValue)
+        [Native, CppName(wio::runtime::std_io::WriteErrorValue)]
         fn WriteErrorCode(error: WriteError) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_io::NativeErrorCodeValue)
+        [Native, CppName(wio::runtime::std_io::NativeErrorCodeValue)]
         fn NativeErrorCodeValue(value: NativeErrorCode) -> i64;
 
-        @Native
-        @CppName(wio::runtime::std_io::InvalidNativeFileHandleValue)
+        [Native, CppName(wio::runtime::std_io::InvalidNativeFileHandleValue)]
         fn InvalidNativeHandle() -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_io::IsOpen)
+        [Native, CppName(wio::runtime::std_io::IsOpen)]
         fn IsOpen(file: File) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::IsReadable)
+        [Native, CppName(wio::runtime::std_io::IsReadable)]
         fn IsReadable(file: File) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::IsWritable)
+        [Native, CppName(wio::runtime::std_io::IsWritable)]
         fn IsWritable(file: File) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::IsAppendOnly)
+        [Native, CppName(wio::runtime::std_io::IsAppendOnly)]
         fn IsAppendOnly(file: File) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::OpenStringArg)
+        [Native, CppName(wio::runtime::std_io::OpenStringArg)]
         fn OpenRaw(path: string, mode: OpenMode) -> File;
 
-        @Native
-        @CppName(wio::runtime::std_io::AttachRaw)
+        [Native, CppName(wio::runtime::std_io::AttachRaw)]
         fn Attach(handle: usize, mode: OpenMode) -> File;
 
-        @Native
-        @CppName(wio::runtime::std_io::ResetRaw)
+        [Native, CppName(wio::runtime::std_io::ResetRaw)]
         fn Reset(file: ref File, handle: usize, mode: OpenMode);
 
-        @Native
-        @CppName(wio::runtime::std_io::ReleaseRaw)
+        [Native, CppName(wio::runtime::std_io::ReleaseRaw)]
         fn Release(file: ref File) -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_io::Close)
+        [Native, CppName(wio::runtime::std_io::Close)]
         fn CloseRaw(file: ref File);
 
-        @Native
-        @CppName(wio::runtime::std_io::Sync)
+        [Native, CppName(wio::runtime::std_io::Sync)]
         fn Sync(file: ref File);
 
-        @Native
-        @CppName(wio::runtime::std_io::Seek)
+        [Native, CppName(wio::runtime::std_io::Seek)]
         fn Seek(file: ref File, offset: i64, origin: SeekOrigin);
 
         fn Seek(file: ref File, offset: i64) {
             Seek(file, offset, SeekOrigin::begin);
         }
 
-        @Native
-        @CppName(wio::runtime::std_io::Tell)
+        [Native, CppName(wio::runtime::std_io::Tell)]
         fn Tell(file: File) -> i64;
 
-        @Native
-        @CppName(wio::runtime::std_io::Size)
+        [Native, CppName(wio::runtime::std_io::Size)]
         fn SizeRaw(file: File) -> u64;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadSome)
+        [Native, CppName(wio::runtime::std_io::ReadSome)]
         fn ReadSome(file: ref File, maxSize: usize) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadSomeByteValues)
+        [Native, CppName(wio::runtime::std_io::ReadSomeByteValues)]
         fn ReadSomeBytes(file: ref File, maxSize: usize) -> u8[];
 
-        @Native
-        @CppName(wio::runtime::std_io::Read)
+        [Native, CppName(wio::runtime::std_io::Read)]
         fn ReadRaw(file: ref File, size: usize) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadByteValues)
+        [Native, CppName(wio::runtime::std_io::ReadByteValues)]
         fn ReadBytes(file: ref File, size: usize) -> u8[];
 
         // Fill existing elements without resizing; capacity alone is not writable length.
@@ -274,44 +238,36 @@ realm Std {
         [native, cpp::name(wio::runtime::std_io::ReadSomeByteValuesInto)]
         fn ReadSomeBytesInto(file: ref File, buffer: ref u8[]) -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadChar)
+        [Native, CppName(wio::runtime::std_io::ReadChar)]
         fn ReadChar(file: ref File) -> char;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadCount)
+        [Native, CppName(wio::runtime::std_io::ReadCount)]
         fn ReadCount(file: ref File, count: usize) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadAll)
+        [Native, CppName(wio::runtime::std_io::ReadAll)]
         fn ReadAllRaw(file: ref File) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadUntil)
+        [Native, CppName(wio::runtime::std_io::ReadUntil)]
         fn ReadUntil(file: ref File, delimiter: char, includeDelimiter: bool, stopOnEof: bool) -> string;
 
         fn ReadUntil(file: ref File, delimiter: char, includeDelimiter: bool) -> string {
             return ReadUntil(file, delimiter, includeDelimiter, true);
         }
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadLine)
+        [Native, CppName(wio::runtime::std_io::ReadLine)]
         fn ReadLineRaw(file: ref File, trimCarriageReturn: bool) -> string;
 
         fn ReadLineRaw(file: ref File) -> string {
             return ReadLineRaw(file, true);
         }
 
-        @Native
-        @CppName(wio::runtime::std_io::ReadWord)
+        [Native, CppName(wio::runtime::std_io::ReadWord)]
         fn ReadWord(file: ref File) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_io::WriteStringArg)
+        [Native, CppName(wio::runtime::std_io::WriteStringArg)]
         fn WriteRaw(file: ref File, value: string) -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_io::WriteByteValues)
+        [Native, CppName(wio::runtime::std_io::WriteByteValues)]
         fn WriteBytes(file: ref File, bytes: u8[]) -> usize;
 
         // Write a checked range without making an owned Slice. A zero-length
@@ -319,48 +275,37 @@ realm Std {
         [native, cpp::name(wio::runtime::std_io::WriteByteValuesRange)]
         fn WriteBytesRange(file: ref File, bytes: view u8[], offset: usize, count: usize) -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_io::WriteLine)
+        [Native, CppName(wio::runtime::std_io::WriteLine)]
         fn WriteLineRaw(file: ref File) -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_io::WriteLine)
+        [Native, CppName(wio::runtime::std_io::WriteLine)]
         fn WriteLineRaw(file: ref File, value: string) -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryOpenStringArg)
+        [Native, CppName(wio::runtime::std_io::TryOpenStringArg)]
         fn TryOpenResultNative(path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryCloseResult)
+        [Native, CppName(wio::runtime::std_io::TryCloseResult)]
         fn TryCloseResultNative(file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TrySizeResult)
+        [Native, CppName(wio::runtime::std_io::TrySizeResult)]
         fn TrySizeResultNative(file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryReadResult)
+        [Native, CppName(wio::runtime::std_io::TryReadResult)]
         fn TryReadResultNative(file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryReadAllResult)
+        [Native, CppName(wio::runtime::std_io::TryReadAllResult)]
         fn TryReadAllResultNative(file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryReadLineResult)
+        [Native, CppName(wio::runtime::std_io::TryReadLineResult)]
         fn TryReadLineResultNative(file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryWriteStringArgResult)
+        [Native, CppName(wio::runtime::std_io::TryWriteStringArgResult)]
         fn TryWriteResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryWriteLineResult)
+        [Native, CppName(wio::runtime::std_io::TryWriteLineResult)]
         fn TryWriteLineResultNative(file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_io::TryWriteLineStringArgResult)
+        [Native, CppName(wio::runtime::std_io::TryWriteLineStringArgResult)]
         fn TryWriteLineValueResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
         fn FileResultError(error: FileError, nativeError: NativeErrorCode, message: string) -> ResultError {

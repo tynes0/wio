@@ -1,8 +1,8 @@
 {
   "name": "Log",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Log.wio",
-  "sourceSha256": "e84cdcc021d97427958528838d94008538ea166248801c8c05dbc270c8284c07",
+  "sourceSha256": "9bed504d2a425abf33cb030fffe0f400f1501e729ccdc8ead9a8d1e60133ec4e",
   "overview": {
     "en": "Structured log fields, levels, filtering, formatting and console/result-based emission.",
     "tr": "Yapısal log alanı, seviye, filtre, biçimlendirme ve konsol/Result tabanlı yazma."

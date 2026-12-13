@@ -1,11 +1,10 @@
 realm Std {
     using cpp::header("std_assert.h");
 
-    @Native
-    @CppName(wio::runtime::std_assert::Fail)
+    [Native, CppName(wio::runtime::std_assert::Fail)]
     fn Panic(message: string);
 
-    @Type(i32)
+    [Type(i32)]
     enum ResultDomain {
         none = 0,
         console = 1,

@@ -1,8 +1,8 @@
 {
   "name": "Json",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Json.wio",
-  "sourceSha256": "c69ea4fa257d48ad442d15b587fa72557057fd83b12ab6c8ae46a96094620ab1",
+  "sourceSha256": "4119f93045acb3c6faa76bc1971f22cf1a0546e2bc3430f8317f698113cb76e4",
   "overview": {
     "en": "JSON values, validated parsing, compact/pretty writing, numeric conversion, JSON Pointer and Merge Patch.",
     "tr": "JSON değeri, doğrulanan parse, sıkıştırılmış/okunabilir yazma, sayı dönüşümü, JSON Pointer ve Merge Patch."

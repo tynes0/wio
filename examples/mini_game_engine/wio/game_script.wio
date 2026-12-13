@@ -1,4 +1,4 @@
-@Export
+[Export]
 object GameScript {
     public title: string;
     public frame: i32;
@@ -108,14 +108,14 @@ object GameScript {
     }
 }
 
-@ModuleApiVersion
+[ModuleApiVersion]
 fn ScriptApiVersion() -> u32 { return 1u32; }
 
-@ModuleLoad
+[ModuleLoad]
 fn LoadGameScript() -> i32 { return 0; }
 
-@ModuleUpdate
+[ModuleUpdate]
 fn UpdateGameScript(deltaTime: f32) { }
 
-@ModuleUnload
+[ModuleUnload]
 fn UnloadGameScript() { }

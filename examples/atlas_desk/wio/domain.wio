@@ -5,24 +5,31 @@ realm atlas {
     attribute persisted(name: string) for field retain runtime;
     attribute dashboard(label: string) for component retain runtime;
 
-    component Preferences with dashboard("Atlas preferences") {
-        workspacePath: string with persisted("workspacePath");
-        search: string with persisted("search");
-        scanLimit: u64 with persisted("scanLimit");
+    [dashboard("Atlas preferences")]
+    component Preferences {
+        [persisted("workspacePath")]
+        workspacePath: string;
+        [persisted("search")]
+        search: string;
+        [persisted("scanLimit")]
+        scanLimit: u64;
     }
 
-    component KindMetric with dashboard("File kind") {
+    [dashboard("File kind")]
+    component KindMetric {
         name: string;
         count: u64;
     }
 
-    component RecentFile with dashboard("Recent file") {
+    [dashboard("Recent file")]
+    component RecentFile {
         path: string;
         extension: string;
         bytes: u64;
     }
 
-    component WorkspaceSnapshot with dashboard("Workspace snapshot") {
+    [dashboard("Workspace snapshot")]
+    component WorkspaceSnapshot {
         root: string;
         files: u64;
         directories: u64;

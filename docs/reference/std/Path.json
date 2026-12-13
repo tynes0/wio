@@ -1,8 +1,8 @@
 {
   "name": "Path",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Path.wio",
-  "sourceSha256": "1394f933324f9ba0d748df08afe997ff2232b5abd39662226afe2308cf24b88b",
+  "sourceSha256": "6d38db0b1aa681141a3f68f6eb4eedae72430e2f6b88544ee9bfe40325a3eb96",
   "overview": {
     "en": "Path joining, normalization, components, absolute/relative/canonical resolution and filesystem equivalence.",
     "tr": "Yol birleştirme, normalize etme, bileşenler, absolute/relative/canonical çözümleme ve dosya sistemi eşdeğerliği."
@@ -72,13 +72,13 @@
       "qualified": "Std::Path::IsAbsolute",
       "signature": "fn IsAbsolute(path: string) -> bool",
       "visibility": "public",
-      "line": 9,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Test lexical absolute-path form.",
         "tr": "Sözcüksel absolute yol biçimini denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::IsAbsolute)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::IsAbsolute)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -116,13 +116,13 @@
       "qualified": "Std::Path::FileName",
       "signature": "fn FileName(path: string) -> string",
       "visibility": "public",
-      "line": 13,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Extract the final filename component.",
         "tr": "Son dosya adı parçasını alır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::FileName)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::FileName)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -160,13 +160,13 @@
       "qualified": "Std::Path::Stem",
       "signature": "fn Stem(path: string) -> string",
       "visibility": "public",
-      "line": 17,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Extract the filename stem under the platform path rules.",
         "tr": "Platform yol kurallarıyla dosya kök adını alır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Stem)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Stem)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -204,13 +204,13 @@
       "qualified": "Std::Path::Extension",
       "signature": "fn Extension(path: string) -> string",
       "visibility": "public",
-      "line": 21,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Extract the filename extension.",
         "tr": "Dosya uzantısını alır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Extension)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Extension)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -248,13 +248,13 @@
       "qualified": "Std::Path::RootName",
       "signature": "fn RootName(path: string) -> string",
       "visibility": "public",
-      "line": 25,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Extract the platform root-name component.",
         "tr": "Platform root-name parçasını alır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::RootName)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::RootName)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -292,13 +292,13 @@
       "qualified": "Std::Path::RootPath",
       "signature": "fn RootPath(path: string) -> string",
       "visibility": "public",
-      "line": 29,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Extract the path root.",
         "tr": "Yol kökünü alır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::RootPath)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::RootPath)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -336,13 +336,13 @@
       "qualified": "Std::Path::ParentPath",
       "signature": "fn ParentPath(path: string) -> string",
       "visibility": "public",
-      "line": 33,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Extract the parent path lexically.",
         "tr": "Üst yolu sözcüksel alır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::ParentPath)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::ParentPath)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -380,13 +380,13 @@
       "qualified": "Std::Path::Normalize",
       "signature": "fn Normalize(path: string) -> string",
       "visibility": "public",
-      "line": 37,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
         "tr": "Sahibin açık politikasıyla kanonik/normalize gösterim üretir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Normalize)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Normalize)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -424,13 +424,13 @@
       "qualified": "Std::Path::AbsoluteRaw",
       "signature": "fn AbsoluteRaw(path: string) -> string",
       "visibility": "public",
-      "line": 39,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path under the current-base/error contract.",
         "tr": "Mevcut taban/hata sözleşmesiyle absolute yol çözer."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::Absolute)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Absolute)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -468,13 +468,13 @@
       "qualified": "Std::Path::RelativeRaw",
       "signature": "fn RelativeRaw(path: string, base: string) -> string",
       "visibility": "public",
-      "line": 40,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Compute the declared relative path.",
         "tr": "Bildirilen relative yolu hesaplar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::Relative)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Relative)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -523,13 +523,13 @@
       "qualified": "Std::Path::AbsoluteNative",
       "signature": "fn AbsoluteNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 43,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path under the current-base/error contract.",
         "tr": "Mevcut taban/hata sözleşmesiyle absolute yol çözer."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryAbsoluteResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryAbsoluteResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -611,13 +611,13 @@
       "qualified": "Std::Path::CanonicalNative",
       "signature": "fn CanonicalNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 45,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Resolve the filesystem's canonical path and symlinks under its error policy.",
         "tr": "Hata politikasıyla canonical dosya yolu/symlink çözer."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryCanonicalResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryCanonicalResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -699,13 +699,13 @@
       "qualified": "Std::Path::RelativeNative",
       "signature": "fn RelativeNative(path: string, base: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Compute the declared relative path.",
         "tr": "Bildirilen relative yolu hesaplar."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_fs::TryRelativeResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::TryRelativeResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -798,13 +798,13 @@
       "qualified": "Std::Path::Equivalent",
       "signature": "fn Equivalent(left: string, right: string) -> bool",
       "visibility": "public",
-      "line": 51,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Query whether two filesystem paths identify equivalent files.",
         "tr": "İki yolun eşdeğer dosyayı gösterdiğini sorgular."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Equivalent)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Equivalent)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -853,13 +853,13 @@
       "qualified": "Std::Path::Join",
       "signature": "fn Join(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 55,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
         "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Join)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Join)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -908,13 +908,13 @@
       "qualified": "Std::Path::Join3",
       "signature": "fn Join3(first: string, second: string, third: string) -> string",
       "visibility": "public",
-      "line": 59,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
         "tr": "Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::Join3)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::Join3)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -974,13 +974,13 @@
       "qualified": "Std::Path::ChangeExtension",
       "signature": "fn ChangeExtension(path: string, extension: string) -> string",
       "visibility": "public",
-      "line": 63,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Produce a path with the extension changed.",
         "tr": "Uzantısı değiştirilmiş yol üretir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_fs::ChangeExtension)]",
+      "attributes": "[Native, CppName(wio::runtime::std_fs::ChangeExtension)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1029,7 +1029,7 @@
       "qualified": "Std::Path::IsRelative",
       "signature": "fn IsRelative(path: string) -> bool",
       "visibility": "public",
-      "line": 65,
+      "line": 58,
       "modifiers": [],
       "description": {
         "en": "Test lexical relative-path form.",
@@ -1073,7 +1073,7 @@
       "qualified": "Std::Path::PathFailure",
       "signature": "fn PathFailure(code: i32, nativeCode: i64, message: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 69,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Construct the path operation's structured error.",
@@ -1139,7 +1139,7 @@
       "qualified": "Std::Path::Absolute",
       "signature": "fn Absolute(path: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 73,
+      "line": 66,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path under the current-base/error contract.",
@@ -1183,7 +1183,7 @@
       "qualified": "Std::Path::Canonical",
       "signature": "fn Canonical(path: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 79,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Resolve the filesystem's canonical path and symlinks under its error policy.",
@@ -1227,7 +1227,7 @@
       "qualified": "Std::Path::Relative",
       "signature": "fn Relative(path: string, base: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 85,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Compute the declared relative path.",
@@ -1282,7 +1282,7 @@
       "qualified": "Std::Path::HasParent",
       "signature": "fn HasParent(path: string) -> bool",
       "visibility": "public",
-      "line": 91,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Test for a parent-path component.",
@@ -1326,7 +1326,7 @@
       "qualified": "Std::Path::HasExtension",
       "signature": "fn HasExtension(path: string) -> bool",
       "visibility": "public",
-      "line": 95,
+      "line": 88,
       "modifiers": [],
       "description": {
         "en": "Test for an extension component.",
@@ -1370,7 +1370,7 @@
       "qualified": "Std::Path::HasRoot",
       "signature": "fn HasRoot(path: string) -> bool",
       "visibility": "public",
-      "line": 99,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Test for a root component.",
@@ -1414,7 +1414,7 @@
       "qualified": "Std::Path::HasFileName",
       "signature": "fn HasFileName(path: string) -> bool",
       "visibility": "public",
-      "line": 103,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Test for a filename component.",
@@ -1458,7 +1458,7 @@
       "qualified": "Std::Path::Join4",
       "signature": "fn Join4(first: string, second: string, third: string, fourth: string) -> string",
       "visibility": "public",
-      "line": 107,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -1535,7 +1535,7 @@
       "qualified": "Std::Path::Join5",
       "signature": "fn Join5(first: string, second: string, third: string, fourth: string, fifth: string) -> string",
       "visibility": "public",
-      "line": 111,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -1623,7 +1623,7 @@
       "qualified": "Std::Path::JoinAll",
       "signature": "fn JoinAll(parts: string[]) -> string",
       "visibility": "public",
-      "line": 115,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Join the owned child work according to its failure/cancellation contract.",
@@ -1667,7 +1667,7 @@
       "qualified": "Std::Path::FileNameWithoutExtension",
       "signature": "fn FileNameWithoutExtension(path: string) -> string",
       "visibility": "public",
-      "line": 130,
+      "line": 123,
       "modifiers": [],
       "description": {
         "en": "Extract the final filename without its extension.",
@@ -1711,7 +1711,7 @@
       "qualified": "Std::Path::DirectoryName",
       "signature": "fn DirectoryName(path: string) -> string",
       "visibility": "public",
-      "line": 134,
+      "line": 127,
       "modifiers": [],
       "description": {
         "en": "Extract the containing directory path.",
@@ -1755,7 +1755,7 @@
       "qualified": "Std::Path::BaseName",
       "signature": "fn BaseName(path: string) -> string",
       "visibility": "public",
-      "line": 138,
+      "line": 131,
       "modifiers": [],
       "description": {
         "en": "Extract the helper's final filename/base component.",
@@ -1799,7 +1799,7 @@
       "qualified": "Std::Path::RemoveExtension",
       "signature": "fn RemoveExtension(path: string) -> string",
       "visibility": "public",
-      "line": 142,
+      "line": 135,
       "modifiers": [],
       "description": {
         "en": "Produce a path with its extension removed.",
@@ -1843,7 +1843,7 @@
       "qualified": "Std::Path::EnsureExtension",
       "signature": "fn EnsureExtension(path: string, extension: string) -> string",
       "visibility": "public",
-      "line": 146,
+      "line": 139,
       "modifiers": [],
       "description": {
         "en": "Ensure the requested extension under the helper's replacement policy.",
@@ -1898,7 +1898,7 @@
       "qualified": "Std::Path::ReplaceFileName",
       "signature": "fn ReplaceFileName(path: string, fileName: string) -> string",
       "visibility": "public",
-      "line": 154,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Produce a path with a new final filename.",
@@ -1953,7 +1953,7 @@
       "qualified": "Std::Path::ReplaceStem",
       "signature": "fn ReplaceStem(path: string, stem: string) -> string",
       "visibility": "public",
-      "line": 163,
+      "line": 156,
       "modifiers": [],
       "description": {
         "en": "Produce a path with a new filename stem.",
@@ -2008,7 +2008,7 @@
       "qualified": "Std::Path::AbsoluteFrom",
       "signature": "fn AbsoluteFrom(base: string, value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 167,
+      "line": 160,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path using the explicit base.",
@@ -2063,7 +2063,7 @@
       "qualified": "Std::Path::RelativeTo",
       "signature": "fn RelativeTo(path: string, base: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 175,
+      "line": 168,
       "modifiers": [],
       "description": {
         "en": "Compute a path relative to the explicit base.",
@@ -2118,7 +2118,7 @@
       "qualified": "Std::Path::AbsoluteFromRaw",
       "signature": "fn AbsoluteFromRaw(base: string, value: string) -> string",
       "visibility": "public",
-      "line": 179,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path using the explicit base.",
@@ -2173,7 +2173,7 @@
       "qualified": "Std::Path::RelativeToRaw",
       "signature": "fn RelativeToRaw(path: string, base: string) -> string",
       "visibility": "public",
-      "line": 184,
+      "line": 177,
       "modifiers": [],
       "description": {
         "en": "Compute a path relative to the explicit base.",
@@ -2228,7 +2228,7 @@
       "qualified": "Std::Path::TryAbsolute",
       "signature": "fn TryAbsolute(path: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 188,
+      "line": 181,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Resolve an absolute path under the current-base/error contract. Inspect status and output parameters.",
@@ -2283,7 +2283,7 @@
       "qualified": "Std::Path::TryCanonical",
       "signature": "fn TryCanonical(path: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 195,
+      "line": 188,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Resolve the filesystem's canonical path and symlinks under its error policy. Inspect status and output parameters.",
@@ -2338,7 +2338,7 @@
       "qualified": "Std::Path::TryRelative",
       "signature": "fn TryRelative(path: string, base: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 202,
+      "line": 195,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Compute the declared relative path. Inspect status and output parameters.",
@@ -2404,7 +2404,7 @@
       "qualified": "Std::Path::Segments",
       "signature": "fn Segments(path: string) -> string[]",
       "visibility": "public",
-      "line": 209,
+      "line": 202,
       "modifiers": [],
       "description": {
         "en": "Split the path into declared components.",
@@ -2448,7 +2448,7 @@
       "qualified": "Std::Path::Depth",
       "signature": "fn Depth(path: string) -> usize",
       "visibility": "public",
-      "line": 232,
+      "line": 225,
       "modifiers": [],
       "description": {
         "en": "Count path components under the root policy.",
@@ -2492,7 +2492,7 @@
       "qualified": "Std::Path::Ancestor",
       "signature": "fn Ancestor(path: string, levels: usize) -> string",
       "visibility": "public",
-      "line": 236,
+      "line": 229,
       "modifiers": [],
       "description": {
         "en": "Select the declared ancestor level of a path.",

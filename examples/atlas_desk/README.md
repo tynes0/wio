@@ -18,7 +18,7 @@ language demo.
 - `async fn`, `coroutine<string>`, `RunBlocking`, readiness checks,
   cancellation, and a shared task result keep indexing off the UI loop.
 - User-defined typed attributes describe persisted and dashboard fields.
-- Modern `using cpp::header(...)` and postfix `with native, cpp::name(...)`
+- Scoped `using cpp::header(...)` and `[Native, CppName(...)]` declarations
   attributes define the raylib/native boundary.
 - Component extensions calculate health labels, metrics, and filtered views.
 - `Option`, `Result`, Result-pattern matching, exact JSON integers, and

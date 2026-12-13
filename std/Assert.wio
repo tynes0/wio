@@ -2,16 +2,13 @@ realm Std {
     realm Assert {
         using cpp::header("std_assert.h");
 
-        @Native
-        @CppName(wio::runtime::std_assert::Fail)
+        [Native, CppName(wio::runtime::std_assert::Fail)]
         fn Fail(message: string);
 
-        @Native
-        @CppName(wio::runtime::std_assert::Require)
+        [Native, CppName(wio::runtime::std_assert::Require)]
         fn Require(condition: bool, message: string);
 
-        @Native
-        @CppName(wio::runtime::std_assert::Unreachable)
+        [Native, CppName(wio::runtime::std_assert::Unreachable)]
         fn Unreachable(message: string);
 
         fn That(condition: bool, message: string) {

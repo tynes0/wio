@@ -6,9 +6,7 @@ realm Std {
 
         type StatusCode = u8;
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::console::ConsoleStatus)
+        [Native, Type(u8), CppName(wio::runtime::console::ConsoleStatus)]
         enum Status {
             Ok = 0u8,
             Unsupported = 1u8,
@@ -29,9 +27,7 @@ realm Std {
             UnknownError = 16u8
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::console::ConsoleErrorDomain)
+        [Native, Type(u8), CppName(wio::runtime::console::ConsoleErrorDomain)]
         enum ErrorDomain {
             None = 0u8,
             Generic = 1u8,
@@ -42,9 +38,7 @@ realm Std {
             Formatting = 6u8
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::console::ConsoleColor)
+        [Native, Type(u8), CppName(wio::runtime::console::ConsoleColor)]
         enum Color {
             Black = 0u8,
             DarkBlue = 1u8,
@@ -64,9 +58,7 @@ realm Std {
             White = 15u8
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::console::ConsoleEncoding)
+        [Native, Type(u8), CppName(wio::runtime::console::ConsoleEncoding)]
         enum Encoding {
             Unknown = 0u8,
             Utf8 = 1u8,
@@ -74,9 +66,7 @@ realm Std {
             SystemDefault = 3u8
         };
 
-        @Native
-        @Type(i32)
-        @CppName(wio::runtime::console::ConsoleKey)
+        [Native, Type(i32), CppName(wio::runtime::console::ConsoleKey)]
         enum Key {
             None = 0,
             Backspace = 8,
@@ -225,9 +215,7 @@ realm Std {
             OemClear = 254
         };
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::console::ConsoleModifiers)
+        [Native, Type(u8), CppName(wio::runtime::console::ConsoleModifiers)]
         flagset Modifiers {
             None = 0u8,
             Alt = 1u8,
@@ -235,9 +223,7 @@ realm Std {
             Control = 4u8
         };
 
-        @Native
-        @Type(i32)
-        @CppName(wio::runtime::console::ConsoleSpecialKey)
+        [Native, Type(i32), CppName(wio::runtime::console::ConsoleSpecialKey)]
         enum SpecialKey {
             ControlC = 0,
             ControlBreak = 1
@@ -371,40 +357,31 @@ realm Std {
             return (value & mask) != Modifiers::None;
         }
 
-        @Native
-        @CppName(wio::runtime::std_console::ClearLastError)
+        [Native, CppName(wio::runtime::std_console::ClearLastError)]
         fn ClearLastError();
 
-        @Native
-        @CppName(wio::runtime::std_console::LastStatusValue)
+        [Native, CppName(wio::runtime::std_console::LastStatusValue)]
         fn LastStatusCode() -> Status;
 
-        @Native
-        @CppName(wio::runtime::std_console::LastErrorDomainValue)
+        [Native, CppName(wio::runtime::std_console::LastErrorDomainValue)]
         fn LastErrorDomainCode() -> ErrorDomain;
 
-        @Native
-        @CppName(wio::runtime::std_console::LastNativeCode)
+        [Native, CppName(wio::runtime::std_console::LastNativeCode)]
         fn LastNativeCode() -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::LastErrorLine)
+        [Native, CppName(wio::runtime::std_console::LastErrorLine)]
         fn LastErrorLine() -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::LastErrorFile)
+        [Native, CppName(wio::runtime::std_console::LastErrorFile)]
         fn LastErrorFile() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::StatusName)
+        [Native, CppName(wio::runtime::std_console::StatusName)]
         fn StatusName(status: Status) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::ErrorDomainName)
+        [Native, CppName(wio::runtime::std_console::ErrorDomainName)]
         fn ErrorDomainName(domain: ErrorDomain) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::StatusValue)
+        [Native, CppName(wio::runtime::std_console::StatusValue)]
         fn StatusCodeValue(status: Status) -> i32;
 
         fn LastError() -> ErrorInfo {
@@ -436,84 +413,47 @@ realm Std {
             return Std::ErrUnit(LastResultError());
         }
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteValue)
-        @Instantiate(string)
-        @Instantiate(bool)
-        @Instantiate(char)
-        @Instantiate(i8)
-        @Instantiate(i16)
-        @Instantiate(i32)
-        @Instantiate(i64)
-        @Instantiate(u8)
-        @Instantiate(u16)
-        @Instantiate(u32)
-        @Instantiate(u64)
-        @Instantiate(f32)
-        @Instantiate(f64)
-        @Instantiate(text)
+        [Native, CppName(wio::runtime::std_console::WriteValue), Instantiate(string), Instantiate(bool)]
+        [Instantiate(char), Instantiate(i8), Instantiate(i16), Instantiate(i32), Instantiate(i64), Instantiate(u8)]
+        [Instantiate(u16), Instantiate(u32), Instantiate(u64), Instantiate(f32), Instantiate(f64), Instantiate(text)]
         fn PrintRaw<T>(value: T) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteLine)
+        [Native, CppName(wio::runtime::std_console::WriteLine)]
         fn PrintLineRaw() -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteLineValue)
-        @Instantiate(string)
-        @Instantiate(bool)
-        @Instantiate(char)
-        @Instantiate(i8)
-        @Instantiate(i16)
-        @Instantiate(i32)
-        @Instantiate(i64)
-        @Instantiate(u8)
-        @Instantiate(u16)
-        @Instantiate(u32)
-        @Instantiate(u64)
-        @Instantiate(f32)
-        @Instantiate(f64)
-        @Instantiate(text)
+        [Native, CppName(wio::runtime::std_console::WriteLineValue), Instantiate(string), Instantiate(bool)]
+        [Instantiate(char), Instantiate(i8), Instantiate(i16), Instantiate(i32), Instantiate(i64), Instantiate(u8)]
+        [Instantiate(u16), Instantiate(u32), Instantiate(u64), Instantiate(f32), Instantiate(f64), Instantiate(text)]
         fn PrintLineRaw<T>(value: T) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteFormat)
+        [Native, CppName(wio::runtime::std_console::WriteFormat)]
         fn PrintFormatRaw<Args...>(format: string, args: Args...) -> StatusCode;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteLineFormat)
+        [Native, CppName(wio::runtime::std_console::WriteLineFormat)]
         fn PrintLineFormatRaw<Args...>(format: string, args: Args...) -> StatusCode;
 
-        @Native
-        @CppName(wio::runtime::std_console::Format)
+        [Native, CppName(wio::runtime::std_console::Format)]
         fn Format<Args...>(format: string, args: Args...) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteSegment)
+        [Native, CppName(wio::runtime::std_console::WriteSegment)]
         fn WriteSliceRaw(value: string, index: usize, count: usize) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteBuffer)
+        [Native, CppName(wio::runtime::std_console::WriteBuffer)]
         fn WriteBufferRaw(buffer: string, index: i32, count: i32) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteTextDecimal)
+        [Native, CppName(wio::runtime::std_console::WriteTextDecimal)]
         fn WriteDecimalRaw(value: string) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteLineTextDecimal)
+        [Native, CppName(wio::runtime::std_console::WriteLineTextDecimal)]
         fn WriteDecimalLineRaw(value: string) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteErrorText)
+        [Native, CppName(wio::runtime::std_console::WriteErrorText)]
         fn WriteErrorRaw(value: string) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteErrorLine)
+        [Native, CppName(wio::runtime::std_console::WriteErrorLine)]
         fn WriteErrorLineRaw() -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_console::WriteErrorLineText)
+        [Native, CppName(wio::runtime::std_console::WriteErrorLineText)]
         fn WriteErrorLineRaw(value: string) -> i32;
 
         fn PrintSpace() -> UnitResult {
@@ -571,36 +511,28 @@ realm Std {
             return OkUnit();
         }
 
-        @Native
-        @CppName(wio::runtime::std_console::Input)
+        [Native, CppName(wio::runtime::std_console::Input)]
         fn InputRaw(prompt: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::Input)
+        [Native, CppName(wio::runtime::std_console::Input)]
         fn InputRaw() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::InputN)
+        [Native, CppName(wio::runtime::std_console::InputN)]
         fn InputNRaw(count: usize) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::InputChar)
+        [Native, CppName(wio::runtime::std_console::InputChar)]
         fn InputCharRaw(isHidden: bool) -> char;
 
-        @Native
-        @CppName(wio::runtime::std_console::InputChar)
+        [Native, CppName(wio::runtime::std_console::InputChar)]
         fn InputCharRaw() -> char;
 
-        @Native
-        @CppName(wio::runtime::std_console::InputWord)
+        [Native, CppName(wio::runtime::std_console::InputWord)]
         fn InputWordRaw() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::InputUntil)
+        [Native, CppName(wio::runtime::std_console::InputUntil)]
         fn InputUntilRaw(delimiter: char, includeDelimiter: bool) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_console::InputUntil)
+        [Native, CppName(wio::runtime::std_console::InputUntil)]
         fn InputUntilRaw(delimiter: char) -> string;
 
         fn Print<T>(value: T) -> UnitResult {
@@ -819,8 +751,7 @@ realm Std {
             return ForegroundColor();
         }
 
-        @Native
-        @CppName(wio::runtime::std_console::Capabilities)
+        [Native, CppName(wio::runtime::std_console::Capabilities)]
         fn TryCapabilities(
             colors: ref bool,
             cursorPosition: ref bool,
@@ -841,72 +772,203 @@ realm Std {
             treatControlCAsInput: ref bool,
             encodingSet: ref bool) -> StatusCode;
 
-        @Native @CppName(wio::runtime::std_console::GetBackgroundColor) fn TryGetBackgroundColor(color: ref Color) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetBackgroundColor) fn TrySetBackgroundColor(color: Color) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetForegroundColor) fn TryGetForegroundColor(color: ref Color) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetForegroundColor) fn TrySetForegroundColor(color: Color) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetBufferHeight) fn TryGetBufferHeight(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetBufferHeight) fn TrySetBufferHeight(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetBufferWidth) fn TryGetBufferWidth(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetBufferWidth) fn TrySetBufferWidth(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetCapsLock) fn TryGetCapsLock(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetCursorLeft) fn TryGetCursorLeft(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetCursorLeft) fn TrySetCursorLeft(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetCursorSize) fn TryGetCursorSize(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetCursorSize) fn TrySetCursorSize(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetCursorTop) fn TryGetCursorTop(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetCursorTop) fn TrySetCursorTop(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetCursorVisible) fn TryGetCursorVisible(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetCursorVisible) fn TrySetCursorVisible(value: bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetInputEncoding) fn TryGetInputEncoding(value: ref Encoding) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetInputEncoding) fn TrySetInputEncoding(value: Encoding) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetOutputEncoding) fn TryGetOutputEncoding(value: ref Encoding) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetOutputEncoding) fn TrySetOutputEncoding(value: Encoding) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetIsErrorRedirected) fn TryGetIsErrorRedirected(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetIsInputRedirected) fn TryGetIsInputRedirected(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetIsOutputRedirected) fn TryGetIsOutputRedirected(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetKeyAvailable) fn TryGetKeyAvailable(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetLargestWindowHeight) fn TryGetLargestWindowHeight(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetLargestWindowWidth) fn TryGetLargestWindowWidth(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetNumberLock) fn TryGetNumberLock(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetNewLine) fn TryGetNewLine(value: ref string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetNewLine) fn TrySetNewLine(value: string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetTitle) fn TryGetTitle(value: ref string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetTitle) fn TrySetTitle(value: string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetTreatControlCAsInput) fn TryGetTreatControlCAsInput(value: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetTreatControlCAsInput) fn TrySetTreatControlCAsInput(value: bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetWindowHeight) fn TryGetWindowHeight(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetWindowHeight) fn TrySetWindowHeight(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetWindowLeft) fn TryGetWindowLeft(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetWindowLeft) fn TrySetWindowLeft(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetWindowTop) fn TryGetWindowTop(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetWindowTop) fn TrySetWindowTop(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetWindowWidth) fn TryGetWindowWidth(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetWindowWidth) fn TrySetWindowWidth(value: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::Beep) fn TryBeep() -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::Beep) fn TryBeep(frequency: i32, durationMs: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::Clear) fn TryClear() -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::GetCursorPosition) fn TryGetCursorPosition(left: ref i32, top: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::MoveBufferArea) fn TryMoveBufferArea(sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::MoveBufferArea) fn TryMoveBufferArea(sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32, sourceChar: i32, sourceForeColor: Color, sourceBackColor: Color) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::OpenStandardError) fn TryOpenStandardError(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::OpenStandardInput) fn TryOpenStandardInput(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::OpenStandardOutput) fn TryOpenStandardOutput(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::Read) fn TryRead(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ReadCount) fn TryReadCount(count: usize, value: ref string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ReadHidden) fn TryReadHidden(value: ref i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ReadKey) fn TryReadKey(keyChar: ref i32, key: ref Key, modifiers: ref Modifiers) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ReadKey) fn TryReadKey(intercept: bool, keyChar: ref i32, key: ref Key, modifiers: ref Modifiers) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ReadLine) fn TryReadLine(value: ref string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ReadUntil) fn TryReadUntil(delimiter: char, includeDelimiter: bool, value: ref string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ReadWord) fn TryReadWord(value: ref string) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::ResetColor) fn TryResetColor() -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetBufferSize) fn TrySetBufferSize(width: i32, height: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetCursorPosition) fn TrySetCursorPosition(left: i32, top: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetWindowPosition) fn TrySetWindowPosition(left: i32, top: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::SetWindowSize) fn TrySetWindowSize(width: i32, height: i32) -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::FlushError) fn TryFlushError() -> StatusCode;
-        @Native @CppName(wio::runtime::std_console::FlushOut) fn TryFlushOut() -> StatusCode;
+        [Native, CppName(wio::runtime::std_console::GetBackgroundColor)]
+        fn TryGetBackgroundColor(color: ref Color) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetBackgroundColor)]
+        fn TrySetBackgroundColor(color: Color) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetForegroundColor)]
+        fn TryGetForegroundColor(color: ref Color) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetForegroundColor)]
+        fn TrySetForegroundColor(color: Color) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetBufferHeight)]
+        fn TryGetBufferHeight(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetBufferHeight)]
+        fn TrySetBufferHeight(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetBufferWidth)]
+        fn TryGetBufferWidth(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetBufferWidth)]
+        fn TrySetBufferWidth(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetCapsLock)]
+        fn TryGetCapsLock(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetCursorLeft)]
+        fn TryGetCursorLeft(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetCursorLeft)]
+        fn TrySetCursorLeft(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetCursorSize)]
+        fn TryGetCursorSize(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetCursorSize)]
+        fn TrySetCursorSize(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetCursorTop)]
+        fn TryGetCursorTop(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetCursorTop)]
+        fn TrySetCursorTop(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetCursorVisible)]
+        fn TryGetCursorVisible(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetCursorVisible)]
+        fn TrySetCursorVisible(value: bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetInputEncoding)]
+        fn TryGetInputEncoding(value: ref Encoding) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetInputEncoding)]
+        fn TrySetInputEncoding(value: Encoding) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetOutputEncoding)]
+        fn TryGetOutputEncoding(value: ref Encoding) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetOutputEncoding)]
+        fn TrySetOutputEncoding(value: Encoding) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetIsErrorRedirected)]
+        fn TryGetIsErrorRedirected(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetIsInputRedirected)]
+        fn TryGetIsInputRedirected(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetIsOutputRedirected)]
+        fn TryGetIsOutputRedirected(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetKeyAvailable)]
+        fn TryGetKeyAvailable(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetLargestWindowHeight)]
+        fn TryGetLargestWindowHeight(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetLargestWindowWidth)]
+        fn TryGetLargestWindowWidth(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetNumberLock)]
+        fn TryGetNumberLock(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetNewLine)]
+        fn TryGetNewLine(value: ref string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetNewLine)]
+        fn TrySetNewLine(value: string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetTitle)]
+        fn TryGetTitle(value: ref string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetTitle)]
+        fn TrySetTitle(value: string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetTreatControlCAsInput)]
+        fn TryGetTreatControlCAsInput(value: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetTreatControlCAsInput)]
+        fn TrySetTreatControlCAsInput(value: bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetWindowHeight)]
+        fn TryGetWindowHeight(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetWindowHeight)]
+        fn TrySetWindowHeight(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetWindowLeft)]
+        fn TryGetWindowLeft(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetWindowLeft)]
+        fn TrySetWindowLeft(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetWindowTop)]
+        fn TryGetWindowTop(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetWindowTop)]
+        fn TrySetWindowTop(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetWindowWidth)]
+        fn TryGetWindowWidth(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetWindowWidth)]
+        fn TrySetWindowWidth(value: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::Beep)]
+        fn TryBeep() -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::Beep)]
+        fn TryBeep(frequency: i32, durationMs: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::Clear)]
+        fn TryClear() -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::GetCursorPosition)]
+        fn TryGetCursorPosition(left: ref i32, top: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::MoveBufferArea)]
+        fn TryMoveBufferArea(sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::MoveBufferArea)]
+        fn TryMoveBufferArea(sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32, sourceChar: i32, sourceForeColor: Color, sourceBackColor: Color) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::OpenStandardError)]
+        fn TryOpenStandardError(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::OpenStandardInput)]
+        fn TryOpenStandardInput(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::OpenStandardOutput)]
+        fn TryOpenStandardOutput(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::Read)]
+        fn TryRead(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ReadCount)]
+        fn TryReadCount(count: usize, value: ref string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ReadHidden)]
+        fn TryReadHidden(value: ref i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ReadKey)]
+        fn TryReadKey(keyChar: ref i32, key: ref Key, modifiers: ref Modifiers) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ReadKey)]
+        fn TryReadKey(intercept: bool, keyChar: ref i32, key: ref Key, modifiers: ref Modifiers) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ReadLine)]
+        fn TryReadLine(value: ref string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ReadUntil)]
+        fn TryReadUntil(delimiter: char, includeDelimiter: bool, value: ref string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ReadWord)]
+        fn TryReadWord(value: ref string) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::ResetColor)]
+        fn TryResetColor() -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetBufferSize)]
+        fn TrySetBufferSize(width: i32, height: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetCursorPosition)]
+        fn TrySetCursorPosition(left: i32, top: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetWindowPosition)]
+        fn TrySetWindowPosition(left: i32, top: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::SetWindowSize)]
+        fn TrySetWindowSize(width: i32, height: i32) -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::FlushError)]
+        fn TryFlushError() -> StatusCode;
+
+        [Native, CppName(wio::runtime::std_console::FlushOut)]
+        fn TryFlushOut() -> StatusCode;
 
         fn Capabilities() -> Result<CapabilitiesInfo> {
             mut result: CapabilitiesInfo = CapabilitiesInfo();

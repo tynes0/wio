@@ -3,8 +3,8 @@ use Std::Console as Console;
 realm native {
     using cpp::header("playground_native.h");
 
-    fn InitialValue() -> i32
-        with native, cpp::name(wio_playground::InitialValue);
+    [Native, CppName(wio_playground::InitialValue)]
+    fn InitialValue() -> i32;
 }
 
 fn Entry() -> i32 {

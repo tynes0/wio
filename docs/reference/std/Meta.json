@@ -1,8 +1,8 @@
 {
   "name": "Meta",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Meta.wio",
-  "sourceSha256": "2ccf3f1aa67f93e084407074d5d69a12d0d7e8483d13468deb1994441356ca90",
+  "sourceSha256": "e86bd8acf3b5e8888866ff59d3cbd32512e781f17ea7e1f0d409ffa131029d46",
   "overview": {
     "en": "Compile-time type/value pack queries and typed pack-storage access.",
     "tr": "Derleme zamanı tür/değer pack sorguları ve tür denetimli pack depolama erişimi."
@@ -251,13 +251,13 @@
       "qualified": "Std::Meta::TypeCount",
       "signature": "fn TypeCount<Ts...>() -> usize",
       "visibility": "public",
-      "line": 16,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Count the declared generic type pack.",
         "tr": "Bildirilen generic tür pack'ini sayar."
       },
-      "attributes": "[Native]\n        [CppName(wio::meta::CountTypesValue)]",
+      "attributes": "[Native, CppName(wio::meta::CountTypesValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -285,13 +285,13 @@
       "qualified": "Std::Meta::ContainsType",
       "signature": "fn ContainsType<T, Ts...>() -> bool",
       "visibility": "public",
-      "line": 20,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Test membership in the declared type pack.",
         "tr": "Tür pack üyeliğini denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::meta::ContainsTypeValue)]",
+      "attributes": "[Native, CppName(wio::meta::ContainsTypeValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -320,13 +320,13 @@
       "qualified": "Std::Meta::AllSame",
       "signature": "fn AllSame<Ts...>() -> bool",
       "visibility": "public",
-      "line": 24,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Test whether the declared pack types are all identical.",
         "tr": "Pack türlerinin tümünün aynı olduğunu denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::meta::AllSameTypeValue)]",
+      "attributes": "[Native, CppName(wio::meta::AllSameTypeValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -354,13 +354,13 @@
       "qualified": "Std::Meta::IndexOf",
       "signature": "fn IndexOf<T, Ts...>() -> isize",
       "visibility": "public",
-      "line": 28,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Find the first matching position under this sequence's index contract.",
         "tr": "Dizinin indis sözleşmesine göre ilk eşleşme konumunu bulur."
       },
-      "attributes": "[Native]\n        [CppName(wio::meta::IndexOfTypeValue)]",
+      "attributes": "[Native, CppName(wio::meta::IndexOfTypeValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -389,13 +389,13 @@
       "qualified": "Std::Meta::UniqueCount",
       "signature": "fn UniqueCount<Ts...>() -> usize",
       "visibility": "public",
-      "line": 32,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Count distinct declared pack types/values under the operation contract.",
         "tr": "Sözleşmeye göre farklı pack tür/değerlerini sayar."
       },
-      "attributes": "[Native]\n        [CppName(wio::meta::UniqueTypeCountValue)]",
+      "attributes": "[Native, CppName(wio::meta::UniqueTypeCountValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -423,7 +423,7 @@
       "qualified": "Std::Meta::CountValues",
       "signature": "fn CountValues<Args...>(args: Args...) -> usize",
       "visibility": "public",
-      "line": 34,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Count the supplied value-pack items.",
@@ -469,7 +469,7 @@
       "qualified": "Std::Meta::FirstValue",
       "signature": "fn FirstValue<Args...>(args: Args...) -> Args[0usize]",
       "visibility": "public",
-      "line": 38,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Return the first value in the compile-time-shaped argument pack; that index must exist.",
@@ -515,7 +515,7 @@
       "qualified": "Std::Meta::SecondValue",
       "signature": "fn SecondValue<Args...>(args: Args...) -> Args[SecondIndex]",
       "visibility": "public",
-      "line": 42,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Retrieve the second const/value-pack item.",
@@ -561,7 +561,7 @@
       "qualified": "Std::Meta::LastValue",
       "signature": "fn LastValue<Args...>(args: Args...) -> Args[Args.size - 1usize]",
       "visibility": "public",
-      "line": 46,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Retrieve the value belonging to the largest key.",
@@ -607,7 +607,7 @@
       "qualified": "Std::Meta::PenultimateValue",
       "signature": "fn PenultimateValue<Args...>(args: Args...) -> Args[Args.size - PenultimateDistance]",
       "visibility": "public",
-      "line": 50,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Retrieve the value-pack item before the last.",
@@ -653,7 +653,7 @@
       "qualified": "Std::Meta::Types",
       "signature": "object Types<Ts...>",
       "visibility": "public",
-      "line": 54,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -679,7 +679,7 @@
       "qualified": "Std::Meta::Types::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 55,
+      "line": 50,
       "modifiers": [
         "public"
       ],
@@ -713,7 +713,7 @@
       "qualified": "Std::Meta::Types::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 59,
+      "line": 54,
       "modifiers": [
         "public"
       ],
@@ -747,7 +747,7 @@
       "qualified": "Std::Meta::Types::Contains",
       "signature": "fn Contains<T>() -> bool",
       "visibility": "public",
-      "line": 63,
+      "line": 58,
       "modifiers": [
         "public"
       ],
@@ -783,7 +783,7 @@
       "qualified": "Std::Meta::Types::AllSame",
       "signature": "fn AllSame() -> bool",
       "visibility": "public",
-      "line": 67,
+      "line": 62,
       "modifiers": [
         "public"
       ],
@@ -817,7 +817,7 @@
       "qualified": "Std::Meta::Types::IndexOf",
       "signature": "fn IndexOf<T>() -> isize",
       "visibility": "public",
-      "line": 71,
+      "line": 66,
       "modifiers": [
         "public"
       ],
@@ -853,7 +853,7 @@
       "qualified": "Std::Meta::Types::UniqueCount",
       "signature": "fn UniqueCount() -> usize",
       "visibility": "public",
-      "line": 75,
+      "line": 70,
       "modifiers": [
         "public"
       ],
@@ -887,7 +887,7 @@
       "qualified": "Std::Meta::Values",
       "signature": "object Values<Args...>",
       "visibility": "public",
-      "line": 80,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -913,7 +913,7 @@
       "qualified": "Std::Meta::Values::data",
       "signature": "pack data: Args...",
       "visibility": "public",
-      "line": 81,
+      "line": 76,
       "modifiers": [
         "public",
         "pack"
@@ -940,7 +940,7 @@
       "qualified": "Std::Meta::Values::OnConstruct",
       "signature": "fn OnConstruct(args: Args...)",
       "visibility": "public",
-      "line": 83,
+      "line": 78,
       "modifiers": [
         "public"
       ],
@@ -986,7 +986,7 @@
       "qualified": "Std::Meta::Values::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 87,
+      "line": 82,
       "modifiers": [
         "public"
       ],
@@ -1020,7 +1020,7 @@
       "qualified": "Std::Meta::Values::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 91,
+      "line": 86,
       "modifiers": [
         "public"
       ],
@@ -1054,7 +1054,7 @@
       "qualified": "Std::Meta::Values::First",
       "signature": "fn First() -> Args[0usize]",
       "visibility": "public",
-      "line": 95,
+      "line": 90,
       "modifiers": [
         "public"
       ],
@@ -1088,7 +1088,7 @@
       "qualified": "Std::Meta::Values::Second",
       "signature": "fn Second() -> Args[SecondIndex]",
       "visibility": "public",
-      "line": 99,
+      "line": 94,
       "modifiers": [
         "public"
       ],
@@ -1122,7 +1122,7 @@
       "qualified": "Std::Meta::Values::Last",
       "signature": "fn Last() -> Args[Args.size - 1usize]",
       "visibility": "public",
-      "line": 103,
+      "line": 98,
       "modifiers": [
         "public"
       ],
@@ -1156,7 +1156,7 @@
       "qualified": "Std::Meta::Values::Penultimate",
       "signature": "fn Penultimate() -> Args[Args.size - PenultimateDistance]",
       "visibility": "public",
-      "line": 107,
+      "line": 102,
       "modifiers": [
         "public"
       ],
@@ -1190,7 +1190,7 @@
       "qualified": "Std::Meta::Values::Set",
       "signature": "fn Set(args: Args...)",
       "visibility": "public",
-      "line": 111,
+      "line": 106,
       "modifiers": [
         "public"
       ],
@@ -1236,7 +1236,7 @@
       "qualified": "Std::Meta::Values::ReplaceFirst",
       "signature": "fn ReplaceFirst(value: Args[0usize])",
       "visibility": "public",
-      "line": 115,
+      "line": 110,
       "modifiers": [
         "public"
       ],
@@ -1282,7 +1282,7 @@
       "qualified": "Std::Meta::Values::ReplaceSecond",
       "signature": "fn ReplaceSecond(value: Args[SecondIndex])",
       "visibility": "public",
-      "line": 119,
+      "line": 114,
       "modifiers": [
         "public"
       ],
@@ -1328,7 +1328,7 @@
       "qualified": "Std::Meta::Values::ReplaceLast",
       "signature": "fn ReplaceLast(value: Args[Args.size - 1usize])",
       "visibility": "public",
-      "line": 123,
+      "line": 118,
       "modifiers": [
         "public"
       ],
@@ -1374,7 +1374,7 @@
       "qualified": "Std::Meta::Values::ReplacePenultimate",
       "signature": "fn ReplacePenultimate(value: Args[Args.size - PenultimateDistance])",
       "visibility": "public",
-      "line": 127,
+      "line": 122,
       "modifiers": [
         "public"
       ],
@@ -1420,7 +1420,7 @@
       "qualified": "Std::Types",
       "signature": "type Types<Ts...> = Meta::Types<Ts...>",
       "visibility": "public",
-      "line": 133,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1446,7 +1446,7 @@
       "qualified": "Std::Values",
       "signature": "type Values<Args...> = Meta::Values<Args...>",
       "visibility": "public",
-      "line": 134,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

@@ -71,56 +71,56 @@ realm Std {
             public fn Value() -> T { return self.value; }
         }
 
-        fn Sleep(milliseconds: u64) -> coroutine<void>
-            with native, cpp::name(wio::runtime::AsyncSleep);
+        [Native, CppName(wio::runtime::AsyncSleep)]
+        fn Sleep(milliseconds: u64) -> coroutine<void>;
 
-        fn Yield() -> coroutine<void>
-            with native, cpp::name(wio::runtime::AsyncYield);
+        [Native, CppName(wio::runtime::AsyncYield)]
+        fn Yield() -> coroutine<void>;
 
-        fn BindMain()
-            with native, cpp::name(wio::runtime::BindAsyncMainExecutor);
+        [Native, CppName(wio::runtime::BindAsyncMainExecutor)]
+        fn BindMain();
 
-        fn DrainMain() -> u64
-            with native, cpp::name(wio::runtime::DrainAsyncMainExecutor);
+        [Native, CppName(wio::runtime::DrainAsyncMainExecutor)]
+        fn DrainMain() -> u64;
 
-        fn MainPendingCount() -> u64
-            with native, cpp::name(wio::runtime::AsyncMainPendingCount);
+        [Native, CppName(wio::runtime::AsyncMainPendingCount)]
+        fn MainPendingCount() -> u64;
 
-        fn IsMainThread() -> bool
-            with native, cpp::name(wio::runtime::IsAsyncMainThread);
+        [Native, CppName(wio::runtime::IsAsyncMainThread)]
+        fn IsMainThread() -> bool;
 
-        fn BlockOn<T>(task: coroutine<T>) -> T
-            with native, cpp::name(wio::runtime::BlockOn);
+        [Native, CppName(wio::runtime::BlockOn)]
+        fn BlockOn<T>(task: coroutine<T>) -> T;
 
-        fn BlockOn(task: coroutine<void>)
-            with native, cpp::name(wio::runtime::BlockOn);
+        [Native, CppName(wio::runtime::BlockOn)]
+        fn BlockOn(task: coroutine<void>);
 
-        fn Start<T>(task: coroutine<T>) -> coroutine<T>
-            with native, cpp::name(wio::runtime::StartAsync);
+        [Native, CppName(wio::runtime::StartAsync)]
+        fn Start<T>(task: coroutine<T>) -> coroutine<T>;
 
-        fn IsReady<T>(task: coroutine<T>) -> bool
-            with native, cpp::name(wio::runtime::AsyncReady);
+        [Native, CppName(wio::runtime::AsyncReady)]
+        fn IsReady<T>(task: coroutine<T>) -> bool;
 
-        fn IsCancelled<T>(task: coroutine<T>) -> bool
-            with native, cpp::name(wio::runtime::AsyncCancelledStatus);
+        [Native, CppName(wio::runtime::AsyncCancelledStatus)]
+        fn IsCancelled<T>(task: coroutine<T>) -> bool;
 
-        fn IsFaulted<T>(task: coroutine<T>) -> bool
-            with native, cpp::name(wio::runtime::AsyncFaulted);
+        [Native, CppName(wio::runtime::AsyncFaulted)]
+        fn IsFaulted<T>(task: coroutine<T>) -> bool;
 
-        fn FailureMessage<T>(task: coroutine<T>) -> string
-            with native, cpp::name(wio::runtime::AsyncFailureMessage);
+        [Native, CppName(wio::runtime::AsyncFailureMessage)]
+        fn FailureMessage<T>(task: coroutine<T>) -> string;
 
-        fn WaitFor<T>(task: coroutine<T>, milliseconds: u64) -> bool
-            with native, cpp::name(wio::runtime::AsyncWaitFor);
+        [Native, CppName(wio::runtime::AsyncWaitFor)]
+        fn WaitFor<T>(task: coroutine<T>, milliseconds: u64) -> bool;
 
-        fn Cancel<T>(task: coroutine<T>)
-            with native, cpp::name(wio::runtime::CancelAsync);
+        [Native, CppName(wio::runtime::CancelAsync)]
+        fn Cancel<T>(task: coroutine<T>);
 
-        fn CancelAfter<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<void>
-            with native, cpp::name(wio::runtime::CancelAfter);
+        [Native, CppName(wio::runtime::CancelAfter)]
+        fn CancelAfter<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<void>;
 
-        fn Detach<T>(task: coroutine<T>)
-            with native, cpp::name(wio::runtime::DetachAsync);
+        [Native, CppName(wio::runtime::DetachAsync)]
+        fn Detach<T>(task: coroutine<T>);
 
         fn Poll<T>(task: coroutine<T>) -> TaskPoll<T> {
             if (IsCancelled(task)) {
@@ -148,29 +148,29 @@ realm Std {
             return VoidTaskPoll(TaskStatus::ready, "");
         }
 
-        fn Run<T>([Attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>
-            with native, cpp::name(wio::runtime::RunAsync);
+        [Native, CppName(wio::runtime::RunAsync)]
+        fn Run<T>([Attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
 
-        fn Run([Attribute::NativeCallback("retained", "any")] action: fn()) -> coroutine<void>
-            with native, cpp::name(wio::runtime::RunAsync);
+        [Native, CppName(wio::runtime::RunAsync)]
+        fn Run([Attribute::NativeCallback("retained", "any")] action: fn()) -> coroutine<void>;
 
-        fn RunBlocking<T>([Attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>
-            with native, cpp::name(wio::runtime::RunBlockingAsync);
+        [Native, CppName(wio::runtime::RunBlockingAsync)]
+        fn RunBlocking<T>([Attribute::NativeCallback("retained", "any")] action: fn() -> T) -> coroutine<T>;
 
-        fn RunBlocking([Attribute::NativeCallback("retained", "any")] action: fn()) -> coroutine<void>
-            with native, cpp::name(wio::runtime::RunBlockingAsync);
+        [Native, CppName(wio::runtime::RunBlockingAsync)]
+        fn RunBlocking([Attribute::NativeCallback("retained", "any")] action: fn()) -> coroutine<void>;
 
-        fn All<T>(tasks: coroutine<T>[]) -> coroutine<T[]>
-            with native, cpp::name(wio::runtime::WhenAll);
+        [Native, CppName(wio::runtime::WhenAll)]
+        fn All<T>(tasks: coroutine<T>[]) -> coroutine<T[]>;
 
-        fn All(tasks: coroutine<void>[]) -> coroutine<void>
-            with native, cpp::name(wio::runtime::WhenAll);
+        [Native, CppName(wio::runtime::WhenAll)]
+        fn All(tasks: coroutine<void>[]) -> coroutine<void>;
 
-        fn Any<T>(tasks: coroutine<T>[]) -> coroutine<usize>
-            with native, cpp::name(wio::runtime::WhenAny);
+        [Native, CppName(wio::runtime::WhenAny)]
+        fn Any<T>(tasks: coroutine<T>[]) -> coroutine<usize>;
 
-        fn Race<T>(tasks: coroutine<T>[]) -> coroutine<T>
-            with native, cpp::name(wio::runtime::Race);
+        [Native, CppName(wio::runtime::Race)]
+        fn Race<T>(tasks: coroutine<T>[]) -> coroutine<T>;
 
         async fn Select<T>(tasks: coroutine<T>[]) -> Selection<T> {
             let winner = await Any<T>(tasks);
@@ -183,11 +183,11 @@ realm Std {
             return Selection<T>(winner, value);
         }
 
-        fn Timeout<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<T>
-            with native, cpp::name(wio::runtime::WithTimeout);
+        [Native, CppName(wio::runtime::WithTimeout)]
+        fn Timeout<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<T>;
 
-        fn Timeout(task: coroutine<void>, milliseconds: u64) -> coroutine<void>
-            with native, cpp::name(wio::runtime::WithTimeout);
+        [Native, CppName(wio::runtime::WithTimeout)]
+        fn Timeout(task: coroutine<void>, milliseconds: u64) -> coroutine<void>;
 
         realm Detail {
             async fn PresentWhenReady<T>(task: coroutine<T>) -> Std::Option<T> {
@@ -240,32 +240,32 @@ realm Std {
             return completed;
         }
 
-        fn WorkerCount() -> u64
-            with native, cpp::name(wio::runtime::AsyncWorkerCount);
+        [Native, CppName(wio::runtime::AsyncWorkerCount)]
+        fn WorkerCount() -> u64;
 
-        fn BlockingWorkerCount() -> u64
-            with native, cpp::name(wio::runtime::AsyncBlockingWorkerCount);
+        [Native, CppName(wio::runtime::AsyncBlockingWorkerCount)]
+        fn BlockingWorkerCount() -> u64;
 
-        fn BlockingQueueCapacity() -> u64
-            with native, cpp::name(wio::runtime::AsyncBlockingQueueCapacity);
+        [Native, CppName(wio::runtime::AsyncBlockingQueueCapacity)]
+        fn BlockingQueueCapacity() -> u64;
 
-        fn BlockingPendingCount() -> u64
-            with native, cpp::name(wio::runtime::AsyncBlockingPendingCount);
+        [Native, CppName(wio::runtime::AsyncBlockingPendingCount)]
+        fn BlockingPendingCount() -> u64;
 
-        fn IoWorkerCount() -> u64
-            with native, cpp::name(wio::runtime::AsyncIoWorkerCount);
+        [Native, CppName(wio::runtime::AsyncIoWorkerCount)]
+        fn IoWorkerCount() -> u64;
 
-        fn IoQueueCapacity() -> u64
-            with native, cpp::name(wio::runtime::AsyncIoQueueCapacity);
+        [Native, CppName(wio::runtime::AsyncIoQueueCapacity)]
+        fn IoQueueCapacity() -> u64;
 
-        fn IoPendingCount() -> u64
-            with native, cpp::name(wio::runtime::AsyncIoPendingCount);
+        [Native, CppName(wio::runtime::AsyncIoPendingCount)]
+        fn IoPendingCount() -> u64;
 
-        fn IsRuntimeRunning() -> bool
-            with native, cpp::name(wio::runtime::AsyncRuntimeRunning);
+        [Native, CppName(wio::runtime::AsyncRuntimeRunning)]
+        fn IsRuntimeRunning() -> bool;
 
-        fn ShutdownRuntime()
-            with native, cpp::name(wio::runtime::ShutdownAsyncRuntime);
+        [Native, CppName(wio::runtime::ShutdownAsyncRuntime)]
+        fn ShutdownRuntime();
 
         type CancellationToken = Concurrency::CancellationToken;
 
@@ -453,50 +453,50 @@ realm Std {
             public fn OnDestruct() { self.Close(); }
         }
 
-        fn ScopeCreate() -> opaque
-            with native, cpp::name(wio::runtime::AsyncScopeCreate);
+        [Native, CppName(wio::runtime::AsyncScopeCreate)]
+        fn ScopeCreate() -> opaque;
 
-        fn ScopeDestroy(handle: opaque)
-            with native, cpp::name(wio::runtime::AsyncScopeDestroy);
+        [Native, CppName(wio::runtime::AsyncScopeDestroy)]
+        fn ScopeDestroy(handle: opaque);
 
-        fn ScopeSpawn<T>(handle: opaque, task: coroutine<T>) -> coroutine<T>
-            with native, cpp::name(wio::runtime::AsyncScopeSpawn);
+        [Native, CppName(wio::runtime::AsyncScopeSpawn)]
+        fn ScopeSpawn<T>(handle: opaque, task: coroutine<T>) -> coroutine<T>;
 
+        [Native, CppName(wio::runtime::AsyncScopeRun)]
         fn ScopeRun<T>(
             handle: opaque,
             [Attribute::NativeCallback("retained", "any")] action: fn() -> T
-        ) -> coroutine<T>
-            with native, cpp::name(wio::runtime::AsyncScopeRun);
+        ) -> coroutine<T>;
 
-        fn ScopeRun(handle: opaque, [Attribute::NativeCallback("retained", "any")] action: fn()) -> coroutine<void>
-            with native, cpp::name(wio::runtime::AsyncScopeRun);
+        [Native, CppName(wio::runtime::AsyncScopeRun)]
+        fn ScopeRun(handle: opaque, [Attribute::NativeCallback("retained", "any")] action: fn()) -> coroutine<void>;
 
+        [Native, CppName(wio::runtime::AsyncScopeRunBlocking)]
         fn ScopeRunBlocking<T>(
             handle: opaque,
             [Attribute::NativeCallback("retained", "any")] action: fn() -> T
-        ) -> coroutine<T>
-            with native, cpp::name(wio::runtime::AsyncScopeRunBlocking);
+        ) -> coroutine<T>;
 
+        [Native, CppName(wio::runtime::AsyncScopeRunBlocking)]
         fn ScopeRunBlocking(
             handle: opaque,
             [Attribute::NativeCallback("retained", "any")] action: fn()
-        ) -> coroutine<void>
-            with native, cpp::name(wio::runtime::AsyncScopeRunBlocking);
+        ) -> coroutine<void>;
 
-        fn ScopeJoin(handle: opaque) -> coroutine<void>
-            with native, cpp::name(wio::runtime::AsyncScopeJoin);
+        [Native, CppName(wio::runtime::AsyncScopeJoin)]
+        fn ScopeJoin(handle: opaque) -> coroutine<void>;
 
-        fn ScopeCancel(handle: opaque)
-            with native, cpp::name(wio::runtime::AsyncScopeCancel);
+        [Native, CppName(wio::runtime::AsyncScopeCancel)]
+        fn ScopeCancel(handle: opaque);
 
-        fn ScopeCount(handle: opaque) -> u64
-            with native, cpp::name(wio::runtime::AsyncScopeCount);
+        [Native, CppName(wio::runtime::AsyncScopeCount)]
+        fn ScopeCount(handle: opaque) -> u64;
 
-        fn ScopeClosed(handle: opaque) -> bool
-            with native, cpp::name(wio::runtime::AsyncScopeClosed);
+        [Native, CppName(wio::runtime::AsyncScopeClosed)]
+        fn ScopeClosed(handle: opaque) -> bool;
 
-        fn ScopeDeadline(handle: opaque, milliseconds: u64) -> bool
-            with native, cpp::name(wio::runtime::AsyncScopeDeadline);
+        [Native, CppName(wio::runtime::AsyncScopeDeadline)]
+        fn ScopeDeadline(handle: opaque, milliseconds: u64) -> bool;
 
         object Scope {
             private handle: opaque;
@@ -570,7 +570,7 @@ realm Std {
             return not token.IsCancelled();
         }
 
-        @From(Send, Sync)
+        [From(Send, Sync)]
         object Dispatcher {
             private gate: Concurrency::Mutex;
             private actions: fn()[];

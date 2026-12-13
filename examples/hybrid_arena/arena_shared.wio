@@ -20,7 +20,7 @@ realm arena {
             }
         }
 
-        @GenerateCtors
+        [GenerateCtors]
         object Unit {
             protected codename: string;
             protected state: EncounterState;
@@ -61,9 +61,7 @@ realm arena {
             }
         }
 
-        @From(arena::model::Unit)
-        @From(arena::model::IDamageable)
-        @Default(public)
+        [From(arena::model::Unit), From(arena::model::IDamageable), Default(public)]
         object Boss {
             title: string;
             berserkThreshold: i32;

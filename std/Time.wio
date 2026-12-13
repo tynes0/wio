@@ -41,40 +41,31 @@ realm Std {
             }
         }
 
-        @Native
-        @CppName(wio::runtime::std_time::UnixSeconds)
+        [Native, CppName(wio::runtime::std_time::UnixSeconds)]
         fn UnixSeconds() -> i64;
 
-        @Native
-        @CppName(wio::runtime::std_time::UnixMilliseconds)
+        [Native, CppName(wio::runtime::std_time::UnixMilliseconds)]
         fn UnixMilliseconds() -> i64;
 
-        @Native
-        @CppName(wio::runtime::std_time::UnixNanoseconds)
+        [Native, CppName(wio::runtime::std_time::UnixNanoseconds)]
         fn UnixNanoseconds() -> i64;
 
-        @Native
-        @CppName(wio::runtime::std_time::MonotonicNanoseconds)
+        [Native, CppName(wio::runtime::std_time::MonotonicNanoseconds)]
         fn MonotonicNanoseconds() -> i64;
 
-        @Native
-        @CppName(wio::runtime::std_time::SleepMilliseconds)
+        [Native, CppName(wio::runtime::std_time::SleepMilliseconds)]
         fn SleepMilliseconds(milliseconds: u64);
 
-        @Native
-        @CppName(wio::runtime::std_time::SleepNanoseconds)
+        [Native, CppName(wio::runtime::std_time::SleepNanoseconds)]
         fn SleepNanoseconds(nanoseconds: u64);
 
-        @Native
-        @CppName(wio::runtime::std_time::IsLeapYear)
+        [Native, CppName(wio::runtime::std_time::IsLeapYear)]
         fn IsLeapYear(year: i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_time::DaysInMonth)
+        [Native, CppName(wio::runtime::std_time::DaysInMonth)]
         fn DaysInMonth(year: i32, month: i32) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_time::BreakDown)
+        [Native, CppName(wio::runtime::std_time::BreakDown)]
         fn BreakDownNative(
             unixMilliseconds: i64,
             local: bool,
@@ -88,8 +79,7 @@ realm Std {
             weekDay: ref i32,
             yearDay: ref i32) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_time::ToUnixMilliseconds)
+        [Native, CppName(wio::runtime::std_time::ToUnixMilliseconds)]
         fn ToUnixMillisecondsNative(
             year: i32,
             month: i32,
@@ -101,14 +91,14 @@ realm Std {
             local: bool,
             value: ref i64) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_time::FormatIso8601)
+        [Native, CppName(wio::runtime::std_time::FormatIso8601)]
         fn FormatIso8601(unixMilliseconds: i64, local: bool) -> string;
 
-        fn Format(unixMilliseconds: i64, local: bool, pattern: string) -> string
-            with native, cpp::name(wio::runtime::std_time::Format);
-        fn LocalUtcOffsetMinutes(unixMilliseconds: i64) -> i32
-            with native, cpp::name(wio::runtime::std_time::LocalUtcOffsetMinutes);
+        [Native, CppName(wio::runtime::std_time::Format)]
+        fn Format(unixMilliseconds: i64, local: bool, pattern: string) -> string;
+
+        [Native, CppName(wio::runtime::std_time::LocalUtcOffsetMinutes)]
+        fn LocalUtcOffsetMinutes(unixMilliseconds: i64) -> i32;
 
         fn Nanoseconds(value: i64) -> Duration {
             mut result = Duration();

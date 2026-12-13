@@ -1,8 +1,8 @@
 {
   "name": "Strings",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Strings.wio",
-  "sourceSha256": "410c8261ae036bedb82cfdcb757258c9f059d3a7b20b00be0680318b4dd11c1f",
+  "sourceSha256": "c16d202f30d47bca1d7d16cd93b305c81d945f14a9d3636d148145927b7f7efa",
   "overview": {
     "en": "Byte-string searching, slicing, whitespace/case handling, splitting/joining and copy-producing edits.",
     "tr": "Byte-string arama, dilimleme, boşluk/harf işlemi, bölme/birleştirme ve kopya üreten düzenleme."
@@ -72,13 +72,13 @@
       "qualified": "Std::Strings::IsAscii",
       "signature": "fn IsAscii(value: string) -> bool",
       "visibility": "public",
-      "line": 9,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Test the ASCII range of the declared character/text input.",
         "tr": "Karakter/metin girdisinin ASCII aralığını denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringIsAscii)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringIsAscii)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -116,13 +116,13 @@
       "qualified": "Std::Strings::EqualsIgnoreCase",
       "signature": "fn EqualsIgnoreCase(left: string, right: string) -> bool",
       "visibility": "public",
-      "line": 13,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Test byte-string equality ignoring case under this module's rules.",
         "tr": "Modül kurallarıyla harf duyarsız byte-string eşitliği denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringEqualsIgnoreCase)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringEqualsIgnoreCase)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -171,13 +171,13 @@
       "qualified": "Std::Strings::Compare",
       "signature": "fn Compare(left: string, right: string) -> i32",
       "visibility": "public",
-      "line": 17,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Compare values using the module's declared ordering result.",
         "tr": "Modülün sıralama sonucuyla değerleri karşılaştırır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCompare)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringCompare)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -226,13 +226,13 @@
       "qualified": "Std::Strings::CompareIgnoreCase",
       "signature": "fn CompareIgnoreCase(left: string, right: string) -> i32",
       "visibility": "public",
-      "line": 21,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Compare byte strings without case distinction under this module's rules.",
         "tr": "Modül kurallarıyla byte string'i harf duyarsız karşılaştırır."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCompareIgnoreCase)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringCompareIgnoreCase)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -281,13 +281,13 @@
       "qualified": "Std::Strings::ContainsIgnoreCase",
       "signature": "fn ContainsIgnoreCase(value: string, target: string) -> bool",
       "visibility": "public",
-      "line": 25,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Search byte strings ignoring case under this module's rules.",
         "tr": "Modül kurallarıyla harf duyarsız byte-string arar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringContainsIgnoreCase)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringContainsIgnoreCase)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -336,13 +336,13 @@
       "qualified": "Std::Strings::StartsWithIgnoreCase",
       "signature": "fn StartsWithIgnoreCase(value: string, prefix: string) -> bool",
       "visibility": "public",
-      "line": 29,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Test the prefix under the module's case-insensitive rules.",
         "tr": "Modülün harf duyarsız kurallarıyla öneki denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringStartsWithIgnoreCase)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringStartsWithIgnoreCase)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -391,13 +391,13 @@
       "qualified": "Std::Strings::EndsWithIgnoreCase",
       "signature": "fn EndsWithIgnoreCase(value: string, suffix: string) -> bool",
       "visibility": "public",
-      "line": 33,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Test the suffix under the module's case-insensitive rules.",
         "tr": "Modülün harf duyarsız kurallarıyla soneki denetler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringEndsWithIgnoreCase)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringEndsWithIgnoreCase)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -446,13 +446,13 @@
       "qualified": "Std::Strings::CountOccurrences",
       "signature": "fn CountOccurrences(value: string, needle: string) -> usize",
       "visibility": "public",
-      "line": 37,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Count matches under the declared occurrence/overlap policy.",
         "tr": "Bildirilen oluşum/örtüşme politikasıyla eşleşmeleri sayar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCountOccurrences)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringCountOccurrences)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -501,13 +501,13 @@
       "qualified": "Std::Strings::SplitWhitespace",
       "signature": "fn SplitWhitespace(value: string) -> string[]",
       "visibility": "public",
-      "line": 41,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Split using the module's whitespace classification.",
         "tr": "Modülün boşluk sınıflandırmasıyla böler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringSplitWhitespace)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringSplitWhitespace)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -545,13 +545,13 @@
       "qualified": "Std::Strings::CollapseWhitespace",
       "signature": "fn CollapseWhitespace(value: string) -> string",
       "visibility": "public",
-      "line": 45,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Collapse whitespace runs under the module's byte rules.",
         "tr": "Modülün byte kurallarıyla boşluk dizilerini birleştirir."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_text::StringCollapseWhitespace)]",
+      "attributes": "[Native, CppName(wio::runtime::std_text::StringCollapseWhitespace)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -589,7 +589,7 @@
       "qualified": "Std::Strings::Count",
       "signature": "fn Count(value: string) -> usize",
       "visibility": "public",
-      "line": 47,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Report the number of contained items.",
@@ -633,7 +633,7 @@
       "qualified": "Std::Strings::Empty",
       "signature": "fn Empty(value: string) -> bool",
       "visibility": "public",
-      "line": 51,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Test whether the contained sequence has no items.",
@@ -677,7 +677,7 @@
       "qualified": "Std::Strings::IsEmpty",
       "signature": "fn IsEmpty(value: string) -> bool",
       "visibility": "public",
-      "line": 55,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Test whether the value has no available payload/items.",
@@ -721,7 +721,7 @@
       "qualified": "Std::Strings::IsNullOrWhiteSpace",
       "signature": "fn IsNullOrWhiteSpace(value: string) -> bool",
       "visibility": "public",
-      "line": 59,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Test empty/whitespace string content according to the actual string type contract.",
@@ -765,7 +765,7 @@
       "qualified": "Std::Strings::Contains",
       "signature": "fn Contains(value: string, target: string) -> bool",
       "visibility": "public",
-      "line": 63,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Test membership using the supported comparison contract.",
@@ -820,7 +820,7 @@
       "qualified": "Std::Strings::ContainsChar",
       "signature": "fn ContainsChar(value: string, target: char) -> bool",
       "visibility": "public",
-      "line": 67,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Test whether the byte character occurs.",
@@ -875,7 +875,7 @@
       "qualified": "Std::Strings::StartsWith",
       "signature": "fn StartsWith(value: string, prefix: string) -> bool",
       "visibility": "public",
-      "line": 71,
+      "line": 61,
       "modifiers": [],
       "description": {
         "en": "Test the supplied prefix.",
@@ -930,7 +930,7 @@
       "qualified": "Std::Strings::EndsWith",
       "signature": "fn EndsWith(value: string, suffix: string) -> bool",
       "visibility": "public",
-      "line": 75,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Test the supplied suffix.",
@@ -985,7 +985,7 @@
       "qualified": "Std::Strings::IndexOf",
       "signature": "fn IndexOf(value: string, target: string) -> usize",
       "visibility": "public",
-      "line": 79,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Find the first matching position under this sequence's index contract.",
@@ -1040,7 +1040,7 @@
       "qualified": "Std::Strings::LastIndexOf",
       "signature": "fn LastIndexOf(value: string, target: string) -> usize",
       "visibility": "public",
-      "line": 83,
+      "line": 73,
       "modifiers": [],
       "description": {
         "en": "Find the last matching position under this sequence's index contract.",
@@ -1095,7 +1095,7 @@
       "qualified": "Std::Strings::IndexOfChar",
       "signature": "fn IndexOfChar(value: string, target: char) -> usize",
       "visibility": "public",
-      "line": 87,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Find the first byte-character position or the declared not-found value.",
@@ -1150,7 +1150,7 @@
       "qualified": "Std::Strings::LastIndexOfChar",
       "signature": "fn LastIndexOfChar(value: string, target: char) -> usize",
       "visibility": "public",
-      "line": 91,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Find the last byte-character position or the not-found value.",
@@ -1205,7 +1205,7 @@
       "qualified": "Std::Strings::FirstOr",
       "signature": "fn FirstOr(value: string, fallback: char) -> char",
       "visibility": "public",
-      "line": 95,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element, or the supplied fallback when empty.",
@@ -1260,7 +1260,7 @@
       "qualified": "Std::Strings::LastOr",
       "signature": "fn LastOr(value: string, fallback: char) -> char",
       "visibility": "public",
-      "line": 99,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element, or the supplied fallback when empty.",
@@ -1315,7 +1315,7 @@
       "qualified": "Std::Strings::GetOr",
       "signature": "fn GetOr(value: string, index: usize, fallback: char) -> char",
       "visibility": "public",
-      "line": 106,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected value or use the supplied fallback.",
@@ -1381,7 +1381,7 @@
       "qualified": "Std::Strings::First",
       "signature": "fn First(value: string) -> Std::Option<char>",
       "visibility": "public",
-      "line": 110,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element using the declared empty-value contract.",
@@ -1425,7 +1425,7 @@
       "qualified": "Std::Strings::Last",
       "signature": "fn Last(value: string) -> Std::Option<char>",
       "visibility": "public",
-      "line": 115,
+      "line": 105,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element using the declared empty-value contract.",
@@ -1469,7 +1469,7 @@
       "qualified": "Std::Strings::Get",
       "signature": "fn Get(value: string, index: usize) -> Std::Option<char>",
       "visibility": "public",
-      "line": 120,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -1524,7 +1524,7 @@
       "qualified": "Std::Strings::At",
       "signature": "fn At(value: string, index: usize) -> char",
       "visibility": "public",
-      "line": 124,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
@@ -1579,7 +1579,7 @@
       "qualified": "Std::Strings::Slice",
       "signature": "fn Slice(value: string, start: usize) -> string",
       "visibility": "public",
-      "line": 128,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Select a bounded start/count region; count is not an end index.",
@@ -1634,7 +1634,7 @@
       "qualified": "Std::Strings::Slice",
       "signature": "fn Slice(value: string, start: usize, count: usize) -> string",
       "visibility": "public",
-      "line": 132,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Select a bounded start/count region; count is not an end index.",
@@ -1700,7 +1700,7 @@
       "qualified": "Std::Strings::SliceFrom",
       "signature": "fn SliceFrom(value: string, start: usize) -> string",
       "visibility": "public",
-      "line": 136,
+      "line": 126,
       "modifiers": [],
       "description": {
         "en": "Select contents from the supplied starting index.",
@@ -1755,7 +1755,7 @@
       "qualified": "Std::Strings::Take",
       "signature": "fn Take(value: string, count: usize) -> string",
       "visibility": "public",
-      "line": 140,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Select up to the requested number of leading elements.",
@@ -1810,7 +1810,7 @@
       "qualified": "Std::Strings::Skip",
       "signature": "fn Skip(value: string, count: usize) -> string",
       "visibility": "public",
-      "line": 144,
+      "line": 134,
       "modifiers": [],
       "description": {
         "en": "Skip the requested leading elements and retain the remainder.",
@@ -1865,7 +1865,7 @@
       "qualified": "Std::Strings::Left",
       "signature": "fn Left(value: string, count: usize) -> string",
       "visibility": "public",
-      "line": 148,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Return the leftward vector or leading string segment according to the owner.",
@@ -1920,7 +1920,7 @@
       "qualified": "Std::Strings::Right",
       "signature": "fn Right(value: string, count: usize) -> string",
       "visibility": "public",
-      "line": 152,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Return the rightward vector or trailing string segment according to the owner.",
@@ -1975,7 +1975,7 @@
       "qualified": "Std::Strings::RemovePrefix",
       "signature": "fn RemovePrefix(value: string, prefix: string) -> string",
       "visibility": "public",
-      "line": 156,
+      "line": 146,
       "modifiers": [],
       "description": {
         "en": "Remove a matching prefix under this helper's unchanged-input policy.",
@@ -2030,7 +2030,7 @@
       "qualified": "Std::Strings::RemoveSuffix",
       "signature": "fn RemoveSuffix(value: string, suffix: string) -> string",
       "visibility": "public",
-      "line": 163,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Remove a matching suffix under this helper's unchanged-input policy.",
@@ -2085,7 +2085,7 @@
       "qualified": "Std::Strings::EnsurePrefix",
       "signature": "fn EnsurePrefix(value: string, prefix: string) -> string",
       "visibility": "public",
-      "line": 170,
+      "line": 160,
       "modifiers": [],
       "description": {
         "en": "Return content with the prefix present without blindly duplicating it.",
@@ -2140,7 +2140,7 @@
       "qualified": "Std::Strings::EnsureSuffix",
       "signature": "fn EnsureSuffix(value: string, suffix: string) -> string",
       "visibility": "public",
-      "line": 177,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Return content with the suffix present without blindly duplicating it.",
@@ -2195,7 +2195,7 @@
       "qualified": "Std::Strings::BeforeFirst",
       "signature": "fn BeforeFirst(value: string, separator: string) -> string",
       "visibility": "public",
-      "line": 184,
+      "line": 174,
       "modifiers": [],
       "description": {
         "en": "Select text before the first delimiter under the missing-delimiter policy.",
@@ -2250,7 +2250,7 @@
       "qualified": "Std::Strings::AfterFirst",
       "signature": "fn AfterFirst(value: string, separator: string) -> string",
       "visibility": "public",
-      "line": 192,
+      "line": 182,
       "modifiers": [],
       "description": {
         "en": "Select text after the first delimiter under the missing-delimiter policy.",
@@ -2305,7 +2305,7 @@
       "qualified": "Std::Strings::BeforeLast",
       "signature": "fn BeforeLast(value: string, separator: string) -> string",
       "visibility": "public",
-      "line": 200,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Select text before the last delimiter under the missing-delimiter policy.",
@@ -2360,7 +2360,7 @@
       "qualified": "Std::Strings::AfterLast",
       "signature": "fn AfterLast(value: string, separator: string) -> string",
       "visibility": "public",
-      "line": 208,
+      "line": 198,
       "modifiers": [],
       "description": {
         "en": "Select text after the last delimiter under the missing-delimiter policy.",
@@ -2415,7 +2415,7 @@
       "qualified": "Std::Strings::Trim",
       "signature": "fn Trim(value: string) -> string",
       "visibility": "public",
-      "line": 216,
+      "line": 206,
       "modifiers": [],
       "description": {
         "en": "Remove whitespace at both ends and return the result.",
@@ -2459,7 +2459,7 @@
       "qualified": "Std::Strings::TrimStart",
       "signature": "fn TrimStart(value: string) -> string",
       "visibility": "public",
-      "line": 220,
+      "line": 210,
       "modifiers": [],
       "description": {
         "en": "Remove leading whitespace and return the result.",
@@ -2503,7 +2503,7 @@
       "qualified": "Std::Strings::TrimEnd",
       "signature": "fn TrimEnd(value: string) -> string",
       "visibility": "public",
-      "line": 224,
+      "line": 214,
       "modifiers": [],
       "description": {
         "en": "Remove trailing whitespace and return the result.",
@@ -2547,7 +2547,7 @@
       "qualified": "Std::Strings::ToLower",
       "signature": "fn ToLower(value: string) -> string",
       "visibility": "public",
-      "line": 228,
+      "line": 218,
       "modifiers": [],
       "description": {
         "en": "Produce lowercase under the module's byte/Unicode contract.",
@@ -2591,7 +2591,7 @@
       "qualified": "Std::Strings::ToUpper",
       "signature": "fn ToUpper(value: string) -> string",
       "visibility": "public",
-      "line": 232,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Produce uppercase under the module's byte/Unicode contract.",
@@ -2635,7 +2635,7 @@
       "qualified": "Std::Strings::Capitalize",
       "signature": "fn Capitalize(value: string) -> string",
       "visibility": "public",
-      "line": 236,
+      "line": 226,
       "modifiers": [],
       "description": {
         "en": "Apply the module's initial-character capitalization.",
@@ -2679,7 +2679,7 @@
       "qualified": "Std::Strings::Uncapitalize",
       "signature": "fn Uncapitalize(value: string) -> string",
       "visibility": "public",
-      "line": 243,
+      "line": 233,
       "modifiers": [],
       "description": {
         "en": "Apply the module's initial-character lowercasing.",
@@ -2723,7 +2723,7 @@
       "qualified": "Std::Strings::Truncate",
       "signature": "fn Truncate(value: string, maxLength: usize) -> string",
       "visibility": "public",
-      "line": 250,
+      "line": 240,
       "modifiers": [],
       "description": {
         "en": "Limit string content under the declared length/suffix policy.",
@@ -2778,7 +2778,7 @@
       "qualified": "Std::Strings::Truncate",
       "signature": "fn Truncate(value: string, maxLength: usize, suffix: string) -> string",
       "visibility": "public",
-      "line": 257,
+      "line": 247,
       "modifiers": [],
       "description": {
         "en": "Limit string content under the declared length/suffix policy.",
@@ -2844,7 +2844,7 @@
       "qualified": "Std::Strings::Replace",
       "signature": "fn Replace(value: string, needle: string, replacement: string) -> string",
       "visibility": "public",
-      "line": 267,
+      "line": 257,
       "modifiers": [],
       "description": {
         "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
@@ -2910,7 +2910,7 @@
       "qualified": "Std::Strings::ReplaceFirst",
       "signature": "fn ReplaceFirst(value: string, needle: string, replacement: string) -> string",
       "visibility": "public",
-      "line": 271,
+      "line": 261,
       "modifiers": [],
       "description": {
         "en": "Replace the first matching substring.",
@@ -2976,7 +2976,7 @@
       "qualified": "Std::Strings::Repeat",
       "signature": "fn Repeat(value: string, count: usize) -> string",
       "visibility": "public",
-      "line": 275,
+      "line": 265,
       "modifiers": [],
       "description": {
         "en": "Repeat the supplied value/content the requested number of times.",
@@ -3031,7 +3031,7 @@
       "qualified": "Std::Strings::Split",
       "signature": "fn Split(value: string, separator: string) -> string[]",
       "visibility": "public",
-      "line": 279,
+      "line": 269,
       "modifiers": [],
       "description": {
         "en": "Split contents according to the declared delimiter/pattern contract.",
@@ -3086,7 +3086,7 @@
       "qualified": "Std::Strings::Lines",
       "signature": "fn Lines(value: string) -> string[]",
       "visibility": "public",
-      "line": 283,
+      "line": 273,
       "modifiers": [],
       "description": {
         "en": "Split text into line values.",
@@ -3130,7 +3130,7 @@
       "qualified": "Std::Strings::PadLeft",
       "signature": "fn PadLeft(value: string, width: usize, fill: char) -> string",
       "visibility": "public",
-      "line": 287,
+      "line": 277,
       "modifiers": [],
       "description": {
         "en": "Pad the leading side up to the requested byte width.",
@@ -3196,7 +3196,7 @@
       "qualified": "Std::Strings::PadRight",
       "signature": "fn PadRight(value: string, width: usize, fill: char) -> string",
       "visibility": "public",
-      "line": 291,
+      "line": 281,
       "modifiers": [],
       "description": {
         "en": "Pad the trailing side up to the requested byte width.",
@@ -3262,7 +3262,7 @@
       "qualified": "Std::Strings::Reversed",
       "signature": "fn Reversed(value: string) -> string",
       "visibility": "public",
-      "line": 295,
+      "line": 285,
       "modifiers": [],
       "description": {
         "en": "Produce a copy in reverse sequence order.",
@@ -3306,7 +3306,7 @@
       "qualified": "Std::Strings::Join",
       "signature": "fn Join(values: string[], separator: string) -> string",
       "visibility": "public",
-      "line": 299,
+      "line": 289,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -3361,7 +3361,7 @@
       "qualified": "Std::Strings::Concat",
       "signature": "fn Concat(values: string[]) -> string",
       "visibility": "public",
-      "line": 303,
+      "line": 293,
       "modifiers": [],
       "description": {
         "en": "Combine sequences in source order into the declared result.",
@@ -3405,7 +3405,7 @@
       "qualified": "Std::Strings::Appended",
       "signature": "fn Appended(target: string, value: string) -> string",
       "visibility": "public",
-      "line": 307,
+      "line": 297,
       "modifiers": [],
       "description": {
         "en": "Produce a value with the supplied content appended.",
@@ -3460,7 +3460,7 @@
       "qualified": "Std::Strings::Pushed",
       "signature": "fn Pushed(target: string, value: char) -> string",
       "visibility": "public",
-      "line": 313,
+      "line": 303,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Add an item according to the container's insertion convention.",
@@ -3515,7 +3515,7 @@
       "qualified": "Std::Strings::Inserted",
       "signature": "fn Inserted(target: string, index: usize, value: string) -> string",
       "visibility": "public",
-      "line": 319,
+      "line": 309,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Insert an item/value at the supplied position or into a set.",
@@ -3581,7 +3581,7 @@
       "qualified": "Std::Strings::Erased",
       "signature": "fn Erased(target: string, index: usize, count: usize) -> string",
       "visibility": "public",
-      "line": 325,
+      "line": 315,
       "modifiers": [],
       "description": {
         "en": "Produce a copy with the supplied byte range removed.",

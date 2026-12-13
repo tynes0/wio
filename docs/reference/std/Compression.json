@@ -1,6 +1,6 @@
 {
   "name": "Compression",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Compression.wio",
   "sourceSha256": "4ef336ca186871aae9f568c099fefc49c51cd36afbe1806e30ea6e560b38931d",
   "overview": {

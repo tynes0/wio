@@ -1,8 +1,8 @@
 {
   "name": "Regex",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Regex.wio",
-  "sourceSha256": "5a3ba970c86e12f8cfdcc8c2ccf5da2f66378ed0eb8263a70f9117593285125c",
+  "sourceSha256": "d442d2b3e66361c61bc71e3b6fc5eb9def8e5fff931319c326b1cd88fde51831",
   "overview": {
     "en": "Regular-expression matching/search/replacement/splitting, detailed captures and bounded-safety helpers.",
     "tr": "Regex eşleme/arama/değiştirme/bölme, ayrıntılı capture ve sınırlı güvenlik yardımcıları."
@@ -72,13 +72,13 @@
       "qualified": "Std::RegularExpressions::Error",
       "signature": "enum Error",
       "visibility": "public",
-      "line": 10,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
         "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
       },
-      "attributes": "[Native]\n        [Type(u8)]\n        [CppName(wio::runtime::std_regex::RegexError)]",
+      "attributes": "[Native, Type(u8), CppName(wio::runtime::std_regex::RegexError)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -96,7 +96,7 @@
       "qualified": "Std::RegularExpressions::Error::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 11,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -120,7 +120,7 @@
       "qualified": "Std::RegularExpressions::Error::invalid_pattern",
       "signature": "invalid_pattern = 1u8",
       "visibility": "public",
-      "line": 12,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -144,7 +144,7 @@
       "qualified": "Std::RegularExpressions::Error::runtime_error",
       "signature": "runtime_error = 2u8",
       "visibility": "public",
-      "line": 13,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -168,7 +168,7 @@
       "qualified": "Std::RegularExpressions::Error::limit_exceeded",
       "signature": "limit_exceeded = 3u8",
       "visibility": "public",
-      "line": 14,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -192,7 +192,7 @@
       "qualified": "Std::RegularExpressions::Capture",
       "signature": "component Capture",
       "visibility": "public",
-      "line": 17,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -216,7 +216,7 @@
       "qualified": "Std::RegularExpressions::Capture::matched",
       "signature": "matched: bool",
       "visibility": "public",
-      "line": 18,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -240,7 +240,7 @@
       "qualified": "Std::RegularExpressions::Capture::byteIndex",
       "signature": "byteIndex: usize",
       "visibility": "public",
-      "line": 19,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -264,7 +264,7 @@
       "qualified": "Std::RegularExpressions::Capture::byteLength",
       "signature": "byteLength: usize",
       "visibility": "public",
-      "line": 20,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -288,7 +288,7 @@
       "qualified": "Std::RegularExpressions::Capture::value",
       "signature": "value: string",
       "visibility": "public",
-      "line": 21,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -312,7 +312,7 @@
       "qualified": "Std::RegularExpressions::Match",
       "signature": "component Match",
       "visibility": "public",
-      "line": 24,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -336,7 +336,7 @@
       "qualified": "Std::RegularExpressions::Match::found",
       "signature": "found: bool",
       "visibility": "public",
-      "line": 25,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -360,7 +360,7 @@
       "qualified": "Std::RegularExpressions::Match::index",
       "signature": "index: usize",
       "visibility": "public",
-      "line": 26,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -384,7 +384,7 @@
       "qualified": "Std::RegularExpressions::Match::length",
       "signature": "length: usize",
       "visibility": "public",
-      "line": 27,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -408,7 +408,7 @@
       "qualified": "Std::RegularExpressions::Match::value",
       "signature": "value: string",
       "visibility": "public",
-      "line": 28,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -432,7 +432,7 @@
       "qualified": "Std::RegularExpressions::Match::groups",
       "signature": "groups: string[]",
       "visibility": "public",
-      "line": 29,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -456,7 +456,7 @@
       "qualified": "Std::RegularExpressions::Match::captures",
       "signature": "captures: Capture[]",
       "visibility": "public",
-      "line": 30,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -480,13 +480,13 @@
       "qualified": "Std::RegularExpressions::ErrorName",
       "signature": "fn ErrorName(error: Error) -> string",
       "visibility": "public",
-      "line": 35,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Map the module's error discriminator to a readable name.",
         "tr": "Modülün hata ayırıcısını okunabilir ada eşler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::ToString)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::ToString)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -524,13 +524,13 @@
       "qualified": "Std::RegularExpressions::ErrorCode",
       "signature": "fn ErrorCode(error: Error) -> i32",
       "visibility": "public",
-      "line": 39,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
         "tr": "Modülün sabit sayısal hata kodunu sunar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::ErrorValue)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::ErrorValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -568,13 +568,13 @@
       "qualified": "Std::RegularExpressions::TryIsMatchNative",
       "signature": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string) -> bool",
       "visibility": "public",
-      "line": 43,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Test regex matching while preserving invalid-pattern errors. Inspect status and output parameters.",
         "tr": "İşlemi dener: Geçersiz desen hatasını koruyarak regex eşleşmesini denetler. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryIsMatch)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::TryIsMatch)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -667,13 +667,13 @@
       "qualified": "Std::RegularExpressions::TryFindNative",
       "signature": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string) -> bool",
       "visibility": "public",
-      "line": 53,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Search for a matching value using this overload's absence contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Bu overload'ın yokluk sözleşmesiyle eşleşen değer arar. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryFind)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::TryFind)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -810,13 +810,13 @@
       "qualified": "Std::RegularExpressions::TryFindAllNative",
       "signature": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string) -> bool",
       "visibility": "public",
-      "line": 67,
+      "line": 60,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Find matches according to the declared result/capture contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Sonuç/capture sözleşmesiyle eşleşmeleri bulur. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryFindAll)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::TryFindAll)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -909,13 +909,13 @@
       "qualified": "Std::RegularExpressions::TryFindAllDetailedNative",
       "signature": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string) -> bool",
       "visibility": "public",
-      "line": 75,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Return detailed regex matches and captures. Inspect status and output parameters.",
         "tr": "İşlemi dener: Ayrıntılı regex eşleşme ve capture döndürür. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_regex::TryFindAllDetailed)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::TryFindAllDetailed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1107,13 +1107,13 @@
       "qualified": "Std::RegularExpressions::TryReplaceNative",
       "signature": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string) -> bool",
       "visibility": "public",
-      "line": 95,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Produce or apply the replacement according to this overload's receiver/result contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Bu overload'ın alıcı/sonuç sözleşmesine göre değiştirmeyi üretir veya uygular. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TryReplace)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::TryReplace)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1217,13 +1217,13 @@
       "qualified": "Std::RegularExpressions::TrySplitNative",
       "signature": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string) -> bool",
       "visibility": "public",
-      "line": 106,
+      "line": 97,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Split contents according to the declared delimiter/pattern contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Bildirilen ayırıcı/desen sözleşmesiyle içeriği böler. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::TrySplit)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::TrySplit)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1316,13 +1316,13 @@
       "qualified": "Std::RegularExpressions::Escape",
       "signature": "fn Escape(value: string) -> string",
       "visibility": "public",
-      "line": 116,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Escape text for the module's regex/JSON syntax.",
         "tr": "Metni modülün regex/JSON sözdizimi için escape eder."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_regex::Escape)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::Escape)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1360,13 +1360,13 @@
       "qualified": "Std::RegularExpressions::PatternLooksSafe",
       "signature": "fn PatternLooksSafe(pattern: string) -> bool",
       "visibility": "public",
-      "line": 118,
+      "line": 109,
       "modifiers": [],
       "description": {
         "en": "Apply a heuristic regex-pattern safety check, not a proof of bounded execution.",
         "tr": "Sınırlı yürütme kanıtı değil sezgisel regex güvenliği denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_regex::PatternLooksSafe)]",
+      "attributes": "[Native, CppName(wio::runtime::std_regex::PatternLooksSafe)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1404,7 +1404,7 @@
       "qualified": "Std::RegularExpressions::Limits",
       "signature": "component Limits",
       "visibility": "public",
-      "line": 121,
+      "line": 111,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -1428,7 +1428,7 @@
       "qualified": "Std::RegularExpressions::Limits::maxInputBytes",
       "signature": "maxInputBytes: usize",
       "visibility": "public",
-      "line": 122,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1452,7 +1452,7 @@
       "qualified": "Std::RegularExpressions::Limits::maxPatternBytes",
       "signature": "maxPatternBytes: usize",
       "visibility": "public",
-      "line": 123,
+      "line": 113,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1476,7 +1476,7 @@
       "qualified": "Std::RegularExpressions::Limits::maxMatches",
       "signature": "maxMatches: usize",
       "visibility": "public",
-      "line": 124,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1500,7 +1500,7 @@
       "qualified": "Std::RegularExpressions::Limits::maxCaptureGroups",
       "signature": "maxCaptureGroups: usize",
       "visibility": "public",
-      "line": 125,
+      "line": 115,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1524,7 +1524,7 @@
       "qualified": "Std::RegularExpressions::DefaultLimits",
       "signature": "fn DefaultLimits() -> Limits",
       "visibility": "public",
-      "line": 128,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Construct the module's default operation limits.",
@@ -1556,7 +1556,7 @@
       "qualified": "Std::RegularExpressions::CheckSafety",
       "signature": "fn CheckSafety(input: string, pattern: string, limits: Limits) -> Std::UnitResult",
       "visibility": "public",
-      "line": 137,
+      "line": 127,
       "modifiers": [],
       "description": {
         "en": "Validate a pattern/input against the declared limits.",
@@ -1622,7 +1622,7 @@
       "qualified": "Std::RegularExpressions::IsMatchSafe",
       "signature": "fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 149,
+      "line": 139,
       "modifiers": [],
       "description": {
         "en": "Apply declared regex safety limits before matching.",
@@ -1688,7 +1688,7 @@
       "qualified": "Std::RegularExpressions::MakeError",
       "signature": "fn MakeError(error: Error, message: string) -> Std::ResultError",
       "visibility": "public",
-      "line": 155,
+      "line": 145,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -1743,7 +1743,7 @@
       "qualified": "Std::RegularExpressions::IsMatch",
       "signature": "fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 163,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Test regex matching while preserving invalid-pattern errors.",
@@ -1809,7 +1809,7 @@
       "qualified": "Std::RegularExpressions::IsMatch",
       "signature": "fn IsMatch(input: string, pattern: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 173,
+      "line": 163,
       "modifiers": [],
       "description": {
         "en": "Test regex matching while preserving invalid-pattern errors.",
@@ -1864,7 +1864,7 @@
       "qualified": "Std::RegularExpressions::Find",
       "signature": "fn Find(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match>",
       "visibility": "public",
-      "line": 177,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Search for a matching value using this overload's absence contract.",
@@ -1930,7 +1930,7 @@
       "qualified": "Std::RegularExpressions::Find",
       "signature": "fn Find(input: string, pattern: string) -> Std::Result<Match>",
       "visibility": "public",
-      "line": 197,
+      "line": 187,
       "modifiers": [],
       "description": {
         "en": "Search for a matching value using this overload's absence contract.",
@@ -1985,7 +1985,7 @@
       "qualified": "Std::RegularExpressions::FindAll",
       "signature": "fn FindAll(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 201,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Find matches according to the declared result/capture contract.",
@@ -2051,7 +2051,7 @@
       "qualified": "Std::RegularExpressions::FindAll",
       "signature": "fn FindAll(input: string, pattern: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 211,
+      "line": 201,
       "modifiers": [],
       "description": {
         "en": "Find matches according to the declared result/capture contract.",
@@ -2106,7 +2106,7 @@
       "qualified": "Std::RegularExpressions::FindAllMatchesSafe",
       "signature": "fn FindAllMatchesSafe( input: string, pattern: string, ignoreCase: bool, limits: Limits ) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 215,
+      "line": 205,
       "modifiers": [],
       "description": {
         "en": "Return detailed matches after declared safety checks.",
@@ -2183,7 +2183,7 @@
       "qualified": "Std::RegularExpressions::FindAllMatches",
       "signature": "fn FindAllMatches(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 283,
+      "line": 273,
       "modifiers": [],
       "description": {
         "en": "Return detailed regex matches and captures.",
@@ -2249,7 +2249,7 @@
       "qualified": "Std::RegularExpressions::FindAllMatches",
       "signature": "fn FindAllMatches(input: string, pattern: string) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 287,
+      "line": 277,
       "modifiers": [],
       "description": {
         "en": "Return detailed regex matches and captures.",
@@ -2304,7 +2304,7 @@
       "qualified": "Std::RegularExpressions::Replace",
       "signature": "fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> Std::Result<string>",
       "visibility": "public",
-      "line": 291,
+      "line": 281,
       "modifiers": [],
       "description": {
         "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
@@ -2381,7 +2381,7 @@
       "qualified": "Std::RegularExpressions::Replace",
       "signature": "fn Replace(input: string, pattern: string, replacement: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 301,
+      "line": 291,
       "modifiers": [],
       "description": {
         "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
@@ -2447,7 +2447,7 @@
       "qualified": "Std::RegularExpressions::Split",
       "signature": "fn Split(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 305,
+      "line": 295,
       "modifiers": [],
       "description": {
         "en": "Split contents according to the declared delimiter/pattern contract.",
@@ -2513,7 +2513,7 @@
       "qualified": "Std::RegularExpressions::Split",
       "signature": "fn Split(input: string, pattern: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 315,
+      "line": 305,
       "modifiers": [],
       "description": {
         "en": "Split contents according to the declared delimiter/pattern contract.",
@@ -2568,7 +2568,7 @@
       "qualified": "Std::RegularExpressions::Regex",
       "signature": "object Regex",
       "visibility": "public",
-      "line": 319,
+      "line": 309,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2592,7 +2592,7 @@
       "qualified": "Std::RegularExpressions::Regex::pattern",
       "signature": "pattern: string",
       "visibility": "private",
-      "line": 320,
+      "line": 310,
       "modifiers": [
         "private"
       ],
@@ -2618,7 +2618,7 @@
       "qualified": "Std::RegularExpressions::Regex::ignoreCase",
       "signature": "ignoreCase: bool",
       "visibility": "private",
-      "line": 321,
+      "line": 311,
       "modifiers": [
         "private"
       ],
@@ -2644,7 +2644,7 @@
       "qualified": "Std::RegularExpressions::Regex::OnConstruct",
       "signature": "fn OnConstruct(pattern: string)",
       "visibility": "public",
-      "line": 323,
+      "line": 313,
       "modifiers": [
         "public"
       ],
@@ -2690,7 +2690,7 @@
       "qualified": "Std::RegularExpressions::Regex::OnConstruct",
       "signature": "fn OnConstruct(pattern: string, ignoreCase: bool)",
       "visibility": "public",
-      "line": 328,
+      "line": 318,
       "modifiers": [
         "public"
       ],
@@ -2747,7 +2747,7 @@
       "qualified": "Std::RegularExpressions::Regex::IsMatch",
       "signature": "fn IsMatch(input: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 333,
+      "line": 323,
       "modifiers": [
         "public"
       ],
@@ -2793,7 +2793,7 @@
       "qualified": "Std::RegularExpressions::Regex::Find",
       "signature": "fn Find(input: string) -> Std::Result<Match>",
       "visibility": "public",
-      "line": 337,
+      "line": 327,
       "modifiers": [
         "public"
       ],
@@ -2839,7 +2839,7 @@
       "qualified": "Std::RegularExpressions::Regex::FindAll",
       "signature": "fn FindAll(input: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 341,
+      "line": 331,
       "modifiers": [
         "public"
       ],
@@ -2885,7 +2885,7 @@
       "qualified": "Std::RegularExpressions::Regex::FindAllMatches",
       "signature": "fn FindAllMatches(input: string) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 345,
+      "line": 335,
       "modifiers": [
         "public"
       ],
@@ -2931,7 +2931,7 @@
       "qualified": "Std::RegularExpressions::Regex::Replace",
       "signature": "fn Replace(input: string, replacement: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 349,
+      "line": 339,
       "modifiers": [
         "public"
       ],
@@ -2988,7 +2988,7 @@
       "qualified": "Std::RegularExpressions::Regex::Split",
       "signature": "fn Split(input: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 353,
+      "line": 343,
       "modifiers": [
         "public"
       ],
@@ -3034,7 +3034,7 @@
       "qualified": "Std::Regex",
       "signature": "type Regex = RegularExpressions::Regex",
       "visibility": "public",
-      "line": 358,
+      "line": 348,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3058,7 +3058,7 @@
       "qualified": "Std::RegexError",
       "signature": "type RegexError = RegularExpressions::Error",
       "visibility": "public",
-      "line": 359,
+      "line": 349,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3082,7 +3082,7 @@
       "qualified": "Std::RegexCapture",
       "signature": "type RegexCapture = RegularExpressions::Capture",
       "visibility": "public",
-      "line": 360,
+      "line": 350,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3106,7 +3106,7 @@
       "qualified": "Std::RegexMatch",
       "signature": "type RegexMatch = RegularExpressions::Match",
       "visibility": "public",
-      "line": 361,
+      "line": 351,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3130,7 +3130,7 @@
       "qualified": "Std::RegexLimits",
       "signature": "type RegexLimits = RegularExpressions::Limits",
       "visibility": "public",
-      "line": 362,
+      "line": 352,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

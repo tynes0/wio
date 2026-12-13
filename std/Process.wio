@@ -6,9 +6,7 @@ realm Std {
         using cpp::header("std_process.h");
         using cpp::header("std_async_process.h");
 
-        @Native
-        @Type(u8)
-        @CppName(wio::runtime::std_process::ProcessError)
+        [Native, Type(u8), CppName(wio::runtime::std_process::ProcessError)]
         enum Error {
             none = 0u8,
             empty_program = 1u8,
@@ -31,36 +29,28 @@ realm Std {
         const ErrorTerminateFailed: Error = Error::terminate_failed;
         const ErrorCancelled: Error = Error::cancelled;
 
-        @Native
-        @CppName(wio::runtime::std_process::ToString)
+        [Native, CppName(wio::runtime::std_process::ToString)]
         fn ErrorName(error: Error) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_process::ProcessErrorValue)
+        [Native, CppName(wio::runtime::std_process::ProcessErrorValue)]
         fn ErrorCode(error: Error) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_process::ExecutableSuffix)
+        [Native, CppName(wio::runtime::std_process::ExecutableSuffix)]
         fn ExecutableSuffix() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_process::CurrentExecutablePath)
+        [Native, CppName(wio::runtime::std_process::CurrentExecutablePath)]
         fn ExecutablePath() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_process::SharedLibrarySuffix)
+        [Native, CppName(wio::runtime::std_process::SharedLibrarySuffix)]
         fn SharedLibrarySuffix() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_process::StaticLibrarySuffix)
+        [Native, CppName(wio::runtime::std_process::StaticLibrarySuffix)]
         fn StaticLibrarySuffix() -> string;
 
-        @Native
-        @CppName(wio::runtime::std_process::WhichExecutable)
+        [Native, CppName(wio::runtime::std_process::WhichExecutable)]
         fn FindExecutable(name: string) -> string;
 
-        @Native
-        @CppName(wio::runtime::std_process::TryRunResult)
+        [Native, CppName(wio::runtime::std_process::TryRunResult)]
         fn TryRunResultNative(
             command: string,
             args: string[],
@@ -85,6 +75,7 @@ realm Std {
             }
         }
 
+        [Native, CppName(wio::runtime::std_process::TryRunCapture)]
         fn TryRunCaptureNative(
             command: string,
             args: string[],
@@ -93,62 +84,75 @@ realm Std {
             output: ref string,
             error: ref Error,
             nativeError: ref i32,
-            message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::TryRunCapture);
+            message: ref string) -> bool;
 
-        fn RunAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_process::Run);
+        [Native, CppName(wio::runtime::std_async_process::Run)]
+        fn RunAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>;
 
-        fn CaptureAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_process::Capture);
+        [Native, CppName(wio::runtime::std_async_process::Capture)]
+        fn CaptureAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>;
 
+        [Native, CppName(wio::runtime::std_async_process::Decode)]
         fn DecodeAsyncNative(payload: string, succeeded: ref bool, exitCode: ref i32,
-            output: ref string, error: ref Error, nativeError: ref i32, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_process::Decode);
+            output: ref string, error: ref Error, nativeError: ref i32, message: ref string);
 
+        [Native, CppName(wio::runtime::std_process::Spawn)]
         fn SpawnNative(command: string, args: string[], workingDirectory: string,
-            handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::Spawn);
-        fn ProcessReadStdoutNative(handle: opaque, maximumBytes: usize, bytes: ref string,
-            eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::ProcessReadStdout);
-        fn ProcessReadStderrNative(handle: opaque, maximumBytes: usize, bytes: ref string,
-            eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::ProcessReadStderr);
-        fn ProcessWriteStdinNative(handle: opaque, bytes: string, written: ref usize,
-            error: ref Error, nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::ProcessWriteStdin);
-        fn ProcessCloseStdinNative(handle: opaque, error: ref Error,
-            nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::ProcessCloseStdin);
-        fn ProcessWaitNative(handle: opaque, exitCode: ref i32, error: ref Error,
-            nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::ProcessWait);
-        fn ProcessIsRunningNative(handle: opaque, running: ref bool, error: ref Error,
-            nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::ProcessIsRunning);
-        fn ProcessTerminateNative(handle: opaque, error: ref Error,
-            nativeError: ref i32, message: ref string) -> bool
-            with native, cpp::name(wio::runtime::std_process::ProcessTerminate);
-        fn ProcessCloseNative(handle: opaque)
-            with native, cpp::name(wio::runtime::std_process::ProcessClose);
-        fn LiveProcessCount() -> u64
-            with native, cpp::name(wio::runtime::std_process::LiveProcessCount);
+            handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string) -> bool;
 
-        fn ProcessReadStdoutAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_process::ReadStdout);
-        fn ProcessReadStderrAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_process::ReadStderr);
-        fn ProcessWriteStdinAsyncNative(handle: opaque, bytes: string) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_process::WriteStdin);
-        fn ProcessWaitAsyncNative(handle: opaque) -> coroutine<string>
-            with native, cpp::name(wio::runtime::std_async_process::Wait);
+        [Native, CppName(wio::runtime::std_process::ProcessReadStdout)]
+        fn ProcessReadStdoutNative(handle: opaque, maximumBytes: usize, bytes: ref string,
+            eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_process::ProcessReadStderr)]
+        fn ProcessReadStderrNative(handle: opaque, maximumBytes: usize, bytes: ref string,
+            eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_process::ProcessWriteStdin)]
+        fn ProcessWriteStdinNative(handle: opaque, bytes: string, written: ref usize,
+            error: ref Error, nativeError: ref i32, message: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_process::ProcessCloseStdin)]
+        fn ProcessCloseStdinNative(handle: opaque, error: ref Error,
+            nativeError: ref i32, message: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_process::ProcessWait)]
+        fn ProcessWaitNative(handle: opaque, exitCode: ref i32, error: ref Error,
+            nativeError: ref i32, message: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_process::ProcessIsRunning)]
+        fn ProcessIsRunningNative(handle: opaque, running: ref bool, error: ref Error,
+            nativeError: ref i32, message: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_process::ProcessTerminate)]
+        fn ProcessTerminateNative(handle: opaque, error: ref Error,
+            nativeError: ref i32, message: ref string) -> bool;
+
+        [Native, CppName(wio::runtime::std_process::ProcessClose)]
+        fn ProcessCloseNative(handle: opaque);
+
+        [Native, CppName(wio::runtime::std_process::LiveProcessCount)]
+        fn LiveProcessCount() -> u64;
+
+        [Native, CppName(wio::runtime::std_async_process::ReadStdout)]
+        fn ProcessReadStdoutAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_process::ReadStderr)]
+        fn ProcessReadStderrAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_process::WriteStdin)]
+        fn ProcessWriteStdinAsyncNative(handle: opaque, bytes: string) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_process::Wait)]
+        fn ProcessWaitAsyncNative(handle: opaque) -> coroutine<string>;
+
+        [Native, CppName(wio::runtime::std_async_process::DecodeStream)]
         fn DecodeStreamAsyncNative(payload: string, succeeded: ref bool, bytes: ref string,
-            eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_process::DecodeStream);
+            eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string);
+
+        [Native, CppName(wio::runtime::std_async_process::DecodeWrite)]
         fn DecodeWriteAsyncNative(payload: string, succeeded: ref bool, written: ref usize,
-            error: ref Error, nativeError: ref i32, message: ref string)
-            with native, cpp::name(wio::runtime::std_async_process::DecodeWrite);
+            error: ref Error, nativeError: ref i32, message: ref string);
 
         fn MakeProcessResultError(error: Error, nativeError: i32, message: string) -> Std::ResultError {
             mut finalMessage = message;

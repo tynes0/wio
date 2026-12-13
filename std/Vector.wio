@@ -20,7 +20,7 @@ realm Std {
         }
     }
 
-    @GenerateCtors
+    [GenerateCtors]
     component Vector2 {
         x: f64;
         y: f64;
@@ -498,7 +498,7 @@ realm Std {
         }
     }
 
-    @GenerateCtors
+    [GenerateCtors]
     component Vector3 {
         x: f64;
         y: f64;
@@ -988,7 +988,7 @@ realm Std {
         }
     }
 
-    @GenerateCtors
+    [GenerateCtors]
     component Vector4 {
         x: f64;
         y: f64;

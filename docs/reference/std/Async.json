@@ -1,8 +1,8 @@
 {
   "name": "Async",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Async.wio",
-  "sourceSha256": "89cb8f5c27fa7a423c3bc8f69f7b915eb4baa430037df5b6ca7bc298a35d9399",
+  "sourceSha256": "352fccd7cecfb5829672b743b3a211233f460cd99bd28d4631f7a4e38abb3ea2",
   "overview": {
     "en": "Shared coroutine/task handles, polling, cancellation, executor selection, structured scopes, channels and main-thread dispatch.",
     "tr": "Paylaşılan coroutine/task handle, poll, iptal, executor seçimi, yapısal kapsam, kanal ve main-thread yönlendirme."
@@ -1216,13 +1216,13 @@
       "qualified": "Std::Async::Sleep",
       "signature": "fn Sleep(milliseconds: u64) -> coroutine<void>",
       "visibility": "public",
-      "line": 74,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Suspend/wait for the declared delay; inspect the owner's async/blocking contract.",
         "tr": "Belirtilen süre bekler/askıya alır; sahibin async/bloklama sözleşmesine bakın."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncSleep)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncSleep)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1260,13 +1260,13 @@
       "qualified": "Std::Async::Yield",
       "signature": "fn Yield() -> coroutine<void>",
       "visibility": "public",
-      "line": 77,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Yield execution through the selected runtime scheduling boundary.",
         "tr": "Seçili runtime zamanlama sınırından yürütmeyi bırakır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncYield)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncYield)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1292,13 +1292,13 @@
       "qualified": "Std::Async::BindMain",
       "signature": "fn BindMain()",
       "visibility": "public",
-      "line": 80,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Bind the calling thread as the main-executor owner.",
         "tr": "Çağıran thread'i main-executor sahibi yapar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::BindAsyncMainExecutor)]",
+      "attributes": "[Native, CppName(wio::runtime::BindAsyncMainExecutor)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1324,13 +1324,13 @@
       "qualified": "Std::Async::DrainMain",
       "signature": "fn DrainMain() -> u64",
       "visibility": "public",
-      "line": 83,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Run currently queued main-executor work without waiting for future work.",
         "tr": "Gelecek işi beklemeden mevcut main-executor kuyruğunu çalıştırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::DrainAsyncMainExecutor)]",
+      "attributes": "[Native, CppName(wio::runtime::DrainAsyncMainExecutor)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1356,13 +1356,13 @@
       "qualified": "Std::Async::MainPendingCount",
       "signature": "fn MainPendingCount() -> u64",
       "visibility": "public",
-      "line": 86,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Report queued main-executor work count.",
         "tr": "Main-executor kuyruk sayısını bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncMainPendingCount)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncMainPendingCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1388,13 +1388,13 @@
       "qualified": "Std::Async::IsMainThread",
       "signature": "fn IsMainThread() -> bool",
       "visibility": "public",
-      "line": 89,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Test whether the caller owns the main executor.",
         "tr": "Çağıranın main executor sahibi olduğunu denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::IsAsyncMainThread)]",
+      "attributes": "[Native, CppName(wio::runtime::IsAsyncMainThread)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1420,13 +1420,13 @@
       "qualified": "Std::Async::BlockOn",
       "signature": "fn BlockOn<T>(task: coroutine<T>) -> T",
       "visibility": "public",
-      "line": 92,
+      "line": 93,
       "modifiers": [],
       "description": {
         "en": "Synchronously wait for coroutine completion.",
         "tr": "Coroutine tamamlanmasını senkron bekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::BlockOn)]",
+      "attributes": "[Native, CppName(wio::runtime::BlockOn)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1466,13 +1466,13 @@
       "qualified": "Std::Async::BlockOn",
       "signature": "fn BlockOn(task: coroutine<void>)",
       "visibility": "public",
-      "line": 95,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Synchronously wait for coroutine completion.",
         "tr": "Coroutine tamamlanmasını senkron bekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::BlockOn)]",
+      "attributes": "[Native, CppName(wio::runtime::BlockOn)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1510,13 +1510,13 @@
       "qualified": "Std::Async::Start",
       "signature": "fn Start<T>(task: coroutine<T>) -> coroutine<T>",
       "visibility": "public",
-      "line": 98,
+      "line": 99,
       "modifiers": [],
       "description": {
         "en": "Start the declared task/resource operation without inventing a completed payload.",
         "tr": "Tamamlanmış payload uydurmadan task/kaynak işlemini başlatır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::StartAsync)]",
+      "attributes": "[Native, CppName(wio::runtime::StartAsync)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1556,13 +1556,13 @@
       "qualified": "Std::Async::IsReady",
       "signature": "fn IsReady<T>(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 101,
+      "line": 102,
       "modifiers": [],
       "description": {
         "en": "Test whether completion is available.",
         "tr": "Tamamlanmanın kullanılabilirliğini denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncReady)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncReady)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1602,13 +1602,13 @@
       "qualified": "Std::Async::IsCancelled",
       "signature": "fn IsCancelled<T>(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 104,
+      "line": 105,
       "modifiers": [],
       "description": {
         "en": "Test cancellation state without assuming forceful native termination.",
         "tr": "Native işi zorla öldürdüğünü varsaymadan iptal durumunu denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncCancelledStatus)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncCancelledStatus)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1648,13 +1648,13 @@
       "qualified": "Std::Async::IsFaulted",
       "signature": "fn IsFaulted<T>(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 107,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Test completed task failure state.",
         "tr": "Tamamlanmış task hatasını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncFaulted)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncFaulted)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1694,13 +1694,13 @@
       "qualified": "Std::Async::FailureMessage",
       "signature": "fn FailureMessage<T>(task: coroutine<T>) -> string",
       "visibility": "public",
-      "line": 110,
+      "line": 111,
       "modifiers": [],
       "description": {
         "en": "Return the completed failure's diagnostic text.",
         "tr": "Tamamlanmış hatanın tanı metnini döndürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncFailureMessage)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncFailureMessage)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1740,13 +1740,13 @@
       "qualified": "Std::Async::WaitFor",
       "signature": "fn WaitFor<T>(task: coroutine<T>, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 113,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Wait up to the declared timeout on the calling thread.",
         "tr": "Çağıran thread'de belirtilen timeout'a kadar bekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncWaitFor)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncWaitFor)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1797,13 +1797,13 @@
       "qualified": "Std::Async::Cancel",
       "signature": "fn Cancel<T>(task: coroutine<T>)",
       "visibility": "public",
-      "line": 116,
+      "line": 117,
       "modifiers": [],
       "description": {
         "en": "Request cooperative cancellation under the owner's contract.",
         "tr": "Sahibin sözleşmesiyle işbirlikli iptal ister."
       },
-      "attributes": "[native, cpp::name(wio::runtime::CancelAsync)]",
+      "attributes": "[Native, CppName(wio::runtime::CancelAsync)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1843,13 +1843,13 @@
       "qualified": "Std::Async::CancelAfter",
       "signature": "fn CancelAfter<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<void>",
       "visibility": "public",
-      "line": 119,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Request cancellation after the delay if work remains incomplete.",
         "tr": "İş bitmediyse süre sonunda iptal ister."
       },
-      "attributes": "[native, cpp::name(wio::runtime::CancelAfter)]",
+      "attributes": "[Native, CppName(wio::runtime::CancelAfter)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -1900,13 +1900,13 @@
       "qualified": "Std::Async::Detach",
       "signature": "fn Detach<T>(task: coroutine<T>)",
       "visibility": "public",
-      "line": 122,
+      "line": 123,
       "modifiers": [],
       "description": {
         "en": "Let work continue outside structured ownership under its shutdown policy.",
         "tr": "İşi kapanış politikasıyla yapısal sahiplik dışında sürdürür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::DetachAsync)]",
+      "attributes": "[Native, CppName(wio::runtime::DetachAsync)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2036,13 +2036,13 @@
       "qualified": "Std::Async::Run",
       "signature": "fn Run<T>([Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>",
       "visibility": "public",
-      "line": 151,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
         "tr": "Bildirilen callback/process/iş sözleşmesini yürütür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::RunAsync)]",
+      "attributes": "[Native, CppName(wio::runtime::RunAsync)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2084,13 +2084,13 @@
       "qualified": "Std::Async::Run",
       "signature": "fn Run([Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>",
       "visibility": "public",
-      "line": 154,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
         "tr": "Bildirilen callback/process/iş sözleşmesini yürütür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::RunAsync)]",
+      "attributes": "[Native, CppName(wio::runtime::RunAsync)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2130,13 +2130,13 @@
       "qualified": "Std::Async::RunBlocking",
       "signature": "fn RunBlocking<T>([Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>",
       "visibility": "public",
-      "line": 157,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Schedule blocking work on the dedicated bounded blocking executor.",
         "tr": "Bloklayan işi özel sınırlı blocking executor'a atar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::RunBlockingAsync)]",
+      "attributes": "[Native, CppName(wio::runtime::RunBlockingAsync)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2178,13 +2178,13 @@
       "qualified": "Std::Async::RunBlocking",
       "signature": "fn RunBlocking([Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>",
       "visibility": "public",
-      "line": 160,
+      "line": 161,
       "modifiers": [],
       "description": {
         "en": "Schedule blocking work on the dedicated bounded blocking executor.",
         "tr": "Bloklayan işi özel sınırlı blocking executor'a atar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::RunBlockingAsync)]",
+      "attributes": "[Native, CppName(wio::runtime::RunBlockingAsync)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2224,13 +2224,13 @@
       "qualified": "Std::Async::All",
       "signature": "fn All<T>(tasks: coroutine<T>[]) -> coroutine<T[]>",
       "visibility": "public",
-      "line": 163,
+      "line": 164,
       "modifiers": [],
       "description": {
         "en": "Await all supplied tasks and collect their results under the failure/cancellation policy.",
         "tr": "Hata/iptal politikasıyla tüm task sonuçlarını bekleyip toplar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::WhenAll)]",
+      "attributes": "[Native, CppName(wio::runtime::WhenAll)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2270,13 +2270,13 @@
       "qualified": "Std::Async::All",
       "signature": "fn All(tasks: coroutine<void>[]) -> coroutine<void>",
       "visibility": "public",
-      "line": 166,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Await all supplied tasks and collect their results under the failure/cancellation policy.",
         "tr": "Hata/iptal politikasıyla tüm task sonuçlarını bekleyip toplar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::WhenAll)]",
+      "attributes": "[Native, CppName(wio::runtime::WhenAll)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2314,13 +2314,13 @@
       "qualified": "Std::Async::Any",
       "signature": "fn Any<T>(tasks: coroutine<T>[]) -> coroutine<usize>",
       "visibility": "public",
-      "line": 169,
+      "line": 170,
       "modifiers": [],
       "description": {
         "en": "Test whether any predicate/value satisfies the declared condition.",
         "tr": "En az bir koşul/değerin belirtilen şartı sağlamasını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::WhenAny)]",
+      "attributes": "[Native, CppName(wio::runtime::WhenAny)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2360,13 +2360,13 @@
       "qualified": "Std::Async::Race",
       "signature": "fn Race<T>(tasks: coroutine<T>[]) -> coroutine<T>",
       "visibility": "public",
-      "line": 172,
+      "line": 173,
       "modifiers": [],
       "description": {
         "en": "Observe the winning completion under the losing-task cancellation policy.",
         "tr": "Kaybeden task iptal politikasıyla kazanan tamamlanmayı gözler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::Race)]",
+      "attributes": "[Native, CppName(wio::runtime::Race)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2454,13 +2454,13 @@
       "qualified": "Std::Async::Timeout",
       "signature": "fn Timeout<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<T>",
       "visibility": "public",
-      "line": 186,
+      "line": 187,
       "modifiers": [],
       "description": {
         "en": "Apply the declared completion timeout policy; inspect the actual failure/absence type.",
         "tr": "Tamamlanma timeout politikasını uygular; gerçek hata/yokluk türüne bakın."
       },
-      "attributes": "[native, cpp::name(wio::runtime::WithTimeout)]",
+      "attributes": "[Native, CppName(wio::runtime::WithTimeout)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -2511,13 +2511,13 @@
       "qualified": "Std::Async::Timeout",
       "signature": "fn Timeout(task: coroutine<void>, milliseconds: u64) -> coroutine<void>",
       "visibility": "public",
-      "line": 189,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Apply the declared completion timeout policy; inspect the actual failure/absence type.",
         "tr": "Tamamlanma timeout politikasını uygular; gerçek hata/yokluk türüne bakın."
       },
-      "attributes": "[native, cpp::name(wio::runtime::WithTimeout)]",
+      "attributes": "[Native, CppName(wio::runtime::WithTimeout)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2942,13 +2942,13 @@
       "qualified": "Std::Async::WorkerCount",
       "signature": "fn WorkerCount() -> u64",
       "visibility": "public",
-      "line": 243,
+      "line": 244,
       "modifiers": [],
       "description": {
         "en": "Report continuation/CPU executor worker capacity.",
         "tr": "Devam/CPU executor worker kapasitesini bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncWorkerCount)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncWorkerCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2974,13 +2974,13 @@
       "qualified": "Std::Async::BlockingWorkerCount",
       "signature": "fn BlockingWorkerCount() -> u64",
       "visibility": "public",
-      "line": 246,
+      "line": 247,
       "modifiers": [],
       "description": {
         "en": "Report dedicated blocking-worker capacity.",
         "tr": "Özel blocking-worker kapasitesini bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncBlockingWorkerCount)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncBlockingWorkerCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3006,13 +3006,13 @@
       "qualified": "Std::Async::BlockingQueueCapacity",
       "signature": "fn BlockingQueueCapacity() -> u64",
       "visibility": "public",
-      "line": 249,
+      "line": 250,
       "modifiers": [],
       "description": {
         "en": "Report the bounded blocking queue capacity.",
         "tr": "Sınırlı blocking kuyruğu kapasitesini bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncBlockingQueueCapacity)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncBlockingQueueCapacity)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3038,13 +3038,13 @@
       "qualified": "Std::Async::BlockingPendingCount",
       "signature": "fn BlockingPendingCount() -> u64",
       "visibility": "public",
-      "line": 252,
+      "line": 253,
       "modifiers": [],
       "description": {
         "en": "Report queued blocking work.",
         "tr": "Kuyruktaki blocking iş sayısını bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncBlockingPendingCount)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncBlockingPendingCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3070,13 +3070,13 @@
       "qualified": "Std::Async::IoWorkerCount",
       "signature": "fn IoWorkerCount() -> u64",
       "visibility": "public",
-      "line": 255,
+      "line": 256,
       "modifiers": [],
       "description": {
         "en": "Report portable I/O-worker capacity.",
         "tr": "Portable G/Ç worker kapasitesini bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncIoWorkerCount)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncIoWorkerCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3102,13 +3102,13 @@
       "qualified": "Std::Async::IoQueueCapacity",
       "signature": "fn IoQueueCapacity() -> u64",
       "visibility": "public",
-      "line": 258,
+      "line": 259,
       "modifiers": [],
       "description": {
         "en": "Report bounded I/O queue capacity.",
         "tr": "Sınırlı G/Ç kuyruk kapasitesini bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncIoQueueCapacity)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncIoQueueCapacity)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3134,13 +3134,13 @@
       "qualified": "Std::Async::IoPendingCount",
       "signature": "fn IoPendingCount() -> u64",
       "visibility": "public",
-      "line": 261,
+      "line": 262,
       "modifiers": [],
       "description": {
         "en": "Report queued I/O work.",
         "tr": "Kuyruktaki G/Ç iş sayısını bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncIoPendingCount)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncIoPendingCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3166,13 +3166,13 @@
       "qualified": "Std::Async::IsRuntimeRunning",
       "signature": "fn IsRuntimeRunning() -> bool",
       "visibility": "public",
-      "line": 264,
+      "line": 265,
       "modifiers": [],
       "description": {
         "en": "Report whether the async runtime still accepts/runs work.",
         "tr": "Async runtime'ın hâlâ işi kabul edip yürüttüğünü bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncRuntimeRunning)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncRuntimeRunning)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -3198,13 +3198,13 @@
       "qualified": "Std::Async::ShutdownRuntime",
       "signature": "fn ShutdownRuntime()",
       "visibility": "public",
-      "line": 267,
+      "line": 268,
       "modifiers": [],
       "description": {
         "en": "Stop accepting work and drain the runtime according to shutdown policy.",
         "tr": "Yeni işi durdurur ve kapanış politikasına göre runtime'ı boşaltır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::ShutdownAsyncRuntime)]",
+      "attributes": "[Native, CppName(wio::runtime::ShutdownAsyncRuntime)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -4745,13 +4745,13 @@
       "qualified": "Std::Async::ScopeCreate",
       "signature": "fn ScopeCreate() -> opaque",
       "visibility": "public",
-      "line": 456,
+      "line": 457,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Create the module's configured value/resource.",
         "tr": "Scope işlemi. Modülün ayarlı değer/kaynağını oluşturur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeCreate)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeCreate)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -4777,13 +4777,13 @@
       "qualified": "Std::Async::ScopeDestroy",
       "signature": "fn ScopeDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 459,
+      "line": 460,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Destroy the native resource under its ownership contract.",
         "tr": "Scope işlemi. Native kaynağı sahiplik sözleşmesiyle yok eder."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeDestroy)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeDestroy)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -4821,13 +4821,13 @@
       "qualified": "Std::Async::ScopeSpawn",
       "signature": "fn ScopeSpawn<T>(handle: opaque, task: coroutine<T>) -> coroutine<T>",
       "visibility": "public",
-      "line": 462,
+      "line": 463,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Start owned work or a child process according to the declared module.",
         "tr": "Scope işlemi. Modüle göre sahip iş veya child process başlatır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeSpawn)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeSpawn)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -4878,13 +4878,13 @@
       "qualified": "Std::Async::ScopeRun",
       "signature": "fn ScopeRun<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>",
       "visibility": "public",
-      "line": 465,
+      "line": 466,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Execute the declared callback/process/work contract.",
         "tr": "Scope işlemi. Bildirilen callback/process/iş sözleşmesini yürütür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeRun)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeRun)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -4937,13 +4937,13 @@
       "qualified": "Std::Async::ScopeRun",
       "signature": "fn ScopeRun(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>",
       "visibility": "public",
-      "line": 471,
+      "line": 472,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Execute the declared callback/process/work contract.",
         "tr": "Scope işlemi. Bildirilen callback/process/iş sözleşmesini yürütür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeRun)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeRun)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -4994,13 +4994,13 @@
       "qualified": "Std::Async::ScopeRunBlocking",
       "signature": "fn ScopeRunBlocking<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>",
       "visibility": "public",
-      "line": 474,
+      "line": 475,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Schedule blocking work on the dedicated bounded blocking executor.",
         "tr": "Scope işlemi. Bloklayan işi özel sınırlı blocking executor'a atar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeRunBlocking)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeRunBlocking)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [
@@ -5053,13 +5053,13 @@
       "qualified": "Std::Async::ScopeRunBlocking",
       "signature": "fn ScopeRunBlocking( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() ) -> coroutine<void>",
       "visibility": "public",
-      "line": 480,
+      "line": 481,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Schedule blocking work on the dedicated bounded blocking executor.",
         "tr": "Scope işlemi. Bloklayan işi özel sınırlı blocking executor'a atar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeRunBlocking)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeRunBlocking)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -5110,13 +5110,13 @@
       "qualified": "Std::Async::ScopeJoin",
       "signature": "fn ScopeJoin(handle: opaque) -> coroutine<void>",
       "visibility": "public",
-      "line": 486,
+      "line": 487,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Combine values using the declared separator or join owned work according to the owner type.",
         "tr": "Scope işlemi. Sahip türüne göre değerleri ayırıcıyla birleştirir veya sahip işi join eder."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeJoin)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeJoin)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -5154,13 +5154,13 @@
       "qualified": "Std::Async::ScopeCancel",
       "signature": "fn ScopeCancel(handle: opaque)",
       "visibility": "public",
-      "line": 489,
+      "line": 490,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Request cooperative cancellation under the owner's contract.",
         "tr": "Scope işlemi. Sahibin sözleşmesiyle işbirlikli iptal ister."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeCancel)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeCancel)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -5198,13 +5198,13 @@
       "qualified": "Std::Async::ScopeCount",
       "signature": "fn ScopeCount(handle: opaque) -> u64",
       "visibility": "public",
-      "line": 492,
+      "line": 493,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Report the number of contained items.",
         "tr": "Scope işlemi. İçerilen öğe sayısını bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeCount)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -5242,13 +5242,13 @@
       "qualified": "Std::Async::ScopeClosed",
       "signature": "fn ScopeClosed(handle: opaque) -> bool",
       "visibility": "public",
-      "line": 495,
+      "line": 496,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Test whether the resource/channel is closed.",
         "tr": "Scope işlemi. Kaynak/kanalın kapalı olduğunu denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeClosed)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeClosed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -5286,13 +5286,13 @@
       "qualified": "Std::Async::ScopeDeadline",
       "signature": "fn ScopeDeadline(handle: opaque, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 498,
+      "line": 499,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Set the scope's declared completion deadline.",
         "tr": "Scope işlemi. Kapsamın tamamlanma deadline'ını ayarlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::AsyncScopeDeadline)]",
+      "attributes": "[Native, CppName(wio::runtime::AsyncScopeDeadline)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],

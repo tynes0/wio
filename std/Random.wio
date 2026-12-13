@@ -2,31 +2,25 @@ realm Std {
     realm RandomEngines {
         using cpp::header("std_random.h");
 
-        @Native
-        @CppName(wio::runtime::std_random::SystemSeed)
+        [Native, CppName(wio::runtime::std_random::SystemSeed)]
         fn SystemSeed() -> u64;
 
-        fn SecureBytes(count: usize) -> byte[]
-            with native, cpp::name(wio::runtime::std_random::SecureBytes);
+        [Native, CppName(wio::runtime::std_random::SecureBytes)]
+        fn SecureBytes(count: usize) -> byte[];
 
-        @Native
-        @CppName(wio::runtime::std_random::Mt19937Seed)
+        [Native, CppName(wio::runtime::std_random::Mt19937Seed)]
         fn MtSeed(seed: u64, state: ref u32[], index: ref usize);
 
-        @Native
-        @CppName(wio::runtime::std_random::Mt19937Next)
+        [Native, CppName(wio::runtime::std_random::Mt19937Next)]
         fn MtNext(state: ref u32[], index: ref usize) -> u32;
 
-        @Native
-        @CppName(wio::runtime::std_random::Mt19937NextF64)
+        [Native, CppName(wio::runtime::std_random::Mt19937NextF64)]
         fn MtNextF64(state: ref u32[], index: ref usize) -> f64;
 
-        @Native
-        @CppName(wio::runtime::std_random::Mt19937NextBounded)
+        [Native, CppName(wio::runtime::std_random::Mt19937NextBounded)]
         fn MtNextBounded(state: ref u32[], index: ref usize, maxExclusive: u32) -> u32;
 
-        @Native
-        @CppName(wio::runtime::std_random::Mt19937NextI32)
+        [Native, CppName(wio::runtime::std_random::Mt19937NextI32)]
         fn MtNextI32(
             state: ref u32[],
             index: ref usize,
@@ -70,16 +64,13 @@ realm Std {
             }
         }
 
-        @Native
-        @CppName(wio::runtime::std_random::Xoroshiro128PlusSeed)
+        [Native, CppName(wio::runtime::std_random::Xoroshiro128PlusSeed)]
         fn XoroshiroSeed(seed: u64, state0: ref u64, state1: ref u64);
 
-        @Native
-        @CppName(wio::runtime::std_random::Xoroshiro128PlusNext)
+        [Native, CppName(wio::runtime::std_random::Xoroshiro128PlusNext)]
         fn XoroshiroNext(state0: ref u64, state1: ref u64) -> u64;
 
-        @Native
-        @CppName(wio::runtime::std_random::Xoroshiro128PlusNextF64)
+        [Native, CppName(wio::runtime::std_random::Xoroshiro128PlusNextF64)]
         fn XoroshiroNextF64(state0: ref u64, state1: ref u64) -> f64;
 
         object Xoroshiro128Plus {
@@ -103,16 +94,13 @@ realm Std {
             }
         }
 
-        @Native
-        @CppName(wio::runtime::std_random::LxmSeed)
+        [Native, CppName(wio::runtime::std_random::LxmSeed)]
         fn LxmSeedNative(seed: u64, lcg: ref u64, state0: ref u64, state1: ref u64);
 
-        @Native
-        @CppName(wio::runtime::std_random::LxmNext)
+        [Native, CppName(wio::runtime::std_random::LxmNext)]
         fn LxmNextNative(lcg: ref u64, state0: ref u64, state1: ref u64) -> u64;
 
-        @Native
-        @CppName(wio::runtime::std_random::LxmNextF64)
+        [Native, CppName(wio::runtime::std_random::LxmNextF64)]
         fn LxmNextF64Native(lcg: ref u64, state0: ref u64, state1: ref u64) -> f64;
 
         object Lxm {
@@ -137,16 +125,13 @@ realm Std {
             }
         }
 
-        @Native
-        @CppName(wio::runtime::std_random::WichmannHillSeed)
+        [Native, CppName(wio::runtime::std_random::WichmannHillSeed)]
         fn WichmannHillSeedNative(seed: u64, x: ref u32, y: ref u32, z: ref u32);
 
-        @Native
-        @CppName(wio::runtime::std_random::WichmannHillNext)
+        [Native, CppName(wio::runtime::std_random::WichmannHillNext)]
         fn WichmannHillNextNative(x: ref u32, y: ref u32, z: ref u32) -> u32;
 
-        @Native
-        @CppName(wio::runtime::std_random::WichmannHillNextF64)
+        [Native, CppName(wio::runtime::std_random::WichmannHillNextF64)]
         fn WichmannHillNextF64Native(x: ref u32, y: ref u32, z: ref u32) -> f64;
 
         object WichmannHill {

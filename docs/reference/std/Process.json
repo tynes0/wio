@@ -1,8 +1,8 @@
 {
   "name": "Process",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Process.wio",
-  "sourceSha256": "6f54229eb8dcd45cd7ede39e39d2995d7fe979cc5940a1054bee934583b07e12",
+  "sourceSha256": "56c0d35959a28a3c54f883b4d4aa5880dcaa9da3299a6c00676acbdf5b62433b",
   "overview": {
     "en": "Executable discovery, argument-vector launch, capture, managed child pipes, wait/termination and asynchronous process I/O.",
     "tr": "Executable keşfi, argüman listesiyle başlatma, capture, yönetilen child pipe, bekleme/sonlandırma ve async process G/Ç."
@@ -73,13 +73,13 @@
       "qualified": "Std::Processes::Error",
       "signature": "enum Error",
       "visibility": "public",
-      "line": 12,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
         "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
       },
-      "attributes": "[Native]\n        [Type(u8)]\n        [CppName(wio::runtime::std_process::ProcessError)]",
+      "attributes": "[Native, Type(u8), CppName(wio::runtime::std_process::ProcessError)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -97,7 +97,7 @@
       "qualified": "Std::Processes::Error::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 13,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -121,7 +121,7 @@
       "qualified": "Std::Processes::Error::empty_program",
       "signature": "empty_program = 1u8",
       "visibility": "public",
-      "line": 14,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -145,7 +145,7 @@
       "qualified": "Std::Processes::Error::invalid_working_directory",
       "signature": "invalid_working_directory = 2u8",
       "visibility": "public",
-      "line": 15,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -169,7 +169,7 @@
       "qualified": "Std::Processes::Error::launch_failed",
       "signature": "launch_failed = 3u8",
       "visibility": "public",
-      "line": 16,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -193,7 +193,7 @@
       "qualified": "Std::Processes::Error::pipe_failed",
       "signature": "pipe_failed = 4u8",
       "visibility": "public",
-      "line": 17,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -217,7 +217,7 @@
       "qualified": "Std::Processes::Error::process_closed",
       "signature": "process_closed = 5u8",
       "visibility": "public",
-      "line": 18,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -241,7 +241,7 @@
       "qualified": "Std::Processes::Error::wait_failed",
       "signature": "wait_failed = 6u8",
       "visibility": "public",
-      "line": 19,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -265,7 +265,7 @@
       "qualified": "Std::Processes::Error::terminate_failed",
       "signature": "terminate_failed = 7u8",
       "visibility": "public",
-      "line": 20,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -289,7 +289,7 @@
       "qualified": "Std::Processes::Error::cancelled",
       "signature": "cancelled = 8u8",
       "visibility": "public",
-      "line": 21,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -313,7 +313,7 @@
       "qualified": "Std::Processes::ErrorNone",
       "signature": "const ErrorNone: Error = Error::none",
       "visibility": "public",
-      "line": 24,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -337,7 +337,7 @@
       "qualified": "Std::Processes::ErrorEmptyProgram",
       "signature": "const ErrorEmptyProgram: Error = Error::empty_program",
       "visibility": "public",
-      "line": 25,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -361,7 +361,7 @@
       "qualified": "Std::Processes::ErrorInvalidWorkingDirectory",
       "signature": "const ErrorInvalidWorkingDirectory: Error = Error::invalid_working_directory",
       "visibility": "public",
-      "line": 26,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -385,7 +385,7 @@
       "qualified": "Std::Processes::ErrorLaunchFailed",
       "signature": "const ErrorLaunchFailed: Error = Error::launch_failed",
       "visibility": "public",
-      "line": 27,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -409,7 +409,7 @@
       "qualified": "Std::Processes::ErrorPipeFailed",
       "signature": "const ErrorPipeFailed: Error = Error::pipe_failed",
       "visibility": "public",
-      "line": 28,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -433,7 +433,7 @@
       "qualified": "Std::Processes::ErrorProcessClosed",
       "signature": "const ErrorProcessClosed: Error = Error::process_closed",
       "visibility": "public",
-      "line": 29,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -457,7 +457,7 @@
       "qualified": "Std::Processes::ErrorWaitFailed",
       "signature": "const ErrorWaitFailed: Error = Error::wait_failed",
       "visibility": "public",
-      "line": 30,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -481,7 +481,7 @@
       "qualified": "Std::Processes::ErrorTerminateFailed",
       "signature": "const ErrorTerminateFailed: Error = Error::terminate_failed",
       "visibility": "public",
-      "line": 31,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -505,7 +505,7 @@
       "qualified": "Std::Processes::ErrorCancelled",
       "signature": "const ErrorCancelled: Error = Error::cancelled",
       "visibility": "public",
-      "line": 32,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -529,13 +529,13 @@
       "qualified": "Std::Processes::ErrorName",
       "signature": "fn ErrorName(error: Error) -> string",
       "visibility": "public",
-      "line": 36,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Map the module's error discriminator to a readable name.",
         "tr": "Modülün hata ayırıcısını okunabilir ada eşler."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::ToString)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ToString)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -573,13 +573,13 @@
       "qualified": "Std::Processes::ErrorCode",
       "signature": "fn ErrorCode(error: Error) -> i32",
       "visibility": "public",
-      "line": 40,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
         "tr": "Modülün sabit sayısal hata kodunu sunar."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::ProcessErrorValue)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessErrorValue)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -617,13 +617,13 @@
       "qualified": "Std::Processes::ExecutableSuffix",
       "signature": "fn ExecutableSuffix() -> string",
       "visibility": "public",
-      "line": 44,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Return the target platform's executable suffix.",
         "tr": "Hedef platform executable uzantısını döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::ExecutableSuffix)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ExecutableSuffix)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -649,13 +649,13 @@
       "qualified": "Std::Processes::ExecutablePath",
       "signature": "fn ExecutablePath() -> string",
       "visibility": "public",
-      "line": 48,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Return the current executable's resolved path.",
         "tr": "Mevcut executable'ın çözülmüş yolunu döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::CurrentExecutablePath)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::CurrentExecutablePath)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -681,13 +681,13 @@
       "qualified": "Std::Processes::SharedLibrarySuffix",
       "signature": "fn SharedLibrarySuffix() -> string",
       "visibility": "public",
-      "line": 52,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Return the platform's shared-library suffix.",
         "tr": "Platform shared-library uzantısını döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::SharedLibrarySuffix)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::SharedLibrarySuffix)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -713,13 +713,13 @@
       "qualified": "Std::Processes::StaticLibrarySuffix",
       "signature": "fn StaticLibrarySuffix() -> string",
       "visibility": "public",
-      "line": 56,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Return the platform's static-library suffix.",
         "tr": "Platform static-library uzantısını döndürür."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::StaticLibrarySuffix)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::StaticLibrarySuffix)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -745,13 +745,13 @@
       "qualified": "Std::Processes::FindExecutable",
       "signature": "fn FindExecutable(name: string) -> string",
       "visibility": "public",
-      "line": 60,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Resolve an executable using the helper's search policy.",
         "tr": "Yardımcının arama politikasıyla executable çözer."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::WhichExecutable)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::WhichExecutable)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -789,13 +789,13 @@
       "qualified": "Std::Processes::TryRunResultNative",
       "signature": "fn TryRunResultNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 64,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Execute the declared callback/process/work contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Bildirilen callback/process/iş sözleşmesini yürütür. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[Native]\n        [CppName(wio::runtime::std_process::TryRunResult)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::TryRunResult)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -899,7 +899,7 @@
       "qualified": "Std::Processes::Output",
       "signature": "component Output",
       "visibility": "public",
-      "line": 73,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -923,7 +923,7 @@
       "qualified": "Std::Processes::Output::exitCode",
       "signature": "exitCode: i32",
       "visibility": "public",
-      "line": 74,
+      "line": 64,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -947,7 +947,7 @@
       "qualified": "Std::Processes::Output::text",
       "signature": "text: string",
       "visibility": "public",
-      "line": 75,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -971,7 +971,7 @@
       "qualified": "Std::Processes::PipeChunk",
       "signature": "component PipeChunk",
       "visibility": "public",
-      "line": 78,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -995,7 +995,7 @@
       "qualified": "Std::Processes::PipeChunk::bytes",
       "signature": "bytes: string",
       "visibility": "public",
-      "line": 79,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1019,7 +1019,7 @@
       "qualified": "Std::Processes::PipeChunk::eof",
       "signature": "eof: bool",
       "visibility": "public",
-      "line": 80,
+      "line": 70,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -1043,7 +1043,7 @@
       "qualified": "Std::Processes::PipeChunk::OnConstruct",
       "signature": "OnConstruct(bytes: string, eof: bool)",
       "visibility": "public",
-      "line": 82,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
@@ -1098,13 +1098,13 @@
       "qualified": "Std::Processes::TryRunCaptureNative",
       "signature": "fn TryRunCaptureNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 88,
+      "line": 79,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Run/capture child process output under the declared launch/exit contract. Inspect status and output parameters.",
         "tr": "İşlemi dener: Başlatma/çıkış sözleşmesiyle child process çıktısını yakalar. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::TryRunCapture)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::TryRunCapture)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1219,13 +1219,13 @@
       "qualified": "Std::Processes::RunAsyncNative",
       "signature": "fn RunAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 99,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Execute the declared callback/process/work contract.",
         "tr": "Asenkron biçim: Bildirilen callback/process/iş sözleşmesini yürütür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::Run)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::Run)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1285,13 +1285,13 @@
       "qualified": "Std::Processes::CaptureAsyncNative",
       "signature": "fn CaptureAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 102,
+      "line": 93,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Run/capture child process output under the declared launch/exit contract.",
         "tr": "Asenkron biçim: Başlatma/çıkış sözleşmesiyle child process çıktısını yakalar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::Capture)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::Capture)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1351,13 +1351,13 @@
       "qualified": "Std::Processes::DecodeAsyncNative",
       "signature": "fn DecodeAsyncNative(payload: string, succeeded: ref bool, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string)",
       "visibility": "public",
-      "line": 105,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Validate and decode the supplied representation.",
         "tr": "Asenkron biçim: Verilen gösterimi doğrular ve çözer."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::Decode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::Decode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1461,13 +1461,13 @@
       "qualified": "Std::Processes::SpawnNative",
       "signature": "fn SpawnNative(command: string, args: string[], workingDirectory: string, handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 109,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Start owned work or a child process according to the declared module.",
         "tr": "Modüle göre sahip iş veya child process başlatır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::Spawn)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::Spawn)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1571,13 +1571,13 @@
       "qualified": "Std::Processes::ProcessReadStdoutNative",
       "signature": "fn ProcessReadStdoutNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 112,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Process operation. Read the child process's stdout pipe.",
         "tr": "Process işlemi. Child process stdout pipe'ını okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessReadStdout)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessReadStdout)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1681,13 +1681,13 @@
       "qualified": "Std::Processes::ProcessReadStderrNative",
       "signature": "fn ProcessReadStderrNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 115,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Process operation. Read the child process's stderr pipe.",
         "tr": "Process işlemi. Child process stderr pipe'ını okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessReadStderr)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessReadStderr)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1791,13 +1791,13 @@
       "qualified": "Std::Processes::ProcessWriteStdinNative",
       "signature": "fn ProcessWriteStdinNative(handle: opaque, bytes: string, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 118,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Process operation. Write bytes/text to the child's stdin pipe.",
         "tr": "Process işlemi. Child stdin pipe'ına byte/metin yazar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessWriteStdin)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessWriteStdin)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1890,13 +1890,13 @@
       "qualified": "Std::Processes::ProcessCloseStdinNative",
       "signature": "fn ProcessCloseStdinNative(handle: opaque, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 121,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Process operation. Close the child-input pipe to signal end of input.",
         "tr": "Process işlemi. Girdi sonunu bildirmek için child input pipe'ını kapatır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessCloseStdin)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessCloseStdin)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1967,13 +1967,13 @@
       "qualified": "Std::Processes::ProcessWaitNative",
       "signature": "fn ProcessWaitNative(handle: opaque, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 124,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Process operation. Wait according to the owner's condition/future/process contract.",
         "tr": "Process işlemi. Sahibin condition/future/process sözleşmesine göre bekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessWait)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessWait)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2055,13 +2055,13 @@
       "qualified": "Std::Processes::ProcessIsRunningNative",
       "signature": "fn ProcessIsRunningNative(handle: opaque, running: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 127,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Process operation. Query whether the child process is still running.",
         "tr": "Process işlemi. Child process'in hâlâ çalışmasını sorgular."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessIsRunning)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessIsRunning)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2143,13 +2143,13 @@
       "qualified": "Std::Processes::ProcessTerminateNative",
       "signature": "fn ProcessTerminateNative(handle: opaque, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 130,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Process operation. Request native child-process termination under the OS contract.",
         "tr": "Process işlemi. OS sözleşmesiyle child-process sonlandırma ister."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessTerminate)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessTerminate)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2220,13 +2220,13 @@
       "qualified": "Std::Processes::ProcessCloseNative",
       "signature": "fn ProcessCloseNative(handle: opaque)",
       "visibility": "public",
-      "line": 133,
+      "line": 132,
       "modifiers": [],
       "description": {
         "en": "Process operation. Close the owned resource according to its error/idempotence contract.",
         "tr": "Process işlemi. Sahip kaynağı hata/tekrarlı çağrı sözleşmesine göre kapatır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::ProcessClose)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::ProcessClose)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2270,7 +2270,7 @@
         "en": "Report the runtime's live tracked process-resource count.",
         "tr": "Runtime'ın izlediği canlı process-kaynak sayısını bildirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_process::LiveProcessCount)]",
+      "attributes": "[Native, CppName(wio::runtime::std_process::LiveProcessCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2302,7 +2302,7 @@
         "en": "Asynchronous form: Process operation. Read the child process's stdout pipe.",
         "tr": "Asenkron biçim: Process işlemi. Child process stdout pipe'ını okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::ReadStdout)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::ReadStdout)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2351,13 +2351,13 @@
       "qualified": "Std::Processes::ProcessReadStderrAsyncNative",
       "signature": "fn ProcessReadStderrAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>",
       "visibility": "public",
-      "line": 140,
+      "line": 141,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Process operation. Read the child process's stderr pipe.",
         "tr": "Asenkron biçim: Process işlemi. Child process stderr pipe'ını okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::ReadStderr)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::ReadStderr)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2406,13 +2406,13 @@
       "qualified": "Std::Processes::ProcessWriteStdinAsyncNative",
       "signature": "fn ProcessWriteStdinAsyncNative(handle: opaque, bytes: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 142,
+      "line": 144,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Process operation. Write bytes/text to the child's stdin pipe.",
         "tr": "Asenkron biçim: Process işlemi. Child stdin pipe'ına byte/metin yazar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::WriteStdin)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::WriteStdin)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2461,13 +2461,13 @@
       "qualified": "Std::Processes::ProcessWaitAsyncNative",
       "signature": "fn ProcessWaitAsyncNative(handle: opaque) -> coroutine<string>",
       "visibility": "public",
-      "line": 144,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Process operation. Wait according to the owner's condition/future/process contract.",
         "tr": "Asenkron biçim: Process işlemi. Sahibin condition/future/process sözleşmesine göre bekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::Wait)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::Wait)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2505,13 +2505,13 @@
       "qualified": "Std::Processes::DecodeStreamAsyncNative",
       "signature": "fn DecodeStreamAsyncNative(payload: string, succeeded: ref bool, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string)",
       "visibility": "public",
-      "line": 146,
+      "line": 150,
       "modifiers": [],
       "description": {
         "en": "Decode the native asynchronous completion into its declared outcome.",
         "tr": "Native asenkron tamamlanmayı bildirilen sonuca çözer."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::DecodeStream)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::DecodeStream)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2615,13 +2615,13 @@
       "qualified": "Std::Processes::DecodeWriteAsyncNative",
       "signature": "fn DecodeWriteAsyncNative(payload: string, succeeded: ref bool, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string)",
       "visibility": "public",
-      "line": 149,
+      "line": 154,
       "modifiers": [],
       "description": {
         "en": "Decode the native asynchronous completion into its declared outcome.",
         "tr": "Native asenkron tamamlanmayı bildirilen sonuca çözer."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_async_process::DecodeWrite)]",
+      "attributes": "[Native, CppName(wio::runtime::std_async_process::DecodeWrite)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2714,7 +2714,7 @@
       "qualified": "Std::Processes::MakeProcessResultError",
       "signature": "fn MakeProcessResultError(error: Error, nativeError: i32, message: string) -> Std::ResultError",
       "visibility": "public",
-      "line": 153,
+      "line": 157,
       "modifiers": [],
       "description": {
         "en": "Adapt process failures to structured ResultError.",
@@ -2780,7 +2780,7 @@
       "qualified": "Std::Processes::Run",
       "signature": "fn Run(command: string, args: string[], workingDirectory: string) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 162,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
@@ -2846,7 +2846,7 @@
       "qualified": "Std::Processes::Run",
       "signature": "fn Run(command: string, args: string[]) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 175,
+      "line": 179,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
@@ -2901,7 +2901,7 @@
       "qualified": "Std::Processes::Capture",
       "signature": "fn Capture(command: string, args: string[], workingDirectory: string) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 179,
+      "line": 183,
       "modifiers": [],
       "description": {
         "en": "Run/capture child process output under the declared launch/exit contract.",
@@ -2967,7 +2967,7 @@
       "qualified": "Std::Processes::Capture",
       "signature": "fn Capture(command: string, args: string[]) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 193,
+      "line": 197,
       "modifiers": [],
       "description": {
         "en": "Run/capture child process output under the declared launch/exit contract.",
@@ -3022,7 +3022,7 @@
       "qualified": "Std::Processes::AwaitCancellableI32",
       "signature": "async fn AwaitCancellableI32(task: futures::Task<Std::Result<i32> >, token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 197,
+      "line": 201,
       "modifiers": [
         "async"
       ],
@@ -3079,7 +3079,7 @@
       "qualified": "Std::Processes::AwaitCancellableOutput",
       "signature": "async fn AwaitCancellableOutput(task: futures::Task<Std::Result<Output> >, token: futures::CancellationToken) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 207,
+      "line": 211,
       "modifiers": [
         "async"
       ],
@@ -3136,7 +3136,7 @@
       "qualified": "Std::Processes::AwaitCancellableChunk",
       "signature": "async fn AwaitCancellableChunk(task: futures::Task<Std::Result<PipeChunk> >, token: futures::CancellationToken) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 217,
+      "line": 221,
       "modifiers": [
         "async"
       ],
@@ -3193,7 +3193,7 @@
       "qualified": "Std::Processes::AwaitCancellableString",
       "signature": "async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 227,
+      "line": 231,
       "modifiers": [
         "async"
       ],
@@ -3250,7 +3250,7 @@
       "qualified": "Std::Processes::AwaitCancellableSize",
       "signature": "async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 237,
+      "line": 241,
       "modifiers": [
         "async"
       ],
@@ -3307,7 +3307,7 @@
       "qualified": "Std::Processes::Process",
       "signature": "object Process",
       "visibility": "public",
-      "line": 247,
+      "line": 251,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3331,7 +3331,7 @@
       "qualified": "Std::Processes::Process::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 248,
+      "line": 252,
       "modifiers": [
         "private"
       ],
@@ -3357,7 +3357,7 @@
       "qualified": "Std::Processes::Process::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 249,
+      "line": 253,
       "modifiers": [
         "private"
       ],
@@ -3383,7 +3383,7 @@
       "qualified": "Std::Processes::Process::OnConstruct",
       "signature": "fn OnConstruct(handle: opaque)",
       "visibility": "public",
-      "line": 251,
+      "line": 255,
       "modifiers": [
         "public"
       ],
@@ -3429,7 +3429,7 @@
       "qualified": "Std::Processes::Process::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 256,
+      "line": 260,
       "modifiers": [
         "public"
       ],
@@ -3463,7 +3463,7 @@
       "qualified": "Std::Processes::Process::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 257,
+      "line": 261,
       "modifiers": [
         "public"
       ],
@@ -3497,7 +3497,7 @@
       "qualified": "Std::Processes::Process::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 259,
+      "line": 263,
       "modifiers": [
         "public"
       ],
@@ -3531,7 +3531,7 @@
       "qualified": "Std::Processes::Process::ReadStdout",
       "signature": "fn ReadStdout(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 266,
+      "line": 270,
       "modifiers": [
         "public"
       ],
@@ -3577,7 +3577,7 @@
       "qualified": "Std::Processes::Process::ReadStderr",
       "signature": "fn ReadStderr(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 280,
+      "line": 284,
       "modifiers": [
         "public"
       ],
@@ -3623,7 +3623,7 @@
       "qualified": "Std::Processes::Process::WriteStdin",
       "signature": "fn WriteStdin(bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 294,
+      "line": 298,
       "modifiers": [
         "public"
       ],
@@ -3669,7 +3669,7 @@
       "qualified": "Std::Processes::Process::CloseStdin",
       "signature": "fn CloseStdin() -> Std::UnitResult",
       "visibility": "public",
-      "line": 308,
+      "line": 312,
       "modifiers": [
         "public"
       ],
@@ -3703,7 +3703,7 @@
       "qualified": "Std::Processes::Process::Wait",
       "signature": "fn Wait() -> Std::Result<i32>",
       "visibility": "public",
-      "line": 320,
+      "line": 324,
       "modifiers": [
         "public"
       ],
@@ -3737,7 +3737,7 @@
       "qualified": "Std::Processes::Process::IsRunning",
       "signature": "fn IsRunning() -> Std::Result<bool>",
       "visibility": "public",
-      "line": 333,
+      "line": 337,
       "modifiers": [
         "public"
       ],
@@ -3771,7 +3771,7 @@
       "qualified": "Std::Processes::Process::Terminate",
       "signature": "fn Terminate() -> Std::UnitResult",
       "visibility": "public",
-      "line": 346,
+      "line": 350,
       "modifiers": [
         "public"
       ],
@@ -3805,7 +3805,7 @@
       "qualified": "Std::Processes::Process::ReadStdoutAsync",
       "signature": "async fn ReadStdoutAsync(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 358,
+      "line": 362,
       "modifiers": [
         "public",
         "async"
@@ -3852,7 +3852,7 @@
       "qualified": "Std::Processes::Process::ReadStderrAsync",
       "signature": "async fn ReadStderrAsync(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 372,
+      "line": 376,
       "modifiers": [
         "public",
         "async"
@@ -3899,7 +3899,7 @@
       "qualified": "Std::Processes::Process::ReadAllStdoutAsync",
       "signature": "async fn ReadAllStdoutAsync() -> Std::Result<string>",
       "visibility": "public",
-      "line": 386,
+      "line": 390,
       "modifiers": [
         "public",
         "async"
@@ -3934,7 +3934,7 @@
       "qualified": "Std::Processes::Process::ReadAllStderrAsync",
       "signature": "async fn ReadAllStderrAsync() -> Std::Result<string>",
       "visibility": "public",
-      "line": 397,
+      "line": 401,
       "modifiers": [
         "public",
         "async"
@@ -3969,7 +3969,7 @@
       "qualified": "Std::Processes::Process::WriteStdinAsync",
       "signature": "async fn WriteStdinAsync(bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 408,
+      "line": 412,
       "modifiers": [
         "public",
         "async"
@@ -4016,7 +4016,7 @@
       "qualified": "Std::Processes::Process::WaitAsync",
       "signature": "async fn WaitAsync() -> Std::Result<i32>",
       "visibility": "public",
-      "line": 422,
+      "line": 426,
       "modifiers": [
         "public",
         "async"
@@ -4051,7 +4051,7 @@
       "qualified": "Std::Processes::Process::ReadStdoutAsync",
       "signature": "async fn ReadStdoutAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 436,
+      "line": 440,
       "modifiers": [
         "public",
         "async"
@@ -4109,7 +4109,7 @@
       "qualified": "Std::Processes::Process::ReadStderrAsync",
       "signature": "async fn ReadStderrAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 442,
+      "line": 446,
       "modifiers": [
         "public",
         "async"
@@ -4167,7 +4167,7 @@
       "qualified": "Std::Processes::Process::ReadAllStdoutAsync",
       "signature": "async fn ReadAllStdoutAsync( token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 448,
+      "line": 452,
       "modifiers": [
         "public",
         "async"
@@ -4214,7 +4214,7 @@
       "qualified": "Std::Processes::Process::ReadAllStderrAsync",
       "signature": "async fn ReadAllStderrAsync( token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 453,
+      "line": 457,
       "modifiers": [
         "public",
         "async"
@@ -4261,7 +4261,7 @@
       "qualified": "Std::Processes::Process::WriteStdinAsync",
       "signature": "async fn WriteStdinAsync(bytes: string, token: futures::CancellationToken) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 458,
+      "line": 462,
       "modifiers": [
         "public",
         "async"
@@ -4319,7 +4319,7 @@
       "qualified": "Std::Processes::Process::WaitAsync",
       "signature": "async fn WaitAsync( token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 463,
+      "line": 467,
       "modifiers": [
         "public",
         "async"
@@ -4366,7 +4366,7 @@
       "qualified": "Std::Processes::Spawn",
       "signature": "fn Spawn(command: string, args: string[], workingDirectory: string) -> Std::Result<Process>",
       "visibility": "public",
-      "line": 469,
+      "line": 473,
       "modifiers": [],
       "description": {
         "en": "Start owned work or a child process according to the declared module.",
@@ -4432,7 +4432,7 @@
       "qualified": "Std::Processes::Spawn",
       "signature": "fn Spawn(command: string, args: string[]) -> Std::Result<Process>",
       "visibility": "public",
-      "line": 479,
+      "line": 483,
       "modifiers": [],
       "description": {
         "en": "Start owned work or a child process according to the declared module.",
@@ -4487,7 +4487,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 483,
+      "line": 487,
       "modifiers": [
         "async"
       ],
@@ -4555,7 +4555,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[]) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 493,
+      "line": 497,
       "modifiers": [
         "async"
       ],
@@ -4612,7 +4612,7 @@
       "qualified": "Std::Processes::CaptureAsync",
       "signature": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 497,
+      "line": 501,
       "modifiers": [
         "async"
       ],
@@ -4680,7 +4680,7 @@
       "qualified": "Std::Processes::CaptureAsync",
       "signature": "async fn CaptureAsync(command: string, args: string[]) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 510,
+      "line": 514,
       "modifiers": [
         "async"
       ],
@@ -4737,7 +4737,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 514,
+      "line": 518,
       "modifiers": [
         "async"
       ],
@@ -4816,7 +4816,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[], token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 520,
+      "line": 524,
       "modifiers": [
         "async"
       ],
@@ -4884,7 +4884,7 @@
       "qualified": "Std::Processes::CaptureAsync",
       "signature": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 525,
+      "line": 529,
       "modifiers": [
         "async"
       ],
@@ -4963,7 +4963,7 @@
       "qualified": "Std::Processes::CaptureAsync",
       "signature": "async fn CaptureAsync(command: string, args: string[], token: futures::CancellationToken) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 531,
+      "line": 535,
       "modifiers": [
         "async"
       ],
@@ -5031,7 +5031,7 @@
       "qualified": "Std::ProcessError",
       "signature": "type ProcessError = Processes::Error",
       "visibility": "public",
-      "line": 536,
+      "line": 540,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -5055,7 +5055,7 @@
       "qualified": "Std::ProcessOutput",
       "signature": "type ProcessOutput = Processes::Output",
       "visibility": "public",
-      "line": 537,
+      "line": 541,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -5079,7 +5079,7 @@
       "qualified": "Std::ProcessPipeChunk",
       "signature": "type ProcessPipeChunk = Processes::PipeChunk",
       "visibility": "public",
-      "line": 538,
+      "line": 542,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -5103,7 +5103,7 @@
       "qualified": "Std::Process",
       "signature": "type Process = Processes::Process",
       "visibility": "public",
-      "line": 539,
+      "line": 543,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

@@ -1,8 +1,8 @@
 {
   "name": "SemVer",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/SemVer.wio",
-  "sourceSha256": "96e80e54c361271f00ba1fdcd4d0131f33c6b8b448749be52340d33bb85b47c3",
+  "sourceSha256": "eb4436bdcc60821a98b0119e5a7a56be1dca55a1f05eb87c0643571fcf0601f1",
   "overview": {
     "en": "Packed u64 semantic-version components, comparison, parsing and detailed semantic-version text.",
     "tr": "u64 içine paketlenen semantic version bileşenleri, karşılaştırma, parse ve ayrıntılı sürüm metni."
@@ -466,7 +466,7 @@
         "en": "Parse text into the packed version representation.",
         "tr": "Metni paketlenmiş sürüm gösterimine ayrıştırır."
       },
-      "attributes": "[Native] [CppName(wio::runtime::std_semver::ParsePacked)]",
+      "attributes": "[Native, CppName(wio::runtime::std_semver::ParsePacked)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -515,13 +515,13 @@
       "qualified": "Std::SemVer::ParseDetailedNative",
       "signature": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string) -> bool",
       "visibility": "public",
-      "line": 41,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Parse full semantic-version components including prerelease/build data.",
         "tr": "Prerelease/build dahil tam semantic-version ayrıştırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_semver::ParseDetailed)]",
+      "attributes": "[Native, CppName(wio::runtime::std_semver::ParseDetailed)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -614,13 +614,13 @@
       "qualified": "Std::SemVer::CompareText",
       "signature": "fn CompareText(left: string, right: string) -> i32",
       "visibility": "public",
-      "line": 50,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Compare semantic-version text through semantic parsing, not lexical order.",
         "tr": "Sürüm metnini sözcüksel değil semantic parse ile karşılaştırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_semver::Compare)]",
+      "attributes": "[Native, CppName(wio::runtime::std_semver::Compare)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],

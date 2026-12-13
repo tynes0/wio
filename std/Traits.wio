@@ -39,78 +39,60 @@ realm Std {
         }
 
         // User traits use the same declaration model: declare an empty generic
-        // interface, implement Trait<ConcreteType>, then use @Apply(Trait<T>).
+        // interface, implement Trait<ConcreteType>, then use [Apply(Trait<T>)].
 
-        @Native
-        @CppName(wio::runtime::traits::IsIntegerValue)
+        [Native, CppName(wio::runtime::traits::IsIntegerValue)]
         fn IsIntegerType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsNumericValue)
+        [Native, CppName(wio::runtime::traits::IsNumericValue)]
         fn IsNumericType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsFloatingValue)
+        [Native, CppName(wio::runtime::traits::IsFloatingValue)]
         fn IsFloatingType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsSignedValue)
+        [Native, CppName(wio::runtime::traits::IsSignedValue)]
         fn IsSignedType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsUnsignedValue)
+        [Native, CppName(wio::runtime::traits::IsUnsignedValue)]
         fn IsUnsignedType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsArrayValue)
+        [Native, CppName(wio::runtime::traits::IsArrayValue)]
         fn IsArrayType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsPrimitiveValue)
+        [Native, CppName(wio::runtime::traits::IsPrimitiveValue)]
         fn IsPrimitiveType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsStringValue)
+        [Native, CppName(wio::runtime::traits::IsStringValue)]
         fn IsStringType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsTextValue)
+        [Native, CppName(wio::runtime::traits::IsTextValue)]
         fn IsTextType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsDictionaryValue)
+        [Native, CppName(wio::runtime::traits::IsDictionaryValue)]
         fn IsDictionaryType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsEnumValue)
+        [Native, CppName(wio::runtime::traits::IsEnumValue)]
         fn IsEnumType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsFlagsetValue)
+        [Native, CppName(wio::runtime::traits::IsFlagsetValue)]
         fn IsFlagsetType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsObjectValue)
+        [Native, CppName(wio::runtime::traits::IsObjectValue)]
         fn IsObjectType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsComponentValue)
+        [Native, CppName(wio::runtime::traits::IsComponentValue)]
         fn IsComponentType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsInterfaceValue)
+        [Native, CppName(wio::runtime::traits::IsInterfaceValue)]
         fn IsInterfaceType<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsSameValue)
+        [Native, CppName(wio::runtime::traits::IsSameValue)]
         fn IsSameType<Left, Right>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsDefaultConstructibleValue)
+        [Native, CppName(wio::runtime::traits::IsDefaultConstructibleValue)]
         fn IsDefaultConstructible<T>() -> bool;
 
-        @Native
-        @CppName(wio::runtime::traits::IsCopyConstructibleValue)
+        [Native, CppName(wio::runtime::traits::IsCopyConstructibleValue)]
         fn IsCopyConstructible<T>() -> bool;
     }
 }

@@ -6,6 +6,13 @@ stacked. Built-in aliases such as `[Native]` and `[native]`, or `CppName` and
 `cpp::name`, refer to their documented contracts; user names do not become
 case-insensitive.
 
+The standard library, project templates and both binding generators use
+bracket attachments. Put them above the declaration; keep scoped headers
+as `using cpp::header(...);`. Existing projects can still parse `@Name` and
+postfix `with`. For a scoped `use @CppHeader("engine.h");`, use the header
+directive below. For `fn Count() -> u64 with native;`, move `[Native]` above
+`fn Count() -> u64;`. Preserve application order when grouping attributes.
+
 ```wio
 using cpp::header("engine.h");
 

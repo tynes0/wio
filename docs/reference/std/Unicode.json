@@ -1,8 +1,8 @@
 {
   "name": "Unicode",
-  "baseline": "0.21.1",
+  "baseline": "0.21.2",
   "sourcePath": "std/Unicode.wio",
-  "sourceSha256": "64073c832aefad3723cf5e32bc9104e42f3e07456c814f63a16105a252368c9a",
+  "sourceSha256": "40ce78656c89d9eea9ceb8b85ca30d95619c2207feb4d9108c05094e0d5f311c",
   "overview": {
     "en": "Validated UTF-8/16/32 conversion, code points, graphemes, display width, classification, case folding and normalization.",
     "tr": "Doğrulanan UTF-8/16/32 dönüşümü, code point, grapheme, görüntü genişliği, sınıflandırma, case folding ve normalizasyon."
@@ -240,13 +240,13 @@
       "qualified": "Std::Unicode::TryDecodeNative",
       "signature": "fn TryDecodeNative(value: string, output: ref u32[], errorOffset: ref usize) -> bool",
       "visibility": "public",
-      "line": 19,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Validate and decode the supplied representation. Inspect status and output parameters.",
         "tr": "İşlemi dener: Verilen gösterimi doğrular ve çözer. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryDecode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::TryDecode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -306,13 +306,13 @@
       "qualified": "Std::Unicode::TryEncodeNative",
       "signature": "fn TryEncodeNative(value: u32[], output: ref string, errorIndex: ref usize) -> bool",
       "visibility": "public",
-      "line": 21,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Encode the supplied value into the declared representation. Inspect status and output parameters.",
         "tr": "İşlemi dener: Verilen değeri bildirilen gösterime kodlar. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryEncode)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::TryEncode)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -372,13 +372,13 @@
       "qualified": "Std::Unicode::TryDecodeUtf16Native",
       "signature": "fn TryDecodeUtf16Native(value: u16[], output: ref string, errorIndex: ref usize) -> bool",
       "visibility": "public",
-      "line": 23,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Validate/decode UTF-16, including surrogate-pair rules. Inspect status and output parameters.",
         "tr": "İşlemi dener: Surrogate-pair kurallarıyla UTF-16 doğrular/çözer. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryDecodeUtf16)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::TryDecodeUtf16)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -438,13 +438,13 @@
       "qualified": "Std::Unicode::ToUtf16Native",
       "signature": "fn ToUtf16Native(value: string) -> u16[]",
       "visibility": "public",
-      "line": 25,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Encode the Unicode input as UTF-16 code units.",
         "tr": "Unicode girdiyi UTF-16 code unit olarak kodlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::EncodeUtf16)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::EncodeUtf16)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -482,13 +482,13 @@
       "qualified": "Std::Unicode::IsValidUtf8",
       "signature": "fn IsValidUtf8(value: string) -> bool",
       "visibility": "public",
-      "line": 27,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Validate the UTF-8 byte sequence.",
         "tr": "UTF-8 byte dizisini doğrular."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsValidUtf8)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::IsValidUtf8)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -526,13 +526,13 @@
       "qualified": "Std::Unicode::FromUtf8Native",
       "signature": "fn FromUtf8Native(value: string) -> text",
       "visibility": "public",
-      "line": 29,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Validate/decode UTF-8 into the declared Unicode representation.",
         "tr": "UTF-8'i bildirilen Unicode gösterimine doğrular/çözer."
       },
-      "attributes": "[native, cpp::name(wio::runtime::TextFromUtf8)]",
+      "attributes": "[Native, CppName(wio::runtime::TextFromUtf8)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -570,13 +570,13 @@
       "qualified": "Std::Unicode::ToUtf8",
       "signature": "fn ToUtf8(value: text) -> string",
       "visibility": "public",
-      "line": 31,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Encode the Unicode input as UTF-8 bytes.",
         "tr": "Unicode girdiyi UTF-8 byte olarak kodlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::TextToUtf8)]",
+      "attributes": "[Native, CppName(wio::runtime::TextToUtf8)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -614,13 +614,13 @@
       "qualified": "Std::Unicode::CodePointCount",
       "signature": "fn CodePointCount(value: string) -> usize",
       "visibility": "public",
-      "line": 33,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Count Unicode scalar values, not bytes or graphemes.",
         "tr": "Byte/grapheme değil Unicode skaler değerleri sayar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::CodePointCount)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::CodePointCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -658,13 +658,13 @@
       "qualified": "Std::Unicode::Slice",
       "signature": "fn Slice(value: string, start: usize, count: usize) -> string",
       "visibility": "public",
-      "line": 35,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Select a bounded start/count region; count is not an end index.",
         "tr": "Başlangıç/sayı ile sınırlı bölge seçer; sayı bitiş indisi değildir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::SliceCodePoints)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::SliceCodePoints)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -724,13 +724,13 @@
       "qualified": "Std::Unicode::TryAppendCodePoint",
       "signature": "fn TryAppendCodePoint(value: ref string, codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 37,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Validate and append one Unicode scalar value. Inspect status and output parameters.",
         "tr": "İşlemi dener: Unicode skaler değerini doğrulayıp ekler. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryAppendCodePoint)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::TryAppendCodePoint)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -779,13 +779,13 @@
       "qualified": "Std::Unicode::AppendByteCharacter",
       "signature": "fn AppendByteCharacter(value: ref string, character: char)",
       "visibility": "public",
-      "line": 39,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Append the byte represented by the supplied character.",
         "tr": "Verilen karakterin byte gösterimini ekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::AppendByteCharacter)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::AppendByteCharacter)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -834,13 +834,13 @@
       "qualified": "Std::Unicode::ByteAt",
       "signature": "fn ByteAt(value: string, index: usize) -> u8",
       "visibility": "public",
-      "line": 41,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Access the explicitly indexed raw byte under its bounds contract.",
         "tr": "Sınır sözleşmesiyle belirtilen ham byte'a erişir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::ByteAt)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::ByteAt)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -889,13 +889,13 @@
       "qualified": "Std::Unicode::AppendByte",
       "signature": "fn AppendByte(value: ref string, byte: u8)",
       "visibility": "public",
-      "line": 43,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Append one raw byte.",
         "tr": "Bir ham byte ekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::AppendByte)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::AppendByte)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -944,13 +944,13 @@
       "qualified": "Std::Unicode::IsWhitespace",
       "signature": "fn IsWhitespace(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 45,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Test the module's byte/Unicode whitespace classification.",
         "tr": "Modülün byte/Unicode boşluk sınıfını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsWhitespace)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::IsWhitespace)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -988,13 +988,13 @@
       "qualified": "Std::Unicode::IsAscii",
       "signature": "fn IsAscii(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Test the ASCII range of the declared character/text input.",
         "tr": "Karakter/metin girdisinin ASCII aralığını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsAscii)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::IsAscii)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1032,13 +1032,13 @@
       "qualified": "Std::Unicode::IsDigit",
       "signature": "fn IsDigit(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 49,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Test the declared digit-character classification.",
         "tr": "Bildirilen basamak karakteri sınıfını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsDigit)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::IsDigit)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1076,13 +1076,13 @@
       "qualified": "Std::Unicode::IsLetter",
       "signature": "fn IsLetter(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 51,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Test Unicode letter classification.",
         "tr": "Unicode harf sınıfını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsLetter)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::IsLetter)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1120,13 +1120,13 @@
       "qualified": "Std::Unicode::ToLower",
       "signature": "fn ToLower(codePoint: u32) -> u32",
       "visibility": "public",
-      "line": 53,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Produce lowercase under the module's byte/Unicode contract.",
         "tr": "Modülün byte/Unicode sözleşmesiyle küçük harf üretir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::ToLower)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::ToLower)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1164,13 +1164,13 @@
       "qualified": "Std::Unicode::ToUpper",
       "signature": "fn ToUpper(codePoint: u32) -> u32",
       "visibility": "public",
-      "line": 55,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Produce uppercase under the module's byte/Unicode contract.",
         "tr": "Modülün byte/Unicode sözleşmesiyle büyük harf üretir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::ToUpper)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::ToUpper)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1208,13 +1208,13 @@
       "qualified": "Std::Unicode::IsCombiningMark",
       "signature": "fn IsCombiningMark(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 57,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Test Unicode combining-mark classification.",
         "tr": "Unicode birleştirme işareti sınıfını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::IsCombiningMark)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::IsCombiningMark)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1252,13 +1252,13 @@
       "qualified": "Std::Unicode::GraphemeCount",
       "signature": "fn GraphemeCount(value: string) -> usize",
       "visibility": "public",
-      "line": 59,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Count Unicode grapheme clusters.",
         "tr": "Unicode grapheme kümelerini sayar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::GraphemeCount)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::GraphemeCount)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1296,13 +1296,13 @@
       "qualified": "Std::Unicode::SliceGraphemes",
       "signature": "fn SliceGraphemes(value: string, start: usize, count: usize) -> string",
       "visibility": "public",
-      "line": 61,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Slice by grapheme start/count rather than UTF-8 byte offsets.",
         "tr": "UTF-8 byte offset yerine grapheme başlangıç/sayısıyla dilimler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::SliceGraphemes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::SliceGraphemes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1362,13 +1362,13 @@
       "qualified": "Std::Unicode::DisplayWidth",
       "signature": "fn DisplayWidth(value: string) -> usize",
       "visibility": "public",
-      "line": 63,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Compute Unicode display columns rather than font-pixel width.",
         "tr": "Font pikseli değil Unicode görüntü sütunu hesaplar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::DisplayWidth)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::DisplayWidth)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1406,13 +1406,13 @@
       "qualified": "Std::Unicode::CaseFold",
       "signature": "fn CaseFold(value: string) -> string",
       "visibility": "public",
-      "line": 65,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Produce the Unicode case-folded representation.",
         "tr": "Unicode case-folded gösterim üretir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::CaseFold)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::CaseFold)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1450,13 +1450,13 @@
       "qualified": "Std::Unicode::TryNormalizeNative",
       "signature": "fn TryNormalizeNative(value: string, form: NormalizationForm, output: ref string) -> bool",
       "visibility": "public",
-      "line": 67,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Produce the owner's canonical/normalized representation under its explicit policy. Inspect status and output parameters.",
         "tr": "İşlemi dener: Sahibin açık politikasıyla kanonik/normalize gösterim üretir. Status ve çıktı parametrelerini inceleyin."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_unicode::TryNormalize)]",
+      "attributes": "[Native, CppName(wio::runtime::std_unicode::TryNormalize)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1516,7 +1516,7 @@
       "qualified": "Std::Unicode::Normalize",
       "signature": "fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string>",
       "visibility": "public",
-      "line": 70,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
@@ -1571,7 +1571,7 @@
       "qualified": "Std::Unicode::Normalize",
       "signature": "fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text>",
       "visibility": "public",
-      "line": 80,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
@@ -1626,7 +1626,7 @@
       "qualified": "Std::Unicode::NormalizeNfc",
       "signature": "fn NormalizeNfc(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 88,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFC.",
@@ -1670,7 +1670,7 @@
       "qualified": "Std::Unicode::NormalizeNfd",
       "signature": "fn NormalizeNfd(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 91,
+      "line": 115,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFD.",
@@ -1714,7 +1714,7 @@
       "qualified": "Std::Unicode::NormalizeNfkc",
       "signature": "fn NormalizeNfkc(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 94,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFKC.",
@@ -1758,7 +1758,7 @@
       "qualified": "Std::Unicode::NormalizeNfkd",
       "signature": "fn NormalizeNfkd(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 97,
+      "line": 121,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFKD.",
@@ -1802,7 +1802,7 @@
       "qualified": "Std::Unicode::IsNormalized",
       "signature": "fn IsNormalized(value: string, form: NormalizationForm) -> bool",
       "visibility": "public",
-      "line": 100,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Test whether text is in the declared Unicode normalization form.",
@@ -1857,7 +1857,7 @@
       "qualified": "Std::Unicode::FromUtf8",
       "signature": "fn FromUtf8(value: string) -> Std::Result<text>",
       "visibility": "public",
-      "line": 105,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "Validate/decode UTF-8 into the declared Unicode representation.",
@@ -1901,7 +1901,7 @@
       "qualified": "Std::Unicode::FromUtf16",
       "signature": "fn FromUtf16(value: u16[]) -> Std::Result<text>",
       "visibility": "public",
-      "line": 114,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Validate/decode UTF-16, including surrogate-pair rules.",
@@ -1945,7 +1945,7 @@
       "qualified": "Std::Unicode::ToUtf16",
       "signature": "fn ToUtf16(value: text) -> u16[]",
       "visibility": "public",
-      "line": 127,
+      "line": 151,
       "modifiers": [],
       "description": {
         "en": "Encode the Unicode input as UTF-16 code units.",
@@ -1989,7 +1989,7 @@
       "qualified": "Std::Unicode::FromUtf32",
       "signature": "fn FromUtf32(value: u32[]) -> Std::Result<text>",
       "visibility": "public",
-      "line": 131,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Validate Unicode scalar values from UTF-32 input.",
@@ -2033,7 +2033,7 @@
       "qualified": "Std::Unicode::ToUtf32",
       "signature": "fn ToUtf32(value: text) -> u32[]",
       "visibility": "public",
-      "line": 144,
+      "line": 168,
       "modifiers": [],
       "description": {
         "en": "Expose validated Unicode scalar values as UTF-32 data.",
@@ -2077,7 +2077,7 @@
       "qualified": "Std::Unicode::Decode",
       "signature": "fn Decode(value: string) -> Std::Result<u32[]>",
       "visibility": "public",
-      "line": 148,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Validate and decode the supplied representation.",
@@ -2121,7 +2121,7 @@
       "qualified": "Std::Unicode::Encode",
       "signature": "fn Encode(value: u32[]) -> Std::Result<string>",
       "visibility": "public",
-      "line": 161,
+      "line": 185,
       "modifiers": [],
       "description": {
         "en": "Encode the supplied value into the declared representation.",
@@ -2165,7 +2165,7 @@
       "qualified": "Std::Unicode::AppendCodePoint",
       "signature": "fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult",
       "visibility": "public",
-      "line": 174,
+      "line": 198,
       "modifiers": [],
       "description": {
         "en": "Validate and append one Unicode scalar value.",

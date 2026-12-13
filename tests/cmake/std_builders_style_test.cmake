@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
-foreach(name IN ITEMS builders binary)
+foreach(name IN ITEMS Builders Binary)
     set(path "${WIO_ROOT}/std/${name}.wio")
     file(READ "${path}" source)
     string(REPLACE "\r\n" "\n" source "${source}")
     if(source MATCHES "@[A-Za-z]" OR source MATCHES "with[ \t]+native" OR
-       source MATCHES "std::(Option|Some|None)" OR source MATCHES "fn[ \t]+Try[A-Z]")
+       source MATCHES "[Ss]td::(Option|Some|None)" OR source MATCHES "fn[ \t]+Try[A-Z]")
         message(FATAL_ERROR "Legacy attachment/failure API in ${path}")
     endif()
     if(source MATCHES "fn[^\n]*\\{[^\n]*\\}" OR source MATCHES "(if|for|while|match)\\(")

@@ -163,36 +163,38 @@ realm SelfHostedBind {
 
             for enumSpec in JsonArray(realmSpec, "enums") {
                 let backing = JsonText(enumSpec, "backingType");
-                output.Append("    enum " + JsonText(enumSpec, "name"));
-                if (backing != "") { output.Append(" with abi::type(" + backing + ")"); }
-                output.Append(" {\n");
+                if (backing != "") { output.Append("    [Type(" + backing + ")]\n"); }
+                output.Append("    enum " + JsonText(enumSpec, "name") + " {\n");
                 output.Append(RenderMembers(JsonArray(enumSpec, "members")));
                 output.Append("    };\n\n");
             }
             for flagSpec in JsonArray(realmSpec, "flagsets") {
                 let backing = JsonText(flagSpec, "backingType");
-                output.Append("    flagset " + JsonText(flagSpec, "name"));
-                if (backing != "") { output.Append(" with abi::type(" + backing + ")"); }
-                output.Append(" {\n");
+                if (backing != "") { output.Append("    [Type(" + backing + ")]\n"); }
+                output.Append("    flagset " + JsonText(flagSpec, "name") + " {\n");
                 output.Append(RenderMembers(JsonArray(flagSpec, "members")));
                 output.Append("    };\n\n");
             }
             for componentSpec in JsonArray(realmSpec, "components") {
-                output.Append("    component " + JsonText(componentSpec, "name") + " with native, cpp::name(" +
-                    BindingCppName(realmSpec, componentSpec) + ") {\n");
+                output.Append("    [Native, CppName(" + BindingCppName(realmSpec, componentSpec) + ")]\n");
+                output.Append("    component " + JsonText(componentSpec, "name") + " {\n");
                 for field in JsonArray(componentSpec, "fields") {
                     output.Append("        " + JsonText(field, "name") + ": " + JsonText(field, "type") + ";\n");
                 }
                 output.Append("    }\n\n");
             }
             for functionSpec in JsonArray(realmSpec, "functions") {
+                output.Append("    [Native, CppName(" + BindingCppName(realmSpec, functionSpec) + ")]\n");
+                for value in JsonArray(functionSpec, "instantiate") {
+                    output.Append("    [Instantiate(" + Scalar(value) + ")]\n");
+                }
+                for value in JsonArray(functionSpec, "apply") {
+                    output.Append("    [Apply(" + Scalar(value) + ")]\n");
+                }
                 output.Append("    fn " + JsonText(functionSpec, "name") + "(" +
                     RenderParameters(JsonArray(functionSpec, "parameters")) + ")");
                 let returnType = JsonText(functionSpec, "returnType");
                 if (returnType != "") { output.Append(" -> " + returnType); }
-                output.Append(" with native, cpp::name(" + BindingCppName(realmSpec, functionSpec) + ")");
-                for value in JsonArray(functionSpec, "instantiate") { output.Append(", instantiate(" + Scalar(value) + ")"); }
-                for value in JsonArray(functionSpec, "apply") { output.Append(", apply(" + Scalar(value) + ")"); }
                 output.Append(";\n\n");
             }
             output.Append("}\n\n");
@@ -284,9 +286,10 @@ realm SelfHostedBind {
             let body = enumSpec.groups[2usize];
             let flagset = parser.GetFlag("PREFER-FLAGSET") or name.EndsWith("Flags") or name.EndsWith("Bits") or
                 name.EndsWith("Mask") or name.EndsWith("Modifiers") or name.EndsWith("Options") or body.Contains("<<") or body.Contains("|");
-            output.Append("    " + (flagset ? "flagset " : "enum ") + name + " with native");
-            if (backing != "") { output.Append(", abi::type(" + CppType(backing) + ")"); }
-            output.Append(", cpp::name(" + CppName(cppPrefix, name) + ") {\n");
+            output.Append("    [Native");
+            if (backing != "") { output.Append(", Type(" + CppType(backing) + ")"); }
+            output.Append(", CppName(" + CppName(cppPrefix, name) + ")]\n");
+            output.Append("    " + (flagset ? "flagset " : "enum ") + name + " {\n");
             for rawMember in body.Split(",") {
                 let member = rawMember.Trim();
                 if (member == "") { continue; }
@@ -299,7 +302,8 @@ realm SelfHostedBind {
         }
         for structSpec in RegexMatches?(source, "struct\\s+([A-Za-z_]\\w*)\\s*\\{([\\s\\S]*?)\\}\\s*;") {
             let name = structSpec.groups[0usize];
-            output.Append("    component " + name + " with native, cpp::name(" + CppName(cppPrefix, name) + ") {\n");
+            output.Append("    [Native, CppName(" + CppName(cppPrefix, name) + ")]\n");
+            output.Append("    component " + name + " {\n");
             for rawField in structSpec.groups[1usize].Split(";") {
                 let field = rawField.Trim();
                 if (field == "") { continue; }
@@ -326,9 +330,10 @@ realm SelfHostedBind {
                 rawReturnType = rawReturnType.Take(rawReturnType.Count() - 1usize).Trim();
             }
             let returnType = CppType(rawReturnType.Replace("const ", ""));
+            output.Append("    [Native, CppName(" + CppName(cppPrefix, name) + ")]\n");
             output.Append("    fn " + name + "(" + parameters.Join(", ") + ")");
             if (returnType != "void") { output.Append(" -> " + returnType); }
-            output.Append(" with native, cpp::name(" + CppName(cppPrefix, name) + ");\n\n");
+            output.Append(";\n\n");
         }
         output.Append("}\n");
         if (not FileSystem::TryWriteTextEnsured(outputPath, output)) { return Failure<i32>($"Could not write: ${outputPath}"); }

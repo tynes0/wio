@@ -1,7 +1,7 @@
 use Std::SemVer as SemVer;
 
 realm observatory {
-    @Type(u8)
+    [Type(u8)]
     enum FindingKind {
         todo = 0u8,
         fixme = 1u8,

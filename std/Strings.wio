@@ -4,44 +4,34 @@ realm Std {
     realm Strings {
         using cpp::header("std_text.h");
 
-        @Native
-        @CppName(wio::runtime::std_text::StringIsAscii)
+        [Native, CppName(wio::runtime::std_text::StringIsAscii)]
         fn IsAscii(value: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringEqualsIgnoreCase)
+        [Native, CppName(wio::runtime::std_text::StringEqualsIgnoreCase)]
         fn EqualsIgnoreCase(left: string, right: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringCompare)
+        [Native, CppName(wio::runtime::std_text::StringCompare)]
         fn Compare(left: string, right: string) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringCompareIgnoreCase)
+        [Native, CppName(wio::runtime::std_text::StringCompareIgnoreCase)]
         fn CompareIgnoreCase(left: string, right: string) -> i32;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringContainsIgnoreCase)
+        [Native, CppName(wio::runtime::std_text::StringContainsIgnoreCase)]
         fn ContainsIgnoreCase(value: string, target: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringStartsWithIgnoreCase)
+        [Native, CppName(wio::runtime::std_text::StringStartsWithIgnoreCase)]
         fn StartsWithIgnoreCase(value: string, prefix: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringEndsWithIgnoreCase)
+        [Native, CppName(wio::runtime::std_text::StringEndsWithIgnoreCase)]
         fn EndsWithIgnoreCase(value: string, suffix: string) -> bool;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringCountOccurrences)
+        [Native, CppName(wio::runtime::std_text::StringCountOccurrences)]
         fn CountOccurrences(value: string, needle: string) -> usize;
 
-        @Native
-        @CppName(wio::runtime::std_text::StringSplitWhitespace)
+        [Native, CppName(wio::runtime::std_text::StringSplitWhitespace)]
         fn SplitWhitespace(value: string) -> string[];
 
-        @Native
-        @CppName(wio::runtime::std_text::StringCollapseWhitespace)
+        [Native, CppName(wio::runtime::std_text::StringCollapseWhitespace)]
         fn CollapseWhitespace(value: string) -> string;
 
         fn Count(value: string) -> usize {

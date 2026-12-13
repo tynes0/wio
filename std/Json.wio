@@ -6,7 +6,7 @@ use Std::Unicode as Unicode;
 
 realm Std {
     realm Json {
-        @Type(u8)
+        [Type(u8)]
         enum Kind {
             null_value = 0u8,
             boolean = 1u8,
@@ -17,7 +17,7 @@ realm Std {
             object_value = 6u8
         };
 
-        @Type(u8)
+        [Type(u8)]
         enum DuplicateKeyPolicy {
             reject = 0u8,
             keep_first = 1u8,
