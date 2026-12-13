@@ -17,9 +17,9 @@ on:
         options: [all, ubuntu-latest, windows-latest, macos-15-intel]
         default: all
       suite:
-        description: "Full Std impact set or affected Result follow-up; neither is the repository full suite"
+        description: "Std impact set, Result follow-up or source-only checks (not the repository full suite)"
         type: choice
-        options: [all, result-followup]
+        options: [all, result-followup, sources]
         default: all
 
 permissions:
@@ -30,7 +30,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  sources:
+    if: inputs.suite == 'sources' || inputs.suite == 'all'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.platform == 'all' && '["ubuntu-latest","windows-latest","macos-15-intel"]' || format('["{0}"]', inputs.platform)) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check canonical builder paths, source style and Result-first API
+        run: cmake "-DWIO_ROOT=." -P tests/cmake/std_builders_style_test.cmake
+      - name: Check maintained sources for legacy attachments
+        run: python tests/tools/test_bracket_sources.py
+
   qualify:
+    if: inputs.suite != 'sources'
     strategy:
       fail-fast: false
       matrix:
