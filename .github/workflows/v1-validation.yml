@@ -75,7 +75,7 @@ on:
   pull_request:
 
 concurrency:
-  group: release-validation-${{ github.workflow }}-${{ github.ref }}-${{ inputs.native_snapshot_only && 'snapshot' || 'general' }}
+  group: release-validation-${{ github.workflow }}-${{ github.ref }}-${{ inputs.freeze_fixture_followup && 'fixture-followup' || inputs.native_snapshot_only && 'snapshot' || 'general' }}
   cancel-in-progress: true
 
 jobs:
