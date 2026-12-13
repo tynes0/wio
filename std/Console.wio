@@ -433,7 +433,7 @@ realm Std {
                 return UnitResult(ResultUnit());
             }
 
-            return UnitResult(LastResultError());
+            return Std::ErrUnit(LastResultError());
         }
 
         @Native
@@ -609,7 +609,7 @@ realm Std {
                 return UnitResult(ResultUnit());
             }
 
-            return UnitResult(LastResultError());
+            return Std::ErrUnit(LastResultError());
         }
 
         fn PrintResult<T>(value: T) -> UnitResult {
@@ -622,7 +622,7 @@ realm Std {
                 return UnitResult(ResultUnit());
             }
 
-            return UnitResult(LastResultError());
+            return Std::ErrUnit(LastResultError());
         }
 
         fn PrintLineResult() -> UnitResult {
@@ -635,7 +635,7 @@ realm Std {
                 return UnitResult(ResultUnit());
             }
 
-            return UnitResult(LastResultError());
+            return Std::ErrUnit(LastResultError());
         }
 
         fn PrintLineResult<T>(value: T) -> UnitResult {
@@ -684,7 +684,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn InputResult(prompt: string) -> Result<string> {
@@ -697,7 +697,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn InputResult() -> Result<string> {
@@ -710,7 +710,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn InputChar(isHidden: bool) -> Result<char> {
@@ -719,7 +719,7 @@ realm Std {
                 return Result<char>(value);
             }
 
-            return Result<char>(LastResultError());
+            return Std::Err<char>(LastResultError());
         }
 
         fn InputChar() -> Result<char> {
@@ -728,7 +728,7 @@ realm Std {
                 return Result<char>(value);
             }
 
-            return Result<char>(LastResultError());
+            return Std::Err<char>(LastResultError());
         }
 
         fn ReadLine() -> Result<string> {
@@ -738,7 +738,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn ReadLineResult() -> Result<string> {
@@ -752,7 +752,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn ReadWordResult() -> Result<string> {
@@ -765,7 +765,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn InputUntil(delimiter: char) -> Result<string> {
@@ -774,7 +774,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn Title() -> Result<string> {
@@ -784,7 +784,7 @@ realm Std {
                 return Result<string>(value);
             }
 
-            return Result<string>(LastResultError());
+            return Std::Err<string>(LastResultError());
         }
 
         fn TitleResult() -> Result<string> {
@@ -798,7 +798,7 @@ realm Std {
                 return Result<Color>(value);
             }
 
-            return Result<Color>(LastResultError());
+            return Std::Err<Color>(LastResultError());
         }
 
         fn BackgroundColorResult() -> Result<Color> {
@@ -812,7 +812,7 @@ realm Std {
                 return Result<Color>(value);
             }
 
-            return Result<Color>(LastResultError());
+            return Std::Err<Color>(LastResultError());
         }
 
         fn ForegroundColorResult() -> Result<Color> {
@@ -948,7 +948,7 @@ realm Std {
                 ref treatControlCAsInput,
                 ref encodingSet);
             if (not Ok(status)) {
-                return Result<CapabilitiesInfo>(LastResultError());
+                return Std::Err<CapabilitiesInfo>(LastResultError());
             }
             result.colors = colors;
             result.cursorPosition = cursorPosition;
@@ -977,7 +977,7 @@ realm Std {
             mut top = 0;
             let status = TryGetCursorPosition(ref left, ref top);
             if (not Ok(status)) {
-                return Result<CursorPositionInfo>(LastResultError());
+                return Std::Err<CursorPositionInfo>(LastResultError());
             }
             result.left = left;
             result.top = top;
@@ -993,7 +993,7 @@ realm Std {
             mut isOpen = false;
             let status = TryOpenStandardError(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);
             if (not Ok(status)) {
-                return Result<StandardStreamInfo>(LastResultError());
+                return Std::Err<StandardStreamInfo>(LastResultError());
             }
             result.redirected = redirected;
             result.bufferSize = actualBufferSize;
@@ -1012,7 +1012,7 @@ realm Std {
             mut isOpen = false;
             let status = TryOpenStandardInput(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);
             if (not Ok(status)) {
-                return Result<StandardStreamInfo>(LastResultError());
+                return Std::Err<StandardStreamInfo>(LastResultError());
             }
             result.redirected = redirected;
             result.bufferSize = actualBufferSize;
@@ -1031,7 +1031,7 @@ realm Std {
             mut isOpen = false;
             let status = TryOpenStandardOutput(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);
             if (not Ok(status)) {
-                return Result<StandardStreamInfo>(LastResultError());
+                return Std::Err<StandardStreamInfo>(LastResultError());
             }
             result.redirected = redirected;
             result.bufferSize = actualBufferSize;
@@ -1048,7 +1048,7 @@ realm Std {
             mut modifiers = Modifiers::None;
             let status = TryReadKey(intercept, ref keyChar, ref key, ref modifiers);
             if (not Ok(status)) {
-                return Result<KeyInfo>(LastResultError());
+                return Std::Err<KeyInfo>(LastResultError());
             }
             result.keyChar = keyChar;
             result.key = key;
@@ -1063,7 +1063,7 @@ realm Std {
             mut modifiers = Modifiers::None;
             let status = TryReadKey(ref keyChar, ref key, ref modifiers);
             if (not Ok(status)) {
-                return Result<KeyInfo>(LastResultError());
+                return Std::Err<KeyInfo>(LastResultError());
             }
             result.keyChar = keyChar;
             result.key = key;

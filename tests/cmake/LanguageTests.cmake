@@ -1,5 +1,33 @@
 # Language test registrations. Included in the app directory scope.
 
+add_test(NAME wio_std_result_contract
+    COMMAND ${CMAKE_COMMAND}
+        "-DWIO_EXECUTABLE=$<TARGET_FILE:wio_app>"
+        "-DWIO_ROOT=${CMAKE_SOURCE_DIR}"
+        "-DWIO_SOURCE=${CMAKE_SOURCE_DIR}/tests/std_result_contract_run.wio"
+        "-DWIO_EXPECTED_OUTPUT=std-result-contract-ok"
+        "-DWIO_OUTPUT_DIR=${CMAKE_BINARY_DIR}/std-result-contract"
+        "-DWIO_EXECUTABLE_SUFFIX=${CMAKE_EXECUTABLE_SUFFIX}"
+        "-DWIO_SHARED_SUFFIX=${CMAKE_SHARED_LIBRARY_SUFFIX}"
+        -P "${CMAKE_SOURCE_DIR}/tests/cmake/vm_native_bridge_pruning_test.cmake")
+wio_test_labels(wio_std_result_contract std result native vm generic differential release-gate)
+set_tests_properties(wio_std_result_contract PROPERTIES TIMEOUT 600)
+
+foreach(case IN ITEMS result_factory_cleanup result_call_prefix_precedence)
+    add_test(NAME wio_${case}_parity
+        COMMAND ${CMAKE_COMMAND}
+            "-DWIO_EXECUTABLE=$<TARGET_FILE:wio_app>"
+            "-DWIO_ROOT=${CMAKE_SOURCE_DIR}"
+            "-DWIO_SOURCE=${CMAKE_SOURCE_DIR}/tests/${case}.wio"
+            "-DWIO_EXPECTED_OUTPUT=^$"
+            "-DWIO_OUTPUT_DIR=${CMAKE_BINARY_DIR}/${case}-parity"
+            "-DWIO_EXECUTABLE_SUFFIX=${CMAKE_EXECUTABLE_SUFFIX}"
+            "-DWIO_SHARED_SUFFIX=${CMAKE_SHARED_LIBRARY_SUFFIX}"
+            -P "${CMAKE_SOURCE_DIR}/tests/cmake/vm_native_bridge_pruning_test.cmake")
+    wio_test_labels(wio_${case}_parity std result native vm differential cleanup release-gate)
+    set_tests_properties(wio_${case}_parity PROPERTIES TIMEOUT 600)
+endforeach()
+
 add_test(NAME wio_std_canonical_names
     COMMAND ${CMAKE_COMMAND}
         "-DWIO_EXECUTABLE=$<TARGET_FILE:wio_app>"

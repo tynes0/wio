@@ -1,0 +1,6 @@
+use Std::Option;
+
+fn Entry() -> i32
+{
+    return Std::Some<i32>!(42);
+}

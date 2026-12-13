@@ -571,7 +571,7 @@ together. Heavy optimization retains 0.24.x/0.25.x/0.26.x.
 | Release | Implementation boundary |
 | --- | --- |
 | **0.21.0** | Canonical PascalCase Std realms/public exposure, nonredundant type paths, case-sensitive imports and consumer migration. PascalCase .wio filenames in std and maintained tooling/CLI/scripts; native C/C++ names are unchanged. |
-| **0.21.1** | Result/error-domain/code/UnitResult and ordinary/forced/propagating call consistency. Explicit user Option remains supported. |
+| **0.21.1** | Result/error-domain/code/UnitResult and ordinary/forced/propagating call consistency. Explicit user Option remains supported. Implementation/qualification: [Result contract foundation](WIO_0_21_1_RELEASE_CHECKLIST.md). |
 | **0.21.2** | Bracket-attribute source migration in std and maintained consumers; do not yet remove legacy parser acceptance. |
 | **0.21.3** | Result-first builtin/container retrieval for arrays, dictionaries, spans/views and string/text. |
 | **0.21.4** | Remaining fallible std APIs: I/O, parsing, serialization/JSON; replace redundant Try/Result/Raw alternatives while preserving distinct capabilities. |

@@ -1,8 +1,8 @@
 {
   "name": "Console",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Console.wio",
-  "sourceSha256": "cefe6aeba8a3855224f4faff8671102ad00ce12dbd84c4523483c5d7c4e8f997",
+  "sourceSha256": "9a548e90fb685c3ea7c93eb20e492a93d0289bd68535e9a2aa6055a4e3b591a7",
   "overview": {
     "en": "Console output/input, formatting, terminal properties, cursor/window control, key events and structured status errors.",
     "tr": "Konsol çıktı/girdi, biçimlendirme, terminal özellikleri, cursor/pencere denetimi, tuş olayları ve yapısal status hataları."
@@ -7811,7 +7811,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ResultFromStatus(status: StatusCode) -> UnitResult {\n            if (Ok(status)) {\n                return UnitResult(ResultUnit());\n            }\n\n            return UnitResult(LastResultError());\n        \n}",
+      "implementation": "fn ResultFromStatus(status: StatusCode) -> UnitResult {\n            if (Ok(status)) {\n                return UnitResult(ResultUnit());\n            }\n\n            return Std::ErrUnit(LastResultError());\n        \n}",
       "usage": "Std::Console::ResultFromStatus(status)"
     },
     {
@@ -9103,7 +9103,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Print<T>(value: T) -> UnitResult {\n            let status = PrintRaw(value);\n            if (status == 0) {\n                return UnitResult(ResultUnit());\n            }\n\n            return UnitResult(LastResultError());\n        \n}",
+      "implementation": "fn Print<T>(value: T) -> UnitResult {\n            let status = PrintRaw(value);\n            if (status == 0) {\n                return UnitResult(ResultUnit());\n            }\n\n            return Std::ErrUnit(LastResultError());\n        \n}",
       "usage": "Std::Console::Print<T>(value)"
     },
     {
@@ -9181,7 +9181,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn PrintLine() -> UnitResult {\n            let status = PrintLineRaw();\n            if (status == 0) {\n                return UnitResult(ResultUnit());\n            }\n\n            return UnitResult(LastResultError());\n        \n}",
+      "implementation": "fn PrintLine() -> UnitResult {\n            let status = PrintLineRaw();\n            if (status == 0) {\n                return UnitResult(ResultUnit());\n            }\n\n            return Std::ErrUnit(LastResultError());\n        \n}",
       "usage": "Std::Console::PrintLine()"
     },
     {
@@ -9259,7 +9259,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn PrintLine<T>(value: T) -> UnitResult {\n            let status = PrintLineRaw(value);\n            if (status == 0) {\n                return UnitResult(ResultUnit());\n            }\n\n            return UnitResult(LastResultError());\n        \n}",
+      "implementation": "fn PrintLine<T>(value: T) -> UnitResult {\n            let status = PrintLineRaw(value);\n            if (status == 0) {\n                return UnitResult(ResultUnit());\n            }\n\n            return Std::ErrUnit(LastResultError());\n        \n}",
       "usage": "Std::Console::PrintLine<T>(value)"
     },
     {
@@ -9803,7 +9803,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Input(prompt: string) -> Result<string> {\n            let value = InputRaw(prompt);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn Input(prompt: string) -> Result<string> {\n            let value = InputRaw(prompt);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::Input(prompt)"
     },
     {
@@ -9879,7 +9879,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Input() -> Result<string> {\n            let value = InputRaw();\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn Input() -> Result<string> {\n            let value = InputRaw();\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::Input()"
     },
     {
@@ -9955,7 +9955,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn InputN(count: usize) -> Result<string> {\n            let value = InputNRaw(count);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn InputN(count: usize) -> Result<string> {\n            let value = InputNRaw(count);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::InputN(count)"
     },
     {
@@ -9999,7 +9999,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn InputChar(isHidden: bool) -> Result<char> {\n            let value = InputCharRaw(isHidden);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<char>(value);\n            }\n\n            return Result<char>(LastResultError());\n        \n}",
+      "implementation": "fn InputChar(isHidden: bool) -> Result<char> {\n            let value = InputCharRaw(isHidden);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<char>(value);\n            }\n\n            return Std::Err<char>(LastResultError());\n        \n}",
       "usage": "Std::Console::InputChar(isHidden)"
     },
     {
@@ -10031,7 +10031,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn InputChar() -> Result<char> {\n            let value = InputCharRaw();\n            if (LastStatusCode() == Status::Ok) {\n                return Result<char>(value);\n            }\n\n            return Result<char>(LastResultError());\n        \n}",
+      "implementation": "fn InputChar() -> Result<char> {\n            let value = InputCharRaw();\n            if (LastStatusCode() == Status::Ok) {\n                return Result<char>(value);\n            }\n\n            return Std::Err<char>(LastResultError());\n        \n}",
       "usage": "Std::Console::InputChar()"
     },
     {
@@ -10063,7 +10063,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadLine() -> Result<string> {\n            mut value = \"\";\n            let status = TryReadLine(ref value);\n            if (Ok(status)) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn ReadLine() -> Result<string> {\n            mut value = \"\";\n            let status = TryReadLine(ref value);\n            if (Ok(status)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::ReadLine()"
     },
     {
@@ -10127,7 +10127,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadWord() -> Result<string> {\n            mut value = \"\";\n            let status = TryReadWord(ref value);\n            if (Ok(status)) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn ReadWord() -> Result<string> {\n            mut value = \"\";\n            let status = TryReadWord(ref value);\n            if (Ok(status)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::ReadWord()"
     },
     {
@@ -10214,7 +10214,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn InputUntil(delimiter: char, includeDelimiter: bool) -> Result<string> {\n            let value = InputUntilRaw(delimiter, includeDelimiter);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn InputUntil(delimiter: char, includeDelimiter: bool) -> Result<string> {\n            let value = InputUntilRaw(delimiter, includeDelimiter);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::InputUntil(delimiter, includeDelimiter)"
     },
     {
@@ -10258,7 +10258,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn InputUntil(delimiter: char) -> Result<string> {\n            let value = InputUntilRaw(delimiter);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn InputUntil(delimiter: char) -> Result<string> {\n            let value = InputUntilRaw(delimiter);\n            if (LastStatusCode() == Status::Ok) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::InputUntil(delimiter)"
     },
     {
@@ -10290,7 +10290,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Title() -> Result<string> {\n            mut value = \"\";\n            let status = TryGetTitle(ref value);\n            if (Ok(status)) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(LastResultError());\n        \n}",
+      "implementation": "fn Title() -> Result<string> {\n            mut value = \"\";\n            let status = TryGetTitle(ref value);\n            if (Ok(status)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(LastResultError());\n        \n}",
       "usage": "Std::Console::Title()"
     },
     {
@@ -10354,7 +10354,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn BackgroundColor() -> Result<Color> {\n            mut value = Color::Black;\n            let status = TryGetBackgroundColor(ref value);\n            if (Ok(status)) {\n                return Result<Color>(value);\n            }\n\n            return Result<Color>(LastResultError());\n        \n}",
+      "implementation": "fn BackgroundColor() -> Result<Color> {\n            mut value = Color::Black;\n            let status = TryGetBackgroundColor(ref value);\n            if (Ok(status)) {\n                return Result<Color>(value);\n            }\n\n            return Std::Err<Color>(LastResultError());\n        \n}",
       "usage": "Std::Console::BackgroundColor()"
     },
     {
@@ -10418,7 +10418,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ForegroundColor() -> Result<Color> {\n            mut value = Color::Gray;\n            let status = TryGetForegroundColor(ref value);\n            if (Ok(status)) {\n                return Result<Color>(value);\n            }\n\n            return Result<Color>(LastResultError());\n        \n}",
+      "implementation": "fn ForegroundColor() -> Result<Color> {\n            mut value = Color::Gray;\n            let status = TryGetForegroundColor(ref value);\n            if (Ok(status)) {\n                return Result<Color>(value);\n            }\n\n            return Std::Err<Color>(LastResultError());\n        \n}",
       "usage": "Std::Console::ForegroundColor()"
     },
     {
@@ -14019,7 +14019,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Capabilities() -> Result<CapabilitiesInfo> {\n            mut result: CapabilitiesInfo = CapabilitiesInfo();\n            mut colors = false;\n            mut cursorPosition = false;\n            mut cursorVisibility = false;\n            mut cursorSize = false;\n            mut bufferSize = false;\n            mut windowPosition = false;\n            mut windowSizeGet = false;\n            mut windowSizeSet = false;\n            mut largestWindowSize = false;\n            mut moveBufferArea = false;\n            mut keyAvailable = false;\n            mut readKey = false;\n            mut title = false;\n            mut beep = false;\n            mut beepFrequency = false;\n            mut keyboardToggleState = false;\n            mut treatControlCAsInput = false;\n            mut encodingSet = false;\n            let status = TryCapabilities(\n                ref colors,\n                ref cursorPosition,\n                ref cursorVisibility,\n                ref cursorSize,\n                ref bufferSize,\n                ref windowPosition,\n                ref windowSizeGet,\n                ref windowSizeSet,\n                ref largestWindowSize,\n                ref moveBufferArea,\n                ref keyAvailable,\n                ref readKey,\n                ref title,\n                ref beep,\n                ref beepFrequency,\n                ref keyboardToggleState,\n                ref treatControlCAsInput,\n                ref encodingSet);\n            if (not Ok(status)) {\n                return Result<CapabilitiesInfo>(LastResultError());\n            }\n            result.colors = colors;\n            result.cursorPosition = cursorPosition;\n            result.cursorVisibility = cursorVisibility;\n            result.cursorSize = cursorSize;\n            result.bufferSize = bufferSize;\n            result.windowPosition = windowPosition;\n            result.windowSizeGet = windowSizeGet;\n            result.windowSizeSet = windowSizeSet;\n            result.largestWindowSize = largestWindowSize;\n            result.moveBufferArea = moveBufferArea;\n            result.keyAvailable = keyAvailable;\n            result.readKey = readKey;\n            result.title = title;\n            result.beep = beep;\n            result.beepFrequency = beepFrequency;\n            result.keyboardToggleState = keyboardToggleState;\n            result.treatControlCAsInput = treatControlCAsInput;\n            result.encodingSet = encodingSet;\n            return Result<CapabilitiesInfo>(result);\n        \n}",
+      "implementation": "fn Capabilities() -> Result<CapabilitiesInfo> {\n            mut result: CapabilitiesInfo = CapabilitiesInfo();\n            mut colors = false;\n            mut cursorPosition = false;\n            mut cursorVisibility = false;\n            mut cursorSize = false;\n            mut bufferSize = false;\n            mut windowPosition = false;\n            mut windowSizeGet = false;\n            mut windowSizeSet = false;\n            mut largestWindowSize = false;\n            mut moveBufferArea = false;\n            mut keyAvailable = false;\n            mut readKey = false;\n            mut title = false;\n            mut beep = false;\n            mut beepFrequency = false;\n            mut keyboardToggleState = false;\n            mut treatControlCAsInput = false;\n            mut encodingSet = false;\n            let status = TryCapabilities(\n                ref colors,\n                ref cursorPosition,\n                ref cursorVisibility,\n                ref cursorSize,\n                ref bufferSize,\n                ref windowPosition,\n                ref windowSizeGet,\n                ref windowSizeSet,\n                ref largestWindowSize,\n                ref moveBufferArea,\n                ref keyAvailable,\n                ref readKey,\n                ref title,\n                ref beep,\n                ref beepFrequency,\n                ref keyboardToggleState,\n                ref treatControlCAsInput,\n                ref encodingSet);\n            if (not Ok(status)) {\n                return Std::Err<CapabilitiesInfo>(LastResultError());\n            }\n            result.colors = colors;\n            result.cursorPosition = cursorPosition;\n            result.cursorVisibility = cursorVisibility;\n            result.cursorSize = cursorSize;\n            result.bufferSize = bufferSize;\n            result.windowPosition = windowPosition;\n            result.windowSizeGet = windowSizeGet;\n            result.windowSizeSet = windowSizeSet;\n            result.largestWindowSize = largestWindowSize;\n            result.moveBufferArea = moveBufferArea;\n            result.keyAvailable = keyAvailable;\n            result.readKey = readKey;\n            result.title = title;\n            result.beep = beep;\n            result.beepFrequency = beepFrequency;\n            result.keyboardToggleState = keyboardToggleState;\n            result.treatControlCAsInput = treatControlCAsInput;\n            result.encodingSet = encodingSet;\n            return Result<CapabilitiesInfo>(result);\n        \n}",
       "usage": "Std::Console::Capabilities()"
     },
     {
@@ -14051,7 +14051,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn GetCursorPositionInfo() -> Result<CursorPositionInfo> {\n            mut result: CursorPositionInfo = CursorPositionInfo();\n            mut left = 0;\n            mut top = 0;\n            let status = TryGetCursorPosition(ref left, ref top);\n            if (not Ok(status)) {\n                return Result<CursorPositionInfo>(LastResultError());\n            }\n            result.left = left;\n            result.top = top;\n            return Result<CursorPositionInfo>(result);\n        \n}",
+      "implementation": "fn GetCursorPositionInfo() -> Result<CursorPositionInfo> {\n            mut result: CursorPositionInfo = CursorPositionInfo();\n            mut left = 0;\n            mut top = 0;\n            let status = TryGetCursorPosition(ref left, ref top);\n            if (not Ok(status)) {\n                return Std::Err<CursorPositionInfo>(LastResultError());\n            }\n            result.left = left;\n            result.top = top;\n            return Result<CursorPositionInfo>(result);\n        \n}",
       "usage": "Std::Console::GetCursorPositionInfo()"
     },
     {
@@ -14095,7 +14095,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn GetStandardErrorInfo(bufferSize: usize) -> Result<StandardStreamInfo> {\n            mut result: StandardStreamInfo = StandardStreamInfo();\n            mut redirected = false;\n            mut actualBufferSize = 0usize;\n            mut hasReader = false;\n            mut hasWriter = false;\n            mut isOpen = false;\n            let status = TryOpenStandardError(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);\n            if (not Ok(status)) {\n                return Result<StandardStreamInfo>(LastResultError());\n            }\n            result.redirected = redirected;\n            result.bufferSize = actualBufferSize;\n            result.hasReader = hasReader;\n            result.hasWriter = hasWriter;\n            result.isOpen = isOpen;\n            return Result<StandardStreamInfo>(result);\n        \n}",
+      "implementation": "fn GetStandardErrorInfo(bufferSize: usize) -> Result<StandardStreamInfo> {\n            mut result: StandardStreamInfo = StandardStreamInfo();\n            mut redirected = false;\n            mut actualBufferSize = 0usize;\n            mut hasReader = false;\n            mut hasWriter = false;\n            mut isOpen = false;\n            let status = TryOpenStandardError(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);\n            if (not Ok(status)) {\n                return Std::Err<StandardStreamInfo>(LastResultError());\n            }\n            result.redirected = redirected;\n            result.bufferSize = actualBufferSize;\n            result.hasReader = hasReader;\n            result.hasWriter = hasWriter;\n            result.isOpen = isOpen;\n            return Result<StandardStreamInfo>(result);\n        \n}",
       "usage": "Std::Console::GetStandardErrorInfo(bufferSize)"
     },
     {
@@ -14139,7 +14139,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn GetStandardInputInfo(bufferSize: usize) -> Result<StandardStreamInfo> {\n            mut result: StandardStreamInfo = StandardStreamInfo();\n            mut redirected = false;\n            mut actualBufferSize = 0usize;\n            mut hasReader = false;\n            mut hasWriter = false;\n            mut isOpen = false;\n            let status = TryOpenStandardInput(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);\n            if (not Ok(status)) {\n                return Result<StandardStreamInfo>(LastResultError());\n            }\n            result.redirected = redirected;\n            result.bufferSize = actualBufferSize;\n            result.hasReader = hasReader;\n            result.hasWriter = hasWriter;\n            result.isOpen = isOpen;\n            return Result<StandardStreamInfo>(result);\n        \n}",
+      "implementation": "fn GetStandardInputInfo(bufferSize: usize) -> Result<StandardStreamInfo> {\n            mut result: StandardStreamInfo = StandardStreamInfo();\n            mut redirected = false;\n            mut actualBufferSize = 0usize;\n            mut hasReader = false;\n            mut hasWriter = false;\n            mut isOpen = false;\n            let status = TryOpenStandardInput(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);\n            if (not Ok(status)) {\n                return Std::Err<StandardStreamInfo>(LastResultError());\n            }\n            result.redirected = redirected;\n            result.bufferSize = actualBufferSize;\n            result.hasReader = hasReader;\n            result.hasWriter = hasWriter;\n            result.isOpen = isOpen;\n            return Result<StandardStreamInfo>(result);\n        \n}",
       "usage": "Std::Console::GetStandardInputInfo(bufferSize)"
     },
     {
@@ -14183,7 +14183,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn GetStandardOutputInfo(bufferSize: usize) -> Result<StandardStreamInfo> {\n            mut result: StandardStreamInfo = StandardStreamInfo();\n            mut redirected = false;\n            mut actualBufferSize = 0usize;\n            mut hasReader = false;\n            mut hasWriter = false;\n            mut isOpen = false;\n            let status = TryOpenStandardOutput(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);\n            if (not Ok(status)) {\n                return Result<StandardStreamInfo>(LastResultError());\n            }\n            result.redirected = redirected;\n            result.bufferSize = actualBufferSize;\n            result.hasReader = hasReader;\n            result.hasWriter = hasWriter;\n            result.isOpen = isOpen;\n            return Result<StandardStreamInfo>(result);\n        \n}",
+      "implementation": "fn GetStandardOutputInfo(bufferSize: usize) -> Result<StandardStreamInfo> {\n            mut result: StandardStreamInfo = StandardStreamInfo();\n            mut redirected = false;\n            mut actualBufferSize = 0usize;\n            mut hasReader = false;\n            mut hasWriter = false;\n            mut isOpen = false;\n            let status = TryOpenStandardOutput(bufferSize, ref redirected, ref actualBufferSize, ref hasReader, ref hasWriter, ref isOpen);\n            if (not Ok(status)) {\n                return Std::Err<StandardStreamInfo>(LastResultError());\n            }\n            result.redirected = redirected;\n            result.bufferSize = actualBufferSize;\n            result.hasReader = hasReader;\n            result.hasWriter = hasWriter;\n            result.isOpen = isOpen;\n            return Result<StandardStreamInfo>(result);\n        \n}",
       "usage": "Std::Console::GetStandardOutputInfo(bufferSize)"
     },
     {
@@ -14227,7 +14227,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn GetReadKeyInfo(intercept: bool) -> Result<KeyInfo> {\n            mut result: KeyInfo = KeyInfo();\n            mut keyChar = 0;\n            mut key = Key::None;\n            mut modifiers = Modifiers::None;\n            let status = TryReadKey(intercept, ref keyChar, ref key, ref modifiers);\n            if (not Ok(status)) {\n                return Result<KeyInfo>(LastResultError());\n            }\n            result.keyChar = keyChar;\n            result.key = key;\n            result.modifiers = modifiers;\n            return Result<KeyInfo>(result);\n        \n}",
+      "implementation": "fn GetReadKeyInfo(intercept: bool) -> Result<KeyInfo> {\n            mut result: KeyInfo = KeyInfo();\n            mut keyChar = 0;\n            mut key = Key::None;\n            mut modifiers = Modifiers::None;\n            let status = TryReadKey(intercept, ref keyChar, ref key, ref modifiers);\n            if (not Ok(status)) {\n                return Std::Err<KeyInfo>(LastResultError());\n            }\n            result.keyChar = keyChar;\n            result.key = key;\n            result.modifiers = modifiers;\n            return Result<KeyInfo>(result);\n        \n}",
       "usage": "Std::Console::GetReadKeyInfo(intercept)"
     },
     {
@@ -14259,7 +14259,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn GetReadKeyInfo() -> Result<KeyInfo> {\n            mut result: KeyInfo = KeyInfo();\n            mut keyChar = 0;\n            mut key = Key::None;\n            mut modifiers = Modifiers::None;\n            let status = TryReadKey(ref keyChar, ref key, ref modifiers);\n            if (not Ok(status)) {\n                return Result<KeyInfo>(LastResultError());\n            }\n            result.keyChar = keyChar;\n            result.key = key;\n            result.modifiers = modifiers;\n            return Result<KeyInfo>(result);\n        \n}",
+      "implementation": "fn GetReadKeyInfo() -> Result<KeyInfo> {\n            mut result: KeyInfo = KeyInfo();\n            mut keyChar = 0;\n            mut key = Key::None;\n            mut modifiers = Modifiers::None;\n            let status = TryReadKey(ref keyChar, ref key, ref modifiers);\n            if (not Ok(status)) {\n                return Std::Err<KeyInfo>(LastResultError());\n            }\n            result.keyChar = keyChar;\n            result.key = key;\n            result.modifiers = modifiers;\n            return Result<KeyInfo>(result);\n        \n}",
       "usage": "Std::Console::GetReadKeyInfo()"
     },
     {

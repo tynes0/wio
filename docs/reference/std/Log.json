@@ -1,6 +1,6 @@
 {
   "name": "Log",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Log.wio",
   "sourceSha256": "e84cdcc021d97427958528838d94008538ea166248801c8c05dbc270c8284c07",
   "overview": {

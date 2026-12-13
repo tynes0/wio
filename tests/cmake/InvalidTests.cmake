@@ -1076,6 +1076,21 @@ add_wio_failure_test_clean(
 )
 wio_test_labels(wio_invalid_opaque_is_not_supported invalid traceability)
 
+add_wio_failure_test(wio_invalid_result_option_unwrap
+    "${CMAKE_SOURCE_DIR}/tests/invalid/result_option_unwrap.wio"
+    "unwrap syntax requires the called function to return Std::Result<T>")
+wio_test_labels(wio_invalid_result_option_unwrap invalid std result)
+
+add_wio_failure_test(wio_invalid_result_noncanonical_unwrap
+    "${CMAKE_SOURCE_DIR}/tests/invalid/result_noncanonical_unwrap.wio"
+    "unwrap syntax requires the called function to return Std::Result<T>")
+wio_test_labels(wio_invalid_result_noncanonical_unwrap invalid std result)
+
+add_wio_failure_test(wio_invalid_result_error_constructor
+    "${CMAKE_SOURCE_DIR}/tests/invalid/result_error_constructor.wio"
+    "No matching")
+wio_test_labels(wio_invalid_result_error_constructor invalid std result)
+
 add_wio_failure_test_clean(
     wio_invalid_result_unwrap_requires_result
     "${CMAKE_SOURCE_DIR}/tests/invalid/result_unwrap_requires_result.wio"

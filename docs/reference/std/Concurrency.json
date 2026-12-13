@@ -1,6 +1,6 @@
 {
   "name": "Concurrency",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Concurrency.wio",
   "sourceSha256": "6e11af0dcff5f101576697be93e75988e1575639fb62ee29a4cb116ac8e027a3",
   "overview": {

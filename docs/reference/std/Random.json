@@ -1,6 +1,6 @@
 {
   "name": "Random",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Random.wio",
   "sourceSha256": "a3772abda5cc797a8e7892c094fe8c061825085eb704826b68597df0f6d7a7ce",
   "overview": {

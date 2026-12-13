@@ -27,6 +27,19 @@ fn Entry() -> i32 {
 }
 ```
 
+## Call contract
+
+| Call | Success | Failure |
+| --- | --- | --- |
+| `Read()` | Keeps `Result<T>` | Keeps the structured failure for recovery |
+| `Read!()` | Extracts T | Panics; it does not return a default T |
+| `Read?()` | Extracts T | Returns the same error from the enclosing `Result<U>` function |
+
+The call and its arguments execute once. Aliases of the canonical Result obey
+the same rules, including `UnitResult`. A type merely named `Result` in another
+realm and `Option<T>` do not acquire these modifiers. Nested Results are not
+flattened implicitly: unwrapping `Result<Result<T>>` produces `Result<T>`.
+
 ## Explicit unwrap and propagation
 
 `Function!(arguments)` unwraps success and panics on failure. Use it when failure
@@ -49,6 +62,65 @@ browser intentionally shows actual Option/Try/Raw signatures. Do not apply `!`
 to an Option operation merely because the target API will eventually return Result.
 
 ## Error identity
+
+`Std::ResultCode` defines portable failures in `ResultDomain::standard` (numeric
+domain 6). These are new identities, not a reinterpretation of existing Console,
+I/O, filesystem, runtime or custom-domain integers. Existing domains keep values
+0 through 5 and their existing codes. Always compare **domain and code together**.
+
+| Code | Value | Meaning |
+| --- | --- | --- |
+| Unknown | 1 | Failure with no more precise classification |
+| InvalidArgument | 2 | Argument violates the operation's contract |
+| OutOfRange | 3 | Index, range or value outside accepted bounds |
+| NotFound | 4 | Requested value, key or resource is absent |
+| AlreadyExists | 5 | Creation conflicts with an existing resource |
+| PermissionDenied | 6 | Required access is denied |
+| IoFailure | 7 | Input/output operation failed |
+| InvalidEncoding | 8 | Invalid encoded data or Unicode scalar |
+| ParseFailure | 9 | Input does not match the required grammar |
+| Timeout | 10 | Deadline expired |
+| Cancelled | 11 | Explicit cancellation interrupted the operation |
+| Unsupported | 12 | Capability is not supported |
+| InvalidState | 13 | Operation is invalid in the current state |
+| Overflow | 14 | Result is not representable |
+| EndOfStream | 15 | Required input was exhausted |
+| ResourceExhausted | 16 | Required capacity or resource is unavailable |
+| WouldBlock | 17 | Nonblocking operation cannot complete now |
+
+Zero is reserved for the no-error record, not a portable failure. The SDK mirrors
+these values as `WioResultDomain::Standard` and `WioResultCode`; the four-field
+error layout is unchanged. Native codes are separate, uninterpreted OS/library
+detail. Messages may be translated and must not be parsed for identity.
+
+```wio
+use Std::Result;
+
+fn Entry() -> i32
+{
+    let error = Std::MakeResultError(Std::ResultCode::NotFound, -71i64, "missing");
+    let contextual = error.WithContext("load settings");
+    if (not contextual.Is(Std::ResultCode::NotFound)) return 1;
+
+    if (contextual.nativeCode != -71i64 or error.message != "missing") return 2;
+
+    let result = Std::Err<i32>(contextual);
+    return result.IsError(Std::ResultCode::NotFound) ? 0 : 3;
+}
+```
+
+`error.Is(code)` includes the standard-domain check. `error.Matches(domain, code)`
+compares an explicit domain/code pair. `WithContext` returns a copy, preserves all
+three machine fields and prepends nonempty context to the human message; it does
+not mutate the original. An empty context leaves the message unchanged.
+
+Construct success with `Std::Ok<T>(value)` or `Result<T>(value)` and failure with
+`Std::Err<T>(error)`. A single-argument `Result<T>(error)` is no longer an implicit
+failure constructor: it is accepted only when the error record is itself a valid
+T payload, in which case it is **success**. This makes `Result<ResultError>`
+unambiguous. `ResultFailure` is the low-level constructor marker; ordinary users
+should use `Err`/`ErrUnit`. `ErrorValue()` returns the no-error record on success;
+it does not convert successful payload data into an error.
 
 `ResultError` contains domain, code, native code and message. Preserve structured
 identity when wrapping an OS failure; a translated human message is not the

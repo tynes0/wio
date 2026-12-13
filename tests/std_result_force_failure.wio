@@ -1,0 +1,15 @@
+use Std::Result;
+use Std::Console;
+
+fn Fail() -> Std::Result<i32>
+{
+    let error = Std::MakeResultError(Std::ResultCode::InvalidState, "expected-result-panic");
+    return Std::Err<i32>(error.WithContext("force"));
+}
+
+fn Entry() -> i32
+{
+    Fail!();
+    Std::Console::PrintLine!("unreachable-after-result-panic");
+    return 0;
+}

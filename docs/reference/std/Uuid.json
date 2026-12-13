@@ -1,6 +1,6 @@
 {
   "name": "Uuid",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Uuid.wio",
   "sourceSha256": "d4096713ca05c19d3c9ed1512da614f58bd8c82fbd997fd7564b9be62d635627",
   "overview": {

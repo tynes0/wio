@@ -1,6 +1,6 @@
 {
   "name": "BigInt",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/BigInt.wio",
   "sourceSha256": "9b2ae2c156eb3ad014ca74682bafc6f9be40d1355d7dad5a9d0afc195256a72d",
   "overview": {

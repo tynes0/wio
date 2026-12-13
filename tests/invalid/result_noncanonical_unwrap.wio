@@ -1,0 +1,18 @@
+realm User
+{
+    object Result<T>
+    {
+        public value: T;
+    }
+}
+
+fn Read() -> User::Result<i32>
+{
+    return User::Result<i32>();
+}
+
+fn Entry() -> i32
+{
+    let invalid = Read!();
+    return 0;
+}

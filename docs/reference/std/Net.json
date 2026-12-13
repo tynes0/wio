@@ -1,6 +1,6 @@
 {
   "name": "Net",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Net.wio",
   "sourceSha256": "bd71f2c2f6450712f412a16377e4a986866e67408f650ff82a5a6f6adda0922e",
   "overview": {

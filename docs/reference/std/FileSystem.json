@@ -1,6 +1,6 @@
 {
   "name": "FileSystem",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/FileSystem.wio",
   "sourceSha256": "17550826d9bacd564f256892113a2b1b2701f85e20fafeab1f2476239fdc71c2",
   "overview": {

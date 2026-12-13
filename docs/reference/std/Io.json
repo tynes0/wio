@@ -1,8 +1,8 @@
 {
   "name": "Io",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Io.wio",
-  "sourceSha256": "d833f6a0fd801bb2d09d15a222cf682f803adfa0de318d5bad994f6bfd442003",
+  "sourceSha256": "10566b58af5a9f3923a3bc5dea96b5097114a54b1e4ac0a2a1b524a843191718",
   "overview": {
     "en": "Native file handles, open modes, byte/text reads and writes, cursors and structured I/O errors.",
     "tr": "Native file handle, açma modları, byte/metin okuma-yazma, cursor ve yapısal G/Ç hataları."
@@ -6378,7 +6378,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Open(path: string, mode: OpenMode) -> Result<File> {\n            mut file = File();\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryOpenResultNative(path, mode, ref file, ref error, ref nativeError, ref message)) {\n                return Result<File>(file);\n            }\n\n            return Result<File>(FileResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Open(path: string, mode: OpenMode) -> Result<File> {\n            mut file = File();\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryOpenResultNative(path, mode, ref file, ref error, ref nativeError, ref message)) {\n                return Result<File>(file);\n            }\n\n            return Std::Err<File>(FileResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Open(path, mode)"
     },
     {
@@ -6422,7 +6422,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Close(file: ref File) -> UnitResult {\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryCloseResultNative(file, ref error, ref nativeError, ref message)) {\n                return UnitResult(ResultUnit());\n            }\n\n            return UnitResult(FileResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Close(file: ref File) -> UnitResult {\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryCloseResultNative(file, ref error, ref nativeError, ref message)) {\n                return UnitResult(ResultUnit());\n            }\n\n            return Std::ErrUnit(FileResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Close(file)"
     },
     {
@@ -6466,7 +6466,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Size(file: File) -> Result<u64> {\n            mut value = 0u64;\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TrySizeResultNative(file, ref value, ref error, ref nativeError, ref message)) {\n                return Result<u64>(value);\n            }\n\n            return Result<u64>(FileResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Size(file: File) -> Result<u64> {\n            mut value = 0u64;\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TrySizeResultNative(file, ref value, ref error, ref nativeError, ref message)) {\n                return Result<u64>(value);\n            }\n\n            return Std::Err<u64>(FileResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Size(file)"
     },
     {
@@ -6521,7 +6521,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Read(file: ref File, size: usize) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadResultNative(file, size, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(ReadResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Read(file: ref File, size: usize) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadResultNative(file, size, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Read(file, size)"
     },
     {
@@ -6565,7 +6565,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadAll(file: ref File) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadAllResultNative(file, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(ReadResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn ReadAll(file: ref File) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadAllResultNative(file, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::ReadAll(file)"
     },
     {
@@ -6620,7 +6620,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadLineResultNative(file, trimCarriageReturn, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Result<string>(ReadResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadLineResultNative(file, trimCarriageReturn, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::ReadLine(file, trimCarriageReturn)"
     },
     {
@@ -6719,7 +6719,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Write(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Result<usize>(WriteResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Write(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Write(file, value)"
     },
     {
@@ -6763,7 +6763,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteLine(file: ref File) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineResultNative(file, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Result<usize>(WriteResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn WriteLine(file: ref File) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineResultNative(file, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::WriteLine(file)"
     },
     {
@@ -6818,7 +6818,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteLine(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineValueResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Result<usize>(WriteResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn WriteLine(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineValueResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::WriteLine(file, value)"
     },
     {

@@ -12,10 +12,34 @@ realm Std {
         io = 2,
         fs = 3,
         runtime = 4,
-        custom = 5
+        custom = 5,
+        standard = 6
+    };
+
+    [Type(i32)]
+    enum ResultCode {
+        Unknown = 1,
+        InvalidArgument = 2,
+        OutOfRange = 3,
+        NotFound = 4,
+        AlreadyExists = 5,
+        PermissionDenied = 6,
+        IoFailure = 7,
+        InvalidEncoding = 8,
+        ParseFailure = 9,
+        Timeout = 10,
+        Cancelled = 11,
+        Unsupported = 12,
+        InvalidState = 13,
+        Overflow = 14,
+        EndOfStream = 15,
+        ResourceExhausted = 16,
+        WouldBlock = 17
     };
 
     component ResultUnit {}
+
+    flag ResultFailure;
 
     component ResultError {
         domain: ResultDomain;
@@ -24,12 +48,30 @@ realm Std {
         message: string;
     }
 
+    extension ResultErrorMethods for ResultError {
+        public view fn Matches(domain: ResultDomain, code: i32) -> bool {
+            return self.domain == domain and self.code == code;
+        }
+
+        public view fn Is(code: ResultCode) -> bool {
+            return self.domain == ResultDomain::standard and self.code == code.Value();
+        }
+
+        public view fn WithContext(context: string) -> ResultError {
+            mut result = deref self;
+            if (context == "") return result;
+
+            result.message = result.message == "" ? context : context + ": " + result.message;
+            return result;
+        }
+    }
+
     object Result<T> {
         private ok: bool;
         private value: T;
         private error: ResultError;
 
-        OnConstruct(value: T) {
+        public OnConstruct(value: T) {
             self.ok = true;
             self.value = value;
             self.error = ResultError();
@@ -39,7 +81,7 @@ realm Std {
             self.error.message = "";
         }
 
-        OnConstruct(error: ResultError) {
+        public OnConstruct(error: ResultError, tag: ResultFailure) {
             self.ok = false;
             self.error = error;
         }
@@ -50,6 +92,10 @@ realm Std {
 
         public fn IsError() -> bool {
             return not self.ok;
+        }
+
+        public fn IsError(code: ResultCode) -> bool {
+            return not self.ok and self.error.Is(code);
         }
 
         public fn HasValue() -> bool {
@@ -144,6 +190,14 @@ realm Std {
     type ResultValue<T> = Result<T>;
     type UnitResult = Result<ResultUnit>;
 
+    fn MakeResultError(code: ResultCode, message: string) -> ResultError {
+        return MakeResultError(ResultDomain::standard, code.Value(), message);
+    }
+
+    fn MakeResultError(code: ResultCode, nativeCode: i64, message: string) -> ResultError {
+        return MakeResultError(ResultDomain::standard, code.Value(), nativeCode, message);
+    }
+
     fn MakeResultError(domain: ResultDomain, code: i32, message: string) -> ResultError {
         mut error = ResultError();
         error.domain = domain;
@@ -171,11 +225,11 @@ realm Std {
     }
 
     fn Err<T>(error: ResultError) -> Result<T> {
-        return Result<T>(error);
+        return Result<T>(error, ResultFailure());
     }
 
     fn ErrUnit(error: ResultError) -> UnitResult {
-        return UnitResult(error);
+        return Err<ResultUnit>(error);
     }
 
     fn OkResultValue<T>(value: T) -> Result<T> {
@@ -220,10 +274,19 @@ realm Std {
 
     realm Results {
         type Domain = ResultDomain;
+        type Code = ResultCode;
         type Unit = ResultUnit;
         type Error = ResultError;
         type Result<T> = Std::Result<T>;
         type UnitResult = Std::UnitResult;
+
+        fn MakeError(code: Code, message: string) -> Error {
+            return MakeResultError(code, message);
+        }
+
+        fn MakeError(code: Code, nativeCode: i64, message: string) -> Error {
+            return MakeResultError(code, nativeCode, message);
+        }
 
         fn MakeError(domain: Domain, code: i32, message: string) -> Error {
             return MakeResultError(domain, code, message);

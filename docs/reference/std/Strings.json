@@ -1,6 +1,6 @@
 {
   "name": "Strings",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Strings.wio",
   "sourceSha256": "410c8261ae036bedb82cfdcb757258c9f059d3a7b20b00be0680318b4dd11c1f",
   "overview": {

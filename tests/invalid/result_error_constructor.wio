@@ -1,0 +1,8 @@
+use Std::Result;
+
+fn Entry() -> i32
+{
+    let error = Std::MakeResultError(Std::ResultCode::NotFound, "missing");
+    let invalid = Std::Result<i32>(error);
+    return invalid.ValueOr(0);
+}

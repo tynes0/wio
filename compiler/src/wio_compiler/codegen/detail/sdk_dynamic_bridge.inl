@@ -601,7 +601,7 @@
                     "_wio_error.domain = static_cast<{}>(static_cast<std::int32_t>(_wio_host_error.domain)); "
                     "_wio_error.code = _wio_host_error.code; _wio_error.nativeCode = _wio_host_error.native_code; "
                     "_wio_error.message = _wio_host_error.message; "
-                    "return wio::runtime::Ref<{}>::Create(_wio_error); }} "
+                    "return wio::runtime::Ref<{}>::Create(_wio_error, {}{{}}); }} "
                     "return wio::runtime::Ref<{}>::Create({}); }}())",
                     cppStructType,
                     variableName,
@@ -611,6 +611,7 @@
                     resultErrorType,
                     resultDomainType,
                     cppStructType,
+                    Mangler::mangleStruct("ResultFailure", "Std"),
                     cppStructType,
                     *convertedValue
                 );

@@ -1,15 +1,15 @@
 {
   "name": "Result",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Result.wio",
-  "sourceSha256": "6aa3f00c4f576274ce4e475b7c0cace77a6d23e144337b249e28a98a02a53d15",
+  "sourceSha256": "32083ed9d1987a745645d9d983786c346d34c4ba7fbf999c00be1be7ae76c3cc",
   "overview": {
     "en": "Success/error values, UnitResult, structured error identity, mapping, chaining, collection and explicit inspection.",
     "tr": "Başarı/hata değeri, UnitResult, yapısal hata kimliği, map, zincirleme, toplama ve açık inceleme."
   },
   "notes": {
-    "en": "Ordinary calls preserve Result; ! unwraps/panics and ? propagates from a compatible caller. ErrorValue is meaningful on the error path. ResultUnit is the current unit payload, not a silently substituted marker flag.",
-    "tr": "Normal çağrı Result'ı korur; ! açar/panic üretir; ? uyumlu çağırandan aktarır. ErrorValue hata yolunda anlamlıdır. ResultUnit mevcut unit payload'dır; sessizce flag'e çevrilmez."
+    "en": "Ordinary calls preserve Result; ! unwraps/panics and ? preserves the failure across payload types. Use Ok/Err and OkUnit/ErrUnit; a single value constructor always means success, including ResultError payloads. Portable ResultCode belongs to domain standard (6); existing domain codes retain their meanings. WithContext preserves machine identity. ResultUnit remains the unit payload.",
+    "tr": "Normal çağrı Result'ı korur; ! açar/panic üretir; ? farklı payload türüne aynı hatayı aktarır. Ok/Err ve OkUnit/ErrUnit kullanılır; tek değer constructor'ı ResultError payload'ı dahil başarıdır. Taşınabilir ResultCode standard (6) domain'ine aittir; eski domain kodlarının anlamı korunur. WithContext makine kimliğini korur. ResultUnit unit payload olarak kalır."
   },
   "nativeHeaders": [
     "std_assert.h"
@@ -252,6 +252,462 @@
       "usage": "Std::ResultDomain::custom"
     },
     {
+      "id": "b7d3b75d5b502a5a",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "standard",
+      "owner": "Std::ResultDomain",
+      "qualified": "Std::ResultDomain::standard",
+      "signature": "standard = 6",
+      "visibility": "public",
+      "line": 16,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultDomain::standard"
+    },
+    {
+      "id": "7cd0c15f7af07398",
+      "module": "Result",
+      "kind": "enum",
+      "name": "ResultCode",
+      "owner": "Std",
+      "qualified": "Std::ResultCode",
+      "signature": "enum ResultCode",
+      "visibility": "public",
+      "line": 20,
+      "modifiers": [],
+      "description": {
+        "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
+        "tr": "Bildirilen alt gösterimli adlı alternatifler; sıra konumu sayısal değer olmak zorunda değildir."
+      },
+      "attributes": "[Type(i32)]",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode"
+    },
+    {
+      "id": "67d7a2d29e892f91",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "Unknown",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::Unknown",
+      "signature": "Unknown = 1",
+      "visibility": "public",
+      "line": 21,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::Unknown"
+    },
+    {
+      "id": "3badd9edccf634e8",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "InvalidArgument",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::InvalidArgument",
+      "signature": "InvalidArgument = 2",
+      "visibility": "public",
+      "line": 22,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::InvalidArgument"
+    },
+    {
+      "id": "e7915e1fdc4d6340",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "OutOfRange",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::OutOfRange",
+      "signature": "OutOfRange = 3",
+      "visibility": "public",
+      "line": 23,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::OutOfRange"
+    },
+    {
+      "id": "cf2733e861eb7bd3",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "NotFound",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::NotFound",
+      "signature": "NotFound = 4",
+      "visibility": "public",
+      "line": 24,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::NotFound"
+    },
+    {
+      "id": "5fdff235af3a90dc",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "AlreadyExists",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::AlreadyExists",
+      "signature": "AlreadyExists = 5",
+      "visibility": "public",
+      "line": 25,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::AlreadyExists"
+    },
+    {
+      "id": "3151a5db59ee94f6",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "PermissionDenied",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::PermissionDenied",
+      "signature": "PermissionDenied = 6",
+      "visibility": "public",
+      "line": 26,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::PermissionDenied"
+    },
+    {
+      "id": "fdb27639334cd193",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "IoFailure",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::IoFailure",
+      "signature": "IoFailure = 7",
+      "visibility": "public",
+      "line": 27,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::IoFailure"
+    },
+    {
+      "id": "e0b22304984fb59b",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "InvalidEncoding",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::InvalidEncoding",
+      "signature": "InvalidEncoding = 8",
+      "visibility": "public",
+      "line": 28,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::InvalidEncoding"
+    },
+    {
+      "id": "d97ede4a5af49ae3",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "ParseFailure",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::ParseFailure",
+      "signature": "ParseFailure = 9",
+      "visibility": "public",
+      "line": 29,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::ParseFailure"
+    },
+    {
+      "id": "61cf7d866a6a330b",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "Timeout",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::Timeout",
+      "signature": "Timeout = 10",
+      "visibility": "public",
+      "line": 30,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::Timeout"
+    },
+    {
+      "id": "f16b278cae012976",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "Cancelled",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::Cancelled",
+      "signature": "Cancelled = 11",
+      "visibility": "public",
+      "line": 31,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::Cancelled"
+    },
+    {
+      "id": "3a21d3128e74a678",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "Unsupported",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::Unsupported",
+      "signature": "Unsupported = 12",
+      "visibility": "public",
+      "line": 32,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::Unsupported"
+    },
+    {
+      "id": "c330b33a33c7a86e",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "InvalidState",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::InvalidState",
+      "signature": "InvalidState = 13",
+      "visibility": "public",
+      "line": 33,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::InvalidState"
+    },
+    {
+      "id": "bccce3ea4f0a293e",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "Overflow",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::Overflow",
+      "signature": "Overflow = 14",
+      "visibility": "public",
+      "line": 34,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::Overflow"
+    },
+    {
+      "id": "63a00c4637a4de8f",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "EndOfStream",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::EndOfStream",
+      "signature": "EndOfStream = 15",
+      "visibility": "public",
+      "line": 35,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::EndOfStream"
+    },
+    {
+      "id": "87e3dfee1654c9d8",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "ResourceExhausted",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::ResourceExhausted",
+      "signature": "ResourceExhausted = 16",
+      "visibility": "public",
+      "line": 36,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::ResourceExhausted"
+    },
+    {
+      "id": "6850138b59e67da2",
+      "module": "Result",
+      "kind": "enum_case",
+      "name": "WouldBlock",
+      "owner": "Std::ResultCode",
+      "qualified": "Std::ResultCode::WouldBlock",
+      "signature": "WouldBlock = 17",
+      "visibility": "public",
+      "line": 37,
+      "modifiers": [],
+      "description": {
+        "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
+        "tr": "Enum durumu. İmza açık değeri korur; yoksa bildirim sırası dil varsayılanını belirler."
+      },
+      "attributes": "",
+      "ownerKind": "enum",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultCode::WouldBlock"
+    },
+    {
       "id": "c75aad95aa287ee0",
       "module": "Result",
       "kind": "component",
@@ -260,7 +716,7 @@
       "qualified": "Std::ResultUnit",
       "signature": "component ResultUnit",
       "visibility": "public",
-      "line": 18,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -276,6 +732,30 @@
       "usage": "Std::ResultUnit"
     },
     {
+      "id": "9c9513910ab26321",
+      "module": "Result",
+      "kind": "flag",
+      "name": "ResultFailure",
+      "owner": "Std",
+      "qualified": "Std::ResultFailure",
+      "signature": "flag ResultFailure",
+      "visibility": "public",
+      "line": 42,
+      "modifiers": [],
+      "description": {
+        "en": "Nominal marker/presence type, distinct from a multi-bit flagset.",
+        "tr": "Çok bitli flagset'ten farklı nominal işaret/varlık türü."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultFailure"
+    },
+    {
       "id": "4787dac22e9160f7",
       "module": "Result",
       "kind": "component",
@@ -284,7 +764,7 @@
       "qualified": "Std::ResultError",
       "signature": "component ResultError",
       "visibility": "public",
-      "line": 20,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -308,7 +788,7 @@
       "qualified": "Std::ResultError::domain",
       "signature": "domain: ResultDomain",
       "visibility": "public",
-      "line": 21,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -332,7 +812,7 @@
       "qualified": "Std::ResultError::code",
       "signature": "code: i32",
       "visibility": "public",
-      "line": 22,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -356,7 +836,7 @@
       "qualified": "Std::ResultError::nativeCode",
       "signature": "nativeCode: i64",
       "visibility": "public",
-      "line": 23,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -380,7 +860,7 @@
       "qualified": "Std::ResultError::message",
       "signature": "message: string",
       "visibility": "public",
-      "line": 24,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
@@ -396,6 +876,182 @@
       "usage": "receiver.message"
     },
     {
+      "id": "baec72f7d75f90cc",
+      "module": "Result",
+      "kind": "extension",
+      "name": "ResultErrorMethods",
+      "owner": "Std",
+      "qualified": "Std::ResultErrorMethods",
+      "signature": "extension ResultErrorMethods for ResultError",
+      "visibility": "public",
+      "line": 51,
+      "modifiers": [],
+      "description": {
+        "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
+        "tr": "Bildirilen alıcıya haricî üye benzeri işlemler; ek object kimliği oluşmaz."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::ResultErrorMethods"
+    },
+    {
+      "id": "f6aa1b3ed2c5c74d",
+      "module": "Result",
+      "kind": "method",
+      "name": "Matches",
+      "owner": "Std::ResultErrorMethods",
+      "qualified": "Std::ResultErrorMethods::Matches",
+      "signature": "view fn Matches(domain: ResultDomain, code: i32) -> bool",
+      "visibility": "public",
+      "line": 52,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Compare the error's domain and numeric code as one machine identity.",
+        "tr": "Hatanın domain ve sayısal code alanlarını birlikte makine kimliği olarak karşılaştırır."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "domain",
+          "type": "ResultDomain",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The domain input, with the exact declared ResultDomain type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultDomain türünde domain girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "code",
+          "type": "i32",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared i32 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i32 türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Matches(domain: ResultDomain, code: i32) -> bool {\n            return self.domain == domain and self.code == code;\n        \n}",
+      "usage": "receiver.Matches(domain, code)"
+    },
+    {
+      "id": "9f0a0ad75256abf0",
+      "module": "Result",
+      "kind": "method",
+      "name": "Is",
+      "owner": "Std::ResultErrorMethods",
+      "qualified": "Std::ResultErrorMethods::Is",
+      "signature": "view fn Is(code: ResultCode) -> bool",
+      "visibility": "public",
+      "line": 56,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Test a portable ResultCode only in the standard error domain.",
+        "tr": "Taşınabilir ResultCode değerini yalnızca standard hata domain'inde denetler."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "ResultCode",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared ResultCode type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultCode türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn Is(code: ResultCode) -> bool {\n            return self.domain == ResultDomain::standard and self.code == code.Value();\n        \n}",
+      "usage": "receiver.Is(code)"
+    },
+    {
+      "id": "78bcea37ac377ee6",
+      "module": "Result",
+      "kind": "method",
+      "name": "WithContext",
+      "owner": "Std::ResultErrorMethods",
+      "qualified": "Std::ResultErrorMethods::WithContext",
+      "signature": "view fn WithContext(context: string) -> ResultError",
+      "visibility": "public",
+      "line": 60,
+      "modifiers": [
+        "public",
+        "view"
+      ],
+      "description": {
+        "en": "Return an error copy with human context while preserving domain, code and native code.",
+        "tr": "Domain, code ve native code alanlarını koruyup insan bağlamı eklenmiş hata kopyası döndürür."
+      },
+      "attributes": "public view",
+      "ownerKind": "extension",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "context",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The context input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde context girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "view fn WithContext(context: string) -> ResultError {\n            mut result = deref self;\n            if (context == \"\") return result;\n\n            result.message = result.message == \"\" ? context : context + \": \" + result.message;\n            return result;\n        \n}",
+      "usage": "receiver.WithContext(context)"
+    },
+    {
       "id": "09a28ba7ab8616f2",
       "module": "Result",
       "kind": "object",
@@ -404,7 +1060,7 @@
       "qualified": "Std::Result",
       "signature": "object Result<T>",
       "visibility": "public",
-      "line": 27,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -430,7 +1086,7 @@
       "qualified": "Std::Result::ok",
       "signature": "ok: bool",
       "visibility": "private",
-      "line": 28,
+      "line": 70,
       "modifiers": [
         "private"
       ],
@@ -456,7 +1112,7 @@
       "qualified": "Std::Result::value",
       "signature": "value: T",
       "visibility": "private",
-      "line": 29,
+      "line": 71,
       "modifiers": [
         "private"
       ],
@@ -482,7 +1138,7 @@
       "qualified": "Std::Result::error",
       "signature": "error: ResultError",
       "visibility": "private",
-      "line": 30,
+      "line": 72,
       "modifiers": [
         "private"
       ],
@@ -507,14 +1163,16 @@
       "owner": "Std::Result",
       "qualified": "Std::Result::OnConstruct",
       "signature": "OnConstruct(value: T)",
-      "visibility": "private",
-      "line": 32,
-      "modifiers": [],
+      "visibility": "public",
+      "line": 74,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -544,21 +1202,23 @@
       "usage": "Std::Result<T>(value)"
     },
     {
-      "id": "08771da0453b7d19",
+      "id": "9da6f9e3fd79df94",
       "module": "Result",
       "kind": "constructor",
       "name": "OnConstruct",
       "owner": "Std::Result",
       "qualified": "Std::Result::OnConstruct",
-      "signature": "OnConstruct(error: ResultError)",
-      "visibility": "private",
-      "line": 42,
-      "modifiers": [],
+      "signature": "OnConstruct(error: ResultError, tag: ResultFailure)",
+      "visibility": "public",
+      "line": 84,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -576,6 +1236,17 @@
             "en": "The error input, with the exact declared ResultError type; use the operation description and example for its role.",
             "tr": "Tam bildirilen ResultError türünde error girdisi; rolü için işlem açıklaması ve örneğe bakın."
           }
+        },
+        {
+          "name": "tag",
+          "type": "ResultFailure",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The tag input, with the exact declared ResultFailure type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultFailure türünde tag girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
         }
       ],
       "returnType": "void",
@@ -584,8 +1255,8 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(error: ResultError) {\n            self.ok = false;\n            self.error = error;\n        \n}",
-      "usage": "Std::Result<T>(error)"
+      "implementation": "OnConstruct(error: ResultError, tag: ResultFailure) {\n            self.ok = false;\n            self.error = error;\n        \n}",
+      "usage": "Std::Result<T>(error, tag)"
     },
     {
       "id": "982623ea19bda18d",
@@ -596,7 +1267,7 @@
       "qualified": "Std::Result::IsOk",
       "signature": "fn IsOk() -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 89,
       "modifiers": [
         "public"
       ],
@@ -630,7 +1301,7 @@
       "qualified": "Std::Result::IsError",
       "signature": "fn IsError() -> bool",
       "visibility": "public",
-      "line": 51,
+      "line": 93,
       "modifiers": [
         "public"
       ],
@@ -656,6 +1327,52 @@
       "usage": "receiver.IsError()"
     },
     {
+      "id": "80faaccc47de63f6",
+      "module": "Result",
+      "kind": "method",
+      "name": "IsError",
+      "owner": "Std::Result",
+      "qualified": "Std::Result::IsError",
+      "signature": "fn IsError(code: ResultCode) -> bool",
+      "visibility": "public",
+      "line": 97,
+      "modifiers": [
+        "public"
+      ],
+      "description": {
+        "en": "Test for Result failure.",
+        "tr": "Result hatasını denetler."
+      },
+      "attributes": "public",
+      "ownerKind": "object",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "ResultCode",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared ResultCode type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultCode türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "bool",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn IsError(code: ResultCode) -> bool {\n            return not self.ok and self.error.Is(code);\n        \n}",
+      "usage": "receiver.IsError(code)"
+    },
+    {
       "id": "46fc4abbf53f0ea8",
       "module": "Result",
       "kind": "method",
@@ -664,7 +1381,7 @@
       "qualified": "Std::Result::HasValue",
       "signature": "fn HasValue() -> bool",
       "visibility": "public",
-      "line": 55,
+      "line": 101,
       "modifiers": [
         "public"
       ],
@@ -698,7 +1415,7 @@
       "qualified": "Std::Result::Value",
       "signature": "fn Value() -> T",
       "visibility": "public",
-      "line": 59,
+      "line": 105,
       "modifiers": [
         "public"
       ],
@@ -732,7 +1449,7 @@
       "qualified": "Std::Result::Unwrap",
       "signature": "fn Unwrap() -> T",
       "visibility": "public",
-      "line": 68,
+      "line": 114,
       "modifiers": [
         "public"
       ],
@@ -766,7 +1483,7 @@
       "qualified": "Std::Result::ValueOr",
       "signature": "fn ValueOr(fallback: T) -> T",
       "visibility": "public",
-      "line": 81,
+      "line": 127,
       "modifiers": [
         "public"
       ],
@@ -812,7 +1529,7 @@
       "qualified": "Std::Result::ErrorValue",
       "signature": "fn ErrorValue() -> ResultError",
       "visibility": "public",
-      "line": 89,
+      "line": 135,
       "modifiers": [
         "public"
       ],
@@ -846,7 +1563,7 @@
       "qualified": "Std::Result::Map",
       "signature": "fn Map<U>(transform: fn(T) -> U) -> Result<U>",
       "visibility": "public",
-      "line": 93,
+      "line": 139,
       "modifiers": [
         "public"
       ],
@@ -894,7 +1611,7 @@
       "qualified": "Std::Result::MapError",
       "signature": "fn MapError(transform: fn(ResultError) -> ResultError) -> Result<T>",
       "visibility": "public",
-      "line": 101,
+      "line": 147,
       "modifiers": [
         "public"
       ],
@@ -940,7 +1657,7 @@
       "qualified": "Std::Result::AndThen",
       "signature": "fn AndThen<U>(transform: fn(T) -> Result<U>) -> Result<U>",
       "visibility": "public",
-      "line": 109,
+      "line": 155,
       "modifiers": [
         "public"
       ],
@@ -988,7 +1705,7 @@
       "qualified": "Std::Result::OrElse",
       "signature": "fn OrElse(recover: fn(ResultError) -> Result<T>) -> Result<T>",
       "visibility": "public",
-      "line": 117,
+      "line": 163,
       "modifiers": [
         "public"
       ],
@@ -1034,7 +1751,7 @@
       "qualified": "Std::Result::Inspect",
       "signature": "fn Inspect(action: fn(T)) -> Result<T>",
       "visibility": "public",
-      "line": 125,
+      "line": 171,
       "modifiers": [
         "public"
       ],
@@ -1080,7 +1797,7 @@
       "qualified": "Std::Result::InspectError",
       "signature": "fn InspectError(action: fn(ResultError)) -> Result<T>",
       "visibility": "public",
-      "line": 134,
+      "line": 180,
       "modifiers": [
         "public"
       ],
@@ -1126,7 +1843,7 @@
       "qualified": "Std::ResultValue",
       "signature": "type ResultValue<T> = Result<T>",
       "visibility": "public",
-      "line": 144,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1152,7 +1869,7 @@
       "qualified": "Std::UnitResult",
       "signature": "type UnitResult = Result<ResultUnit>",
       "visibility": "public",
-      "line": 145,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1168,6 +1885,127 @@
       "usage": "Std::UnitResult"
     },
     {
+      "id": "a54935c3f39d0e6f",
+      "module": "Result",
+      "kind": "function",
+      "name": "MakeResultError",
+      "owner": "Std",
+      "qualified": "Std::MakeResultError",
+      "signature": "fn MakeResultError(code: ResultCode, message: string) -> ResultError",
+      "visibility": "public",
+      "line": 193,
+      "modifiers": [],
+      "description": {
+        "en": "Construct structured domain/code/native-code/message error data.",
+        "tr": "Domain/code/native-code/message hata verisi oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "ResultCode",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared ResultCode type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultCode türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeResultError(code: ResultCode, message: string) -> ResultError {\n        return MakeResultError(ResultDomain::standard, code.Value(), message);\n    \n}",
+      "usage": "Std::MakeResultError(code, message)"
+    },
+    {
+      "id": "99989e37b5792eaa",
+      "module": "Result",
+      "kind": "function",
+      "name": "MakeResultError",
+      "owner": "Std",
+      "qualified": "Std::MakeResultError",
+      "signature": "fn MakeResultError(code: ResultCode, nativeCode: i64, message: string) -> ResultError",
+      "visibility": "public",
+      "line": 197,
+      "modifiers": [],
+      "description": {
+        "en": "Construct structured domain/code/native-code/message error data.",
+        "tr": "Domain/code/native-code/message hata verisi oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "ResultCode",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared ResultCode type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen ResultCode türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "nativeCode",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The nativeCode input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde nativeCode girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "ResultError",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeResultError(code: ResultCode, nativeCode: i64, message: string) -> ResultError {\n        return MakeResultError(ResultDomain::standard, code.Value(), nativeCode, message);\n    \n}",
+      "usage": "Std::MakeResultError(code, nativeCode, message)"
+    },
+    {
       "id": "a2da126af3200ce1",
       "module": "Result",
       "kind": "function",
@@ -1176,7 +2014,7 @@
       "qualified": "Std::MakeResultError",
       "signature": "fn MakeResultError(domain: ResultDomain, code: i32, message: string) -> ResultError",
       "visibility": "public",
-      "line": 147,
+      "line": 201,
       "modifiers": [],
       "description": {
         "en": "Construct structured domain/code/native-code/message error data.",
@@ -1242,7 +2080,7 @@
       "qualified": "Std::MakeResultError",
       "signature": "fn MakeResultError(domain: ResultDomain, code: i32, nativeCode: i64, message: string) -> ResultError",
       "visibility": "public",
-      "line": 156,
+      "line": 210,
       "modifiers": [],
       "description": {
         "en": "Construct structured domain/code/native-code/message error data.",
@@ -1319,7 +2157,7 @@
       "qualified": "Std::Ok",
       "signature": "fn Ok<T>(value: T) -> Result<T>",
       "visibility": "public",
-      "line": 165,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Construct a successful Result containing the supplied payload.",
@@ -1365,7 +2203,7 @@
       "qualified": "Std::OkUnit",
       "signature": "fn OkUnit() -> UnitResult",
       "visibility": "public",
-      "line": 169,
+      "line": 223,
       "modifiers": [],
       "description": {
         "en": "Construct successful completion without a data payload.",
@@ -1397,7 +2235,7 @@
       "qualified": "Std::Err",
       "signature": "fn Err<T>(error: ResultError) -> Result<T>",
       "visibility": "public",
-      "line": 173,
+      "line": 227,
       "modifiers": [],
       "description": {
         "en": "Construct a failed Result with the supplied structured error.",
@@ -1431,7 +2269,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Err<T>(error: ResultError) -> Result<T> {\n        return Result<T>(error);\n    \n}",
+      "implementation": "fn Err<T>(error: ResultError) -> Result<T> {\n        return Result<T>(error, ResultFailure());\n    \n}",
       "usage": "Std::Err<T>(error)"
     },
     {
@@ -1443,7 +2281,7 @@
       "qualified": "Std::ErrUnit",
       "signature": "fn ErrUnit(error: ResultError) -> UnitResult",
       "visibility": "public",
-      "line": 177,
+      "line": 231,
       "modifiers": [],
       "description": {
         "en": "Construct payload-free Result failure.",
@@ -1475,7 +2313,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ErrUnit(error: ResultError) -> UnitResult {\n        return UnitResult(error);\n    \n}",
+      "implementation": "fn ErrUnit(error: ResultError) -> UnitResult {\n        return Err<ResultUnit>(error);\n    \n}",
       "usage": "Std::ErrUnit(error)"
     },
     {
@@ -1487,7 +2325,7 @@
       "qualified": "Std::OkResultValue",
       "signature": "fn OkResultValue<T>(value: T) -> Result<T>",
       "visibility": "public",
-      "line": 181,
+      "line": 235,
       "modifiers": [],
       "description": {
         "en": "Construct a successful Result containing the supplied payload.",
@@ -1533,7 +2371,7 @@
       "qualified": "Std::OkUnitResult",
       "signature": "fn OkUnitResult() -> UnitResult",
       "visibility": "public",
-      "line": 185,
+      "line": 239,
       "modifiers": [],
       "description": {
         "en": "Construct successful completion without a data payload.",
@@ -1565,7 +2403,7 @@
       "qualified": "Std::ErrResultValue",
       "signature": "fn ErrResultValue<T>(error: ResultError) -> Result<T>",
       "visibility": "public",
-      "line": 189,
+      "line": 243,
       "modifiers": [],
       "description": {
         "en": "Construct a failed Result with the supplied structured error.",
@@ -1611,7 +2449,7 @@
       "qualified": "Std::Flatten",
       "signature": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>",
       "visibility": "public",
-      "line": 193,
+      "line": 247,
       "modifiers": [],
       "description": {
         "en": "Flatten one supported sequence/result layer as its signature specifies.",
@@ -1657,7 +2495,7 @@
       "qualified": "Std::ErrLike",
       "signature": "fn ErrLike<T>(error: ResultError, typeHint: T) -> Result<T>",
       "visibility": "public",
-      "line": 201,
+      "line": 255,
       "modifiers": [],
       "description": {
         "en": "Re-express the supplied error in the declared Result type.",
@@ -1714,7 +2552,7 @@
       "qualified": "Std::Collect",
       "signature": "fn Collect<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 205,
+      "line": 259,
       "modifiers": [],
       "description": {
         "en": "Collect the declared successful results, preserving failure according to the operation.",
@@ -1760,7 +2598,7 @@
       "qualified": "Std::Sequence",
       "signature": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 217,
+      "line": 271,
       "modifiers": [],
       "description": {
         "en": "Sequence the declared result values into the aggregate outcome.",
@@ -1806,7 +2644,7 @@
       "qualified": "Std::Results",
       "signature": "realm Results",
       "visibility": "public",
-      "line": 221,
+      "line": 275,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -1830,7 +2668,7 @@
       "qualified": "Std::Results::Domain",
       "signature": "type Domain = ResultDomain",
       "visibility": "public",
-      "line": 222,
+      "line": 276,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1846,6 +2684,30 @@
       "usage": "Std::Results::Domain"
     },
     {
+      "id": "acfe8b08b0253f8a",
+      "module": "Result",
+      "kind": "type",
+      "name": "Code",
+      "owner": "Std::Results",
+      "qualified": "Std::Results::Code",
+      "signature": "type Code = ResultCode",
+      "visibility": "public",
+      "line": 277,
+      "modifiers": [],
+      "description": {
+        "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
+        "tr": "Bildirimdeki tam tür ifadesinin takma adı; bağımsız klon uygulama değildir."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "usage": "Std::Results::Code"
+    },
+    {
       "id": "07c6007f66cb3886",
       "module": "Result",
       "kind": "type",
@@ -1854,7 +2716,7 @@
       "qualified": "Std::Results::Unit",
       "signature": "type Unit = ResultUnit",
       "visibility": "public",
-      "line": 223,
+      "line": 278,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1878,7 +2740,7 @@
       "qualified": "Std::Results::Error",
       "signature": "type Error = ResultError",
       "visibility": "public",
-      "line": 224,
+      "line": 279,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1902,7 +2764,7 @@
       "qualified": "Std::Results::Result",
       "signature": "type Result<T> = Std::Result<T>",
       "visibility": "public",
-      "line": 225,
+      "line": 280,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1928,7 +2790,7 @@
       "qualified": "Std::Results::UnitResult",
       "signature": "type UnitResult = Std::UnitResult",
       "visibility": "public",
-      "line": 226,
+      "line": 281,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1944,6 +2806,127 @@
       "usage": "Std::Results::UnitResult"
     },
     {
+      "id": "e5d9879e3baf3f5a",
+      "module": "Result",
+      "kind": "function",
+      "name": "MakeError",
+      "owner": "Std::Results",
+      "qualified": "Std::Results::MakeError",
+      "signature": "fn MakeError(code: Code, message: string) -> Error",
+      "visibility": "public",
+      "line": 283,
+      "modifiers": [],
+      "description": {
+        "en": "Construct this module's structured error value.",
+        "tr": "Modülün yapısal hata değerini oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "Code",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared Code type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Code türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Error",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Error directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Error döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeError(code: Code, message: string) -> Error {\n            return MakeResultError(code, message);\n        \n}",
+      "usage": "Std::Results::MakeError(code, message)"
+    },
+    {
+      "id": "76cf8a59d87ee6d0",
+      "module": "Result",
+      "kind": "function",
+      "name": "MakeError",
+      "owner": "Std::Results",
+      "qualified": "Std::Results::MakeError",
+      "signature": "fn MakeError(code: Code, nativeCode: i64, message: string) -> Error",
+      "visibility": "public",
+      "line": 287,
+      "modifiers": [],
+      "description": {
+        "en": "Construct this module's structured error value.",
+        "tr": "Modülün yapısal hata değerini oluşturur."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "Code",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The code input, with the exact declared Code type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen Code türünde code girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "nativeCode",
+          "type": "i64",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The nativeCode input, with the exact declared i64 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen i64 türünde nativeCode girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The message input, with the exact declared string type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen string türünde message girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Error",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns Error directly. A direct return is not proof that invalid input or native execution cannot fail.",
+        "tr": "Doğrudan Error döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
+      },
+      "implementation": "fn MakeError(code: Code, nativeCode: i64, message: string) -> Error {\n            return MakeResultError(code, nativeCode, message);\n        \n}",
+      "usage": "Std::Results::MakeError(code, nativeCode, message)"
+    },
+    {
       "id": "aa497562b6d8bd16",
       "module": "Result",
       "kind": "function",
@@ -1952,7 +2935,7 @@
       "qualified": "Std::Results::MakeError",
       "signature": "fn MakeError(domain: Domain, code: i32, message: string) -> Error",
       "visibility": "public",
-      "line": 228,
+      "line": 291,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -2018,7 +3001,7 @@
       "qualified": "Std::Results::MakeError",
       "signature": "fn MakeError(domain: Domain, code: i32, nativeCode: i64, message: string) -> Error",
       "visibility": "public",
-      "line": 232,
+      "line": 295,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -2095,7 +3078,7 @@
       "qualified": "Std::Results::Ok",
       "signature": "fn Ok<T>(value: T) -> Result<T>",
       "visibility": "public",
-      "line": 236,
+      "line": 299,
       "modifiers": [],
       "description": {
         "en": "Construct a successful Result containing the supplied payload.",
@@ -2141,7 +3124,7 @@
       "qualified": "Std::Results::OkUnit",
       "signature": "fn OkUnit() -> UnitResult",
       "visibility": "public",
-      "line": 240,
+      "line": 303,
       "modifiers": [],
       "description": {
         "en": "Construct successful completion without a data payload.",
@@ -2173,7 +3156,7 @@
       "qualified": "Std::Results::ErrUnit",
       "signature": "fn ErrUnit(error: Error) -> UnitResult",
       "visibility": "public",
-      "line": 244,
+      "line": 307,
       "modifiers": [],
       "description": {
         "en": "Construct payload-free Result failure.",
@@ -2217,7 +3200,7 @@
       "qualified": "Std::Results::Err",
       "signature": "fn Err<T>(error: Error) -> Result<T>",
       "visibility": "public",
-      "line": 248,
+      "line": 311,
       "modifiers": [],
       "description": {
         "en": "Construct a failed Result with the supplied structured error.",
@@ -2263,7 +3246,7 @@
       "qualified": "Std::Results::Flatten",
       "signature": "fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>",
       "visibility": "public",
-      "line": 252,
+      "line": 315,
       "modifiers": [],
       "description": {
         "en": "Flatten one supported sequence/result layer as its signature specifies.",
@@ -2309,7 +3292,7 @@
       "qualified": "Std::Results::Collect",
       "signature": "fn Collect<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 256,
+      "line": 319,
       "modifiers": [],
       "description": {
         "en": "Collect the declared successful results, preserving failure according to the operation.",
@@ -2355,7 +3338,7 @@
       "qualified": "Std::Results::Sequence",
       "signature": "fn Sequence<T>(values: Result<T>[]) -> Result<T[]>",
       "visibility": "public",
-      "line": 260,
+      "line": 323,
       "modifiers": [],
       "description": {
         "en": "Sequence the declared result values into the aggregate outcome.",
@@ -2396,7 +3379,7 @@
   "examples": [
     {
       "sourcePath": "docs/reference/examples/result.wio",
-      "code": "use Std::Result;\n\nfn Answer() -> Std::Result<i32> {\n    return Std::Ok<i32>(42);\n}\n\nfn Entry() -> i32 {\n    let result = Answer();\n    if (result.IsError()) {\n        return 1;\n    }\n\n    return result.Value() == 42 ? 0 : 1;\n}\n"
+      "code": "use Std::Result;\n\nfn Answer(value: i32) -> Std::Result<i32>\n{\n    if (value < 0) return Std::Err<i32>(Std::MakeResultError(Std::ResultCode::InvalidArgument, \"negative input\"));\n\n    return Std::Ok<i32>(value);\n}\n\nfn Validate(value: i32) -> Std::UnitResult\n{\n    Answer?(value);\n    return Std::OkUnit();\n}\n\nfn Entry() -> i32\n{\n    let result = Validate(-1);\n    if (not result.IsError(Std::ResultCode::InvalidArgument)) return 1;\n\n    return Answer!(42) == 42 ? 0 : 2;\n}\n"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "Regex",
-  "baseline": "0.21.0",
+  "baseline": "0.21.1",
   "sourcePath": "std/Regex.wio",
   "sourceSha256": "5a3ba970c86e12f8cfdcc8c2ccf5da2f66378ed0eb8263a70f9117593285125c",
   "overview": {

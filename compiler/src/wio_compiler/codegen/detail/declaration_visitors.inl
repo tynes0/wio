@@ -1291,7 +1291,7 @@ void CppGenerator::visit(FunctionDeclaration& node)
             emitLine("{");
             indent();
             emitLine(std::string(node.isAsync ? "co_return " : "return ") + propagationReturnType +
-                     "::Create(_wio_result_error);");
+                     "::Create(_wio_result_error, " + Mangler::mangleStruct("ResultFailure", "Std") + "{});");
             dedent();
             emitLine("}");
         }

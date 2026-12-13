@@ -1275,6 +1275,7 @@ namespace wio::codegen
 namespace wio::wir_backend {
 struct SkipConstructor {};
 struct SkipHostedConstructor {};
+struct ResultFailure {};
 template<class To, class From> To numeric_fit(const From value) {
     return wio::FitNumeric<To>(value);
 }
@@ -2072,7 +2073,8 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                             output_ << "    explicit " << objectName(id) << '(' << cppType(type.arguments.front())
                                     << " value) : _f0(true), _f1(std::move(value)) {}\n";
                             output_ << "    explicit " << objectName(id) << '(' << cppType(type.fields[2].type)
-                                    << " error) : _f0(false), _f2(std::move(error)) {}\n";
+                                    << " error, wio::wir_backend::ResultFailure)"
+                                       " : _f0(false), _f2(std::move(error)) {}\n";
                         }
                         else if (!type.fields.empty())
                         {
@@ -2824,8 +2826,19 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                 const std::string source = operand(instruction.operands.front());
                 if (!checked)
                     return source + "->_f1";
+                std::string message = "\"Result<T> does not contain a success value.\"";
+                const Type& resultType = module_.types.get(valueType(instruction.operands.front()));
+                if (resultType.fields.size() > 2)
+                {
+                    const Type& errorType = module_.types.get(resultType.fields[2].type);
+                    if (errorType.fields.size() > 3 &&
+                        module_.types.get(errorType.fields[3].type).kind == TypeKind::String)
+                    {
+                        message = source + "->_f2._f3.empty() ? " + message + " : " + source + "->_f2._f3";
+                    }
+                }
                 return "([&]() -> " + cppType(instruction.resultType) + " { if (!" + source +
-                       "->_f0) throw wio::runtime::RuntimeException(\"Result does not contain a success value.\"); "
+                       "->_f0) throw wio::runtime::RuntimeException(" + message + "); "
                        "return " +
                        source + "->_f1; }())";
             }
@@ -3400,7 +3413,7 @@ template<class T> void append_formatted_literal_tail(std::string& target, const 
                     break;
                 case lowered::Opcode::ResultPropagate:
                     output_ << "                return " << cppType(instruction.targetType) << "::Create("
-                            << operand(instruction.operands.front()) << "->_f2);\n";
+                            << operand(instruction.operands.front()) << "->_f2, wio::wir_backend::ResultFailure{});\n";
                     break;
                 case lowered::Opcode::GlobalPlace:
                 {
