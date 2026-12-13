@@ -3,12 +3,19 @@ name: IR and driver boundary patch validation
 on:
   workflow_dispatch:
     inputs:
+      closure_fixes_only:
+        type: boolean
+        default: false
+        description: "Scoped 0.20.35 model linkage and Playground stdout/stderr/cache regressions"
       windows_only:
         type: boolean
         default: false
         description: "Requalify Windows IR/driver integration only"
   workflow_call:
     inputs:
+      closure_fixes_only:
+        type: boolean
+        default: false
       windows_only:
         type: boolean
         default: false
@@ -17,7 +24,69 @@ permissions:
   contents: read
 
 jobs:
+  closure-fixes:
+    if: inputs.closure_fixes_only
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            config: Release
+          - os: windows-latest
+            config: Debug
+          - os: macos-15
+            config: Release
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Select Windows generated-code toolchain
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: echo C:/msys64/ucrt64/bin>>"%GITHUB_PATH%"
+      - name: Configure standalone model consumer
+        run: >
+          cmake -S tests/projects/pipeline_consumer -B build-model -G Ninja
+          -DWIO_SOURCE_ROOT=${{ github.workspace }} -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+      - name: Build only model, without linking higher pipeline stages
+        run: cmake --build build-model --parallel 2 --target model_consumer
+      - name: Verify standalone hierarchy and corrupted cast table
+        run: ctest --test-dir build-model --output-on-failure --no-tests=error -R '^wio_lowered_model_consumer$'
+      - name: Configure affected production consumers
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+      - name: Build original failing scalar consumer and adjacent hierarchy/CLI gates
+        run: >
+          cmake --build build --parallel 2 --target wio_playground wio_vm_runner
+          wio_lowered_model_consumer_test wio_scalar_format_plan_test wio_pipeline_api_test
+          wio_lowered_wir_pipeline_test wio_typed_wir_object_interface_test wio_wir_cpp_backend_test
+      - name: Qualify model ownership, stdout/stderr and actual warm output reuse
+        env:
+          WIO_ROOT: ${{ github.workspace }}
+        run: >
+          ctest --test-dir build -C ${{ matrix.config }} --output-on-failure --no-tests=error
+          --output-junit closure-fixes.xml
+          -R '^(wio_lowered_model_consumer|wio_n03_scalar_format_plan|wio_pipeline_api|wio_lowered_wir_pipeline|wio_typed_wir_object_interface|wio_wir_cpp_backend|wio_playground_launcher_(options|profiles|signature)|wio_cli_daily_contracts)$'
+      - name: Preserve focused qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: closure-fixes-${{ matrix.os }}-${{ matrix.config }}
+          path: |
+            build/closure-fixes.xml
+            build/Testing/Temporary/
+            build/playground-launcher-profiles/
+            build/playground-launcher-signature/
+            build-model/Testing/Temporary/
   frontend:
+    if: ${{ !inputs.closure_fixes_only }}
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +116,7 @@ jobs:
           cmake -S tests/projects/pipeline_consumer -B build-frontend -G Ninja
           -DWIO_SOURCE_ROOT=${{ github.workspace }} -DCMAKE_BUILD_TYPE=Release
       - name: Build pipeline and IR-only consumers without native driver, VM or runtime
-        run: cmake --build build-frontend --parallel 2 --target pipeline_consumer ir_consumer
+        run: cmake --build build-frontend --parallel 2 --target pipeline_consumer ir_consumer model_consumer
       - name: Qualify detached IR ownership and frontend-free backend links
         run: >
           ctest --test-dir build-frontend -C Release --output-on-failure

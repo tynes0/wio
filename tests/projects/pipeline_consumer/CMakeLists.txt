@@ -24,3 +24,8 @@ add_executable(ir_consumer "${WIO_SOURCE_ROOT}/tests/pipeline_ir_consumer_test.c
 target_link_libraries(ir_consumer PRIVATE wio::lowered_wir wio::cpp_backend wio::bytecode_compiler)
 add_test(NAME wio_ir_consumer COMMAND ir_consumer)
 set_tests_properties(wio_ir_consumer PROPERTIES TIMEOUT 60)
+
+add_executable(model_consumer "${WIO_SOURCE_ROOT}/tests/lowered_model_consumer_test.cpp")
+target_link_libraries(model_consumer PRIVATE wio_lowered_wir_model)
+add_test(NAME wio_lowered_model_consumer COMMAND model_consumer)
+set_tests_properties(wio_lowered_model_consumer PROPERTIES TIMEOUT 60)

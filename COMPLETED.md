@@ -10,6 +10,31 @@ Notes:
 - Anything that still needs hardening continues to be tracked as `[~]` in
   `TODOLIST.md`.
 
+## Corrective 0.20.x closeout — 0.20.35, 2026-12-13
+
+- [x] KI-041/#71: move unchanged hierarchy canonicalization into the Lowered
+  model archive used by its verifier; forbid upward model dependencies instead
+  of introducing an archive cycle or whole-archive workaround. Add model-only
+  direct/external linkage and corrupt-cast-table rejection coverage.
+- [x] KI-042/#72: repair Playground tests that looked for stderr progress on
+  stdout. Independently verify executable/receipt hashes and timestamps, actual
+  flag behavior, preserved application stdout, native quiet warm reuse,
+  failed-build executable retention/receipt invalidation and recovery. No CLI
+  output-channel reversal or cache validation bypass is introduced.
+- [x] Source 2e8a8c10 passes standalone model + 10 adjacent CTests on GNU Ubuntu
+  Release, Windows Debug and macOS Release. Final local rebuilt model/pipeline/
+  scalar/hierarchy/C++ backend/SDK gates pass 7/7. An early local invocation with
+  two missing executables is retained, not counted as green.
+- [x] Fresh isolated installed native cache/failure/quiet acceptance and VM
+  stdout/deployment parity pass; the deployed VM app runs after Unicode/spaced
+  relocation without a valid toolchain root. All 4,331 ZIP/staged/installed hashes
+  match, including six critical final producer binaries.
+
+See the [qualification record](docs/WIO_0_20_35_RELEASE_CHECKLIST.md) and final
+published release notes for artifact scans, merge/publication and live download
+receipts. This is scoped qualification, not a new full-suite/benchmark claim.
+0.21.x language/std contracts remain the next implementation family.
+
 ## Package-owned native composition — 0.20.34, 2026-12-13
 
 - [x] Owner-relative explicit native include/source/library inputs and existing
