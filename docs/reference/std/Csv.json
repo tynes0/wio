@@ -2,7 +2,7 @@
   "name": "Csv",
   "baseline": "0.21.2",
   "sourcePath": "std/Csv.wio",
-  "sourceSha256": "2d0ca2007e5b87ad7d7258bde7a5298ca6051dc7e9318d497414156938568a4b",
+  "sourceSha256": "e3e86bdf87bf4a85e2a144b444cc8f002aebedab4ebad6be397fcf1f1d71b95b",
   "overview": {
     "en": "CSV field quoting, record parsing and writing.",
     "tr": "CSV alan tırnaklama, kayıt ayrıştırma ve yazma."
@@ -46,7 +46,7 @@
       "qualified": "Std::Csv",
       "signature": "realm Csv",
       "visibility": "public",
-      "line": 5,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Csv::Parse",
       "signature": "fn Parse(value: string) -> Std::Result<string[][]>",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Validate and parse external text into the declared structured value.",
@@ -102,7 +102,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Parse(value: string) -> Std::Result<string[][]> {\n            mut rows: string[][] = [];\n            mut row: string[] = [];\n            let field = Builders::StringBuilder();\n            mut quoted = false;\n            mut index = 0usize;\n            while (index < value.Count()) {\n                let current = value[index];\n                if (quoted) {\n                    if (current == '\"') {\n                        if (index + 1usize < value.Count() and value[index + 1usize] == '\"') {\n                            field.AppendChar('\"');\n                            index += 1usize;\n                        } else {\n                            quoted = false;\n                        }\n                    } else {\n                        field.AppendChar(current);\n                    }\n                } else if (current == '\"' and field.Empty()) {\n                    quoted = true;\n                } else if (current == ',') {\n                    row.Push(field.ToString());\n                    field.Clear();\n                } else if (current == '\\n') {\n                    row.Push(field.ToString());\n                    field.Clear();\n                    rows.Push(row);\n                    row = [];\n                } else if (current != '\\r') {\n                    field.AppendChar(current);\n                }\n                index += 1usize;\n            }\n            if (quoted) {\n                return Std::Err<string[][]>(Std::MakeResultError(\n                    Std::ResultDomain::custom, 1, \"CSV contains an unterminated quoted field.\"));\n            }\n            if (not field.Empty() or not row.Empty() or value.EndsWith(\",\")) {\n                row.Push(field.ToString());\n                rows.Push(row);\n            }\n            return Std::Ok(rows);\n        \n}",
+      "implementation": "fn Parse(value: string) -> Std::Result<string[][]> {\n            mut rows: string[][] = [];\n            mut row: string[] = [];\n            let field = Builders::StringBuilder();\n            mut quoted = false;\n            mut index = 0usize;\n            while (index < value.Count())\n            {\n                let current = value[index];\n                if (quoted)\n                {\n                    if (current == '\"')\n                    {\n                        if (index + 1usize < value.Count() and value[index + 1usize] == '\"')\n                        {\n                            field.AppendChar('\"');\n                            index += 1usize;\n                        }\n                        else\n                        {\n                            quoted = false;\n                        }\n                    }\n                    else\n                    {\n                        field.AppendChar(current);\n                    }\n                }\n                else if (current == '\"' and field.Empty())\n                {\n                    quoted = true;\n                }\n                else if (current == ',')\n                {\n                    row.Push(field.ToString());\n                    field.Clear();\n                }\n                else if (current == '\\n')\n                {\n                    row.Push(field.ToString());\n                    field.Clear();\n                    rows.Push(row);\n                    row = [];\n                }\n                else if (current != '\\r')\n                {\n                    field.AppendChar(current);\n                }\n\n                index += 1usize;\n            }\n\n            if (quoted)\n            {\n                return Std::Err<string[][]>(\n                    Std::MakeResultError(Std::ResultDomain::custom, 1, \"CSV contains an unterminated quoted field.\")\n                );\n            }\n\n            if (not field.Empty() or not row.Empty() or value.EndsWith(\",\"))\n            {\n                row.Push(field.ToString());\n                rows.Push(row);\n            }\n\n            return Std::Ok(rows);\n        \n}",
       "usage": "Std::Csv::Parse(value)"
     },
     {
@@ -114,7 +114,7 @@
       "qualified": "Std::Csv::EncodeField",
       "signature": "fn EncodeField(value: string) -> string",
       "visibility": "public",
-      "line": 51,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Quote/escape a CSV field according to CSV delimiter rules.",
@@ -146,7 +146,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn EncodeField(value: string) -> string {\n            if (value.Contains(\",\") or value.Contains(\"\\\"\") or value.Contains(\"\\n\") or value.Contains(\"\\r\")) {\n                return \"\\\"\" + value.Replace(\"\\\"\", \"\\\"\\\"\") + \"\\\"\";\n            }\n            return value;\n        \n}",
+      "implementation": "fn EncodeField(value: string) -> string {\n            if (value.Contains(\",\") or value.Contains(\"\\\"\") or value.Contains(\"\\n\") or value.Contains(\"\\r\"))\n            {\n                return \"\\\"\" + value.Replace(\"\\\"\", \"\\\"\\\"\") + \"\\\"\";\n            }\n\n            return value;\n        \n}",
       "usage": "Std::Csv::EncodeField(value)"
     },
     {
@@ -158,7 +158,7 @@
       "qualified": "Std::Csv::Write",
       "signature": "fn Write(rows: string[][]) -> string",
       "visibility": "public",
-      "line": 58,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Write the supplied contents according to the receiver/format contract.",
@@ -190,7 +190,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Write(rows: string[][]) -> string {\n            mut encodedRows: string[] = [];\n            for (row in rows) {\n                mut fields: string[] = [];\n                for (field in row) { fields.Push(EncodeField(field)); }\n                encodedRows.Push(fields.Join(\",\"));\n            }\n            return encodedRows.Join(\"\\n\");\n        \n}",
+      "implementation": "fn Write(rows: string[][]) -> string {\n            mut encodedRows: string[] = [];\n            for (row in rows)\n            {\n                mut fields: string[] = [];\n                for (field in row)\n                {\n                    fields.Push(EncodeField(field));\n                }\n\n                encodedRows.Push(fields.Join(\",\"));\n            }\n\n            return encodedRows.Join(\"\\n\");\n        \n}",
       "usage": "Std::Csv::Write(rows)"
     }
   ],

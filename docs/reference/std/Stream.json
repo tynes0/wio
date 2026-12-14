@@ -2,7 +2,7 @@
   "name": "Stream",
   "baseline": "0.21.2",
   "sourcePath": "std/Stream.wio",
-  "sourceSha256": "d72844fdd34f5edd25947e32d5e7a3c467d46b89299b5a0fe108792fea0a2554",
+  "sourceSha256": "6ad27febb67876608d35cb439810ac6588f574532453ea1ad97697532e69c91c",
   "overview": {
     "en": "In-memory string reader/writer operations with explicit cursor and end-of-input state.",
     "tr": "Açık cursor ve girdi-sonu durumuyla bellek içi string reader/writer işlemleri."
@@ -46,7 +46,7 @@
       "qualified": "Std::Stream",
       "signature": "realm Stream",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Stream::StringWriter",
       "signature": "object StringWriter",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Stream::StringWriter::buffer",
       "signature": "buffer: string",
       "visibility": "private",
-      "line": 6,
+      "line": 9,
       "modifiers": [
         "private"
       ],
@@ -118,15 +118,17 @@
       "name": "OnConstruct",
       "owner": "Std::Stream::StringWriter",
       "qualified": "Std::Stream::StringWriter::OnConstruct",
-      "signature": "OnConstruct()",
+      "signature": "fn OnConstruct()",
       "visibility": "private",
-      "line": 8,
-      "modifiers": [],
+      "line": 11,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -140,7 +142,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct() {\n self.buffer = \"\"; \n}",
+      "implementation": "fn OnConstruct() {\n                self.buffer = \"\";\n            \n}",
       "usage": "Std::Stream::StringWriter()"
     },
     {
@@ -152,7 +154,7 @@
       "qualified": "Std::Stream::StringWriter::Write",
       "signature": "fn Write(value: string)",
       "visibility": "public",
-      "line": 10,
+      "line": 16,
       "modifiers": [
         "public"
       ],
@@ -186,7 +188,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Write(value: string) {\n self.buffer += value; \n}",
+      "implementation": "fn Write(value: string) {\n                self.buffer += value;\n            \n}",
       "usage": "receiver.Write(value)"
     },
     {
@@ -198,7 +200,7 @@
       "qualified": "Std::Stream::StringWriter::WriteLine",
       "signature": "fn WriteLine(value: string)",
       "visibility": "public",
-      "line": 11,
+      "line": 21,
       "modifiers": [
         "public"
       ],
@@ -232,7 +234,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn WriteLine(value: string) {\n self.buffer += value + \"\\n\"; \n}",
+      "implementation": "fn WriteLine(value: string) {\n                self.buffer += value + \"\\n\";\n            \n}",
       "usage": "receiver.WriteLine(value)"
     },
     {
@@ -244,7 +246,7 @@
       "qualified": "Std::Stream::StringWriter::WriteLine",
       "signature": "fn WriteLine()",
       "visibility": "public",
-      "line": 12,
+      "line": 26,
       "modifiers": [
         "public"
       ],
@@ -266,7 +268,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn WriteLine() {\n self.buffer += \"\\n\"; \n}",
+      "implementation": "fn WriteLine() {\n                self.buffer += \"\\n\";\n            \n}",
       "usage": "receiver.WriteLine()"
     },
     {
@@ -278,7 +280,7 @@
       "qualified": "Std::Stream::StringWriter::Clear",
       "signature": "fn Clear()",
       "visibility": "public",
-      "line": 13,
+      "line": 31,
       "modifiers": [
         "public"
       ],
@@ -300,7 +302,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Clear() {\n self.buffer = \"\"; \n}",
+      "implementation": "fn Clear() {\n                self.buffer = \"\";\n            \n}",
       "usage": "receiver.Clear()"
     },
     {
@@ -312,7 +314,7 @@
       "qualified": "Std::Stream::StringWriter::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 14,
+      "line": 36,
       "modifiers": [
         "public"
       ],
@@ -334,7 +336,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count() -> usize {\n return self.buffer.Count(); \n}",
+      "implementation": "fn Count() -> usize {\n                return self.buffer.Count();\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -346,7 +348,7 @@
       "qualified": "Std::Stream::StringWriter::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 15,
+      "line": 41,
       "modifiers": [
         "public"
       ],
@@ -368,7 +370,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Empty() -> bool {\n return self.buffer.Empty(); \n}",
+      "implementation": "fn Empty() -> bool {\n                return self.buffer.Empty();\n            \n}",
       "usage": "receiver.Empty()"
     },
     {
@@ -380,7 +382,7 @@
       "qualified": "Std::Stream::StringWriter::ToString",
       "signature": "fn ToString() -> string",
       "visibility": "public",
-      "line": 16,
+      "line": 46,
       "modifiers": [
         "public"
       ],
@@ -402,7 +404,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToString() -> string {\n return self.buffer; \n}",
+      "implementation": "fn ToString() -> string {\n                return self.buffer;\n            \n}",
       "usage": "receiver.ToString()"
     },
     {
@@ -414,7 +416,7 @@
       "qualified": "Std::Stream::StringReader",
       "signature": "object StringReader",
       "visibility": "public",
-      "line": 19,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -438,7 +440,7 @@
       "qualified": "Std::Stream::StringReader::source",
       "signature": "source: string",
       "visibility": "private",
-      "line": 20,
+      "line": 54,
       "modifiers": [
         "private"
       ],
@@ -464,7 +466,7 @@
       "qualified": "Std::Stream::StringReader::position",
       "signature": "position: usize",
       "visibility": "private",
-      "line": 21,
+      "line": 55,
       "modifiers": [
         "private"
       ],
@@ -488,15 +490,17 @@
       "name": "OnConstruct",
       "owner": "Std::Stream::StringReader",
       "qualified": "Std::Stream::StringReader::OnConstruct",
-      "signature": "OnConstruct(source: string)",
+      "signature": "fn OnConstruct(source: string)",
       "visibility": "private",
-      "line": 23,
-      "modifiers": [],
+      "line": 57,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -522,7 +526,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(source: string) {\n                self.source = source;\n                self.position = 0usize;\n            \n}",
+      "implementation": "fn OnConstruct(source: string) {\n                self.source = source;\n                self.position = 0usize;\n            \n}",
       "usage": "Std::Stream::StringReader(source)"
     },
     {
@@ -534,7 +538,7 @@
       "qualified": "Std::Stream::StringReader::Position",
       "signature": "fn Position() -> usize",
       "visibility": "public",
-      "line": 28,
+      "line": 63,
       "modifiers": [
         "public"
       ],
@@ -556,7 +560,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Position() -> usize {\n return self.position; \n}",
+      "implementation": "fn Position() -> usize {\n                return self.position;\n            \n}",
       "usage": "receiver.Position()"
     },
     {
@@ -568,7 +572,7 @@
       "qualified": "Std::Stream::StringReader::End",
       "signature": "fn End() -> bool",
       "visibility": "public",
-      "line": 29,
+      "line": 68,
       "modifiers": [
         "public"
       ],
@@ -590,7 +594,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn End() -> bool {\n return self.position >= self.source.Count(); \n}",
+      "implementation": "fn End() -> bool {\n                return self.position >= self.source.Count();\n            \n}",
       "usage": "receiver.End()"
     },
     {
@@ -602,7 +606,7 @@
       "qualified": "Std::Stream::StringReader::Remaining",
       "signature": "fn Remaining() -> usize",
       "visibility": "public",
-      "line": 30,
+      "line": 73,
       "modifiers": [
         "public"
       ],
@@ -624,7 +628,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Remaining() -> usize {\n                if (self.End()) { return 0usize; }\n                return self.source.Count() - self.position;\n            \n}",
+      "implementation": "fn Remaining() -> usize {\n                if (self.End()) return 0usize;\n                return self.source.Count() - self.position;\n            \n}",
       "usage": "receiver.Remaining()"
     },
     {
@@ -636,7 +640,7 @@
       "qualified": "Std::Stream::StringReader::ReadChar",
       "signature": "fn ReadChar() -> Std::Option<char>",
       "visibility": "public",
-      "line": 35,
+      "line": 79,
       "modifiers": [
         "public"
       ],
@@ -658,7 +662,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn ReadChar() -> Std::Option<char> {\n                if (self.End()) { return Std::None<char>(); }\n                let value = self.source[self.position];\n                self.position += 1usize;\n                return Std::Some<char>(value);\n            \n}",
+      "implementation": "fn ReadChar() -> Std::Option<char> {\n                if (self.End()) return Std::None<char>();\n                let value = self.source[self.position];\n                self.position += 1usize;\n                return Std::Some<char>(value);\n            \n}",
       "usage": "receiver.ReadChar()"
     },
     {
@@ -670,7 +674,7 @@
       "qualified": "Std::Stream::StringReader::Read",
       "signature": "fn Read(count: usize) -> string",
       "visibility": "public",
-      "line": 42,
+      "line": 87,
       "modifiers": [
         "public"
       ],
@@ -704,7 +708,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Read(count: usize) -> string {\n                if (self.End()) { return \"\"; }\n                let available = self.source.Count() - self.position;\n                let actual = match (count < available) {\n                    true: count;\n                    assumed: available;\n                };\n                let value = self.source.Slice(self.position, actual);\n                self.position += actual;\n                return value;\n            \n}",
+      "implementation": "fn Read(count: usize) -> string {\n                if (self.End()) return \"\";\n                let available = self.source.Count() - self.position;\n                let actual = match (count < available)\n                {\n                    true: count;\n                    assumed: available;\n                };\n\n                let value = self.source.Slice(self.position, actual);\n                self.position += actual;\n                return value;\n            \n}",
       "usage": "receiver.Read(count)"
     },
     {
@@ -716,7 +720,7 @@
       "qualified": "Std::Stream::StringReader::ReadLine",
       "signature": "fn ReadLine() -> Std::Option<string>",
       "visibility": "public",
-      "line": 54,
+      "line": 102,
       "modifiers": [
         "public"
       ],
@@ -738,7 +742,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn ReadLine() -> Std::Option<string> {\n                if (self.End()) { return Std::None<string>(); }\n                let start = self.position;\n                while (self.position < self.source.Count() and self.source[self.position] != '\\n') {\n                    self.position += 1usize;\n                }\n                let value = self.source.Slice(start, self.position - start);\n                if (self.position < self.source.Count()) { self.position += 1usize; }\n                if (value.EndsWith(\"\\r\")) { return Std::Some<string>(value.Take(value.Count() - 1usize)); }\n                return Std::Some<string>(value);\n            \n}",
+      "implementation": "fn ReadLine() -> Std::Option<string> {\n                if (self.End()) return Std::None<string>();\n                let start = self.position;\n                while (self.position < self.source.Count() and self.source[self.position] != '\\n')\n                {\n                    self.position += 1usize;\n                }\n\n                let value = self.source.Slice(start, self.position - start);\n                if (self.position < self.source.Count())\n                {\n                    self.position += 1usize;\n                }\n\n                if (value.EndsWith(\"\\r\")) return Std::Some<string>(value.Take(value.Count() - 1usize));\n                return Std::Some<string>(value);\n            \n}",
       "usage": "receiver.ReadLine()"
     },
     {
@@ -750,7 +754,7 @@
       "qualified": "Std::Stream::StringReader::Reset",
       "signature": "fn Reset()",
       "visibility": "public",
-      "line": 66,
+      "line": 121,
       "modifiers": [
         "public"
       ],
@@ -772,7 +776,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Reset() {\n self.position = 0usize; \n}",
+      "implementation": "fn Reset() {\n                self.position = 0usize;\n            \n}",
       "usage": "receiver.Reset()"
     },
     {
@@ -784,7 +788,7 @@
       "qualified": "Std::StringWriter",
       "signature": "type StringWriter = Stream::StringWriter",
       "visibility": "public",
-      "line": 69,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -808,7 +812,7 @@
       "qualified": "Std::StringReader",
       "signature": "type StringReader = Stream::StringReader",
       "visibility": "public",
-      "line": 70,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

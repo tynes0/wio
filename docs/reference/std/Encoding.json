@@ -2,7 +2,7 @@
   "name": "Encoding",
   "baseline": "0.21.2",
   "sourcePath": "std/Encoding.wio",
-  "sourceSha256": "11f8a4bd194801a3e3f8a8800df9a004806a8e81c6b696f4edd7245635dfffcf",
+  "sourceSha256": "d29f9a96af8b9276941c0b01e9a1cec1ef857596cd37ef9c5b8043ec9dd77138",
   "overview": {
     "en": "Hex, Base64 and URL byte-string encoding/decoding.",
     "tr": "Hex, Base64 ve URL byte-string kodlama/çözme."
@@ -48,7 +48,7 @@
       "qualified": "Std::Encoding",
       "signature": "realm Encoding",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Encoding::HexEncode",
       "signature": "fn HexEncode(value: string, upper: bool) -> string",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Encode bytes as hexadecimal text.",
@@ -127,7 +127,7 @@
       "qualified": "Std::Encoding::HexEncode",
       "signature": "fn HexEncode(value: string) -> string",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Encode bytes as hexadecimal text.",
@@ -159,7 +159,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn HexEncode(value: string) -> string {\n return HexEncode(value, false); \n}",
+      "implementation": "fn HexEncode(value: string) -> string {\n            return HexEncode(value, false);\n        \n}",
       "usage": "Std::Encoding::HexEncode(value)"
     },
     {
@@ -171,7 +171,7 @@
       "qualified": "Std::Encoding::HexDecode",
       "signature": "fn HexDecode(value: string) -> string",
       "visibility": "public",
-      "line": 11,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Validate and decode hexadecimal text to bytes.",
@@ -215,7 +215,7 @@
       "qualified": "Std::Encoding::Base64Encode",
       "signature": "fn Base64Encode(value: string) -> string",
       "visibility": "public",
-      "line": 14,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Encode the supplied bytes as Base64.",
@@ -259,7 +259,7 @@
       "qualified": "Std::Encoding::Base64Decode",
       "signature": "fn Base64Decode(value: string) -> string",
       "visibility": "public",
-      "line": 17,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Validate and decode Base64 input.",
@@ -303,7 +303,7 @@
       "qualified": "Std::Encoding::UrlEncode",
       "signature": "fn UrlEncode(value: string) -> string",
       "visibility": "public",
-      "line": 20,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Percent-encode the declared URL byte-string data.",
@@ -347,7 +347,7 @@
       "qualified": "Std::Encoding::UrlDecode",
       "signature": "fn UrlDecode(value: string) -> string",
       "visibility": "public",
-      "line": 23,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Validate and decode percent-encoded byte-string data.",

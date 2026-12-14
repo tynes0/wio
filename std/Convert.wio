@@ -1,15 +1,19 @@
 use Std::Result as Results;
 
-realm Std {
-    fn ToString<T>(value: T) -> string {
+realm Std
+{
+    fn ToString<T>(value: T) -> string
+    {
         return $"${value}";
     }
 
-    realm Convert {
+    realm Convert
+    {
         using cpp::header("std_convert.h");
 
         [Native, Type(u8), CppName(wio::runtime::std_convert::ParseError)]
-        enum ParseError {
+        enum ParseError
+        {
             none = 0u8,
             empty = 1u8,
             invalid_format = 2u8,
@@ -69,421 +73,474 @@ realm Std {
         [Native, CppName(wio::runtime::std_convert::ToBaseString)]
         fn IntegerToString(value: u64, base: i32, upper: bool) -> string;
 
-        fn ToString<T>(value: T) -> string {
+        fn ToString<T>(value: T) -> string
+        {
             return Std::ToString<T>(value);
         }
 
-        fn ToString(value: i64, base: i32) -> string {
+        fn ToString(value: i64, base: i32) -> string
+        {
             return IntegerToString(value, base, false);
         }
 
-        fn ToString(value: u64, base: i32) -> string {
+        fn ToString(value: u64, base: i32) -> string
+        {
             return IntegerToString(value, base, false);
         }
 
-        fn ToString(value: i64, base: i32, upper: bool) -> string {
+        fn ToString(value: i64, base: i32, upper: bool) -> string
+        {
             return IntegerToString(value, base, upper);
         }
 
-        fn ToString(value: u64, base: i32, upper: bool) -> string {
+        fn ToString(value: u64, base: i32, upper: bool) -> string
+        {
             return IntegerToString(value, base, upper);
         }
 
-        fn ToHex(value: i64) -> string {
+        fn ToHex(value: i64) -> string
+        {
             return IntegerToString(value, 16, false);
         }
 
-        fn ToHex(value: u64) -> string {
+        fn ToHex(value: u64) -> string
+        {
             return IntegerToString(value, 16, false);
         }
 
-        fn ToHexUpper(value: i64) -> string {
+        fn ToHexUpper(value: i64) -> string
+        {
             return IntegerToString(value, 16, true);
         }
 
-        fn ToHexUpper(value: u64) -> string {
+        fn ToHexUpper(value: u64) -> string
+        {
             return IntegerToString(value, 16, true);
         }
 
-        fn ToBinary(value: i64) -> string {
+        fn ToBinary(value: i64) -> string
+        {
             return IntegerToString(value, 2, false);
         }
 
-        fn ToBinary(value: u64) -> string {
+        fn ToBinary(value: u64) -> string
+        {
             return IntegerToString(value, 2, false);
         }
 
-        fn ToOctal(value: i64) -> string {
+        fn ToOctal(value: i64) -> string
+        {
             return IntegerToString(value, 8, false);
         }
 
-        fn ToOctal(value: u64) -> string {
+        fn ToOctal(value: u64) -> string
+        {
             return IntegerToString(value, 8, false);
         }
 
-        fn MakeParseResultError(value: string, target: string, error: ParseError) -> Std::ResultError {
+        fn MakeParseResultError(value: string, target: string, error: ParseError) -> Std::ResultError
+        {
             let message = "Cannot parse '" + value + "' as " + target + ": " + ErrorMessage(error);
-            return Std::MakeResultError(
-                Std::ResultDomain::custom,
-                ErrorCode(error),
-                ErrorCode(error) fit i64,
-                message
-            );
+            return Std::MakeResultError(Std::ResultDomain::custom, ErrorCode(error), ErrorCode(error) fit i64, message);
         }
 
-        fn TryToI8(value: string, base: i32, outValue: ref i8) -> bool {
+        fn TryToI8(value: string, base: i32, outValue: ref i8) -> bool
+        {
             mut error = ParseError::none;
             return TryParseI8Native(value, outValue, ref error, base);
         }
 
-        fn TryToI8(value: string, outValue: ref i8) -> bool {
+        fn TryToI8(value: string, outValue: ref i8) -> bool
+        {
             return TryToI8(value, 10, outValue);
         }
 
-        fn TryToI16(value: string, base: i32, outValue: ref i16) -> bool {
+        fn TryToI16(value: string, base: i32, outValue: ref i16) -> bool
+        {
             mut error = ParseError::none;
             return TryParseI16Native(value, outValue, ref error, base);
         }
 
-        fn TryToI16(value: string, outValue: ref i16) -> bool {
+        fn TryToI16(value: string, outValue: ref i16) -> bool
+        {
             return TryToI16(value, 10, outValue);
         }
 
-        fn TryToI32(value: string, base: i32, outValue: ref i32) -> bool {
+        fn TryToI32(value: string, base: i32, outValue: ref i32) -> bool
+        {
             mut error = ParseError::none;
             return TryParseI32Native(value, outValue, ref error, base);
         }
 
-        fn TryToI32(value: string, outValue: ref i32) -> bool {
+        fn TryToI32(value: string, outValue: ref i32) -> bool
+        {
             return TryToI32(value, 10, outValue);
         }
 
-        fn TryToI64(value: string, base: i32, outValue: ref i64) -> bool {
+        fn TryToI64(value: string, base: i32, outValue: ref i64) -> bool
+        {
             mut error = ParseError::none;
             return TryParseI64Native(value, outValue, ref error, base);
         }
 
-        fn TryToI64(value: string, outValue: ref i64) -> bool {
+        fn TryToI64(value: string, outValue: ref i64) -> bool
+        {
             return TryToI64(value, 10, outValue);
         }
 
-        fn TryToU8(value: string, base: i32, outValue: ref u8) -> bool {
+        fn TryToU8(value: string, base: i32, outValue: ref u8) -> bool
+        {
             mut error = ParseError::none;
             return TryParseU8Native(value, outValue, ref error, base);
         }
 
-        fn TryToU8(value: string, outValue: ref u8) -> bool {
+        fn TryToU8(value: string, outValue: ref u8) -> bool
+        {
             return TryToU8(value, 10, outValue);
         }
 
-        fn TryToU16(value: string, base: i32, outValue: ref u16) -> bool {
+        fn TryToU16(value: string, base: i32, outValue: ref u16) -> bool
+        {
             mut error = ParseError::none;
             return TryParseU16Native(value, outValue, ref error, base);
         }
 
-        fn TryToU16(value: string, outValue: ref u16) -> bool {
+        fn TryToU16(value: string, outValue: ref u16) -> bool
+        {
             return TryToU16(value, 10, outValue);
         }
 
-        fn TryToU32(value: string, base: i32, outValue: ref u32) -> bool {
+        fn TryToU32(value: string, base: i32, outValue: ref u32) -> bool
+        {
             mut error = ParseError::none;
             return TryParseU32Native(value, outValue, ref error, base);
         }
 
-        fn TryToU32(value: string, outValue: ref u32) -> bool {
+        fn TryToU32(value: string, outValue: ref u32) -> bool
+        {
             return TryToU32(value, 10, outValue);
         }
 
-        fn TryToU64(value: string, base: i32, outValue: ref u64) -> bool {
+        fn TryToU64(value: string, base: i32, outValue: ref u64) -> bool
+        {
             mut error = ParseError::none;
             return TryParseU64Native(value, outValue, ref error, base);
         }
 
-        fn TryToU64(value: string, outValue: ref u64) -> bool {
+        fn TryToU64(value: string, outValue: ref u64) -> bool
+        {
             return TryToU64(value, 10, outValue);
         }
 
-        fn TryToISize(value: string, base: i32, outValue: ref isize) -> bool {
+        fn TryToISize(value: string, base: i32, outValue: ref isize) -> bool
+        {
             mut error = ParseError::none;
             return TryParseISizeNative(value, outValue, ref error, base);
         }
 
-        fn TryToISize(value: string, outValue: ref isize) -> bool {
+        fn TryToISize(value: string, outValue: ref isize) -> bool
+        {
             return TryToISize(value, 10, outValue);
         }
 
-        fn TryToUSize(value: string, base: i32, outValue: ref usize) -> bool {
+        fn TryToUSize(value: string, base: i32, outValue: ref usize) -> bool
+        {
             mut error = ParseError::none;
             return TryParseUSizeNative(value, outValue, ref error, base);
         }
 
-        fn TryToUSize(value: string, outValue: ref usize) -> bool {
+        fn TryToUSize(value: string, outValue: ref usize) -> bool
+        {
             return TryToUSize(value, 10, outValue);
         }
 
-        fn TryToF32(value: string, outValue: ref f32) -> bool {
+        fn TryToF32(value: string, outValue: ref f32) -> bool
+        {
             mut error = ParseError::none;
             return TryParseF32Native(value, outValue, ref error);
         }
 
-        fn TryToF64(value: string, outValue: ref f64) -> bool {
+        fn TryToF64(value: string, outValue: ref f64) -> bool
+        {
             mut error = ParseError::none;
             return TryParseF64Native(value, outValue, ref error);
         }
 
-        fn TryToBool(value: string, outValue: ref bool) -> bool {
+        fn TryToBool(value: string, outValue: ref bool) -> bool
+        {
             mut error = ParseError::none;
             return TryParseBoolNative(value, outValue, ref error);
         }
 
-        fn ParseI8(value: string, base: i32) -> Std::Result<i8> {
+        fn ParseI8(value: string, base: i32) -> Std::Result<i8>
+        {
             mut parsed = 0i8;
             mut error = ParseError::none;
-            if (TryParseI8Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<i8>(parsed);
-            }
+            if (TryParseI8Native(value, ref parsed, ref error, base)) return Std::Ok<i8>(parsed);
             return Std::Err<i8>(MakeParseResultError(value, "i8", error));
         }
 
-        fn ParseI8(value: string) -> Std::Result<i8> {
+        fn ParseI8(value: string) -> Std::Result<i8>
+        {
             return ParseI8(value, 10);
         }
 
-        fn ParseI16(value: string, base: i32) -> Std::Result<i16> {
+        fn ParseI16(value: string, base: i32) -> Std::Result<i16>
+        {
             mut parsed = 0i16;
             mut error = ParseError::none;
-            if (TryParseI16Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<i16>(parsed);
-            }
+            if (TryParseI16Native(value, ref parsed, ref error, base)) return Std::Ok<i16>(parsed);
             return Std::Err<i16>(MakeParseResultError(value, "i16", error));
         }
 
-        fn ParseI16(value: string) -> Std::Result<i16> {
+        fn ParseI16(value: string) -> Std::Result<i16>
+        {
             return ParseI16(value, 10);
         }
 
-        fn ParseI32(value: string, base: i32) -> Std::Result<i32> {
+        fn ParseI32(value: string, base: i32) -> Std::Result<i32>
+        {
             mut parsed = 0;
             mut error = ParseError::none;
-            if (TryParseI32Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<i32>(parsed);
-            }
+            if (TryParseI32Native(value, ref parsed, ref error, base)) return Std::Ok<i32>(parsed);
             return Std::Err<i32>(MakeParseResultError(value, "i32", error));
         }
 
-        fn ParseI32(value: string) -> Std::Result<i32> {
+        fn ParseI32(value: string) -> Std::Result<i32>
+        {
             return ParseI32(value, 10);
         }
 
-        fn ParseI64(value: string, base: i32) -> Std::Result<i64> {
+        fn ParseI64(value: string, base: i32) -> Std::Result<i64>
+        {
             mut parsed = 0i64;
             mut error = ParseError::none;
-            if (TryParseI64Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<i64>(parsed);
-            }
+            if (TryParseI64Native(value, ref parsed, ref error, base)) return Std::Ok<i64>(parsed);
             return Std::Err<i64>(MakeParseResultError(value, "i64", error));
         }
 
-        fn ParseI64(value: string) -> Std::Result<i64> {
+        fn ParseI64(value: string) -> Std::Result<i64>
+        {
             return ParseI64(value, 10);
         }
 
-        fn ParseU8(value: string, base: i32) -> Std::Result<u8> {
+        fn ParseU8(value: string, base: i32) -> Std::Result<u8>
+        {
             mut parsed = 0u8;
             mut error = ParseError::none;
-            if (TryParseU8Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<u8>(parsed);
-            }
+            if (TryParseU8Native(value, ref parsed, ref error, base)) return Std::Ok<u8>(parsed);
             return Std::Err<u8>(MakeParseResultError(value, "u8", error));
         }
 
-        fn ParseU8(value: string) -> Std::Result<u8> {
+        fn ParseU8(value: string) -> Std::Result<u8>
+        {
             return ParseU8(value, 10);
         }
 
-        fn ParseU16(value: string, base: i32) -> Std::Result<u16> {
+        fn ParseU16(value: string, base: i32) -> Std::Result<u16>
+        {
             mut parsed = 0u16;
             mut error = ParseError::none;
-            if (TryParseU16Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<u16>(parsed);
-            }
+            if (TryParseU16Native(value, ref parsed, ref error, base)) return Std::Ok<u16>(parsed);
             return Std::Err<u16>(MakeParseResultError(value, "u16", error));
         }
 
-        fn ParseU16(value: string) -> Std::Result<u16> {
+        fn ParseU16(value: string) -> Std::Result<u16>
+        {
             return ParseU16(value, 10);
         }
 
-        fn ParseU32(value: string, base: i32) -> Std::Result<u32> {
+        fn ParseU32(value: string, base: i32) -> Std::Result<u32>
+        {
             mut parsed = 0u32;
             mut error = ParseError::none;
-            if (TryParseU32Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<u32>(parsed);
-            }
+            if (TryParseU32Native(value, ref parsed, ref error, base)) return Std::Ok<u32>(parsed);
             return Std::Err<u32>(MakeParseResultError(value, "u32", error));
         }
 
-        fn ParseU32(value: string) -> Std::Result<u32> {
+        fn ParseU32(value: string) -> Std::Result<u32>
+        {
             return ParseU32(value, 10);
         }
 
-        fn ParseU64(value: string, base: i32) -> Std::Result<u64> {
+        fn ParseU64(value: string, base: i32) -> Std::Result<u64>
+        {
             mut parsed = 0u64;
             mut error = ParseError::none;
-            if (TryParseU64Native(value, ref parsed, ref error, base)) {
-                return Std::Ok<u64>(parsed);
-            }
+            if (TryParseU64Native(value, ref parsed, ref error, base)) return Std::Ok<u64>(parsed);
             return Std::Err<u64>(MakeParseResultError(value, "u64", error));
         }
 
-        fn ParseU64(value: string) -> Std::Result<u64> {
+        fn ParseU64(value: string) -> Std::Result<u64>
+        {
             return ParseU64(value, 10);
         }
 
-        fn ParseISize(value: string, base: i32) -> Std::Result<isize> {
+        fn ParseISize(value: string, base: i32) -> Std::Result<isize>
+        {
             mut parsed = 0isize;
             mut error = ParseError::none;
-            if (TryParseISizeNative(value, ref parsed, ref error, base)) {
-                return Std::Ok<isize>(parsed);
-            }
+            if (TryParseISizeNative(value, ref parsed, ref error, base)) return Std::Ok<isize>(parsed);
             return Std::Err<isize>(MakeParseResultError(value, "isize", error));
         }
 
-        fn ParseISize(value: string) -> Std::Result<isize> {
+        fn ParseISize(value: string) -> Std::Result<isize>
+        {
             return ParseISize(value, 10);
         }
 
-        fn ParseUSize(value: string, base: i32) -> Std::Result<usize> {
+        fn ParseUSize(value: string, base: i32) -> Std::Result<usize>
+        {
             mut parsed = 0usize;
             mut error = ParseError::none;
-            if (TryParseUSizeNative(value, ref parsed, ref error, base)) {
-                return Std::Ok<usize>(parsed);
-            }
+            if (TryParseUSizeNative(value, ref parsed, ref error, base)) return Std::Ok<usize>(parsed);
             return Std::Err<usize>(MakeParseResultError(value, "usize", error));
         }
 
-        fn ParseUSize(value: string) -> Std::Result<usize> {
+        fn ParseUSize(value: string) -> Std::Result<usize>
+        {
             return ParseUSize(value, 10);
         }
 
-        fn ParseF32(value: string) -> Std::Result<f32> {
+        fn ParseF32(value: string) -> Std::Result<f32>
+        {
             mut parsed = 0.0f;
             mut error = ParseError::none;
-            if (TryParseF32Native(value, ref parsed, ref error)) {
-                return Std::Ok<f32>(parsed);
-            }
+            if (TryParseF32Native(value, ref parsed, ref error)) return Std::Ok<f32>(parsed);
             return Std::Err<f32>(MakeParseResultError(value, "f32", error));
         }
 
-        fn ParseF64(value: string) -> Std::Result<f64> {
+        fn ParseF64(value: string) -> Std::Result<f64>
+        {
             mut parsed = 0.0f64;
             mut error = ParseError::none;
-            if (TryParseF64Native(value, ref parsed, ref error)) {
-                return Std::Ok<f64>(parsed);
-            }
+            if (TryParseF64Native(value, ref parsed, ref error)) return Std::Ok<f64>(parsed);
             return Std::Err<f64>(MakeParseResultError(value, "f64", error));
         }
 
-        fn ParseBool(value: string) -> Std::Result<bool> {
+        fn ParseBool(value: string) -> Std::Result<bool>
+        {
             mut parsed = false;
             mut error = ParseError::none;
-            if (TryParseBoolNative(value, ref parsed, ref error)) {
-                return Std::Ok<bool>(parsed);
-            }
+            if (TryParseBoolNative(value, ref parsed, ref error)) return Std::Ok<bool>(parsed);
             return Std::Err<bool>(MakeParseResultError(value, "bool", error));
         }
 
-        fn ToI8(value: string, base: i32) -> i8 {
+        fn ToI8(value: string, base: i32) -> i8
+        {
             return ParseI8(value, base).Unwrap();
         }
 
-        fn ToI8(value: string) -> i8 {
+        fn ToI8(value: string) -> i8
+        {
             return ParseI8(value).Unwrap();
         }
 
-        fn ToI16(value: string, base: i32) -> i16 {
+        fn ToI16(value: string, base: i32) -> i16
+        {
             return ParseI16(value, base).Unwrap();
         }
 
-        fn ToI16(value: string) -> i16 {
+        fn ToI16(value: string) -> i16
+        {
             return ParseI16(value).Unwrap();
         }
 
-        fn ToI32(value: string, base: i32) -> i32 {
+        fn ToI32(value: string, base: i32) -> i32
+        {
             return ParseI32(value, base).Unwrap();
         }
 
-        fn ToI32(value: string) -> i32 {
+        fn ToI32(value: string) -> i32
+        {
             return ParseI32(value).Unwrap();
         }
 
-        fn ToI64(value: string, base: i32) -> i64 {
+        fn ToI64(value: string, base: i32) -> i64
+        {
             return ParseI64(value, base).Unwrap();
         }
 
-        fn ToI64(value: string) -> i64 {
+        fn ToI64(value: string) -> i64
+        {
             return ParseI64(value).Unwrap();
         }
 
-        fn ToU8(value: string, base: i32) -> u8 {
+        fn ToU8(value: string, base: i32) -> u8
+        {
             return ParseU8(value, base).Unwrap();
         }
 
-        fn ToU8(value: string) -> u8 {
+        fn ToU8(value: string) -> u8
+        {
             return ParseU8(value).Unwrap();
         }
 
-        fn ToU16(value: string, base: i32) -> u16 {
+        fn ToU16(value: string, base: i32) -> u16
+        {
             return ParseU16(value, base).Unwrap();
         }
 
-        fn ToU16(value: string) -> u16 {
+        fn ToU16(value: string) -> u16
+        {
             return ParseU16(value).Unwrap();
         }
 
-        fn ToU32(value: string, base: i32) -> u32 {
+        fn ToU32(value: string, base: i32) -> u32
+        {
             return ParseU32(value, base).Unwrap();
         }
 
-        fn ToU32(value: string) -> u32 {
+        fn ToU32(value: string) -> u32
+        {
             return ParseU32(value).Unwrap();
         }
 
-        fn ToU64(value: string, base: i32) -> u64 {
+        fn ToU64(value: string, base: i32) -> u64
+        {
             return ParseU64(value, base).Unwrap();
         }
 
-        fn ToU64(value: string) -> u64 {
+        fn ToU64(value: string) -> u64
+        {
             return ParseU64(value).Unwrap();
         }
 
-        fn ToISize(value: string, base: i32) -> isize {
+        fn ToISize(value: string, base: i32) -> isize
+        {
             return ParseISize(value, base).Unwrap();
         }
 
-        fn ToISize(value: string) -> isize {
+        fn ToISize(value: string) -> isize
+        {
             return ParseISize(value).Unwrap();
         }
 
-        fn ToUSize(value: string, base: i32) -> usize {
+        fn ToUSize(value: string, base: i32) -> usize
+        {
             return ParseUSize(value, base).Unwrap();
         }
 
-        fn ToUSize(value: string) -> usize {
+        fn ToUSize(value: string) -> usize
+        {
             return ParseUSize(value).Unwrap();
         }
 
-        fn ToF32(value: string) -> f32 {
+        fn ToF32(value: string) -> f32
+        {
             return ParseF32(value).Unwrap();
         }
 
-        fn ToF64(value: string) -> f64 {
+        fn ToF64(value: string) -> f64
+        {
             return ParseF64(value).Unwrap();
         }
 
-        fn ToBool(value: string) -> bool {
+        fn ToBool(value: string) -> bool
+        {
             return ParseBool(value).Unwrap();
         }
     }
+
     type ParseError = Convert::ParseError;
 }

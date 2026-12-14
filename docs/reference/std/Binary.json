@@ -2,7 +2,7 @@
   "name": "Binary",
   "baseline": "0.21.2",
   "sourcePath": "std/Binary.wio",
-  "sourceSha256": "c72939ad781bf83138f2ce34568434d343b7da81f5594839f18d9410f2487320",
+  "sourceSha256": "0320855014b5b1fec08f5611418b99cf9ed0993968bb186f0840ec64072667ae",
   "overview": {
     "en": "Framed binary payload encoding and decoding with explicit byte counts and validation.",
     "tr": "Açık byte sayıları ve doğrulamayla çerçeveli binary payload kodlama/çözme."
@@ -144,7 +144,7 @@
       "qualified": "Std::Binary::Frame::flags",
       "signature": "flags: u16",
       "visibility": "public",
-      "line": 14,
+      "line": 13,
       "modifiers": [
         "public"
       ],
@@ -170,7 +170,7 @@
       "qualified": "Std::Binary::Frame::payload",
       "signature": "payload: u8[]",
       "visibility": "public",
-      "line": 16,
+      "line": 14,
       "modifiers": [
         "public"
       ],
@@ -194,15 +194,17 @@
       "name": "OnConstruct",
       "owner": "Std::Binary::Frame",
       "qualified": "Std::Binary::Frame::OnConstruct",
-      "signature": "OnConstruct(version: u16, flags: u16, payload: u8[])",
+      "signature": "fn OnConstruct(version: u16, flags: u16, payload: u8[])",
       "visibility": "public",
-      "line": 18,
-      "modifiers": [],
+      "line": 16,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -250,7 +252,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(version: u16, flags: u16, payload: u8[]) {\n                self.version = version;\n                self.flags = flags;\n                self.payload = payload;\n            \n}",
+      "implementation": "fn OnConstruct(version: u16, flags: u16, payload: u8[]) {\n                self.version = version;\n                self.flags = flags;\n                self.payload = payload;\n            \n}",
       "usage": "Std::Binary::Frame(version, flags, payload)"
     },
     {
@@ -262,7 +264,7 @@
       "qualified": "Std::Binary::EncodeFrame",
       "signature": "fn EncodeFrame(payload: u8[], version: u16, flags: u16) -> u8[]",
       "visibility": "public",
-      "line": 27,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Encode the declared binary frame envelope and payload.",
@@ -328,7 +330,7 @@
       "qualified": "Std::Binary::EncodeFrame",
       "signature": "fn EncodeFrame(payload: u8[], version: u16) -> u8[]",
       "visibility": "public",
-      "line": 38,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Encode the declared binary frame envelope and payload.",
@@ -383,7 +385,7 @@
       "qualified": "Std::Binary::DecodeFrame",
       "signature": "fn DecodeFrame(bytes: u8[], maximumPayload: usize) -> Std::Result<Frame>",
       "visibility": "public",
-      "line": 43,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Validate and decode the binary frame envelope/payload.",
@@ -426,7 +428,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn DecodeFrame(bytes: u8[], maximumPayload: usize) -> Std::Result<Frame> {\n            let reader = Builders::ByteReader(bytes);\n            let magic = reader.ReadU32LE();\n            let version = reader.ReadU16LE();\n            let flags = reader.ReadU16LE();\n            let length = reader.ReadU64LE();\n            if (magic.IsError() or version.IsError() or flags.IsError() or length.IsError())\n            {\n                return Std::Err<Frame>(Std::MakeResultError(\n                    Std::ResultDomain::custom, 1, \"Binary frame header is truncated.\"));\n            }\n\n            if (magic.Value() != Magic)\n            {\n                return Std::Err<Frame>(Std::MakeResultError(\n                    Std::ResultDomain::custom, 2, \"Binary frame magic is invalid.\"));\n            }\n\n            if (length.Value() > (maximumPayload fit u64) or\n                length.Value() > (reader.Remaining() fit u64))\n            {\n                return Std::Err<Frame>(Std::MakeResultError(\n                    Std::ResultDomain::custom, 3, \"Binary frame payload length is invalid.\"));\n            }\n\n            let payload = reader.ReadBytes((length.Value() fit usize));\n            if (payload.IsError() or reader.Remaining() != 0usize)\n            {\n                return Std::Err<Frame>(Std::MakeResultError(\n                    Std::ResultDomain::custom, 4, \"Binary frame contains malformed trailing data.\"));\n            }\n\n            return Std::Ok(Frame(version.Value(), flags.Value(), payload.Value()));\n        \n}",
+      "implementation": "fn DecodeFrame(bytes: u8[], maximumPayload: usize) -> Std::Result<Frame> {\n            let reader = Builders::ByteReader(bytes);\n            let magic = reader.ReadU32LE();\n            let version = reader.ReadU16LE();\n            let flags = reader.ReadU16LE();\n            let length = reader.ReadU64LE();\n            if (magic.IsError() or version.IsError() or flags.IsError() or length.IsError())\n            {\n                return Std::Err<Frame>(Std::MakeResultError(Std::ResultDomain::custom, 1, \"Binary frame header is truncated.\"));\n            }\n\n            if (magic.Value() != Magic)\n            {\n                return Std::Err<Frame>(Std::MakeResultError(Std::ResultDomain::custom, 2, \"Binary frame magic is invalid.\"));\n            }\n\n            if (length.Value() > (maximumPayload fit u64) or\n                length.Value() > (reader.Remaining() fit u64))\n            {\n                return Std::Err<Frame>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"Binary frame payload length is invalid.\"));\n            }\n\n            let payload = reader.ReadBytes((length.Value() fit usize));\n            if (payload.IsError() or reader.Remaining() != 0usize)\n            {\n                return Std::Err<Frame>(\n                    Std::MakeResultError(Std::ResultDomain::custom, 4, \"Binary frame contains malformed trailing data.\")\n                );\n            }\n\n            return Std::Ok(Frame(version.Value(), flags.Value(), payload.Value()));\n        \n}",
       "usage": "Std::Binary::DecodeFrame(bytes, maximumPayload)"
     },
     {
@@ -438,7 +440,7 @@
       "qualified": "Std::Binary::DecodeFrame",
       "signature": "fn DecodeFrame(bytes: u8[]) -> Std::Result<Frame>",
       "visibility": "public",
-      "line": 79,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Validate and decode the binary frame envelope/payload.",
@@ -482,7 +484,7 @@
       "qualified": "Std::BinaryFrame",
       "signature": "type BinaryFrame = Binary::Frame",
       "visibility": "public",
-      "line": 86,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

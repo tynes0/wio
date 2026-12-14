@@ -1,10 +1,12 @@
 use Std::Convert as Convert;
 
-realm Std {
-    realm Serialization {
+realm Std
+{
+    realm Serialization
+    {
         using cpp::header("std_serialization.h");
 
-        [native, cpp::name(wio::runtime::std_serialization::FormatJsonNumber)]
+        [Native, CppName(wio::runtime::std_serialization::FormatJsonNumber)]
         fn FormatJsonNumber(value: f64) -> string;
 
         [Native, CppName(wio::runtime::std_serialization::JsonEscape)]
@@ -25,23 +27,24 @@ realm Std {
         // A format-neutral serialization capability. A codec carries two
         // statically typed functions; the same value may therefore have
         // multiple codecs without relying on global registration.
-        object Codec<TValue, TWire> {
+        object Codec<TValue, TWire>
+        {
             private encoder: fn(TValue) -> Std::Result<TWire>;
             private decoder: fn(TWire) -> Std::Result<TValue>;
 
-            OnConstruct(
-                encoder: fn(TValue) -> Std::Result<TWire>,
-                decoder: fn(TWire) -> Std::Result<TValue>
-            ) {
+            private fn OnConstruct(encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue>)
+            {
                 self.encoder = encoder;
                 self.decoder = decoder;
             }
 
-            public fn Encode(value: TValue) -> Std::Result<TWire> {
+            public fn Encode(value: TValue) -> Std::Result<TWire>
+            {
                 return self.encoder(value);
             }
 
-            public fn Decode(value: TWire) -> Std::Result<TValue> {
+            public fn Decode(value: TWire) -> Std::Result<TValue>
+            {
                 return self.decoder(value);
             }
         }
@@ -49,46 +52,79 @@ realm Std {
         fn MakeCodec<TValue, TWire>(
             encoder: fn(TValue) -> Std::Result<TWire>,
             decoder: fn(TWire) -> Std::Result<TValue>
-        ) -> Codec<TValue, TWire> {
+        ) -> Codec<TValue, TWire>
+        {
             return Codec<TValue, TWire>(encoder, decoder);
         }
 
-        fn EncodeWith<TValue, TWire>(
-            value: TValue,
-            codec: Codec<TValue, TWire>
-        ) -> Std::Result<TWire> {
+        fn EncodeWith<TValue, TWire>(value: TValue, codec: Codec<TValue, TWire>) -> Std::Result<TWire>
+        {
             return codec.Encode(value);
         }
 
-        fn DecodeWith<TValue, TWire>(
-            value: TWire,
-            codec: Codec<TValue, TWire>
-        ) -> Std::Result<TValue> {
+        fn DecodeWith<TValue, TWire>(value: TWire, codec: Codec<TValue, TWire>) -> Std::Result<TValue>
+        {
             return codec.Decode(value);
         }
 
-        fn ToJson(value: string) -> string { return QuoteJson(value); }
-        fn ToJson(value: bool) -> string {
-            if (value) { return "true"; }
+        fn ToJson(value: string) -> string
+        {
+            return QuoteJson(value);
+        }
+
+        fn ToJson(value: bool) -> string
+        {
+            if (value) return "true";
             return "false";
         }
-        fn ToJson(value: i32) -> string { return Std::ToString<i32>(value); }
-        fn ToJson(value: i64) -> string { return Std::ToString<i64>(value); }
-        fn ToJson(value: u32) -> string { return Std::ToString<u32>(value); }
-        fn ToJson(value: u64) -> string { return Std::ToString<u64>(value); }
-        fn ToJson(value: f32) -> string { return Std::ToString<f32>(value); }
-        fn ToJson(value: f64) -> string { return Std::ToString<f64>(value); }
-        fn NullJson() -> string { return "null"; }
 
-        fn ArrayJson(values: string[]) -> string {
+        fn ToJson(value: i32) -> string
+        {
+            return Std::ToString<i32>(value);
+        }
+
+        fn ToJson(value: i64) -> string
+        {
+            return Std::ToString<i64>(value);
+        }
+
+        fn ToJson(value: u32) -> string
+        {
+            return Std::ToString<u32>(value);
+        }
+
+        fn ToJson(value: u64) -> string
+        {
+            return Std::ToString<u64>(value);
+        }
+
+        fn ToJson(value: f32) -> string
+        {
+            return Std::ToString<f32>(value);
+        }
+
+        fn ToJson(value: f64) -> string
+        {
+            return Std::ToString<f64>(value);
+        }
+
+        fn NullJson() -> string
+        {
+            return "null";
+        }
+
+        fn ArrayJson(values: string[]) -> string
+        {
             return "[" + values.Join(",") + "]";
         }
 
-        fn FieldJson(name: string, encodedValue: string) -> string {
+        fn FieldJson(name: string, encodedValue: string) -> string
+        {
             return QuoteJson(name) + ":" + encodedValue;
         }
 
-        fn ObjectJson(fields: string[]) -> string {
+        fn ObjectJson(fields: string[]) -> string
+        {
             return "{" + fields.Join(",") + "}";
         }
     }

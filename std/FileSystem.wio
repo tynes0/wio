@@ -1,14 +1,17 @@
+use Std::Async as futures;
 use Std::Path as Path;
 use Std::Result;
-use Std::Async as futures;
 
-realm Std {
-    realm FileSystem {
+realm Std
+{
+    realm FileSystem
+    {
         using cpp::header("std_fs.h");
         using cpp::header("std_async_fs.h");
 
         [Type(i32)]
-        enum Error {
+        enum Error
+        {
             fs_none = 0,
             fs_invalid_path = 1,
             fs_not_found = 2,
@@ -22,13 +25,14 @@ realm Std {
             fs_cancelled = 10
         };
 
-        component MetadataValue {
-            path: string;
-            isFile: bool;
-            isDirectory: bool;
-            size: i64;
-            lastWriteTime: i64;
-            executable: bool;
+        component MetadataValue
+        {
+            public path: string;
+            public isFile: bool;
+            public isDirectory: bool;
+            public size: i64;
+            public lastWriteTime: i64;
+            public executable: bool;
         }
 
         [Native, CppName(wio::runtime::std_fs::Exists)]
@@ -136,7 +140,17 @@ realm Std {
         fn LastWriteTimeNative(path: string, value: ref i64, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
 
         [Native, CppName(wio::runtime::std_fs::TryMetadataResult)]
-        fn MetadataNative(path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool;
+        fn MetadataNative(
+            path: string,
+            isFile: ref bool,
+            isDirectory: ref bool,
+            size: ref i64,
+            lastWriteTime: ref i64,
+            executable: ref bool,
+            error: ref i32,
+            nativeError: ref i64,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_async_fs::ReadText)]
         fn ReadTextAsyncNative(path: string) -> coroutine<string>;
@@ -172,420 +186,677 @@ realm Std {
         fn MetadataAsyncNative(path: string) -> coroutine<string>;
 
         [Native, CppName(wio::runtime::std_async_fs::DecodeUnit)]
-        fn DecodeAsyncUnit(payload: string, succeeded: ref bool, error: ref i32,
-            nativeError: ref i64, message: ref string);
+        fn DecodeAsyncUnit(payload: string, succeeded: ref bool, error: ref i32, nativeError: ref i64, message: ref string);
 
         [Native, CppName(wio::runtime::std_async_fs::DecodeText)]
-        fn DecodeAsyncText(payload: string, succeeded: ref bool, value: ref string,
-            error: ref i32, nativeError: ref i64, message: ref string);
+        fn DecodeAsyncText(
+            payload: string,
+            succeeded: ref bool,
+            value: ref string,
+            error: ref i32,
+            nativeError: ref i64,
+            message: ref string
+        );
 
         [Native, CppName(wio::runtime::std_async_fs::DecodeBoolean)]
-        fn DecodeAsyncBoolean(payload: string, succeeded: ref bool, value: ref bool,
-            error: ref i32, nativeError: ref i64, message: ref string);
+        fn DecodeAsyncBoolean(
+            payload: string,
+            succeeded: ref bool,
+            value: ref bool,
+            error: ref i32,
+            nativeError: ref i64,
+            message: ref string
+        );
 
         [Native, CppName(wio::runtime::std_async_fs::DecodeTexts)]
-        fn DecodeAsyncTexts(payload: string, succeeded: ref bool, values: ref string[],
-            error: ref i32, nativeError: ref i64, message: ref string);
+        fn DecodeAsyncTexts(
+            payload: string,
+            succeeded: ref bool,
+            values: ref string[],
+            error: ref i32,
+            nativeError: ref i64,
+            message: ref string
+        );
 
         [Native, CppName(wio::runtime::std_async_fs::DecodeMetadata)]
-        fn DecodeAsyncMetadata(payload: string, succeeded: ref bool, isFile: ref bool,
-            isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64,
-            executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string);
-        fn Failure<T>(code: i32, nativeCode: i64, message: string) -> Std::Result<T> {
+        fn DecodeAsyncMetadata(
+            payload: string,
+            succeeded: ref bool,
+            isFile: ref bool,
+            isDirectory: ref bool,
+            size: ref i64,
+            lastWriteTime: ref i64,
+            executable: ref bool,
+            error: ref i32,
+            nativeError: ref i64,
+            message: ref string
+        );
+
+        fn Failure<T>(code: i32, nativeCode: i64, message: string) -> Std::Result<T>
+        {
             return Std::Err<T>(Std::MakeResultError(Std::ResultDomain::fs, code, nativeCode, message));
         }
 
-        fn CreateDirectories(path: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (CreateDirectoriesNative(path, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn CreateDirectories(path: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (CreateDirectoriesNative(path, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn Remove(path: string) -> Std::Result<bool> {
-            mut removed = false; mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (RemoveNative(path, ref removed, ref code, ref nativeCode, ref message)) { return Std::Ok<bool>(removed); }
+        fn Remove(path: string) -> Std::Result<bool>
+        {
+            mut removed = false;
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (RemoveNative(path, ref removed, ref code, ref nativeCode, ref message)) return Std::Ok<bool>(removed);
             return Failure<bool>(code, nativeCode, message);
         }
 
-        fn RemoveAll(path: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (RemoveAllNative(path, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn RemoveAll(path: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (RemoveAllNative(path, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn CopyFile(source: string, target: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (CopyFileNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn CopyFile(source: string, target: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (CopyFileNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn CopyRecursive(source: string, target: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (CopyRecursiveNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn CopyRecursive(source: string, target: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (CopyRecursiveNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn MoveFile(source: string, target: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (MoveFileNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn MoveFile(source: string, target: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (MoveFileNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn ReplaceFileAtomic(source: string, target: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (ReplaceFileAtomicNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn ReplaceFileAtomic(source: string, target: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (ReplaceFileAtomicNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn ListFilesRecursive(path: string) -> Std::Result<string[]> {
-            mut value: string[] = []; mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (ListFilesRecursiveNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok(value); }
+        fn ListFilesRecursive(path: string) -> Std::Result<string[]>
+        {
+            mut value: string[] = [];
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (ListFilesRecursiveNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok(value);
             return Failure<string[]>(code, nativeCode, message);
         }
 
-        fn CurrentPath() -> Std::Result<string> {
-            mut value = ""; mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (CurrentPathNative(ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<string>(value); }
+        fn CurrentPath() -> Std::Result<string>
+        {
+            mut value = "";
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (CurrentPathNative(ref value, ref code, ref nativeCode, ref message)) return Std::Ok<string>(value);
             return Failure<string>(code, nativeCode, message);
         }
 
-        fn ReadText(path: string) -> Std::Result<string> {
-            mut value = ""; mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (ReadTextNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<string>(value); }
+        fn ReadText(path: string) -> Std::Result<string>
+        {
+            mut value = "";
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (ReadTextNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<string>(value);
             return Failure<string>(code, nativeCode, message);
         }
 
-        fn WriteText(path: string, text: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (WriteTextNative(path, text, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn WriteText(path: string, text: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (WriteTextNative(path, text, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn AppendText(path: string, text: string) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (AppendTextNative(path, text, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn AppendText(path: string, text: string) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (AppendTextNative(path, text, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn SetExecutable(path: string, executable: bool) -> Std::UnitResult {
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (SetExecutableNative(path, executable, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }
+        fn SetExecutable(path: string, executable: bool) -> Std::UnitResult
+        {
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (SetExecutableNative(path, executable, ref code, ref nativeCode, ref message)) return Std::OkUnit();
             return Failure<Std::ResultUnit>(code, nativeCode, message);
         }
 
-        fn FileSize(path: string) -> Std::Result<i64> {
-            mut value = 0i64; mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (FileSizeNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<i64>(value); }
+        fn FileSize(path: string) -> Std::Result<i64>
+        {
+            mut value = 0i64;
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (FileSizeNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<i64>(value);
             return Failure<i64>(code, nativeCode, message);
         }
 
-        fn LastWriteTime(path: string) -> Std::Result<i64> {
-            mut value = 0i64; mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (LastWriteTimeNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<i64>(value); }
+        fn LastWriteTime(path: string) -> Std::Result<i64>
+        {
+            mut value = 0i64;
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (LastWriteTimeNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<i64>(value);
             return Failure<i64>(code, nativeCode, message);
         }
 
-        fn Metadata(pathValue: string) -> Std::Result<MetadataValue> {
-            mut isFile = false; mut isDirectory = false; mut size = -1i64; mut lastWriteTime = 0i64; mut executable = false;
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
-            if (not MetadataNative(pathValue, ref isFile, ref isDirectory, ref size, ref lastWriteTime, ref executable, ref code, ref nativeCode, ref message)) {
+        fn Metadata(pathValue: string) -> Std::Result<MetadataValue>
+        {
+            mut isFile = false;
+            mut isDirectory = false;
+            mut size = -1i64;
+            mut lastWriteTime = 0i64;
+            mut executable = false;
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
+            if (
+                not MetadataNative(
+                    pathValue,
+                    ref isFile,
+                    ref isDirectory,
+                    ref size,
+                    ref lastWriteTime,
+                    ref executable,
+                    ref code,
+                    ref nativeCode,
+                    ref message
+                )
+            )
+            {
                 return Failure<MetadataValue>(code, nativeCode, message);
             }
+
             mut value = MetadataValue();
-            value.path = pathValue; value.isFile = isFile; value.isDirectory = isDirectory;
-            value.size = size; value.lastWriteTime = lastWriteTime; value.executable = executable;
+            value.path = pathValue;
+            value.isFile = isFile;
+            value.isDirectory = isDirectory;
+            value.size = size;
+            value.lastWriteTime = lastWriteTime;
+            value.executable = executable;
             return Std::Ok<MetadataValue>(value);
         }
 
-        fn FinishAsyncUnit(payload: string) -> Std::UnitResult {
-            mut succeeded = false; mut code = 0; mut nativeCode = 0i64; mut message = "";
+        fn FinishAsyncUnit(payload: string) -> Std::UnitResult
+        {
+            mut succeeded = false;
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
             DecodeAsyncUnit(payload, ref succeeded, ref code, ref nativeCode, ref message);
-            if (succeeded) { return Std::OkUnit(); }
+            if (succeeded) return Std::OkUnit();
             return Std::ErrUnit(Std::MakeResultError(Std::ResultDomain::fs, code, nativeCode, message));
         }
 
-        fn FinishAsyncText(payload: string) -> Std::Result<string> {
-            mut succeeded = false; mut value = ""; mut code = 0; mut nativeCode = 0i64; mut message = "";
+        fn FinishAsyncText(payload: string) -> Std::Result<string>
+        {
+            mut succeeded = false;
+            mut value = "";
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
             DecodeAsyncText(payload, ref succeeded, ref value, ref code, ref nativeCode, ref message);
-            if (succeeded) { return Std::Ok<string>(value); }
+            if (succeeded) return Std::Ok<string>(value);
             return Failure<string>(code, nativeCode, message);
         }
 
-        fn FinishAsyncBoolean(payload: string) -> Std::Result<bool> {
-            mut succeeded = false; mut value = false; mut code = 0; mut nativeCode = 0i64; mut message = "";
+        fn FinishAsyncBoolean(payload: string) -> Std::Result<bool>
+        {
+            mut succeeded = false;
+            mut value = false;
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
             DecodeAsyncBoolean(payload, ref succeeded, ref value, ref code, ref nativeCode, ref message);
-            if (succeeded) { return Std::Ok<bool>(value); }
+            if (succeeded) return Std::Ok<bool>(value);
             return Failure<bool>(code, nativeCode, message);
         }
 
-        fn FinishAsyncTexts(payload: string) -> Std::Result<string[]> {
-            mut succeeded = false; mut values: string[] = [];
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
+        fn FinishAsyncTexts(payload: string) -> Std::Result<string[]>
+        {
+            mut succeeded = false;
+            mut values: string[] = [];
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
             DecodeAsyncTexts(payload, ref succeeded, ref values, ref code, ref nativeCode, ref message);
-            if (succeeded) { return Std::Ok<string[]>(values); }
+            if (succeeded) return Std::Ok<string[]>(values);
             return Failure<string[]>(code, nativeCode, message);
         }
 
-        fn FinishAsyncMetadata(pathValue: string, payload: string) -> Std::Result<MetadataValue> {
+        fn FinishAsyncMetadata(pathValue: string, payload: string) -> Std::Result<MetadataValue>
+        {
             mut succeeded = false;
-            mut isFile = false; mut isDirectory = false; mut size = -1i64;
-            mut lastWriteTime = 0i64; mut executable = false;
-            mut code = 0; mut nativeCode = 0i64; mut message = "";
+            mut isFile = false;
+            mut isDirectory = false;
+            mut size = -1i64;
+            mut lastWriteTime = 0i64;
+            mut executable = false;
+            mut code = 0;
+            mut nativeCode = 0i64;
+            mut message = "";
             DecodeAsyncMetadata(payload, ref succeeded, ref isFile, ref isDirectory,
                 ref size, ref lastWriteTime, ref executable, ref code, ref nativeCode, ref message);
-            if (not succeeded) { return Failure<MetadataValue>(code, nativeCode, message); }
+            if (not succeeded) return Failure<MetadataValue>(code, nativeCode, message);
             mut value = MetadataValue();
-            value.path = pathValue; value.isFile = isFile; value.isDirectory = isDirectory;
-            value.size = size; value.lastWriteTime = lastWriteTime; value.executable = executable;
+            value.path = pathValue;
+            value.isFile = isFile;
+            value.isDirectory = isDirectory;
+            value.size = size;
+            value.lastWriteTime = lastWriteTime;
+            value.executable = executable;
             return Std::Ok<MetadataValue>(value);
         }
 
-        async fn ReadTextAsync(pathValue: string) -> Std::Result<string> {
+        async fn ReadTextAsync(pathValue: string) -> Std::Result<string>
+        {
             return FinishAsyncText(await ReadTextAsyncNative(pathValue));
         }
 
-        async fn WriteTextAsync(pathValue: string, text: string) -> Std::UnitResult {
+        async fn WriteTextAsync(pathValue: string, text: string) -> Std::UnitResult
+        {
             return FinishAsyncUnit(await WriteTextAsyncNative(pathValue, text));
         }
 
-        async fn AppendTextAsync(pathValue: string, text: string) -> Std::UnitResult {
+        async fn AppendTextAsync(pathValue: string, text: string) -> Std::UnitResult
+        {
             return FinishAsyncUnit(await AppendTextAsyncNative(pathValue, text));
         }
 
-        async fn CreateDirectoriesAsync(pathValue: string) -> Std::UnitResult {
+        async fn CreateDirectoriesAsync(pathValue: string) -> Std::UnitResult
+        {
             return FinishAsyncUnit(await CreateDirectoriesAsyncNative(pathValue));
         }
 
-        async fn RemoveAsync(pathValue: string) -> Std::Result<bool> {
+        async fn RemoveAsync(pathValue: string) -> Std::Result<bool>
+        {
             return FinishAsyncBoolean(await RemoveAsyncNative(pathValue));
         }
 
-        async fn RemoveAllAsync(pathValue: string) -> Std::UnitResult {
+        async fn RemoveAllAsync(pathValue: string) -> Std::UnitResult
+        {
             return FinishAsyncUnit(await RemoveAllAsyncNative(pathValue));
         }
 
-        async fn CopyFileAsync(source: string, target: string) -> Std::UnitResult {
+        async fn CopyFileAsync(source: string, target: string) -> Std::UnitResult
+        {
             return FinishAsyncUnit(await CopyFileAsyncNative(source, target));
         }
 
-        async fn MoveFileAsync(source: string, target: string) -> Std::UnitResult {
+        async fn MoveFileAsync(source: string, target: string) -> Std::UnitResult
+        {
             return FinishAsyncUnit(await MoveFileAsyncNative(source, target));
         }
 
-        async fn ReplaceFileAtomicAsync(source: string, target: string) -> Std::UnitResult {
+        async fn ReplaceFileAtomicAsync(source: string, target: string) -> Std::UnitResult
+        {
             return FinishAsyncUnit(await ReplaceFileAtomicAsyncNative(source, target));
         }
 
-        async fn ListFilesRecursiveAsync(pathValue: string) -> Std::Result<string[]> {
+        async fn ListFilesRecursiveAsync(pathValue: string) -> Std::Result<string[]>
+        {
             return FinishAsyncTexts(await ListFilesRecursiveAsyncNative(pathValue));
         }
 
-        async fn MetadataAsync(pathValue: string) -> Std::Result<MetadataValue> {
+        async fn MetadataAsync(pathValue: string) -> Std::Result<MetadataValue>
+        {
             return FinishAsyncMetadata(pathValue, await MetadataAsyncNative(pathValue));
         }
 
-        async fn AwaitCancellablePayload(task: futures::Task<string>,
-            token: futures::CancellationToken) -> Std::Result<string> {
+        async fn AwaitCancellablePayload(task: futures::Task<string>, token: futures::CancellationToken) -> Std::Result<string>
+        {
             let outcome = await futures::TryWithCancellation<string>(task, token);
-            if (outcome.IsNone()) {
-                return Failure<string>(10, 0i64, "filesystem operation cancelled");
-            }
+            if (outcome.IsNone()) return Failure<string>(10, 0i64, "filesystem operation cancelled");
             return Std::Ok<string>(outcome.Value());
         }
 
-        async fn ReadTextAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string> {
+        async fn ReadTextAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string>
+        {
             let payload = await AwaitCancellablePayload(ReadTextAsyncNative(pathValue), token);
-            if (payload.IsError()) { return Std::Err<string>(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::Err<string>(payload.ErrorValue());
             return FinishAsyncText(payload.Value());
         }
 
-        async fn WriteTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult {
+        async fn WriteTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult
+        {
             let payload = await AwaitCancellablePayload(WriteTextAsyncNative(pathValue, text), token);
-            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());
             return FinishAsyncUnit(payload.Value());
         }
 
-        async fn AppendTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult {
+        async fn AppendTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult
+        {
             let payload = await AwaitCancellablePayload(AppendTextAsyncNative(pathValue, text), token);
-            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());
             return FinishAsyncUnit(payload.Value());
         }
 
-        async fn CreateDirectoriesAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult {
+        async fn CreateDirectoriesAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult
+        {
             let payload = await AwaitCancellablePayload(CreateDirectoriesAsyncNative(pathValue), token);
-            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());
             return FinishAsyncUnit(payload.Value());
         }
 
-        async fn RemoveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<bool> {
+        async fn RemoveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<bool>
+        {
             let payload = await AwaitCancellablePayload(RemoveAsyncNative(pathValue), token);
-            if (payload.IsError()) { return Std::Err<bool>(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::Err<bool>(payload.ErrorValue());
             return FinishAsyncBoolean(payload.Value());
         }
 
-        async fn RemoveAllAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult {
+        async fn RemoveAllAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult
+        {
             let payload = await AwaitCancellablePayload(RemoveAllAsyncNative(pathValue), token);
-            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());
             return FinishAsyncUnit(payload.Value());
         }
 
-        async fn CopyFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {
+        async fn CopyFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult
+        {
             let payload = await AwaitCancellablePayload(CopyFileAsyncNative(source, target), token);
-            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());
             return FinishAsyncUnit(payload.Value());
         }
 
-        async fn MoveFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {
+        async fn MoveFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult
+        {
             let payload = await AwaitCancellablePayload(MoveFileAsyncNative(source, target), token);
-            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());
             return FinishAsyncUnit(payload.Value());
         }
 
-        async fn ReplaceFileAtomicAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {
+        async fn ReplaceFileAtomicAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult
+        {
             let payload = await AwaitCancellablePayload(ReplaceFileAtomicAsyncNative(source, target), token);
-            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());
             return FinishAsyncUnit(payload.Value());
         }
 
-        async fn ListFilesRecursiveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string[]> {
+        async fn ListFilesRecursiveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string[]>
+        {
             let payload = await AwaitCancellablePayload(ListFilesRecursiveAsyncNative(pathValue), token);
-            if (payload.IsError()) { return Std::Err<string[]>(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::Err<string[]>(payload.ErrorValue());
             return FinishAsyncTexts(payload.Value());
         }
 
-        async fn MetadataAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<MetadataValue> {
+        async fn MetadataAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<MetadataValue>
+        {
             let payload = await AwaitCancellablePayload(MetadataAsyncNative(pathValue), token);
-            if (payload.IsError()) { return Std::Err<MetadataValue>(payload.ErrorValue()); }
+            if (payload.IsError()) return Std::Err<MetadataValue>(payload.ErrorValue());
             return FinishAsyncMetadata(pathValue, payload.Value());
         }
 
-        fn IsMissing(path: string) -> bool { return not Exists(path); }
+        fn IsMissing(path: string) -> bool
+        {
+            return not Exists(path);
+        }
 
-        fn CurrentDirectory() -> Std::Result<string> { return CurrentPath(); }
+        fn CurrentDirectory() -> Std::Result<string>
+        {
+            return CurrentPath();
+        }
 
-        fn EnsureDirectory(pathValue: string) -> Std::UnitResult {
-            if (Exists(pathValue)) {
-                if (IsDirectory(pathValue)) { return Std::OkUnit(); }
+        fn EnsureDirectory(pathValue: string) -> Std::UnitResult
+        {
+            if (Exists(pathValue))
+            {
+                if (IsDirectory(pathValue)) return Std::OkUnit();
                 return Failure<Std::ResultUnit>(4, 0i64, "Path exists but is not a directory: " + pathValue);
             }
+
             return CreateDirectories(pathValue);
         }
 
-        fn ReadTextOr(pathValue: string, fallback: string) -> Std::Result<string> {
+        fn ReadTextOr(pathValue: string, fallback: string) -> Std::Result<string>
+        {
             let value = ReadText(pathValue);
-            if (value.IsOk()) { return value; }
-            if (value.ErrorValue().code == 2) { return Std::Ok<string>(fallback); }
+            if (value.IsOk()) return value;
+            if (value.ErrorValue().code == 2) return Std::Ok<string>(fallback);
             return value;
         }
 
-        fn ReadTextOrEmpty(pathValue: string) -> Std::Result<string> { return ReadTextOr(pathValue, ""); }
+        fn ReadTextOrEmpty(pathValue: string) -> Std::Result<string>
+        {
+            return ReadTextOr(pathValue, "");
+        }
 
-        fn ReadTextTrimmed(pathValue: string) -> Std::Result<string> {
+        fn ReadTextTrimmed(pathValue: string) -> Std::Result<string>
+        {
             let value = ReadTextOrEmpty(pathValue);
-            if (value.IsError()) { return value; }
+            if (value.IsError()) return value;
             return Std::Ok<string>(value.Value().Trim());
         }
 
-        fn EnsureParentDirectory(filePath: string) -> Std::UnitResult {
+        fn EnsureParentDirectory(filePath: string) -> Std::UnitResult
+        {
             let parent = Path::ParentPath(filePath);
-            if (parent == "") { return Std::OkUnit(); }
+            if (parent == "") return Std::OkUnit();
             return EnsureDirectory(parent);
         }
 
-        fn DeleteIfExists(pathValue: string) -> Std::UnitResult {
-            if (not Exists(pathValue)) { return Std::OkUnit(); }
+        fn DeleteIfExists(pathValue: string) -> Std::UnitResult
+        {
+            if (not Exists(pathValue)) return Std::OkUnit();
             let removed = Remove(pathValue);
-            if (removed.IsError()) { return Std::ErrUnit(removed.ErrorValue()); }
+            if (removed.IsError()) return Std::ErrUnit(removed.ErrorValue());
             return Std::OkUnit();
         }
 
-        fn WriteTextEnsured(filePath: string, text: string) -> Std::UnitResult {
+        fn WriteTextEnsured(filePath: string, text: string) -> Std::UnitResult
+        {
             let ensured = EnsureParentDirectory(filePath);
-            if (ensured.IsError()) { return ensured; }
+            if (ensured.IsError()) return ensured;
             return WriteText(filePath, text);
         }
 
-        fn AppendTextEnsured(filePath: string, text: string) -> Std::UnitResult {
+        fn AppendTextEnsured(filePath: string, text: string) -> Std::UnitResult
+        {
             let ensured = EnsureParentDirectory(filePath);
-            if (ensured.IsError()) { return ensured; }
+            if (ensured.IsError()) return ensured;
             return AppendText(filePath, text);
         }
 
-        fn MakeExecutable(filePath: string) -> Std::UnitResult { return SetExecutable(filePath, true); }
+        fn MakeExecutable(filePath: string) -> Std::UnitResult
+        {
+            return SetExecutable(filePath, true);
+        }
 
-        fn AppendLine(filePath: string, line: string) -> Std::UnitResult {
+        fn AppendLine(filePath: string, line: string) -> Std::UnitResult
+        {
             let ensured = EnsureParentDirectory(filePath);
-            if (ensured.IsError()) { return ensured; }
+            if (ensured.IsError()) return ensured;
             mut prefix = "";
-            if (Exists(filePath)) {
+            if (Exists(filePath))
+            {
                 let current = ReadText(filePath);
-                if (current.IsError()) { return Std::ErrUnit(current.ErrorValue()); }
-                if (not current.Value().EndsWith("\n") and not current.Value().EndsWith("\r")) { prefix = "\n"; }
+                if (current.IsError()) return Std::ErrUnit(current.ErrorValue());
+                if (not current.Value().EndsWith("\n") and not current.Value().EndsWith("\r"))
+                {
+                    prefix = "\n";
+                }
             }
+
             return AppendText(filePath, prefix + line + "\n");
         }
 
-        fn Touch(filePath: string) -> Std::UnitResult {
-            if (Exists(filePath)) { return Std::OkUnit(); }
+        fn Touch(filePath: string) -> Std::UnitResult
+        {
+            if (Exists(filePath)) return Std::OkUnit();
             return WriteTextEnsured(filePath, "");
         }
 
-        fn ReadLines(pathValue: string) -> Std::Result<string[]> {
+        fn ReadLines(pathValue: string) -> Std::Result<string[]>
+        {
             let read = ReadText(pathValue);
-            if (read.IsError()) { return Std::Err<string[]>(read.ErrorValue()); }
+            if (read.IsError()) return Std::Err<string[]>(read.ErrorValue());
             let text = read.Value().Replace("\r\n", "\n").Replace("\r", "\n");
-            if (text == "") { return Std::Ok<string[]>([]); }
+            if (text == "") return Std::Ok<string[]>([]);
             let lines = text.Split("\n");
-            if (text.EndsWith("\n") and not lines.Empty()) { return Std::Ok(lines.Slice(0usize, lines.Count() - 1usize)); }
+            if (text.EndsWith("\n") and not lines.Empty()) return Std::Ok(lines.Slice(0usize, lines.Count() - 1usize));
             return Std::Ok(lines);
         }
 
-        fn WriteLines(pathValue: string, lines: string[]) -> Std::UnitResult { return WriteText(pathValue, lines.Join("\n")); }
+        fn WriteLines(pathValue: string, lines: string[]) -> Std::UnitResult
+        {
+            return WriteText(pathValue, lines.Join("\n"));
+        }
 
-        fn WriteLinesEnsured(pathValue: string, lines: string[]) -> Std::UnitResult {
+        fn WriteLinesEnsured(pathValue: string, lines: string[]) -> Std::UnitResult
+        {
             let ensured = EnsureParentDirectory(pathValue);
-            if (ensured.IsError()) { return ensured; }
+            if (ensured.IsError()) return ensured;
             return WriteLines(pathValue, lines);
         }
 
-        fn CopyFileEnsured(source: string, target: string) -> Std::UnitResult {
+        fn CopyFileEnsured(source: string, target: string) -> Std::UnitResult
+        {
             let ensured = EnsureParentDirectory(target);
-            if (ensured.IsError()) { return ensured; }
+            if (ensured.IsError()) return ensured;
             return CopyFile(source, target);
         }
 
-        fn MoveFileEnsured(source: string, target: string) -> Std::UnitResult {
+        fn MoveFileEnsured(source: string, target: string) -> Std::UnitResult
+        {
             let ensured = EnsureParentDirectory(target);
-            if (ensured.IsError()) { return ensured; }
+            if (ensured.IsError()) return ensured;
             return MoveFile(source, target);
         }
 
-        fn HasText(pathValue: string) -> Std::Result<bool> {
-            if (not Exists(pathValue)) { return Std::Ok<bool>(false); }
+        fn HasText(pathValue: string) -> Std::Result<bool>
+        {
+            if (not Exists(pathValue)) return Std::Ok<bool>(false);
             let size = FileSize(pathValue);
-            if (size.IsError()) { return Std::Err<bool>(size.ErrorValue()); }
+            if (size.IsError()) return Std::Err<bool>(size.ErrorValue());
             return Std::Ok<bool>(size.Value() > 0i64);
         }
 
         // Compatibility helpers used by pre-Result code.
-        fn TryEnsureDirectory(pathValue: string) -> bool { return EnsureDirectory(pathValue).IsOk(); }
-        fn TryEnsureParentDirectory(filePath: string) -> bool { return EnsureParentDirectory(filePath).IsOk(); }
-        fn TryWriteTextEnsured(filePath: string, text: string) -> bool { return WriteTextEnsured(filePath, text).IsOk(); }
-        fn TryAppendTextEnsured(filePath: string, text: string) -> bool { return AppendTextEnsured(filePath, text).IsOk(); }
-        fn TryDeleteIfExists(pathValue: string) -> bool { return DeleteIfExists(pathValue).IsOk(); }
-        fn TryAppendLine(filePath: string, line: string) -> bool { return AppendLine(filePath, line).IsOk(); }
-        fn TryTouch(filePath: string) -> bool { return Touch(filePath).IsOk(); }
-        fn TryMakeExecutable(filePath: string) -> bool { return MakeExecutable(filePath).IsOk(); }
-        fn ReadTextOrRaw(pathValue: string, fallback: string) -> string { return ReadTextOr(pathValue, fallback).ValueOr(fallback); }
-        fn ReadTextOrEmptyRaw(pathValue: string) -> string { return ReadTextOrRaw(pathValue, ""); }
-        fn ReadTextTrimmedRaw(pathValue: string) -> string { return ReadTextOrEmptyRaw(pathValue).Trim(); }
-        fn ReadLinesRaw(pathValue: string) -> string[] { return ReadLines(pathValue).ValueOr([]); }
-        fn TryWriteLines(pathValue: string, lines: string[]) -> bool { return WriteLines(pathValue, lines).IsOk(); }
-        fn TryWriteLinesEnsured(pathValue: string, lines: string[]) -> bool { return WriteLinesEnsured(pathValue, lines).IsOk(); }
-        fn TryCopyFileEnsured(source: string, target: string) -> bool { return CopyFileEnsured(source, target).IsOk(); }
-        fn TryMoveFileEnsured(source: string, target: string) -> bool { return MoveFileEnsured(source, target).IsOk(); }
-        fn HasTextRaw(pathValue: string) -> bool { return HasText(pathValue).ValueOr(false); }
+        fn TryEnsureDirectory(pathValue: string) -> bool
+        {
+            return EnsureDirectory(pathValue).IsOk();
+        }
+
+        fn TryEnsureParentDirectory(filePath: string) -> bool
+        {
+            return EnsureParentDirectory(filePath).IsOk();
+        }
+
+        fn TryWriteTextEnsured(filePath: string, text: string) -> bool
+        {
+            return WriteTextEnsured(filePath, text).IsOk();
+        }
+
+        fn TryAppendTextEnsured(filePath: string, text: string) -> bool
+        {
+            return AppendTextEnsured(filePath, text).IsOk();
+        }
+
+        fn TryDeleteIfExists(pathValue: string) -> bool
+        {
+            return DeleteIfExists(pathValue).IsOk();
+        }
+
+        fn TryAppendLine(filePath: string, line: string) -> bool
+        {
+            return AppendLine(filePath, line).IsOk();
+        }
+
+        fn TryTouch(filePath: string) -> bool
+        {
+            return Touch(filePath).IsOk();
+        }
+
+        fn TryMakeExecutable(filePath: string) -> bool
+        {
+            return MakeExecutable(filePath).IsOk();
+        }
+
+        fn ReadTextOrRaw(pathValue: string, fallback: string) -> string
+        {
+            return ReadTextOr(pathValue, fallback).ValueOr(fallback);
+        }
+
+        fn ReadTextOrEmptyRaw(pathValue: string) -> string
+        {
+            return ReadTextOrRaw(pathValue, "");
+        }
+
+        fn ReadTextTrimmedRaw(pathValue: string) -> string
+        {
+            return ReadTextOrEmptyRaw(pathValue).Trim();
+        }
+
+        fn ReadLinesRaw(pathValue: string) -> string[]
+        {
+            return ReadLines(pathValue).ValueOr([]);
+        }
+
+        fn TryWriteLines(pathValue: string, lines: string[]) -> bool
+        {
+            return WriteLines(pathValue, lines).IsOk();
+        }
+
+        fn TryWriteLinesEnsured(pathValue: string, lines: string[]) -> bool
+        {
+            return WriteLinesEnsured(pathValue, lines).IsOk();
+        }
+
+        fn TryCopyFileEnsured(source: string, target: string) -> bool
+        {
+            return CopyFileEnsured(source, target).IsOk();
+        }
+
+        fn TryMoveFileEnsured(source: string, target: string) -> bool
+        {
+            return MoveFileEnsured(source, target).IsOk();
+        }
+
+        fn HasTextRaw(pathValue: string) -> bool
+        {
+            return HasText(pathValue).ValueOr(false);
+        }
     }
+
     type FileSystemError = FileSystem::Error;
+
     type FileMetadata = FileSystem::MetadataValue;
 }

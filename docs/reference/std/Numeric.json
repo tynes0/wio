@@ -2,7 +2,7 @@
   "name": "Numeric",
   "baseline": "0.21.2",
   "sourcePath": "std/Numeric.wio",
-  "sourceSha256": "c6de7dbd34c070bc0b2ca0b7ff7f0dd16498b92bac88ad7c429ef4e307c420d7",
+  "sourceSha256": "5327ae0efe27d56371ebc304bb9985b8880842f41fef86114af9264b6755f9b1",
   "overview": {
     "en": "Checked and saturating fixed-width integer arithmetic.",
     "tr": "Sabit genişlikli tamsayıda denetimli ve saturating aritmetik."
@@ -48,7 +48,7 @@
       "qualified": "Std::Numeric",
       "signature": "realm Numeric",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: i8, right: i8, value: ref i8) -> bool",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -138,7 +138,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: i8, right: i8, value: ref i8) -> bool",
       "visibility": "public",
-      "line": 11,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -204,7 +204,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: i8, right: i8, value: ref i8) -> bool",
       "visibility": "public",
-      "line": 14,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -270,7 +270,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: i16, right: i16, value: ref i16) -> bool",
       "visibility": "public",
-      "line": 17,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: i16, right: i16, value: ref i16) -> bool",
       "visibility": "public",
-      "line": 20,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -402,7 +402,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: i16, right: i16, value: ref i16) -> bool",
       "visibility": "public",
-      "line": 23,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -468,7 +468,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: i32, right: i32, value: ref i32) -> bool",
       "visibility": "public",
-      "line": 26,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -534,7 +534,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: i32, right: i32, value: ref i32) -> bool",
       "visibility": "public",
-      "line": 29,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -600,7 +600,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: i32, right: i32, value: ref i32) -> bool",
       "visibility": "public",
-      "line": 32,
+      "line": 34,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -666,7 +666,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: i64, right: i64, value: ref i64) -> bool",
       "visibility": "public",
-      "line": 35,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -732,7 +732,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: i64, right: i64, value: ref i64) -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -798,7 +798,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: i64, right: i64, value: ref i64) -> bool",
       "visibility": "public",
-      "line": 41,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -864,7 +864,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: isize, right: isize, value: ref isize) -> bool",
       "visibility": "public",
-      "line": 44,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -930,7 +930,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: isize, right: isize, value: ref isize) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -996,7 +996,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: isize, right: isize, value: ref isize) -> bool",
       "visibility": "public",
-      "line": 50,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -1062,7 +1062,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: u8, right: u8, value: ref u8) -> bool",
       "visibility": "public",
-      "line": 53,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -1128,7 +1128,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: u8, right: u8, value: ref u8) -> bool",
       "visibility": "public",
-      "line": 56,
+      "line": 58,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -1194,7 +1194,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: u8, right: u8, value: ref u8) -> bool",
       "visibility": "public",
-      "line": 59,
+      "line": 61,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -1260,7 +1260,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: u16, right: u16, value: ref u16) -> bool",
       "visibility": "public",
-      "line": 62,
+      "line": 64,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -1326,7 +1326,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: u16, right: u16, value: ref u16) -> bool",
       "visibility": "public",
-      "line": 65,
+      "line": 67,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -1392,7 +1392,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: u16, right: u16, value: ref u16) -> bool",
       "visibility": "public",
-      "line": 68,
+      "line": 70,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -1458,7 +1458,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: u32, right: u32, value: ref u32) -> bool",
       "visibility": "public",
-      "line": 71,
+      "line": 73,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -1524,7 +1524,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: u32, right: u32, value: ref u32) -> bool",
       "visibility": "public",
-      "line": 74,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -1590,7 +1590,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: u32, right: u32, value: ref u32) -> bool",
       "visibility": "public",
-      "line": 77,
+      "line": 79,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -1656,7 +1656,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: u64, right: u64, value: ref u64) -> bool",
       "visibility": "public",
-      "line": 80,
+      "line": 82,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -1722,7 +1722,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: u64, right: u64, value: ref u64) -> bool",
       "visibility": "public",
-      "line": 83,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -1788,7 +1788,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: u64, right: u64, value: ref u64) -> bool",
       "visibility": "public",
-      "line": 86,
+      "line": 88,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -1854,7 +1854,7 @@
       "qualified": "Std::Numeric::TryAdd",
       "signature": "fn TryAdd(left: usize, right: usize, value: ref usize) -> bool",
       "visibility": "public",
-      "line": 89,
+      "line": 91,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Add the operands or insert the declared item according to its owner. Inspect status and output parameters.",
@@ -1920,7 +1920,7 @@
       "qualified": "Std::Numeric::TrySub",
       "signature": "fn TrySub(left: usize, right: usize, value: ref usize) -> bool",
       "visibility": "public",
-      "line": 92,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Subtract the operands. Inspect status and output parameters.",
@@ -1986,7 +1986,7 @@
       "qualified": "Std::Numeric::TryMul",
       "signature": "fn TryMul(left: usize, right: usize, value: ref usize) -> bool",
       "visibility": "public",
-      "line": 95,
+      "line": 97,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Multiply the operands. Inspect status and output parameters.",
@@ -2052,7 +2052,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 98,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -2107,7 +2107,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 101,
+      "line": 103,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -2162,7 +2162,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 104,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -2217,7 +2217,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 107,
+      "line": 109,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -2272,7 +2272,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 110,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -2327,7 +2327,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 113,
+      "line": 115,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -2382,7 +2382,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 116,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -2437,7 +2437,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 119,
+      "line": 121,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -2492,7 +2492,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 122,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -2547,7 +2547,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 125,
+      "line": 127,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -2602,7 +2602,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 128,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -2657,7 +2657,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 131,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -2712,7 +2712,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: isize, right: isize) -> isize",
       "visibility": "public",
-      "line": 134,
+      "line": 136,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -2767,7 +2767,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: isize, right: isize) -> isize",
       "visibility": "public",
-      "line": 137,
+      "line": 139,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -2822,7 +2822,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: isize, right: isize) -> isize",
       "visibility": "public",
-      "line": 140,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -2877,7 +2877,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 143,
+      "line": 145,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -2932,7 +2932,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 146,
+      "line": 148,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -2987,7 +2987,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 149,
+      "line": 151,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -3042,7 +3042,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 152,
+      "line": 154,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -3097,7 +3097,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 155,
+      "line": 157,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -3152,7 +3152,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 158,
+      "line": 160,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -3207,7 +3207,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 161,
+      "line": 163,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -3262,7 +3262,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 164,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -3317,7 +3317,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 167,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -3372,7 +3372,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 170,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -3427,7 +3427,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 173,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -3482,7 +3482,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 176,
+      "line": 178,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -3537,7 +3537,7 @@
       "qualified": "Std::Numeric::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: usize, right: usize) -> usize",
       "visibility": "public",
-      "line": 179,
+      "line": 181,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -3592,7 +3592,7 @@
       "qualified": "Std::Numeric::SaturatingSub",
       "signature": "fn SaturatingSub(left: usize, right: usize) -> usize",
       "visibility": "public",
-      "line": 182,
+      "line": 184,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -3647,7 +3647,7 @@
       "qualified": "Std::Numeric::SaturatingMul",
       "signature": "fn SaturatingMul(left: usize, right: usize) -> usize",
       "visibility": "public",
-      "line": 185,
+      "line": 187,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -3702,7 +3702,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: i8, right: i8) -> Std::Option<i8>",
       "visibility": "public",
-      "line": 187,
+      "line": 189,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -3745,7 +3745,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: i8, right: i8) -> Std::Option<i8> {\n            mut value = 0 fit i8;\n            if (TryAdd(left, right, ref value)) { return Std::Some<i8>(value); }\n            return Std::None<i8>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: i8, right: i8) -> Std::Option<i8> {\n            mut value = 0 fit i8;\n            if (TryAdd(left, right, ref value)) return Std::Some<i8>(value);\n            return Std::None<i8>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -3757,7 +3757,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: i8, right: i8) -> Std::Option<i8>",
       "visibility": "public",
-      "line": 193,
+      "line": 196,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -3800,7 +3800,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: i8, right: i8) -> Std::Option<i8> {\n            mut value = 0 fit i8;\n            if (TrySub(left, right, ref value)) { return Std::Some<i8>(value); }\n            return Std::None<i8>();\n        \n}",
+      "implementation": "fn CheckedSub(left: i8, right: i8) -> Std::Option<i8> {\n            mut value = 0 fit i8;\n            if (TrySub(left, right, ref value)) return Std::Some<i8>(value);\n            return Std::None<i8>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -3812,7 +3812,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: i8, right: i8) -> Std::Option<i8>",
       "visibility": "public",
-      "line": 199,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -3855,7 +3855,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: i8, right: i8) -> Std::Option<i8> {\n            mut value = 0 fit i8;\n            if (TryMul(left, right, ref value)) { return Std::Some<i8>(value); }\n            return Std::None<i8>();\n        \n}",
+      "implementation": "fn CheckedMul(left: i8, right: i8) -> Std::Option<i8> {\n            mut value = 0 fit i8;\n            if (TryMul(left, right, ref value)) return Std::Some<i8>(value);\n            return Std::None<i8>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -3867,7 +3867,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: i16, right: i16) -> Std::Option<i16>",
       "visibility": "public",
-      "line": 205,
+      "line": 210,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -3910,7 +3910,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: i16, right: i16) -> Std::Option<i16> {\n            mut value = 0 fit i16;\n            if (TryAdd(left, right, ref value)) { return Std::Some<i16>(value); }\n            return Std::None<i16>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: i16, right: i16) -> Std::Option<i16> {\n            mut value = 0 fit i16;\n            if (TryAdd(left, right, ref value)) return Std::Some<i16>(value);\n            return Std::None<i16>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -3922,7 +3922,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: i16, right: i16) -> Std::Option<i16>",
       "visibility": "public",
-      "line": 211,
+      "line": 217,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -3965,7 +3965,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: i16, right: i16) -> Std::Option<i16> {\n            mut value = 0 fit i16;\n            if (TrySub(left, right, ref value)) { return Std::Some<i16>(value); }\n            return Std::None<i16>();\n        \n}",
+      "implementation": "fn CheckedSub(left: i16, right: i16) -> Std::Option<i16> {\n            mut value = 0 fit i16;\n            if (TrySub(left, right, ref value)) return Std::Some<i16>(value);\n            return Std::None<i16>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -3977,7 +3977,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: i16, right: i16) -> Std::Option<i16>",
       "visibility": "public",
-      "line": 217,
+      "line": 224,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -4020,7 +4020,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: i16, right: i16) -> Std::Option<i16> {\n            mut value = 0 fit i16;\n            if (TryMul(left, right, ref value)) { return Std::Some<i16>(value); }\n            return Std::None<i16>();\n        \n}",
+      "implementation": "fn CheckedMul(left: i16, right: i16) -> Std::Option<i16> {\n            mut value = 0 fit i16;\n            if (TryMul(left, right, ref value)) return Std::Some<i16>(value);\n            return Std::None<i16>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -4032,7 +4032,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: i32, right: i32) -> Std::Option<i32>",
       "visibility": "public",
-      "line": 223,
+      "line": 231,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -4075,7 +4075,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: i32, right: i32) -> Std::Option<i32> {\n            mut value = 0;\n            if (TryAdd(left, right, ref value)) { return Std::Some<i32>(value); }\n            return Std::None<i32>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: i32, right: i32) -> Std::Option<i32> {\n            mut value = 0;\n            if (TryAdd(left, right, ref value)) return Std::Some<i32>(value);\n            return Std::None<i32>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -4087,7 +4087,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: i32, right: i32) -> Std::Option<i32>",
       "visibility": "public",
-      "line": 229,
+      "line": 238,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -4130,7 +4130,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: i32, right: i32) -> Std::Option<i32> {\n            mut value = 0;\n            if (TrySub(left, right, ref value)) { return Std::Some<i32>(value); }\n            return Std::None<i32>();\n        \n}",
+      "implementation": "fn CheckedSub(left: i32, right: i32) -> Std::Option<i32> {\n            mut value = 0;\n            if (TrySub(left, right, ref value)) return Std::Some<i32>(value);\n            return Std::None<i32>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -4142,7 +4142,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: i32, right: i32) -> Std::Option<i32>",
       "visibility": "public",
-      "line": 235,
+      "line": 245,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -4185,7 +4185,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: i32, right: i32) -> Std::Option<i32> {\n            mut value = 0;\n            if (TryMul(left, right, ref value)) { return Std::Some<i32>(value); }\n            return Std::None<i32>();\n        \n}",
+      "implementation": "fn CheckedMul(left: i32, right: i32) -> Std::Option<i32> {\n            mut value = 0;\n            if (TryMul(left, right, ref value)) return Std::Some<i32>(value);\n            return Std::None<i32>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -4197,7 +4197,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: i64, right: i64) -> Std::Option<i64>",
       "visibility": "public",
-      "line": 241,
+      "line": 252,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -4240,7 +4240,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: i64, right: i64) -> Std::Option<i64> {\n            mut value = 0i64;\n            if (TryAdd(left, right, ref value)) { return Std::Some<i64>(value); }\n            return Std::None<i64>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: i64, right: i64) -> Std::Option<i64> {\n            mut value = 0i64;\n            if (TryAdd(left, right, ref value)) return Std::Some<i64>(value);\n            return Std::None<i64>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -4252,7 +4252,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: i64, right: i64) -> Std::Option<i64>",
       "visibility": "public",
-      "line": 247,
+      "line": 259,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -4295,7 +4295,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: i64, right: i64) -> Std::Option<i64> {\n            mut value = 0i64;\n            if (TrySub(left, right, ref value)) { return Std::Some<i64>(value); }\n            return Std::None<i64>();\n        \n}",
+      "implementation": "fn CheckedSub(left: i64, right: i64) -> Std::Option<i64> {\n            mut value = 0i64;\n            if (TrySub(left, right, ref value)) return Std::Some<i64>(value);\n            return Std::None<i64>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -4307,7 +4307,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: i64, right: i64) -> Std::Option<i64>",
       "visibility": "public",
-      "line": 253,
+      "line": 266,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -4350,7 +4350,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: i64, right: i64) -> Std::Option<i64> {\n            mut value = 0i64;\n            if (TryMul(left, right, ref value)) { return Std::Some<i64>(value); }\n            return Std::None<i64>();\n        \n}",
+      "implementation": "fn CheckedMul(left: i64, right: i64) -> Std::Option<i64> {\n            mut value = 0i64;\n            if (TryMul(left, right, ref value)) return Std::Some<i64>(value);\n            return Std::None<i64>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -4362,7 +4362,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: isize, right: isize) -> Std::Option<isize>",
       "visibility": "public",
-      "line": 259,
+      "line": 273,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -4405,7 +4405,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: isize, right: isize) -> Std::Option<isize> {\n            mut value = 0 fit isize;\n            if (TryAdd(left, right, ref value)) { return Std::Some<isize>(value); }\n            return Std::None<isize>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: isize, right: isize) -> Std::Option<isize> {\n            mut value = 0 fit isize;\n            if (TryAdd(left, right, ref value)) return Std::Some<isize>(value);\n            return Std::None<isize>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -4417,7 +4417,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: isize, right: isize) -> Std::Option<isize>",
       "visibility": "public",
-      "line": 265,
+      "line": 280,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -4460,7 +4460,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: isize, right: isize) -> Std::Option<isize> {\n            mut value = 0 fit isize;\n            if (TrySub(left, right, ref value)) { return Std::Some<isize>(value); }\n            return Std::None<isize>();\n        \n}",
+      "implementation": "fn CheckedSub(left: isize, right: isize) -> Std::Option<isize> {\n            mut value = 0 fit isize;\n            if (TrySub(left, right, ref value)) return Std::Some<isize>(value);\n            return Std::None<isize>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -4472,7 +4472,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: isize, right: isize) -> Std::Option<isize>",
       "visibility": "public",
-      "line": 271,
+      "line": 287,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -4515,7 +4515,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: isize, right: isize) -> Std::Option<isize> {\n            mut value = 0 fit isize;\n            if (TryMul(left, right, ref value)) { return Std::Some<isize>(value); }\n            return Std::None<isize>();\n        \n}",
+      "implementation": "fn CheckedMul(left: isize, right: isize) -> Std::Option<isize> {\n            mut value = 0 fit isize;\n            if (TryMul(left, right, ref value)) return Std::Some<isize>(value);\n            return Std::None<isize>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -4527,7 +4527,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: u8, right: u8) -> Std::Option<u8>",
       "visibility": "public",
-      "line": 277,
+      "line": 294,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -4570,7 +4570,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: u8, right: u8) -> Std::Option<u8> {\n            mut value = 0u8;\n            if (TryAdd(left, right, ref value)) { return Std::Some<u8>(value); }\n            return Std::None<u8>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: u8, right: u8) -> Std::Option<u8> {\n            mut value = 0u8;\n            if (TryAdd(left, right, ref value)) return Std::Some<u8>(value);\n            return Std::None<u8>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -4581,171 +4581,6 @@
       "owner": "Std::Numeric",
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: u8, right: u8) -> Std::Option<u8>",
-      "visibility": "public",
-      "line": 283,
-      "modifiers": [],
-      "description": {
-        "en": "Subtract with the declared explicit overflow result.",
-        "tr": "Açık taşma sonucuyla çıkarır."
-      },
-      "attributes": "",
-      "ownerKind": "realm",
-      "ownerNative": false,
-      "genericParameters": [],
-      "native": false,
-      "nativeSymbol": null,
-      "compatibility": false,
-      "parameters": [
-        {
-          "name": "left",
-          "type": "u8",
-          "mode": "value",
-          "default": null,
-          "attributes": [],
-          "description": {
-            "en": "The left input, with the exact declared u8 type; use the operation description and example for its role.",
-            "tr": "Tam bildirilen u8 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
-          }
-        },
-        {
-          "name": "right",
-          "type": "u8",
-          "mode": "value",
-          "default": null,
-          "attributes": [],
-          "description": {
-            "en": "The right input, with the exact declared u8 type; use the operation description and example for its role.",
-            "tr": "Tam bildirilen u8 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
-          }
-        }
-      ],
-      "returnType": "Std::Option<u8>",
-      "asynchronous": false,
-      "returnContract": {
-        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
-        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
-      },
-      "implementation": "fn CheckedSub(left: u8, right: u8) -> Std::Option<u8> {\n            mut value = 0u8;\n            if (TrySub(left, right, ref value)) { return Std::Some<u8>(value); }\n            return Std::None<u8>();\n        \n}",
-      "usage": "Std::Numeric::CheckedSub(left, right)"
-    },
-    {
-      "id": "cc80060f1a4b3f55",
-      "module": "Numeric",
-      "kind": "function",
-      "name": "CheckedMul",
-      "owner": "Std::Numeric",
-      "qualified": "Std::Numeric::CheckedMul",
-      "signature": "fn CheckedMul(left: u8, right: u8) -> Std::Option<u8>",
-      "visibility": "public",
-      "line": 289,
-      "modifiers": [],
-      "description": {
-        "en": "Multiply with the declared explicit overflow result.",
-        "tr": "Açık taşma sonucuyla çarpar."
-      },
-      "attributes": "",
-      "ownerKind": "realm",
-      "ownerNative": false,
-      "genericParameters": [],
-      "native": false,
-      "nativeSymbol": null,
-      "compatibility": false,
-      "parameters": [
-        {
-          "name": "left",
-          "type": "u8",
-          "mode": "value",
-          "default": null,
-          "attributes": [],
-          "description": {
-            "en": "The left input, with the exact declared u8 type; use the operation description and example for its role.",
-            "tr": "Tam bildirilen u8 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
-          }
-        },
-        {
-          "name": "right",
-          "type": "u8",
-          "mode": "value",
-          "default": null,
-          "attributes": [],
-          "description": {
-            "en": "The right input, with the exact declared u8 type; use the operation description and example for its role.",
-            "tr": "Tam bildirilen u8 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
-          }
-        }
-      ],
-      "returnType": "Std::Option<u8>",
-      "asynchronous": false,
-      "returnContract": {
-        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
-        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
-      },
-      "implementation": "fn CheckedMul(left: u8, right: u8) -> Std::Option<u8> {\n            mut value = 0u8;\n            if (TryMul(left, right, ref value)) { return Std::Some<u8>(value); }\n            return Std::None<u8>();\n        \n}",
-      "usage": "Std::Numeric::CheckedMul(left, right)"
-    },
-    {
-      "id": "81205ec14f385c70",
-      "module": "Numeric",
-      "kind": "function",
-      "name": "CheckedAdd",
-      "owner": "Std::Numeric",
-      "qualified": "Std::Numeric::CheckedAdd",
-      "signature": "fn CheckedAdd(left: u16, right: u16) -> Std::Option<u16>",
-      "visibility": "public",
-      "line": 295,
-      "modifiers": [],
-      "description": {
-        "en": "Add with the declared explicit overflow result.",
-        "tr": "Açık taşma sonucuyla toplar."
-      },
-      "attributes": "",
-      "ownerKind": "realm",
-      "ownerNative": false,
-      "genericParameters": [],
-      "native": false,
-      "nativeSymbol": null,
-      "compatibility": false,
-      "parameters": [
-        {
-          "name": "left",
-          "type": "u16",
-          "mode": "value",
-          "default": null,
-          "attributes": [],
-          "description": {
-            "en": "The left input, with the exact declared u16 type; use the operation description and example for its role.",
-            "tr": "Tam bildirilen u16 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
-          }
-        },
-        {
-          "name": "right",
-          "type": "u16",
-          "mode": "value",
-          "default": null,
-          "attributes": [],
-          "description": {
-            "en": "The right input, with the exact declared u16 type; use the operation description and example for its role.",
-            "tr": "Tam bildirilen u16 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
-          }
-        }
-      ],
-      "returnType": "Std::Option<u16>",
-      "asynchronous": false,
-      "returnContract": {
-        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
-        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
-      },
-      "implementation": "fn CheckedAdd(left: u16, right: u16) -> Std::Option<u16> {\n            mut value = 0 fit u16;\n            if (TryAdd(left, right, ref value)) { return Std::Some<u16>(value); }\n            return Std::None<u16>();\n        \n}",
-      "usage": "Std::Numeric::CheckedAdd(left, right)"
-    },
-    {
-      "id": "b392c54c187b14ce",
-      "module": "Numeric",
-      "kind": "function",
-      "name": "CheckedSub",
-      "owner": "Std::Numeric",
-      "qualified": "Std::Numeric::CheckedSub",
-      "signature": "fn CheckedSub(left: u16, right: u16) -> Std::Option<u16>",
       "visibility": "public",
       "line": 301,
       "modifiers": [],
@@ -4763,6 +4598,116 @@
       "parameters": [
         {
           "name": "left",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<u8>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn CheckedSub(left: u8, right: u8) -> Std::Option<u8> {\n            mut value = 0u8;\n            if (TrySub(left, right, ref value)) return Std::Some<u8>(value);\n            return Std::None<u8>();\n        \n}",
+      "usage": "Std::Numeric::CheckedSub(left, right)"
+    },
+    {
+      "id": "cc80060f1a4b3f55",
+      "module": "Numeric",
+      "kind": "function",
+      "name": "CheckedMul",
+      "owner": "Std::Numeric",
+      "qualified": "Std::Numeric::CheckedMul",
+      "signature": "fn CheckedMul(left: u8, right: u8) -> Std::Option<u8>",
+      "visibility": "public",
+      "line": 308,
+      "modifiers": [],
+      "description": {
+        "en": "Multiply with the declared explicit overflow result.",
+        "tr": "Açık taşma sonucuyla çarpar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "u8",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared u8 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u8 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<u8>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn CheckedMul(left: u8, right: u8) -> Std::Option<u8> {\n            mut value = 0u8;\n            if (TryMul(left, right, ref value)) return Std::Some<u8>(value);\n            return Std::None<u8>();\n        \n}",
+      "usage": "Std::Numeric::CheckedMul(left, right)"
+    },
+    {
+      "id": "81205ec14f385c70",
+      "module": "Numeric",
+      "kind": "function",
+      "name": "CheckedAdd",
+      "owner": "Std::Numeric",
+      "qualified": "Std::Numeric::CheckedAdd",
+      "signature": "fn CheckedAdd(left: u16, right: u16) -> Std::Option<u16>",
+      "visibility": "public",
+      "line": 315,
+      "modifiers": [],
+      "description": {
+        "en": "Add with the declared explicit overflow result.",
+        "tr": "Açık taşma sonucuyla toplar."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
           "type": "u16",
           "mode": "value",
           "default": null,
@@ -4790,7 +4735,62 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: u16, right: u16) -> Std::Option<u16> {\n            mut value = 0 fit u16;\n            if (TrySub(left, right, ref value)) { return Std::Some<u16>(value); }\n            return Std::None<u16>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: u16, right: u16) -> Std::Option<u16> {\n            mut value = 0 fit u16;\n            if (TryAdd(left, right, ref value)) return Std::Some<u16>(value);\n            return Std::None<u16>();\n        \n}",
+      "usage": "Std::Numeric::CheckedAdd(left, right)"
+    },
+    {
+      "id": "b392c54c187b14ce",
+      "module": "Numeric",
+      "kind": "function",
+      "name": "CheckedSub",
+      "owner": "Std::Numeric",
+      "qualified": "Std::Numeric::CheckedSub",
+      "signature": "fn CheckedSub(left: u16, right: u16) -> Std::Option<u16>",
+      "visibility": "public",
+      "line": 322,
+      "modifiers": [],
+      "description": {
+        "en": "Subtract with the declared explicit overflow result.",
+        "tr": "Açık taşma sonucuyla çıkarır."
+      },
+      "attributes": "",
+      "ownerKind": "realm",
+      "ownerNative": false,
+      "genericParameters": [],
+      "native": false,
+      "nativeSymbol": null,
+      "compatibility": false,
+      "parameters": [
+        {
+          "name": "left",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The left input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde left girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        },
+        {
+          "name": "right",
+          "type": "u16",
+          "mode": "value",
+          "default": null,
+          "attributes": [],
+          "description": {
+            "en": "The right input, with the exact declared u16 type; use the operation description and example for its role.",
+            "tr": "Tam bildirilen u16 türünde right girdisi; rolü için işlem açıklaması ve örneğe bakın."
+          }
+        }
+      ],
+      "returnType": "Std::Option<u16>",
+      "asynchronous": false,
+      "returnContract": {
+        "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
+        "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
+      },
+      "implementation": "fn CheckedSub(left: u16, right: u16) -> Std::Option<u16> {\n            mut value = 0 fit u16;\n            if (TrySub(left, right, ref value)) return Std::Some<u16>(value);\n            return Std::None<u16>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -4802,7 +4802,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: u16, right: u16) -> Std::Option<u16>",
       "visibility": "public",
-      "line": 307,
+      "line": 329,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -4845,7 +4845,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: u16, right: u16) -> Std::Option<u16> {\n            mut value = 0 fit u16;\n            if (TryMul(left, right, ref value)) { return Std::Some<u16>(value); }\n            return Std::None<u16>();\n        \n}",
+      "implementation": "fn CheckedMul(left: u16, right: u16) -> Std::Option<u16> {\n            mut value = 0 fit u16;\n            if (TryMul(left, right, ref value)) return Std::Some<u16>(value);\n            return Std::None<u16>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -4857,7 +4857,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: u32, right: u32) -> Std::Option<u32>",
       "visibility": "public",
-      "line": 313,
+      "line": 336,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -4900,7 +4900,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: u32, right: u32) -> Std::Option<u32> {\n            mut value = 0u32;\n            if (TryAdd(left, right, ref value)) { return Std::Some<u32>(value); }\n            return Std::None<u32>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: u32, right: u32) -> Std::Option<u32> {\n            mut value = 0u32;\n            if (TryAdd(left, right, ref value)) return Std::Some<u32>(value);\n            return Std::None<u32>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -4912,7 +4912,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: u32, right: u32) -> Std::Option<u32>",
       "visibility": "public",
-      "line": 319,
+      "line": 343,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -4955,7 +4955,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: u32, right: u32) -> Std::Option<u32> {\n            mut value = 0u32;\n            if (TrySub(left, right, ref value)) { return Std::Some<u32>(value); }\n            return Std::None<u32>();\n        \n}",
+      "implementation": "fn CheckedSub(left: u32, right: u32) -> Std::Option<u32> {\n            mut value = 0u32;\n            if (TrySub(left, right, ref value)) return Std::Some<u32>(value);\n            return Std::None<u32>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -4967,7 +4967,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: u32, right: u32) -> Std::Option<u32>",
       "visibility": "public",
-      "line": 325,
+      "line": 350,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -5010,7 +5010,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: u32, right: u32) -> Std::Option<u32> {\n            mut value = 0u32;\n            if (TryMul(left, right, ref value)) { return Std::Some<u32>(value); }\n            return Std::None<u32>();\n        \n}",
+      "implementation": "fn CheckedMul(left: u32, right: u32) -> Std::Option<u32> {\n            mut value = 0u32;\n            if (TryMul(left, right, ref value)) return Std::Some<u32>(value);\n            return Std::None<u32>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -5022,7 +5022,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: u64, right: u64) -> Std::Option<u64>",
       "visibility": "public",
-      "line": 331,
+      "line": 357,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -5065,7 +5065,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: u64, right: u64) -> Std::Option<u64> {\n            mut value = 0u64;\n            if (TryAdd(left, right, ref value)) { return Std::Some<u64>(value); }\n            return Std::None<u64>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: u64, right: u64) -> Std::Option<u64> {\n            mut value = 0u64;\n            if (TryAdd(left, right, ref value)) return Std::Some<u64>(value);\n            return Std::None<u64>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -5077,7 +5077,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: u64, right: u64) -> Std::Option<u64>",
       "visibility": "public",
-      "line": 337,
+      "line": 364,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -5120,7 +5120,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: u64, right: u64) -> Std::Option<u64> {\n            mut value = 0u64;\n            if (TrySub(left, right, ref value)) { return Std::Some<u64>(value); }\n            return Std::None<u64>();\n        \n}",
+      "implementation": "fn CheckedSub(left: u64, right: u64) -> Std::Option<u64> {\n            mut value = 0u64;\n            if (TrySub(left, right, ref value)) return Std::Some<u64>(value);\n            return Std::None<u64>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -5132,7 +5132,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: u64, right: u64) -> Std::Option<u64>",
       "visibility": "public",
-      "line": 343,
+      "line": 371,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -5175,7 +5175,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: u64, right: u64) -> Std::Option<u64> {\n            mut value = 0u64;\n            if (TryMul(left, right, ref value)) { return Std::Some<u64>(value); }\n            return Std::None<u64>();\n        \n}",
+      "implementation": "fn CheckedMul(left: u64, right: u64) -> Std::Option<u64> {\n            mut value = 0u64;\n            if (TryMul(left, right, ref value)) return Std::Some<u64>(value);\n            return Std::None<u64>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     },
     {
@@ -5187,7 +5187,7 @@
       "qualified": "Std::Numeric::CheckedAdd",
       "signature": "fn CheckedAdd(left: usize, right: usize) -> Std::Option<usize>",
       "visibility": "public",
-      "line": 349,
+      "line": 378,
       "modifiers": [],
       "description": {
         "en": "Add with the declared explicit overflow result.",
@@ -5230,7 +5230,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedAdd(left: usize, right: usize) -> Std::Option<usize> {\n            mut value = 0usize;\n            if (TryAdd(left, right, ref value)) { return Std::Some<usize>(value); }\n            return Std::None<usize>();\n        \n}",
+      "implementation": "fn CheckedAdd(left: usize, right: usize) -> Std::Option<usize> {\n            mut value = 0usize;\n            if (TryAdd(left, right, ref value)) return Std::Some<usize>(value);\n            return Std::None<usize>();\n        \n}",
       "usage": "Std::Numeric::CheckedAdd(left, right)"
     },
     {
@@ -5242,7 +5242,7 @@
       "qualified": "Std::Numeric::CheckedSub",
       "signature": "fn CheckedSub(left: usize, right: usize) -> Std::Option<usize>",
       "visibility": "public",
-      "line": 355,
+      "line": 385,
       "modifiers": [],
       "description": {
         "en": "Subtract with the declared explicit overflow result.",
@@ -5285,7 +5285,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedSub(left: usize, right: usize) -> Std::Option<usize> {\n            mut value = 0usize;\n            if (TrySub(left, right, ref value)) { return Std::Some<usize>(value); }\n            return Std::None<usize>();\n        \n}",
+      "implementation": "fn CheckedSub(left: usize, right: usize) -> Std::Option<usize> {\n            mut value = 0usize;\n            if (TrySub(left, right, ref value)) return Std::Some<usize>(value);\n            return Std::None<usize>();\n        \n}",
       "usage": "Std::Numeric::CheckedSub(left, right)"
     },
     {
@@ -5297,7 +5297,7 @@
       "qualified": "Std::Numeric::CheckedMul",
       "signature": "fn CheckedMul(left: usize, right: usize) -> Std::Option<usize>",
       "visibility": "public",
-      "line": 361,
+      "line": 392,
       "modifiers": [],
       "description": {
         "en": "Multiply with the declared explicit overflow result.",
@@ -5340,7 +5340,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn CheckedMul(left: usize, right: usize) -> Std::Option<usize> {\n            mut value = 0usize;\n            if (TryMul(left, right, ref value)) { return Std::Some<usize>(value); }\n            return Std::None<usize>();\n        \n}",
+      "implementation": "fn CheckedMul(left: usize, right: usize) -> Std::Option<usize> {\n            mut value = 0usize;\n            if (TryMul(left, right, ref value)) return Std::Some<usize>(value);\n            return Std::None<usize>();\n        \n}",
       "usage": "Std::Numeric::CheckedMul(left, right)"
     }
   ],

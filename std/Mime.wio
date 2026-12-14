@@ -1,9 +1,17 @@
-realm Std {
-    realm Mime {
-        fn FromExtension(extension: string) -> string {
+realm Std
+{
+    realm Mime
+    {
+        fn FromExtension(extension: string) -> string
+        {
             mut value = extension.ToLower();
-            if (value.StartsWith(".")) { value = value.Skip(1usize); }
-            return match (value) {
+            if (value.StartsWith("."))
+            {
+                value = value.Skip(1usize);
+            }
+
+            return match (value)
+            {
                 "txt": "text/plain; charset=utf-8";
                 "html", "htm": "text/html; charset=utf-8";
                 "css": "text/css; charset=utf-8";
@@ -22,7 +30,8 @@ realm Std {
             };
         }
 
-        fn IsText(value: string) -> bool {
+        fn IsText(value: string) -> bool
+        {
             return value.StartsWith("text/") or value.Contains("json") or
                 value.Contains("xml") or value.Contains("javascript");
         }

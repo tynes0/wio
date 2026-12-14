@@ -2,7 +2,7 @@
   "name": "Buffer",
   "baseline": "0.21.2",
   "sourcePath": "std/Buffer.wio",
-  "sourceSha256": "4e7ec987995b61e7f6f03351b12b408c00df2d15af595c513bec8320880f7e73",
+  "sourceSha256": "7966335e4cb85e3f7b77280ac6fab6e8527347098bc12156017c4579294dea5b",
   "overview": {
     "en": "Resizable byte storage, cursor-based reads/writes, little-endian integers and owner/generation-checked reusable pools.",
     "tr": "Büyüyebilir byte depolama, cursor tabanlı okuma/yazma, little-endian tamsayı ve owner/generation denetimli pool."
@@ -48,7 +48,7 @@
       "qualified": "Std::Heap",
       "signature": "realm Heap",
       "visibility": "public",
-      "line": 5,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Heap::NextPoolOwnerIdNative",
       "signature": "fn NextPoolOwnerIdNative() -> u64",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Allocate the pool owner's identity used in handle validation.",
@@ -104,13 +104,13 @@
       "qualified": "Std::Heap::WriteByteBufferNative",
       "signature": "fn WriteByteBufferNative(destination: ref byte[], position: usize, source: view byte[]) -> usize",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Write buffer contents through the native byte-I/O helper.",
         "tr": "Buffer içeriğini native byte-G/Ç yardımcısıyla yazar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_heap::WriteByteBuffer)]",
+      "attributes": "[Native, CppName(wio::runtime::std_heap::WriteByteBuffer)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -170,7 +170,7 @@
       "qualified": "Std::Heap::PoolHandle",
       "signature": "component PoolHandle",
       "visibility": "public",
-      "line": 14,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -194,8 +194,10 @@
       "qualified": "Std::Heap::PoolHandle::owner",
       "signature": "owner: u64",
       "visibility": "public",
-      "line": 15,
-      "modifiers": [],
+      "line": 18,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -218,8 +220,10 @@
       "qualified": "Std::Heap::PoolHandle::index",
       "signature": "index: usize",
       "visibility": "public",
-      "line": 16,
-      "modifiers": [],
+      "line": 19,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -242,8 +246,10 @@
       "qualified": "Std::Heap::PoolHandle::generation",
       "signature": "generation: u32",
       "visibility": "public",
-      "line": 17,
-      "modifiers": [],
+      "line": 20,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -266,7 +272,7 @@
       "qualified": "Std::Heap::IsValid",
       "signature": "fn IsValid(handle: PoolHandle) -> bool",
       "visibility": "public",
-      "line": 20,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
@@ -310,7 +316,7 @@
       "qualified": "Std::Heap::ByteBuffer",
       "signature": "object ByteBuffer",
       "visibility": "public",
-      "line": 24,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -334,7 +340,7 @@
       "qualified": "Std::Heap::ByteBuffer::data",
       "signature": "data: byte[]",
       "visibility": "private",
-      "line": 25,
+      "line": 30,
       "modifiers": [
         "private"
       ],
@@ -360,7 +366,7 @@
       "qualified": "Std::Heap::ByteBuffer::position",
       "signature": "position: usize",
       "visibility": "private",
-      "line": 26,
+      "line": 31,
       "modifiers": [
         "private"
       ],
@@ -386,7 +392,7 @@
       "qualified": "Std::Heap::ByteBuffer::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 28,
+      "line": 33,
       "modifiers": [
         "public"
       ],
@@ -420,7 +426,7 @@
       "qualified": "Std::Heap::ByteBuffer::OnConstruct",
       "signature": "fn OnConstruct(capacity: usize)",
       "visibility": "public",
-      "line": 33,
+      "line": 39,
       "modifiers": [
         "public"
       ],
@@ -466,7 +472,7 @@
       "qualified": "Std::Heap::ByteBuffer::OnConstruct",
       "signature": "fn OnConstruct(values: byte[])",
       "visibility": "public",
-      "line": 39,
+      "line": 46,
       "modifiers": [
         "public"
       ],
@@ -512,7 +518,7 @@
       "qualified": "Std::Heap::ByteBuffer::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 44,
+      "line": 52,
       "modifiers": [
         "public"
       ],
@@ -546,7 +552,7 @@
       "qualified": "Std::Heap::ByteBuffer::Capacity",
       "signature": "fn Capacity() -> usize",
       "visibility": "public",
-      "line": 48,
+      "line": 57,
       "modifiers": [
         "public"
       ],
@@ -580,7 +586,7 @@
       "qualified": "Std::Heap::ByteBuffer::Position",
       "signature": "fn Position() -> usize",
       "visibility": "public",
-      "line": 52,
+      "line": 62,
       "modifiers": [
         "public"
       ],
@@ -614,7 +620,7 @@
       "qualified": "Std::Heap::ByteBuffer::Remaining",
       "signature": "fn Remaining() -> usize",
       "visibility": "public",
-      "line": 56,
+      "line": 67,
       "modifiers": [
         "public"
       ],
@@ -636,7 +642,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Remaining() -> usize {\n                if (self.position >= self.data.Count()) {\n                    return 0usize;\n                }\n                return self.data.Count() - self.position;\n            \n}",
+      "implementation": "fn Remaining() -> usize {\n                if (self.position >= self.data.Count()) return 0usize;\n                return self.data.Count() - self.position;\n            \n}",
       "usage": "receiver.Remaining()"
     },
     {
@@ -648,7 +654,7 @@
       "qualified": "Std::Heap::ByteBuffer::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 63,
+      "line": 73,
       "modifiers": [
         "public"
       ],
@@ -682,7 +688,7 @@
       "qualified": "Std::Heap::ByteBuffer::Reserve",
       "signature": "fn Reserve(capacity: usize)",
       "visibility": "public",
-      "line": 67,
+      "line": 78,
       "modifiers": [
         "public"
       ],
@@ -728,7 +734,7 @@
       "qualified": "Std::Heap::ByteBuffer::ShrinkToFit",
       "signature": "fn ShrinkToFit()",
       "visibility": "public",
-      "line": 71,
+      "line": 83,
       "modifiers": [
         "public"
       ],
@@ -762,7 +768,7 @@
       "qualified": "Std::Heap::ByteBuffer::Rewind",
       "signature": "fn Rewind()",
       "visibility": "public",
-      "line": 75,
+      "line": 88,
       "modifiers": [
         "public"
       ],
@@ -796,7 +802,7 @@
       "qualified": "Std::Heap::ByteBuffer::Seek",
       "signature": "fn Seek(position: usize) -> bool",
       "visibility": "public",
-      "line": 79,
+      "line": 93,
       "modifiers": [
         "public"
       ],
@@ -830,7 +836,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Seek(position: usize) -> bool {\n                if (position > self.data.Count()) {\n                    return false;\n                }\n                self.position = position;\n                return true;\n            \n}",
+      "implementation": "fn Seek(position: usize) -> bool {\n                if (position > self.data.Count()) return false;\n                self.position = position;\n                return true;\n            \n}",
       "usage": "receiver.Seek(position)"
     },
     {
@@ -842,7 +848,7 @@
       "qualified": "Std::Heap::ByteBuffer::Clear",
       "signature": "fn Clear()",
       "visibility": "public",
-      "line": 87,
+      "line": 100,
       "modifiers": [
         "public"
       ],
@@ -876,7 +882,7 @@
       "qualified": "Std::Heap::ByteBuffer::Write",
       "signature": "fn Write(value: byte)",
       "visibility": "public",
-      "line": 92,
+      "line": 106,
       "modifiers": [
         "public"
       ],
@@ -910,7 +916,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Write(value: byte) {\n                if (self.position < self.data.Count()) {\n                    self.data[self.position] = value;\n                } else {\n                    self.data.Push(value);\n                }\n                self.position += 1usize;\n            \n}",
+      "implementation": "fn Write(value: byte) {\n                if (self.position < self.data.Count())\n                {\n                    self.data[self.position] = value;\n                }\n                else\n                {\n                    self.data.Push(value);\n                }\n\n                self.position += 1usize;\n            \n}",
       "usage": "receiver.Write(value)"
     },
     {
@@ -922,7 +928,7 @@
       "qualified": "Std::Heap::ByteBuffer::Write",
       "signature": "fn Write(values: byte[])",
       "visibility": "public",
-      "line": 101,
+      "line": 120,
       "modifiers": [
         "public"
       ],
@@ -956,7 +962,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Write(values: byte[]) {\n                for (value in values) {\n                    self.Write(value);\n                }\n            \n}",
+      "implementation": "fn Write(values: byte[]) {\n                for (value in values)\n                {\n                    self.Write(value);\n                }\n            \n}",
       "usage": "receiver.Write(values)"
     },
     {
@@ -968,7 +974,7 @@
       "qualified": "Std::Heap::ByteBuffer::WriteBlock",
       "signature": "fn WriteBlock(values: view byte[])",
       "visibility": "public",
-      "line": 109,
+      "line": 130,
       "modifiers": [
         "public"
       ],
@@ -1014,7 +1020,7 @@
       "qualified": "Std::Heap::ByteBuffer::WriteU16LE",
       "signature": "fn WriteU16LE(value: u16)",
       "visibility": "public",
-      "line": 115,
+      "line": 137,
       "modifiers": [
         "public"
       ],
@@ -1060,7 +1066,7 @@
       "qualified": "Std::Heap::ByteBuffer::WriteU32LE",
       "signature": "fn WriteU32LE(value: u32)",
       "visibility": "public",
-      "line": 120,
+      "line": 143,
       "modifiers": [
         "public"
       ],
@@ -1106,7 +1112,7 @@
       "qualified": "Std::Heap::ByteBuffer::WriteU64LE",
       "signature": "fn WriteU64LE(value: u64)",
       "visibility": "public",
-      "line": 127,
+      "line": 151,
       "modifiers": [
         "public"
       ],
@@ -1152,7 +1158,7 @@
       "qualified": "Std::Heap::ByteBuffer::TryRead",
       "signature": "fn TryRead(value: ref byte) -> bool",
       "visibility": "public",
-      "line": 138,
+      "line": 163,
       "modifiers": [
         "public"
       ],
@@ -1186,7 +1192,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryRead(value: ref byte) -> bool {\n                if (self.position >= self.data.Count()) {\n                    return false;\n                }\n                value = self.data[self.position];\n                self.position += 1usize;\n                return true;\n            \n}",
+      "implementation": "fn TryRead(value: ref byte) -> bool {\n                if (self.position >= self.data.Count()) return false;\n                value = self.data[self.position];\n                self.position += 1usize;\n                return true;\n            \n}",
       "usage": "receiver.TryRead(value)"
     },
     {
@@ -1198,7 +1204,7 @@
       "qualified": "Std::Heap::ByteBuffer::Read",
       "signature": "fn Read() -> byte",
       "visibility": "public",
-      "line": 147,
+      "line": 171,
       "modifiers": [
         "public"
       ],
@@ -1220,7 +1226,7 @@
         "en": "Returns byte directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan byte döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Read() -> byte {\n                mut value = 0u8;\n                if (not self.TryRead(ref value)) {\n                    Std::Panic(\"ByteBuffer.Read reached the end of the buffer.\");\n                }\n                return value;\n            \n}",
+      "implementation": "fn Read() -> byte {\n                mut value = 0u8;\n                if (not self.TryRead(ref value))\n                {\n                    Std::Panic(\"ByteBuffer.Read reached the end of the buffer.\");\n                }\n\n                return value;\n            \n}",
       "usage": "receiver.Read()"
     },
     {
@@ -1232,7 +1238,7 @@
       "qualified": "Std::Heap::ByteBuffer::TryReadU16LE",
       "signature": "fn TryReadU16LE(value: ref u16) -> bool",
       "visibility": "public",
-      "line": 155,
+      "line": 182,
       "modifiers": [
         "public"
       ],
@@ -1266,7 +1272,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReadU16LE(value: ref u16) -> bool {\n                if (self.Remaining() < 2usize) {\n                    return false;\n                }\n                value = (self.Read() fit u16) |\n                    ((self.Read() fit u16) << 8u16);\n                return true;\n            \n}",
+      "implementation": "fn TryReadU16LE(value: ref u16) -> bool {\n                if (self.Remaining() < 2usize) return false;\n                value = (self.Read() fit u16) |\n                    ((self.Read() fit u16) << 8u16);\n                return true;\n            \n}",
       "usage": "receiver.TryReadU16LE(value)"
     },
     {
@@ -1278,7 +1284,7 @@
       "qualified": "Std::Heap::ByteBuffer::TryReadU32LE",
       "signature": "fn TryReadU32LE(value: ref u32) -> bool",
       "visibility": "public",
-      "line": 164,
+      "line": 190,
       "modifiers": [
         "public"
       ],
@@ -1312,7 +1318,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReadU32LE(value: ref u32) -> bool {\n                if (self.Remaining() < 4usize) {\n                    return false;\n                }\n                value = (self.Read() fit u32) |\n                    ((self.Read() fit u32) << 8u32) |\n                    ((self.Read() fit u32) << 16u32) |\n                    ((self.Read() fit u32) << 24u32);\n                return true;\n            \n}",
+      "implementation": "fn TryReadU32LE(value: ref u32) -> bool {\n                if (self.Remaining() < 4usize) return false;\n                value = (self.Read() fit u32) |\n                    ((self.Read() fit u32) << 8u32) |\n                    ((self.Read() fit u32) << 16u32) |\n                    ((self.Read() fit u32) << 24u32);\n                return true;\n            \n}",
       "usage": "receiver.TryReadU32LE(value)"
     },
     {
@@ -1324,7 +1330,7 @@
       "qualified": "Std::Heap::ByteBuffer::TryReadU64LE",
       "signature": "fn TryReadU64LE(value: ref u64) -> bool",
       "visibility": "public",
-      "line": 175,
+      "line": 200,
       "modifiers": [
         "public"
       ],
@@ -1358,7 +1364,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReadU64LE(value: ref u64) -> bool {\n                if (self.Remaining() < 8usize) {\n                    return false;\n                }\n                value = (self.Read() fit u64) |\n                    ((self.Read() fit u64) << 8u64) |\n                    ((self.Read() fit u64) << 16u64) |\n                    ((self.Read() fit u64) << 24u64) |\n                    ((self.Read() fit u64) << 32u64) |\n                    ((self.Read() fit u64) << 40u64) |\n                    ((self.Read() fit u64) << 48u64) |\n                    ((self.Read() fit u64) << 56u64);\n                return true;\n            \n}",
+      "implementation": "fn TryReadU64LE(value: ref u64) -> bool {\n                if (self.Remaining() < 8usize) return false;\n                value = (self.Read() fit u64) |\n                    ((self.Read() fit u64) << 8u64) |\n                    ((self.Read() fit u64) << 16u64) |\n                    ((self.Read() fit u64) << 24u64) |\n                    ((self.Read() fit u64) << 32u64) |\n                    ((self.Read() fit u64) << 40u64) |\n                    ((self.Read() fit u64) << 48u64) |\n                    ((self.Read() fit u64) << 56u64);\n                return true;\n            \n}",
       "usage": "receiver.TryReadU64LE(value)"
     },
     {
@@ -1370,7 +1376,7 @@
       "qualified": "Std::Heap::ByteBuffer::At",
       "signature": "fn At(index: usize) -> byte",
       "visibility": "public",
-      "line": 190,
+      "line": 214,
       "modifiers": [
         "public"
       ],
@@ -1416,7 +1422,7 @@
       "qualified": "Std::Heap::ByteBuffer::Get",
       "signature": "fn Get(index: usize) -> Std::Option<byte>",
       "visibility": "public",
-      "line": 194,
+      "line": 219,
       "modifiers": [
         "public"
       ],
@@ -1462,7 +1468,7 @@
       "qualified": "Std::Heap::ByteBuffer::Set",
       "signature": "fn Set(index: usize, value: byte) -> bool",
       "visibility": "public",
-      "line": 198,
+      "line": 224,
       "modifiers": [
         "public"
       ],
@@ -1507,7 +1513,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Set(index: usize, value: byte) -> bool {\n                if (index >= self.data.Count()) {\n                    return false;\n                }\n                self.data[index] = value;\n                return true;\n            \n}",
+      "implementation": "fn Set(index: usize, value: byte) -> bool {\n                if (index >= self.data.Count()) return false;\n                self.data[index] = value;\n                return true;\n            \n}",
       "usage": "receiver.Set(index, value)"
     },
     {
@@ -1519,7 +1525,7 @@
       "qualified": "Std::Heap::ByteBuffer::Slice",
       "signature": "fn Slice(start: usize, count: usize) -> byte[]",
       "visibility": "public",
-      "line": 206,
+      "line": 231,
       "modifiers": [
         "public"
       ],
@@ -1576,7 +1582,7 @@
       "qualified": "Std::Heap::ByteBuffer::ToArray",
       "signature": "fn ToArray() -> byte[]",
       "visibility": "public",
-      "line": 210,
+      "line": 236,
       "modifiers": [
         "public"
       ],
@@ -1610,7 +1616,7 @@
       "qualified": "Std::Heap::ByteBuffer::Clone",
       "signature": "fn Clone() -> ByteBuffer",
       "visibility": "public",
-      "line": 214,
+      "line": 241,
       "modifiers": [
         "public"
       ],
@@ -1644,7 +1650,7 @@
       "qualified": "Std::Heap::BytePool",
       "signature": "object BytePool",
       "visibility": "public",
-      "line": 222,
+      "line": 250,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1668,7 +1674,7 @@
       "qualified": "Std::Heap::BytePool::buffers",
       "signature": "buffers: ByteBuffer[]",
       "visibility": "private",
-      "line": 223,
+      "line": 252,
       "modifiers": [
         "private"
       ],
@@ -1694,7 +1700,7 @@
       "qualified": "Std::Heap::BytePool::used",
       "signature": "used: bit[]",
       "visibility": "private",
-      "line": 224,
+      "line": 253,
       "modifiers": [
         "private"
       ],
@@ -1720,7 +1726,7 @@
       "qualified": "Std::Heap::BytePool::generations",
       "signature": "generations: u32[]",
       "visibility": "private",
-      "line": 225,
+      "line": 254,
       "modifiers": [
         "private"
       ],
@@ -1746,7 +1752,7 @@
       "qualified": "Std::Heap::BytePool::free",
       "signature": "free: usize[]",
       "visibility": "private",
-      "line": 226,
+      "line": 255,
       "modifiers": [
         "private"
       ],
@@ -1772,7 +1778,7 @@
       "qualified": "Std::Heap::BytePool::blockCapacity",
       "signature": "blockCapacity: usize",
       "visibility": "private",
-      "line": 227,
+      "line": 256,
       "modifiers": [
         "private"
       ],
@@ -1798,7 +1804,7 @@
       "qualified": "Std::Heap::BytePool::active",
       "signature": "active: usize",
       "visibility": "private",
-      "line": 228,
+      "line": 257,
       "modifiers": [
         "private"
       ],
@@ -1824,7 +1830,7 @@
       "qualified": "Std::Heap::BytePool::ownerId",
       "signature": "ownerId: u64",
       "visibility": "private",
-      "line": 229,
+      "line": 258,
       "modifiers": [
         "private"
       ],
@@ -1850,7 +1856,7 @@
       "qualified": "Std::Heap::BytePool::OnConstruct",
       "signature": "fn OnConstruct(blockCapacity: usize)",
       "visibility": "public",
-      "line": 231,
+      "line": 260,
       "modifiers": [
         "public"
       ],
@@ -1896,7 +1902,7 @@
       "qualified": "Std::Heap::BytePool::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 241,
+      "line": 271,
       "modifiers": [
         "public"
       ],
@@ -1918,7 +1924,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count() -> usize {\n return self.active; \n}",
+      "implementation": "fn Count() -> usize {\n                return self.active;\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -1930,7 +1936,7 @@
       "qualified": "Std::Heap::BytePool::Capacity",
       "signature": "fn Capacity() -> usize",
       "visibility": "public",
-      "line": 242,
+      "line": 276,
       "modifiers": [
         "public"
       ],
@@ -1952,7 +1958,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Capacity() -> usize {\n return self.buffers.Count(); \n}",
+      "implementation": "fn Capacity() -> usize {\n                return self.buffers.Count();\n            \n}",
       "usage": "receiver.Capacity()"
     },
     {
@@ -1964,7 +1970,7 @@
       "qualified": "Std::Heap::BytePool::BlockCapacity",
       "signature": "fn BlockCapacity() -> usize",
       "visibility": "public",
-      "line": 243,
+      "line": 281,
       "modifiers": [
         "public"
       ],
@@ -1986,7 +1992,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn BlockCapacity() -> usize {\n return self.blockCapacity; \n}",
+      "implementation": "fn BlockCapacity() -> usize {\n                return self.blockCapacity;\n            \n}",
       "usage": "receiver.BlockCapacity()"
     },
     {
@@ -1998,7 +2004,7 @@
       "qualified": "Std::Heap::BytePool::Rent",
       "signature": "fn Rent() -> PoolHandle",
       "visibility": "public",
-      "line": 245,
+      "line": 286,
       "modifiers": [
         "public"
       ],
@@ -2020,7 +2026,7 @@
         "en": "Returns PoolHandle directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan PoolHandle döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Rent() -> PoolHandle {\n                mut index = 0usize;\n                if (not self.free.Empty()) {\n                    index = self.free.Pop();\n                    self.used[index] = true;\n                    self.buffers[index].Clear();\n                } else {\n                    index = self.buffers.Count();\n                    self.buffers.Push(ByteBuffer(self.blockCapacity));\n                    self.used.Push(true);\n                    self.generations.Push(1u32);\n                }\n                self.active += 1usize;\n                mut handle = PoolHandle();\n                handle.owner = self.ownerId;\n                handle.index = index;\n                handle.generation = self.generations[index];\n                return handle;\n            \n}",
+      "implementation": "fn Rent() -> PoolHandle {\n                mut index = 0usize;\n                if (not self.free.Empty())\n                {\n                    index = self.free.Pop();\n                    self.used[index] = true;\n                    self.buffers[index].Clear();\n                }\n                else\n                {\n                    index = self.buffers.Count();\n                    self.buffers.Push(ByteBuffer(self.blockCapacity));\n                    self.used.Push(true);\n                    self.generations.Push(1u32);\n                }\n\n                self.active += 1usize;\n                mut handle = PoolHandle();\n                handle.owner = self.ownerId;\n                handle.index = index;\n                handle.generation = self.generations[index];\n                return handle;\n            \n}",
       "usage": "receiver.Rent()"
     },
     {
@@ -2032,7 +2038,7 @@
       "qualified": "Std::Heap::BytePool::Owns",
       "signature": "fn Owns(handle: PoolHandle) -> bool",
       "visibility": "public",
-      "line": 265,
+      "line": 311,
       "modifiers": [
         "public"
       ],
@@ -2078,7 +2084,7 @@
       "qualified": "Std::Heap::BytePool::At",
       "signature": "fn At(handle: PoolHandle) -> ByteBuffer",
       "visibility": "public",
-      "line": 272,
+      "line": 319,
       "modifiers": [
         "public"
       ],
@@ -2112,7 +2118,7 @@
         "en": "Returns ByteBuffer directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan ByteBuffer döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn At(handle: PoolHandle) -> ByteBuffer {\n                if (not self.Owns(handle)) {\n                    Std::Panic(\"BytePool.At received a stale or foreign handle.\");\n                }\n                return self.buffers[handle.index];\n            \n}",
+      "implementation": "fn At(handle: PoolHandle) -> ByteBuffer {\n                if (not self.Owns(handle))\n                {\n                    Std::Panic(\"BytePool.At received a stale or foreign handle.\");\n                }\n\n                return self.buffers[handle.index];\n            \n}",
       "usage": "receiver.At(handle)"
     },
     {
@@ -2124,7 +2130,7 @@
       "qualified": "Std::Heap::BytePool::Get",
       "signature": "fn Get(handle: PoolHandle) -> Std::Option<ByteBuffer>",
       "visibility": "public",
-      "line": 279,
+      "line": 329,
       "modifiers": [
         "public"
       ],
@@ -2158,7 +2164,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Get(handle: PoolHandle) -> Std::Option<ByteBuffer> {\n                if (not self.Owns(handle)) { return Std::None<ByteBuffer>(); }\n                return Std::Some<ByteBuffer>(self.buffers[handle.index]);\n            \n}",
+      "implementation": "fn Get(handle: PoolHandle) -> Std::Option<ByteBuffer> {\n                if (not self.Owns(handle)) return Std::None<ByteBuffer>();\n                return Std::Some<ByteBuffer>(self.buffers[handle.index]);\n            \n}",
       "usage": "receiver.Get(handle)"
     },
     {
@@ -2170,7 +2176,7 @@
       "qualified": "Std::Heap::BytePool::Return",
       "signature": "fn Return(handle: PoolHandle) -> bool",
       "visibility": "public",
-      "line": 284,
+      "line": 335,
       "modifiers": [
         "public"
       ],
@@ -2204,7 +2210,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Return(handle: PoolHandle) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                self.buffers[handle.index].Clear();\n                self.used[handle.index] = false;\n                self.generations[handle.index] += 1u32;\n                if (self.generations[handle.index] == 0u32) {\n                    self.generations[handle.index] = 1u32;\n                }\n                self.free.Push(handle.index);\n                self.active -= 1usize;\n                return true;\n            \n}",
+      "implementation": "fn Return(handle: PoolHandle) -> bool {\n                if (not self.Owns(handle)) return false;\n                self.buffers[handle.index].Clear();\n                self.used[handle.index] = false;\n                self.generations[handle.index] += 1u32;\n                if (self.generations[handle.index] == 0u32)\n                {\n                    self.generations[handle.index] = 1u32;\n                }\n\n                self.free.Push(handle.index);\n                self.active -= 1usize;\n                return true;\n            \n}",
       "usage": "receiver.Return(handle)"
     },
     {
@@ -2216,7 +2222,7 @@
       "qualified": "Std::Heap::Pool",
       "signature": "object Pool<T>",
       "visibility": "public",
-      "line": 300,
+      "line": 352,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2242,7 +2248,7 @@
       "qualified": "Std::Heap::Pool::values",
       "signature": "values: T[]",
       "visibility": "private",
-      "line": 301,
+      "line": 354,
       "modifiers": [
         "private"
       ],
@@ -2268,7 +2274,7 @@
       "qualified": "Std::Heap::Pool::used",
       "signature": "used: bit[]",
       "visibility": "private",
-      "line": 302,
+      "line": 355,
       "modifiers": [
         "private"
       ],
@@ -2294,7 +2300,7 @@
       "qualified": "Std::Heap::Pool::generations",
       "signature": "generations: u32[]",
       "visibility": "private",
-      "line": 303,
+      "line": 356,
       "modifiers": [
         "private"
       ],
@@ -2320,7 +2326,7 @@
       "qualified": "Std::Heap::Pool::free",
       "signature": "free: usize[]",
       "visibility": "private",
-      "line": 304,
+      "line": 357,
       "modifiers": [
         "private"
       ],
@@ -2346,7 +2352,7 @@
       "qualified": "Std::Heap::Pool::active",
       "signature": "active: usize",
       "visibility": "private",
-      "line": 305,
+      "line": 358,
       "modifiers": [
         "private"
       ],
@@ -2372,7 +2378,7 @@
       "qualified": "Std::Heap::Pool::emptyValue",
       "signature": "emptyValue: T",
       "visibility": "private",
-      "line": 306,
+      "line": 359,
       "modifiers": [
         "private"
       ],
@@ -2398,7 +2404,7 @@
       "qualified": "Std::Heap::Pool::clearReturned",
       "signature": "clearReturned: bit",
       "visibility": "private",
-      "line": 307,
+      "line": 360,
       "modifiers": [
         "private"
       ],
@@ -2424,7 +2430,7 @@
       "qualified": "Std::Heap::Pool::ownerId",
       "signature": "ownerId: u64",
       "visibility": "private",
-      "line": 308,
+      "line": 361,
       "modifiers": [
         "private"
       ],
@@ -2450,7 +2456,7 @@
       "qualified": "Std::Heap::Pool::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 310,
+      "line": 363,
       "modifiers": [
         "public"
       ],
@@ -2484,7 +2490,7 @@
       "qualified": "Std::Heap::Pool::OnConstruct",
       "signature": "fn OnConstruct(emptyValue: T)",
       "visibility": "public",
-      "line": 320,
+      "line": 374,
       "modifiers": [
         "public"
       ],
@@ -2530,7 +2536,7 @@
       "qualified": "Std::Heap::Pool::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 331,
+      "line": 386,
       "modifiers": [
         "public"
       ],
@@ -2552,7 +2558,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count() -> usize {\n return self.active; \n}",
+      "implementation": "fn Count() -> usize {\n                return self.active;\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -2564,7 +2570,7 @@
       "qualified": "Std::Heap::Pool::Capacity",
       "signature": "fn Capacity() -> usize",
       "visibility": "public",
-      "line": 332,
+      "line": 391,
       "modifiers": [
         "public"
       ],
@@ -2586,7 +2592,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Capacity() -> usize {\n return self.values.Count(); \n}",
+      "implementation": "fn Capacity() -> usize {\n                return self.values.Count();\n            \n}",
       "usage": "receiver.Capacity()"
     },
     {
@@ -2598,7 +2604,7 @@
       "qualified": "Std::Heap::Pool::Rent",
       "signature": "fn Rent(value: T) -> PoolHandle",
       "visibility": "public",
-      "line": 334,
+      "line": 396,
       "modifiers": [
         "public"
       ],
@@ -2632,7 +2638,7 @@
         "en": "Returns PoolHandle directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan PoolHandle döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Rent(value: T) -> PoolHandle {\n                mut index = 0usize;\n                if (not self.free.Empty()) {\n                    index = self.free.Pop();\n                    self.values[index] = value;\n                    self.used[index] = true;\n                } else {\n                    index = self.values.Count();\n                    self.values.Push(value);\n                    self.used.Push(true);\n                    self.generations.Push(1u32);\n                }\n                self.active += 1usize;\n                mut handle = PoolHandle();\n                handle.owner = self.ownerId;\n                handle.index = index;\n                handle.generation = self.generations[index];\n                return handle;\n            \n}",
+      "implementation": "fn Rent(value: T) -> PoolHandle {\n                mut index = 0usize;\n                if (not self.free.Empty())\n                {\n                    index = self.free.Pop();\n                    self.values[index] = value;\n                    self.used[index] = true;\n                }\n                else\n                {\n                    index = self.values.Count();\n                    self.values.Push(value);\n                    self.used.Push(true);\n                    self.generations.Push(1u32);\n                }\n\n                self.active += 1usize;\n                mut handle = PoolHandle();\n                handle.owner = self.ownerId;\n                handle.index = index;\n                handle.generation = self.generations[index];\n                return handle;\n            \n}",
       "usage": "receiver.Rent(value)"
     },
     {
@@ -2644,7 +2650,7 @@
       "qualified": "Std::Heap::Pool::Owns",
       "signature": "fn Owns(handle: PoolHandle) -> bool",
       "visibility": "public",
-      "line": 354,
+      "line": 421,
       "modifiers": [
         "public"
       ],
@@ -2690,7 +2696,7 @@
       "qualified": "Std::Heap::Pool::TryGet",
       "signature": "fn TryGet(handle: PoolHandle, value: ref T) -> bool",
       "visibility": "public",
-      "line": 361,
+      "line": 429,
       "modifiers": [
         "public"
       ],
@@ -2735,7 +2741,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryGet(handle: PoolHandle, value: ref T) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                value = self.values[handle.index];\n                return true;\n            \n}",
+      "implementation": "fn TryGet(handle: PoolHandle, value: ref T) -> bool {\n                if (not self.Owns(handle)) return false;\n                value = self.values[handle.index];\n                return true;\n            \n}",
       "usage": "receiver.TryGet(handle, value)"
     },
     {
@@ -2747,7 +2753,7 @@
       "qualified": "Std::Heap::Pool::Get",
       "signature": "fn Get(handle: PoolHandle) -> Std::Option<T>",
       "visibility": "public",
-      "line": 369,
+      "line": 436,
       "modifiers": [
         "public"
       ],
@@ -2781,7 +2787,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Get(handle: PoolHandle) -> Std::Option<T> {\n                if (not self.Owns(handle)) { return Std::None<T>(); }\n                return Std::Some<T>(self.values[handle.index]);\n            \n}",
+      "implementation": "fn Get(handle: PoolHandle) -> Std::Option<T> {\n                if (not self.Owns(handle)) return Std::None<T>();\n                return Std::Some<T>(self.values[handle.index]);\n            \n}",
       "usage": "receiver.Get(handle)"
     },
     {
@@ -2793,7 +2799,7 @@
       "qualified": "Std::Heap::Pool::At",
       "signature": "fn At(handle: PoolHandle) -> T",
       "visibility": "public",
-      "line": 374,
+      "line": 442,
       "modifiers": [
         "public"
       ],
@@ -2827,7 +2833,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn At(handle: PoolHandle) -> T {\n                if (not self.Owns(handle)) {\n                    Std::Panic(\"Pool<T>.At received a stale or foreign handle.\");\n                }\n                return self.values[handle.index];\n            \n}",
+      "implementation": "fn At(handle: PoolHandle) -> T {\n                if (not self.Owns(handle))\n                {\n                    Std::Panic(\"Pool<T>.At received a stale or foreign handle.\");\n                }\n\n                return self.values[handle.index];\n            \n}",
       "usage": "receiver.At(handle)"
     },
     {
@@ -2839,7 +2845,7 @@
       "qualified": "Std::Heap::Pool::Set",
       "signature": "fn Set(handle: PoolHandle, value: T) -> bool",
       "visibility": "public",
-      "line": 381,
+      "line": 452,
       "modifiers": [
         "public"
       ],
@@ -2884,7 +2890,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Set(handle: PoolHandle, value: T) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                self.values[handle.index] = value;\n                return true;\n            \n}",
+      "implementation": "fn Set(handle: PoolHandle, value: T) -> bool {\n                if (not self.Owns(handle)) return false;\n                self.values[handle.index] = value;\n                return true;\n            \n}",
       "usage": "receiver.Set(handle, value)"
     },
     {
@@ -2896,7 +2902,7 @@
       "qualified": "Std::Heap::Pool::Return",
       "signature": "fn Return(handle: PoolHandle) -> bool",
       "visibility": "public",
-      "line": 389,
+      "line": 459,
       "modifiers": [
         "public"
       ],
@@ -2930,7 +2936,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Return(handle: PoolHandle) -> bool {\n                if (not self.Owns(handle)) {\n                    return false;\n                }\n                if (self.clearReturned) {\n                    self.values[handle.index] = self.emptyValue;\n                }\n                self.used[handle.index] = false;\n                self.generations[handle.index] += 1u32;\n                if (self.generations[handle.index] == 0u32) {\n                    self.generations[handle.index] = 1u32;\n                }\n                self.free.Push(handle.index);\n                self.active -= 1usize;\n                return true;\n            \n}",
+      "implementation": "fn Return(handle: PoolHandle) -> bool {\n                if (not self.Owns(handle)) return false;\n                if (self.clearReturned)\n                {\n                    self.values[handle.index] = self.emptyValue;\n                }\n\n                self.used[handle.index] = false;\n                self.generations[handle.index] += 1u32;\n                if (self.generations[handle.index] == 0u32)\n                {\n                    self.generations[handle.index] = 1u32;\n                }\n\n                self.free.Push(handle.index);\n                self.active -= 1usize;\n                return true;\n            \n}",
       "usage": "receiver.Return(handle)"
     },
     {
@@ -2942,7 +2948,7 @@
       "qualified": "Std::Buffers",
       "signature": "realm Buffers",
       "visibility": "public",
-      "line": 408,
+      "line": 481,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -2966,7 +2972,7 @@
       "qualified": "Std::Buffers::ByteBuffer",
       "signature": "type ByteBuffer = Heap::ByteBuffer",
       "visibility": "public",
-      "line": 409,
+      "line": 483,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2990,7 +2996,7 @@
       "qualified": "Std::Buffers::BytePool",
       "signature": "type BytePool = Heap::BytePool",
       "visibility": "public",
-      "line": 410,
+      "line": 485,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3014,7 +3020,7 @@
       "qualified": "Std::Buffers::Pool",
       "signature": "type Pool<T> = Heap::Pool<T>",
       "visibility": "public",
-      "line": 411,
+      "line": 487,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3040,7 +3046,7 @@
       "qualified": "Std::Buffers::PoolHandle",
       "signature": "type PoolHandle = Heap::PoolHandle",
       "visibility": "public",
-      "line": 412,
+      "line": 489,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3064,7 +3070,7 @@
       "qualified": "Std::ByteBuffer",
       "signature": "type ByteBuffer = Heap::ByteBuffer",
       "visibility": "public",
-      "line": 415,
+      "line": 492,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3088,7 +3094,7 @@
       "qualified": "Std::BytePool",
       "signature": "type BytePool = Heap::BytePool",
       "visibility": "public",
-      "line": 416,
+      "line": 494,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3112,7 +3118,7 @@
       "qualified": "Std::Pool",
       "signature": "type Pool<T> = Heap::Pool<T>",
       "visibility": "public",
-      "line": 417,
+      "line": 496,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3138,7 +3144,7 @@
       "qualified": "Std::PoolHandle",
       "signature": "type PoolHandle = Heap::PoolHandle",
       "visibility": "public",
-      "line": 418,
+      "line": 498,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

@@ -2,7 +2,7 @@
   "name": "Uuid",
   "baseline": "0.21.2",
   "sourcePath": "std/Uuid.wio",
-  "sourceSha256": "9faaea3ccd0e93cbd0cfcad4b98b3b237a952ee989b0a3053fe80ab6444894f2",
+  "sourceSha256": "6fe0b776e19159d2b31eb31b29f3fe8ef2841617ee59c8d1ff0de36dee6a3629",
   "overview": {
     "en": "Version-4 UUID generation, syntax validation, version/variant extraction and normalized text.",
     "tr": "Sürüm-4 UUID üretimi, biçim doğrulama, version/variant çıkarma ve normalize metin."
@@ -48,7 +48,7 @@
       "qualified": "Std::Uuid",
       "signature": "realm Uuid",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Uuid::NewV4",
       "signature": "fn NewV4() -> string",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Generate a version-4 UUID through the declared random source.",
@@ -104,7 +104,7 @@
       "qualified": "Std::Uuid::IsValid",
       "signature": "fn IsValid(value: string) -> bool",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
@@ -148,7 +148,7 @@
       "qualified": "Std::Uuid::Version",
       "signature": "fn Version(value: string) -> i32",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Extract the UUID/version field under its text/value contract.",
@@ -192,7 +192,7 @@
       "qualified": "Std::Uuid::Variant",
       "signature": "fn Variant(value: string) -> string",
       "visibility": "public",
-      "line": 15,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Extract the UUID variant classification.",
@@ -236,7 +236,7 @@
       "qualified": "Std::Uuid::Normalize",
       "signature": "fn Normalize(value: string) -> string",
       "visibility": "public",
-      "line": 18,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",

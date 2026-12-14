@@ -16,6 +16,15 @@ from build_std_reference import parameters, return_contract
 
 
 class InventoryTests(unittest.TestCase):
+    def test_wrapping_keeps_published_anchors_and_literal_contents(self):
+        def identity(decl):
+            return MODULE.inventory(decl, 'Example')[0]['id']
+
+        self.assertEqual(identity('fn Read(x: i32) -> bool;'), identity('fn Read(\n    x: i32\n) -> bool;'))
+        self.assertNotEqual(identity('fn Read(x: string = "( )");'), identity('fn Read(x: string = "()");'))
+        data = json.loads((ROOT / 'docs/reference/std/Async.json').read_bytes())
+        self.assertIn('5c40210a22f53d11', {item['id'] for item in data['entries']})
+
     def test_generated_inventory_is_complete_source_aligned_and_bilingual(self):
         index = json.loads((ROOT / 'docs/reference/std/index.json').read_text(encoding='utf-8'))
         expected = {path.stem for path in (ROOT / 'std').glob('*.wio')}

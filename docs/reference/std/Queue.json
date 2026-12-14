@@ -2,7 +2,7 @@
   "name": "Queue",
   "baseline": "0.21.2",
   "sourcePath": "std/Queue.wio",
-  "sourceSha256": "36298d684c8438bc00329c5acecb9a86160622e62e90cfde9f84317032aa2426",
+  "sourceSha256": "07af6445bdabce67805c2b271f38c2ce69cbef2766c27eb92ec63f8bb5fc82ab",
   "overview": {
     "en": "Generic FIFO queue storage, enqueue/dequeue, inspection and copy operations.",
     "tr": "Generic FIFO kuyruk, enqueue/dequeue, inceleme ve kopyalama işlemleri."
@@ -46,7 +46,7 @@
       "qualified": "Std::Collections",
       "signature": "realm Collections",
       "visibility": "public",
-      "line": 5,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Collections::Queue",
       "signature": "object Queue<T>",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Collections::Queue::values",
       "signature": "values: T[]",
       "visibility": "private",
-      "line": 7,
+      "line": 10,
       "modifiers": [
         "private"
       ],
@@ -122,7 +122,7 @@
       "qualified": "Std::Collections::Queue::head",
       "signature": "head: usize",
       "visibility": "private",
-      "line": 8,
+      "line": 11,
       "modifiers": [
         "private"
       ],
@@ -148,7 +148,7 @@
       "qualified": "Std::Collections::Queue::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [
         "public"
       ],
@@ -182,7 +182,7 @@
       "qualified": "Std::Collections::Queue::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 15,
+      "line": 19,
       "modifiers": [
         "public"
       ],
@@ -216,7 +216,7 @@
       "qualified": "Std::Collections::Queue::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 19,
+      "line": 24,
       "modifiers": [
         "public"
       ],
@@ -250,7 +250,7 @@
       "qualified": "Std::Collections::Queue::Capacity",
       "signature": "fn Capacity() -> usize",
       "visibility": "public",
-      "line": 23,
+      "line": 29,
       "modifiers": [
         "public"
       ],
@@ -284,7 +284,7 @@
       "qualified": "Std::Collections::Queue::Reserve",
       "signature": "fn Reserve(capacity: usize)",
       "visibility": "public",
-      "line": 27,
+      "line": 34,
       "modifiers": [
         "public"
       ],
@@ -318,7 +318,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Reserve(capacity: usize) {\n                if (self.head > 0usize) {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n                self.values.Reserve(capacity);\n            \n}",
+      "implementation": "fn Reserve(capacity: usize) {\n                if (self.head > 0usize)\n                {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n\n                self.values.Reserve(capacity);\n            \n}",
       "usage": "receiver.Reserve(capacity)"
     },
     {
@@ -330,7 +330,7 @@
       "qualified": "Std::Collections::Queue::ShrinkToFit",
       "signature": "fn ShrinkToFit()",
       "visibility": "public",
-      "line": 35,
+      "line": 45,
       "modifiers": [
         "public"
       ],
@@ -352,7 +352,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ShrinkToFit() {\n                if (self.head > 0usize) {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n                self.values.ShrinkToFit();\n            \n}",
+      "implementation": "fn ShrinkToFit() {\n                if (self.head > 0usize)\n                {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n\n                self.values.ShrinkToFit();\n            \n}",
       "usage": "receiver.ShrinkToFit()"
     },
     {
@@ -364,7 +364,7 @@
       "qualified": "Std::Collections::Queue::Enqueue",
       "signature": "fn Enqueue(value: T)",
       "visibility": "public",
-      "line": 43,
+      "line": 56,
       "modifiers": [
         "public"
       ],
@@ -410,7 +410,7 @@
       "qualified": "Std::Collections::Queue::Push",
       "signature": "fn Push(value: T)",
       "visibility": "public",
-      "line": 47,
+      "line": 61,
       "modifiers": [
         "public"
       ],
@@ -456,7 +456,7 @@
       "qualified": "Std::Collections::Queue::Peek",
       "signature": "fn Peek() -> T",
       "visibility": "public",
-      "line": 51,
+      "line": 66,
       "modifiers": [
         "public"
       ],
@@ -478,7 +478,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Peek() -> T {\n                if (self.Empty()) {\n                    Std::Panic(\"Queue<T>.Peek cannot read an empty queue.\");\n                }\n                return self.values[self.head];\n            \n}",
+      "implementation": "fn Peek() -> T {\n                if (self.Empty())\n                {\n                    Std::Panic(\"Queue<T>.Peek cannot read an empty queue.\");\n                }\n\n                return self.values[self.head];\n            \n}",
       "usage": "receiver.Peek()"
     },
     {
@@ -490,7 +490,7 @@
       "qualified": "Std::Collections::Queue::PeekOption",
       "signature": "fn PeekOption() -> Std::Option<T>",
       "visibility": "public",
-      "line": 58,
+      "line": 76,
       "modifiers": [
         "public"
       ],
@@ -512,7 +512,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn PeekOption() -> Std::Option<T> {\n                if (self.Empty()) { return Std::None<T>(); }\n                return Std::Some<T>(self.values[self.head]);\n            \n}",
+      "implementation": "fn PeekOption() -> Std::Option<T> {\n                if (self.Empty()) return Std::None<T>();\n                return Std::Some<T>(self.values[self.head]);\n            \n}",
       "usage": "receiver.PeekOption()"
     },
     {
@@ -524,7 +524,7 @@
       "qualified": "Std::Collections::Queue::First",
       "signature": "fn First() -> Std::Option<T>",
       "visibility": "public",
-      "line": 63,
+      "line": 82,
       "modifiers": [
         "public"
       ],
@@ -558,7 +558,7 @@
       "qualified": "Std::Collections::Queue::Last",
       "signature": "fn Last() -> Std::Option<T>",
       "visibility": "public",
-      "line": 67,
+      "line": 87,
       "modifiers": [
         "public"
       ],
@@ -580,7 +580,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Last() -> Std::Option<T> {\n                if (self.Empty()) { return Std::None<T>(); }\n                return Std::Some<T>(self.values[self.values.Count() - 1usize]);\n            \n}",
+      "implementation": "fn Last() -> Std::Option<T> {\n                if (self.Empty()) return Std::None<T>();\n                return Std::Some<T>(self.values[self.values.Count() - 1usize]);\n            \n}",
       "usage": "receiver.Last()"
     },
     {
@@ -592,7 +592,7 @@
       "qualified": "Std::Collections::Queue::Contains",
       "signature": "fn Contains(value: T) -> bool",
       "visibility": "public",
-      "line": 72,
+      "line": 93,
       "modifiers": [
         "public"
       ],
@@ -626,7 +626,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Contains(value: T) -> bool {\n                mut index = self.head;\n                while (index < self.values.Count()) {\n                    if (self.values[index] == value) { return true; }\n                    index += 1usize;\n                }\n                return false;\n            \n}",
+      "implementation": "fn Contains(value: T) -> bool {\n                mut index = self.head;\n                while (index < self.values.Count())\n                {\n                    if (self.values[index] == value) return true;\n                    index += 1usize;\n                }\n\n                return false;\n            \n}",
       "usage": "receiver.Contains(value)"
     },
     {
@@ -638,7 +638,7 @@
       "qualified": "Std::Collections::Queue::Dequeue",
       "signature": "fn Dequeue() -> T",
       "visibility": "public",
-      "line": 81,
+      "line": 105,
       "modifiers": [
         "public"
       ],
@@ -660,7 +660,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Dequeue() -> T {\n                if (self.Empty()) {\n                    Std::Panic(\"Queue<T>.Dequeue cannot read an empty queue.\");\n                }\n\n                let value = self.values[self.head];\n                self.head += 1usize;\n                if (self.head >= 32usize and self.head >= self.values.Count() - self.head) {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n                return value;\n            \n}",
+      "implementation": "fn Dequeue() -> T {\n                if (self.Empty())\n                {\n                    Std::Panic(\"Queue<T>.Dequeue cannot read an empty queue.\");\n                }\n\n                let value = self.values[self.head];\n                self.head += 1usize;\n                if (self.head >= 32usize and self.head >= self.values.Count() - self.head)\n                {\n                    self.values = self.values.Slice(self.head);\n                    self.head = 0usize;\n                }\n\n                return value;\n            \n}",
       "usage": "receiver.Dequeue()"
     },
     {
@@ -672,7 +672,7 @@
       "qualified": "Std::Collections::Queue::Pop",
       "signature": "fn Pop() -> T",
       "visibility": "public",
-      "line": 95,
+      "line": 123,
       "modifiers": [
         "public"
       ],
@@ -706,7 +706,7 @@
       "qualified": "Std::Collections::Queue::TryDequeue",
       "signature": "fn TryDequeue(value: ref T) -> bool",
       "visibility": "public",
-      "line": 99,
+      "line": 128,
       "modifiers": [
         "public"
       ],
@@ -740,7 +740,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryDequeue(value: ref T) -> bool {\n                if (self.Empty()) {\n                    return false;\n                }\n                value = self.Dequeue();\n                return true;\n            \n}",
+      "implementation": "fn TryDequeue(value: ref T) -> bool {\n                if (self.Empty()) return false;\n                value = self.Dequeue();\n                return true;\n            \n}",
       "usage": "receiver.TryDequeue(value)"
     },
     {
@@ -752,7 +752,7 @@
       "qualified": "Std::Collections::Queue::DequeueOption",
       "signature": "fn DequeueOption() -> Std::Option<T>",
       "visibility": "public",
-      "line": 107,
+      "line": 135,
       "modifiers": [
         "public"
       ],
@@ -774,7 +774,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn DequeueOption() -> Std::Option<T> {\n                if (self.Empty()) { return Std::None<T>(); }\n                return Std::Some<T>(self.Dequeue());\n            \n}",
+      "implementation": "fn DequeueOption() -> Std::Option<T> {\n                if (self.Empty()) return Std::None<T>();\n                return Std::Some<T>(self.Dequeue());\n            \n}",
       "usage": "receiver.DequeueOption()"
     },
     {
@@ -786,7 +786,7 @@
       "qualified": "Std::Collections::Queue::Clear",
       "signature": "fn Clear()",
       "visibility": "public",
-      "line": 112,
+      "line": 141,
       "modifiers": [
         "public"
       ],
@@ -820,7 +820,7 @@
       "qualified": "Std::Collections::Queue::ToArray",
       "signature": "fn ToArray() -> T[]",
       "visibility": "public",
-      "line": 117,
+      "line": 147,
       "modifiers": [
         "public"
       ],
@@ -854,7 +854,7 @@
       "qualified": "Std::Collections::Queue::Clone",
       "signature": "fn Clone() -> Queue<T>",
       "visibility": "public",
-      "line": 121,
+      "line": 152,
       "modifiers": [
         "public"
       ],
@@ -876,7 +876,7 @@
         "en": "Returns Queue<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Queue<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Clone() -> Queue<T> {\n                mut copy = Queue<T>();\n                for (value in self.ToArray()) {\n                    copy.Enqueue(value);\n                }\n                return copy;\n            \n}",
+      "implementation": "fn Clone() -> Queue<T> {\n                mut copy = Queue<T>();\n                for (value in self.ToArray())\n                {\n                    copy.Enqueue(value);\n                }\n\n                return copy;\n            \n}",
       "usage": "receiver.Clone()"
     },
     {
@@ -888,7 +888,7 @@
       "qualified": "Std::Collections::Queue::SequenceEqual",
       "signature": "fn SequenceEqual(other: Queue<T>) -> bool",
       "visibility": "public",
-      "line": 129,
+      "line": 163,
       "modifiers": [
         "public"
       ],
@@ -922,7 +922,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SequenceEqual(other: Queue<T>) -> bool {\n                if (self.Count() != other.Count()) { return false; }\n                let left = self.ToArray();\n                let right = other.ToArray();\n                mut index = 0usize;\n                while (index < left.Count()) {\n                    if (left[index] != right[index]) { return false; }\n                    index += 1usize;\n                }\n                return true;\n            \n}",
+      "implementation": "fn SequenceEqual(other: Queue<T>) -> bool {\n                if (self.Count() != other.Count()) return false;\n                let left = self.ToArray();\n                let right = other.ToArray();\n                mut index = 0usize;\n                while (index < left.Count())\n                {\n                    if (left[index] != right[index]) return false;\n                    index += 1usize;\n                }\n\n                return true;\n            \n}",
       "usage": "receiver.SequenceEqual(other)"
     },
     {
@@ -934,7 +934,7 @@
       "qualified": "Std::Queues",
       "signature": "realm Queues",
       "visibility": "public",
-      "line": 143,
+      "line": 180,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -958,7 +958,7 @@
       "qualified": "Std::Queues::Queue",
       "signature": "type Queue<T> = Collections::Queue<T>",
       "visibility": "public",
-      "line": 144,
+      "line": 182,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -984,7 +984,7 @@
       "qualified": "Std::Queue",
       "signature": "type Queue<T> = Collections::Queue<T>",
       "visibility": "public",
-      "line": 147,
+      "line": 185,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

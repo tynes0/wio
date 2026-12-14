@@ -2,7 +2,7 @@
   "name": "Collections",
   "baseline": "0.21.2",
   "sourcePath": "std/Collections.wio",
-  "sourceSha256": "5ff1f295d560e3d59a39d7f30560db8c775bb90a44799cb2a85a6124d0e2b8c0",
+  "sourceSha256": "bbaba01f2b79d367d1eacecd5e2bbe7c9ccbe4e516e6473d4cf532d98e30d815",
   "overview": {
     "en": "Convenience aliases and functions for arrays, hash/ordered dictionaries, tuples, queues and sets.",
     "tr": "Dizi, hash/sıralı sözlük, tuple, kuyruk ve set için kolaylık takma adları ve fonksiyonlar."
@@ -46,7 +46,7 @@
       "qualified": "Std::Collections",
       "signature": "realm Collections",
       "visibility": "public",
-      "line": 7,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Collections::Array",
       "signature": "type Array<T> = T[]",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Collections::DynArray",
       "signature": "type DynArray<T> = T[]",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -122,7 +122,7 @@
       "qualified": "Std::Collections::Dictionary",
       "signature": "type Dictionary<K, V> = Dict<K, V>",
       "visibility": "public",
-      "line": 10,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -149,7 +149,7 @@
       "qualified": "Std::Collections::Map",
       "signature": "type Map<K, V> = Dict<K, V>",
       "visibility": "public",
-      "line": 11,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -176,7 +176,7 @@
       "qualified": "Std::Collections::OrderedDictionary",
       "signature": "type OrderedDictionary<K, V> = Tree<K, V>",
       "visibility": "public",
-      "line": 12,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -203,7 +203,7 @@
       "qualified": "Std::Collections::OrderedMap",
       "signature": "type OrderedMap<K, V> = Tree<K, V>",
       "visibility": "public",
-      "line": 13,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -230,7 +230,7 @@
       "qualified": "Std::Collections::TreeMap",
       "signature": "type TreeMap<K, V> = Tree<K, V>",
       "visibility": "public",
-      "line": 14,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -257,7 +257,7 @@
       "qualified": "Std::Collections::Tuple",
       "signature": "type Tuple<Args...> = Std::Tuples::Tuple<Args...>",
       "visibility": "public",
-      "line": 15,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -283,7 +283,7 @@
       "qualified": "Std::Collections::Count",
       "signature": "fn Count<T>(values: T[]) -> usize",
       "visibility": "public",
-      "line": 17,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Report the number of contained items.",
@@ -329,7 +329,7 @@
       "qualified": "Std::Collections::Count",
       "signature": "fn Count<K, V>(values: Dict<K, V>) -> usize",
       "visibility": "public",
-      "line": 21,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Report the number of contained items.",
@@ -376,7 +376,7 @@
       "qualified": "Std::Collections::Count",
       "signature": "fn Count<K, V>(values: Tree<K, V>) -> usize",
       "visibility": "public",
-      "line": 25,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Report the number of contained items.",
@@ -423,7 +423,7 @@
       "qualified": "Std::Collections::Empty",
       "signature": "fn Empty<T>(values: T[]) -> bool",
       "visibility": "public",
-      "line": 29,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Test whether the contained sequence has no items.",
@@ -469,7 +469,7 @@
       "qualified": "Std::Collections::Empty",
       "signature": "fn Empty<K, V>(values: Dict<K, V>) -> bool",
       "visibility": "public",
-      "line": 33,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Test whether the contained sequence has no items.",
@@ -516,7 +516,7 @@
       "qualified": "Std::Collections::Empty",
       "signature": "fn Empty<K, V>(values: Tree<K, V>) -> bool",
       "visibility": "public",
-      "line": 37,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Test whether the contained sequence has no items.",
@@ -563,7 +563,7 @@
       "qualified": "Std::Collections::Capacity",
       "signature": "fn Capacity<T>(values: T[]) -> usize",
       "visibility": "public",
-      "line": 41,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Report reserved storage capacity, distinct from the current count.",
@@ -609,7 +609,7 @@
       "qualified": "Std::Collections::Contains",
       "signature": "fn Contains<T>(values: T[], target: T) -> bool",
       "visibility": "public",
-      "line": 45,
+      "line": 61,
       "modifiers": [],
       "description": {
         "en": "Test membership using the supported comparison contract.",
@@ -666,7 +666,7 @@
       "qualified": "Std::Collections::Contains",
       "signature": "fn Contains(values: string[], target: string) -> bool",
       "visibility": "public",
-      "line": 49,
+      "line": 66,
       "modifiers": [],
       "description": {
         "en": "Test membership using the supported comparison contract.",
@@ -721,7 +721,7 @@
       "qualified": "Std::Collections::IndexOf",
       "signature": "fn IndexOf<T>(values: T[], target: T) -> usize",
       "visibility": "public",
-      "line": 53,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Find the first matching position under this sequence's index contract.",
@@ -778,7 +778,7 @@
       "qualified": "Std::Collections::LastIndexOf",
       "signature": "fn LastIndexOf<T>(values: T[], target: T) -> usize",
       "visibility": "public",
-      "line": 57,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Find the last matching position under this sequence's index contract.",
@@ -835,7 +835,7 @@
       "qualified": "Std::Collections::FirstOr",
       "signature": "fn FirstOr<T>(values: T[], fallback: T) -> T",
       "visibility": "public",
-      "line": 61,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element, or the supplied fallback when empty.",
@@ -892,7 +892,7 @@
       "qualified": "Std::Collections::LastOr",
       "signature": "fn LastOr<T>(values: T[], fallback: T) -> T",
       "visibility": "public",
-      "line": 65,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element, or the supplied fallback when empty.",
@@ -937,7 +937,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn LastOr<T>(values: T[], fallback: T) -> T {\n            if (values.Empty()) {\n                return fallback;\n            }\n            return values.Last();\n        \n}",
+      "implementation": "fn LastOr<T>(values: T[], fallback: T) -> T {\n            if (values.Empty()) return fallback;\n            return values.Last();\n        \n}",
       "usage": "Std::Collections::LastOr<T>(values, fallback)"
     },
     {
@@ -949,7 +949,7 @@
       "qualified": "Std::Collections::GetOr",
       "signature": "fn GetOr<T>(values: T[], index: usize, fallback: T) -> T",
       "visibility": "public",
-      "line": 72,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected value or use the supplied fallback.",
@@ -1017,7 +1017,7 @@
       "qualified": "Std::Collections::Get",
       "signature": "fn Get<T>(values: T[], index: usize) -> Std::Option<T>",
       "visibility": "public",
-      "line": 76,
+      "line": 97,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -1074,7 +1074,7 @@
       "qualified": "Std::Collections::At",
       "signature": "fn At<T>(values: T[], index: usize) -> T",
       "visibility": "public",
-      "line": 80,
+      "line": 102,
       "modifiers": [],
       "description": {
         "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
@@ -1131,7 +1131,7 @@
       "qualified": "Std::Collections::First",
       "signature": "fn First<T>(values: T[]) -> Std::Option<T>",
       "visibility": "public",
-      "line": 84,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element using the declared empty-value contract.",
@@ -1177,7 +1177,7 @@
       "qualified": "Std::Collections::Last",
       "signature": "fn Last<T>(values: T[]) -> Std::Option<T>",
       "visibility": "public",
-      "line": 88,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element using the declared empty-value contract.",
@@ -1211,7 +1211,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Last<T>(values: T[]) -> Std::Option<T> {\n            if (values.Empty()) { return Std::None<T>(); }\n            return values.Get(values.Count() - 1usize);\n        \n}",
+      "implementation": "fn Last<T>(values: T[]) -> Std::Option<T> {\n            if (values.Empty()) return Std::None<T>();\n            return values.Get(values.Count() - 1usize);\n        \n}",
       "usage": "Std::Collections::Last<T>(values)"
     },
     {
@@ -1223,7 +1223,7 @@
       "qualified": "Std::Collections::Clone",
       "signature": "fn Clone<T>(values: T[]) -> T[]",
       "visibility": "public",
-      "line": 93,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
@@ -1269,7 +1269,7 @@
       "qualified": "Std::Collections::Slice",
       "signature": "fn Slice<T>(values: T[], start: usize) -> T[]",
       "visibility": "public",
-      "line": 97,
+      "line": 123,
       "modifiers": [],
       "description": {
         "en": "Select a bounded start/count region; count is not an end index.",
@@ -1326,7 +1326,7 @@
       "qualified": "Std::Collections::Slice",
       "signature": "fn Slice<T>(values: T[], start: usize, count: usize) -> T[]",
       "visibility": "public",
-      "line": 101,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Select a bounded start/count region; count is not an end index.",
@@ -1394,7 +1394,7 @@
       "qualified": "Std::Collections::Take",
       "signature": "fn Take<T>(values: T[], count: usize) -> T[]",
       "visibility": "public",
-      "line": 105,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Select up to the requested number of leading elements.",
@@ -1451,7 +1451,7 @@
       "qualified": "Std::Collections::Skip",
       "signature": "fn Skip<T>(values: T[], count: usize) -> T[]",
       "visibility": "public",
-      "line": 109,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Skip the requested leading elements and retain the remainder.",
@@ -1508,7 +1508,7 @@
       "qualified": "Std::Collections::Concat",
       "signature": "fn Concat<T>(left: T[], right: T[]) -> T[]",
       "visibility": "public",
-      "line": 113,
+      "line": 143,
       "modifiers": [],
       "description": {
         "en": "Combine sequences in source order into the declared result.",
@@ -1565,7 +1565,7 @@
       "qualified": "Std::Collections::Reversed",
       "signature": "fn Reversed<T>(values: T[]) -> T[]",
       "visibility": "public",
-      "line": 117,
+      "line": 148,
       "modifiers": [],
       "description": {
         "en": "Produce a copy in reverse sequence order.",
@@ -1611,7 +1611,7 @@
       "qualified": "Std::Collections::Join",
       "signature": "fn Join(values: string[], separator: string) -> string",
       "visibility": "public",
-      "line": 121,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -1666,7 +1666,7 @@
       "qualified": "Std::Collections::Pushed",
       "signature": "fn Pushed<T>(values: T[], value: T) -> T[]",
       "visibility": "public",
-      "line": 125,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Add an item according to the container's insertion convention.",
@@ -1723,7 +1723,7 @@
       "qualified": "Std::Collections::PushedFront",
       "signature": "fn PushedFront<T>(values: T[], value: T) -> T[]",
       "visibility": "public",
-      "line": 131,
+      "line": 165,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Insert an item at the front.",
@@ -1780,7 +1780,7 @@
       "qualified": "Std::Collections::Inserted",
       "signature": "fn Inserted<T>(values: T[], index: usize, value: T) -> T[]",
       "visibility": "public",
-      "line": 137,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Insert an item/value at the supplied position or into a set.",
@@ -1848,7 +1848,7 @@
       "qualified": "Std::Collections::Cleared",
       "signature": "fn Cleared<T>(values: T[]) -> T[]",
       "visibility": "public",
-      "line": 143,
+      "line": 179,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Clear the receiver or produce the cleared value as its signature specifies.",
@@ -1894,7 +1894,7 @@
       "qualified": "Std::Collections::RemovedAt",
       "signature": "fn RemovedAt<T>(values: T[], index: usize) -> T[]",
       "visibility": "public",
-      "line": 149,
+      "line": 186,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Remove the item at the supplied position.",
@@ -1951,7 +1951,7 @@
       "qualified": "Std::Collections::Removed",
       "signature": "fn Removed<T>(values: T[], value: T) -> T[]",
       "visibility": "public",
-      "line": 155,
+      "line": 193,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Remove the selected item/key according to the returned removal-status contract.",
@@ -2008,7 +2008,7 @@
       "qualified": "Std::Collections::Extended",
       "signature": "fn Extended<T>(values: T[], extra: T[]) -> T[]",
       "visibility": "public",
-      "line": 161,
+      "line": 200,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Append/merge the supplied contents into the target.",
@@ -2065,7 +2065,7 @@
       "qualified": "Std::Collections::Filled",
       "signature": "fn Filled<T>(values: T[], value: T) -> T[]",
       "visibility": "public",
-      "line": 167,
+      "line": 207,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Replace existing elements with the supplied value.",
@@ -2122,7 +2122,7 @@
       "qualified": "Std::Collections::Sorted",
       "signature": "fn Sorted<T>(values: T[]) -> T[]",
       "visibility": "public",
-      "line": 173,
+      "line": 214,
       "modifiers": [],
       "description": {
         "en": "Produce an ordered copy of the declared values.",
@@ -2168,7 +2168,7 @@
       "qualified": "Std::Collections::ContainsKey",
       "signature": "fn ContainsKey<K, V>(values: Dict<K, V>, key: K) -> bool",
       "visibility": "public",
-      "line": 177,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Test whether the supplied key exists.",
@@ -2226,7 +2226,7 @@
       "qualified": "Std::Collections::ContainsKey",
       "signature": "fn ContainsKey<V>(values: Dict<string, V>, key: string) -> bool",
       "visibility": "public",
-      "line": 181,
+      "line": 224,
       "modifiers": [],
       "description": {
         "en": "Test whether the supplied key exists.",
@@ -2283,7 +2283,7 @@
       "qualified": "Std::Collections::ContainsValue",
       "signature": "fn ContainsValue<K, V>(values: Dict<K, V>, target: V) -> bool",
       "visibility": "public",
-      "line": 185,
+      "line": 229,
       "modifiers": [],
       "description": {
         "en": "Test whether a matching value exists.",
@@ -2341,7 +2341,7 @@
       "qualified": "Std::Collections::Get",
       "signature": "fn Get<K, V>(values: Dict<K, V>, key: K) -> Std::Option<V>",
       "visibility": "public",
-      "line": 189,
+      "line": 234,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -2399,7 +2399,7 @@
       "qualified": "Std::Collections::At",
       "signature": "fn At<K, V>(values: Dict<K, V>, key: K) -> V",
       "visibility": "public",
-      "line": 193,
+      "line": 239,
       "modifiers": [],
       "description": {
         "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
@@ -2457,7 +2457,7 @@
       "qualified": "Std::Collections::GetOr",
       "signature": "fn GetOr<K, V>(values: Dict<K, V>, key: K, fallback: V) -> V",
       "visibility": "public",
-      "line": 197,
+      "line": 244,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected value or use the supplied fallback.",
@@ -2526,7 +2526,7 @@
       "qualified": "Std::Collections::TryGet",
       "signature": "fn TryGet<K, V>(values: Dict<K, V>, key: K, outValue: ref V) -> bool",
       "visibility": "public",
-      "line": 201,
+      "line": 249,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Retrieve the selected payload/element using this overload's checked or direct contract. Inspect status and output parameters.",
@@ -2595,7 +2595,7 @@
       "qualified": "Std::Collections::Keys",
       "signature": "fn Keys<K, V>(values: Dict<K, V>) -> K[]",
       "visibility": "public",
-      "line": 205,
+      "line": 254,
       "modifiers": [],
       "description": {
         "en": "Return the dictionary's keys under its traversal-order contract.",
@@ -2642,7 +2642,7 @@
       "qualified": "Std::Collections::Values",
       "signature": "fn Values<K, V>(values: Dict<K, V>) -> V[]",
       "visibility": "public",
-      "line": 209,
+      "line": 259,
       "modifiers": [],
       "description": {
         "en": "Return the stored values under the owner's traversal contract.",
@@ -2689,7 +2689,7 @@
       "qualified": "Std::Collections::Clone",
       "signature": "fn Clone<K, V>(values: Dict<K, V>) -> Dict<K, V>",
       "visibility": "public",
-      "line": 213,
+      "line": 264,
       "modifiers": [],
       "description": {
         "en": "Produce the declared copied value; stored object handles retain their normal identity contract.",
@@ -2736,7 +2736,7 @@
       "qualified": "Std::Collections::Merge",
       "signature": "fn Merge<K, V>(left: Dict<K, V>, right: Dict<K, V>) -> Dict<K, V>",
       "visibility": "public",
-      "line": 217,
+      "line": 269,
       "modifiers": [],
       "description": {
         "en": "Combine dictionaries; inspect duplicate-key precedence in the module contract.",
@@ -2794,7 +2794,7 @@
       "qualified": "Std::Collections::With",
       "signature": "fn With<K, V>(values: Dict<K, V>, key: K, value: V) -> Dict<K, V>",
       "visibility": "public",
-      "line": 221,
+      "line": 274,
       "modifiers": [],
       "description": {
         "en": "Produce a value containing the specified addition.",
@@ -2863,7 +2863,7 @@
       "qualified": "Std::Collections::With",
       "signature": "fn With<V>(values: Dict<string, V>, key: string, value: V) -> Dict<string, V>",
       "visibility": "public",
-      "line": 227,
+      "line": 281,
       "modifiers": [],
       "description": {
         "en": "Produce a value containing the specified addition.",
@@ -2931,7 +2931,7 @@
       "qualified": "Std::Collections::Extended",
       "signature": "fn Extended<K, V>(values: Dict<K, V>, extra: Dict<K, V>) -> Dict<K, V>",
       "visibility": "public",
-      "line": 231,
+      "line": 286,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Append/merge the supplied contents into the target.",
@@ -2989,7 +2989,7 @@
       "qualified": "Std::Collections::Cleared",
       "signature": "fn Cleared<K, V>(values: Dict<K, V>) -> Dict<K, V>",
       "visibility": "public",
-      "line": 237,
+      "line": 293,
       "modifiers": [],
       "description": {
         "en": "Copy-producing operation. Clear the receiver or produce the cleared value as its signature specifies.",
@@ -3036,7 +3036,7 @@
       "qualified": "Std::Collections::Without",
       "signature": "fn Without<K, V>(values: Dict<K, V>, key: K) -> Dict<K, V>",
       "visibility": "public",
-      "line": 243,
+      "line": 300,
       "modifiers": [],
       "description": {
         "en": "Produce a value without the specified member/bits.",
@@ -3094,7 +3094,7 @@
       "qualified": "Std::Collections::Without",
       "signature": "fn Without<V>(values: Dict<string, V>, key: string) -> Dict<string, V>",
       "visibility": "public",
-      "line": 249,
+      "line": 307,
       "modifiers": [],
       "description": {
         "en": "Produce a value without the specified member/bits.",
@@ -3151,7 +3151,7 @@
       "qualified": "Std::Collections::FirstKey",
       "signature": "fn FirstKey<K, V>(values: Tree<K, V>) -> K",
       "visibility": "public",
-      "line": 253,
+      "line": 312,
       "modifiers": [],
       "description": {
         "en": "Retrieve the smallest ordered key under the empty-tree contract.",
@@ -3198,7 +3198,7 @@
       "qualified": "Std::Collections::FirstValue",
       "signature": "fn FirstValue<K, V>(values: Tree<K, V>) -> V",
       "visibility": "public",
-      "line": 257,
+      "line": 317,
       "modifiers": [],
       "description": {
         "en": "Retrieve the value belonging to the smallest key.",
@@ -3245,7 +3245,7 @@
       "qualified": "Std::Collections::LastKey",
       "signature": "fn LastKey<K, V>(values: Tree<K, V>) -> K",
       "visibility": "public",
-      "line": 261,
+      "line": 322,
       "modifiers": [],
       "description": {
         "en": "Retrieve the largest ordered key under the empty-tree contract.",
@@ -3292,7 +3292,7 @@
       "qualified": "Std::Collections::LastValue",
       "signature": "fn LastValue<K, V>(values: Tree<K, V>) -> V",
       "visibility": "public",
-      "line": 265,
+      "line": 327,
       "modifiers": [],
       "description": {
         "en": "Retrieve the value belonging to the largest key.",
@@ -3339,7 +3339,7 @@
       "qualified": "Std::Collections::FloorKeyOr",
       "signature": "fn FloorKeyOr<K, V>(values: Tree<K, V>, key: K, fallback: K) -> K",
       "visibility": "public",
-      "line": 269,
+      "line": 332,
       "modifiers": [],
       "description": {
         "en": "Find the greatest key not exceeding the request, or return the fallback.",
@@ -3408,7 +3408,7 @@
       "qualified": "Std::Collections::CeilKeyOr",
       "signature": "fn CeilKeyOr<K, V>(values: Tree<K, V>, key: K, fallback: K) -> K",
       "visibility": "public",
-      "line": 273,
+      "line": 337,
       "modifiers": [],
       "description": {
         "en": "Find the smallest key not below the request, or return the fallback.",
@@ -3477,7 +3477,7 @@
       "qualified": "Std::Array",
       "signature": "type Array<T> = Collections::Array<T>",
       "visibility": "public",
-      "line": 277,
+      "line": 343,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3503,7 +3503,7 @@
       "qualified": "Std::Dictionary",
       "signature": "type Dictionary<K, V> = Collections::Dictionary<K, V>",
       "visibility": "public",
-      "line": 278,
+      "line": 345,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3530,7 +3530,7 @@
       "qualified": "Std::OrderedDictionary",
       "signature": "type OrderedDictionary<K, V> = Collections::OrderedDictionary<K, V>",
       "visibility": "public",
-      "line": 279,
+      "line": 347,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

@@ -1,15 +1,19 @@
 use Std::Result as Results;
 
-realm Std {
-    realm Unicode {
+realm Std
+{
+    realm Unicode
+    {
         using cpp::header("std_unicode.h");
 
-        component DecodeError {
-            byteOffset: usize;
+        component DecodeError
+        {
+            public byteOffset: usize;
         }
 
         [Type(u8)]
-        enum NormalizationForm {
+        enum NormalizationForm
+        {
             nfc = 0u8,
             nfd = 1u8,
             nfkc = 2u8,
@@ -91,117 +95,100 @@ realm Std {
         [Native, CppName(wio::runtime::std_unicode::TryNormalize)]
         fn TryNormalizeNative(value: string, form: NormalizationForm, output: ref string) -> bool;
 
-        fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string> {
+        fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string>
+        {
             mut output = "";
-            if (TryNormalizeNative(value, form, ref output)) {
-                return Std::Ok(output);
-            }
-            return Std::Err<string>(Std::MakeResultError(
-                Std::ResultDomain::runtime, 5, "Unicode normalization failed: invalid UTF-8 or form."
-            ));
+            if (TryNormalizeNative(value, form, ref output)) return Std::Ok(output);
+            return Std::Err<string>(
+                Std::MakeResultError(Std::ResultDomain::runtime, 5, "Unicode normalization failed: invalid UTF-8 or form.")
+            );
         }
 
-        fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text> {
+        fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text>
+        {
             let normalized = Normalize(ToUtf8(value), form);
-            if (normalized.IsError()) {
-                return Std::Err<text>(normalized.ErrorValue());
-            }
+            if (normalized.IsError()) return Std::Err<text>(normalized.ErrorValue());
             return Std::Ok(FromUtf8Native(normalized.Value()));
         }
 
-        fn NormalizeNfc(value: string) -> Std::Result<string> {
+        fn NormalizeNfc(value: string) -> Std::Result<string>
+        {
             return Normalize(value, NormalizationForm::nfc);
         }
-        fn NormalizeNfd(value: string) -> Std::Result<string> {
+
+        fn NormalizeNfd(value: string) -> Std::Result<string>
+        {
             return Normalize(value, NormalizationForm::nfd);
         }
-        fn NormalizeNfkc(value: string) -> Std::Result<string> {
+
+        fn NormalizeNfkc(value: string) -> Std::Result<string>
+        {
             return Normalize(value, NormalizationForm::nfkc);
         }
-        fn NormalizeNfkd(value: string) -> Std::Result<string> {
+
+        fn NormalizeNfkd(value: string) -> Std::Result<string>
+        {
             return Normalize(value, NormalizationForm::nfkd);
         }
-        fn IsNormalized(value: string, form: NormalizationForm) -> bool {
+
+        fn IsNormalized(value: string, form: NormalizationForm) -> bool
+        {
             let normalized = Normalize(value, form);
             return normalized.IsOk() and normalized.Value() == value;
         }
 
-        fn FromUtf8(value: string) -> Std::Result<text> {
-            if (IsValidUtf8(value)) {
-                return Std::Ok(FromUtf8Native(value));
-            }
-            return Std::Err<text>(Std::MakeResultError(
-                Std::ResultDomain::runtime, 1, "Invalid UTF-8 text."
-            ));
+        fn FromUtf8(value: string) -> Std::Result<text>
+        {
+            if (IsValidUtf8(value)) return Std::Ok(FromUtf8Native(value));
+            return Std::Err<text>(Std::MakeResultError(Std::ResultDomain::runtime, 1, "Invalid UTF-8 text."));
         }
 
-        fn FromUtf16(value: u16[]) -> Std::Result<text> {
+        fn FromUtf16(value: u16[]) -> Std::Result<text>
+        {
             mut output = "";
             mut errorIndex: usize = 0usize;
-            if (TryDecodeUtf16Native(value, ref output, ref errorIndex)) {
-                return Std::Ok(FromUtf8Native(output));
-            }
-            return Std::Err<text>(Std::MakeResultError(
-                Std::ResultDomain::runtime,
-                3,
-                $"Invalid UTF-16 at code-unit index ${errorIndex}."
-            ));
+            if (TryDecodeUtf16Native(value, ref output, ref errorIndex)) return Std::Ok(FromUtf8Native(output));
+            return Std::Err<text>(Std::MakeResultError(Std::ResultDomain::runtime, 3, $"Invalid UTF-16 at code-unit index ${errorIndex}."));
         }
 
-        fn ToUtf16(value: text) -> u16[] {
+        fn ToUtf16(value: text) -> u16[]
+        {
             return ToUtf16Native(ToUtf8(value));
         }
 
-        fn FromUtf32(value: u32[]) -> Std::Result<text> {
+        fn FromUtf32(value: u32[]) -> Std::Result<text>
+        {
             mut output = "";
             mut errorIndex: usize = 0usize;
-            if (TryEncodeNative(value, ref output, ref errorIndex)) {
-                return Std::Ok(FromUtf8Native(output));
-            }
-            return Std::Err<text>(Std::MakeResultError(
-                Std::ResultDomain::runtime,
-                4,
-                $"Invalid UTF-32 scalar at index ${errorIndex}."
-            ));
+            if (TryEncodeNative(value, ref output, ref errorIndex)) return Std::Ok(FromUtf8Native(output));
+            return Std::Err<text>(Std::MakeResultError(Std::ResultDomain::runtime, 4, $"Invalid UTF-32 scalar at index ${errorIndex}."));
         }
 
-        fn ToUtf32(value: text) -> u32[] {
+        fn ToUtf32(value: text) -> u32[]
+        {
             return value.CodePoints();
         }
 
-        fn Decode(value: string) -> Std::Result<u32[]> {
+        fn Decode(value: string) -> Std::Result<u32[]>
+        {
             mut output: u32[] = [];
             mut errorOffset: usize = 0usize;
-            if (TryDecodeNative(value, ref output, ref errorOffset)) {
-                return Std::Ok(output);
-            }
-            return Std::Err<u32[]>(Std::MakeResultError(
-                Std::ResultDomain::runtime,
-                1,
-                $"Invalid UTF-8 at byte ${errorOffset}."
-            ));
+            if (TryDecodeNative(value, ref output, ref errorOffset)) return Std::Ok(output);
+            return Std::Err<u32[]>(Std::MakeResultError(Std::ResultDomain::runtime, 1, $"Invalid UTF-8 at byte ${errorOffset}."));
         }
 
-        fn Encode(value: u32[]) -> Std::Result<string> {
+        fn Encode(value: u32[]) -> Std::Result<string>
+        {
             mut output = "";
             mut errorIndex: usize = 0usize;
-            if (TryEncodeNative(value, ref output, ref errorIndex)) {
-                return Std::Ok(output);
-            }
-            return Std::Err<string>(Std::MakeResultError(
-                Std::ResultDomain::runtime,
-                2,
-                $"Invalid Unicode scalar at index ${errorIndex}."
-            ));
+            if (TryEncodeNative(value, ref output, ref errorIndex)) return Std::Ok(output);
+            return Std::Err<string>(Std::MakeResultError(Std::ResultDomain::runtime, 2, $"Invalid Unicode scalar at index ${errorIndex}."));
         }
 
-        fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult {
-            if (TryAppendCodePoint(value, codePoint)) {
-                return Std::OkUnit();
-            }
-            return Std::ErrUnit(Std::MakeResultError(
-                Std::ResultDomain::runtime, 2, "Invalid Unicode scalar value."
-            ));
+        fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult
+        {
+            if (TryAppendCodePoint(value, codePoint)) return Std::OkUnit();
+            return Std::ErrUnit(Std::MakeResultError(Std::ResultDomain::runtime, 2, "Invalid Unicode scalar value."));
         }
     }
 }

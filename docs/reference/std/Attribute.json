@@ -2,7 +2,7 @@
   "name": "Attribute",
   "baseline": "0.21.2",
   "sourcePath": "std/Attribute.wio",
-  "sourceSha256": "a3967e726b11395b02d7d70953de6ab22d6e617bd26b4eb2eb688e39f37f93a9",
+  "sourceSha256": "9d40e2c1da8b53309d4a7e70d9b13385f9304915056a92113cb8b9231679646b",
   "overview": {
     "en": "Public compile-time declarations for attribute targets, retention, policy, composition, validation, derivation and behavioral phases.",
     "tr": "Attribute hedefi, retention, politika, birleştirme, doğrulama, türetme ve davranış aşamaları için genel compile-time bildirimler."
@@ -46,7 +46,7 @@
       "qualified": "Std::Attribute",
       "signature": "realm Attribute",
       "visibility": "public",
-      "line": 5,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Attribute::Target",
       "signature": "enum Target",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Attribute::Target::module",
       "signature": "module",
       "visibility": "public",
-      "line": 7,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -118,7 +118,7 @@
       "qualified": "Std::Attribute::Target::import_scope",
       "signature": "import_scope",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -142,7 +142,7 @@
       "qualified": "Std::Attribute::Target::type",
       "signature": "type",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -166,7 +166,7 @@
       "qualified": "Std::Attribute::Target::function",
       "signature": "function",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -190,7 +190,7 @@
       "qualified": "Std::Attribute::Target::method",
       "signature": "method",
       "visibility": "public",
-      "line": 11,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -214,7 +214,7 @@
       "qualified": "Std::Attribute::Target::constructor",
       "signature": "constructor",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -238,7 +238,7 @@
       "qualified": "Std::Attribute::Target::component",
       "signature": "component",
       "visibility": "public",
-      "line": 13,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -262,7 +262,7 @@
       "qualified": "Std::Attribute::Target::object",
       "signature": "object",
       "visibility": "public",
-      "line": 14,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -286,7 +286,7 @@
       "qualified": "Std::Attribute::Target::interface",
       "signature": "interface",
       "visibility": "public",
-      "line": 15,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -310,7 +310,7 @@
       "qualified": "Std::Attribute::Target::extension",
       "signature": "extension",
       "visibility": "public",
-      "line": 16,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -334,7 +334,7 @@
       "qualified": "Std::Attribute::Target::field",
       "signature": "field",
       "visibility": "public",
-      "line": 17,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -358,7 +358,7 @@
       "qualified": "Std::Attribute::Target::variable",
       "signature": "variable",
       "visibility": "public",
-      "line": 18,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -382,7 +382,7 @@
       "qualified": "Std::Attribute::Target::parameter",
       "signature": "parameter",
       "visibility": "public",
-      "line": 19,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -406,7 +406,7 @@
       "qualified": "Std::Attribute::Target::generic_parameter",
       "signature": "generic_parameter",
       "visibility": "public",
-      "line": 20,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -430,7 +430,7 @@
       "qualified": "Std::Attribute::Target::enum_type",
       "signature": "enum_type",
       "visibility": "public",
-      "line": 21,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -454,7 +454,7 @@
       "qualified": "Std::Attribute::Target::enum_case",
       "signature": "enum_case",
       "visibility": "public",
-      "line": 22,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -478,7 +478,7 @@
       "qualified": "Std::Attribute::Target::flagset",
       "signature": "flagset",
       "visibility": "public",
-      "line": 23,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -502,7 +502,7 @@
       "qualified": "Std::Attribute::Target::flag",
       "signature": "flag",
       "visibility": "public",
-      "line": 24,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -526,7 +526,7 @@
       "qualified": "Std::Attribute::Target::realm",
       "signature": "realm",
       "visibility": "public",
-      "line": 25,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -550,7 +550,7 @@
       "qualified": "Std::Attribute::Target::application",
       "signature": "application",
       "visibility": "public",
-      "line": 26,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -574,7 +574,7 @@
       "qualified": "Std::Attribute::Target::system",
       "signature": "system",
       "visibility": "public",
-      "line": 27,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -598,7 +598,7 @@
       "qualified": "Std::Attribute::Target::handler",
       "signature": "handler",
       "visibility": "public",
-      "line": 28,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -622,7 +622,7 @@
       "qualified": "Std::Attribute::Target::generated",
       "signature": "generated",
       "visibility": "public",
-      "line": 29,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -646,7 +646,7 @@
       "qualified": "Std::Attribute::Retention",
       "signature": "enum Retention",
       "visibility": "public",
-      "line": 32,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -670,7 +670,7 @@
       "qualified": "Std::Attribute::Retention::source",
       "signature": "source",
       "visibility": "public",
-      "line": 33,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -694,7 +694,7 @@
       "qualified": "Std::Attribute::Retention::compile",
       "signature": "compile",
       "visibility": "public",
-      "line": 34,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -718,7 +718,7 @@
       "qualified": "Std::Attribute::Retention::runtime",
       "signature": "runtime",
       "visibility": "public",
-      "line": 35,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -742,7 +742,7 @@
       "qualified": "Std::Attribute::Purpose",
       "signature": "enum Purpose",
       "visibility": "public",
-      "line": 38,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -766,7 +766,7 @@
       "qualified": "Std::Attribute::Purpose::metadata",
       "signature": "metadata",
       "visibility": "public",
-      "line": 39,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -790,7 +790,7 @@
       "qualified": "Std::Attribute::Purpose::validation",
       "signature": "validation",
       "visibility": "public",
-      "line": 40,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -814,7 +814,7 @@
       "qualified": "Std::Attribute::Purpose::derive",
       "signature": "derive",
       "visibility": "public",
-      "line": 41,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -838,7 +838,7 @@
       "qualified": "Std::Attribute::Purpose::behavior",
       "signature": "behavior",
       "visibility": "public",
-      "line": 42,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -862,7 +862,7 @@
       "qualified": "Std::Attribute::Phase",
       "signature": "enum Phase",
       "visibility": "public",
-      "line": 45,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -886,7 +886,7 @@
       "qualified": "Std::Attribute::Phase::pre",
       "signature": "pre",
       "visibility": "public",
-      "line": 46,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -910,7 +910,7 @@
       "qualified": "Std::Attribute::Phase::post",
       "signature": "post",
       "visibility": "public",
-      "line": 47,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -934,7 +934,7 @@
       "qualified": "Std::Attribute::Phase::finally",
       "signature": "finally",
       "visibility": "public",
-      "line": 48,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -958,7 +958,7 @@
       "qualified": "Std::Attribute::Phase::around",
       "signature": "around",
       "visibility": "public",
-      "line": 49,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -982,7 +982,7 @@
       "qualified": "Std::Attribute::Validator",
       "signature": "interface Validator<TTarget>",
       "visibility": "public",
-      "line": 68,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -1008,7 +1008,7 @@
       "qualified": "Std::Attribute::DeriveProcessor",
       "signature": "interface DeriveProcessor<TTarget>",
       "visibility": "public",
-      "line": 69,
+      "line": 79,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -1034,7 +1034,7 @@
       "qualified": "Std::Attribute::PreProcessor",
       "signature": "interface PreProcessor",
       "visibility": "public",
-      "line": 70,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -1058,7 +1058,7 @@
       "qualified": "Std::Attribute::PostProcessor",
       "signature": "interface PostProcessor",
       "visibility": "public",
-      "line": 71,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -1082,7 +1082,7 @@
       "qualified": "Std::Attribute::FinallyProcessor",
       "signature": "interface FinallyProcessor",
       "visibility": "public",
-      "line": 72,
+      "line": 91,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -1106,7 +1106,7 @@
       "qualified": "Std::Attribute::AroundProcessor",
       "signature": "interface AroundProcessor",
       "visibility": "public",
-      "line": 73,
+      "line": 95,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -1130,7 +1130,7 @@
       "qualified": "Std::Attribute::Targets",
       "signature": "attribute Targets(values: string[]) for attribute retain compile",
       "visibility": "public",
-      "line": 76,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Restrict legal declaration targets.",
@@ -1174,7 +1174,7 @@
       "qualified": "Std::Attribute::Source",
       "signature": "attribute Source() for attribute retain compile",
       "visibility": "public",
-      "line": 77,
+      "line": 102,
       "modifiers": [],
       "description": {
         "en": "Retain metadata in source only.",
@@ -1206,7 +1206,7 @@
       "qualified": "Std::Attribute::Compile",
       "signature": "attribute Compile() for attribute retain compile",
       "visibility": "public",
-      "line": 78,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Retain metadata for compilation, not runtime reflection.",
@@ -1238,7 +1238,7 @@
       "qualified": "Std::Attribute::Runtime",
       "signature": "attribute Runtime() for attribute retain compile",
       "visibility": "public",
-      "line": 79,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Retain supported metadata for runtime reflection.",
@@ -1270,7 +1270,7 @@
       "qualified": "Std::Attribute::Repeatable",
       "signature": "attribute Repeatable() for attribute retain compile",
       "visibility": "public",
-      "line": 80,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Allow repeated applications subject to cardinality/conflicts.",
@@ -1302,7 +1302,7 @@
       "qualified": "Std::Attribute::Inherited",
       "signature": "attribute Inherited() for attribute retain compile",
       "visibility": "public",
-      "line": 81,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Apply the supported attribute inheritance policy.",
@@ -1334,7 +1334,7 @@
       "qualified": "Std::Attribute::Scoped",
       "signature": "attribute Scoped() for attribute retain compile",
       "visibility": "public",
-      "line": 82,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Allow lexical activation through using.",
@@ -1366,7 +1366,7 @@
       "qualified": "Std::Attribute::Requires",
       "signature": "attribute Requires(values: string[]) for attribute retain compile",
       "visibility": "public",
-      "line": 83,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Require every named companion in the effective attribute set.",
@@ -1410,7 +1410,7 @@
       "qualified": "Std::Attribute::RequiresAny",
       "signature": "attribute RequiresAny(values: string[]) for attribute retain compile",
       "visibility": "public",
-      "line": 84,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Require at least one named companion.",
@@ -1454,7 +1454,7 @@
       "qualified": "Std::Attribute::Conflicts",
       "signature": "attribute Conflicts(values: string[]) for attribute retain compile",
       "visibility": "public",
-      "line": 85,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Reject coexistence with named attributes.",
@@ -1498,7 +1498,7 @@
       "qualified": "Std::Attribute::OnlyWith",
       "signature": "attribute OnlyWith(values: string[]) for attribute retain compile",
       "visibility": "public",
-      "line": 86,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Restrict compatible companions to this allow-list.",
@@ -1542,7 +1542,7 @@
       "qualified": "Std::Attribute::Exclusive",
       "signature": "attribute Exclusive(group: string) for attribute retain compile repeatable",
       "visibility": "public",
-      "line": 87,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Join an exclusive group; competing attributes cannot coexist.",
@@ -1586,7 +1586,7 @@
       "qualified": "Std::Attribute::Cardinality",
       "signature": "attribute Cardinality(min: usize = 0usize, max: usize = 1usize) for attribute retain compile",
       "visibility": "public",
-      "line": 88,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Bound the effective application count by min and max.",
@@ -1641,7 +1641,7 @@
       "qualified": "Std::Attribute::Before",
       "signature": "attribute Before(values: string[]) for attribute retain compile",
       "visibility": "public",
-      "line": 89,
+      "line": 126,
       "modifiers": [],
       "description": {
         "en": "Order a processor before named processors; cycles reject.",
@@ -1685,7 +1685,7 @@
       "qualified": "Std::Attribute::After",
       "signature": "attribute After(values: any[]) for attribute | handler retain compile",
       "visibility": "public",
-      "line": 93,
+      "line": 131,
       "modifiers": [],
       "description": {
         "en": "Order processors or application stages after declared dependencies.",
@@ -1729,7 +1729,7 @@
       "qualified": "Std::Attribute::Implies",
       "signature": "attribute Implies(values: string[]) for attribute retain compile",
       "visibility": "public",
-      "line": 94,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Expand implied attributes before validation; cycles reject.",
@@ -1773,7 +1773,7 @@
       "qualified": "Std::Attribute::Processor",
       "signature": "attribute Processor(processorType: string) for attribute retain compile repeatable",
       "visibility": "public",
-      "line": 95,
+      "line": 135,
       "modifiers": [],
       "description": {
         "en": "Bind a processor implementing a checked capability interface.",
@@ -1817,7 +1817,7 @@
       "qualified": "Std::Attribute::DeriveMember",
       "signature": "attribute DeriveMember(name: string = \"\") for method retain compile",
       "visibility": "public",
-      "line": 101,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Expose a checked generated method, hiding its first target receiver; layout is unchanged.",
@@ -1861,7 +1861,7 @@
       "qualified": "Std::Attribute::ReadOnly",
       "signature": "attribute ReadOnly()",
       "visibility": "public",
-      "line": 106,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Restrict external member writes, not all reachable object mutation.",
@@ -1893,7 +1893,7 @@
       "qualified": "Std::Attribute::Default",
       "signature": "attribute Default()",
       "visibility": "public",
-      "line": 109,
+      "line": 150,
       "modifiers": [],
       "description": {
         "en": "Select declaration-local default access under compiler structural rules.",
@@ -1925,7 +1925,7 @@
       "qualified": "Std::Attribute::NoDefaultCtor",
       "signature": "attribute NoDefaultCtor()",
       "visibility": "public",
-      "line": 112,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Suppress implicit default constructor generation.",
@@ -1957,7 +1957,7 @@
       "qualified": "Std::Attribute::GenerateCtors",
       "signature": "attribute GenerateCtors()",
       "visibility": "public",
-      "line": 115,
+      "line": 156,
       "modifiers": [],
       "description": {
         "en": "Generate missing supported standard constructor forms.",
@@ -1989,7 +1989,7 @@
       "qualified": "Std::Attribute::From",
       "signature": "attribute From(sourceType: string)",
       "visibility": "public",
-      "line": 118,
+      "line": 159,
       "modifiers": [],
       "description": {
         "en": "Declare checked object/interface base relationships.",
@@ -2033,7 +2033,7 @@
       "qualified": "Std::Attribute::Trust",
       "signature": "attribute Trust()",
       "visibility": "public",
-      "line": 121,
+      "line": 162,
       "modifiers": [],
       "description": {
         "en": "Grant explicitly declared trusted type access, not arbitrary memory reinterpretation.",
@@ -2065,7 +2065,7 @@
       "qualified": "Std::Attribute::Final",
       "signature": "attribute Final()",
       "visibility": "public",
-      "line": 124,
+      "line": 165,
       "modifiers": [],
       "description": {
         "en": "Prevent the supported inheritance or override operation.",
@@ -2097,7 +2097,7 @@
       "qualified": "Std::Attribute::Type",
       "signature": "attribute Type(underlyingType: string)",
       "visibility": "public",
-      "line": 127,
+      "line": 168,
       "modifiers": [],
       "description": {
         "en": "Choose enum/flagset underlying integer representation.",
@@ -2141,13 +2141,13 @@
       "qualified": "Std::Attribute::Native",
       "signature": "attribute Native()",
       "visibility": "public",
-      "line": 131,
+      "line": 171,
       "modifiers": [],
       "description": {
         "en": "Bind a foreign implementation; conflicts with Export.",
         "tr": "Yabancı uygulamayı bağlar; Export ile çakışır."
       },
-      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\", \"interface\", \"enum\", \"flagset\")]\n        [Conflicts(\"Export\")]",
+      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\", \"interface\", \"enum\", \"flagset\"), Conflicts(\"Export\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2173,7 +2173,7 @@
       "qualified": "Std::Attribute::CppHeader",
       "signature": "attribute CppHeader(path: string)",
       "visibility": "public",
-      "line": 134,
+      "line": 174,
       "modifiers": [],
       "description": {
         "en": "Add the C/C++ header to native compilation context.",
@@ -2217,13 +2217,13 @@
       "qualified": "Std::Attribute::CppName",
       "signature": "attribute CppName(name: string)",
       "visibility": "public",
-      "line": 138,
+      "line": 177,
       "modifiers": [],
       "description": {
         "en": "Map to the exact foreign/export symbol under the declared policy.",
         "tr": "Bildirilen politikayla tam yabancı/export sembol adına eşler."
       },
-      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\", \"interface\", \"enum\", \"flagset\")]\n        [RequiresAny(\"Native\", \"Export\")]",
+      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\", \"interface\", \"enum\", \"flagset\"), RequiresAny(\"Native\", \"Export\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2261,7 +2261,7 @@
       "qualified": "Std::Attribute::NativeCallback",
       "signature": "attribute NativeCallback(lifetime: string = \"call\", thread: string = \"caller\")",
       "visibility": "public",
-      "line": 144,
+      "line": 183,
       "modifiers": [],
       "description": {
         "en": "Declare call/retained lifetime and caller/any thread affinity.",
@@ -2316,7 +2316,7 @@
       "qualified": "Std::Attribute::NativeConsume",
       "signature": "attribute NativeConsume()",
       "visibility": "public",
-      "line": 150,
+      "line": 189,
       "modifiers": [],
       "description": {
         "en": "Transfer one owning invocation claim; raw opaque, callback and ref/view are excluded.",
@@ -2348,7 +2348,7 @@
       "qualified": "Std::Attribute::Instantiate",
       "signature": "attribute Instantiate(typeArguments: string[])",
       "visibility": "public",
-      "line": 153,
+      "line": 192,
       "modifiers": [],
       "description": {
         "en": "Enumerate concrete bindings for finite native/export ABI generation.",
@@ -2392,7 +2392,7 @@
       "qualified": "Std::Attribute::Specialize",
       "signature": "attribute Specialize(typeArguments: string[])",
       "visibility": "public",
-      "line": 156,
+      "line": 195,
       "modifiers": [],
       "description": {
         "en": "Select an exact or partial generic object/component pattern.",
@@ -2436,7 +2436,7 @@
       "qualified": "Std::Attribute::Apply",
       "signature": "attribute Apply(constraints: string[])",
       "visibility": "public",
-      "line": 159,
+      "line": 198,
       "modifiers": [],
       "description": {
         "en": "Constrain generic bindings using checked constraint rows.",
@@ -2480,13 +2480,13 @@
       "qualified": "Std::Attribute::Export",
       "signature": "attribute Export()",
       "visibility": "public",
-      "line": 163,
+      "line": 201,
       "modifiers": [],
       "description": {
         "en": "Expose supported Wio declarations to a host; conflicts with Native.",
         "tr": "Desteklenen Wio bildirimlerini host'a açar; Native ile çakışır."
       },
-      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\")]\n        [Conflicts(\"Native\")]",
+      "attributes": "[Targets(\"fn\", \"method\", \"component\", \"object\"), Conflicts(\"Native\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2512,13 +2512,13 @@
       "qualified": "Std::Attribute::Command",
       "signature": "attribute Command(name: string)",
       "visibility": "public",
-      "line": 168,
+      "line": 204,
       "modifiers": [],
       "description": {
         "en": "Register a command; requires Export and conflicts with Event.",
         "tr": "Command kaydeder; Export ister ve Event ile çakışır."
       },
-      "attributes": "[Targets(\"fn\")]\n        [Requires(\"Export\")]\n        [Conflicts(\"Event\")]",
+      "attributes": "[Targets(\"fn\"), Requires(\"Export\"), Conflicts(\"Event\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2556,13 +2556,13 @@
       "qualified": "Std::Attribute::Event",
       "signature": "attribute Event(name: string)",
       "visibility": "public",
-      "line": 173,
+      "line": 207,
       "modifiers": [],
       "description": {
         "en": "Register an event; requires Export and conflicts with Command.",
         "tr": "Event kaydeder; Export ister ve Command ile çakışır."
       },
-      "attributes": "[Targets(\"fn\")]\n        [Requires(\"Export\")]\n        [Conflicts(\"Command\")]",
+      "attributes": "[Targets(\"fn\"), Requires(\"Export\"), Conflicts(\"Command\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2600,7 +2600,7 @@
       "qualified": "Std::Attribute::ModuleApiVersion",
       "signature": "attribute ModuleApiVersion()",
       "visibility": "public",
-      "line": 176,
+      "line": 210,
       "modifiers": [],
       "description": {
         "en": "Bind the checked module API version hook.",
@@ -2632,7 +2632,7 @@
       "qualified": "Std::Attribute::ModuleLoad",
       "signature": "attribute ModuleLoad()",
       "visibility": "public",
-      "line": 179,
+      "line": 213,
       "modifiers": [],
       "description": {
         "en": "Bind post-load startup; do not wait for threads under DLL loader lock.",
@@ -2664,7 +2664,7 @@
       "qualified": "Std::Attribute::ModuleUpdate",
       "signature": "attribute ModuleUpdate()",
       "visibility": "public",
-      "line": 182,
+      "line": 216,
       "modifiers": [],
       "description": {
         "en": "Bind the module update hook with its checked signature.",
@@ -2696,7 +2696,7 @@
       "qualified": "Std::Attribute::ModuleUnload",
       "signature": "attribute ModuleUnload()",
       "visibility": "public",
-      "line": 185,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Bind module shutdown; live leases still govern code lifetime.",
@@ -2728,7 +2728,7 @@
       "qualified": "Std::Attribute::ModuleSaveState",
       "signature": "attribute ModuleSaveState()",
       "visibility": "public",
-      "line": 188,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Bind explicit reload-state serialization.",
@@ -2760,7 +2760,7 @@
       "qualified": "Std::Attribute::ModuleRestoreState",
       "signature": "attribute ModuleRestoreState()",
       "visibility": "public",
-      "line": 191,
+      "line": 225,
       "modifiers": [],
       "description": {
         "en": "Bind explicit state restoration, not arbitrary heap copying.",
@@ -2792,13 +2792,13 @@
       "qualified": "Std::Attribute::Start",
       "signature": "attribute Start()",
       "visibility": "public",
-      "line": 199,
+      "line": 232,
       "modifiers": [],
       "description": {
         "en": "Bind a synchronous unit startup handler.",
         "tr": "Senkron unit başlangıç handler'ını bağlar."
       },
-      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Update\", \"Close\")]",
+      "attributes": "[Targets(\"handler\"), Conflicts(\"Update\", \"Close\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2824,13 +2824,13 @@
       "qualified": "Std::Attribute::Update",
       "signature": "attribute Update()",
       "visibility": "public",
-      "line": 203,
+      "line": 235,
       "modifiers": [],
       "description": {
         "en": "Bind a synchronous unit update handler with optional f64 delta.",
         "tr": "İsteğe bağlı f64 delta alan senkron unit update handler'ını bağlar."
       },
-      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Start\", \"Close\")]",
+      "attributes": "[Targets(\"handler\"), Conflicts(\"Start\", \"Close\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2856,13 +2856,13 @@
       "qualified": "Std::Attribute::Close",
       "signature": "attribute Close()",
       "visibility": "public",
-      "line": 207,
+      "line": 238,
       "modifiers": [],
       "description": {
         "en": "Bind a synchronous unit shutdown handler.",
         "tr": "Senkron unit kapanış handler'ını bağlar."
       },
-      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Start\", \"Update\")]",
+      "attributes": "[Targets(\"handler\"), Conflicts(\"Start\", \"Update\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2888,7 +2888,7 @@
       "qualified": "Std::Attribute::Fixed",
       "signature": "attribute Fixed(hz: f64)",
       "visibility": "public",
-      "line": 210,
+      "line": 241,
       "modifiers": [],
       "description": {
         "en": "Accumulate delta and execute fixed 1/hz steps; hz must be positive.",
@@ -2932,13 +2932,13 @@
       "qualified": "Std::Attribute::Main",
       "signature": "attribute Main()",
       "visibility": "public",
-      "line": 214,
+      "line": 244,
       "modifiers": [],
       "description": {
         "en": "Require main-thread-affine handler execution.",
         "tr": "Handler'ın main thread üzerinde çalışmasını zorunlu kılar."
       },
-      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Worker\")]",
+      "attributes": "[Targets(\"handler\"), Conflicts(\"Worker\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -2964,13 +2964,13 @@
       "qualified": "Std::Attribute::Worker",
       "signature": "attribute Worker()",
       "visibility": "public",
-      "line": 218,
+      "line": 247,
       "modifiers": [],
       "description": {
         "en": "Reserved; current use rejects until cross-thread borrow scheduling exists.",
         "tr": "Ayrılmıştır; thread arası borrow zamanlama uygulanana kadar kullanım reddedilir."
       },
-      "attributes": "[Targets(\"handler\")]\n        [Conflicts(\"Main\")]",
+      "attributes": "[Targets(\"handler\"), Conflicts(\"Main\")]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],

@@ -2,7 +2,7 @@
   "name": "Path",
   "baseline": "0.21.2",
   "sourcePath": "std/Path.wio",
-  "sourceSha256": "6d38db0b1aa681141a3f68f6eb4eedae72430e2f6b88544ee9bfe40325a3eb96",
+  "sourceSha256": "e2ebc466f9f680b68ea06699b27600cb727707e6e9abb363e950b9769b3bf5f0",
   "overview": {
     "en": "Path joining, normalization, components, absolute/relative/canonical resolution and filesystem equivalence.",
     "tr": "Yol birleştirme, normalize etme, bileşenler, absolute/relative/canonical çözümleme ve dosya sistemi eşdeğerliği."
@@ -48,7 +48,7 @@
       "qualified": "Std::Path",
       "signature": "realm Path",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Path::IsAbsolute",
       "signature": "fn IsAbsolute(path: string) -> bool",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Test lexical absolute-path form.",
@@ -116,7 +116,7 @@
       "qualified": "Std::Path::FileName",
       "signature": "fn FileName(path: string) -> string",
       "visibility": "public",
-      "line": 11,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Extract the final filename component.",
@@ -160,7 +160,7 @@
       "qualified": "Std::Path::Stem",
       "signature": "fn Stem(path: string) -> string",
       "visibility": "public",
-      "line": 14,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Extract the filename stem under the platform path rules.",
@@ -204,7 +204,7 @@
       "qualified": "Std::Path::Extension",
       "signature": "fn Extension(path: string) -> string",
       "visibility": "public",
-      "line": 17,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Extract the filename extension.",
@@ -248,7 +248,7 @@
       "qualified": "Std::Path::RootName",
       "signature": "fn RootName(path: string) -> string",
       "visibility": "public",
-      "line": 20,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Extract the platform root-name component.",
@@ -292,7 +292,7 @@
       "qualified": "Std::Path::RootPath",
       "signature": "fn RootPath(path: string) -> string",
       "visibility": "public",
-      "line": 23,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Extract the path root.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Path::ParentPath",
       "signature": "fn ParentPath(path: string) -> string",
       "visibility": "public",
-      "line": 26,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Extract the parent path lexically.",
@@ -380,7 +380,7 @@
       "qualified": "Std::Path::Normalize",
       "signature": "fn Normalize(path: string) -> string",
       "visibility": "public",
-      "line": 29,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
@@ -424,7 +424,7 @@
       "qualified": "Std::Path::AbsoluteRaw",
       "signature": "fn AbsoluteRaw(path: string) -> string",
       "visibility": "public",
-      "line": 32,
+      "line": 34,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path under the current-base/error contract.",
@@ -468,7 +468,7 @@
       "qualified": "Std::Path::RelativeRaw",
       "signature": "fn RelativeRaw(path: string, base: string) -> string",
       "visibility": "public",
-      "line": 35,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Compute the declared relative path.",
@@ -523,7 +523,7 @@
       "qualified": "Std::Path::AbsoluteNative",
       "signature": "fn AbsoluteNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path under the current-base/error contract.",
@@ -611,7 +611,7 @@
       "qualified": "Std::Path::CanonicalNative",
       "signature": "fn CanonicalNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 41,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Resolve the filesystem's canonical path and symlinks under its error policy.",
@@ -699,7 +699,7 @@
       "qualified": "Std::Path::RelativeNative",
       "signature": "fn RelativeNative(path: string, base: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 44,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Compute the declared relative path.",
@@ -798,7 +798,7 @@
       "qualified": "Std::Path::Equivalent",
       "signature": "fn Equivalent(left: string, right: string) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Query whether two filesystem paths identify equivalent files.",
@@ -853,7 +853,7 @@
       "qualified": "Std::Path::Join",
       "signature": "fn Join(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 50,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -908,7 +908,7 @@
       "qualified": "Std::Path::Join3",
       "signature": "fn Join3(first: string, second: string, third: string) -> string",
       "visibility": "public",
-      "line": 53,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -974,7 +974,7 @@
       "qualified": "Std::Path::ChangeExtension",
       "signature": "fn ChangeExtension(path: string, extension: string) -> string",
       "visibility": "public",
-      "line": 56,
+      "line": 58,
       "modifiers": [],
       "description": {
         "en": "Produce a path with the extension changed.",
@@ -1029,7 +1029,7 @@
       "qualified": "Std::Path::IsRelative",
       "signature": "fn IsRelative(path: string) -> bool",
       "visibility": "public",
-      "line": 58,
+      "line": 60,
       "modifiers": [],
       "description": {
         "en": "Test lexical relative-path form.",
@@ -1073,7 +1073,7 @@
       "qualified": "Std::Path::PathFailure",
       "signature": "fn PathFailure(code: i32, nativeCode: i64, message: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 62,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Construct the path operation's structured error.",
@@ -1139,7 +1139,7 @@
       "qualified": "Std::Path::Absolute",
       "signature": "fn Absolute(path: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 66,
+      "line": 70,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path under the current-base/error contract.",
@@ -1171,7 +1171,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Absolute(path: string) -> Std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (AbsoluteNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<string>(value); }\n            return PathFailure(code, nativeCode, message);\n        \n}",
+      "implementation": "fn Absolute(path: string) -> Std::Result<string> {\n            mut value = \"\";\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (AbsoluteNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<string>(value);\n            return PathFailure(code, nativeCode, message);\n        \n}",
       "usage": "Std::Path::Absolute(path)"
     },
     {
@@ -1183,7 +1183,7 @@
       "qualified": "Std::Path::Canonical",
       "signature": "fn Canonical(path: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 72,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Resolve the filesystem's canonical path and symlinks under its error policy.",
@@ -1215,7 +1215,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Canonical(path: string) -> Std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (CanonicalNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<string>(value); }\n            return PathFailure(code, nativeCode, message);\n        \n}",
+      "implementation": "fn Canonical(path: string) -> Std::Result<string> {\n            mut value = \"\";\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (CanonicalNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<string>(value);\n            return PathFailure(code, nativeCode, message);\n        \n}",
       "usage": "Std::Path::Canonical(path)"
     },
     {
@@ -1227,7 +1227,7 @@
       "qualified": "Std::Path::Relative",
       "signature": "fn Relative(path: string, base: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 78,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Compute the declared relative path.",
@@ -1270,7 +1270,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Relative(path: string, base: string) -> Std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (RelativeNative(path, base, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<string>(value); }\n            return PathFailure(code, nativeCode, message);\n        \n}",
+      "implementation": "fn Relative(path: string, base: string) -> Std::Result<string> {\n            mut value = \"\";\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (RelativeNative(path, base, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<string>(value);\n            return PathFailure(code, nativeCode, message);\n        \n}",
       "usage": "Std::Path::Relative(path, base)"
     },
     {
@@ -1282,7 +1282,7 @@
       "qualified": "Std::Path::HasParent",
       "signature": "fn HasParent(path: string) -> bool",
       "visibility": "public",
-      "line": 84,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Test for a parent-path component.",
@@ -1326,7 +1326,7 @@
       "qualified": "Std::Path::HasExtension",
       "signature": "fn HasExtension(path: string) -> bool",
       "visibility": "public",
-      "line": 88,
+      "line": 105,
       "modifiers": [],
       "description": {
         "en": "Test for an extension component.",
@@ -1370,7 +1370,7 @@
       "qualified": "Std::Path::HasRoot",
       "signature": "fn HasRoot(path: string) -> bool",
       "visibility": "public",
-      "line": 92,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Test for a root component.",
@@ -1414,7 +1414,7 @@
       "qualified": "Std::Path::HasFileName",
       "signature": "fn HasFileName(path: string) -> bool",
       "visibility": "public",
-      "line": 96,
+      "line": 115,
       "modifiers": [],
       "description": {
         "en": "Test for a filename component.",
@@ -1458,7 +1458,7 @@
       "qualified": "Std::Path::Join4",
       "signature": "fn Join4(first: string, second: string, third: string, fourth: string) -> string",
       "visibility": "public",
-      "line": 100,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -1535,7 +1535,7 @@
       "qualified": "Std::Path::Join5",
       "signature": "fn Join5(first: string, second: string, third: string, fourth: string, fifth: string) -> string",
       "visibility": "public",
-      "line": 104,
+      "line": 125,
       "modifiers": [],
       "description": {
         "en": "Combine values using the declared separator or join owned work according to the owner type.",
@@ -1623,7 +1623,7 @@
       "qualified": "Std::Path::JoinAll",
       "signature": "fn JoinAll(parts: string[]) -> string",
       "visibility": "public",
-      "line": 108,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Join the owned child work according to its failure/cancellation contract.",
@@ -1655,7 +1655,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn JoinAll(parts: string[]) -> string {\n            if (parts.Empty()) {\n                return \"\";\n            }\n\n            mut current = parts.First();\n            mut index: usize = 1usize;\n            while (index < parts.Count()) {\n                current = Join(current, parts[index]);\n                index += 1usize;\n            }\n\n            return current;\n        \n}",
+      "implementation": "fn JoinAll(parts: string[]) -> string {\n            if (parts.Empty()) return \"\";\n\n            mut current = parts.First();\n            mut index: usize = 1usize;\n            while (index < parts.Count())\n            {\n                current = Join(current, parts[index]);\n                index += 1usize;\n            }\n\n            return current;\n        \n}",
       "usage": "Std::Path::JoinAll(parts)"
     },
     {
@@ -1667,7 +1667,7 @@
       "qualified": "Std::Path::FileNameWithoutExtension",
       "signature": "fn FileNameWithoutExtension(path: string) -> string",
       "visibility": "public",
-      "line": 123,
+      "line": 145,
       "modifiers": [],
       "description": {
         "en": "Extract the final filename without its extension.",
@@ -1711,7 +1711,7 @@
       "qualified": "Std::Path::DirectoryName",
       "signature": "fn DirectoryName(path: string) -> string",
       "visibility": "public",
-      "line": 127,
+      "line": 150,
       "modifiers": [],
       "description": {
         "en": "Extract the containing directory path.",
@@ -1755,7 +1755,7 @@
       "qualified": "Std::Path::BaseName",
       "signature": "fn BaseName(path: string) -> string",
       "visibility": "public",
-      "line": 131,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Extract the helper's final filename/base component.",
@@ -1799,7 +1799,7 @@
       "qualified": "Std::Path::RemoveExtension",
       "signature": "fn RemoveExtension(path: string) -> string",
       "visibility": "public",
-      "line": 135,
+      "line": 160,
       "modifiers": [],
       "description": {
         "en": "Produce a path with its extension removed.",
@@ -1843,7 +1843,7 @@
       "qualified": "Std::Path::EnsureExtension",
       "signature": "fn EnsureExtension(path: string, extension: string) -> string",
       "visibility": "public",
-      "line": 139,
+      "line": 165,
       "modifiers": [],
       "description": {
         "en": "Ensure the requested extension under the helper's replacement policy.",
@@ -1886,7 +1886,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn EnsureExtension(path: string, extension: string) -> string {\n            if (HasExtension(path)) {\n                return path;\n            }\n\n            return ChangeExtension(path, extension);\n        \n}",
+      "implementation": "fn EnsureExtension(path: string, extension: string) -> string {\n            if (HasExtension(path)) return path;\n\n            return ChangeExtension(path, extension);\n        \n}",
       "usage": "Std::Path::EnsureExtension(path, extension)"
     },
     {
@@ -1898,7 +1898,7 @@
       "qualified": "Std::Path::ReplaceFileName",
       "signature": "fn ReplaceFileName(path: string, fileName: string) -> string",
       "visibility": "public",
-      "line": 147,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Produce a path with a new final filename.",
@@ -1941,7 +1941,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ReplaceFileName(path: string, fileName: string) -> string {\n            let parent = ParentPath(path);\n            if (parent == \"\") {\n                return Normalize(fileName);\n            }\n\n            return Join(parent, fileName);\n        \n}",
+      "implementation": "fn ReplaceFileName(path: string, fileName: string) -> string {\n            let parent = ParentPath(path);\n            if (parent == \"\") return Normalize(fileName);\n\n            return Join(parent, fileName);\n        \n}",
       "usage": "Std::Path::ReplaceFileName(path, fileName)"
     },
     {
@@ -1953,7 +1953,7 @@
       "qualified": "Std::Path::ReplaceStem",
       "signature": "fn ReplaceStem(path: string, stem: string) -> string",
       "visibility": "public",
-      "line": 156,
+      "line": 180,
       "modifiers": [],
       "description": {
         "en": "Produce a path with a new filename stem.",
@@ -2008,7 +2008,7 @@
       "qualified": "Std::Path::AbsoluteFrom",
       "signature": "fn AbsoluteFrom(base: string, value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 160,
+      "line": 185,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path using the explicit base.",
@@ -2051,7 +2051,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn AbsoluteFrom(base: string, value: string) -> Std::Result<string> {\n            if (IsAbsolute(value)) {\n                return Std::Ok<string>(Normalize(value));\n            }\n\n            return Absolute(Join(base, value));\n        \n}",
+      "implementation": "fn AbsoluteFrom(base: string, value: string) -> Std::Result<string> {\n            if (IsAbsolute(value)) return Std::Ok<string>(Normalize(value));\n\n            return Absolute(Join(base, value));\n        \n}",
       "usage": "Std::Path::AbsoluteFrom(base, value)"
     },
     {
@@ -2063,7 +2063,7 @@
       "qualified": "Std::Path::RelativeTo",
       "signature": "fn RelativeTo(path: string, base: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 168,
+      "line": 192,
       "modifiers": [],
       "description": {
         "en": "Compute a path relative to the explicit base.",
@@ -2118,7 +2118,7 @@
       "qualified": "Std::Path::AbsoluteFromRaw",
       "signature": "fn AbsoluteFromRaw(base: string, value: string) -> string",
       "visibility": "public",
-      "line": 172,
+      "line": 197,
       "modifiers": [],
       "description": {
         "en": "Resolve an absolute path using the explicit base.",
@@ -2161,7 +2161,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn AbsoluteFromRaw(base: string, value: string) -> string {\n            if (IsAbsolute(value)) { return Normalize(value); }\n            return AbsoluteRaw(Join(base, value));\n        \n}",
+      "implementation": "fn AbsoluteFromRaw(base: string, value: string) -> string {\n            if (IsAbsolute(value)) return Normalize(value);\n            return AbsoluteRaw(Join(base, value));\n        \n}",
       "usage": "Std::Path::AbsoluteFromRaw(base, value)"
     },
     {
@@ -2173,7 +2173,7 @@
       "qualified": "Std::Path::RelativeToRaw",
       "signature": "fn RelativeToRaw(path: string, base: string) -> string",
       "visibility": "public",
-      "line": 177,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Compute a path relative to the explicit base.",
@@ -2228,7 +2228,7 @@
       "qualified": "Std::Path::TryAbsolute",
       "signature": "fn TryAbsolute(path: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 181,
+      "line": 208,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Resolve an absolute path under the current-base/error contract. Inspect status and output parameters.",
@@ -2271,7 +2271,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryAbsolute(path: string, value: ref string) -> bool {\n            let result = Absolute(path);\n            if (result.IsError()) { return false; }\n            value = result.Value();\n            return true;\n        \n}",
+      "implementation": "fn TryAbsolute(path: string, value: ref string) -> bool {\n            let result = Absolute(path);\n            if (result.IsError()) return false;\n            value = result.Value();\n            return true;\n        \n}",
       "usage": "Std::Path::TryAbsolute(path, value)"
     },
     {
@@ -2283,7 +2283,7 @@
       "qualified": "Std::Path::TryCanonical",
       "signature": "fn TryCanonical(path: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 188,
+      "line": 216,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Resolve the filesystem's canonical path and symlinks under its error policy. Inspect status and output parameters.",
@@ -2326,7 +2326,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryCanonical(path: string, value: ref string) -> bool {\n            let result = Canonical(path);\n            if (result.IsError()) { return false; }\n            value = result.Value();\n            return true;\n        \n}",
+      "implementation": "fn TryCanonical(path: string, value: ref string) -> bool {\n            let result = Canonical(path);\n            if (result.IsError()) return false;\n            value = result.Value();\n            return true;\n        \n}",
       "usage": "Std::Path::TryCanonical(path, value)"
     },
     {
@@ -2338,7 +2338,7 @@
       "qualified": "Std::Path::TryRelative",
       "signature": "fn TryRelative(path: string, base: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 195,
+      "line": 224,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Compute the declared relative path. Inspect status and output parameters.",
@@ -2392,7 +2392,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryRelative(path: string, base: string, value: ref string) -> bool {\n            let result = Relative(path, base);\n            if (result.IsError()) { return false; }\n            value = result.Value();\n            return true;\n        \n}",
+      "implementation": "fn TryRelative(path: string, base: string, value: ref string) -> bool {\n            let result = Relative(path, base);\n            if (result.IsError()) return false;\n            value = result.Value();\n            return true;\n        \n}",
       "usage": "Std::Path::TryRelative(path, base, value)"
     },
     {
@@ -2404,7 +2404,7 @@
       "qualified": "Std::Path::Segments",
       "signature": "fn Segments(path: string) -> string[]",
       "visibility": "public",
-      "line": 202,
+      "line": 232,
       "modifiers": [],
       "description": {
         "en": "Split the path into declared components.",
@@ -2436,7 +2436,7 @@
         "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Segments(path: string) -> string[] {\n            let normalized = Normalize(path);\n            if (normalized == \"\" or normalized == \".\") {\n                return [];\n            }\n\n            let root = RootPath(normalized);\n            mut trimmed = normalized;\n            if (root != \"\") {\n                trimmed = trimmed.Slice(root.Count());\n            }\n\n            while (trimmed.StartsWith(\"/\")) {\n            trimmed = trimmed.Slice(1usize);\n            }\n\n            if (trimmed == \"\" or trimmed == \".\") {\n                return [];\n            }\n\n            return trimmed.Split(\"/\");\n        \n}",
+      "implementation": "fn Segments(path: string) -> string[] {\n            let normalized = Normalize(path);\n            if (normalized == \"\" or normalized == \".\") return [];\n\n            let root = RootPath(normalized);\n            mut trimmed = normalized;\n            if (root != \"\")\n            {\n                trimmed = trimmed.Slice(root.Count());\n            }\n\n            while (trimmed.StartsWith(\"/\"))\n            {\n                trimmed = trimmed.Slice(1usize);\n            }\n\n            if (trimmed == \"\" or trimmed == \".\") return [];\n\n            return trimmed.Split(\"/\");\n        \n}",
       "usage": "Std::Path::Segments(path)"
     },
     {
@@ -2448,7 +2448,7 @@
       "qualified": "Std::Path::Depth",
       "signature": "fn Depth(path: string) -> usize",
       "visibility": "public",
-      "line": 225,
+      "line": 254,
       "modifiers": [],
       "description": {
         "en": "Count path components under the root policy.",
@@ -2492,7 +2492,7 @@
       "qualified": "Std::Path::Ancestor",
       "signature": "fn Ancestor(path: string, levels: usize) -> string",
       "visibility": "public",
-      "line": 229,
+      "line": 259,
       "modifiers": [],
       "description": {
         "en": "Select the declared ancestor level of a path.",
@@ -2535,7 +2535,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Ancestor(path: string, levels: usize) -> string {\n            mut current = Normalize(path);\n            mut remaining = levels;\n            while (remaining > 0usize and current != \"\") {\n                current = ParentPath(current);\n                remaining -= 1usize;\n            }\n\n            return current;\n        \n}",
+      "implementation": "fn Ancestor(path: string, levels: usize) -> string {\n            mut current = Normalize(path);\n            mut remaining = levels;\n            while (remaining > 0usize and current != \"\")\n            {\n                current = ParentPath(current);\n                remaining -= 1usize;\n            }\n\n            return current;\n        \n}",
       "usage": "Std::Path::Ancestor(path, levels)"
     }
   ],

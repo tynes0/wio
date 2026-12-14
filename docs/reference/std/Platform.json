@@ -2,7 +2,7 @@
   "name": "Platform",
   "baseline": "0.21.2",
   "sourcePath": "std/Platform.wio",
-  "sourceSha256": "a1e25d9b195d7c5903a0cb3772b947f14fe96cda5b1dd5cff2c8b1f2dc4cdab2",
+  "sourceSha256": "21df44babd3b3a9f77797aa816a6c8a5ad56dda16fef4f33e20182a030e7b0a6",
   "overview": {
     "en": "Operating-system/architecture identification, pointer width, byte order, thread capacity and native separators.",
     "tr": "İşletim sistemi/mimari tanıma, pointer genişliği, byte sırası, thread kapasitesi ve native ayırıcılar."
@@ -48,7 +48,7 @@
       "qualified": "Std::Platform",
       "signature": "realm Platform",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Platform::OperatingSystem",
       "signature": "enum OperatingSystem",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Platform::OperatingSystem::unknown",
       "signature": "unknown = 0u8",
       "visibility": "public",
-      "line": 7,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -120,7 +120,7 @@
       "qualified": "Std::Platform::OperatingSystem::windows",
       "signature": "windows = 1u8",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -144,7 +144,7 @@
       "qualified": "Std::Platform::OperatingSystem::linux",
       "signature": "linux = 2u8",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -168,7 +168,7 @@
       "qualified": "Std::Platform::OperatingSystem::macos",
       "signature": "macos = 3u8",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -192,7 +192,7 @@
       "qualified": "Std::Platform::OperatingSystem::unix_like",
       "signature": "unix_like = 4u8",
       "visibility": "public",
-      "line": 11,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -216,7 +216,7 @@
       "qualified": "Std::Platform::Architecture",
       "signature": "enum Architecture",
       "visibility": "public",
-      "line": 15,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -240,7 +240,7 @@
       "qualified": "Std::Platform::Architecture::unknown",
       "signature": "unknown = 0u8",
       "visibility": "public",
-      "line": 16,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -264,7 +264,7 @@
       "qualified": "Std::Platform::Architecture::x86",
       "signature": "x86 = 1u8",
       "visibility": "public",
-      "line": 17,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -288,7 +288,7 @@
       "qualified": "Std::Platform::Architecture::x64",
       "signature": "x64 = 2u8",
       "visibility": "public",
-      "line": 18,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -312,7 +312,7 @@
       "qualified": "Std::Platform::Architecture::arm32",
       "signature": "arm32 = 3u8",
       "visibility": "public",
-      "line": 19,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Platform::Architecture::arm64",
       "signature": "arm64 = 4u8",
       "visibility": "public",
-      "line": 20,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -360,7 +360,7 @@
       "qualified": "Std::Platform::Architecture::wasm32",
       "signature": "wasm32 = 5u8",
       "visibility": "public",
-      "line": 21,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -384,7 +384,7 @@
       "qualified": "Std::Platform::Architecture::wasm64",
       "signature": "wasm64 = 6u8",
       "visibility": "public",
-      "line": 22,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -408,7 +408,7 @@
       "qualified": "Std::Platform::CurrentOperatingSystem",
       "signature": "fn CurrentOperatingSystem() -> OperatingSystem",
       "visibility": "public",
-      "line": 26,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Return the compiled/runtime operating-system discriminator.",
@@ -440,7 +440,7 @@
       "qualified": "Std::Platform::CurrentArchitecture",
       "signature": "fn CurrentArchitecture() -> Architecture",
       "visibility": "public",
-      "line": 29,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Return the target architecture discriminator.",
@@ -472,7 +472,7 @@
       "qualified": "Std::Platform::OperatingSystemName",
       "signature": "fn OperatingSystemName(value: OperatingSystem) -> string",
       "visibility": "public",
-      "line": 32,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Return the readable operating-system name.",
@@ -516,7 +516,7 @@
       "qualified": "Std::Platform::ArchitectureName",
       "signature": "fn ArchitectureName(value: Architecture) -> string",
       "visibility": "public",
-      "line": 35,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Return the readable architecture name.",
@@ -560,7 +560,7 @@
       "qualified": "Std::Platform::PointerBits",
       "signature": "fn PointerBits() -> u32",
       "visibility": "public",
-      "line": 38,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Report the target pointer width in bits.",
@@ -592,7 +592,7 @@
       "qualified": "Std::Platform::IsLittleEndian",
       "signature": "fn IsLittleEndian() -> bool",
       "visibility": "public",
-      "line": 41,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Test native little-endian byte order.",
@@ -624,7 +624,7 @@
       "qualified": "Std::Platform::HardwareThreadCount",
       "signature": "fn HardwareThreadCount() -> u32",
       "visibility": "public",
-      "line": 44,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Report the platform's hardware-concurrency hint.",
@@ -656,7 +656,7 @@
       "qualified": "Std::Platform::PathListSeparator",
       "signature": "fn PathListSeparator() -> string",
       "visibility": "public",
-      "line": 47,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Return the native PATH-list separator.",
@@ -688,7 +688,7 @@
       "qualified": "Std::Platform::NativeNewLine",
       "signature": "fn NativeNewLine() -> string",
       "visibility": "public",
-      "line": 50,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Return the platform's conventional line ending.",
@@ -720,7 +720,7 @@
       "qualified": "Std::Platform::IsWindows",
       "signature": "fn IsWindows() -> bool",
       "visibility": "public",
-      "line": 52,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Test the Windows platform discriminator.",
@@ -752,7 +752,7 @@
       "qualified": "Std::Platform::IsLinux",
       "signature": "fn IsLinux() -> bool",
       "visibility": "public",
-      "line": 56,
+      "line": 61,
       "modifiers": [],
       "description": {
         "en": "Test the Linux platform discriminator.",
@@ -784,7 +784,7 @@
       "qualified": "Std::Platform::IsMacOS",
       "signature": "fn IsMacOS() -> bool",
       "visibility": "public",
-      "line": 60,
+      "line": 66,
       "modifiers": [],
       "description": {
         "en": "Test the macOS platform discriminator.",
@@ -816,7 +816,7 @@
       "qualified": "Std::Platform::IsUnixLike",
       "signature": "fn IsUnixLike() -> bool",
       "visibility": "public",
-      "line": 64,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Test the declared Unix-like platform set.",
@@ -848,7 +848,7 @@
       "qualified": "Std::OperatingSystem",
       "signature": "type OperatingSystem = Platform::OperatingSystem",
       "visibility": "public",
-      "line": 71,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -872,7 +872,7 @@
       "qualified": "Std::Architecture",
       "signature": "type Architecture = Platform::Architecture",
       "visibility": "public",
-      "line": 72,
+      "line": 82,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

@@ -2,7 +2,7 @@
   "name": "Option",
   "baseline": "0.21.2",
   "sourcePath": "std/Option.wio",
-  "sourceSha256": "ee132f5644ace88470c9b2d830d5030ac6ca4ae315f9dc21ed89ef99c2f0c4da",
+  "sourceSha256": "c2f695727e9748a78393f48cc9b8c00d6ac2769e9028d7b6bf1ac42859ebd9de",
   "overview": {
     "en": "Explicit user-selected optional values with map/bind/filter/zip and Result conversions.",
     "tr": "Map/bind/filter/zip ve Result dönüşümleriyle kullanıcının seçtiği isteğe bağlı değer."
@@ -46,7 +46,7 @@
       "qualified": "Std::OptionPair",
       "signature": "component OptionPair<A, B>",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -73,7 +73,7 @@
       "qualified": "Std::OptionPair::first",
       "signature": "first: A",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [
         "public"
       ],
@@ -99,7 +99,7 @@
       "qualified": "Std::OptionPair::second",
       "signature": "second: B",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [
         "public"
       ],
@@ -123,15 +123,17 @@
       "name": "OnConstruct",
       "owner": "Std::OptionPair",
       "qualified": "Std::OptionPair::OnConstruct",
-      "signature": "OnConstruct(first: A, second: B)",
+      "signature": "fn OnConstruct(first: A, second: B)",
       "visibility": "public",
-      "line": 8,
-      "modifiers": [],
+      "line": 10,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -168,7 +170,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(first: A, second: B) {\n            self.first = first;\n            self.second = second;\n        \n}",
+      "implementation": "fn OnConstruct(first: A, second: B) {\n            self.first = first;\n            self.second = second;\n        \n}",
       "usage": "Std::OptionPair<A, B>(first, second)"
     },
     {
@@ -180,7 +182,7 @@
       "qualified": "Std::Option",
       "signature": "object Option<T>",
       "visibility": "public",
-      "line": 14,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -206,7 +208,7 @@
       "qualified": "Std::Option::present",
       "signature": "present: bool",
       "visibility": "private",
-      "line": 15,
+      "line": 19,
       "modifiers": [
         "private"
       ],
@@ -232,7 +234,7 @@
       "qualified": "Std::Option::value",
       "signature": "value: T",
       "visibility": "private",
-      "line": 16,
+      "line": 20,
       "modifiers": [
         "private"
       ],
@@ -256,15 +258,17 @@
       "name": "OnConstruct",
       "owner": "Std::Option",
       "qualified": "Std::Option::OnConstruct",
-      "signature": "OnConstruct(value: T)",
+      "signature": "fn OnConstruct(value: T)",
       "visibility": "private",
-      "line": 18,
-      "modifiers": [],
+      "line": 22,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -290,7 +294,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(value: T) {\n            self.present = true;\n            self.value = value;\n        \n}",
+      "implementation": "fn OnConstruct(value: T) {\n            self.present = true;\n            self.value = value;\n        \n}",
       "usage": "Std::Option<T>(value)"
     },
     {
@@ -300,15 +304,17 @@
       "name": "OnConstruct",
       "owner": "Std::Option",
       "qualified": "Std::Option::OnConstruct",
-      "signature": "OnConstruct()",
+      "signature": "fn OnConstruct()",
       "visibility": "private",
-      "line": 23,
-      "modifiers": [],
+      "line": 28,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -322,7 +328,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct() {\n            self.present = false;\n        \n}",
+      "implementation": "fn OnConstruct() {\n            self.present = false;\n        \n}",
       "usage": "Std::Option<T>()"
     },
     {
@@ -334,7 +340,7 @@
       "qualified": "Std::Option::IsSome",
       "signature": "fn IsSome() -> bool",
       "visibility": "public",
-      "line": 27,
+      "line": 33,
       "modifiers": [
         "public"
       ],
@@ -356,7 +362,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsSome() -> bool {\n return self.present; \n}",
+      "implementation": "fn IsSome() -> bool {\n            return self.present;\n        \n}",
       "usage": "receiver.IsSome()"
     },
     {
@@ -368,7 +374,7 @@
       "qualified": "Std::Option::IsNone",
       "signature": "fn IsNone() -> bool",
       "visibility": "public",
-      "line": 28,
+      "line": 38,
       "modifiers": [
         "public"
       ],
@@ -390,7 +396,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsNone() -> bool {\n return not self.present; \n}",
+      "implementation": "fn IsNone() -> bool {\n            return not self.present;\n        \n}",
       "usage": "receiver.IsNone()"
     },
     {
@@ -402,7 +408,7 @@
       "qualified": "Std::Option::Value",
       "signature": "fn Value() -> T",
       "visibility": "public",
-      "line": 30,
+      "line": 43,
       "modifiers": [
         "public"
       ],
@@ -424,7 +430,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Value() -> T {\n            if (self.present) { return self.value; }\n            Std::Panic(\"Option<T> does not contain a value.\");\n            return self.value;\n        \n}",
+      "implementation": "fn Value() -> T {\n            if (self.present) return self.value;\n            Std::Panic(\"Option<T> does not contain a value.\");\n            return self.value;\n        \n}",
       "usage": "receiver.Value()"
     },
     {
@@ -436,7 +442,7 @@
       "qualified": "Std::Option::Unwrap",
       "signature": "fn Unwrap() -> T",
       "visibility": "public",
-      "line": 36,
+      "line": 50,
       "modifiers": [
         "public"
       ],
@@ -458,7 +464,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Unwrap() -> T {\n return self.Value(); \n}",
+      "implementation": "fn Unwrap() -> T {\n            return self.Value();\n        \n}",
       "usage": "receiver.Unwrap()"
     },
     {
@@ -470,7 +476,7 @@
       "qualified": "Std::Option::ValueOr",
       "signature": "fn ValueOr(fallback: T) -> T",
       "visibility": "public",
-      "line": 38,
+      "line": 55,
       "modifiers": [
         "public"
       ],
@@ -504,7 +510,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ValueOr(fallback: T) -> T {\n            if (self.present) { return self.value; }\n            return fallback;\n        \n}",
+      "implementation": "fn ValueOr(fallback: T) -> T {\n            if (self.present) return self.value;\n            return fallback;\n        \n}",
       "usage": "receiver.ValueOr(fallback)"
     },
     {
@@ -516,7 +522,7 @@
       "qualified": "Std::Option::Map",
       "signature": "fn Map<U>(transform: fn(T) -> U) -> Option<U>",
       "visibility": "public",
-      "line": 43,
+      "line": 61,
       "modifiers": [
         "public"
       ],
@@ -552,7 +558,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Map<U>(transform: fn(T) -> U) -> Option<U> {\n            if (self.present) { return Std::Some<U>(transform(self.value)); }\n            return Std::None<U>();\n        \n}",
+      "implementation": "fn Map<U>(transform: fn(T) -> U) -> Option<U> {\n            if (self.present) return Std::Some<U>(transform(self.value));\n            return Std::None<U>();\n        \n}",
       "usage": "receiver.Map<U>(transform)"
     },
     {
@@ -564,7 +570,7 @@
       "qualified": "Std::Option::AndThen",
       "signature": "fn AndThen<U>(transform: fn(T) -> Option<U>) -> Option<U>",
       "visibility": "public",
-      "line": 48,
+      "line": 67,
       "modifiers": [
         "public"
       ],
@@ -600,7 +606,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn AndThen<U>(transform: fn(T) -> Option<U>) -> Option<U> {\n            if (self.present) { return transform(self.value); }\n            return Std::None<U>();\n        \n}",
+      "implementation": "fn AndThen<U>(transform: fn(T) -> Option<U>) -> Option<U> {\n            if (self.present) return transform(self.value);\n            return Std::None<U>();\n        \n}",
       "usage": "receiver.AndThen<U>(transform)"
     },
     {
@@ -612,7 +618,7 @@
       "qualified": "Std::Option::Filter",
       "signature": "fn Filter(predicate: fn(T) -> bool) -> Option<T>",
       "visibility": "public",
-      "line": 53,
+      "line": 73,
       "modifiers": [
         "public"
       ],
@@ -646,7 +652,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Filter(predicate: fn(T) -> bool) -> Option<T> {\n            if (self.present and predicate(self.value)) { return Std::Some<T>(self.value); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn Filter(predicate: fn(T) -> bool) -> Option<T> {\n            if (self.present and predicate(self.value)) return Std::Some<T>(self.value);\n            return Std::None<T>();\n        \n}",
       "usage": "receiver.Filter(predicate)"
     },
     {
@@ -658,7 +664,7 @@
       "qualified": "Std::Option::OrElse",
       "signature": "fn OrElse(fallback: fn() -> Option<T>) -> Option<T>",
       "visibility": "public",
-      "line": 58,
+      "line": 79,
       "modifiers": [
         "public"
       ],
@@ -692,7 +698,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn OrElse(fallback: fn() -> Option<T>) -> Option<T> {\n            if (self.present) { return Std::Some<T>(self.value); }\n            return fallback();\n        \n}",
+      "implementation": "fn OrElse(fallback: fn() -> Option<T>) -> Option<T> {\n            if (self.present) return Std::Some<T>(self.value);\n            return fallback();\n        \n}",
       "usage": "receiver.OrElse(fallback)"
     },
     {
@@ -704,7 +710,7 @@
       "qualified": "Std::Option::ToResult",
       "signature": "fn ToResult(error: ResultError) -> Result<T>",
       "visibility": "public",
-      "line": 63,
+      "line": 85,
       "modifiers": [
         "public"
       ],
@@ -738,7 +744,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ToResult(error: ResultError) -> Result<T> {\n            if (self.present) { return Std::Ok<T>(self.value); }\n            return Std::Err<T>(error);\n        \n}",
+      "implementation": "fn ToResult(error: ResultError) -> Result<T> {\n            if (self.present) return Std::Ok<T>(self.value);\n            return Std::Err<T>(error);\n        \n}",
       "usage": "receiver.ToResult(error)"
     },
     {
@@ -750,7 +756,7 @@
       "qualified": "Std::Option::Inspect",
       "signature": "fn Inspect(action: fn(T)) -> Option<T>",
       "visibility": "public",
-      "line": 68,
+      "line": 91,
       "modifiers": [
         "public"
       ],
@@ -784,7 +790,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Inspect(action: fn(T)) -> Option<T> {\n            if (self.present) {\n                action(self.value);\n                return Std::Some<T>(self.value);\n            }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn Inspect(action: fn(T)) -> Option<T> {\n            if (self.present)\n            {\n                action(self.value);\n                return Std::Some<T>(self.value);\n            }\n\n            return Std::None<T>();\n        \n}",
       "usage": "receiver.Inspect(action)"
     },
     {
@@ -796,7 +802,7 @@
       "qualified": "Std::Option::ForEach",
       "signature": "fn ForEach(action: fn(T))",
       "visibility": "public",
-      "line": 76,
+      "line": 102,
       "modifiers": [
         "public"
       ],
@@ -830,7 +836,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ForEach(action: fn(T)) {\n            if (self.present) { action(self.value); }\n        \n}",
+      "implementation": "fn ForEach(action: fn(T)) {\n            if (self.present)\n            {\n                action(self.value);\n            }\n        \n}",
       "usage": "receiver.ForEach(action)"
     },
     {
@@ -842,7 +848,7 @@
       "qualified": "Std::Option::ToArray",
       "signature": "fn ToArray() -> T[]",
       "visibility": "public",
-      "line": 80,
+      "line": 110,
       "modifiers": [
         "public"
       ],
@@ -864,7 +870,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToArray() -> T[] {\n            if (self.present) { return [self.value]; }\n            return [];\n        \n}",
+      "implementation": "fn ToArray() -> T[] {\n            if (self.present) return [self.value];\n            return [];\n        \n}",
       "usage": "receiver.ToArray()"
     },
     {
@@ -876,7 +882,7 @@
       "qualified": "Std::Option::Zip",
       "signature": "fn Zip<U>(other: Option<U>) -> Option<OptionPair<T, U> >",
       "visibility": "public",
-      "line": 85,
+      "line": 116,
       "modifiers": [
         "public"
       ],
@@ -912,7 +918,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Zip<U>(other: Option<U>) -> Option<OptionPair<T, U> > {\n            if (self.present and other.IsSome()) {\n                let pair: OptionPair<T, U> = OptionPair<T, U>(self.value, other.Value());\n                return Std::Some(pair);\n            }\n            return Option<OptionPair<T, U> >();\n        \n}",
+      "implementation": "fn Zip<U>(other: Option<U>) -> Option<OptionPair<T, U> > {\n            if (self.present and other.IsSome())\n            {\n                let pair: OptionPair<T, U> = OptionPair<T, U>(self.value, other.Value());\n                return Std::Some(pair);\n            }\n\n            return Option<OptionPair<T, U> >();\n        \n}",
       "usage": "receiver.Zip<U>(other)"
     },
     {
@@ -924,7 +930,7 @@
       "qualified": "Std::Some",
       "signature": "fn Some<T>(value: T) -> Option<T>",
       "visibility": "public",
-      "line": 95,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Construct a present optional value.",
@@ -958,7 +964,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Some<T>(value: T) -> Option<T> {\n return Option<T>(value); \n}",
+      "implementation": "fn Some<T>(value: T) -> Option<T> {\n        return Option<T>(value);\n    \n}",
       "usage": "Std::Some<T>(value)"
     },
     {
@@ -970,7 +976,7 @@
       "qualified": "Std::None",
       "signature": "fn None<T>() -> Option<T>",
       "visibility": "public",
-      "line": 96,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
@@ -992,7 +998,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn None<T>() -> Option<T> {\n return Option<T>(); \n}",
+      "implementation": "fn None<T>() -> Option<T> {\n        return Option<T>();\n    \n}",
       "usage": "Std::None<T>()"
     },
     {
@@ -1004,7 +1010,7 @@
       "qualified": "Std::ResultToOption",
       "signature": "fn ResultToOption<T>(resultValue: Result<T>) -> Option<T>",
       "visibility": "public",
-      "line": 98,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Convert Result to explicit optional data, discarding the error as declared.",
@@ -1038,7 +1044,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn ResultToOption<T>(resultValue: Result<T>) -> Option<T> {\n        if (resultValue.IsOk()) { return Some<T>(resultValue.Value()); }\n        return None<T>();\n    \n}",
+      "implementation": "fn ResultToOption<T>(resultValue: Result<T>) -> Option<T> {\n        if (resultValue.IsOk()) return Some<T>(resultValue.Value());\n        return None<T>();\n    \n}",
       "usage": "Std::ResultToOption<T>(resultValue)"
     },
     {
@@ -1050,7 +1056,7 @@
       "qualified": "Std::TransposeOptionResult",
       "signature": "fn TransposeOptionResult<T>(optionValue: Option<Result<T> >) -> Result<Option<T> >",
       "visibility": "public",
-      "line": 103,
+      "line": 144,
       "modifiers": [],
       "description": {
         "en": "Exchange Option/Result nesting under the explicit conversion contract.",
@@ -1084,7 +1090,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn TransposeOptionResult<T>(optionValue: Option<Result<T> >) -> Result<Option<T> > {\n        if (optionValue.IsNone()) { return Std::Ok(Std::None<T>()); }\n        let resultValue = optionValue.Value();\n        if (resultValue.IsError()) {\n            return Std::ErrLike(resultValue.ErrorValue(), Std::None<T>());\n        }\n        return Std::Ok(Std::Some<T>(resultValue.Value()));\n    \n}",
+      "implementation": "fn TransposeOptionResult<T>(optionValue: Option<Result<T> >) -> Result<Option<T> > {\n        if (optionValue.IsNone()) return Std::Ok(Std::None<T>());\n        let resultValue = optionValue.Value();\n        if (resultValue.IsError()) return Std::ErrLike(resultValue.ErrorValue(), Std::None<T>());\n        return Std::Ok(Std::Some<T>(resultValue.Value()));\n    \n}",
       "usage": "Std::TransposeOptionResult<T>(optionValue)"
     },
     {
@@ -1096,7 +1102,7 @@
       "qualified": "Std::Options",
       "signature": "realm Options",
       "visibility": "public",
-      "line": 112,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -1120,7 +1126,7 @@
       "qualified": "Std::Options::Option",
       "signature": "type Option<T> = Std::Option<T>",
       "visibility": "public",
-      "line": 113,
+      "line": 154,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1146,7 +1152,7 @@
       "qualified": "Std::Options::Pair",
       "signature": "type Pair<A, B> = Std::OptionPair<A, B>",
       "visibility": "public",
-      "line": 114,
+      "line": 156,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1173,7 +1179,7 @@
       "qualified": "Std::Options::Some",
       "signature": "fn Some<T>(value: T) -> Option<T>",
       "visibility": "public",
-      "line": 115,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Construct a present optional value.",
@@ -1207,7 +1213,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Some<T>(value: T) -> Option<T> {\n return Std::Some<T>(value); \n}",
+      "implementation": "fn Some<T>(value: T) -> Option<T> {\n            return Std::Some<T>(value);\n        \n}",
       "usage": "Std::Options::Some<T>(value)"
     },
     {
@@ -1219,7 +1225,7 @@
       "qualified": "Std::Options::None",
       "signature": "fn None<T>() -> Option<T>",
       "visibility": "public",
-      "line": 116,
+      "line": 163,
       "modifiers": [],
       "description": {
         "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
@@ -1241,7 +1247,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn None<T>() -> Option<T> {\n return Std::None<T>(); \n}",
+      "implementation": "fn None<T>() -> Option<T> {\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Options::None<T>()"
     },
     {
@@ -1253,7 +1259,7 @@
       "qualified": "Std::Options::FromResult",
       "signature": "fn FromResult<T>(resultValue: Std::Result<T>) -> Option<T>",
       "visibility": "public",
-      "line": 117,
+      "line": 168,
       "modifiers": [],
       "description": {
         "en": "Construct optional data from the declared Result source.",
@@ -1299,7 +1305,7 @@
       "qualified": "Std::Options::Transpose",
       "signature": "fn Transpose<T>(optionValue: Option<Std::Result<T> >) -> Std::Result<Option<T> >",
       "visibility": "public",
-      "line": 120,
+      "line": 173,
       "modifiers": [],
       "description": {
         "en": "Exchange the declared Option/Result nesting while preserving each case.",
@@ -1345,7 +1351,7 @@
       "qualified": "Std::Results",
       "signature": "realm Results",
       "visibility": "public",
-      "line": 125,
+      "line": 179,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -1369,7 +1375,7 @@
       "qualified": "Std::Results::ToOption",
       "signature": "fn ToOption<T>(resultValue: Std::Result<T>) -> Std::Option<T>",
       "visibility": "public",
-      "line": 126,
+      "line": 181,
       "modifiers": [],
       "description": {
         "en": "Convert using the explicitly chosen loss/preservation-of-error contract.",

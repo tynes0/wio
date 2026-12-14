@@ -1,5 +1,7 @@
-realm Std {
-    realm Chars {
+realm Std
+{
+    realm Chars
+    {
         using cpp::header("std_text.h");
 
         [Native, CppName(wio::runtime::std_text::IsAscii)]
@@ -50,7 +52,8 @@ realm Std {
         [Native, CppName(wio::runtime::std_text::FromDigit)]
         fn FromDigit(value: i32, upper: bool) -> char;
 
-        fn FromDigit(value: i32) -> char {
+        fn FromDigit(value: i32) -> char
+        {
             return FromDigit(value, false);
         }
     }

@@ -2,7 +2,7 @@
   "name": "Heap",
   "baseline": "0.21.2",
   "sourcePath": "std/Heap.wio",
-  "sourceSha256": "4c76451d008b755f9e4014082dd1c5b06bd922930892a01e623b088120f5715a",
+  "sourceSha256": "8c33da5c01060c0cb6d6e2b9f8e0841dda49808f31f8a3b046d82de44fa8c083",
   "overview": {
     "en": "Managed boxes for storing and accessing a value through heap-backed identity.",
     "tr": "Değeri heap destekli kimlikle saklayıp erişmek için yönetilen box."
@@ -46,7 +46,7 @@
       "qualified": "Std::Heap",
       "signature": "realm Heap",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Heap::Box",
       "signature": "object Box<T>",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Heap::Box::value",
       "signature": "value: T",
       "visibility": "public",
-      "line": 6,
+      "line": 9,
       "modifiers": [
         "public"
       ],
@@ -120,15 +120,17 @@
       "name": "OnConstruct",
       "owner": "Std::Heap::Box",
       "qualified": "Std::Heap::Box::OnConstruct",
-      "signature": "OnConstruct(value: T)",
+      "signature": "fn OnConstruct(value: T)",
       "visibility": "private",
-      "line": 8,
-      "modifiers": [],
+      "line": 11,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -154,7 +156,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(value: T) {\n                self.value = value;\n            \n}",
+      "implementation": "fn OnConstruct(value: T) {\n                self.value = value;\n            \n}",
       "usage": "Std::Heap::Box<T>(value)"
     },
     {
@@ -166,7 +168,7 @@
       "qualified": "Std::Heap::Box::Get",
       "signature": "fn Get() -> T",
       "visibility": "public",
-      "line": 12,
+      "line": 16,
       "modifiers": [
         "public"
       ],
@@ -200,7 +202,7 @@
       "qualified": "Std::Heap::Box::Set",
       "signature": "fn Set(value: T)",
       "visibility": "public",
-      "line": 16,
+      "line": 21,
       "modifiers": [
         "public"
       ],
@@ -246,7 +248,7 @@
       "qualified": "Std::Heap::Box::Replace",
       "signature": "fn Replace(value: T) -> T",
       "visibility": "public",
-      "line": 20,
+      "line": 26,
       "modifiers": [
         "public"
       ],
@@ -292,7 +294,7 @@
       "qualified": "Std::Heap::Box::Clone",
       "signature": "fn Clone() -> Box<T>",
       "visibility": "public",
-      "line": 26,
+      "line": 33,
       "modifiers": [
         "public"
       ],
@@ -326,7 +328,7 @@
       "qualified": "Std::Heap::Box::Swap",
       "signature": "fn Swap(other: ref Box<T>)",
       "visibility": "public",
-      "line": 30,
+      "line": 38,
       "modifiers": [
         "public"
       ],
@@ -372,7 +374,7 @@
       "qualified": "Std::Box",
       "signature": "type Box<T> = Heap::Box<T>",
       "visibility": "public",
-      "line": 40,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

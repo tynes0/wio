@@ -2,7 +2,7 @@
   "name": "Algorithms",
   "baseline": "0.21.2",
   "sourcePath": "std/Algorithms.wio",
-  "sourceSha256": "a22b3005ea6643adab6635b7e35e9f8e07b77469d506392b6682897339eda225",
+  "sourceSha256": "3954407be0f4426319fba541aacad5b242c036ecaddc5d3dc7e5e8f9702ccea3",
   "overview": {
     "en": "Sequence queries and transformations: predicates, search, filtering, mapping, reduction, grouping and numeric accumulation.",
     "tr": "Dizi sorgu ve dönüşümleri: koşullar, arama, filtreleme, map, reduce, gruplama ve sayısal toplama."
@@ -46,7 +46,7 @@
       "qualified": "Std::Algorithms",
       "signature": "realm Algorithms",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Algorithms::FirstOr",
       "signature": "fn FirstOr<T>(values: T[], fallback: T) -> T",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element, or the supplied fallback when empty.",
@@ -127,7 +127,7 @@
       "qualified": "Std::Algorithms::LastOr",
       "signature": "fn LastOr<T>(values: T[], fallback: T) -> T",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element, or the supplied fallback when empty.",
@@ -172,7 +172,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn LastOr<T>(values: T[], fallback: T) -> T {\n            if (values.Empty()) {\n                return fallback;\n            }\n            return values.Last();\n        \n}",
+      "implementation": "fn LastOr<T>(values: T[], fallback: T) -> T {\n            if (values.Empty()) return fallback;\n            return values.Last();\n        \n}",
       "usage": "Std::Algorithms::LastOr<T>(values, fallback)"
     },
     {
@@ -184,7 +184,7 @@
       "qualified": "Std::Algorithms::IsEmpty",
       "signature": "fn IsEmpty<T>(values: T[]) -> bool",
       "visibility": "public",
-      "line": 16,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Test whether the value has no available payload/items.",
@@ -230,7 +230,7 @@
       "qualified": "Std::Algorithms::Any",
       "signature": "fn Any(values: bool[]) -> bool",
       "visibility": "public",
-      "line": 20,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Test whether any predicate/value satisfies the declared condition.",
@@ -262,7 +262,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Any(values: bool[]) -> bool {\n            for value in values {\n                if (value) {\n                    return true;\n                }\n            }\n            return false;\n        \n}",
+      "implementation": "fn Any(values: bool[]) -> bool {\n            for value in values\n            {\n                if (value) return true;\n            }\n\n            return false;\n        \n}",
       "usage": "Std::Algorithms::Any(values)"
     },
     {
@@ -274,7 +274,7 @@
       "qualified": "Std::Algorithms::All",
       "signature": "fn All(values: bool[]) -> bool",
       "visibility": "public",
-      "line": 29,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Test/collect all values according to this overload's sequence/task contract.",
@@ -306,7 +306,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn All(values: bool[]) -> bool {\n            for value in values {\n                if (not value) {\n                    return false;\n                }\n            }\n            return true;\n        \n}",
+      "implementation": "fn All(values: bool[]) -> bool {\n            for value in values\n            {\n                if (not value) return false;\n            }\n\n            return true;\n        \n}",
       "usage": "Std::Algorithms::All(values)"
     },
     {
@@ -318,7 +318,7 @@
       "qualified": "Std::Algorithms::None",
       "signature": "fn None(values: bool[]) -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
@@ -362,7 +362,7 @@
       "qualified": "Std::Algorithms::Contains",
       "signature": "fn Contains<T>(values: T[], target: T) -> bool",
       "visibility": "public",
-      "line": 42,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Test membership using the supported comparison contract.",
@@ -419,7 +419,7 @@
       "qualified": "Std::Algorithms::IndexOf",
       "signature": "fn IndexOf<T>(values: T[], target: T) -> i32",
       "visibility": "public",
-      "line": 46,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Find the first matching position under this sequence's index contract.",
@@ -476,7 +476,7 @@
       "qualified": "Std::Algorithms::SequenceEqual",
       "signature": "fn SequenceEqual<T>(left: T[], right: T[]) -> bool",
       "visibility": "public",
-      "line": 50,
+      "line": 58,
       "modifiers": [],
       "description": {
         "en": "Compare sequence lengths and corresponding values.",
@@ -521,7 +521,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SequenceEqual<T>(left: T[], right: T[]) -> bool {\n            if (left.Count() != right.Count()) {\n                return false;\n            }\n\n            mut index = 0usize;\n            while (index < left.Count()) {\n                if (left[index] != right[index]) {\n                    return false;\n                }\n                index += 1usize;\n            }\n            return true;\n        \n}",
+      "implementation": "fn SequenceEqual<T>(left: T[], right: T[]) -> bool {\n            if (left.Count() != right.Count()) return false;\n\n            mut index = 0usize;\n            while (index < left.Count())\n            {\n                if (left[index] != right[index]) return false;\n                index += 1usize;\n            }\n\n            return true;\n        \n}",
       "usage": "Std::Algorithms::SequenceEqual<T>(left, right)"
     },
     {
@@ -533,7 +533,7 @@
       "qualified": "Std::Algorithms::AnyBy",
       "signature": "fn AnyBy<T>(values: T[], predicate: fn(T) -> bool) -> bool",
       "visibility": "public",
-      "line": 65,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Test whether any predicate/value satisfies the declared condition.",
@@ -578,7 +578,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn AnyBy<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            for value in values {\n                if (predicate(value)) {\n                    return true;\n                }\n            }\n            return false;\n        \n}",
+      "implementation": "fn AnyBy<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            for value in values\n            {\n                if (predicate(value)) return true;\n            }\n\n            return false;\n        \n}",
       "usage": "Std::Algorithms::AnyBy<T>(values, predicate)"
     },
     {
@@ -590,7 +590,7 @@
       "qualified": "Std::Algorithms::AllBy",
       "signature": "fn AllBy<T>(values: T[], predicate: fn(T) -> bool) -> bool",
       "visibility": "public",
-      "line": 74,
+      "line": 82,
       "modifiers": [],
       "description": {
         "en": "Test/collect all values according to this overload's sequence/task contract.",
@@ -635,7 +635,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn AllBy<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            for value in values {\n                if (not predicate(value)) {\n                    return false;\n                }\n            }\n            return true;\n        \n}",
+      "implementation": "fn AllBy<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            for value in values\n            {\n                if (not predicate(value)) return false;\n            }\n\n            return true;\n        \n}",
       "usage": "Std::Algorithms::AllBy<T>(values, predicate)"
     },
     {
@@ -647,7 +647,7 @@
       "qualified": "Std::Algorithms::NoneBy",
       "signature": "fn NoneBy<T>(values: T[], predicate: fn(T) -> bool) -> bool",
       "visibility": "public",
-      "line": 83,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Construct absence or test that no item satisfies the predicate, according to the declared owner.",
@@ -704,7 +704,7 @@
       "qualified": "Std::Algorithms::FindOr",
       "signature": "fn FindOr<T>(values: T[], predicate: fn(T) -> bool, fallback: T) -> T",
       "visibility": "public",
-      "line": 87,
+      "line": 97,
       "modifiers": [],
       "description": {
         "en": "Find a matching value or return the supplied fallback.",
@@ -760,7 +760,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn FindOr<T>(values: T[], predicate: fn(T) -> bool, fallback: T) -> T {\n            for value in values {\n                if (predicate(value)) {\n                    return value;\n                }\n            }\n            return fallback;\n        \n}",
+      "implementation": "fn FindOr<T>(values: T[], predicate: fn(T) -> bool, fallback: T) -> T {\n            for value in values\n            {\n                if (predicate(value)) return value;\n            }\n\n            return fallback;\n        \n}",
       "usage": "Std::Algorithms::FindOr<T>(values, predicate, fallback)"
     },
     {
@@ -772,7 +772,7 @@
       "qualified": "Std::Algorithms::First",
       "signature": "fn First<T>(values: T[]) -> Std::Option<T>",
       "visibility": "public",
-      "line": 96,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element using the declared empty-value contract.",
@@ -806,7 +806,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn First<T>(values: T[]) -> Std::Option<T> {\n            if (values.Empty()) { return Std::None<T>(); }\n            return Std::Some<T>(values[0usize]);\n        \n}",
+      "implementation": "fn First<T>(values: T[]) -> Std::Option<T> {\n            if (values.Empty()) return Std::None<T>();\n            return Std::Some<T>(values[0usize]);\n        \n}",
       "usage": "Std::Algorithms::First<T>(values)"
     },
     {
@@ -818,7 +818,7 @@
       "qualified": "Std::Algorithms::Last",
       "signature": "fn Last<T>(values: T[]) -> Std::Option<T>",
       "visibility": "public",
-      "line": 101,
+      "line": 113,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element using the declared empty-value contract.",
@@ -852,7 +852,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Last<T>(values: T[]) -> Std::Option<T> {\n            if (values.Empty()) { return Std::None<T>(); }\n            return Std::Some<T>(values.Last());\n        \n}",
+      "implementation": "fn Last<T>(values: T[]) -> Std::Option<T> {\n            if (values.Empty()) return Std::None<T>();\n            return Std::Some<T>(values.Last());\n        \n}",
       "usage": "Std::Algorithms::Last<T>(values)"
     },
     {
@@ -864,7 +864,7 @@
       "qualified": "Std::Algorithms::Find",
       "signature": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<T>",
       "visibility": "public",
-      "line": 106,
+      "line": 119,
       "modifiers": [],
       "description": {
         "en": "Search for a matching value using this overload's absence contract.",
@@ -909,7 +909,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<T> {\n            for value in values {\n                if (predicate(value)) { return Std::Some<T>(value); }\n            }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<T> {\n            for value in values\n            {\n                if (predicate(value)) return Std::Some<T>(value);\n            }\n\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Algorithms::Find<T>(values, predicate)"
     },
     {
@@ -921,7 +921,7 @@
       "qualified": "Std::Algorithms::FindIndex",
       "signature": "fn FindIndex<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<usize>",
       "visibility": "public",
-      "line": 113,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "Return the matching index using the declared not-found representation.",
@@ -966,7 +966,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn FindIndex<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<usize> {\n            mut index = 0usize;\n            for value in values {\n                if (predicate(value)) { return Std::Some<usize>(index); }\n                index += 1usize;\n            }\n            return Std::None<usize>();\n        \n}",
+      "implementation": "fn FindIndex<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<usize> {\n            mut index = 0usize;\n            for value in values\n            {\n                if (predicate(value)) return Std::Some<usize>(index);\n                index += 1usize;\n            }\n\n            return Std::None<usize>();\n        \n}",
       "usage": "Std::Algorithms::FindIndex<T>(values, predicate)"
     },
     {
@@ -978,7 +978,7 @@
       "qualified": "Std::Algorithms::FindIndexBy",
       "signature": "fn FindIndexBy<T>(values: T[], predicate: fn(T) -> bool) -> isize",
       "visibility": "public",
-      "line": 122,
+      "line": 141,
       "modifiers": [],
       "description": {
         "en": "Return the matching index using the declared not-found representation.",
@@ -1023,7 +1023,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn FindIndexBy<T>(values: T[], predicate: fn(T) -> bool) -> isize {\n            mut index = 0usize;\n            for value in values {\n                if (predicate(value)) {\n                    return index fit isize;\n                }\n                index += 1usize;\n            }\n            return -1isize;\n        \n}",
+      "implementation": "fn FindIndexBy<T>(values: T[], predicate: fn(T) -> bool) -> isize {\n            mut index = 0usize;\n            for value in values\n            {\n                if (predicate(value)) return index fit isize;\n                index += 1usize;\n            }\n\n            return -1isize;\n        \n}",
       "usage": "Std::Algorithms::FindIndexBy<T>(values, predicate)"
     },
     {
@@ -1035,7 +1035,7 @@
       "qualified": "Std::Algorithms::ForEach",
       "signature": "fn ForEach<T>(values: T[], action: fn(T))",
       "visibility": "public",
-      "line": 133,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Invoke the callback for each supported element in traversal order.",
@@ -1080,7 +1080,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ForEach<T>(values: T[], action: fn(T)) {\n            for value in values {\n                action(value);\n            }\n        \n}",
+      "implementation": "fn ForEach<T>(values: T[], action: fn(T)) {\n            for value in values\n            {\n                action(value);\n            }\n        \n}",
       "usage": "Std::Algorithms::ForEach<T>(values, action)"
     },
     {
@@ -1092,7 +1092,7 @@
       "qualified": "Std::Algorithms::CountBy",
       "signature": "fn CountBy<T>(values: T[], predicate: fn(T) -> bool) -> usize",
       "visibility": "public",
-      "line": 139,
+      "line": 161,
       "modifiers": [],
       "description": {
         "en": "Count values satisfying the predicate.",
@@ -1137,7 +1137,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn CountBy<T>(values: T[], predicate: fn(T) -> bool) -> usize {\n            mut count: usize = 0usize;\n            for value in values {\n                if (predicate(value)) {\n                count += 1usize;\n                }\n            }\n            return count;\n        \n}",
+      "implementation": "fn CountBy<T>(values: T[], predicate: fn(T) -> bool) -> usize {\n            mut count: usize = 0usize;\n            for value in values\n            {\n                if (predicate(value))\n                {\n                    count += 1usize;\n                }\n            }\n\n            return count;\n        \n}",
       "usage": "Std::Algorithms::CountBy<T>(values, predicate)"
     },
     {
@@ -1149,7 +1149,7 @@
       "qualified": "Std::Algorithms::Filter",
       "signature": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
       "visibility": "public",
-      "line": 149,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Keep values satisfying the predicate.",
@@ -1194,7 +1194,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(values.Count());\n\n            for value in values {\n                if (predicate(value)) {\n                    result.Push(value);\n                }\n            }\n\n            return result;\n        \n}",
+      "implementation": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(values.Count());\n\n            for value in values\n            {\n                if (predicate(value))\n                {\n                    result.Push(value);\n                }\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Filter<T>(values, predicate)"
     },
     {
@@ -1206,7 +1206,7 @@
       "qualified": "Std::Algorithms::Reject",
       "signature": "fn Reject<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
       "visibility": "public",
-      "line": 162,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Keep values that do not satisfy the predicate.",
@@ -1251,7 +1251,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Reject<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(values.Count());\n            for value in values {\n                if (not predicate(value)) {\n                    result.Push(value);\n                }\n            }\n            return result;\n        \n}",
+      "implementation": "fn Reject<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(values.Count());\n            for value in values\n            {\n                if (not predicate(value))\n                {\n                    result.Push(value);\n                }\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Reject<T>(values, predicate)"
     },
     {
@@ -1263,7 +1263,7 @@
       "qualified": "Std::Algorithms::TakeWhile",
       "signature": "fn TakeWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
       "visibility": "public",
-      "line": 173,
+      "line": 206,
       "modifiers": [],
       "description": {
         "en": "Take the leading values while the predicate remains true.",
@@ -1308,7 +1308,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TakeWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            for value in values {\n                if (not predicate(value)) {\n                    return result;\n                }\n                result.Push(value);\n            }\n            return result;\n        \n}",
+      "implementation": "fn TakeWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            for value in values\n            {\n                if (not predicate(value)) return result;\n                result.Push(value);\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::TakeWhile<T>(values, predicate)"
     },
     {
@@ -1320,7 +1320,7 @@
       "qualified": "Std::Algorithms::SkipWhile",
       "signature": "fn SkipWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
       "visibility": "public",
-      "line": 184,
+      "line": 218,
       "modifiers": [],
       "description": {
         "en": "Skip leading values while the predicate remains true.",
@@ -1365,7 +1365,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SkipWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            mut taking = false;\n            for value in values {\n                if (not taking and not predicate(value)) {\n                    taking = true;\n                }\n                if (taking) {\n                    result.Push(value);\n                }\n            }\n            return result;\n        \n}",
+      "implementation": "fn SkipWhile<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut result: T[] = [];\n            mut taking = false;\n            for value in values\n            {\n                if (not taking and not predicate(value))\n                {\n                    taking = true;\n                }\n\n                if (taking)\n                {\n                    result.Push(value);\n                }\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::SkipWhile<T>(values, predicate)"
     },
     {
@@ -1377,7 +1377,7 @@
       "qualified": "Std::Algorithms::Distinct",
       "signature": "fn Distinct<T>(values: T[]) -> T[]",
       "visibility": "public",
-      "line": 198,
+      "line": 238,
       "modifiers": [],
       "description": {
         "en": "Produce the sequence without repeated equivalent values.",
@@ -1411,7 +1411,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Distinct<T>(values: T[]) -> T[] {\n            mut result: T[] = [];\n            for value in values {\n                if (not result.Contains(value)) {\n                    result.Push(value);\n                }\n            }\n            return result;\n        \n}",
+      "implementation": "fn Distinct<T>(values: T[]) -> T[] {\n            mut result: T[] = [];\n            for value in values\n            {\n                if (not result.Contains(value))\n                {\n                    result.Push(value);\n                }\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Distinct<T>(values)"
     },
     {
@@ -1423,7 +1423,7 @@
       "qualified": "Std::Algorithms::Appended",
       "signature": "fn Appended<T>(values: T[], value: T) -> T[]",
       "visibility": "public",
-      "line": 208,
+      "line": 252,
       "modifiers": [],
       "description": {
         "en": "Produce a value with the supplied content appended.",
@@ -1480,7 +1480,7 @@
       "qualified": "Std::Algorithms::Prepended",
       "signature": "fn Prepended<T>(values: T[], value: T) -> T[]",
       "visibility": "public",
-      "line": 214,
+      "line": 259,
       "modifiers": [],
       "description": {
         "en": "Produce a value with the supplied content prepended.",
@@ -1537,7 +1537,7 @@
       "qualified": "Std::Algorithms::Repeat",
       "signature": "fn Repeat<T>(value: T, count: usize) -> T[]",
       "visibility": "public",
-      "line": 220,
+      "line": 266,
       "modifiers": [],
       "description": {
         "en": "Repeat the supplied value/content the requested number of times.",
@@ -1582,7 +1582,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Repeat<T>(value: T, count: usize) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(count);\n            mut index = 0usize;\n            while (index < count) {\n                result.Push(value);\n                index += 1usize;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Repeat<T>(value: T, count: usize) -> T[] {\n            mut result: T[] = [];\n            result.Reserve(count);\n            mut index = 0usize;\n            while (index < count)\n            {\n                result.Push(value);\n                index += 1usize;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Repeat<T>(value, count)"
     },
     {
@@ -1594,7 +1594,7 @@
       "qualified": "Std::Algorithms::Flatten",
       "signature": "fn Flatten<T>(values: T[][]) -> T[]",
       "visibility": "public",
-      "line": 231,
+      "line": 280,
       "modifiers": [],
       "description": {
         "en": "Flatten one supported sequence/result layer as its signature specifies.",
@@ -1628,7 +1628,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Flatten<T>(values: T[][]) -> T[] {\n            mut result: T[] = [];\n            for current in values {\n                result.Extend(current);\n            }\n            return result;\n        \n}",
+      "implementation": "fn Flatten<T>(values: T[][]) -> T[] {\n            mut result: T[] = [];\n            for current in values\n            {\n                result.Extend(current);\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Flatten<T>(values)"
     },
     {
@@ -1640,7 +1640,7 @@
       "qualified": "Std::Algorithms::Chunk",
       "signature": "fn Chunk<T>(values: T[], size: usize) -> T[][]",
       "visibility": "public",
-      "line": 239,
+      "line": 291,
       "modifiers": [],
       "description": {
         "en": "Partition the sequence into bounded groups of the requested size.",
@@ -1685,7 +1685,7 @@
         "en": "Returns T[][] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[][] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Chunk<T>(values: T[], size: usize) -> T[][] {\n            mut result: T[][] = [];\n            if (size == 0usize) {\n                return result;\n            }\n\n            mut index = 0usize;\n            while (index < values.Count()) {\n                result.Push(values.Slice(index, size));\n                index += size;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Chunk<T>(values: T[], size: usize) -> T[][] {\n            mut result: T[][] = [];\n            if (size == 0usize) return result;\n\n            mut index = 0usize;\n            while (index < values.Count())\n            {\n                result.Push(values.Slice(index, size));\n                index += size;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Chunk<T>(values, size)"
     },
     {
@@ -1697,7 +1697,7 @@
       "qualified": "Std::Algorithms::Windowed",
       "signature": "fn Windowed<T>(values: T[], size: usize) -> T[][]",
       "visibility": "public",
-      "line": 253,
+      "line": 306,
       "modifiers": [],
       "description": {
         "en": "Produce consecutive windows under the declared size/step contract.",
@@ -1742,7 +1742,7 @@
         "en": "Returns T[][] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[][] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Windowed<T>(values: T[], size: usize) -> T[][] {\n            mut result: T[][] = [];\n            if (size == 0usize or size > values.Count()) {\n                return result;\n            }\n\n            mut index = 0usize;\n            while (index + size <= values.Count()) {\n                result.Push(values.Slice(index, size));\n                index += 1usize;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Windowed<T>(values: T[], size: usize) -> T[][] {\n            mut result: T[][] = [];\n            if (size == 0usize or size > values.Count()) return result;\n\n            mut index = 0usize;\n            while (index + size <= values.Count())\n            {\n                result.Push(values.Slice(index, size));\n                index += 1usize;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Windowed<T>(values, size)"
     },
     {
@@ -1754,7 +1754,7 @@
       "qualified": "Std::Algorithms::Map",
       "signature": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[]",
       "visibility": "public",
-      "line": 267,
+      "line": 321,
       "modifiers": [],
       "description": {
         "en": "Transform values through the supplied typed callback.",
@@ -1800,7 +1800,7 @@
         "en": "Returns U[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan U[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[] {\n            mut result: U[] = [];\n            result.Reserve(values.Count());\n\n            for value in values {\n                result.Push(transform(value));\n            }\n\n            return result;\n        \n}",
+      "implementation": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[] {\n            mut result: U[] = [];\n            result.Reserve(values.Count());\n\n            for value in values\n            {\n                result.Push(transform(value));\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Map<T, U>(values, transform)"
     },
     {
@@ -1812,7 +1812,7 @@
       "qualified": "Std::Algorithms::Reduce",
       "signature": "fn Reduce<T, U>(values: T[], seed: U, reducer: fn(U, T) -> U) -> U",
       "visibility": "public",
-      "line": 278,
+      "line": 334,
       "modifiers": [],
       "description": {
         "en": "Accumulate a sequence with the declared reduction callback.",
@@ -1869,7 +1869,7 @@
         "en": "Returns U directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan U döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Reduce<T, U>(values: T[], seed: U, reducer: fn(U, T) -> U) -> U {\n            mut current = seed;\n            for value in values {\n                current = reducer(current, value);\n            }\n            return current;\n        \n}",
+      "implementation": "fn Reduce<T, U>(values: T[], seed: U, reducer: fn(U, T) -> U) -> U {\n            mut current = seed;\n            for value in values\n            {\n                current = reducer(current, value);\n            }\n\n            return current;\n        \n}",
       "usage": "Std::Algorithms::Reduce<T, U>(values, seed, reducer)"
     },
     {
@@ -1881,7 +1881,7 @@
       "qualified": "Std::Algorithms::GroupCountBy",
       "signature": "fn GroupCountBy<T, K>(values: T[], keySelector: fn(T) -> K) -> Dict<K, usize>",
       "visibility": "public",
-      "line": 286,
+      "line": 345,
       "modifiers": [],
       "description": {
         "en": "Count occurrences grouped by the callback's key.",
@@ -1927,7 +1927,7 @@
         "en": "Returns Dict<K, usize> directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Dict<K, usize> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn GroupCountBy<T, K>(values: T[], keySelector: fn(T) -> K) -> Dict<K, usize> {\n            mut counts: Dict<K, usize> = {};\n            for value in values {\n                let key = keySelector(value);\n            let nextCount = counts.GetOr(key, 0usize) + 1usize;\n                counts.Set(key, nextCount);\n            }\n            return counts;\n        \n}",
+      "implementation": "fn GroupCountBy<T, K>(values: T[], keySelector: fn(T) -> K) -> Dict<K, usize> {\n            mut counts: Dict<K, usize> = {};\n            for value in values\n            {\n                let key = keySelector(value);\n                let nextCount = counts.GetOr(key, 0usize) + 1usize;\n                counts.Set(key, nextCount);\n            }\n\n            return counts;\n        \n}",
       "usage": "Std::Algorithms::GroupCountBy<T, K>(values, keySelector)"
     },
     {
@@ -1939,7 +1939,7 @@
       "qualified": "Std::Algorithms::Range",
       "signature": "fn Range(start: i32, endExclusive: i32, stepValue: i32) -> i32[]",
       "visibility": "public",
-      "line": 296,
+      "line": 358,
       "modifiers": [],
       "description": {
         "en": "Produce the declared numeric sequence.",
@@ -1993,7 +1993,7 @@
         "en": "Returns i32[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i32[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Range(start: i32, endExclusive: i32, stepValue: i32) -> i32[] {\n            mut result: i32[] = [];\n            if (stepValue == 0) {\n                return result;\n            }\n\n            mut value = start fit i64;\n            let endValue = endExclusive fit i64;\n            let stepWide = stepValue fit i64;\n            if (stepWide > 0i64) {\n                while (value < endValue) {\n                    result.Push(value fit i32);\n                    value += stepWide;\n                }\n            } else {\n                while (value > endValue) {\n                    result.Push(value fit i32);\n                    value += stepWide;\n                }\n            }\n            return result;\n        \n}",
+      "implementation": "fn Range(start: i32, endExclusive: i32, stepValue: i32) -> i32[] {\n            mut result: i32[] = [];\n            if (stepValue == 0) return result;\n\n            mut value = start fit i64;\n            let endValue = endExclusive fit i64;\n            let stepWide = stepValue fit i64;\n            if (stepWide > 0i64)\n            {\n                while (value < endValue)\n                {\n                    result.Push(value fit i32);\n                    value += stepWide;\n                }\n            }\n            else\n            {\n                while (value > endValue)\n                {\n                    result.Push(value fit i32);\n                    value += stepWide;\n                }\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Range(start, endExclusive, stepValue)"
     },
     {
@@ -2005,7 +2005,7 @@
       "qualified": "Std::Algorithms::Range",
       "signature": "fn Range(start: i32, endExclusive: i32) -> i32[]",
       "visibility": "public",
-      "line": 319,
+      "line": 386,
       "modifiers": [],
       "description": {
         "en": "Produce the declared numeric sequence.",
@@ -2060,7 +2060,7 @@
       "qualified": "Std::Algorithms::Range",
       "signature": "fn Range(endExclusive: i32) -> i32[]",
       "visibility": "public",
-      "line": 323,
+      "line": 391,
       "modifiers": [],
       "description": {
         "en": "Produce the declared numeric sequence.",
@@ -2104,7 +2104,7 @@
       "qualified": "Std::Algorithms::Sum",
       "signature": "fn Sum(values: i32[]) -> i32",
       "visibility": "public",
-      "line": 327,
+      "line": 396,
       "modifiers": [],
       "description": {
         "en": "Accumulate numeric values using the declared scalar type.",
@@ -2136,7 +2136,7 @@
         "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Sum(values: i32[]) -> i32 {\n            mut result = 0;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Sum(values: i32[]) -> i32 {\n            mut result = 0;\n            for value in values\n            {\n                result += value;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::Sum(values)"
     },
     {
@@ -2148,7 +2148,7 @@
       "qualified": "Std::Algorithms::SumI64",
       "signature": "fn SumI64(values: i64[]) -> i64",
       "visibility": "public",
-      "line": 335,
+      "line": 407,
       "modifiers": [],
       "description": {
         "en": "Accumulate numeric values using the declared scalar type.",
@@ -2180,7 +2180,7 @@
         "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SumI64(values: i64[]) -> i64 {\n            mut result = 0i64;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "implementation": "fn SumI64(values: i64[]) -> i64 {\n            mut result = 0i64;\n            for value in values\n            {\n                result += value;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::SumI64(values)"
     },
     {
@@ -2192,7 +2192,7 @@
       "qualified": "Std::Algorithms::SumU64",
       "signature": "fn SumU64(values: u64[]) -> u64",
       "visibility": "public",
-      "line": 343,
+      "line": 418,
       "modifiers": [],
       "description": {
         "en": "Accumulate numeric values using the declared scalar type.",
@@ -2224,7 +2224,7 @@
         "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SumU64(values: u64[]) -> u64 {\n            mut result = 0u64;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "implementation": "fn SumU64(values: u64[]) -> u64 {\n            mut result = 0u64;\n            for value in values\n            {\n                result += value;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::SumU64(values)"
     },
     {
@@ -2236,7 +2236,7 @@
       "qualified": "Std::Algorithms::SumF32",
       "signature": "fn SumF32(values: f32[]) -> f32",
       "visibility": "public",
-      "line": 351,
+      "line": 429,
       "modifiers": [],
       "description": {
         "en": "Accumulate numeric values using the declared scalar type.",
@@ -2268,7 +2268,7 @@
         "en": "Returns f32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan f32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SumF32(values: f32[]) -> f32 {\n            mut result = 0.0f;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "implementation": "fn SumF32(values: f32[]) -> f32 {\n            mut result = 0.0f;\n            for value in values\n            {\n                result += value;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::SumF32(values)"
     },
     {
@@ -2280,7 +2280,7 @@
       "qualified": "Std::Algorithms::SumF64",
       "signature": "fn SumF64(values: f64[]) -> f64",
       "visibility": "public",
-      "line": 359,
+      "line": 440,
       "modifiers": [],
       "description": {
         "en": "Accumulate numeric values using the declared scalar type.",
@@ -2312,7 +2312,7 @@
         "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SumF64(values: f64[]) -> f64 {\n            mut result = 0.0f64;\n            for value in values {\n                result += value;\n            }\n            return result;\n        \n}",
+      "implementation": "fn SumF64(values: f64[]) -> f64 {\n            mut result = 0.0f64;\n            for value in values\n            {\n                result += value;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Algorithms::SumF64(values)"
     }
   ],

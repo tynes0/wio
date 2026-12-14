@@ -1,41 +1,55 @@
-realm Std {
-    realm Traits {
+realm Std
+{
+    realm Traits
+    {
         using cpp::header("std_type_traits.h");
 
-        interface IsInteger<T> {
+        interface IsInteger<T>
+        {
         }
 
-        interface IsNumeric<T> {
+        interface IsNumeric<T>
+        {
         }
 
-        interface IsFloating<T> {
+        interface IsFloating<T>
+        {
         }
 
-        interface IsSigned<T> {
+        interface IsSigned<T>
+        {
         }
 
-        interface IsUnsigned<T> {
+        interface IsUnsigned<T>
+        {
         }
 
-        interface IsEnum<T> {
+        interface IsEnum<T>
+        {
         }
 
-        interface IsFlagset<T> {
+        interface IsFlagset<T>
+        {
         }
 
-        interface IsObject<T> {
+        interface IsObject<T>
+        {
         }
 
-        interface IsComponent<T> {
+        interface IsComponent<T>
+        {
         }
 
-        interface IsInterface<T> {
+        interface IsInterface<T>
+        {
         }
 
-        interface IsArray<T> {
+        interface IsArray<T>
+        {
         }
 
-        interface IsReference<T> {
+        interface IsReference<T>
+        {
         }
 
         // User traits use the same declaration model: declare an empty generic

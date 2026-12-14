@@ -2,7 +2,7 @@
   "name": "Serialization",
   "baseline": "0.21.2",
   "sourcePath": "std/Serialization.wio",
-  "sourceSha256": "433e012a8fcc8ba11987cff2e873e6bbc677e7dc43678e3bef17ef0e65e37aa9",
+  "sourceSha256": "d412d221d12e880df0c60059c90b1d27be81d50ad272c763b9f7d560b6af150f",
   "overview": {
     "en": "Reusable encode/decode codec functions and JSON scalar/array/object construction helpers.",
     "tr": "Tekrar kullanılabilir encode/decode codec ve JSON skaler/dizi/object oluşturma yardımcıları."
@@ -48,7 +48,7 @@
       "qualified": "Std::Serialization",
       "signature": "realm Serialization",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,13 +72,13 @@
       "qualified": "Std::Serialization::FormatJsonNumber",
       "signature": "fn FormatJsonNumber(value: f64) -> string",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Format a JSON number using locale-independent numeric rules.",
         "tr": "JSON sayısını locale bağımsız sayısal kurallarla biçimlendirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_serialization::FormatJsonNumber)]",
+      "attributes": "[Native, CppName(wio::runtime::std_serialization::FormatJsonNumber)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -116,7 +116,7 @@
       "qualified": "Std::Serialization::EscapeJson",
       "signature": "fn EscapeJson(value: string) -> string",
       "visibility": "public",
-      "line": 11,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Escape content for a JSON string.",
@@ -160,7 +160,7 @@
       "qualified": "Std::Serialization::QuoteJson",
       "signature": "fn QuoteJson(value: string) -> string",
       "visibility": "public",
-      "line": 14,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Produce a complete quoted JSON string.",
@@ -204,7 +204,7 @@
       "qualified": "Std::Serialization::UnquoteJson",
       "signature": "fn UnquoteJson(value: string) -> string",
       "visibility": "public",
-      "line": 17,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Validate/decode quoted JSON text.",
@@ -248,7 +248,7 @@
       "qualified": "Std::Serialization::IsValidJsonNumber",
       "signature": "fn IsValidJsonNumber(value: string) -> bool",
       "visibility": "public",
-      "line": 20,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Validate JSON number spelling.",
@@ -292,7 +292,7 @@
       "qualified": "Std::Serialization::IsJsonInteger",
       "signature": "fn IsJsonInteger(value: string) -> bool",
       "visibility": "public",
-      "line": 23,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Test JSON integer-number spelling.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Serialization::Codec",
       "signature": "object Codec<TValue, TWire>",
       "visibility": "public",
-      "line": 28,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -363,7 +363,7 @@
       "qualified": "Std::Serialization::Codec::encoder",
       "signature": "encoder: fn(TValue) -> Std::Result<TWire>",
       "visibility": "private",
-      "line": 29,
+      "line": 32,
       "modifiers": [
         "private"
       ],
@@ -389,7 +389,7 @@
       "qualified": "Std::Serialization::Codec::decoder",
       "signature": "decoder: fn(TWire) -> Std::Result<TValue>",
       "visibility": "private",
-      "line": 30,
+      "line": 33,
       "modifiers": [
         "private"
       ],
@@ -413,15 +413,17 @@
       "name": "OnConstruct",
       "owner": "Std::Serialization::Codec",
       "qualified": "Std::Serialization::Codec::OnConstruct",
-      "signature": "OnConstruct( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> )",
+      "signature": "fn OnConstruct(encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue>)",
       "visibility": "private",
-      "line": 32,
-      "modifiers": [],
+      "line": 35,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -458,7 +460,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> ) {\n                self.encoder = encoder;\n                self.decoder = decoder;\n            \n}",
+      "implementation": "fn OnConstruct(encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue>) {\n                self.encoder = encoder;\n                self.decoder = decoder;\n            \n}",
       "usage": "Std::Serialization::Codec<TValue, TWire>(encoder, decoder)"
     },
     {
@@ -470,7 +472,7 @@
       "qualified": "Std::Serialization::Codec::Encode",
       "signature": "fn Encode(value: TValue) -> Std::Result<TWire>",
       "visibility": "public",
-      "line": 40,
+      "line": 41,
       "modifiers": [
         "public"
       ],
@@ -516,7 +518,7 @@
       "qualified": "Std::Serialization::Codec::Decode",
       "signature": "fn Decode(value: TWire) -> Std::Result<TValue>",
       "visibility": "public",
-      "line": 44,
+      "line": 46,
       "modifiers": [
         "public"
       ],
@@ -562,7 +564,7 @@
       "qualified": "Std::Serialization::MakeCodec",
       "signature": "fn MakeCodec<TValue, TWire>( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> ) -> Codec<TValue, TWire>",
       "visibility": "public",
-      "line": 49,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Construct the explicitly typed encoder/decoder pair.",
@@ -618,9 +620,9 @@
       "name": "EncodeWith",
       "owner": "Std::Serialization",
       "qualified": "Std::Serialization::EncodeWith",
-      "signature": "fn EncodeWith<TValue, TWire>( value: TValue, codec: Codec<TValue, TWire> ) -> Std::Result<TWire>",
+      "signature": "fn EncodeWith<TValue, TWire>(value: TValue, codec: Codec<TValue, TWire>) -> Std::Result<TWire>",
       "visibility": "public",
-      "line": 56,
+      "line": 60,
       "modifiers": [],
       "description": {
         "en": "Encode using the supplied codec.",
@@ -666,7 +668,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn EncodeWith<TValue, TWire>( value: TValue, codec: Codec<TValue, TWire> ) -> Std::Result<TWire> {\n            return codec.Encode(value);\n        \n}",
+      "implementation": "fn EncodeWith<TValue, TWire>(value: TValue, codec: Codec<TValue, TWire>) -> Std::Result<TWire> {\n            return codec.Encode(value);\n        \n}",
       "usage": "Std::Serialization::EncodeWith<TValue, TWire>(value, codec)"
     },
     {
@@ -676,9 +678,9 @@
       "name": "DecodeWith",
       "owner": "Std::Serialization",
       "qualified": "Std::Serialization::DecodeWith",
-      "signature": "fn DecodeWith<TValue, TWire>( value: TWire, codec: Codec<TValue, TWire> ) -> Std::Result<TValue>",
+      "signature": "fn DecodeWith<TValue, TWire>(value: TWire, codec: Codec<TValue, TWire>) -> Std::Result<TValue>",
       "visibility": "public",
-      "line": 63,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Decode using the supplied codec.",
@@ -724,7 +726,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn DecodeWith<TValue, TWire>( value: TWire, codec: Codec<TValue, TWire> ) -> Std::Result<TValue> {\n            return codec.Decode(value);\n        \n}",
+      "implementation": "fn DecodeWith<TValue, TWire>(value: TWire, codec: Codec<TValue, TWire>) -> Std::Result<TValue> {\n            return codec.Decode(value);\n        \n}",
       "usage": "Std::Serialization::DecodeWith<TValue, TWire>(value, codec)"
     },
     {
@@ -768,7 +770,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: string) -> string {\n return QuoteJson(value); \n}",
+      "implementation": "fn ToJson(value: string) -> string {\n            return QuoteJson(value);\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -780,7 +782,7 @@
       "qualified": "Std::Serialization::ToJson",
       "signature": "fn ToJson(value: bool) -> string",
       "visibility": "public",
-      "line": 71,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Produce JSON through the declared serialization contract.",
@@ -812,7 +814,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: bool) -> string {\n            if (value) { return \"true\"; }\n            return \"false\";\n        \n}",
+      "implementation": "fn ToJson(value: bool) -> string {\n            if (value) return \"true\";\n            return \"false\";\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -824,7 +826,7 @@
       "qualified": "Std::Serialization::ToJson",
       "signature": "fn ToJson(value: i32) -> string",
       "visibility": "public",
-      "line": 75,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Produce JSON through the declared serialization contract.",
@@ -856,7 +858,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: i32) -> string {\n return Std::ToString<i32>(value); \n}",
+      "implementation": "fn ToJson(value: i32) -> string {\n            return Std::ToString<i32>(value);\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -868,7 +870,7 @@
       "qualified": "Std::Serialization::ToJson",
       "signature": "fn ToJson(value: i64) -> string",
       "visibility": "public",
-      "line": 76,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Produce JSON through the declared serialization contract.",
@@ -900,7 +902,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: i64) -> string {\n return Std::ToString<i64>(value); \n}",
+      "implementation": "fn ToJson(value: i64) -> string {\n            return Std::ToString<i64>(value);\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -912,7 +914,7 @@
       "qualified": "Std::Serialization::ToJson",
       "signature": "fn ToJson(value: u32) -> string",
       "visibility": "public",
-      "line": 77,
+      "line": 91,
       "modifiers": [],
       "description": {
         "en": "Produce JSON through the declared serialization contract.",
@@ -944,7 +946,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: u32) -> string {\n return Std::ToString<u32>(value); \n}",
+      "implementation": "fn ToJson(value: u32) -> string {\n            return Std::ToString<u32>(value);\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -956,7 +958,7 @@
       "qualified": "Std::Serialization::ToJson",
       "signature": "fn ToJson(value: u64) -> string",
       "visibility": "public",
-      "line": 78,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Produce JSON through the declared serialization contract.",
@@ -988,7 +990,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: u64) -> string {\n return Std::ToString<u64>(value); \n}",
+      "implementation": "fn ToJson(value: u64) -> string {\n            return Std::ToString<u64>(value);\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -1000,7 +1002,7 @@
       "qualified": "Std::Serialization::ToJson",
       "signature": "fn ToJson(value: f32) -> string",
       "visibility": "public",
-      "line": 79,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Produce JSON through the declared serialization contract.",
@@ -1032,7 +1034,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: f32) -> string {\n return Std::ToString<f32>(value); \n}",
+      "implementation": "fn ToJson(value: f32) -> string {\n            return Std::ToString<f32>(value);\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -1044,7 +1046,7 @@
       "qualified": "Std::Serialization::ToJson",
       "signature": "fn ToJson(value: f64) -> string",
       "visibility": "public",
-      "line": 80,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Produce JSON through the declared serialization contract.",
@@ -1076,7 +1078,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToJson(value: f64) -> string {\n return Std::ToString<f64>(value); \n}",
+      "implementation": "fn ToJson(value: f64) -> string {\n            return Std::ToString<f64>(value);\n        \n}",
       "usage": "Std::Serialization::ToJson(value)"
     },
     {
@@ -1088,7 +1090,7 @@
       "qualified": "Std::Serialization::NullJson",
       "signature": "fn NullJson() -> string",
       "visibility": "public",
-      "line": 81,
+      "line": 111,
       "modifiers": [],
       "description": {
         "en": "Produce the JSON null representation.",
@@ -1108,7 +1110,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn NullJson() -> string {\n return \"null\"; \n}",
+      "implementation": "fn NullJson() -> string {\n            return \"null\";\n        \n}",
       "usage": "Std::Serialization::NullJson()"
     },
     {
@@ -1120,7 +1122,7 @@
       "qualified": "Std::Serialization::ArrayJson",
       "signature": "fn ArrayJson(values: string[]) -> string",
       "visibility": "public",
-      "line": 83,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Produce a JSON array representation.",
@@ -1164,7 +1166,7 @@
       "qualified": "Std::Serialization::FieldJson",
       "signature": "fn FieldJson(name: string, encodedValue: string) -> string",
       "visibility": "public",
-      "line": 87,
+      "line": 121,
       "modifiers": [],
       "description": {
         "en": "Produce a quoted-name JSON field.",
@@ -1219,7 +1221,7 @@
       "qualified": "Std::Serialization::ObjectJson",
       "signature": "fn ObjectJson(fields: string[]) -> string",
       "visibility": "public",
-      "line": 91,
+      "line": 126,
       "modifiers": [],
       "description": {
         "en": "Produce a JSON object representation.",
@@ -1263,7 +1265,7 @@
       "qualified": "Std::Codec",
       "signature": "type Codec<TValue, TWire> = Serialization::Codec<TValue, TWire>",
       "visibility": "public",
-      "line": 96,
+      "line": 132,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

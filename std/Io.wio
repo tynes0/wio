@@ -1,16 +1,21 @@
 use Std::Result;
 
-realm Std {
-    realm Io {
+realm Std
+{
+    realm Io
+    {
         using cpp::header("std_io.h");
 
         [Native, CppName(wio::runtime::std_io::File)]
-        component File {}
+        component File
+        {
+        }
 
         type NativeErrorCode = u64;
 
         [Native, Type(u32), CppName(wio::runtime::std_io::OpenMode)]
-        flagset OpenMode {
+        flagset OpenMode
+        {
             none = 0u32,
             read = 1u32 << 0u32,
             write = 1u32 << 1u32,
@@ -32,7 +37,8 @@ realm Std {
         };
 
         [Native, Type(u8), CppName(wio::runtime::std_io::FileError)]
-        enum FileError {
+        enum FileError
+        {
             none = 0u8,
             null_path = 1u8,
             empty_path = 2u8,
@@ -53,14 +59,16 @@ realm Std {
         };
 
         [Native, Type(u8), CppName(wio::runtime::std_io::SeekOrigin)]
-        enum SeekOrigin {
+        enum SeekOrigin
+        {
             begin = 0u8,
             current = 1u8,
             end = 2u8
         };
 
         [Native, Type(u8), CppName(wio::runtime::detail::io::ReadError)]
-        enum ReadError {
+        enum ReadError
+        {
             none = 0u8,
             null_file = 1u8,
             invalid_argument = 2u8,
@@ -71,7 +79,8 @@ realm Std {
         };
 
         [Native, Type(u8), CppName(wio::runtime::detail::io::WriteError)]
-        enum WriteError {
+        enum WriteError
+        {
             none = 0u8,
             null_file = 1u8,
             null_data = 2u8,
@@ -81,72 +90,128 @@ realm Std {
         };
 
         const OpenModeNone: OpenMode = OpenMode::none;
+
         const OpenModeRead: OpenMode = OpenMode::read;
+
         const OpenModeWrite: OpenMode = OpenMode::write;
+
         const OpenModeAppend: OpenMode = OpenMode::append;
+
         const OpenModeCreate: OpenMode = OpenMode::create;
+
         const OpenModeCreateNew: OpenMode = OpenMode::create_new;
+
         const OpenModeTruncate: OpenMode = OpenMode::truncate;
+
         const OpenModeBinary: OpenMode = OpenMode::binary;
+
         const OpenModeText: OpenMode = OpenMode::text;
+
         const OpenModeShareRead: OpenMode = OpenMode::share_read;
+
         const OpenModeShareWrite: OpenMode = OpenMode::share_write;
+
         const OpenModeShareDelete: OpenMode = OpenMode::share_delete;
+
         const OpenModeSequential: OpenMode = OpenMode::sequential;
+
         const OpenModeRandomAccess: OpenMode = OpenMode::random_access;
+
         const OpenModeWriteThrough: OpenMode = OpenMode::write_through;
+
         const OpenModeTemporary: OpenMode = OpenMode::temporary;
+
         const OpenModeDeleteOnClose: OpenMode = OpenMode::delete_on_close;
+
         const OpenModeInheritable: OpenMode = OpenMode::inheritable;
 
         const OpenRead: OpenMode = OpenMode::read | OpenMode::share_read | OpenMode::sequential;
+
         const OpenReadBinary: OpenMode = OpenRead | OpenMode::binary;
+
         const OpenWrite: OpenMode = OpenMode::write | OpenMode::create | OpenMode::truncate | OpenMode::share_read;
+
         const OpenWriteBinary: OpenMode = OpenWrite | OpenMode::binary;
+
         const OpenAppend: OpenMode = OpenMode::write | OpenMode::append | OpenMode::create | OpenMode::share_read;
+
         const OpenAppendBinary: OpenMode = OpenAppend | OpenMode::binary;
+
         const OpenReadWriteExisting: OpenMode = OpenMode::read | OpenMode::write | OpenMode::share_read;
+
         const OpenReadWriteCreate: OpenMode = OpenMode::read | OpenMode::write | OpenMode::create | OpenMode::share_read;
-        const OpenReadWriteTruncate: OpenMode = OpenMode::read | OpenMode::write | OpenMode::create | OpenMode::truncate | OpenMode::share_read;
+
+        const OpenReadWriteTruncate: OpenMode =
+            OpenMode::read | OpenMode::write | OpenMode::create | OpenMode::truncate | OpenMode::share_read;
 
         const FileErrorNone: FileError = FileError::none;
+
         const FileErrorNullPath: FileError = FileError::null_path;
+
         const FileErrorEmptyPath: FileError = FileError::empty_path;
+
         const FileErrorInvalidPath: FileError = FileError::invalid_path;
+
         const FileErrorInvalidUtf8: FileError = FileError::invalid_utf8;
+
         const FileErrorAllocationFailed: FileError = FileError::allocation_failed;
+
         const FileErrorInvalidArgument: FileError = FileError::invalid_argument;
+
         const FileErrorInvalidMode: FileError = FileError::invalid_mode;
+
         const FileErrorUnsupportedMode: FileError = FileError::unsupported_mode;
+
         const FileErrorAlreadyOpen: FileError = FileError::already_open;
+
         const FileErrorNotOpen: FileError = FileError::not_open;
+
         const FileErrorOpenFailed: FileError = FileError::open_failed;
+
         const FileErrorCloseFailed: FileError = FileError::close_failed;
+
         const FileErrorSyncFailed: FileError = FileError::sync_failed;
+
         const FileErrorSeekFailed: FileError = FileError::seek_failed;
+
         const FileErrorTellFailed: FileError = FileError::tell_failed;
+
         const FileErrorSizeFailed: FileError = FileError::size_failed;
 
         const SeekBegin: SeekOrigin = SeekOrigin::begin;
+
         const SeekCurrent: SeekOrigin = SeekOrigin::current;
+
         const SeekEnd: SeekOrigin = SeekOrigin::end;
 
         const ReadErrorNone: ReadError = ReadError::none;
+
         const ReadErrorNullFile: ReadError = ReadError::null_file;
+
         const ReadErrorInvalidArgument: ReadError = ReadError::invalid_argument;
+
         const ReadErrorEndOfFile: ReadError = ReadError::eof;
+
         const ReadErrorIoError: ReadError = ReadError::io_error;
+
         const ReadErrorPartialRead: ReadError = ReadError::partial_read;
+
         const ReadErrorPlatformError: ReadError = ReadError::platform_error;
 
         const WriteErrorNone: WriteError = WriteError::none;
+
         const WriteErrorNullFile: WriteError = WriteError::null_file;
+
         const WriteErrorNullData: WriteError = WriteError::null_data;
+
         const WriteErrorSizeOverflow: WriteError = WriteError::size_overflow;
+
         const WriteErrorIoError: WriteError = WriteError::io_error;
+
         const WriteErrorPartialWrite: WriteError = WriteError::partial_write;
 
-        fn HasOpenModeFlag(value: OpenMode, mask: OpenMode) -> bool {
+        fn HasOpenModeFlag(value: OpenMode, mask: OpenMode) -> bool
+        {
             return (value & mask) != OpenMode::none;
         }
 
@@ -207,7 +272,8 @@ realm Std {
         [Native, CppName(wio::runtime::std_io::Seek)]
         fn Seek(file: ref File, offset: i64, origin: SeekOrigin);
 
-        fn Seek(file: ref File, offset: i64) {
+        fn Seek(file: ref File, offset: i64)
+        {
             Seek(file, offset, SeekOrigin::begin);
         }
 
@@ -232,10 +298,10 @@ realm Std {
         // Fill existing elements without resizing; capacity alone is not writable length.
         // Some returns the valid prefix length and leaves the remaining suffix intact.
         // Exact throws on a short read; buffer contents on failure are unspecified.
-        [native, cpp::name(wio::runtime::std_io::ReadByteValuesInto)]
+        [Native, CppName(wio::runtime::std_io::ReadByteValuesInto)]
         fn ReadBytesInto(file: ref File, buffer: ref u8[]) -> usize;
 
-        [native, cpp::name(wio::runtime::std_io::ReadSomeByteValuesInto)]
+        [Native, CppName(wio::runtime::std_io::ReadSomeByteValuesInto)]
         fn ReadSomeBytesInto(file: ref File, buffer: ref u8[]) -> usize;
 
         [Native, CppName(wio::runtime::std_io::ReadChar)]
@@ -250,14 +316,16 @@ realm Std {
         [Native, CppName(wio::runtime::std_io::ReadUntil)]
         fn ReadUntil(file: ref File, delimiter: char, includeDelimiter: bool, stopOnEof: bool) -> string;
 
-        fn ReadUntil(file: ref File, delimiter: char, includeDelimiter: bool) -> string {
+        fn ReadUntil(file: ref File, delimiter: char, includeDelimiter: bool) -> string
+        {
             return ReadUntil(file, delimiter, includeDelimiter, true);
         }
 
         [Native, CppName(wio::runtime::std_io::ReadLine)]
         fn ReadLineRaw(file: ref File, trimCarriageReturn: bool) -> string;
 
-        fn ReadLineRaw(file: ref File) -> string {
+        fn ReadLineRaw(file: ref File) -> string
+        {
             return ReadLineRaw(file, true);
         }
 
@@ -272,7 +340,7 @@ realm Std {
 
         // Write a checked range without making an owned Slice. A zero-length
         // range is a no-op; invalid ranges fail before writing any bytes.
-        [native, cpp::name(wio::runtime::std_io::WriteByteValuesRange)]
+        [Native, CppName(wio::runtime::std_io::WriteByteValuesRange)]
         fn WriteBytesRange(file: ref File, bytes: view u8[], offset: usize, count: usize) -> usize;
 
         [Native, CppName(wio::runtime::std_io::WriteLine)]
@@ -282,232 +350,308 @@ realm Std {
         fn WriteLineRaw(file: ref File, value: string) -> usize;
 
         [Native, CppName(wio::runtime::std_io::TryOpenStringArg)]
-        fn TryOpenResultNative(path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TryOpenResultNative(
+            path: string,
+            mode: OpenMode,
+            file: ref File,
+            error: ref FileError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TryCloseResult)]
         fn TryCloseResultNative(file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TrySizeResult)]
-        fn TrySizeResultNative(file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TrySizeResultNative(
+            file: File,
+            value: ref u64,
+            error: ref FileError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TryReadResult)]
-        fn TryReadResultNative(file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TryReadResultNative(
+            file: ref File,
+            size: usize,
+            value: ref string,
+            error: ref ReadError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TryReadAllResult)]
-        fn TryReadAllResultNative(file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TryReadAllResultNative(
+            file: ref File,
+            value: ref string,
+            error: ref ReadError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TryReadLineResult)]
-        fn TryReadLineResultNative(file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TryReadLineResultNative(
+            file: ref File,
+            trimCarriageReturn: bool,
+            value: ref string,
+            error: ref ReadError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TryWriteStringArgResult)]
-        fn TryWriteResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TryWriteResultNative(
+            file: ref File,
+            value: string,
+            written: ref usize,
+            error: ref WriteError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TryWriteLineResult)]
-        fn TryWriteLineResultNative(file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TryWriteLineResultNative(
+            file: ref File,
+            written: ref usize,
+            error: ref WriteError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_io::TryWriteLineStringArgResult)]
-        fn TryWriteLineValueResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;
+        fn TryWriteLineValueResultNative(
+            file: ref File,
+            value: string,
+            written: ref usize,
+            error: ref WriteError,
+            nativeError: ref NativeErrorCode,
+            message: ref string
+        ) -> bool;
 
-        fn FileResultError(error: FileError, nativeError: NativeErrorCode, message: string) -> ResultError {
+        fn FileResultError(error: FileError, nativeError: NativeErrorCode, message: string) -> ResultError
+        {
             return MakeResultError(ResultDomain::io, FileErrorCode(error), NativeErrorCodeValue(nativeError), message);
         }
 
-        fn ReadResultError(error: ReadError, nativeError: NativeErrorCode, message: string) -> ResultError {
+        fn ReadResultError(error: ReadError, nativeError: NativeErrorCode, message: string) -> ResultError
+        {
             return MakeResultError(ResultDomain::io, ReadErrorCode(error), NativeErrorCodeValue(nativeError), message);
         }
 
-        fn WriteResultError(error: WriteError, nativeError: NativeErrorCode, message: string) -> ResultError {
+        fn WriteResultError(error: WriteError, nativeError: NativeErrorCode, message: string) -> ResultError
+        {
             return MakeResultError(ResultDomain::io, WriteErrorCode(error), NativeErrorCodeValue(nativeError), message);
         }
 
-        fn OpenReadText(path: string) -> Result<File> {
+        fn OpenReadText(path: string) -> Result<File>
+        {
             return Open(path, OpenRead);
         }
 
-        fn OpenReadBinaryFile(path: string) -> Result<File> {
+        fn OpenReadBinaryFile(path: string) -> Result<File>
+        {
             return Open(path, OpenReadBinary);
         }
 
-        fn OpenWriteText(path: string) -> Result<File> {
+        fn OpenWriteText(path: string) -> Result<File>
+        {
             return Open(path, OpenWrite);
         }
 
-        fn OpenWriteBinaryFile(path: string) -> Result<File> {
+        fn OpenWriteBinaryFile(path: string) -> Result<File>
+        {
             return Open(path, OpenWriteBinary);
         }
 
-        fn OpenAppendText(path: string) -> Result<File> {
+        fn OpenAppendText(path: string) -> Result<File>
+        {
             return Open(path, OpenAppend);
         }
 
-        fn OpenAppendBinaryFile(path: string) -> Result<File> {
+        fn OpenAppendBinaryFile(path: string) -> Result<File>
+        {
             return Open(path, OpenAppendBinary);
         }
 
-        fn Open(path: string, mode: OpenMode) -> Result<File> {
+        fn Open(path: string, mode: OpenMode) -> Result<File>
+        {
             mut file = File();
             mut error = FileError::none;
             mut nativeError = 0u64;
             mut message = "";
 
-            if (TryOpenResultNative(path, mode, ref file, ref error, ref nativeError, ref message)) {
-                return Result<File>(file);
-            }
+            if (TryOpenResultNative(path, mode, ref file, ref error, ref nativeError, ref message)) return Result<File>(file);
 
             return Std::Err<File>(FileResultError(error, nativeError, message));
         }
 
-        fn Close(file: ref File) -> UnitResult {
+        fn Close(file: ref File) -> UnitResult
+        {
             mut error = FileError::none;
             mut nativeError = 0u64;
             mut message = "";
 
-            if (TryCloseResultNative(file, ref error, ref nativeError, ref message)) {
-                return UnitResult(ResultUnit());
-            }
+            if (TryCloseResultNative(file, ref error, ref nativeError, ref message)) return UnitResult(ResultUnit());
 
             return Std::ErrUnit(FileResultError(error, nativeError, message));
         }
 
-        fn Size(file: File) -> Result<u64> {
+        fn Size(file: File) -> Result<u64>
+        {
             mut value = 0u64;
             mut error = FileError::none;
             mut nativeError = 0u64;
             mut message = "";
 
-            if (TrySizeResultNative(file, ref value, ref error, ref nativeError, ref message)) {
-                return Result<u64>(value);
-            }
+            if (TrySizeResultNative(file, ref value, ref error, ref nativeError, ref message)) return Result<u64>(value);
 
             return Std::Err<u64>(FileResultError(error, nativeError, message));
         }
 
-        fn Read(file: ref File, size: usize) -> Result<string> {
+        fn Read(file: ref File, size: usize) -> Result<string>
+        {
             mut value = "";
             mut error = ReadError::none;
             mut nativeError = 0u64;
             mut message = "";
 
-            if (TryReadResultNative(file, size, ref value, ref error, ref nativeError, ref message)) {
+            if (TryReadResultNative(file, size, ref value, ref error, ref nativeError, ref message)) return Result<string>(value);
+
+            return Std::Err<string>(ReadResultError(error, nativeError, message));
+        }
+
+        fn ReadAll(file: ref File) -> Result<string>
+        {
+            mut value = "";
+            mut error = ReadError::none;
+            mut nativeError = 0u64;
+            mut message = "";
+
+            if (TryReadAllResultNative(file, ref value, ref error, ref nativeError, ref message)) return Result<string>(value);
+
+            return Std::Err<string>(ReadResultError(error, nativeError, message));
+        }
+
+        fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string>
+        {
+            mut value = "";
+            mut error = ReadError::none;
+            mut nativeError = 0u64;
+            mut message = "";
+
+            if (TryReadLineResultNative(file, trimCarriageReturn, ref value, ref error, ref nativeError, ref message))
+            {
                 return Result<string>(value);
             }
 
             return Std::Err<string>(ReadResultError(error, nativeError, message));
         }
 
-        fn ReadAll(file: ref File) -> Result<string> {
-            mut value = "";
-            mut error = ReadError::none;
-            mut nativeError = 0u64;
-            mut message = "";
-
-            if (TryReadAllResultNative(file, ref value, ref error, ref nativeError, ref message)) {
-                return Result<string>(value);
-            }
-
-            return Std::Err<string>(ReadResultError(error, nativeError, message));
-        }
-
-        fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string> {
-            mut value = "";
-            mut error = ReadError::none;
-            mut nativeError = 0u64;
-            mut message = "";
-
-            if (TryReadLineResultNative(file, trimCarriageReturn, ref value, ref error, ref nativeError, ref message)) {
-                return Result<string>(value);
-            }
-
-            return Std::Err<string>(ReadResultError(error, nativeError, message));
-        }
-
-        fn ReadLine(file: ref File) -> Result<string> {
+        fn ReadLine(file: ref File) -> Result<string>
+        {
             return ReadLine(file, true);
         }
 
-        fn Write(file: ref File, value: string) -> Result<usize> {
+        fn Write(file: ref File, value: string) -> Result<usize>
+        {
             mut written = 0usize;
             mut error = WriteError::none;
             mut nativeError = 0u64;
             mut message = "";
 
-            if (TryWriteResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {
+            if (TryWriteResultNative(file, value, ref written, ref error, ref nativeError, ref message)) return Result<usize>(written);
+
+            return Std::Err<usize>(WriteResultError(error, nativeError, message));
+        }
+
+        fn WriteLine(file: ref File) -> Result<usize>
+        {
+            mut written = 0usize;
+            mut error = WriteError::none;
+            mut nativeError = 0u64;
+            mut message = "";
+
+            if (TryWriteLineResultNative(file, ref written, ref error, ref nativeError, ref message)) return Result<usize>(written);
+
+            return Std::Err<usize>(WriteResultError(error, nativeError, message));
+        }
+
+        fn WriteLine(file: ref File, value: string) -> Result<usize>
+        {
+            mut written = 0usize;
+            mut error = WriteError::none;
+            mut nativeError = 0u64;
+            mut message = "";
+
+            if (TryWriteLineValueResultNative(file, value, ref written, ref error, ref nativeError, ref message))
+            {
                 return Result<usize>(written);
             }
 
             return Std::Err<usize>(WriteResultError(error, nativeError, message));
         }
 
-        fn WriteLine(file: ref File) -> Result<usize> {
-            mut written = 0usize;
-            mut error = WriteError::none;
-            mut nativeError = 0u64;
-            mut message = "";
-
-            if (TryWriteLineResultNative(file, ref written, ref error, ref nativeError, ref message)) {
-                return Result<usize>(written);
-            }
-
-            return Std::Err<usize>(WriteResultError(error, nativeError, message));
-        }
-
-        fn WriteLine(file: ref File, value: string) -> Result<usize> {
-            mut written = 0usize;
-            mut error = WriteError::none;
-            mut nativeError = 0u64;
-            mut message = "";
-
-            if (TryWriteLineValueResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {
-                return Result<usize>(written);
-            }
-
-            return Std::Err<usize>(WriteResultError(error, nativeError, message));
-        }
-
-        fn OpenResult(path: string, mode: OpenMode) -> Result<File> {
+        fn OpenResult(path: string, mode: OpenMode) -> Result<File>
+        {
             return Open(path, mode);
         }
 
-        fn CloseResult(file: ref File) -> UnitResult {
+        fn CloseResult(file: ref File) -> UnitResult
+        {
             return Close(file);
         }
 
-        fn SizeResult(file: File) -> Result<u64> {
+        fn SizeResult(file: File) -> Result<u64>
+        {
             return Size(file);
         }
 
-        fn ReadResult(file: ref File, size: usize) -> Result<string> {
+        fn ReadResult(file: ref File, size: usize) -> Result<string>
+        {
             return Read(file, size);
         }
 
-        fn ReadAllResult(file: ref File) -> Result<string> {
+        fn ReadAllResult(file: ref File) -> Result<string>
+        {
             return ReadAll(file);
         }
 
-        fn ReadLineResult(file: ref File, trimCarriageReturn: bool) -> Result<string> {
+        fn ReadLineResult(file: ref File, trimCarriageReturn: bool) -> Result<string>
+        {
             return ReadLine(file, trimCarriageReturn);
         }
 
-        fn ReadLineResult(file: ref File) -> Result<string> {
+        fn ReadLineResult(file: ref File) -> Result<string>
+        {
             return ReadLine(file);
         }
 
-        fn WriteResult(file: ref File, value: string) -> Result<usize> {
+        fn WriteResult(file: ref File, value: string) -> Result<usize>
+        {
             return Write(file, value);
         }
 
-        fn WriteLineResult(file: ref File) -> Result<usize> {
+        fn WriteLineResult(file: ref File) -> Result<usize>
+        {
             return WriteLine(file);
         }
 
-        fn WriteLineResult(file: ref File, value: string) -> Result<usize> {
+        fn WriteLineResult(file: ref File, value: string) -> Result<usize>
+        {
             return WriteLine(file, value);
         }
     }
+
     type File = Io::File;
+
     type FileOpenMode = Io::OpenMode;
+
     type FileError = Io::FileError;
+
     type SeekOrigin = Io::SeekOrigin;
+
     type FileReadError = Io::ReadError;
+
     type FileWriteError = Io::WriteError;
 }

@@ -2,7 +2,7 @@
   "name": "Reflect",
   "baseline": "0.21.2",
   "sourcePath": "std/Reflect.wio",
-  "sourceSha256": "402b8adde606ec9001d69fe9f989bca91c37cfdc8007b32bb3bd828756986192",
+  "sourceSha256": "6b02d082ec2a66601306a09b35d7ae273d94377b68cde790e327f5ed9b89743c",
   "overview": {
     "en": "Type, member, generic, attribute and behavioral-pipeline descriptions plus enum/flagset reflection.",
     "tr": "Tür, üye, generic, attribute, davranış hattı betimlemesi ve enum/flagset reflection."
@@ -49,7 +49,7 @@
       "qualified": "Std::Reflect",
       "signature": "realm Reflect",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -73,7 +73,7 @@
       "qualified": "Std::Reflect::Kind",
       "signature": "enum Kind",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -97,7 +97,7 @@
       "qualified": "Std::Reflect::Kind::unknown",
       "signature": "unknown = 0u8",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -121,7 +121,7 @@
       "qualified": "Std::Reflect::Kind::primitive_type",
       "signature": "primitive_type = 1u8",
       "visibility": "public",
-      "line": 11,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -145,7 +145,7 @@
       "qualified": "Std::Reflect::Kind::enum_type",
       "signature": "enum_type = 2u8",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -169,7 +169,7 @@
       "qualified": "Std::Reflect::Kind::flagset_type",
       "signature": "flagset_type = 3u8",
       "visibility": "public",
-      "line": 13,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -193,7 +193,7 @@
       "qualified": "Std::Reflect::Kind::component_type",
       "signature": "component_type = 4u8",
       "visibility": "public",
-      "line": 14,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -217,7 +217,7 @@
       "qualified": "Std::Reflect::Kind::object_type",
       "signature": "object_type = 5u8",
       "visibility": "public",
-      "line": 15,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -241,7 +241,7 @@
       "qualified": "Std::Reflect::Kind::interface_type",
       "signature": "interface_type = 6u8",
       "visibility": "public",
-      "line": 16,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -265,7 +265,7 @@
       "qualified": "Std::Reflect::Kind::array_type",
       "signature": "array_type = 7u8",
       "visibility": "public",
-      "line": 17,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -289,7 +289,7 @@
       "qualified": "Std::Reflect::Kind::dictionary_type",
       "signature": "dictionary_type = 8u8",
       "visibility": "public",
-      "line": 18,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -313,7 +313,7 @@
       "qualified": "Std::Reflect::Kind::reference_type",
       "signature": "reference_type = 9u8",
       "visibility": "public",
-      "line": 19,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -337,7 +337,7 @@
       "qualified": "Std::Reflect::FieldInfo",
       "signature": "component FieldInfo",
       "visibility": "public",
-      "line": 22,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -361,8 +361,10 @@
       "qualified": "Std::Reflect::FieldInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 23,
-      "modifiers": [],
+      "line": 27,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -385,8 +387,10 @@
       "qualified": "Std::Reflect::FieldInfo::typeName",
       "signature": "typeName: string",
       "visibility": "public",
-      "line": 24,
-      "modifiers": [],
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -409,8 +413,10 @@
       "qualified": "Std::Reflect::FieldInfo::access",
       "signature": "access: string",
       "visibility": "public",
-      "line": 25,
-      "modifiers": [],
+      "line": 29,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -433,7 +439,7 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo",
       "signature": "component BehavioralProcessorInfo",
       "visibility": "public",
-      "line": 28,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -457,8 +463,10 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::attributeName",
       "signature": "attributeName: string",
       "visibility": "public",
-      "line": 29,
-      "modifiers": [],
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -481,8 +489,10 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::processorType",
       "signature": "processorType: string",
       "visibility": "public",
-      "line": 30,
-      "modifiers": [],
+      "line": 35,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -505,8 +515,10 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::phase",
       "signature": "phase: string",
       "visibility": "public",
-      "line": 31,
-      "modifiers": [],
+      "line": 36,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -529,8 +541,10 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::hook",
       "signature": "hook: string",
       "visibility": "public",
-      "line": 32,
-      "modifiers": [],
+      "line": 37,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -553,8 +567,10 @@
       "qualified": "Std::Reflect::BehavioralProcessorInfo::mode",
       "signature": "mode: string",
       "visibility": "public",
-      "line": 33,
-      "modifiers": [],
+      "line": 38,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -577,7 +593,7 @@
       "qualified": "Std::Reflect::MethodInfo",
       "signature": "component MethodInfo",
       "visibility": "public",
-      "line": 36,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -601,8 +617,10 @@
       "qualified": "Std::Reflect::MethodInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 37,
-      "modifiers": [],
+      "line": 43,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -625,8 +643,10 @@
       "qualified": "Std::Reflect::MethodInfo::signature",
       "signature": "signature: string",
       "visibility": "public",
-      "line": 38,
-      "modifiers": [],
+      "line": 44,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -649,8 +669,10 @@
       "qualified": "Std::Reflect::MethodInfo::access",
       "signature": "access: string",
       "visibility": "public",
-      "line": 39,
-      "modifiers": [],
+      "line": 45,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -673,8 +695,10 @@
       "qualified": "Std::Reflect::MethodInfo::behavioralPipeline",
       "signature": "behavioralPipeline: BehavioralProcessorInfo[]",
       "visibility": "public",
-      "line": 40,
-      "modifiers": [],
+      "line": 46,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -697,7 +721,7 @@
       "qualified": "Std::Reflect::TypeInfo",
       "signature": "component TypeInfo",
       "visibility": "public",
-      "line": 43,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -721,8 +745,10 @@
       "qualified": "Std::Reflect::TypeInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 44,
-      "modifiers": [],
+      "line": 51,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -745,8 +771,10 @@
       "qualified": "Std::Reflect::TypeInfo::kind",
       "signature": "kind: Kind",
       "visibility": "public",
-      "line": 45,
-      "modifiers": [],
+      "line": 52,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -769,8 +797,10 @@
       "qualified": "Std::Reflect::TypeInfo::size",
       "signature": "size: usize",
       "visibility": "public",
-      "line": 46,
-      "modifiers": [],
+      "line": 53,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -793,8 +823,10 @@
       "qualified": "Std::Reflect::TypeInfo::alignment",
       "signature": "alignment: usize",
       "visibility": "public",
-      "line": 47,
-      "modifiers": [],
+      "line": 54,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -817,8 +849,10 @@
       "qualified": "Std::Reflect::TypeInfo::genericParameters",
       "signature": "genericParameters: string[]",
       "visibility": "public",
-      "line": 48,
-      "modifiers": [],
+      "line": 55,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -841,8 +875,10 @@
       "qualified": "Std::Reflect::TypeInfo::genericArguments",
       "signature": "genericArguments: string[]",
       "visibility": "public",
-      "line": 49,
-      "modifiers": [],
+      "line": 56,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -865,8 +901,10 @@
       "qualified": "Std::Reflect::TypeInfo::fields",
       "signature": "fields: FieldInfo[]",
       "visibility": "public",
-      "line": 50,
-      "modifiers": [],
+      "line": 57,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -889,8 +927,10 @@
       "qualified": "Std::Reflect::TypeInfo::methods",
       "signature": "methods: MethodInfo[]",
       "visibility": "public",
-      "line": 51,
-      "modifiers": [],
+      "line": 58,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -913,8 +953,10 @@
       "qualified": "Std::Reflect::TypeInfo::baseTypes",
       "signature": "baseTypes: string[]",
       "visibility": "public",
-      "line": 52,
-      "modifiers": [],
+      "line": 59,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -937,7 +979,7 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo",
       "signature": "component AttributeArgumentInfo",
       "visibility": "public",
-      "line": 55,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -961,8 +1003,10 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 56,
-      "modifiers": [],
+      "line": 64,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -985,8 +1029,10 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::typeName",
       "signature": "typeName: string",
       "visibility": "public",
-      "line": 57,
-      "modifiers": [],
+      "line": 65,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1009,8 +1055,10 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::value",
       "signature": "value: string",
       "visibility": "public",
-      "line": 58,
-      "modifiers": [],
+      "line": 66,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1033,8 +1081,10 @@
       "qualified": "Std::Reflect::AttributeArgumentInfo::usedDefault",
       "signature": "usedDefault: bool",
       "visibility": "public",
-      "line": 59,
-      "modifiers": [],
+      "line": 67,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1057,7 +1107,7 @@
       "qualified": "Std::Reflect::AttributeInfo",
       "signature": "component AttributeInfo",
       "visibility": "public",
-      "line": 62,
+      "line": 70,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -1081,8 +1131,10 @@
       "qualified": "Std::Reflect::AttributeInfo::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 63,
-      "modifiers": [],
+      "line": 72,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1105,8 +1157,10 @@
       "qualified": "Std::Reflect::AttributeInfo::stableTypeId",
       "signature": "stableTypeId: u64",
       "visibility": "public",
-      "line": 64,
-      "modifiers": [],
+      "line": 73,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1129,8 +1183,10 @@
       "qualified": "Std::Reflect::AttributeInfo::retention",
       "signature": "retention: string",
       "visibility": "public",
-      "line": 65,
-      "modifiers": [],
+      "line": 74,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1153,8 +1209,10 @@
       "qualified": "Std::Reflect::AttributeInfo::origin",
       "signature": "origin: string",
       "visibility": "public",
-      "line": 66,
-      "modifiers": [],
+      "line": 75,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1177,8 +1235,10 @@
       "qualified": "Std::Reflect::AttributeInfo::arguments",
       "signature": "arguments: AttributeArgumentInfo[]",
       "visibility": "public",
-      "line": 67,
-      "modifiers": [],
+      "line": 76,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1201,7 +1261,7 @@
       "qualified": "Std::Reflect::TypeName",
       "signature": "fn TypeName<T>() -> string",
       "visibility": "public",
-      "line": 71,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Return the reflected type name without granting additional access to stored values.",
@@ -1235,7 +1295,7 @@
       "qualified": "Std::Reflect::TypeKind",
       "signature": "fn TypeKind<T>() -> Kind",
       "visibility": "public",
-      "line": 74,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Return the reflected type category without granting additional access to stored values.",
@@ -1269,7 +1329,7 @@
       "qualified": "Std::Reflect::TypeSize",
       "signature": "fn TypeSize<T>() -> usize",
       "visibility": "public",
-      "line": 77,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Return the target type storage size without granting additional access to stored values.",
@@ -1303,7 +1363,7 @@
       "qualified": "Std::Reflect::TypeAlignment",
       "signature": "fn TypeAlignment<T>() -> usize",
       "visibility": "public",
-      "line": 80,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Return the target type alignment without granting additional access to stored values.",
@@ -1337,7 +1397,7 @@
       "qualified": "Std::Reflect::FieldCount",
       "signature": "fn FieldCount<T>() -> usize",
       "visibility": "public",
-      "line": 83,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Return the declared field count without granting additional access to stored values.",
@@ -1371,7 +1431,7 @@
       "qualified": "Std::Reflect::FieldNames",
       "signature": "fn FieldNames<T>() -> string[]",
       "visibility": "public",
-      "line": 86,
+      "line": 95,
       "modifiers": [],
       "description": {
         "en": "Return field names without granting additional access to stored values.",
@@ -1405,7 +1465,7 @@
       "qualified": "Std::Reflect::FieldTypes",
       "signature": "fn FieldTypes<T>() -> string[]",
       "visibility": "public",
-      "line": 89,
+      "line": 98,
       "modifiers": [],
       "description": {
         "en": "Return field type names without granting additional access to stored values.",
@@ -1439,7 +1499,7 @@
       "qualified": "Std::Reflect::FieldAccess",
       "signature": "fn FieldAccess<T>() -> string[]",
       "visibility": "public",
-      "line": 92,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Return field visibility without granting additional access to stored values.",
@@ -1473,7 +1533,7 @@
       "qualified": "Std::Reflect::MethodCount",
       "signature": "fn MethodCount<T>() -> usize",
       "visibility": "public",
-      "line": 95,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Return the declared method count without granting additional access to stored values.",
@@ -1507,7 +1567,7 @@
       "qualified": "Std::Reflect::MethodNames",
       "signature": "fn MethodNames<T>() -> string[]",
       "visibility": "public",
-      "line": 98,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Return method names without granting additional access to stored values.",
@@ -1541,7 +1601,7 @@
       "qualified": "Std::Reflect::MethodSignatures",
       "signature": "fn MethodSignatures<T>() -> string[]",
       "visibility": "public",
-      "line": 101,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Return method signatures without granting additional access to stored values.",
@@ -1575,7 +1635,7 @@
       "qualified": "Std::Reflect::MethodAccess",
       "signature": "fn MethodAccess<T>() -> string[]",
       "visibility": "public",
-      "line": 104,
+      "line": 113,
       "modifiers": [],
       "description": {
         "en": "Return method visibility without granting additional access to stored values.",
@@ -1609,7 +1669,7 @@
       "qualified": "Std::Reflect::MethodBehaviorAttributeNamesNative",
       "signature": "fn MethodBehaviorAttributeNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 107,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Return behavioral attribute names without granting additional access to stored values.",
@@ -1643,7 +1703,7 @@
       "qualified": "Std::Reflect::MethodBehaviorProcessorTypesNative",
       "signature": "fn MethodBehaviorProcessorTypesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 110,
+      "line": 119,
       "modifiers": [],
       "description": {
         "en": "Return selected behavioral processor type names without granting additional access to stored values.",
@@ -1677,7 +1737,7 @@
       "qualified": "Std::Reflect::MethodBehaviorPhasesNative",
       "signature": "fn MethodBehaviorPhasesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 113,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Return behavioral processor phases without granting additional access to stored values.",
@@ -1711,7 +1771,7 @@
       "qualified": "Std::Reflect::MethodBehaviorHooksNative",
       "signature": "fn MethodBehaviorHooksNative<T>() -> string[]",
       "visibility": "public",
-      "line": 116,
+      "line": 125,
       "modifiers": [],
       "description": {
         "en": "Return behavioral hook names without granting additional access to stored values.",
@@ -1745,7 +1805,7 @@
       "qualified": "Std::Reflect::MethodBehaviorModesNative",
       "signature": "fn MethodBehaviorModesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 119,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Return behavioral processor modes without granting additional access to stored values.",
@@ -1779,7 +1839,7 @@
       "qualified": "Std::Reflect::MethodBehaviorOffsetsNative",
       "signature": "fn MethodBehaviorOffsetsNative<T>() -> usize[]",
       "visibility": "public",
-      "line": 122,
+      "line": 131,
       "modifiers": [],
       "description": {
         "en": "Return method boundaries in flattened pipeline data without granting additional access to stored values.",
@@ -1813,7 +1873,7 @@
       "qualified": "Std::Reflect::BaseTypes",
       "signature": "fn BaseTypes<T>() -> string[]",
       "visibility": "public",
-      "line": 125,
+      "line": 134,
       "modifiers": [],
       "description": {
         "en": "Return reflected base/interface type identities.",
@@ -1847,7 +1907,7 @@
       "qualified": "Std::Reflect::GenericParameterNames",
       "signature": "fn GenericParameterNames<T>() -> string[]",
       "visibility": "public",
-      "line": 128,
+      "line": 137,
       "modifiers": [],
       "description": {
         "en": "Return declared generic parameter names.",
@@ -1881,7 +1941,7 @@
       "qualified": "Std::Reflect::GenericArguments",
       "signature": "fn GenericArguments<T>() -> string[]",
       "visibility": "public",
-      "line": 131,
+      "line": 140,
       "modifiers": [],
       "description": {
         "en": "Return the concrete reflected generic arguments.",
@@ -1915,7 +1975,7 @@
       "qualified": "Std::Reflect::TypeAttributes",
       "signature": "fn TypeAttributes<T>() -> string[]",
       "visibility": "public",
-      "line": 134,
+      "line": 143,
       "modifiers": [],
       "description": {
         "en": "Return retained type attributes without granting additional access to stored values.",
@@ -1949,7 +2009,7 @@
       "qualified": "Std::Reflect::TypeAttributeNamesNative",
       "signature": "fn TypeAttributeNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 137,
+      "line": 146,
       "modifiers": [],
       "description": {
         "en": "Return retained attribute names without granting additional access to stored values.",
@@ -1983,7 +2043,7 @@
       "qualified": "Std::Reflect::TypeAttributeStableIdsNative",
       "signature": "fn TypeAttributeStableIdsNative<T>() -> u64[]",
       "visibility": "public",
-      "line": 140,
+      "line": 149,
       "modifiers": [],
       "description": {
         "en": "Return stable attribute type identities without granting additional access to stored values.",
@@ -2017,7 +2077,7 @@
       "qualified": "Std::Reflect::TypeAttributeRetentionsNative",
       "signature": "fn TypeAttributeRetentionsNative<T>() -> string[]",
       "visibility": "public",
-      "line": 143,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Return attribute retention categories without granting additional access to stored values.",
@@ -2051,7 +2111,7 @@
       "qualified": "Std::Reflect::TypeAttributeOriginsNative",
       "signature": "fn TypeAttributeOriginsNative<T>() -> string[]",
       "visibility": "public",
-      "line": 146,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Return attribute origin/composition metadata without granting additional access to stored values.",
@@ -2085,7 +2145,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentNamesNative",
       "signature": "fn TypeAttributeArgumentNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 149,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Return flattened attribute argument names without granting additional access to stored values.",
@@ -2119,7 +2179,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentTypesNative",
       "signature": "fn TypeAttributeArgumentTypesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 152,
+      "line": 161,
       "modifiers": [],
       "description": {
         "en": "Return flattened attribute argument types without granting additional access to stored values.",
@@ -2153,7 +2213,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentValuesNative",
       "signature": "fn TypeAttributeArgumentValuesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 155,
+      "line": 164,
       "modifiers": [],
       "description": {
         "en": "Return serialized attribute argument values without granting additional access to stored values.",
@@ -2187,7 +2247,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentUsedDefaultsNative",
       "signature": "fn TypeAttributeArgumentUsedDefaultsNative<T>() -> u8[]",
       "visibility": "public",
-      "line": 158,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Return which attribute arguments used defaults without granting additional access to stored values.",
@@ -2221,7 +2281,7 @@
       "qualified": "Std::Reflect::TypeAttributeArgumentOffsetsNative",
       "signature": "fn TypeAttributeArgumentOffsetsNative<T>() -> usize[]",
       "visibility": "public",
-      "line": 161,
+      "line": 170,
       "modifiers": [],
       "description": {
         "en": "Return argument boundaries per attribute without granting additional access to stored values.",
@@ -2255,7 +2315,7 @@
       "qualified": "Std::Reflect::TypeAttributeInfo",
       "signature": "fn TypeAttributeInfo<T>() -> AttributeInfo[]",
       "visibility": "public",
-      "line": 163,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Return structured type-attribute records without granting additional access to stored values.",
@@ -2277,7 +2337,7 @@
         "en": "Returns AttributeInfo[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan AttributeInfo[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TypeAttributeInfo<T>() -> AttributeInfo[] {\n            let names = TypeAttributeNamesNative<T>();\n            let stableIds = TypeAttributeStableIdsNative<T>();\n            let retentions = TypeAttributeRetentionsNative<T>();\n            let origins = TypeAttributeOriginsNative<T>();\n            let argumentNames = TypeAttributeArgumentNamesNative<T>();\n            let argumentTypes = TypeAttributeArgumentTypesNative<T>();\n            let argumentValues = TypeAttributeArgumentValuesNative<T>();\n            let argumentDefaults = TypeAttributeArgumentUsedDefaultsNative<T>();\n            let argumentOffsets = TypeAttributeArgumentOffsetsNative<T>();\n\n            mut result: AttributeInfo[] = [];\n            mut attributeIndex = 0usize;\n            while (attributeIndex < names.Count()) {\n                mut info = AttributeInfo();\n                info.name = names[attributeIndex];\n                info.stableTypeId = stableIds[attributeIndex];\n                info.retention = retentions[attributeIndex];\n                info.origin = origins[attributeIndex];\n\n                mut argumentIndex = argumentOffsets[attributeIndex];\n                while (argumentIndex < argumentOffsets[attributeIndex + 1usize]) {\n                    mut argument = AttributeArgumentInfo();\n                    argument.name = argumentNames[argumentIndex];\n                    argument.typeName = argumentTypes[argumentIndex];\n                    argument.value = argumentValues[argumentIndex];\n                    argument.usedDefault = argumentDefaults[argumentIndex] != 0u8;\n                    info.arguments.Push(argument);\n                    argumentIndex += 1usize;\n                }\n                result.Push(info);\n                attributeIndex += 1usize;\n            }\n            return result;\n        \n}",
+      "implementation": "fn TypeAttributeInfo<T>() -> AttributeInfo[] {\n            let names = TypeAttributeNamesNative<T>();\n            let stableIds = TypeAttributeStableIdsNative<T>();\n            let retentions = TypeAttributeRetentionsNative<T>();\n            let origins = TypeAttributeOriginsNative<T>();\n            let argumentNames = TypeAttributeArgumentNamesNative<T>();\n            let argumentTypes = TypeAttributeArgumentTypesNative<T>();\n            let argumentValues = TypeAttributeArgumentValuesNative<T>();\n            let argumentDefaults = TypeAttributeArgumentUsedDefaultsNative<T>();\n            let argumentOffsets = TypeAttributeArgumentOffsetsNative<T>();\n\n            mut result: AttributeInfo[] = [];\n            mut attributeIndex = 0usize;\n            while (attributeIndex < names.Count())\n            {\n                mut info = AttributeInfo();\n                info.name = names[attributeIndex];\n                info.stableTypeId = stableIds[attributeIndex];\n                info.retention = retentions[attributeIndex];\n                info.origin = origins[attributeIndex];\n\n                mut argumentIndex = argumentOffsets[attributeIndex];\n                while (argumentIndex < argumentOffsets[attributeIndex + 1usize])\n                {\n                    mut argument = AttributeArgumentInfo();\n                    argument.name = argumentNames[argumentIndex];\n                    argument.typeName = argumentTypes[argumentIndex];\n                    argument.value = argumentValues[argumentIndex];\n                    argument.usedDefault = argumentDefaults[argumentIndex] != 0u8;\n                    info.arguments.Push(argument);\n                    argumentIndex += 1usize;\n                }\n\n                result.Push(info);\n                attributeIndex += 1usize;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Reflect::TypeAttributeInfo<T>()"
     },
     {
@@ -2289,7 +2349,7 @@
       "qualified": "Std::Reflect::FieldAttributeNamesNative",
       "signature": "fn FieldAttributeNamesNative<T>() -> string[]",
       "visibility": "public",
-      "line": 200,
+      "line": 214,
       "modifiers": [],
       "description": {
         "en": "Return flattened field-attribute names without granting additional access to stored values.",
@@ -2323,7 +2383,7 @@
       "qualified": "Std::Reflect::FieldAttributeOffsetsNative",
       "signature": "fn FieldAttributeOffsetsNative<T>() -> usize[]",
       "visibility": "public",
-      "line": 203,
+      "line": 217,
       "modifiers": [],
       "description": {
         "en": "Return field boundaries in flattened attribute data without granting additional access to stored values.",
@@ -2357,7 +2417,7 @@
       "qualified": "Std::Reflect::FieldAttributes",
       "signature": "fn FieldAttributes<T>(fieldName: string) -> string[]",
       "visibility": "public",
-      "line": 205,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Return retained field attributes without granting additional access to stored values.",
@@ -2391,7 +2451,7 @@
         "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn FieldAttributes<T>(fieldName: string) -> string[] {\n            let fields = FieldNames<T>();\n            let names = FieldAttributeNamesNative<T>();\n            let offsets = FieldAttributeOffsetsNative<T>();\n            mut index = 0usize;\n            while (index < fields.Count()) {\n                if (fields[index] == fieldName and offsets.Count() > index + 1usize) {\n                    mut result: string[] = [];\n                    mut cursor = offsets[index];\n                    while (cursor < offsets[index + 1usize]) {\n                        result.Push(names[cursor]);\n                        cursor += 1usize;\n                    }\n                    return result;\n                }\n                index += 1usize;\n            }\n            return [];\n        \n}",
+      "implementation": "fn FieldAttributes<T>(fieldName: string) -> string[] {\n            let fields = FieldNames<T>();\n            let names = FieldAttributeNamesNative<T>();\n            let offsets = FieldAttributeOffsetsNative<T>();\n            mut index = 0usize;\n            while (index < fields.Count())\n            {\n                if (fields[index] == fieldName and offsets.Count() > index + 1usize)\n                {\n                    mut result: string[] = [];\n                    mut cursor = offsets[index];\n                    while (cursor < offsets[index + 1usize])\n                    {\n                        result.Push(names[cursor]);\n                        cursor += 1usize;\n                    }\n\n                    return result;\n                }\n\n                index += 1usize;\n            }\n\n            return [];\n        \n}",
       "usage": "Std::Reflect::FieldAttributes<T>(fieldName)"
     },
     {
@@ -2403,7 +2463,7 @@
       "qualified": "Std::Reflect::MethodBehavioralPipeline",
       "signature": "fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[]",
       "visibility": "public",
-      "line": 225,
+      "line": 246,
       "modifiers": [],
       "description": {
         "en": "Return the normalized method behavioral pipeline without granting additional access to stored values.",
@@ -2437,7 +2497,7 @@
         "en": "Returns BehavioralProcessorInfo[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan BehavioralProcessorInfo[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[] {\n            let methods = MethodNames<T>();\n            let attributeNames = MethodBehaviorAttributeNamesNative<T>();\n            let processorTypes = MethodBehaviorProcessorTypesNative<T>();\n            let phases = MethodBehaviorPhasesNative<T>();\n            let hooks = MethodBehaviorHooksNative<T>();\n            let modes = MethodBehaviorModesNative<T>();\n            let offsets = MethodBehaviorOffsetsNative<T>();\n\n            mut methodIndex = 0usize;\n            while (methodIndex < methods.Count()) {\n                if (methods[methodIndex] == methodName and offsets.Count() > methodIndex + 1usize) {\n                    mut result: BehavioralProcessorInfo[] = [];\n                    mut cursor = offsets[methodIndex];\n                    while (cursor < offsets[methodIndex + 1usize]) {\n                        mut processor = BehavioralProcessorInfo();\n                        processor.attributeName = attributeNames[cursor];\n                        processor.processorType = processorTypes[cursor];\n                        processor.phase = phases[cursor];\n                        processor.hook = hooks[cursor];\n                        processor.mode = modes[cursor];\n                        result.Push(processor);\n                        cursor += 1usize;\n                    }\n                    return result;\n                }\n                methodIndex += 1usize;\n            }\n            return [];\n        \n}",
+      "implementation": "fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[] {\n            let methods = MethodNames<T>();\n            let attributeNames = MethodBehaviorAttributeNamesNative<T>();\n            let processorTypes = MethodBehaviorProcessorTypesNative<T>();\n            let phases = MethodBehaviorPhasesNative<T>();\n            let hooks = MethodBehaviorHooksNative<T>();\n            let modes = MethodBehaviorModesNative<T>();\n            let offsets = MethodBehaviorOffsetsNative<T>();\n\n            mut methodIndex = 0usize;\n            while (methodIndex < methods.Count())\n            {\n                if (methods[methodIndex] == methodName and offsets.Count() > methodIndex + 1usize)\n                {\n                    mut result: BehavioralProcessorInfo[] = [];\n                    mut cursor = offsets[methodIndex];\n                    while (cursor < offsets[methodIndex + 1usize])\n                    {\n                        mut processor = BehavioralProcessorInfo();\n                        processor.attributeName = attributeNames[cursor];\n                        processor.processorType = processorTypes[cursor];\n                        processor.phase = phases[cursor];\n                        processor.hook = hooks[cursor];\n                        processor.mode = modes[cursor];\n                        result.Push(processor);\n                        cursor += 1usize;\n                    }\n\n                    return result;\n                }\n\n                methodIndex += 1usize;\n            }\n\n            return [];\n        \n}",
       "usage": "Std::Reflect::MethodBehavioralPipeline<T>(methodName)"
     },
     {
@@ -2449,7 +2509,7 @@
       "qualified": "Std::Reflect::Describe",
       "signature": "fn Describe<T>() -> TypeInfo",
       "visibility": "public",
-      "line": 256,
+      "line": 284,
       "modifiers": [],
       "description": {
         "en": "Build the reflected type descriptor from the declared metadata.",
@@ -2471,7 +2531,7 @@
         "en": "Returns TypeInfo directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan TypeInfo döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Describe<T>() -> TypeInfo {\n            mut result = TypeInfo();\n            result.name = TypeName<T>();\n            result.kind = TypeKind<T>();\n            result.size = TypeSize<T>();\n            result.alignment = TypeAlignment<T>();\n            result.genericParameters = GenericParameterNames<T>();\n            result.genericArguments = GenericArguments<T>();\n            result.baseTypes = BaseTypes<T>();\n\n            let fieldNames = FieldNames<T>();\n            let fieldTypes = FieldTypes<T>();\n            let fieldAccess = FieldAccess<T>();\n            mut fieldIndex = 0usize;\n            while (fieldIndex < fieldNames.Count()) {\n                mut field = FieldInfo();\n                field.name = fieldNames[fieldIndex];\n                field.typeName = fieldTypes[fieldIndex];\n                field.access = fieldAccess[fieldIndex];\n                result.fields.Push(field);\n                fieldIndex += 1usize;\n            }\n\n            let methodNames = MethodNames<T>();\n            let methodSignatures = MethodSignatures<T>();\n            let methodAccess = MethodAccess<T>();\n            mut methodIndex = 0usize;\n            while (methodIndex < methodNames.Count()) {\n                mut method = MethodInfo();\n                method.name = methodNames[methodIndex];\n                method.signature = methodSignatures[methodIndex];\n                method.access = methodAccess[methodIndex];\n                method.behavioralPipeline = MethodBehavioralPipeline<T>(method.name);\n                result.methods.Push(method);\n                methodIndex += 1usize;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Describe<T>() -> TypeInfo {\n            mut result = TypeInfo();\n            result.name = TypeName<T>();\n            result.kind = TypeKind<T>();\n            result.size = TypeSize<T>();\n            result.alignment = TypeAlignment<T>();\n            result.genericParameters = GenericParameterNames<T>();\n            result.genericArguments = GenericArguments<T>();\n            result.baseTypes = BaseTypes<T>();\n\n            let fieldNames = FieldNames<T>();\n            let fieldTypes = FieldTypes<T>();\n            let fieldAccess = FieldAccess<T>();\n            mut fieldIndex = 0usize;\n            while (fieldIndex < fieldNames.Count())\n            {\n                mut field = FieldInfo();\n                field.name = fieldNames[fieldIndex];\n                field.typeName = fieldTypes[fieldIndex];\n                field.access = fieldAccess[fieldIndex];\n                result.fields.Push(field);\n                fieldIndex += 1usize;\n            }\n\n            let methodNames = MethodNames<T>();\n            let methodSignatures = MethodSignatures<T>();\n            let methodAccess = MethodAccess<T>();\n            mut methodIndex = 0usize;\n            while (methodIndex < methodNames.Count())\n            {\n                mut method = MethodInfo();\n                method.name = methodNames[methodIndex];\n                method.signature = methodSignatures[methodIndex];\n                method.access = methodAccess[methodIndex];\n                method.behavioralPipeline = MethodBehavioralPipeline<T>(method.name);\n                result.methods.Push(method);\n                methodIndex += 1usize;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Reflect::Describe<T>()"
     },
     {
@@ -2483,7 +2543,7 @@
       "qualified": "Std::Reflect::Count",
       "signature": "fn Count<T>() -> usize",
       "visibility": "public",
-      "line": 296,
+      "line": 328,
       "modifiers": [],
       "description": {
         "en": "Report the number of contained items.",
@@ -2517,7 +2577,7 @@
       "qualified": "Std::Reflect::Name",
       "signature": "fn Name<T>(value: T) -> string",
       "visibility": "public",
-      "line": 299,
+      "line": 331,
       "modifiers": [],
       "description": {
         "en": "Return the declared stored/reflected name.",
@@ -2563,7 +2623,7 @@
       "qualified": "Std::Reflect::Value",
       "signature": "fn Value<T>(index: usize) -> T",
       "visibility": "public",
-      "line": 302,
+      "line": 334,
       "modifiers": [],
       "description": {
         "en": "Retrieve the declared payload; a missing/failed state is not an arbitrary default.",
@@ -2609,7 +2669,7 @@
       "qualified": "Std::Reflect::Index",
       "signature": "fn Index<T>(value: T) -> isize",
       "visibility": "public",
-      "line": 305,
+      "line": 337,
       "modifiers": [],
       "description": {
         "en": "Return the declared selected/reflected position.",
@@ -2655,7 +2715,7 @@
       "qualified": "Std::Reflect::UnderlyingType",
       "signature": "fn UnderlyingType<T>() -> string",
       "visibility": "public",
-      "line": 308,
+      "line": 340,
       "modifiers": [],
       "description": {
         "en": "Return the declared underlying enum/flagset type metadata.",
@@ -2689,7 +2749,7 @@
       "qualified": "Std::Reflect::Size",
       "signature": "fn Size<T>() -> usize",
       "visibility": "public",
-      "line": 311,
+      "line": 343,
       "modifiers": [],
       "description": {
         "en": "Report the owner's size under the declared units.",
@@ -2723,7 +2783,7 @@
       "qualified": "Std::Reflect::IsValid",
       "signature": "fn IsValid<T>(value: T) -> bool",
       "visibility": "public",
-      "line": 314,
+      "line": 346,
       "modifiers": [],
       "description": {
         "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
@@ -2769,7 +2829,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i8, output: ref T) -> bool",
       "visibility": "public",
-      "line": 317,
+      "line": 349,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -2826,7 +2886,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i8) -> T",
       "visibility": "public",
-      "line": 320,
+      "line": 352,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -2872,7 +2932,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i16, output: ref T) -> bool",
       "visibility": "public",
-      "line": 323,
+      "line": 355,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -2929,7 +2989,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i16) -> T",
       "visibility": "public",
-      "line": 326,
+      "line": 358,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -2975,7 +3035,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i32, output: ref T) -> bool",
       "visibility": "public",
-      "line": 329,
+      "line": 361,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3032,7 +3092,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i32) -> T",
       "visibility": "public",
-      "line": 332,
+      "line": 364,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3078,7 +3138,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: i64, output: ref T) -> bool",
       "visibility": "public",
-      "line": 335,
+      "line": 367,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3135,7 +3195,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: i64) -> T",
       "visibility": "public",
-      "line": 338,
+      "line": 370,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3181,7 +3241,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: isize, output: ref T) -> bool",
       "visibility": "public",
-      "line": 341,
+      "line": 373,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3238,7 +3298,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: isize) -> T",
       "visibility": "public",
-      "line": 344,
+      "line": 376,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3284,7 +3344,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u8, output: ref T) -> bool",
       "visibility": "public",
-      "line": 347,
+      "line": 379,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3341,7 +3401,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u8) -> T",
       "visibility": "public",
-      "line": 350,
+      "line": 382,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3387,7 +3447,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u16, output: ref T) -> bool",
       "visibility": "public",
-      "line": 353,
+      "line": 385,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3444,7 +3504,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u16) -> T",
       "visibility": "public",
-      "line": 356,
+      "line": 388,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3490,7 +3550,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u32, output: ref T) -> bool",
       "visibility": "public",
-      "line": 359,
+      "line": 391,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3547,7 +3607,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u32) -> T",
       "visibility": "public",
-      "line": 362,
+      "line": 394,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3593,7 +3653,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: u64, output: ref T) -> bool",
       "visibility": "public",
-      "line": 365,
+      "line": 397,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3650,7 +3710,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: u64) -> T",
       "visibility": "public",
-      "line": 368,
+      "line": 400,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3696,7 +3756,7 @@
       "qualified": "Std::Reflect::TryFromValueNative",
       "signature": "fn TryFromValueNative<T>(value: usize, output: ref T) -> bool",
       "visibility": "public",
-      "line": 371,
+      "line": 403,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3753,7 +3813,7 @@
       "qualified": "Std::Reflect::FromValue",
       "signature": "fn FromValue<T>(value: usize) -> T",
       "visibility": "public",
-      "line": 374,
+      "line": 406,
       "modifiers": [],
       "description": {
         "en": "Convert an underlying enum/flagset representation through the validation contract.",
@@ -3799,7 +3859,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i8) -> Std::Option<T>",
       "visibility": "public",
-      "line": 376,
+      "line": 408,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3833,7 +3893,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: i8) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: i8) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -3845,7 +3905,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i16) -> Std::Option<T>",
       "visibility": "public",
-      "line": 382,
+      "line": 415,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3879,7 +3939,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: i16) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: i16) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -3891,7 +3951,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i32) -> Std::Option<T>",
       "visibility": "public",
-      "line": 388,
+      "line": 422,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3925,7 +3985,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: i32) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: i32) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -3937,7 +3997,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: i64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 394,
+      "line": 429,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -3971,7 +4031,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: i64) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: i64) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -3983,7 +4043,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: isize) -> Std::Option<T>",
       "visibility": "public",
-      "line": 400,
+      "line": 436,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4017,7 +4077,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: isize) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: isize) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -4029,7 +4089,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u8) -> Std::Option<T>",
       "visibility": "public",
-      "line": 406,
+      "line": 443,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4063,7 +4123,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: u8) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: u8) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -4075,7 +4135,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u16) -> Std::Option<T>",
       "visibility": "public",
-      "line": 412,
+      "line": 450,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4109,7 +4169,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: u16) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: u16) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -4121,7 +4181,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u32) -> Std::Option<T>",
       "visibility": "public",
-      "line": 418,
+      "line": 457,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4155,7 +4215,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: u32) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: u32) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -4167,7 +4227,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 424,
+      "line": 464,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4201,7 +4261,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: u64) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: u64) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -4213,7 +4273,7 @@
       "qualified": "Std::Reflect::TryFromValue",
       "signature": "fn TryFromValue<T>(value: usize) -> Std::Option<T>",
       "visibility": "public",
-      "line": 430,
+      "line": 471,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Convert an underlying enum/flagset representation through the validation contract. Inspect status and output parameters.",
@@ -4247,7 +4307,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryFromValue<T>(value: usize) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn TryFromValue<T>(value: usize) -> Std::Option<T> {\n            mut output: T;\n            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Reflect::TryFromValue<T>(value)"
     },
     {
@@ -4259,7 +4319,7 @@
       "qualified": "Std::Reflect::Has",
       "signature": "fn Has<T>(value: T, mask: T) -> bool",
       "visibility": "public",
-      "line": 436,
+      "line": 478,
       "modifiers": [],
       "description": {
         "en": "Test whether all requested members/bits are present.",
@@ -4316,7 +4376,7 @@
       "qualified": "Std::Reflect::HasAny",
       "signature": "fn HasAny<T>(value: T, mask: T) -> bool",
       "visibility": "public",
-      "line": 440,
+      "line": 483,
       "modifiers": [],
       "description": {
         "en": "Test whether at least one requested bit is present.",
@@ -4373,7 +4433,7 @@
       "qualified": "Std::Reflect::With",
       "signature": "fn With<T>(value: T, mask: T) -> T",
       "visibility": "public",
-      "line": 444,
+      "line": 488,
       "modifiers": [],
       "description": {
         "en": "Produce a value containing the specified addition.",
@@ -4430,7 +4490,7 @@
       "qualified": "Std::Reflect::Without",
       "signature": "fn Without<T>(value: T, mask: T) -> T",
       "visibility": "public",
-      "line": 448,
+      "line": 493,
       "modifiers": [],
       "description": {
         "en": "Produce a value without the specified member/bits.",
@@ -4487,7 +4547,7 @@
       "qualified": "Std::Reflect::Toggle",
       "signature": "fn Toggle<T>(value: T, mask: T) -> T",
       "visibility": "public",
-      "line": 452,
+      "line": 498,
       "modifiers": [],
       "description": {
         "en": "Produce the flagset value with the supplied bits inverted.",
@@ -4544,7 +4604,7 @@
       "qualified": "Std::Reflect::Clear",
       "signature": "fn Clear<T>(value: T) -> T",
       "visibility": "public",
-      "line": 456,
+      "line": 503,
       "modifiers": [],
       "description": {
         "en": "Clear the receiver or produce the cleared value as its signature specifies.",

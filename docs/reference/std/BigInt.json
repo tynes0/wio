@@ -2,7 +2,7 @@
   "name": "BigInt",
   "baseline": "0.21.2",
   "sourcePath": "std/BigInt.wio",
-  "sourceSha256": "ac4c5b9defcf51baea01cf12b7e2c8634849bb495aebe8247b458036a068754e",
+  "sourceSha256": "e6868dd3c0c773fc29f9d6a3d68c89588cb1b200dd0e10ed3bb8df90131cf8d0",
   "overview": {
     "en": "Arbitrary-size signed integer values represented through normalized decimal data, with arithmetic, comparison and text conversion.",
     "tr": "Normalize ondalık veriyle gösterilen keyfi büyüklükte işaretli tamsayı, aritmetik, karşılaştırma ve metin dönüşümü."
@@ -48,7 +48,7 @@
       "qualified": "Std::BigInt",
       "signature": "realm BigInt",
       "visibility": "public",
-      "line": 5,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::BigInt::NormalizeNative",
       "signature": "fn NormalizeNative(value: string) -> string",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
@@ -116,7 +116,7 @@
       "qualified": "Std::BigInt::AddNative",
       "signature": "fn AddNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Add the operands or insert the declared item according to its owner.",
@@ -171,7 +171,7 @@
       "qualified": "Std::BigInt::SubtractNative",
       "signature": "fn SubtractNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 15,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Subtract the operands.",
@@ -226,7 +226,7 @@
       "qualified": "Std::BigInt::MultiplyNative",
       "signature": "fn MultiplyNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 18,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Multiply the operands.",
@@ -281,7 +281,7 @@
       "qualified": "Std::BigInt::DivideNative",
       "signature": "fn DivideNative(left: string, right: string) -> string",
       "visibility": "public",
-      "line": 21,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Divide under the declared zero/domain contract.",
@@ -336,7 +336,7 @@
       "qualified": "Std::BigInt::CompareNative",
       "signature": "fn CompareNative(left: string, right: string) -> i32",
       "visibility": "public",
-      "line": 24,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Compare values using the module's declared ordering result.",
@@ -391,7 +391,7 @@
       "qualified": "Std::BigInt::BigInteger",
       "signature": "component BigInteger",
       "visibility": "public",
-      "line": 26,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -415,8 +415,10 @@
       "qualified": "Std::BigInt::BigInteger::text",
       "signature": "text: string",
       "visibility": "public",
-      "line": 27,
-      "modifiers": [],
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -439,7 +441,7 @@
       "qualified": "Std::BigInt::Parse",
       "signature": "fn Parse(value: string) -> Std::Option<BigInteger>",
       "visibility": "public",
-      "line": 30,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Validate and parse external text into the declared structured value.",
@@ -471,7 +473,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Parse(value: string) -> Std::Option<BigInteger> {\n            let normalized = NormalizeNative(value);\n            if (normalized.Empty()) { return Std::None<BigInteger>(); }\n            mut result = BigInteger(); result.text = normalized; return Std::Some(result);\n        \n}",
+      "implementation": "fn Parse(value: string) -> Std::Option<BigInteger> {\n            let normalized = NormalizeNative(value);\n            if (normalized.Empty()) return Std::None<BigInteger>();\n            mut result = BigInteger();\n            result.text = normalized;\n            return Std::Some(result);\n        \n}",
       "usage": "Std::BigInt::Parse(value)"
     },
     {
@@ -483,7 +485,7 @@
       "qualified": "Std::BigInt::FromI64",
       "signature": "fn FromI64(value: i64) -> BigInteger",
       "visibility": "public",
-      "line": 35,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Construct an arbitrary-size integer from an i64 value.",
@@ -515,7 +517,7 @@
         "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn FromI64(value: i64) -> BigInteger {\n return Parse(Std::ToString<i64>(value)).Value(); \n}",
+      "implementation": "fn FromI64(value: i64) -> BigInteger {\n            return Parse(Std::ToString<i64>(value)).Value();\n        \n}",
       "usage": "Std::BigInt::FromI64(value)"
     },
     {
@@ -527,7 +529,7 @@
       "qualified": "Std::BigInt::Add",
       "signature": "fn Add(left: BigInteger, right: BigInteger) -> BigInteger",
       "visibility": "public",
-      "line": 36,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Add the operands or insert the declared item according to its owner.",
@@ -570,7 +572,7 @@
         "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Add(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger(); result.text = AddNative(left.text, right.text); return result;\n        \n}",
+      "implementation": "fn Add(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger();\n            result.text = AddNative(left.text, right.text);\n            return result;\n        \n}",
       "usage": "Std::BigInt::Add(left, right)"
     },
     {
@@ -582,7 +584,7 @@
       "qualified": "Std::BigInt::Subtract",
       "signature": "fn Subtract(left: BigInteger, right: BigInteger) -> BigInteger",
       "visibility": "public",
-      "line": 39,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Subtract the operands.",
@@ -625,7 +627,7 @@
         "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Subtract(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger(); result.text = SubtractNative(left.text, right.text); return result;\n        \n}",
+      "implementation": "fn Subtract(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger();\n            result.text = SubtractNative(left.text, right.text);\n            return result;\n        \n}",
       "usage": "Std::BigInt::Subtract(left, right)"
     },
     {
@@ -637,7 +639,7 @@
       "qualified": "Std::BigInt::Multiply",
       "signature": "fn Multiply(left: BigInteger, right: BigInteger) -> BigInteger",
       "visibility": "public",
-      "line": 42,
+      "line": 61,
       "modifiers": [],
       "description": {
         "en": "Multiply the operands.",
@@ -680,7 +682,7 @@
         "en": "Returns BigInteger directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan BigInteger döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Multiply(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger(); result.text = MultiplyNative(left.text, right.text); return result;\n        \n}",
+      "implementation": "fn Multiply(left: BigInteger, right: BigInteger) -> BigInteger {\n            mut result = BigInteger();\n            result.text = MultiplyNative(left.text, right.text);\n            return result;\n        \n}",
       "usage": "Std::BigInt::Multiply(left, right)"
     },
     {
@@ -692,7 +694,7 @@
       "qualified": "Std::BigInt::Divide",
       "signature": "fn Divide(left: BigInteger, right: BigInteger) -> Std::Option<BigInteger>",
       "visibility": "public",
-      "line": 45,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Divide under the declared zero/domain contract.",
@@ -735,7 +737,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Divide(left: BigInteger, right: BigInteger) -> Std::Option<BigInteger> {\n            let text = DivideNative(left.text, right.text);\n            if (text.Empty()) { return Std::None<BigInteger>(); }\n            mut result = BigInteger(); result.text = text; return Std::Some(result);\n        \n}",
+      "implementation": "fn Divide(left: BigInteger, right: BigInteger) -> Std::Option<BigInteger> {\n            let text = DivideNative(left.text, right.text);\n            if (text.Empty()) return Std::None<BigInteger>();\n            mut result = BigInteger();\n            result.text = text;\n            return Std::Some(result);\n        \n}",
       "usage": "Std::BigInt::Divide(left, right)"
     },
     {
@@ -747,7 +749,7 @@
       "qualified": "Std::BigInt::Compare",
       "signature": "fn Compare(left: BigInteger, right: BigInteger) -> i32",
       "visibility": "public",
-      "line": 50,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Compare values using the module's declared ordering result.",
@@ -790,7 +792,7 @@
         "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Compare(left: BigInteger, right: BigInteger) -> i32 {\n return CompareNative(left.text, right.text); \n}",
+      "implementation": "fn Compare(left: BigInteger, right: BigInteger) -> i32 {\n            return CompareNative(left.text, right.text);\n        \n}",
       "usage": "Std::BigInt::Compare(left, right)"
     },
     {
@@ -802,7 +804,7 @@
       "qualified": "Std::BigInt::ToString",
       "signature": "fn ToString(value: BigInteger) -> string",
       "visibility": "public",
-      "line": 51,
+      "line": 82,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -834,7 +836,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToString(value: BigInteger) -> string {\n return value.text; \n}",
+      "implementation": "fn ToString(value: BigInteger) -> string {\n            return value.text;\n        \n}",
       "usage": "Std::BigInt::ToString(value)"
     },
     {
@@ -846,7 +848,7 @@
       "qualified": "Std::BigInteger",
       "signature": "type BigInteger = BigInt::BigInteger",
       "visibility": "public",
-      "line": 53,
+      "line": 88,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

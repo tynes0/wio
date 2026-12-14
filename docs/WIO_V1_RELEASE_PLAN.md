@@ -101,8 +101,9 @@ work within the existing coherence, std, migration and performance gates:
   multiline bodies, post-block/declaration spacing, private object defaults and
   explicit visibility, separate-line bracket attributes, width-based signatures,
   no Try API family, braced control flow with the early-return exception, and
-  spaced control-flow parentheses. See the consolidation plan's std style section;
-  these are implementation-pending acceptance criteria, not completed cleanup.
+  spaced control-flow parentheses. The [140-column profile](WIO_STYLE_GUIDE.md)
+  and mechanical pass cover layout; API cleanup, names and documentation still
+  require consumer review and migration.
   Accepted 2026-11-30: all realms use PascalCase, including `std` -> `Std`
   (`Std::Console`, `Std::Math`, `Std::Result<T>`). Eliminate redundant std
   namespace/type qualification in a separately reviewed API-exposure migration;
@@ -573,15 +574,15 @@ together. Heavy optimization retains 0.24.x/0.25.x/0.26.x.
 | **0.21.0** | Canonical PascalCase Std realms/public exposure, nonredundant type paths, case-sensitive imports and consumer migration. PascalCase .wio filenames in std and maintained tooling/CLI/scripts; native C/C++ names are unchanged. |
 | **0.21.1** | Result/error-domain/code/UnitResult and ordinary/forced/propagating call consistency. Explicit user Option remains supported. Implementation/qualification: [Result contract foundation](WIO_0_21_1_RELEASE_CHECKLIST.md). |
 | **0.21.2** | Bracket attributes in std, maintained consumers, project templates and both binding generators. Preserve scoped headers and legacy parser acceptance. See [source and generator checks](WIO_0_21_2_RELEASE_CHECKLIST.md). |
-| **0.21.3** | Result-first builtin/container retrieval for arrays, dictionaries, spans/views and string/text. |
-| **0.21.4** | Remaining fallible std APIs: I/O, parsing, serialization/JSON; replace redundant Try/Result/Raw alternatives while preserving distinct capabilities. |
-| **0.21.5** | Rune/scalar literals, Unicode-safe text indexing/editing and nonallocating scalar/grapheme iteration; include required language support atomically. |
-| **0.21.6** | Duration/literal sugar and time/async timeout, cancellation and Await/Block/Poll contracts. |
-| **0.21.7** | Remove proven unused std helpers, wrappers and files after consumer review. |
-| **0.21.8** | Justified std module/implementation consolidation, including sort/algorithms. |
-| **0.21.9** | Organize surviving public/internal/native std declarations and physical sources. |
-| **0.21.10** | Enforceable std style profile and explicit visibility/private object defaults. |
-| **0.21.11** | Remaining mechanical std formatting, separate from API/semantic edits. New/touched code follows the accepted profile from the start. |
+| **0.21.3** | Inventory, adopt the [140-column Std profile](WIO_STYLE_GUIDE.md), enforce source checks and apply safe mechanical changes. |
+| **0.21.4** | Remove proven unused std helpers, wrappers and files after consumer review. |
+| **0.21.5** | Justified std module/implementation consolidation, including sort/algorithms. |
+| **0.21.6** | Organize surviving public/internal/native std declarations and physical sources. Review visibility and canonical public names with consumers. |
+| **0.21.7** | Finish style conformance on the reorganized surface, including documentation, access and formatting. Fold into 0.21.6 if no implementation remains. |
+| **0.21.8** | Result-first builtin/container retrieval for arrays, dictionaries, spans/views and string/text. |
+| **0.21.9** | Remaining fallible std APIs: I/O, parsing, serialization/JSON; replace redundant Try/Result/Raw alternatives while preserving distinct capabilities. |
+| **0.21.10** | Rune/scalar literals, Unicode-safe text indexing/editing and nonallocating scalar/grapheme iteration; include required language support atomically. |
+| **0.21.11** | Duration/literal sugar and time/async timeout, cancellation and Await/Block/Poll contracts. |
 | **0.21.12** | Fit/cast conversion matrix and defined checked numeric operations. |
 | **0.21.13** | Literal inference, defaults, fixed-array sizing, empty arrays and const string/text completion. |
 | **0.21.14** | Explicit ref/view depth, deref, borrow/lifetime/cleanup and invalidation rules. |

@@ -2,7 +2,7 @@
   "name": "Config",
   "baseline": "0.21.2",
   "sourcePath": "std/Config.wio",
-  "sourceSha256": "1a00548a978b5c7f109cee0ac031b8ae8851bd8633b54fcd96c3bcbcb7ffc506",
+  "sourceSha256": "7595358b5d98f333274cdf103a50bcf9fb56babee4eaa78ec32cfb1bfe28a6b5",
   "overview": {
     "en": "INI configuration parsing, lookup, modification and writing.",
     "tr": "INI yapılandırma ayrıştırma, arama, değiştirme ve yazma."
@@ -46,7 +46,7 @@
       "qualified": "Std::Config",
       "signature": "realm Config",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Config::Ini",
       "signature": "object Ini",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Config::Ini::values",
       "signature": "values: Dict<string, string>",
       "visibility": "public",
-      "line": 6,
+      "line": 9,
       "modifiers": [
         "public"
       ],
@@ -120,7 +120,7 @@
       "qualified": "Std::Config::Ini::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [
         "public"
       ],
@@ -142,7 +142,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct() {\n self.values = {}; \n}",
+      "implementation": "fn OnConstruct() {\n                self.values = {};\n            \n}",
       "usage": "Std::Config::Ini()"
     },
     {
@@ -154,7 +154,7 @@
       "qualified": "Std::Config::Ini::Get",
       "signature": "fn Get(key: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 9,
+      "line": 16,
       "modifiers": [
         "public"
       ],
@@ -211,7 +211,7 @@
       "qualified": "Std::Config::Ini::Has",
       "signature": "fn Has(key: string) -> bool",
       "visibility": "public",
-      "line": 12,
+      "line": 21,
       "modifiers": [
         "public"
       ],
@@ -245,7 +245,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Has(key: string) -> bool {\n return self.values.ContainsKey(key); \n}",
+      "implementation": "fn Has(key: string) -> bool {\n                return self.values.ContainsKey(key);\n            \n}",
       "usage": "receiver.Has(key)"
     },
     {
@@ -257,7 +257,7 @@
       "qualified": "Std::Config::Ini::Set",
       "signature": "fn Set(key: string, value: string)",
       "visibility": "public",
-      "line": 13,
+      "line": 26,
       "modifiers": [
         "public"
       ],
@@ -302,7 +302,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Set(key: string, value: string) {\n self.values.Set(key, value); \n}",
+      "implementation": "fn Set(key: string, value: string) {\n                self.values.Set(key, value);\n            \n}",
       "usage": "receiver.Set(key, value)"
     },
     {
@@ -314,7 +314,7 @@
       "qualified": "Std::Config::Ini::Remove",
       "signature": "fn Remove(key: string) -> bool",
       "visibility": "public",
-      "line": 14,
+      "line": 31,
       "modifiers": [
         "public"
       ],
@@ -348,7 +348,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Remove(key: string) -> bool {\n return self.values.Remove(key); \n}",
+      "implementation": "fn Remove(key: string) -> bool {\n                return self.values.Remove(key);\n            \n}",
       "usage": "receiver.Remove(key)"
     },
     {
@@ -360,7 +360,7 @@
       "qualified": "Std::Config::ParseIni",
       "signature": "fn ParseIni(source: string) -> Std::Result<Ini>",
       "visibility": "public",
-      "line": 17,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Parse INI text into the module's configuration value.",
@@ -392,7 +392,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseIni(source: string) -> Std::Result<Ini> {\n            let result = Ini();\n            let lines = source.Replace(\"\\r\\n\", \"\\n\").Split(\"\\n\");\n            mut section = \"\";\n            mut lineNumber = 0usize;\n            for (rawLine in lines) {\n                lineNumber += 1usize;\n                let line = rawLine.Trim();\n                if (line.Empty() or line.StartsWith(\";\") or line.StartsWith(\"#\")) { continue; }\n                if (line.StartsWith(\"[\") and line.EndsWith(\"]\")) {\n                    section = line.Slice(1usize, line.Count() - 2usize).Trim();\n                    continue;\n                }\n                let separator = line.IndexOf(\"=\");\n                if (separator < 0isize) {\n                    return Std::Err<Ini>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 1,\n                        $\"Invalid INI assignment at line ${lineNumber}.\"));\n                }\n                let key = line.Take(separator fit usize).Trim();\n                let value = line.Skip((separator fit usize) + 1usize).Trim();\n                if (key.Empty()) {\n                    return Std::Err<Ini>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 1,\n                        $\"Empty INI key at line ${lineNumber}.\"));\n                }\n                let qualified = section.Empty() ? key : section + \".\" + key;\n                result.Set(qualified, value);\n            }\n            return Std::Ok(result);\n        \n}",
+      "implementation": "fn ParseIni(source: string) -> Std::Result<Ini> {\n            let result = Ini();\n            let lines = source.Replace(\"\\r\\n\", \"\\n\").Split(\"\\n\");\n            mut section = \"\";\n            mut lineNumber = 0usize;\n            for (rawLine in lines)\n            {\n                lineNumber += 1usize;\n                let line = rawLine.Trim();\n                if (line.Empty() or line.StartsWith(\";\") or line.StartsWith(\"#\"))\n                {\n                    continue;\n                }\n\n                if (line.StartsWith(\"[\") and line.EndsWith(\"]\"))\n                {\n                    section = line.Slice(1usize, line.Count() - 2usize).Trim();\n                    continue;\n                }\n\n                let separator = line.IndexOf(\"=\");\n                if (separator < 0isize)\n                {\n                    return Std::Err<Ini>(\n                        Std::MakeResultError(Std::ResultDomain::custom, 1, $\"Invalid INI assignment at line ${lineNumber}.\")\n                    );\n                }\n\n                let key = line.Take(separator fit usize).Trim();\n                let value = line.Skip((separator fit usize) + 1usize).Trim();\n                if (key.Empty())\n                {\n                    return Std::Err<Ini>(Std::MakeResultError(Std::ResultDomain::custom, 1, $\"Empty INI key at line ${lineNumber}.\"));\n                }\n\n                let qualified = section.Empty() ? key : section + \".\" + key;\n                result.Set(qualified, value);\n            }\n\n            return Std::Ok(result);\n        \n}",
       "usage": "Std::Config::ParseIni(source)"
     },
     {
@@ -404,7 +404,7 @@
       "qualified": "Std::Config::WriteIni",
       "signature": "fn WriteIni(value: Ini) -> string",
       "visibility": "public",
-      "line": 49,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Write the configuration as INI text.",
@@ -436,7 +436,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn WriteIni(value: Ini) -> string {\n            mut keys = value.values.Keys();\n            keys.Sort();\n            mut lines: string[] = [];\n            for (key in keys) { lines.Push(key + \"=\" + value.values.GetOr(key, \"\")); }\n            return lines.Join(\"\\n\");\n        \n}",
+      "implementation": "fn WriteIni(value: Ini) -> string {\n            mut keys = value.values.Keys();\n            keys.Sort();\n            mut lines: string[] = [];\n            for (key in keys)\n            {\n                lines.Push(key + \"=\" + value.values.GetOr(key, \"\"));\n            }\n\n            return lines.Join(\"\\n\");\n        \n}",
       "usage": "Std::Config::WriteIni(value)"
     },
     {
@@ -448,7 +448,7 @@
       "qualified": "Std::Ini",
       "signature": "type Ini = Config::Ini",
       "visibility": "public",
-      "line": 57,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

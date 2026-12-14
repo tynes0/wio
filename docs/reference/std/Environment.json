@@ -2,7 +2,7 @@
   "name": "Environment",
   "baseline": "0.21.2",
   "sourcePath": "std/Environment.wio",
-  "sourceSha256": "e5b0a0d68a9dabcf560c1f4ed9e6af4e60762ad65228a786331b94c2603372c3",
+  "sourceSha256": "9df2f3f84153545d83433b2b7d6b0e3cbc40ad6c888cc8843227d20d9e8ea86b",
   "overview": {
     "en": "Process/user environment lookup, mutation, PATH management and conventional user/application directories.",
     "tr": "Process/kullanıcı ortamı arama, değiştirme, PATH yönetimi ve standart kullanıcı/uygulama dizinleri."
@@ -48,7 +48,7 @@
       "qualified": "Std::Environment",
       "signature": "realm Environment",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Environment::TryGet",
       "signature": "fn TryGet(name: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Retrieve the selected payload/element using this overload's checked or direct contract. Inspect status and output parameters.",
@@ -127,7 +127,7 @@
       "qualified": "Std::Environment::Set",
       "signature": "fn Set(name: string, value: string) -> bool",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Store the supplied value at the declared position/key.",
@@ -182,7 +182,7 @@
       "qualified": "Std::Environment::Remove",
       "signature": "fn Remove(name: string) -> bool",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Remove the selected item/key according to the returned removal-status contract.",
@@ -226,7 +226,7 @@
       "qualified": "Std::Environment::TryGetUser",
       "signature": "fn TryGetUser(name: string, value: ref string) -> bool",
       "visibility": "public",
-      "line": 15,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Read a persistent user-environment value under its absence/error contract. Inspect status and output parameters.",
@@ -281,7 +281,7 @@
       "qualified": "Std::Environment::SetUser",
       "signature": "fn SetUser(name: string, value: string) -> bool",
       "visibility": "public",
-      "line": 18,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Set the persistent user-environment value.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Environment::RemoveUser",
       "signature": "fn RemoveUser(name: string) -> bool",
       "visibility": "public",
-      "line": 21,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Remove a persistent user-environment entry.",
@@ -380,7 +380,7 @@
       "qualified": "Std::Environment::UserPathContains",
       "signature": "fn UserPathContains(entry: string) -> bool",
       "visibility": "public",
-      "line": 24,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Test membership in the user's PATH under platform path rules.",
@@ -424,7 +424,7 @@
       "qualified": "Std::Environment::AddUserPath",
       "signature": "fn AddUserPath(entry: string) -> bool",
       "visibility": "public",
-      "line": 27,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Add a user-PATH entry through the helper's duplicate handling.",
@@ -468,7 +468,7 @@
       "qualified": "Std::Environment::RemoveUserPath",
       "signature": "fn RemoveUserPath(entry: string) -> bool",
       "visibility": "public",
-      "line": 30,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Remove the selected user-PATH entry without deleting unrelated entries.",
@@ -512,7 +512,7 @@
       "qualified": "Std::Environment::DuplicateKeys",
       "signature": "fn DuplicateKeys() -> string[]",
       "visibility": "public",
-      "line": 33,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Identify duplicate environment keys under the platform's naming rules.",
@@ -544,7 +544,7 @@
       "qualified": "Std::Environment::TemporaryDirectory",
       "signature": "fn TemporaryDirectory() -> string",
       "visibility": "public",
-      "line": 36,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Return the platform's temporary-directory location.",
@@ -576,7 +576,7 @@
       "qualified": "Std::Environment::HomeDirectory",
       "signature": "fn HomeDirectory() -> string",
       "visibility": "public",
-      "line": 39,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Return the current user's home-directory location.",
@@ -608,7 +608,7 @@
       "qualified": "Std::Environment::CacheDirectory",
       "signature": "fn CacheDirectory() -> string",
       "visibility": "public",
-      "line": 42,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Return the application/user cache-directory location.",
@@ -640,7 +640,7 @@
       "qualified": "Std::Environment::ConfigDirectory",
       "signature": "fn ConfigDirectory() -> string",
       "visibility": "public",
-      "line": 45,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Return the application/user configuration-directory location.",
@@ -672,7 +672,7 @@
       "qualified": "Std::Environment::DataDirectory",
       "signature": "fn DataDirectory() -> string",
       "visibility": "public",
-      "line": 48,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Return the application/user data-directory location.",
@@ -704,7 +704,7 @@
       "qualified": "Std::Environment::RuntimeDirectory",
       "signature": "fn RuntimeDirectory() -> string",
       "visibility": "public",
-      "line": 51,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Return the platform's runtime-directory convention.",
@@ -736,7 +736,7 @@
       "qualified": "Std::Environment::CurrentDirectory",
       "signature": "fn CurrentDirectory() -> string",
       "visibility": "public",
-      "line": 54,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Obtain the process working directory.",
@@ -768,7 +768,7 @@
       "qualified": "Std::Environment::SetCurrentDirectory",
       "signature": "fn SetCurrentDirectory(path: string) -> bool",
       "visibility": "public",
-      "line": 57,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Change the process working directory.",
@@ -812,7 +812,7 @@
       "qualified": "Std::Environment::Get",
       "signature": "fn Get(name: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 59,
+      "line": 61,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -855,7 +855,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Get(name: string, fallback: string) -> string {\n            mut value = \"\";\n            if (TryGet(name, ref value)) {\n                return value;\n            }\n            return fallback;\n        \n}",
+      "implementation": "fn Get(name: string, fallback: string) -> string {\n            mut value = \"\";\n            if (TryGet(name, ref value)) return value;\n            return fallback;\n        \n}",
       "usage": "Std::Environment::Get(name, fallback)"
     },
     {
@@ -867,7 +867,7 @@
       "qualified": "Std::Environment::Get",
       "signature": "fn Get(name: string) -> string",
       "visibility": "public",
-      "line": 67,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -911,7 +911,7 @@
       "qualified": "Std::Environment::Has",
       "signature": "fn Has(name: string) -> bool",
       "visibility": "public",
-      "line": 71,
+      "line": 73,
       "modifiers": [],
       "description": {
         "en": "Test whether all requested members/bits are present.",
@@ -955,7 +955,7 @@
       "qualified": "Std::Environment::GetUser",
       "signature": "fn GetUser(name: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 76,
+      "line": 79,
       "modifiers": [],
       "description": {
         "en": "Read a persistent user-environment value under its absence/error contract.",
@@ -1010,7 +1010,7 @@
       "qualified": "Std::Environment::GetUser",
       "signature": "fn GetUser(name: string) -> string",
       "visibility": "public",
-      "line": 81,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Read a persistent user-environment value under its absence/error contract.",
@@ -1054,7 +1054,7 @@
       "qualified": "Std::Environment::HasUser",
       "signature": "fn HasUser(name: string) -> bool",
       "visibility": "public",
-      "line": 85,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Test persistent user-environment key presence.",

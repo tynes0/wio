@@ -14,7 +14,7 @@
         "en": "Sequence queries and transformations: predicates, search, filtering, mapping, reduction, grouping and numeric accumulation.",
         "tr": "Dizi sorgu ve dönüşümleri: koşullar, arama, filtreleme, map, reduce, gruplama ve sayısal toplama."
       },
-      "sourceSha256": "a22b3005ea6643adab6635b7e35e9f8e07b77469d506392b6682897339eda225",
+      "sourceSha256": "3954407be0f4426319fba541aacad5b242c036ecaddc5d3dc7e5e8f9702ccea3",
       "notes": {
         "en": "Predicate callbacks receive the declared element type. A transformation returning an array allocates a result rather than mutating the source unless its signature says otherwise. Current Find/First/Last return contracts are preserved; not all are Result APIs.",
         "tr": "Koşul callback'i bildirilen eleman türünü alır. Dizi döndüren dönüşüm, imza aksini söylemedikçe kaynağı değiştirmek yerine sonuç ayırır. Mevcut Find/First/Last dönüşleri korunur; hepsi Result değildir."
@@ -385,7 +385,7 @@
         "en": "Assertions and explicit failures for invariants, tests, numeric tolerance, sequences and container expectations.",
         "tr": "Değişmezler, testler, sayısal tolerans, diziler ve koleksiyon beklentileri için assertion ve açık hata işlemleri."
       },
-      "sourceSha256": "954f73fcbcab216a4e17c657db4a1670c395b5d3c4faf472f26058ef98eec088",
+      "sourceSha256": "d6d73d6e6d6a2f82663fb6d6ce450d917c7036c11e8239d142dcfbca3c85984e",
       "notes": {
         "en": "A failed assertion stops the operation; it is not recoverable validation of external input. Near comparisons express an application tolerance, not permission to conceal a backend precision bug.",
         "tr": "Başarısız assertion işlemi durdurur; dış girdinin kurtarılabilir doğrulaması değildir. Near uygulama toleransıdır; backend hassasiyet hatasını gizleme izni değildir."
@@ -797,7 +797,7 @@
         "en": "Shared coroutine/task handles, polling, cancellation, executor selection, structured scopes, channels and main-thread dispatch.",
         "tr": "Paylaşılan coroutine/task handle, poll, iptal, executor seçimi, yapısal kapsam, kanal ve main-thread yönlendirme."
       },
-      "sourceSha256": "352fccd7cecfb5829672b743b3a211233f460cd99bd28d4631f7a4e38abb3ea2",
+      "sourceSha256": "5f4ac0d1d3447f3e078282141bd60a4b8307ebc452bb314ad5ee33f2c8693d32",
       "notes": {
         "en": "Pending is not a default T. Poll never waits; Block/WaitFor can block the caller. Existing u64 timer/timeout parameters are milliseconds. Native blocking work is cancelled cooperatively. Option-returning timeout compatibility APIs remain current.",
         "tr": "Pending varsayılan T değildir. Poll beklemez; Block/WaitFor çağıranı bloklayabilir. Mevcut u64 timer/timeout birimi milisaniyedir. Native blocking iş işbirlikli iptal edilir. Option timeout uyumluluk API'leri bugün korunur."
@@ -1873,7 +1873,7 @@
           "qualified": "Std::Async::ScopeRun",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ScopeRun<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>"
+          "signature": "fn ScopeRun<T>(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>"
         },
         {
           "id": "bcf2b51643a6174b",
@@ -1889,7 +1889,7 @@
           "qualified": "Std::Async::ScopeRunBlocking",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ScopeRunBlocking<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>"
+          "signature": "fn ScopeRunBlocking<T>(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>"
         },
         {
           "id": "a304b8151fd452b2",
@@ -1897,7 +1897,7 @@
           "qualified": "Std::Async::ScopeRunBlocking",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ScopeRunBlocking( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() ) -> coroutine<void>"
+          "signature": "fn ScopeRunBlocking(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>"
         },
         {
           "id": "fddb6a9702b03140",
@@ -2073,7 +2073,7 @@
           "qualified": "Std::Async::SleepCancellable",
           "kind": "function",
           "visibility": "public",
-          "signature": "async fn SleepCancellable( milliseconds: u64, token: CancellationToken, pollMilliseconds: u64 = 10u64 ) -> bool"
+          "signature": "async fn SleepCancellable(milliseconds: u64, token: CancellationToken, pollMilliseconds: u64 = 10u64) -> bool"
         },
         {
           "id": "42c1a52d608c856d",
@@ -2403,7 +2403,7 @@
         "en": "Public compile-time declarations for attribute targets, retention, policy, composition, validation, derivation and behavioral phases.",
         "tr": "Attribute hedefi, retention, politika, birleştirme, doğrulama, türetme ve davranış aşamaları için genel compile-time bildirimler."
       },
-      "sourceSha256": "a3967e726b11395b02d7d70953de6ab22d6e617bd26b4eb2eb688e39f37f93a9",
+      "sourceSha256": "9d40e2c1da8b53309d4a7e70d9b13385f9304915056a92113cb8b9231679646b",
       "notes": {
         "en": "These declarations describe compiler-owned contracts, not runtime implementations. Respect target/conflict/order constraints. Around is synchronous and proceed cannot escape; async around is rejected.",
         "tr": "Bildirimler runtime uygulaması değil compiler sözleşmesidir. Hedef/çakışma/sıra kısıtlarına uyun. Around senkrondur ve proceed kaçamaz; async around reddedilir."
@@ -3188,7 +3188,7 @@
         "en": "Monotonic timing, observable input/output sinks, calibration, statistics, process-memory observations and benchmark report construction.",
         "tr": "Monoton zamanlama, gözlemlenebilir girdi/çıktı, kalibrasyon, istatistik, process bellek gözlemi ve benchmark raporu üretimi."
       },
-      "sourceSha256": "a49d96fd6f2a8cecd799751a0a9825381450f99408ce474441004ac692e743f2",
+      "sourceSha256": "99036760e2261e51ceb0d0844ae6af480ac392c014eb68716e6444477fcf8895",
       "notes": {
         "en": "Distinguish process RSS from live allocations and CPU time from wall time. Missing counters are unavailable, not zero. Calibrated/statistical output still needs correctness and environment qualification.",
         "tr": "Process RSS ile canlı allocation, CPU ile duvar saatini ayırın. Eksik sayaç sıfır değil kullanılamazdır. Kalibrasyon/istatistik çıktısı yine doğruluk ve ortam doğrulaması ister."
@@ -3792,7 +3792,7 @@
           "qualified": "Std::Benchmark::Run",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn Run(name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64) -> Std::Result<Report>"
+          "signature": "fn Run( name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64 ) -> Std::Result<Report>"
         },
         {
           "id": "d3488edaf65998f2",
@@ -3890,7 +3890,7 @@
         "en": "Arbitrary-size signed integer values represented through normalized decimal data, with arithmetic, comparison and text conversion.",
         "tr": "Normalize ondalık veriyle gösterilen keyfi büyüklükte işaretli tamsayı, aritmetik, karşılaştırma ve metin dönüşümü."
       },
-      "sourceSha256": "ac4c5b9defcf51baea01cf12b7e2c8634849bb495aebe8247b458036a068754e",
+      "sourceSha256": "e6868dd3c0c773fc29f9d6a3d68c89588cb1b200dd0e10ed3bb8df90131cf8d0",
       "notes": {
         "en": "Use the declared parse/divide failure contract instead of fixed-width overflow assumptions. This is an integer facility, not arbitrary-precision floating point.",
         "tr": "Sabit genişlik taşma varsayımı yerine parse/divide hata sözleşmesini kullanın. Bu tamsayı aracıdır; keyfi hassasiyetli kayan nokta değildir."
@@ -4066,7 +4066,7 @@
         "en": "Framed binary payload encoding and decoding with explicit byte counts and validation.",
         "tr": "Açık byte sayıları ve doğrulamayla çerçeveli binary payload kodlama/çözme."
       },
-      "sourceSha256": "c72939ad781bf83138f2ce34568434d343b7da81f5594839f18d9410f2487320",
+      "sourceSha256": "0320855014b5b1fec08f5611418b99cf9ed0993968bb186f0840ec64072667ae",
       "notes": {
         "en": "A frame is a wire format, not a raw dump of component memory. Decode validates its envelope before returning a payload; preserve its error result.",
         "tr": "Frame, component belleğinin ham kopyası değil veri biçimidir. Decode payload öncesi zarfı doğrular; hata sonucunu koruyun."
@@ -4134,7 +4134,7 @@
           "qualified": "Std::Binary::Frame::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(version: u16, flags: u16, payload: u8[])"
+          "signature": "fn OnConstruct(version: u16, flags: u16, payload: u8[])"
         },
         {
           "id": "17591c09ec84ee50",
@@ -4195,7 +4195,7 @@
         "en": "Resizable byte storage, cursor-based reads/writes, little-endian integers and owner/generation-checked reusable pools.",
         "tr": "Büyüyebilir byte depolama, cursor tabanlı okuma/yazma, little-endian tamsayı ve owner/generation denetimli pool."
       },
-      "sourceSha256": "4e7ec987995b61e7f6f03351b12b408c00df2d15af595c513bec8320880f7e73",
+      "sourceSha256": "7966335e4cb85e3f7b77280ac6fab6e8527347098bc12156017c4579294dea5b",
       "notes": {
         "en": "Core types are declared under std::heap with aliases elsewhere. Count, capacity and position differ. Returning a pool handle ends that rental; an old generation cannot access a reused slot. Try APIs remain current until the std migration.",
         "tr": "Çekirdek türler std::heap altında, takma adlar diğer kapsamlardadır. Count, capacity, position farklıdır. Handle iadesi kiralamayı bitirir; eski generation yeni slot'a erişemez. Try API geçişe kadar korunur."
@@ -4925,7 +4925,7 @@
         "en": "String assembly and binary reader/writer helpers with explicit endian, variable-integer and length-prefixed data operations.",
         "tr": "String oluşturma ve açık endian, değişken tamsayı, uzunluk önekli veri işlemleriyle binary reader/writer yardımcıları."
       },
-      "sourceSha256": "06bf0ad3cc36c1093a4c465bf598c9e8a05df393cef35f0ff981c781ce5f5d64",
+      "sourceSha256": "8c33d7b6de4069dd2f1122c38ca4daf849ab044643141f2037edd308eabbbb23",
       "notes": {
         "en": "Use reserve/append to reuse storage when assembling many pieces. Reader position advances only according to the operation contract; truncated input must not be treated as a valid zero value. String and byte construction are different workloads.",
         "tr": "Çok parça oluştururken reserve/append ile depolamayı kullanın. Reader konumu işlem sözleşmesine göre ilerler; kesik girdi geçerli sıfır sayı sayılmaz. String ve byte oluşturma farklı iş yüküdür."
@@ -5448,7 +5448,7 @@
         "en": "Byte/ASCII character classification, case conversion and digit decoding/creation.",
         "tr": "Byte/ASCII karakter sınıflandırma, harf dönüşümü ve basamak çözme/oluşturma."
       },
-      "sourceSha256": "296b8f1db091d01bc4353385b2bdd05d12e0972958adc96d4c3d61afb291876a",
+      "sourceSha256": "2a118ac3fdf08554762b7f25bd6a89c0c470d1c1ba0dd7a8faf9536897aa3138",
       "notes": {
         "en": "A char is not a Unicode grapheme. Use unicode/text for scalar or grapheme-aware operations. Digit/base boundaries follow the declared conversion helper.",
         "tr": "Char Unicode grapheme değildir. Skaler/grapheme işlemi için unicode/text kullanın. Basamak/taban sınırında somut dönüşüm yardımcısının sözleşmesi geçerlidir."
@@ -5620,7 +5620,7 @@
         "en": "Convenience aliases and functions for arrays, hash/ordered dictionaries, tuples, queues and sets.",
         "tr": "Dizi, hash/sıralı sözlük, tuple, kuyruk ve set için kolaylık takma adları ve fonksiyonlar."
       },
-      "sourceSha256": "5ff1f295d560e3d59a39d7f30560db8c775bb90a44799cb2a85a6124d0e2b8c0",
+      "sourceSha256": "bbaba01f2b79d367d1eacecd5e2bbe7c9ccbe4e516e6473d4cf532d98e30d815",
       "notes": {
         "en": "Names ending in ed/Clone commonly produce a copy; inspect the exact signature. Do not assume ordered and unordered traversal agree. Current Get/At/TryGet variants retain distinct failure contracts.",
         "tr": "ed/Clone adlı işlemler çoğunlukla kopya üretir; somut imzayı inceleyin. Sıralı ve sırasız dolaşımın aynı olduğunu varsaymayın. Get/At/TryGet farklı hata sözleşmesini korur."
@@ -6207,7 +6207,7 @@
         "en": "Run-length encoding and decoding of byte payloads.",
         "tr": "Byte payload için run-length kodlama ve çözme."
       },
-      "sourceSha256": "4ef336ca186871aae9f568c099fefc49c51cd36afbe1806e30ea6e560b38931d",
+      "sourceSha256": "b24c1e5ca6506e200c416f72a37ccf79e20508b3b325a669ecd523116c2eebb9",
       "notes": {
         "en": "RLE is effective for repeated runs, not a universal compression win. Decoding must validate encoded lengths; compressed data is not trusted merely because it is binary.",
         "tr": "RLE tekrar eden dizilerde faydalıdır; her veride küçülme garantisi değildir. Decode uzunlukları doğrulamalıdır; binary olması güvenilir girdi yapmaz."
@@ -6264,7 +6264,7 @@
         "en": "Mutexes, condition variables, atomic integers, native threads, channels and future/promise coordination.",
         "tr": "Mutex, condition variable, atomik tamsayı, native thread, kanal ve future/promise eşgüdümü."
       },
-      "sourceSha256": "2e61be5b49d4c425eca11f7e0c09c6e9c84c7314aa36fe4ea0ae7ac737c47b57",
+      "sourceSha256": "254edd9d8bace32be4e8067b8c37d37511aca892bb986b05b0225dc9bc53095c",
       "notes": {
         "en": "Synchronization primitives own native state and need correct shutdown order. A notification is not the protected predicate. Shared object state is not synchronized by its reference count.",
         "tr": "Eşzamanlama araçları native durum taşır ve doğru kapanış sırası ister. Bildirim korunan koşulun kendisi değildir. Object durumu referans sayacıyla eşzamanlanmaz."
@@ -7224,7 +7224,7 @@
         "en": "INI configuration parsing, lookup, modification and writing.",
         "tr": "INI yapılandırma ayrıştırma, arama, değiştirme ve yazma."
       },
-      "sourceSha256": "1a00548a978b5c7f109cee0ac031b8ae8851bd8633b54fcd96c3bcbcb7ffc506",
+      "sourceSha256": "7595358b5d98f333274cdf103a50bcf9fb56babee4eaa78ec32cfb1bfe28a6b5",
       "notes": {
         "en": "The current format is INI, not a TOML/YAML parser. Read the lookup missing-value contract. Use explicit filesystem Result handling when loading/saving the produced text.",
         "tr": "Mevcut biçim INI'dir; TOML/YAML parser değildir. Eksik değer arama sözleşmesine bakın. Metni yüklerken/kaydederken dosya sistemi Result hatalarını ele alın."
@@ -7347,7 +7347,7 @@
         "en": "Console output/input, formatting, terminal properties, cursor/window control, key events and structured status errors.",
         "tr": "Konsol çıktı/girdi, biçimlendirme, terminal özellikleri, cursor/pencere denetimi, tuş olayları ve yapısal status hataları."
       },
-      "sourceSha256": "a4c3139df997bda0c7156c91205847d2f165191d81b15bee3d41838b920955f1",
+      "sourceSha256": "fc57b5b612a85ec5ed4c0d8d92793aea5b30b866506084c6000bad013e7bac3e",
       "notes": {
         "en": "Terminal capabilities vary by platform and redirection. PrintLine returns Result; Raw/status/Try/Result-suffixed compatibility layers are not interchangeable. Clear is terminal control, not shell command execution.",
         "tr": "Terminal yeteneği platforma ve yönlendirmeye bağlıdır. PrintLine Result döndürür; Raw/status/Try/Result uyumluluk katmanları eşdeğer değildir. Clear terminal denetimidir; shell komutu çalıştırmak değildir."
@@ -10375,7 +10375,7 @@
           "qualified": "Std::Console::TryCapabilities",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryCapabilities( colors: ref bool, cursorPosition: ref bool, cursorVisibility: ref bool, cursorSize: ref bool, bufferSize: ref bool, windowPosition: ref bool, windowSizeGet: ref bool, windowSizeSet: ref bool, largestWindowSize: ref bool, moveBufferArea: ref bool, keyAvailable: ref bool, readKey: ref bool, title: ref bool, beep: ref bool, beepFrequency: ref bool, keyboardToggleState: ref bool, treatControlCAsInput: ref bool, encodingSet: ref bool) -> StatusCode"
+          "signature": "fn TryCapabilities( colors: ref bool, cursorPosition: ref bool, cursorVisibility: ref bool, cursorSize: ref bool, bufferSize: ref bool, windowPosition: ref bool, windowSizeGet: ref bool, windowSizeSet: ref bool, largestWindowSize: ref bool, moveBufferArea: ref bool, keyAvailable: ref bool, readKey: ref bool, title: ref bool, beep: ref bool, beepFrequency: ref bool, keyboardToggleState: ref bool, treatControlCAsInput: ref bool, encodingSet: ref bool ) -> StatusCode"
         },
         {
           "id": "1df491c516c595c6",
@@ -10751,7 +10751,7 @@
           "qualified": "Std::Console::TryMoveBufferArea",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryMoveBufferArea(sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32) -> StatusCode"
+          "signature": "fn TryMoveBufferArea( sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32 ) -> StatusCode"
         },
         {
           "id": "410594306ae874d0",
@@ -10759,7 +10759,7 @@
           "qualified": "Std::Console::TryMoveBufferArea",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryMoveBufferArea(sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32, sourceChar: i32, sourceForeColor: Color, sourceBackColor: Color) -> StatusCode"
+          "signature": "fn TryMoveBufferArea( sourceLeft: i32, sourceTop: i32, sourceWidth: i32, sourceHeight: i32, targetLeft: i32, targetTop: i32, sourceChar: i32, sourceForeColor: Color, sourceBackColor: Color ) -> StatusCode"
         },
         {
           "id": "dfb6e1df23a47151",
@@ -10767,7 +10767,7 @@
           "qualified": "Std::Console::TryOpenStandardError",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryOpenStandardError(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode"
+          "signature": "fn TryOpenStandardError( bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool ) -> StatusCode"
         },
         {
           "id": "8ef15cfebac4ffba",
@@ -10775,7 +10775,7 @@
           "qualified": "Std::Console::TryOpenStandardInput",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryOpenStandardInput(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode"
+          "signature": "fn TryOpenStandardInput( bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool ) -> StatusCode"
         },
         {
           "id": "e366eca524716da9",
@@ -10783,7 +10783,7 @@
           "qualified": "Std::Console::TryOpenStandardOutput",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryOpenStandardOutput(bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool) -> StatusCode"
+          "signature": "fn TryOpenStandardOutput( bufferSize: usize, redirected: ref bool, actualBufferSize: ref usize, hasReader: ref bool, hasWriter: ref bool, isOpen: ref bool ) -> StatusCode"
         },
         {
           "id": "5e45046eac649e4b",
@@ -11129,7 +11129,7 @@
         "en": "Typed numeric/boolean parsing, base formatting and generic value-to-string conversion.",
         "tr": "Türlü sayı/boolean ayrıştırma, taban biçimlendirme ve generic değerden string dönüşümü."
       },
-      "sourceSha256": "9669c9cb09e76ab67665494a0ee6364eeca584d66a48ebb69b36f1b0aa0abd9b",
+      "sourceSha256": "53b5d6ea7e8df71d534c28bfea0db3dbb6f3bc3a2d337ded97bf33b1dfcd6bb2",
       "notes": {
         "en": "Parsing is not the numeric fit operator. Inspect the current checked/direct return type and base argument. Generic ToString is source-defined; not every user type gains an intrinsic member automatically.",
         "tr": "Ayrıştırma sayısal fit değildir. Mevcut checked/doğrudan dönüşü ve taban argümanını inceleyin. Generic ToString kaynak tanımlıdır; her kullanıcı türü otomatik yerleşik metot kazanmaz."
@@ -12036,7 +12036,7 @@
         "en": "CSV field quoting, record parsing and writing.",
         "tr": "CSV alan tırnaklama, kayıt ayrıştırma ve yazma."
       },
-      "sourceSha256": "2d0ca2007e5b87ad7d7258bde7a5298ca6051dc7e9318d497414156938568a4b",
+      "sourceSha256": "e3e86bdf87bf4a85e2a144b444cc8f002aebedab4ebad6be397fcf1f1d71b95b",
       "notes": {
         "en": "Separators and quoted embedded newlines are format data, not safe split points. Parse preserves its declared error contract; do not substitute a naive Split for quoted CSV.",
         "tr": "Ayırıcı ve tırnak içi satır sonu biçimin parçasıdır; güvenli bölme noktası değildir. Parse hata sözleşmesini korur; tırnaklı CSV yerine basit Split kullanmayın."
@@ -12095,7 +12095,7 @@
         "en": "Hex, Base64 and URL byte-string encoding/decoding.",
         "tr": "Hex, Base64 ve URL byte-string kodlama/çözme."
       },
-      "sourceSha256": "11f8a4bd194801a3e3f8a8800df9a004806a8e81c6b696f4edd7245635dfffcf",
+      "sourceSha256": "d29f9a96af8b9276941c0b01e9a1cec1ef857596cd37ef9c5b8043ec9dd77138",
       "notes": {
         "en": "Encoding is not encryption or Unicode normalization. Invalid encoded input must use the decoder's failure path. URL escaping is not a complete URI parser.",
         "tr": "Kodlama şifreleme veya Unicode normalizasyonu değildir. Bozuk girdi decoder hata yoluna gider. URL escape tam URI parser değildir."
@@ -12186,7 +12186,7 @@
         "en": "Process/user environment lookup, mutation, PATH management and conventional user/application directories.",
         "tr": "Process/kullanıcı ortamı arama, değiştirme, PATH yönetimi ve standart kullanıcı/uygulama dizinleri."
       },
-      "sourceSha256": "e5b0a0d68a9dabcf560c1f4ed9e6af4e60762ad65228a786331b94c2603372c3",
+      "sourceSha256": "9df2f3f84153545d83433b2b7d6b0e3cbc40ad6c888cc8843227d20d9e8ea86b",
       "notes": {
         "en": "Process environment and persistent user environment differ; changes need not affect an existing unrelated shell. Preserve missing-value and OS failure distinctions. Do not overwrite unrelated PATH entries.",
         "tr": "Process ortamıyla kalıcı kullanıcı ortamı farklıdır; değişiklik açık ilgisiz terminale yansımayabilir. Eksik değer ile OS hatasını ayırın. İlgisiz PATH kayıtlarını ezmeyin."
@@ -12417,7 +12417,7 @@
         "en": "Event data with handled/reset state and optional typed-erased payload/context.",
         "tr": "Handled/reset durumu ve isteğe bağlı tür silmeli payload/context taşıyan olay verisi."
       },
-      "sourceSha256": "a3d494ecffb9f3d1374ad5e1a7f105cabb7c37841c016526df1c36035426eac5",
+      "sourceSha256": "f342dc572b345ad2dbfa088ec0e532033e1c5b4a9d86fbcf487d5677a0ba815f",
       "notes": {
         "en": "HasPayload/HasContext describe presence, not an arbitrary successful type cast. Clearing payload/context releases their stored values according to normal ownership.",
         "tr": "HasPayload/HasContext varlığı belirtir; keyfi tür dönüşümünün başarısını değil. Payload/context temizlemek saklı değeri normal sahiplik kurallarıyla bırakır."
@@ -12485,7 +12485,7 @@
           "qualified": "Std::Events::Event::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(name: string)"
+          "signature": "fn OnConstruct(name: string)"
         },
         {
           "id": "c43e6acf7943753e",
@@ -12493,7 +12493,7 @@
           "qualified": "Std::Events::Event::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(name: string, payload: any)"
+          "signature": "fn OnConstruct(name: string, payload: any)"
         },
         {
           "id": "76fa54b31503c7a9",
@@ -12501,7 +12501,7 @@
           "qualified": "Std::Events::Event::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(name: string, payload: any, context: any)"
+          "signature": "fn OnConstruct(name: string, payload: any, context: any)"
         },
         {
           "id": "a2812ce22a7b6fde",
@@ -12593,7 +12593,7 @@
         "en": "Filesystem queries, text/line I/O, directory traversal, copying/moving/atomic replacement and asynchronous file operations.",
         "tr": "Dosya sistemi sorgusu, metin/satır G/Ç, dizin dolaşma, kopyalama/taşıma/atomik değiştirme ve asenkron dosya işlemleri."
       },
-      "sourceSha256": "a517644e4a8136f3d155e75f58bbf745f131ff9815d604c0b0f3ce5673690571",
+      "sourceSha256": "8ddd50bf1ff285fe10e6198afa32d1642c9131f555b8fdca2a785f959bb16511",
       "notes": {
         "en": "Use Result-returning operations for recoverable OS errors. RemoveAll is recursive and destructive. Ensure-parent helpers change directory state; raw/Or compatibility fallbacks can hide missing-file distinctions. Async portable I/O uses a bounded worker backend, not guaranteed kernel-native completion.",
         "tr": "Kurtarılabilir OS hatasında Result kullanın. RemoveAll recursive ve yıkıcıdır. Ensure-parent dizin durumunu değiştirir; raw/Or uyumluluk yedekleri eksik dosya ayrımını gizleyebilir. Portable async G/Ç sınırlı worker kullanır; kernel-native completion garantisi değildir."
@@ -13045,7 +13045,7 @@
           "qualified": "Std::FileSystem::MetadataNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn MetadataNative(path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool"
+          "signature": "fn MetadataNative( path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string ) -> bool"
         },
         {
           "id": "3132e2466d80cc33",
@@ -13149,7 +13149,7 @@
           "qualified": "Std::FileSystem::DecodeAsyncText",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeAsyncText(payload: string, succeeded: ref bool, value: ref string, error: ref i32, nativeError: ref i64, message: ref string)"
+          "signature": "fn DecodeAsyncText( payload: string, succeeded: ref bool, value: ref string, error: ref i32, nativeError: ref i64, message: ref string )"
         },
         {
           "id": "d39d3b1580bcce49",
@@ -13157,7 +13157,7 @@
           "qualified": "Std::FileSystem::DecodeAsyncBoolean",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeAsyncBoolean(payload: string, succeeded: ref bool, value: ref bool, error: ref i32, nativeError: ref i64, message: ref string)"
+          "signature": "fn DecodeAsyncBoolean( payload: string, succeeded: ref bool, value: ref bool, error: ref i32, nativeError: ref i64, message: ref string )"
         },
         {
           "id": "858c8090f7a0a247",
@@ -13165,7 +13165,7 @@
           "qualified": "Std::FileSystem::DecodeAsyncTexts",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeAsyncTexts(payload: string, succeeded: ref bool, values: ref string[], error: ref i32, nativeError: ref i64, message: ref string)"
+          "signature": "fn DecodeAsyncTexts( payload: string, succeeded: ref bool, values: ref string[], error: ref i32, nativeError: ref i64, message: ref string )"
         },
         {
           "id": "6c9f8834f93a57a2",
@@ -13173,7 +13173,7 @@
           "qualified": "Std::FileSystem::DecodeAsyncMetadata",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeAsyncMetadata(payload: string, succeeded: ref bool, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string)"
+          "signature": "fn DecodeAsyncMetadata( payload: string, succeeded: ref bool, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string )"
         },
         {
           "id": "fc3ee05a30265ae6",
@@ -13856,7 +13856,7 @@
         "en": "Point, size, rectangle and color values with containment/intersection and RGBA packing helpers.",
         "tr": "Point, size, rectangle ve color değerleri; içerme/kesişim ve RGBA paketleme yardımcıları."
       },
-      "sourceSha256": "993b3119da0b1c7ca6b6db6be8fe20b201f7550f88f78625b0f9e28838754426",
+      "sourceSha256": "80b244d53e3d865a8c5bd83da177696ae34798dd9855eda8d8dd539a94527caa",
       "notes": {
         "en": "Geometry values are not native raylib types merely because fields look alike. Check component/native identity, coordinate and channel types before binding another library.",
         "tr": "Alanları benziyor diye geometry değeri native raylib türü olmaz. Başka kütüphaneye bağlarken component/native kimlik, koordinat ve kanal türünü denetleyin."
@@ -13908,7 +13908,7 @@
           "qualified": "Std::Geometry::Point::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(x: f64, y: f64)"
+          "signature": "fn OnConstruct(x: f64, y: f64)"
         },
         {
           "id": "cf0bab54f561a93f",
@@ -13940,7 +13940,7 @@
           "qualified": "Std::Geometry::Size::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(width: f64, height: f64)"
+          "signature": "fn OnConstruct(width: f64, height: f64)"
         },
         {
           "id": "e745fc4cd53af5e7",
@@ -13988,7 +13988,7 @@
           "qualified": "Std::Geometry::Rect::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(x: f64, y: f64, width: f64, height: f64)"
+          "signature": "fn OnConstruct(x: f64, y: f64, width: f64, height: f64)"
         },
         {
           "id": "9890d10187865f03",
@@ -14052,7 +14052,7 @@
           "qualified": "Std::Geometry::Color::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(r: u8, g: u8, b: u8, a: u8)"
+          "signature": "fn OnConstruct(r: u8, g: u8, b: u8, a: u8)"
         },
         {
           "id": "2dde38d202e14a0e",
@@ -14123,7 +14123,7 @@
         "en": "Fast FNV-1a hashing and SHA-256 digest/text output.",
         "tr": "Hızlı FNV-1a hash ile SHA-256 digest/metin çıktısı."
       },
-      "sourceSha256": "593c83667bcb8eb5e540077ca258547a614108fd316210ea69fa8af38926a9ef",
+      "sourceSha256": "593c60e5ac07dc46140879f1be76a1e80d4590122f142db66f4519737c137446",
       "notes": {
         "en": "Hash defaults to FNV-1a for lookup; it is not cryptographic integrity/authentication. Use the distinct SHA-256 API when that digest is required. A digest alone does not establish publisher identity.",
         "tr": "Hash arama için varsayılan FNV-1a kullanır; kriptografik doğrulama değildir. Gerektiğinde ayrı SHA-256 API kullanın. Digest tek başına yayıncı kimliği kurmaz."
@@ -14250,7 +14250,7 @@
         "en": "Managed boxes for storing and accessing a value through heap-backed identity.",
         "tr": "Değeri heap destekli kimlikle saklayıp erişmek için yönetilen box."
       },
-      "sourceSha256": "4c76451d008b755f9e4014082dd1c5b06bd922930892a01e623b088120f5715a",
+      "sourceSha256": "8c33da5c01060c0cb6d6e2b9f8e0841dda49808f31f8a3b046d82de44fa8c083",
       "notes": {
         "en": "Copying a Box handle and cloning its payload are different operations. Ref/view borrowing still cannot escape beyond valid storage lifetime. Use buffer/pool for bulk bytes rather than boxing each byte.",
         "tr": "Box handle kopyası ile payload klonlamak farklıdır. Ref/view borrow geçerli depolama süresini aşamaz. Toplu byte için her byte'ı box yapmak yerine buffer/pool kullanın."
@@ -14294,7 +14294,7 @@
           "qualified": "Std::Heap::Box::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(value: T)"
+          "signature": "fn OnConstruct(value: T)"
         },
         {
           "id": "7017e5ffae597d7f",
@@ -14364,7 +14364,7 @@
         "en": "Native file handles, open modes, byte/text reads and writes, cursors and structured I/O errors.",
         "tr": "Native file handle, açma modları, byte/metin okuma-yazma, cursor ve yapısal G/Ç hataları."
       },
-      "sourceSha256": "6985d5f69684b8615d68edcf97740901774cf20ef3989c18147ab489db2b0fda",
+      "sourceSha256": "428514a57111e6a2e52ec1c4496ab1acf4370409e20cca61a1a6a561696ddd2b",
       "notes": {
         "en": "Ownership distinguishes Attach/Release/Close. A short read and EOF are not always OS errors; inspect the declared byte count/status. Binary bytes should not be round-tripped through numeric string formatting.",
         "tr": "Sahiplik Attach/Release/Close ayrımı yapar. Kısa okuma ve EOF her zaman OS hatası değildir; byte sayısı/status'a bakın. Binary byte'ı sayı string'inden geçirip geri çevirmeyin."
@@ -15672,7 +15672,7 @@
           "qualified": "Std::Io::TryOpenResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryOpenResultNative(path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TryOpenResultNative( path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "42c7f4ed831add74",
@@ -15688,7 +15688,7 @@
           "qualified": "Std::Io::TrySizeResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TrySizeResultNative(file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TrySizeResultNative( file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "d189d05a8da4c13d",
@@ -15696,7 +15696,7 @@
           "qualified": "Std::Io::TryReadResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryReadResultNative(file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TryReadResultNative( file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "984d10332ccf653b",
@@ -15704,7 +15704,7 @@
           "qualified": "Std::Io::TryReadAllResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryReadAllResultNative(file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TryReadAllResultNative( file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "4a6d25bbc4390629",
@@ -15712,7 +15712,7 @@
           "qualified": "Std::Io::TryReadLineResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryReadLineResultNative(file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TryReadLineResultNative( file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "02744c4dc474f371",
@@ -15720,7 +15720,7 @@
           "qualified": "Std::Io::TryWriteResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryWriteResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TryWriteResultNative( file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "7e69186365390d48",
@@ -15728,7 +15728,7 @@
           "qualified": "Std::Io::TryWriteLineResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryWriteLineResultNative(file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TryWriteLineResultNative( file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "177b7fda4b1d3f96",
@@ -15736,7 +15736,7 @@
           "qualified": "Std::Io::TryWriteLineValueResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryWriteLineValueResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool"
+          "signature": "fn TryWriteLineValueResultNative( file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool"
         },
         {
           "id": "8c3ab6d945f72063",
@@ -16031,7 +16031,7 @@
         "en": "Callback-based map/filter/fold/search operations over supported sequences.",
         "tr": "Desteklenen dizilerde callback tabanlı map/filter/fold/arama işlemleri."
       },
-      "sourceSha256": "a88d747e3f8a3c5684e197a9bdb42dd6abe6f93e5954e807b1492f5db3255a29",
+      "sourceSha256": "3c4f28cab751288989725174c9faa88cc2e00af4c2ca24ba55aa46d001acb2d6",
       "notes": {
         "en": "This convenience module is not a promise of lazy allocation-free iteration. Inspect the returned container and callback signature before assuming fusion or short-circuit behavior.",
         "tr": "Bu modül lazy allocation-free yineleme vaadi değildir. Fusion veya erken kesme varsaymadan dönüş koleksiyonu ve callback imzasına bakın."
@@ -16122,7 +16122,7 @@
         "en": "JSON values, validated parsing, compact/pretty writing, numeric conversion, JSON Pointer and Merge Patch.",
         "tr": "JSON değeri, doğrulanan parse, sıkıştırılmış/okunabilir yazma, sayı dönüşümü, JSON Pointer ve Merge Patch."
       },
-      "sourceSha256": "4119f93045acb3c6faa76bc1971f22cf1a0546e2bc3430f8317f698113cb76e4",
+      "sourceSha256": "1c9600c7429086e16457d88c650deb5228b4abdb6d008e29ffe1f1dbf43187a7",
       "notes": {
         "en": "Null is a JSON value, distinct from a missing key or failed parse. Exact number text and bounded integer conversion matter for large values. Merge Patch is not RFC 6902 operation-list JSON Patch; full schema/derivation is not implied.",
         "tr": "Null JSON değeridir; eksik anahtar veya parse hatası değildir. Büyük sayıda tam sayı metni ve sınırlı tamsayı dönüşümü önemlidir. Merge Patch RFC 6902 işlem listeli JSON Patch değildir; tam schema/derive desteği çıkarılamaz."
@@ -16702,7 +16702,7 @@
           "qualified": "Std::Json::Parser::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(source: string)"
+          "signature": "fn OnConstruct(source: string)"
         },
         {
           "id": "0cda4239c03f1d8c",
@@ -16710,7 +16710,7 @@
           "qualified": "Std::Json::Parser::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(source: string, options: ParseOptions)"
+          "signature": "fn OnConstruct(source: string, options: ParseOptions)"
         },
         {
           "id": "e1def2d8f6533f82",
@@ -16814,7 +16814,7 @@
           "qualified": "Std::Json::Encode",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn Encode<T>( value: T, codec: Serialization::Codec<T, Value> ) -> Std::Result<Value>"
+          "signature": "fn Encode<T>(value: T, codec: Serialization::Codec<T, Value>) -> Std::Result<Value>"
         },
         {
           "id": "f19ee93639336e97",
@@ -16822,7 +16822,7 @@
           "qualified": "Std::Json::Decode",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn Decode<T>( value: Value, codec: Serialization::Codec<T, Value> ) -> Std::Result<T>"
+          "signature": "fn Decode<T>(value: Value, codec: Serialization::Codec<T, Value>) -> Std::Result<T>"
         },
         {
           "id": "0391d86a03e2a415",
@@ -17033,7 +17033,7 @@
         "en": "Application-owned translation catalog lookup and fallback text.",
         "tr": "Uygulamanın tuttuğu çeviri kataloğunda arama ve yedek metin."
       },
-      "sourceSha256": "e76d24e14d63cabe3feef980044d31d667c17c2109d2e63905b7020fd06aca34",
+      "sourceSha256": "a27b6997025db60209c67b69e77d72e8e4b5fc925397f1fef752a732cdf662b1",
       "notes": {
         "en": "Catalog lookup is not an online machine-translation service. The application supplies keys/translations and chooses the missing-key fallback.",
         "tr": "Katalog arama çevrimiçi makine çevirisi değildir. Anahtar/çeviriyi uygulama sağlar ve eksik anahtar yedeğini seçer."
@@ -17140,7 +17140,7 @@
         "en": "Structured log fields, levels, filtering, formatting and console/result-based emission.",
         "tr": "Yapısal log alanı, seviye, filtre, biçimlendirme ve konsol/Result tabanlı yazma."
       },
-      "sourceSha256": "9bed504d2a425abf33cb030fffe0f400f1501e729ccdc8ead9a8d1e60133ec4e",
+      "sourceSha256": "b4aadeee36cf9eac333438b5f5b9fbbd5500b60bfba633834882258c7e74df59",
       "notes": {
         "en": "Logging can fail when its output fails; use WriteResult when the caller needs that error. Do not use timestamps/log prefixes for normal CLI help text merely because a logger exists.",
         "tr": "Çıktı hatasında log da başarısız olabilir; hata gerekliyse WriteResult kullanın. Logger var diye normal CLI yardımına timestamp/log prefix eklemeyin."
@@ -17192,7 +17192,7 @@
           "qualified": "Std::Log::Field::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(name: string, value: string)"
+          "signature": "fn OnConstruct(name: string, value: string)"
         },
         {
           "id": "a0b90913d210c5dd",
@@ -17344,7 +17344,7 @@
           "qualified": "Std::Log::Logger::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(name: string, minimum: Level, structured: bool)"
+          "signature": "fn OnConstruct(name: string, minimum: Level, structured: bool)"
         },
         {
           "id": "70985d4f526cdfe7",
@@ -17352,7 +17352,7 @@
           "qualified": "Std::Log::Logger::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(name: string, minimum: Level, structured: bool, filePath: string)"
+          "signature": "fn OnConstruct(name: string, minimum: Level, structured: bool, filePath: string)"
         },
         {
           "id": "a1c79f22cf3d6a33",
@@ -17360,7 +17360,7 @@
           "qualified": "Std::Log::Logger::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(name: string)"
+          "signature": "fn OnConstruct(name: string)"
         },
         {
           "id": "5082328f654339e9",
@@ -17504,7 +17504,7 @@
         "en": "Scalar arithmetic helpers, transcendental functions, interpolation, angles, bit operations and saturating arithmetic.",
         "tr": "Skaler aritmetik, transandantal fonksiyon, interpolation, açı, bit işlemi ve saturating aritmetik."
       },
-      "sourceSha256": "389d09aedab1fa20d16d633ef66a183529ef0040ae84800956b421d092a17d3d",
+      "sourceSha256": "6f8d06a2861b0a5b695eac023e860bedf7256cbe92bf6fae58b74756b2a63e26",
       "notes": {
         "en": "Overloads preserve declared widths. Fast approximations trade accuracy for implementation cost and are not synonyms for exact variants. Angle units are explicit in names; domain/non-finite behavior follows the concrete operation.",
         "tr": "Overload bildirilen genişliği korur. Fast yaklaşımlar doğruluk/maliyet değiş tokuşudur; tam varyantın eşanlamlısı değildir. Açı birimi isimde açıktır; tanım kümesi/sonlu olmayan değer davranışı somut işleme bağlıdır."
@@ -19929,7 +19929,7 @@
         "en": "Compile-time type/value pack queries and typed pack-storage access.",
         "tr": "Derleme zamanı tür/değer pack sorguları ve tür denetimli pack depolama erişimi."
       },
-      "sourceSha256": "e86bd8acf3b5e8888866ff59d3cbd32512e781f17ea7e1f0d409ffa131029d46",
+      "sourceSha256": "e20c709a4eab67187423fa70da08ea02aee759785356580612dda86e1884774e",
       "notes": {
         "en": "A pack is not automatically a homogeneous runtime array. Empty/positional access needs its declared constraint. Const-generic values and ordinary runtime parameters are different.",
         "tr": "Pack otomatik olarak tek türde runtime dizi değildir. Boş/konumsal erişim kendi kısıtını ister. Const-generic değer ile runtime parametresi farklıdır."
@@ -20284,7 +20284,7 @@
         "en": "MIME-type lookup from file extensions and text-type classification.",
         "tr": "Dosya uzantısından MIME türü arama ve metin türü sınıflandırma."
       },
-      "sourceSha256": "bf8db2bdc537deaa2f5c189853bd2f0745b26a8edea6a616a1f22a7de64fc3ae",
+      "sourceSha256": "41ec9335da5969116790388b3080659eb3a587e2537e927687ec8d605417ecc2",
       "notes": {
         "en": "An extension-based guess is not file-content validation or a security boundary. Keep caller policy for unknown extensions and untrusted uploads.",
         "tr": "Uzantı tahmini dosya içeriği doğrulaması veya güvenlik sınırı değildir. Bilinmeyen uzantı ve güvenilmeyen yüklemede çağıranın politikası gerekir."
@@ -20342,7 +20342,7 @@
         "en": "URI parsing, name resolution, TCP sockets/listeners, UDP datagrams and asynchronous network operations.",
         "tr": "URI ayrıştırma, ad çözümleme, TCP socket/listener, UDP datagram ve asenkron ağ işlemleri."
       },
-      "sourceSha256": "53a8e5433d022e3dbbe28c5e42d84b7a276827f2495bfcf2ddb83ee32ba46e2f",
+      "sourceSha256": "1b2dca415004181be0e756ee98bde509c051a4652df8b37f81fa3596c5fee34a",
       "notes": {
         "en": "Socket resources must close exactly once; short send/receive and empty/closed states require their declared contract. This module does not imply TLS, HTTP or WebSocket support. Async cancellation does not authorize killing an arbitrary foreign thread.",
         "tr": "Socket tam bir kez kapanır; kısa send/receive ve boş/kapalı durum için somut sözleşmeye bakın. TLS, HTTP veya WebSocket desteği çıkarılamaz. Async iptal keyfi yabancı thread'i öldürme izni değildir."
@@ -20546,7 +20546,7 @@
           "qualified": "Std::Net::UdpReceiveFromNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn UdpReceiveFromNative(handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool"
+          "signature": "fn UdpReceiveFromNative( handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string ) -> bool"
         },
         {
           "id": "8b2d3f6964537ce8",
@@ -20634,7 +20634,7 @@
           "qualified": "Std::Net::DecodeAsyncDatagram",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeAsyncDatagram(payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string)"
+          "signature": "fn DecodeAsyncDatagram( payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string )"
         },
         {
           "id": "04ca5eb771a5f920",
@@ -20650,7 +20650,7 @@
           "qualified": "Std::Net::AwaitCancellableAddresses",
           "kind": "function",
           "visibility": "public",
-          "signature": "async fn AwaitCancellableAddresses(task: futures::Task<Std::Result<string[]> >, token: futures::CancellationToken) -> Std::Result<string[]>"
+          "signature": "async fn AwaitCancellableAddresses( task: futures::Task<Std::Result<string[]> >, token: futures::CancellationToken ) -> Std::Result<string[]>"
         },
         {
           "id": "482f6144f4026323",
@@ -20962,7 +20962,7 @@
           "qualified": "Std::Net::Datagram::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(bytes: string, remoteAddress: string, remotePort: u16)"
+          "signature": "fn OnConstruct(bytes: string, remoteAddress: string, remotePort: u16)"
         },
         {
           "id": "fea2c67d0166d9cd",
@@ -20970,7 +20970,7 @@
           "qualified": "Std::Net::AwaitCancellableDatagram",
           "kind": "function",
           "visibility": "public",
-          "signature": "async fn AwaitCancellableDatagram(task: futures::Task<Std::Result<Datagram> >, token: futures::CancellationToken) -> Std::Result<Datagram>"
+          "signature": "async fn AwaitCancellableDatagram( task: futures::Task<Std::Result<Datagram> >, token: futures::CancellationToken ) -> Std::Result<Datagram>"
         },
         {
           "id": "fb22a2566d9c40ca",
@@ -21145,7 +21145,7 @@
         "en": "Checked and saturating fixed-width integer arithmetic.",
         "tr": "Sabit genişlikli tamsayıda denetimli ve saturating aritmetik."
       },
-      "sourceSha256": "c6de7dbd34c070bc0b2ca0b7ff7f0dd16498b92bac88ad7c429ef4e307c420d7",
+      "sourceSha256": "5327ae0efe27d56371ebc304bb9985b8880842f41fef86114af9264b6755f9b1",
       "notes": {
         "en": "Checked operations preserve overflow failure; saturating operations clamp; ordinary operators wrap according to language rules. Current Checked returns and Try out-parameters remain distinct until Result-first migration.",
         "tr": "Checked taşma hatasını korur; saturating sınıra çeker; normal operatör dil kuralıyla sarar. Checked dönüşü ve Try çıktı parametresi Result-first geçişine kadar ayrıdır."
@@ -21906,7 +21906,7 @@
         "en": "Explicit user-selected optional values with map/bind/filter/zip and Result conversions.",
         "tr": "Map/bind/filter/zip ve Result dönüşümleriyle kullanıcının seçtiği isteğe bağlı değer."
       },
-      "sourceSha256": "ee132f5644ace88470c9b2d830d5030ac6ca4ae315f9dc21ed89ef99c2f0c4da",
+      "sourceSha256": "c2f695727e9748a78393f48cc9b8c00d6ac2769e9028d7b6bf1ac42859ebd9de",
       "notes": {
         "en": "None is absence, not an error domain. Value/Unwrap require Some; ValueOr supplies a fallback. This type remains available after standard checked operations migrate to Result.",
         "tr": "None hata domain'i değil yokluktur. Value/Unwrap Some ister; ValueOr yedek sağlar. Denetimli std işlemleri Result'a geçse de bu tür kullanılabilir kalır."
@@ -21950,7 +21950,7 @@
           "qualified": "Std::OptionPair::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(first: A, second: B)"
+          "signature": "fn OnConstruct(first: A, second: B)"
         },
         {
           "id": "35236eba94d120a9",
@@ -21982,7 +21982,7 @@
           "qualified": "Std::Option::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(value: T)"
+          "signature": "fn OnConstruct(value: T)"
         },
         {
           "id": "36043c6d23bef657",
@@ -21990,7 +21990,7 @@
           "qualified": "Std::Option::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct()"
+          "signature": "fn OnConstruct()"
         },
         {
           "id": "5d445a6ab5afdd0c",
@@ -22229,7 +22229,7 @@
         "en": "Portable file-change watching and change records exposed as asynchronous work.",
         "tr": "Asenkron iş olarak sunulan taşınabilir dosya değişim izleme ve olay kayıtları."
       },
-      "sourceSha256": "f653f76cf024d335ffa6eb857e325a555b7a5379d554dd760e8e446eb36895c5",
+      "sourceSha256": "7b1a27d9168aae5dc566d8829da383913840f2e5e320ee01783a088b460f8798",
       "notes": {
         "en": "Portable observation may poll rather than use a native OS watcher. Cancellation and resource shutdown remain explicit; a change record is not a transactional filesystem snapshot.",
         "tr": "Portable izleme native OS watcher yerine poll kullanabilir. İptal ve kaynak kapanışı açıktır; değişim kaydı transactional dosya sistemi snapshot'ı değildir."
@@ -22321,7 +22321,7 @@
           "qualified": "Std::Os::FileChange::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue)"
+          "signature": "fn OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue)"
         },
         {
           "id": "2915d820aa053dba",
@@ -22424,7 +22424,7 @@
         "en": "Path joining, normalization, components, absolute/relative/canonical resolution and filesystem equivalence.",
         "tr": "Yol birleştirme, normalize etme, bileşenler, absolute/relative/canonical çözümleme ve dosya sistemi eşdeğerliği."
       },
-      "sourceSha256": "6d38db0b1aa681141a3f68f6eb4eedae72430e2f6b88544ee9bfe40325a3eb96",
+      "sourceSha256": "e2ebc466f9f680b68ea06699b27600cb727707e6e9abb363e950b9769b3bf5f0",
       "notes": {
         "en": "Lexical normalization differs from resolving real symlinks or requiring an existing path. Use Result-returning resolution for recoverable failures. String equality alone does not prove two files differ: hard links and symlinks matter.",
         "tr": "Sözcüksel normalize, gerçek symlink çözmek veya var olan yol istemekten farklıdır. Kurtarılabilir hatada Result çözümlemesi kullanın. String eşitsizliği dosya farklılığını kanıtlamaz; hard link/symlink önemlidir."
@@ -22830,7 +22830,7 @@
         "en": "Operating-system/architecture identification, pointer width, byte order, thread capacity and native separators.",
         "tr": "İşletim sistemi/mimari tanıma, pointer genişliği, byte sırası, thread kapasitesi ve native ayırıcılar."
       },
-      "sourceSha256": "a1e25d9b195d7c5903a0cb3772b947f14fe96cda5b1dd5cff2c8b1f2dc4cdab2",
+      "sourceSha256": "21df44babd3b3a9f77797aa816a6c8a5ad56dda16fef4f33e20182a030e7b0a6",
       "notes": {
         "en": "Reported hardware concurrency is a capacity hint, not a promise all threads are available to the process. Portable file formats must not silently adopt native endian or pointer width.",
         "tr": "Hardware concurrency kapasite ipucudur; tüm thread'lerin process'e ayrıldığı vaadi değildir. Taşınabilir dosya biçimi native endian/pointer genişliğini sessizce benimsememelidir."
@@ -23107,7 +23107,7 @@
         "en": "Executable discovery, argument-vector launch, capture, managed child pipes, wait/termination and asynchronous process I/O.",
         "tr": "Executable keşfi, argüman listesiyle başlatma, capture, yönetilen child pipe, bekleme/sonlandırma ve async process G/Ç."
       },
-      "sourceSha256": "56c0d35959a28a3c54f883b4d4aa5880dcaa9da3299a6c00676acbdf5b62433b",
+      "sourceSha256": "07dba572fc77baaccc4d5e5498176db47d454c9094440a4c1e32af442db92b41",
       "notes": {
         "en": "Executable plus arguments is not an automatically interpreted shell command. Drain redirected output correctly to avoid pipe deadlock. Process close and process termination are different operations; check exit status separately from launch failure.",
         "tr": "Executable ve argümanlar otomatik yorumlanan shell komutu değildir. Pipe kilitlenmesini önlemek için yönlendirilmiş çıktıyı doğru drain edin. Process close ile terminate farklıdır; çıkış durumunu başlatma hatasından ayırın."
@@ -23343,7 +23343,7 @@
           "qualified": "Std::Processes::TryRunResultNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryRunResultNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string) -> bool"
+          "signature": "fn TryRunResultNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string ) -> bool"
         },
         {
           "id": "19fbf36d753367b0",
@@ -23399,7 +23399,7 @@
           "qualified": "Std::Processes::PipeChunk::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(bytes: string, eof: bool)"
+          "signature": "fn OnConstruct(bytes: string, eof: bool)"
         },
         {
           "id": "f9fac01cf7c5736f",
@@ -23407,7 +23407,7 @@
           "qualified": "Std::Processes::TryRunCaptureNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryRunCaptureNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string) -> bool"
+          "signature": "fn TryRunCaptureNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string ) -> bool"
         },
         {
           "id": "5c7cd6211a760225",
@@ -23431,7 +23431,7 @@
           "qualified": "Std::Processes::DecodeAsyncNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeAsyncNative(payload: string, succeeded: ref bool, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string)"
+          "signature": "fn DecodeAsyncNative( payload: string, succeeded: ref bool, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string )"
         },
         {
           "id": "faa671f6dce4bd41",
@@ -23439,7 +23439,7 @@
           "qualified": "Std::Processes::SpawnNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn SpawnNative(command: string, args: string[], workingDirectory: string, handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string) -> bool"
+          "signature": "fn SpawnNative( command: string, args: string[], workingDirectory: string, handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string ) -> bool"
         },
         {
           "id": "025668662491e175",
@@ -23447,7 +23447,7 @@
           "qualified": "Std::Processes::ProcessReadStdoutNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ProcessReadStdoutNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool"
+          "signature": "fn ProcessReadStdoutNative( handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string ) -> bool"
         },
         {
           "id": "862fa21677178dfb",
@@ -23455,7 +23455,7 @@
           "qualified": "Std::Processes::ProcessReadStderrNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ProcessReadStderrNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool"
+          "signature": "fn ProcessReadStderrNative( handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string ) -> bool"
         },
         {
           "id": "48fb37ec8c301b64",
@@ -23463,7 +23463,7 @@
           "qualified": "Std::Processes::ProcessWriteStdinNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ProcessWriteStdinNative(handle: opaque, bytes: string, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string) -> bool"
+          "signature": "fn ProcessWriteStdinNative( handle: opaque, bytes: string, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string ) -> bool"
         },
         {
           "id": "f7dd7f84373458de",
@@ -23551,7 +23551,7 @@
           "qualified": "Std::Processes::DecodeStreamAsyncNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeStreamAsyncNative(payload: string, succeeded: ref bool, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string)"
+          "signature": "fn DecodeStreamAsyncNative( payload: string, succeeded: ref bool, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string )"
         },
         {
           "id": "82235bed2f0b1a24",
@@ -23559,7 +23559,7 @@
           "qualified": "Std::Processes::DecodeWriteAsyncNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeWriteAsyncNative(payload: string, succeeded: ref bool, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string)"
+          "signature": "fn DecodeWriteAsyncNative( payload: string, succeeded: ref bool, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string )"
         },
         {
           "id": "70d7681012706b97",
@@ -23623,7 +23623,7 @@
           "qualified": "Std::Processes::AwaitCancellableChunk",
           "kind": "function",
           "visibility": "public",
-          "signature": "async fn AwaitCancellableChunk(task: futures::Task<Std::Result<PipeChunk> >, token: futures::CancellationToken) -> Std::Result<PipeChunk>"
+          "signature": "async fn AwaitCancellableChunk( task: futures::Task<Std::Result<PipeChunk> >, token: futures::CancellationToken ) -> Std::Result<PipeChunk>"
         },
         {
           "id": "30b15a270109bf96",
@@ -23823,7 +23823,7 @@
           "qualified": "Std::Processes::Process::ReadAllStdoutAsync",
           "kind": "method",
           "visibility": "public",
-          "signature": "async fn ReadAllStdoutAsync( token: futures::CancellationToken) -> Std::Result<string>"
+          "signature": "async fn ReadAllStdoutAsync(token: futures::CancellationToken) -> Std::Result<string>"
         },
         {
           "id": "25cd77a6e8ae887b",
@@ -23831,7 +23831,7 @@
           "qualified": "Std::Processes::Process::ReadAllStderrAsync",
           "kind": "method",
           "visibility": "public",
-          "signature": "async fn ReadAllStderrAsync( token: futures::CancellationToken) -> Std::Result<string>"
+          "signature": "async fn ReadAllStderrAsync(token: futures::CancellationToken) -> Std::Result<string>"
         },
         {
           "id": "752d3dbbacfbbe73",
@@ -23847,7 +23847,7 @@
           "qualified": "Std::Processes::Process::WaitAsync",
           "kind": "method",
           "visibility": "public",
-          "signature": "async fn WaitAsync( token: futures::CancellationToken) -> Std::Result<i32>"
+          "signature": "async fn WaitAsync(token: futures::CancellationToken) -> Std::Result<i32>"
         },
         {
           "id": "f89c1f655f8f9954",
@@ -23919,7 +23919,7 @@
           "qualified": "Std::Processes::CaptureAsync",
           "kind": "function",
           "visibility": "public",
-          "signature": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<Output>"
+          "signature": "async fn CaptureAsync( command: string, args: string[], workingDirectory: string, token: futures::CancellationToken ) -> Std::Result<Output>"
         },
         {
           "id": "6486d330617be511",
@@ -23978,7 +23978,7 @@
         "en": "Generic FIFO queue storage, enqueue/dequeue, inspection and copy operations.",
         "tr": "Generic FIFO kuyruk, enqueue/dequeue, inceleme ve kopyalama işlemleri."
       },
-      "sourceSha256": "36298d684c8438bc00329c5acecb9a86160622e62e90cfde9f84317032aa2426",
+      "sourceSha256": "07af6445bdabce67805c2b271f38c2ce69cbef2766c27eb92ec63f8bb5fc82ab",
       "notes": {
         "en": "Dequeue/Peek on empty follow their declared direct/Option/Try contracts. Capacity reservation does not enqueue elements. Copying a queue does not deep-clone object identities stored inside.",
         "tr": "Boş kuyrukta Dequeue/Peek doğrudan/Option/Try sözleşmesini izler. Reserve eleman eklemez. Kuyruk kopyası içerideki object kimliklerini derin klonlamaz."
@@ -24234,7 +24234,7 @@
         "en": "Seeded MT19937, xoroshiro128+, LXM and Wichmann-Hill generators plus secure OS random bytes.",
         "tr": "Başlangıç değerli MT19937, xoroshiro128+, LXM, Wichmann-Hill ve güvenli OS rastgele byte kaynağı."
       },
-      "sourceSha256": "7c209b89a14166f15319adb1bb38bacf049aef6261da0b8bbfccb5e6583e56ef",
+      "sourceSha256": "c17e5e8a9ee3fabb0f5f37d484ba615320dbdfeac613d8cc187aabefbd33dfc6",
       "notes": {
         "en": "The default alias is MT19937. Seeded PRNG output is for reproducibility/simulation, not secrets. SecureBytes is a separate OS facility. Preserve the exact bound/integer interval of each overload.",
         "tr": "Varsayılan takma ad MT19937'dir. Seeded PRNG tekrarlanabilirlik/simülasyon içindir; secret için değil. SecureBytes ayrı OS aracıdır. Her overload'ın tam sınır/tamsayı aralığını koruyun."
@@ -24310,7 +24310,7 @@
           "qualified": "Std::RandomEngines::MtNextI32",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn MtNextI32( state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32"
+          "signature": "fn MtNextI32(state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32"
         },
         {
           "id": "4a2e9180929d3380",
@@ -24730,7 +24730,7 @@
         "en": "Checked index-range values, membership, positional access and array materialization.",
         "tr": "Denetimli indis aralığı, üyelik, konumsal erişim ve diziye dönüştürme."
       },
-      "sourceSha256": "23b6d5ddd7e0a5f17edbdd110128265368f2b907eaa68bed4acfbcd79555102b",
+      "sourceSha256": "721ecc4ce62a8c9c091b26f7c14a9b382d728216f7cd285e7c47766f332c4058",
       "notes": {
         "en": "Use the explicit Make/Contains contract rather than assuming draft range-membership syntax is implemented. A range token does not own an unrelated collection. Current At/Get/First/Last failures retain their declared forms.",
         "tr": "Taslak range-membership sözdizimini uygulanmış saymak yerine açık Make/Contains sözleşmesini kullanın. Range token ilgisiz koleksiyona sahip değildir. At/Get/First/Last hataları mevcut biçimlerini korur."
@@ -24961,7 +24961,7 @@
         "en": "Type, member, generic, attribute and behavioral-pipeline descriptions plus enum/flagset reflection.",
         "tr": "Tür, üye, generic, attribute, davranış hattı betimlemesi ve enum/flagset reflection."
       },
-      "sourceSha256": "402b8adde606ec9001d69fe9f989bca91c37cfdc8007b32bb3bd828756986192",
+      "sourceSha256": "6b02d082ec2a66601306a09b35d7ae273d94377b68cde790e327f5ed9b89743c",
       "notes": {
         "en": "Metadata visibility is not permission to mutate private storage. Underlying enum value and ordinal index differ. Descriptors crossing a module boundary require the appropriate capability and live generation.",
         "tr": "Metadata görünürlüğü private depolamayı değiştirme izni değildir. Enum alt değeri ve sıra indisi farklıdır. Modül sınırındaki descriptor uygun capability ve canlı generation ister."
@@ -26020,7 +26020,7 @@
         "en": "Regular-expression matching/search/replacement/splitting, detailed captures and bounded-safety helpers.",
         "tr": "Regex eşleme/arama/değiştirme/bölme, ayrıntılı capture ve sınırlı güvenlik yardımcıları."
       },
-      "sourceSha256": "d442d2b3e66361c61bc71e3b6fc5eb9def8e5fff931319c326b1cd88fde51831",
+      "sourceSha256": "fc6cebd76c3b3ecdbb12085a055f9e878454c882b94f51aa8677cd2c8da2c644",
       "notes": {
         "en": "A malformed pattern is not the same as no match. PatternLooksSafe is a heuristic, not a proof arbitrary patterns cannot consume excessive resources. Use limits and input policy; preserve capture offset/count units.",
         "tr": "Bozuk desen eşleşme bulunamaması değildir. PatternLooksSafe sezgiseldir; keyfi desenin fazla kaynak tüketmeyeceğini kanıtlamaz. Limit ve girdi politikası kullanın; capture offset/count birimini koruyun."
@@ -26200,7 +26200,7 @@
           "qualified": "Std::RegularExpressions::TryIsMatchNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string) -> bool"
+          "signature": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string ) -> bool"
         },
         {
           "id": "24fdfd4cf253b23c",
@@ -26208,7 +26208,7 @@
           "qualified": "Std::RegularExpressions::TryFindNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string) -> bool"
+          "signature": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string ) -> bool"
         },
         {
           "id": "94333caf943e7838",
@@ -26216,7 +26216,7 @@
           "qualified": "Std::RegularExpressions::TryFindAllNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string) -> bool"
+          "signature": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string ) -> bool"
         },
         {
           "id": "3e1bc5018b8bece8",
@@ -26224,7 +26224,7 @@
           "qualified": "Std::RegularExpressions::TryFindAllDetailedNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string) -> bool"
+          "signature": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string ) -> bool"
         },
         {
           "id": "7beaeec9e7259424",
@@ -26232,7 +26232,7 @@
           "qualified": "Std::RegularExpressions::TryReplaceNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string) -> bool"
+          "signature": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string ) -> bool"
         },
         {
           "id": "12ff4c4d3f554c59",
@@ -26240,7 +26240,7 @@
           "qualified": "Std::RegularExpressions::TrySplitNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string) -> bool"
+          "signature": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string ) -> bool"
         },
         {
           "id": "ad2882d74be48de8",
@@ -26384,7 +26384,7 @@
           "qualified": "Std::RegularExpressions::FindAllMatchesSafe",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn FindAllMatchesSafe( input: string, pattern: string, ignoreCase: bool, limits: Limits ) -> Std::Result<Match[]>"
+          "signature": "fn FindAllMatchesSafe(input: string, pattern: string, ignoreCase: bool, limits: Limits) -> Std::Result<Match[]>"
         },
         {
           "id": "d5c0e42418a0a984",
@@ -26582,7 +26582,7 @@
         "en": "Explicit owned/borrowed native-resource wrappers and disposal/borrowing operations.",
         "tr": "Açık sahip/ödünç native kaynak sarmalları ve dispose/borrow işlemleri."
       },
-      "sourceSha256": "4473a0cd91dde53658d03e9f7caa61b453039451b47d529b1a7470dd63976d62",
+      "sourceSha256": "5fa1195c329027a6c7963fea064a4340dd726055382527d2f824244a88024c17",
       "notes": {
         "en": "Owned releases once; Borrowed does not acquire release authority. Dispose/Release semantics differ from copying a raw pointer. Never use a disposed resource merely because its wrapper still exists.",
         "tr": "Owned bir kez bırakır; Borrowed bırakma yetkisi almaz. Dispose/Release ham pointer kopyasından farklıdır. Wrapper duruyor diye dispose edilmiş kaynağı kullanmayın."
@@ -26634,7 +26634,7 @@
           "qualified": "Std::Resource::Borrowed::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(value: T)"
+          "signature": "fn OnConstruct(value: T)"
         },
         {
           "id": "99f7e1ab5e8f3904",
@@ -26682,7 +26682,7 @@
           "qualified": "Std::Resource::Owned::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(value: T, closer: fn(T))"
+          "signature": "fn OnConstruct(value: T, closer: fn(T))"
         },
         {
           "id": "078d830ecda3500f",
@@ -26690,7 +26690,7 @@
           "qualified": "Std::Resource::Owned::OnDestruct",
           "kind": "destructor",
           "visibility": "private",
-          "signature": "OnDestruct()"
+          "signature": "fn OnDestruct()"
         },
         {
           "id": "751a5018c4657d95",
@@ -26795,7 +26795,7 @@
         "en": "Success/error values, UnitResult, structured error identity, mapping, chaining, collection and explicit inspection.",
         "tr": "Başarı/hata değeri, UnitResult, yapısal hata kimliği, map, zincirleme, toplama ve açık inceleme."
       },
-      "sourceSha256": "0be39eb998afffaaee5f96c31c9e47ab899c6e57dce000a515eb587c87505666",
+      "sourceSha256": "87d1ffdb4e4081e1904ea7709ca0baa809b22d8563c6c6dfcad7a52da84714b8",
       "notes": {
         "en": "Ordinary calls preserve Result; ! unwraps/panics and ? preserves the failure across payload types. Use Ok/Err and OkUnit/ErrUnit; a single value constructor always means success, including ResultError payloads. Portable ResultCode belongs to domain standard (6); existing domain codes retain their meanings. WithContext preserves machine identity. ResultUnit remains the unit payload.",
         "tr": "Normal çağrı Result'ı korur; ! açar/panic üretir; ? farklı payload türüne aynı hatayı aktarır. Ok/Err ve OkUnit/ErrUnit kullanılır; tek değer constructor'ı ResultError payload'ı dahil başarıdır. Taşınabilir ResultCode standard (6) domain'ine aittir; eski domain kodlarının anlamı korunur. WithContext makine kimliğini korur. ResultUnit unit payload olarak kalır."
@@ -27151,7 +27151,7 @@
           "qualified": "Std::Result::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(value: T)"
+          "signature": "fn OnConstruct(value: T)"
         },
         {
           "id": "9da6f9e3fd79df94",
@@ -27159,7 +27159,7 @@
           "qualified": "Std::Result::OnConstruct",
           "kind": "constructor",
           "visibility": "public",
-          "signature": "OnConstruct(error: ResultError, tag: ResultFailure)"
+          "signature": "fn OnConstruct(error: ResultError, tag: ResultFailure)"
         },
         {
           "id": "982623ea19bda18d",
@@ -27572,7 +27572,7 @@
         "en": "Packed u64 semantic-version components, comparison, parsing and detailed semantic-version text.",
         "tr": "u64 içine paketlenen semantic version bileşenleri, karşılaştırma, parse ve ayrıntılı sürüm metni."
       },
-      "sourceSha256": "eb4436bdcc60821a98b0119e5a7a56be1dca55a1f05eb87c0643571fcf0601f1",
+      "sourceSha256": "27df462fcbbe75fcacf0f3945981ffcdce99ce40986c62c123b06d5092c42b5f",
       "notes": {
         "en": "Packed Version and detailed SemanticVersion have different payloads. Preserve bounds on major/minor/patch packing and prerelease/build semantics when comparing detailed versions. Do not order versions as plain strings.",
         "tr": "Paketlenmiş Version ve ayrıntılı SemanticVersion farklı payload taşır. Major/minor/patch paketleme sınırı ile prerelease/build kurallarını koruyun. Sürümleri düz string sırasıyla karşılaştırmayın."
@@ -27696,7 +27696,7 @@
           "qualified": "Std::SemVer::ParseDetailedNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string) -> bool"
+          "signature": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string ) -> bool"
         },
         {
           "id": "790130f6e3b38b84",
@@ -27852,7 +27852,7 @@
         "en": "Reusable encode/decode codec functions and JSON scalar/array/object construction helpers.",
         "tr": "Tekrar kullanılabilir encode/decode codec ve JSON skaler/dizi/object oluşturma yardımcıları."
       },
-      "sourceSha256": "433e012a8fcc8ba11987cff2e873e6bbc677e7dc43678e3bef17ef0e65e37aa9",
+      "sourceSha256": "d412d221d12e880df0c60059c90b1d27be81d50ad272c763b9f7d560b6af150f",
       "notes": {
         "en": "A codec is an explicit pair of typed conversions, not reflection-driven serialization of every type. Numeric JSON formatting is locale-independent; invalid/non-finite values follow the concrete JSON contract.",
         "tr": "Codec açık türlendirilmiş dönüşüm çiftidir; her türün reflection tabanlı serileştirmesi değildir. Sayısal JSON biçimi locale bağımsızdır; geçersiz/sonlu olmayan değer somut sözleşmeyi izler."
@@ -27952,7 +27952,7 @@
           "qualified": "Std::Serialization::Codec::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct( encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue> )"
+          "signature": "fn OnConstruct(encoder: fn(TValue) -> Std::Result<TWire>, decoder: fn(TWire) -> Std::Result<TValue>)"
         },
         {
           "id": "08bbfee41110e5f3",
@@ -27984,7 +27984,7 @@
           "qualified": "Std::Serialization::EncodeWith",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn EncodeWith<TValue, TWire>( value: TValue, codec: Codec<TValue, TWire> ) -> Std::Result<TWire>"
+          "signature": "fn EncodeWith<TValue, TWire>(value: TValue, codec: Codec<TValue, TWire>) -> Std::Result<TWire>"
         },
         {
           "id": "cc926644be872599",
@@ -27992,7 +27992,7 @@
           "qualified": "Std::Serialization::DecodeWith",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn DecodeWith<TValue, TWire>( value: TWire, codec: Codec<TValue, TWire> ) -> Std::Result<TValue>"
+          "signature": "fn DecodeWith<TValue, TWire>(value: TWire, codec: Codec<TValue, TWire>) -> Std::Result<TValue>"
         },
         {
           "id": "df26b9c2c006cc2c",
@@ -28115,7 +28115,7 @@
         "en": "Ordered and unordered unique-value containers with insertion, membership, removal and value extraction.",
         "tr": "Ekleme, üyelik, kaldırma ve değer alma sağlayan sıralı/sırasız tekil-değer koleksiyonları."
       },
-      "sourceSha256": "8990d6970e54d8ef50933c94212091c1f7d1f8c32640697d2d93496f46c013cb",
+      "sourceSha256": "ecbc87a515f8f8cb200e75b242ee85c19ac7c04eea773bd39d49254a195d4348",
       "notes": {
         "en": "Uniqueness depends on the supported equality/order contract. Unordered values have no portable traversal order. First/Last and optional variants retain current empty-container behavior; Add/Insert return types must be read exactly.",
         "tr": "Tekillik desteklenen eşitlik/sıra sözleşmesine bağlıdır. Unordered değer dolaşımı taşınabilir sıraya sahip değildir. First/Last/Option boş davranışını korur; Add/Insert dönüşünü somut okuyun."
@@ -28502,7 +28502,7 @@
         "en": "General sorting, sortedness checks and explicit insertion/selection/stable algorithms.",
         "tr": "Genel sıralama, sıralılık kontrolü ve açık insertion/selection/stable algoritmalar."
       },
-      "sourceSha256": "75e954d05c0ff0694c9428af93d305eb1feabfd22cc7844b13a875589bc175bd",
+      "sourceSha256": "bf090ec31b3ec7b90e1eb551e6b2950f1f995a9c5bd9f77a57a9ee3c4dcb0d43",
       "notes": {
         "en": "Sort mutates the ref sequence; Sorted produces a result. Comparator ordering must be consistent. Planned module consolidation may move these APIs into algorithms, but current import/signatures remain documented here.",
         "tr": "Sort ref diziyi değiştirir; Sorted sonuç üretir. Comparator tutarlı sıra vermelidir. Planlı birleştirme API'yi algorithms altına taşıyabilir; bugünkü import/imza burada korunur."
@@ -28590,7 +28590,7 @@
         "en": "Checked start/count tokens used with a separately borrowed array for bounded access and mutation.",
         "tr": "Sınırlı erişim/değiştirme için ayrıca ödünç geçirilen diziyle kullanılan start/count token."
       },
-      "sourceSha256": "0b5e78113a9a51f0e9563697b2bf63b97fa88de2bb81b9b2e9cc5f7dacebcee9",
+      "sourceSha256": "6bbbdd050e1283b8fa0d4325553be7d4d8f0af9a4040a66dba8f885b93f82e2c",
       "notes": {
         "en": "Span stores no escaping view reference. Pass the source array explicitly. Full/Make/Slice establish a bounded token; At/Get/First/Last use their current direct/Result/Option contracts. It is not raw pointer arithmetic.",
         "tr": "Span kaçan view referansı saklamaz. Kaynak dizi açık geçirilir. Full/Make/Slice sınırlandırılmış token kurar; At/Get/First/Last bugünkü doğrudan/Result/Option sözleşmesini izler. Ham pointer aritmetiği değildir."
@@ -28796,7 +28796,7 @@
         "en": "Sum, mean, median, population variance and descriptive summaries over numeric observations.",
         "tr": "Sayısal gözlemlerde toplam, ortalama, medyan, population variance ve özet istatistik."
       },
-      "sourceSha256": "a000dfa0c06b11a1ac693aa5cacfa641a7e066745e0b1f57afe8a6a900147ba0",
+      "sourceSha256": "48fea4b107ae810e576f16c76d7e9a6bbe7157b258af3185f76b3d649a73d51c",
       "notes": {
         "en": "Population variance is not an unbiased sample-variance estimator. Empty/small sample handling follows each declaration. Do not infer a confidence interval from a median alone.",
         "tr": "Population variance yansız sample variance tahmini değildir. Boş/küçük örnek her bildirimin sözleşmesini izler. Yalnızca medyandan güven aralığı çıkarılmaz."
@@ -28955,7 +28955,7 @@
         "en": "In-memory string reader/writer operations with explicit cursor and end-of-input state.",
         "tr": "Açık cursor ve girdi-sonu durumuyla bellek içi string reader/writer işlemleri."
       },
-      "sourceSha256": "d72844fdd34f5edd25947e32d5e7a3c467d46b89299b5a0fe108792fea0a2554",
+      "sourceSha256": "6ad27febb67876608d35cb439810ac6588f574532453ea1ad97697532e69c91c",
       "notes": {
         "en": "This module is not a native OS stream abstraction or proof of C++ iostream use. Read advances its string cursor; ToString materializes/returns its declared textual value. Binary workloads belong to byte I/O/buffers.",
         "tr": "Bu modül native OS stream soyutlaması veya C++ iostream kullanımı kanıtı değildir. Read string cursor'ını ilerletir; ToString bildirilen metin değerini verir. Binary iş byte G/Ç/buffer'a aittir."
@@ -28999,7 +28999,7 @@
           "qualified": "Std::Stream::StringWriter::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct()"
+          "signature": "fn OnConstruct()"
         },
         {
           "id": "cbcbac011a929c2f",
@@ -29087,7 +29087,7 @@
           "qualified": "Std::Stream::StringReader::OnConstruct",
           "kind": "constructor",
           "visibility": "private",
-          "signature": "OnConstruct(source: string)"
+          "signature": "fn OnConstruct(source: string)"
         },
         {
           "id": "11e1f5118a127175",
@@ -29174,7 +29174,7 @@
         "en": "Byte-string searching, slicing, whitespace/case handling, splitting/joining and copy-producing edits.",
         "tr": "Byte-string arama, dilimleme, boşluk/harf işlemi, bölme/birleştirme ve kopya üreten düzenleme."
       },
-      "sourceSha256": "c16d202f30d47bca1d7d16cd93b305c81d945f14a9d3636d148145927b7f7efa",
+      "sourceSha256": "8032d711090ccf6a1fa5c496609a934673f40e58feea37e560681b571276ce7f",
       "notes": {
         "en": "Indices/counts are byte-oriented. Case-insensitive helpers are not full Unicode collation. Get/At/Or variants differ on absence. Use text/unicode for scalar, normalization and grapheme semantics.",
         "tr": "İndis/sayı byte odaklıdır. Harf duyarsız yardımcı tam Unicode collation değildir. Get/At/Or yoklukta farklıdır. Skaler, normalizasyon ve grapheme için text/unicode kullanın."
@@ -29748,7 +29748,7 @@
         "en": "Duration/instant/date-time values, monotonic elapsed clocks, Unix timestamps, sleeping and formatting.",
         "tr": "Duration/instant/date-time, monoton geçen-zaman saati, Unix damgaları, bekleme ve biçimlendirme."
       },
-      "sourceSha256": "5afdc6851dde5dc68ef90b932d8a409d7392b5053e0a70ebc99311673d8b5e7d",
+      "sourceSha256": "05109a37f4baf6b68feb8fd9cb8e00c16f5dbb39f901f967385aa3697fc5f4d4",
       "notes": {
         "en": "Unix and monotonic clocks are not interchangeable. Names specify nanoseconds/microseconds/milliseconds/seconds; sleep arguments use their explicit units. Current Duration is a std object, distinct from the planned literal-inferred language duration migration.",
         "tr": "Unix ile monoton saat birbirinin yerine geçmez. İsim nanosaniye/mikrosaniye/milisaniye/saniyeyi belirtir; sleep açık birimini kullanır. Mevcut Duration std object'idir; literalden çıkarılan dil duration geçişinden ayrıdır."
@@ -30032,7 +30032,7 @@
           "qualified": "Std::Time::BreakDownNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32) -> bool"
+          "signature": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32 ) -> bool"
         },
         {
           "id": "d6bb6f7736e2b655",
@@ -30040,7 +30040,7 @@
           "qualified": "Std::Time::ToUnixMillisecondsNative",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64) -> bool"
+          "signature": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64 ) -> bool"
         },
         {
           "id": "3bc813d595bc28aa",
@@ -30136,7 +30136,7 @@
           "qualified": "Std::Time::TryCreate",
           "kind": "function",
           "visibility": "public",
-          "signature": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime) -> bool"
+          "signature": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime ) -> bool"
         }
       ]
     },
@@ -30152,7 +30152,7 @@
         "en": "Compiler-known category facts and the declaration model for user-defined generic traits/constraints.",
         "tr": "Derleyicinin tür kategori bilgileri ve kullanıcı generic trait/constraint bildirim modeli."
       },
-      "sourceSha256": "daa62026bddb5206ace9494f3316c08495bf3b4287a120bdadb5b4f7977b0242",
+      "sourceSha256": "8950c4d6d78e5ccff04d79c9945a19faa37a452981f15506d4879cf08c12f8d1",
       "notes": {
         "en": "A user trait does not redefine primitive representation or make arbitrary native memory transfer-safe. Empty generic interfaces are current constraint declarations, not unfinished runtime objects.",
         "tr": "Kullanıcı trait primitive gösterimini değiştirmez veya keyfi native belleği aktarım güvenli yapmaz. Boş generic interface mevcut constraint bildirimidir; eksik runtime object değildir."
@@ -30433,7 +30433,7 @@
         "en": "Typed heterogeneous tuple values with positional inspection and replacement.",
         "tr": "Konumsal inceleme/değiştirme sağlayan farklı türde tuple değerleri."
       },
-      "sourceSha256": "1608fd97b71edb17cdc5a1da842fa9a228f1c47a4159ed08889a0b0ff517ee04",
+      "sourceSha256": "40733ae582bb6f5e393756942d3da5024c2cb0390abc93889f149e26ee041762",
       "notes": {
         "en": "Tuple positions retain concrete types. Make()/Tuple() create an empty tuple with Count() == 0 and Empty() == true; Set() accepts its empty pack. First/Last and their Replace variants require one element; Second/ReplaceSecond require two. Unavailable positions are rejected during analysis, not returned as Option. Set/Replace mutate the tuple.",
         "tr": "Tuple konumları somut türünü korur. Make()/Tuple() boş tuple oluşturur; Count() == 0 ve Empty() == true olur, Set() boş paketi kabul eder. First/Last ve Replace biçimleri bir, Second/ReplaceSecond iki eleman ister. Olmayan konumlar Option dönmez; analizde reddedilir. Set/Replace tuple üzerinde değişiklik yapar."
@@ -30592,7 +30592,7 @@
         "en": "Validated UTF-8/16/32 conversion, code points, graphemes, display width, classification, case folding and normalization.",
         "tr": "Doğrulanan UTF-8/16/32 dönüşümü, code point, grapheme, görüntü genişliği, sınıflandırma, case folding ve normalizasyon."
       },
-      "sourceSha256": "40ce78656c89d9eea9ceb8b85ca30d95619c2207feb4d9108c05094e0d5f311c",
+      "sourceSha256": "932e646aaf563e458d6254a3d9e2b80b4965c908148c90dbe1484666c82e70c7",
       "notes": {
         "en": "Reject malformed scalar/encoding input through the declared decoder contract. Normalization and case folding are explicit, not implicit equality. Display width is a column estimate under Unicode rules, not a font pixel measurement.",
         "tr": "Bozuk skaler/kodlama girdisini decoder sözleşmesiyle reddedin. Normalizasyon/case folding açıktır; eşitlikte örtük yapılmaz. Display width Unicode sütun hesabıdır; font piksel ölçümü değildir."
@@ -31003,7 +31003,7 @@
         "en": "Version-4 UUID generation, syntax validation, version/variant extraction and normalized text.",
         "tr": "Sürüm-4 UUID üretimi, biçim doğrulama, version/variant çıkarma ve normalize metin."
       },
-      "sourceSha256": "9faaea3ccd0e93cbd0cfcad4b98b3b237a952ee989b0a3053fe80ab6444894f2",
+      "sourceSha256": "6fe0b776e19159d2b31eb31b29f3fe8ef2841617ee59c8d1ff0de36dee6a3629",
       "notes": {
         "en": "A UUID identifies a value; it is not authentication or an automatically secret access token. Validate externally supplied text before interpreting version/variant fields.",
         "tr": "UUID kimliktir; doğrulama veya otomatik gizli erişim token'ı değildir. Dış metnin version/variant alanını yorumlamadan biçimini doğrulayın."
@@ -31084,7 +31084,7 @@
         "en": "Vector2/3/4 component values with arithmetic extensions, geometry, interpolation and normalization.",
         "tr": "Aritmetik extension, geometri, interpolation ve normalize işlemleriyle Vector2/3/4 component değerleri."
       },
-      "sourceSha256": "3e17a60631694520b049316ee82c2a6054ee6d76d4f0fc08d17b0a3b96f9c02c",
+      "sourceSha256": "8082e7075d0f72638ee936b1964ac36236e8d86ff32813adf4a13f18281e5b3d",
       "notes": {
         "en": "Current fields use their declared scalar types, not a guessed raylib ABI. Copying a vector copies value storage. Normalized/NormalizeInPlace and Fast variants have different mutation/accuracy contracts. Zero-length normalization needs the selected fallback behavior.",
         "tr": "Alanlar tahminî raylib ABI'si değil bildirilen skaler türü kullanır. Vector kopyası değer depolamasını kopyalar. Normalized/NormalizeInPlace/Fast farklı değişim/doğruluk sözleşmesine sahiptir. Sıfır uzunlukta seçilen yedek davranışı kullanın."

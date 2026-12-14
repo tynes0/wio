@@ -1,87 +1,114 @@
+use Std::Async as futures;
 use Std::Convert as Convert;
 use Std::Option as Options;
 use Std::Result as Results;
-use Std::Async as futures;
 
-realm Std {
-    realm Net {
+realm Std
+{
+    realm Net
+    {
         using cpp::header("std_net.h");
         using cpp::header("std_async_net.h");
 
-        component Uri {
-            valid: bool;
-            scheme: string;
-            host: string;
-            port: u16;
-            path: string;
-            query: string;
-            fragment: string;
-            secure: bool;
+        component Uri
+        {
+            public valid: bool;
+            public scheme: string;
+            public host: string;
+            public port: u16;
+            public path: string;
+            public query: string;
+            public fragment: string;
+            public secure: bool;
         }
 
-        fn ParseUri(value: string) -> Std::Result<Uri> {
+        fn ParseUri(value: string) -> Std::Result<Uri>
+        {
             mut result = Uri();
             let schemeEnd = value.IndexOf("://");
-            if (schemeEnd < 0isize) {
-                return Std::Err<Uri>(Std::MakeResultError(
-                    Std::ResultDomain::runtime, 1, "URI requires a scheme and authority."));
+            if (schemeEnd < 0isize)
+            {
+                return Std::Err<Uri>(Std::MakeResultError(Std::ResultDomain::runtime, 1, "URI requires a scheme and authority."));
             }
+
             result.scheme = value.Take(schemeEnd fit usize).ToLower();
             result.secure = result.scheme == "https" or result.scheme == "wss";
             let remainder = value.Skip((schemeEnd fit usize) + 3usize);
             let slash = remainder.IndexOf("/");
             mut authority = remainder;
             mut tail = "";
-            if (slash >= 0isize) {
+            if (slash >= 0isize)
+            {
                 authority = remainder.Take(slash fit usize);
                 tail = remainder.Skip(slash fit usize);
             }
-            if (authority.Empty()) {
-                return Std::Err<Uri>(Std::MakeResultError(
-                    Std::ResultDomain::runtime, 1, "URI host cannot be empty."));
+
+            if (authority.Empty())
+            {
+                return Std::Err<Uri>(Std::MakeResultError(Std::ResultDomain::runtime, 1, "URI host cannot be empty."));
             }
 
-            if (authority.StartsWith("[")) {
+            if (authority.StartsWith("["))
+            {
                 let close = authority.IndexOf("]");
-                if (close < 0isize) {
-                    return Std::Err<Uri>(Std::MakeResultError(
-                        Std::ResultDomain::runtime, 1, "Invalid bracketed IPv6 authority."));
+                if (close < 0isize)
+                {
+                    return Std::Err<Uri>(Std::MakeResultError(Std::ResultDomain::runtime, 1, "Invalid bracketed IPv6 authority."));
                 }
+
                 result.host = authority.Slice(1usize, (close fit usize) - 1usize);
-                if ((close fit usize) + 1usize < authority.Count()) {
+                if ((close fit usize) + 1usize < authority.Count())
+                {
                     let portText = authority.Skip((close fit usize) + 2usize);
                     let parsedPort = Convert::ParseU16(portText);
-                    if (parsedPort.IsError()) { return Std::Err<Uri>(parsedPort.ErrorValue()); }
+                    if (parsedPort.IsError()) return Std::Err<Uri>(parsedPort.ErrorValue());
                     result.port = parsedPort.Value();
                 }
-            } else {
+            }
+            else
+            {
                 let colon = authority.LastIndexOf(":");
-                if (colon >= 0isize) {
+                if (colon >= 0isize)
+                {
                     result.host = authority.Take(colon fit usize);
                     let parsedPort = Convert::ParseU16(authority.Skip((colon fit usize) + 1usize));
-                    if (parsedPort.IsError()) { return Std::Err<Uri>(parsedPort.ErrorValue()); }
+                    if (parsedPort.IsError()) return Std::Err<Uri>(parsedPort.ErrorValue());
                     result.port = parsedPort.Value();
-                } else {
+                }
+                else
+                {
                     result.host = authority;
                 }
             }
-            if (result.port == 0u16) {
+
+            if (result.port == 0u16)
+            {
                 result.port = result.secure ? 443u16 : 80u16;
             }
 
             let fragmentIndex = tail.IndexOf("#");
-            if (fragmentIndex >= 0isize) {
+            if (fragmentIndex >= 0isize)
+            {
                 result.fragment = tail.Skip((fragmentIndex fit usize) + 1usize);
                 tail = tail.Take(fragmentIndex fit usize);
             }
+
             let queryIndex = tail.IndexOf("?");
-            if (queryIndex >= 0isize) {
+            if (queryIndex >= 0isize)
+            {
                 result.query = tail.Skip((queryIndex fit usize) + 1usize);
                 result.path = tail.Take(queryIndex fit usize);
-            } else {
+            }
+            else
+            {
                 result.path = tail;
             }
-            if (result.path.Empty()) { result.path = "/"; }
+
+            if (result.path.Empty())
+            {
+                result.path = "/";
+            }
+
             result.valid = true;
             return Std::Ok(result);
         }
@@ -120,12 +147,17 @@ realm Std {
         fn UdpBindNative(address: string, port: u16, handle: ref opaque?, error: ref string) -> bool;
 
         [Native, CppName(wio::runtime::std_net::UdpSendTo)]
-        fn UdpSendToNative(handle: opaque, host: string, port: u16, bytes: string,
-            sent: ref usize, error: ref string) -> bool;
+        fn UdpSendToNative(handle: opaque, host: string, port: u16, bytes: string, sent: ref usize, error: ref string) -> bool;
 
         [Native, CppName(wio::runtime::std_net::UdpReceiveFrom)]
-        fn UdpReceiveFromNative(handle: opaque, maximumBytes: usize, bytes: ref string,
-            remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool;
+        fn UdpReceiveFromNative(
+            handle: opaque,
+            maximumBytes: usize,
+            bytes: ref string,
+            remoteAddress: ref string,
+            remotePort: ref u16,
+            error: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_async_net::Resolve)]
         fn ResolveAsyncNative(host: string, port: u16) -> coroutine<string>;
@@ -146,290 +178,412 @@ realm Std {
         fn UdpReceiveFromAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>;
 
         [Native, CppName(wio::runtime::std_async_net::DecodeAddresses)]
-        fn DecodeAsyncAddresses(payload: string, succeeded: ref bool,
-            addresses: ref string[], error: ref string);
+        fn DecodeAsyncAddresses(payload: string, succeeded: ref bool, addresses: ref string[], error: ref string);
 
         [Native, CppName(wio::runtime::std_async_net::DecodeSend)]
-        fn DecodeAsyncSend(payload: string, succeeded: ref bool,
-            count: ref usize, error: ref string);
+        fn DecodeAsyncSend(payload: string, succeeded: ref bool, count: ref usize, error: ref string);
 
         [Native, CppName(wio::runtime::std_async_net::DecodeReceive)]
-        fn DecodeAsyncReceive(payload: string, succeeded: ref bool,
-            bytes: ref string, error: ref string);
+        fn DecodeAsyncReceive(payload: string, succeeded: ref bool, bytes: ref string, error: ref string);
 
         [Native, CppName(wio::runtime::std_async_net::DecodeAccept)]
-        fn DecodeAsyncAccept(payload: string, succeeded: ref bool,
-            error: ref string);
+        fn DecodeAsyncAccept(payload: string, succeeded: ref bool, error: ref string);
 
         [Native, CppName(wio::runtime::std_async_net::DecodeDatagram)]
-        fn DecodeAsyncDatagram(payload: string, succeeded: ref bool, bytes: ref string,
-            remoteAddress: ref string, remotePort: ref u16, error: ref string);
+        fn DecodeAsyncDatagram(
+            payload: string,
+            succeeded: ref bool,
+            bytes: ref string,
+            remoteAddress: ref string,
+            remotePort: ref u16,
+            error: ref string
+        );
 
-        fn NetError(message: string) -> Std::ResultError {
+        fn NetError(message: string) -> Std::ResultError
+        {
             return Std::MakeResultError(Std::ResultDomain::runtime, 1, message);
         }
 
-        async fn AwaitCancellableAddresses(task: futures::Task<Std::Result<string[]> >,
-            token: futures::CancellationToken) -> Std::Result<string[]> {
+        async fn AwaitCancellableAddresses(
+            task: futures::Task<Std::Result<string[]> >,
+            token: futures::CancellationToken
+        ) -> Std::Result<string[]>
+        {
             let outcome = await futures::TryWithCancellation<Std::Result<string[]> >(task, token);
-            if (outcome.IsNone()) {
-                return Std::Err<string[]>(NetError("network operation cancelled"));
-            }
+            if (outcome.IsNone()) return Std::Err<string[]>(NetError("network operation cancelled"));
             return outcome.Value();
         }
 
-        async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >,
-            token: futures::CancellationToken) -> Std::Result<usize> {
+        async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize>
+        {
             let outcome = await futures::TryWithCancellation<Std::Result<usize> >(task, token);
-            if (outcome.IsNone()) { return Std::Err<usize>(NetError("network operation cancelled")); }
+            if (outcome.IsNone()) return Std::Err<usize>(NetError("network operation cancelled"));
             return outcome.Value();
         }
 
-        async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >,
-            token: futures::CancellationToken) -> Std::Result<string> {
+        async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string>
+        {
             let outcome = await futures::TryWithCancellation<Std::Result<string> >(task, token);
-            if (outcome.IsNone()) { return Std::Err<string>(NetError("network operation cancelled")); }
+            if (outcome.IsNone()) return Std::Err<string>(NetError("network operation cancelled"));
             return outcome.Value();
         }
 
-        fn Resolve(host: string, port: u16) -> Std::Result<string[]> {
+        fn Resolve(host: string, port: u16) -> Std::Result<string[]>
+        {
             mut addresses: string[] = [];
             mut error = "";
-            if (ResolveNative(host, port, ref addresses, ref error)) { return Std::Ok(addresses); }
+            if (ResolveNative(host, port, ref addresses, ref error)) return Std::Ok(addresses);
             return Std::Err<string[]>(NetError(error));
         }
 
-        async fn ResolveAsync(host: string, port: u16) -> Std::Result<string[]> {
+        async fn ResolveAsync(host: string, port: u16) -> Std::Result<string[]>
+        {
             let payload = await ResolveAsyncNative(host, port);
-            mut succeeded = false; mut addresses: string[] = []; mut error = "";
+            mut succeeded = false;
+            mut addresses: string[] = [];
+            mut error = "";
             DecodeAsyncAddresses(payload, ref succeeded, ref addresses, ref error);
-            if (succeeded) { return Std::Ok<string[]>(addresses); }
+            if (succeeded) return Std::Ok<string[]>(addresses);
             return Std::Err<string[]>(NetError(error));
         }
 
-        async fn ResolveAsync(host: string, port: u16,
-            token: futures::CancellationToken) -> Std::Result<string[]> {
-            return await AwaitCancellableAddresses(
-                ResolveAsync(host, port), token);
+        async fn ResolveAsync(host: string, port: u16, token: futures::CancellationToken) -> Std::Result<string[]>
+        {
+            return await AwaitCancellableAddresses(ResolveAsync(host, port), token);
         }
 
-        object Socket {
+        object Socket
+        {
             private handle: opaque;
             private closed: bool;
-            public fn OnConstruct(handle: opaque) { self.handle = handle; self.closed = false; }
-            public fn OnDestruct() { self.Close(); }
-            public fn Close() { if (not self.closed) { CloseNative(self.handle); self.closed = true; } }
-            public fn IsClosed() -> bool { return self.closed; }
-            public fn SetTimeout(milliseconds: u64) -> Std::UnitResult {
+
+            public fn OnConstruct(handle: opaque)
+            {
+                self.handle = handle;
+                self.closed = false;
+            }
+
+            public fn OnDestruct()
+            {
+                self.Close();
+            }
+
+            public fn Close()
+            {
+                if (not self.closed)
+                {
+                    CloseNative(self.handle);
+                    self.closed = true;
+                }
+            }
+
+            public fn IsClosed() -> bool
+            {
+                return self.closed;
+            }
+
+            public fn SetTimeout(milliseconds: u64) -> Std::UnitResult
+            {
                 mut error = "";
-                if (SetTimeoutNative(self.handle, milliseconds, ref error)) { return Std::OkUnit(); }
+                if (SetTimeoutNative(self.handle, milliseconds, ref error)) return Std::OkUnit();
                 return Std::ErrUnit(NetError(error));
             }
-            public fn Send(bytes: string) -> Std::Result<usize> {
+
+            public fn Send(bytes: string) -> Std::Result<usize>
+            {
                 mut sent: usize = 0usize;
                 mut error = "";
-                if (SendNative(self.handle, bytes, ref sent, ref error)) { return Std::Ok(sent); }
+                if (SendNative(self.handle, bytes, ref sent, ref error)) return Std::Ok(sent);
                 return Std::Err<usize>(NetError(error));
             }
-            public fn Receive(maximumBytes: usize) -> Std::Result<string> {
+
+            public fn Receive(maximumBytes: usize) -> Std::Result<string>
+            {
                 mut bytes = "";
                 mut error = "";
-                if (ReceiveNative(self.handle, maximumBytes, ref bytes, ref error)) { return Std::Ok(bytes); }
+                if (ReceiveNative(self.handle, maximumBytes, ref bytes, ref error)) return Std::Ok(bytes);
                 return Std::Err<string>(NetError(error));
             }
-            public async fn SendAsync(bytes: string) -> Std::Result<usize> {
-                if (self.closed) { return Std::Err<usize>(NetError("socket is closed")); }
+
+            public async fn SendAsync(bytes: string) -> Std::Result<usize>
+            {
+                if (self.closed) return Std::Err<usize>(NetError("socket is closed"));
                 let payload = await SendAsyncNative(self.handle, bytes);
-                mut succeeded = false; mut sent = 0usize; mut error = "";
+                mut succeeded = false;
+                mut sent = 0usize;
+                mut error = "";
                 DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);
-                if (succeeded) { return Std::Ok<usize>(sent); }
+                if (succeeded) return Std::Ok<usize>(sent);
                 return Std::Err<usize>(NetError(error));
             }
-            public async fn ReceiveAsync(maximumBytes: usize) -> Std::Result<string> {
-                if (self.closed) { return Std::Err<string>(NetError("socket is closed")); }
+
+            public async fn ReceiveAsync(maximumBytes: usize) -> Std::Result<string>
+            {
+                if (self.closed) return Std::Err<string>(NetError("socket is closed"));
                 let payload = await ReceiveAsyncNative(self.handle, maximumBytes);
-                mut succeeded = false; mut bytes = ""; mut error = "";
+                mut succeeded = false;
+                mut bytes = "";
+                mut error = "";
                 DecodeAsyncReceive(payload, ref succeeded, ref bytes, ref error);
-                if (succeeded) { return Std::Ok<string>(bytes); }
+                if (succeeded) return Std::Ok<string>(bytes);
                 return Std::Err<string>(NetError(error));
             }
-            public async fn SendAsync(bytes: string,
-                token: futures::CancellationToken) -> Std::Result<usize> {
-                return await AwaitCancellableSize(
-                    self.SendAsync(bytes), token);
+
+            public async fn SendAsync(bytes: string, token: futures::CancellationToken) -> Std::Result<usize>
+            {
+                return await AwaitCancellableSize(self.SendAsync(bytes), token);
             }
-            public async fn ReceiveAsync(maximumBytes: usize,
-                token: futures::CancellationToken) -> Std::Result<string> {
-                return await AwaitCancellableString(
-                    self.ReceiveAsync(maximumBytes), token);
+
+            public async fn ReceiveAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<string>
+            {
+                return await AwaitCancellableString(self.ReceiveAsync(maximumBytes), token);
             }
         }
 
-        fn Connect(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket> {
+        fn Connect(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket>
+        {
             mut handle: opaque? = null;
             mut error = "";
-            if (ConnectNative(host, port, timeoutMilliseconds, ref handle, ref error)) {
-                if (handle != null) { return Std::Ok(Socket(handle)); }
+            if (ConnectNative(host, port, timeoutMilliseconds, ref handle, ref error))
+            {
+                if (handle != null) return Std::Ok(Socket(handle));
             }
+
             return Std::Err<Socket>(NetError(error));
         }
 
-        async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket> {
+        async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket>
+        {
             let action: fn() -> Std::Result<Socket> = () => Connect(host, port, timeoutMilliseconds);
             return await futures::RunBlocking<Std::Result<Socket> >(action);
         }
 
-        async fn AwaitCancellableSocket(task: futures::Task<Std::Result<Socket> >,
-            token: futures::CancellationToken) -> Std::Result<Socket> {
+        async fn AwaitCancellableSocket(task: futures::Task<Std::Result<Socket> >, token: futures::CancellationToken) -> Std::Result<Socket>
+        {
             let outcome = await futures::TryWithCancellation<Std::Result<Socket> >(task, token);
-            if (outcome.IsNone()) { return Std::Err<Socket>(NetError("network operation cancelled")); }
+            if (outcome.IsNone()) return Std::Err<Socket>(NetError("network operation cancelled"));
             return outcome.Value();
         }
 
-        async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64,
-            token: futures::CancellationToken) -> Std::Result<Socket> {
-            return await AwaitCancellableSocket(
-                ConnectAsync(host, port, timeoutMilliseconds), token);
+        async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64, token: futures::CancellationToken) -> Std::Result<Socket>
+        {
+            return await AwaitCancellableSocket(ConnectAsync(host, port, timeoutMilliseconds), token);
         }
 
-        object Listener {
+        object Listener
+        {
             private handle: opaque;
             private closed: bool;
-            public fn OnConstruct(handle: opaque) { self.handle = handle; self.closed = false; }
-            public fn OnDestruct() { self.Close(); }
-            public fn Close() { if (not self.closed) { CloseNative(self.handle); self.closed = true; } }
-            public fn LocalPort() -> u16 {
-                if (self.closed) { return 0u16; }
+
+            public fn OnConstruct(handle: opaque)
+            {
+                self.handle = handle;
+                self.closed = false;
+            }
+
+            public fn OnDestruct()
+            {
+                self.Close();
+            }
+
+            public fn Close()
+            {
+                if (not self.closed)
+                {
+                    CloseNative(self.handle);
+                    self.closed = true;
+                }
+            }
+
+            public fn LocalPort() -> u16
+            {
+                if (self.closed) return 0u16;
                 return LocalPortNative(self.handle);
             }
-            public fn Accept() -> Std::Result<Socket> {
-                if (self.closed) { return Std::Err<Socket>(NetError("listener is closed")); }
+
+            public fn Accept() -> Std::Result<Socket>
+            {
+                if (self.closed) return Std::Err<Socket>(NetError("listener is closed"));
                 mut accepted: opaque? = null;
                 mut error = "";
-                if (AcceptNative(self.handle, ref accepted, ref error)) {
-                    if (accepted != null) { return Std::Ok(Socket(accepted)); }
+                if (AcceptNative(self.handle, ref accepted, ref error))
+                {
+                    if (accepted != null) return Std::Ok(Socket(accepted));
                 }
+
                 return Std::Err<Socket>(NetError(error));
             }
-            public async fn AcceptAsync() -> Std::Result<Socket> {
-                if (self.closed) { return Std::Err<Socket>(NetError("listener is closed")); }
+
+            public async fn AcceptAsync() -> Std::Result<Socket>
+            {
+                if (self.closed) return Std::Err<Socket>(NetError("listener is closed"));
                 let payload = await AcceptAsyncNative(self.handle);
                 mut succeeded = false;
                 mut error = "";
                 DecodeAsyncAccept(payload, ref succeeded, ref error);
-                if (self.closed) {
-                    return Std::Err<Socket>(NetError("listener is closed"));
-                }
-                if (succeeded) {
-                    return self.Accept();
-                }
+                if (self.closed) return Std::Err<Socket>(NetError("listener is closed"));
+                if (succeeded) return self.Accept();
                 return Std::Err<Socket>(NetError(error));
             }
-            public async fn AcceptAsync(token: futures::CancellationToken) -> Std::Result<Socket> {
-                return await AwaitCancellableSocket(
-                    self.AcceptAsync(), token);
+
+            public async fn AcceptAsync(token: futures::CancellationToken) -> Std::Result<Socket>
+            {
+                return await AwaitCancellableSocket(self.AcceptAsync(), token);
             }
         }
 
-        fn Listen(address: string, port: u16, backlog: i32) -> Std::Result<Listener> {
+        fn Listen(address: string, port: u16, backlog: i32) -> Std::Result<Listener>
+        {
             mut handle: opaque? = null;
             mut error = "";
-            if (ListenNative(address, port, backlog, ref handle, ref error)) {
-                if (handle != null) { return Std::Ok(Listener(handle)); }
+            if (ListenNative(address, port, backlog, ref handle, ref error))
+            {
+                if (handle != null) return Std::Ok(Listener(handle));
             }
+
             return Std::Err<Listener>(NetError(error));
         }
 
-        component Datagram {
+        component Datagram
+        {
             public bytes: string;
             public remoteAddress: string;
             public remotePort: u16;
 
-            OnConstruct(bytes: string, remoteAddress: string, remotePort: u16) {
+            public fn OnConstruct(bytes: string, remoteAddress: string, remotePort: u16)
+            {
                 self.bytes = bytes;
                 self.remoteAddress = remoteAddress;
                 self.remotePort = remotePort;
             }
         }
 
-        async fn AwaitCancellableDatagram(task: futures::Task<Std::Result<Datagram> >,
-            token: futures::CancellationToken) -> Std::Result<Datagram> {
+        async fn AwaitCancellableDatagram(
+            task: futures::Task<Std::Result<Datagram> >,
+            token: futures::CancellationToken
+        ) -> Std::Result<Datagram>
+        {
             let outcome = await futures::TryWithCancellation<Std::Result<Datagram> >(task, token);
-            if (outcome.IsNone()) { return Std::Err<Datagram>(NetError("network operation cancelled")); }
+            if (outcome.IsNone()) return Std::Err<Datagram>(NetError("network operation cancelled"));
             return outcome.Value();
         }
 
-        object UdpSocket {
+        object UdpSocket
+        {
             private handle: opaque;
             private closed: bool;
-            public fn OnConstruct(handle: opaque) { self.handle = handle; self.closed = false; }
-            public fn OnDestruct() { self.Close(); }
-            public fn Close() { if (not self.closed) { CloseNative(self.handle); self.closed = true; } }
-            public fn LocalPort() -> u16 { return LocalPortNative(self.handle); }
-            public fn SetTimeout(milliseconds: u64) -> Std::UnitResult {
+
+            public fn OnConstruct(handle: opaque)
+            {
+                self.handle = handle;
+                self.closed = false;
+            }
+
+            public fn OnDestruct()
+            {
+                self.Close();
+            }
+
+            public fn Close()
+            {
+                if (not self.closed)
+                {
+                    CloseNative(self.handle);
+                    self.closed = true;
+                }
+            }
+
+            public fn LocalPort() -> u16
+            {
+                return LocalPortNative(self.handle);
+            }
+
+            public fn SetTimeout(milliseconds: u64) -> Std::UnitResult
+            {
                 mut error = "";
-                if (SetTimeoutNative(self.handle, milliseconds, ref error)) { return Std::OkUnit(); }
+                if (SetTimeoutNative(self.handle, milliseconds, ref error)) return Std::OkUnit();
                 return Std::ErrUnit(NetError(error));
             }
-            public fn SendTo(host: string, port: u16, bytes: string) -> Std::Result<usize> {
+
+            public fn SendTo(host: string, port: u16, bytes: string) -> Std::Result<usize>
+            {
                 mut sent = 0usize;
                 mut error = "";
-                if (UdpSendToNative(self.handle, host, port, bytes, ref sent, ref error)) {
-                    return Std::Ok(sent);
-                }
+                if (UdpSendToNative(self.handle, host, port, bytes, ref sent, ref error)) return Std::Ok(sent);
                 return Std::Err<usize>(NetError(error));
             }
-            public fn ReceiveFrom(maximumBytes: usize) -> Std::Result<Datagram> {
+
+            public fn ReceiveFrom(maximumBytes: usize) -> Std::Result<Datagram>
+            {
                 mut bytes = "";
                 mut address = "";
                 mut port = 0u16;
                 mut error = "";
-                if (UdpReceiveFromNative(self.handle, maximumBytes, ref bytes, ref address, ref port, ref error)) {
+                if (UdpReceiveFromNative(self.handle, maximumBytes, ref bytes, ref address, ref port, ref error))
+                {
                     return Std::Ok(Datagram(bytes, address, port));
                 }
+
                 return Std::Err<Datagram>(NetError(error));
             }
-            public async fn SendToAsync(host: string, port: u16, bytes: string) -> Std::Result<usize> {
-                if (self.closed) { return Std::Err<usize>(NetError("socket is closed")); }
+
+            public async fn SendToAsync(host: string, port: u16, bytes: string) -> Std::Result<usize>
+            {
+                if (self.closed) return Std::Err<usize>(NetError("socket is closed"));
                 let payload = await UdpSendToAsyncNative(self.handle, host, port, bytes);
-                mut succeeded = false; mut sent = 0usize; mut error = "";
+                mut succeeded = false;
+                mut sent = 0usize;
+                mut error = "";
                 DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);
-                if (succeeded) { return Std::Ok<usize>(sent); }
+                if (succeeded) return Std::Ok<usize>(sent);
                 return Std::Err<usize>(NetError(error));
             }
-            public async fn ReceiveFromAsync(maximumBytes: usize) -> Std::Result<Datagram> {
-                if (self.closed) { return Std::Err<Datagram>(NetError("socket is closed")); }
+
+            public async fn ReceiveFromAsync(maximumBytes: usize) -> Std::Result<Datagram>
+            {
+                if (self.closed) return Std::Err<Datagram>(NetError("socket is closed"));
                 let payload = await UdpReceiveFromAsyncNative(self.handle, maximumBytes);
-                mut succeeded = false; mut bytes = ""; mut address = "";
-                mut port = 0u16; mut error = "";
+                mut succeeded = false;
+                mut bytes = "";
+                mut address = "";
+                mut port = 0u16;
+                mut error = "";
                 DecodeAsyncDatagram(payload, ref succeeded, ref bytes, ref address, ref port, ref error);
-                if (succeeded) { return Std::Ok<Datagram>(Datagram(bytes, address, port)); }
+                if (succeeded) return Std::Ok<Datagram>(Datagram(bytes, address, port));
                 return Std::Err<Datagram>(NetError(error));
             }
-            public async fn SendToAsync(host: string, port: u16, bytes: string,
-                token: futures::CancellationToken) -> Std::Result<usize> {
-                return await AwaitCancellableSize(
-                    self.SendToAsync(host, port, bytes), token);
+
+            public async fn SendToAsync(host: string, port: u16, bytes: string, token: futures::CancellationToken) -> Std::Result<usize>
+            {
+                return await AwaitCancellableSize(self.SendToAsync(host, port, bytes), token);
             }
-            public async fn ReceiveFromAsync(maximumBytes: usize,
-                token: futures::CancellationToken) -> Std::Result<Datagram> {
-                return await AwaitCancellableDatagram(
-                    self.ReceiveFromAsync(maximumBytes), token);
+
+            public async fn ReceiveFromAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<Datagram>
+            {
+                return await AwaitCancellableDatagram(self.ReceiveFromAsync(maximumBytes), token);
             }
         }
 
-        fn BindUdp(address: string, port: u16) -> Std::Result<UdpSocket> {
+        fn BindUdp(address: string, port: u16) -> Std::Result<UdpSocket>
+        {
             mut handle: opaque? = null;
             mut error = "";
-            if (UdpBindNative(address, port, ref handle, ref error)) {
-                if (handle != null) { return Std::Ok(UdpSocket(handle)); }
+            if (UdpBindNative(address, port, ref handle, ref error))
+            {
+                if (handle != null) return Std::Ok(UdpSocket(handle));
             }
+
             return Std::Err<UdpSocket>(NetError(error));
         }
     }
+
     type Uri = Net::Uri;
+
     type Socket = Net::Socket;
+
     type Listener = Net::Listener;
+
     type Datagram = Net::Datagram;
+
     type UdpSocket = Net::UdpSocket;
 }

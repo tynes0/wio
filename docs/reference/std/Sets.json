@@ -2,7 +2,7 @@
   "name": "Sets",
   "baseline": "0.21.2",
   "sourcePath": "std/Sets.wio",
-  "sourceSha256": "8990d6970e54d8ef50933c94212091c1f7d1f8c32640697d2d93496f46c013cb",
+  "sourceSha256": "ecbc87a515f8f8cb200e75b242ee85c19ac7c04eea773bd39d49254a195d4348",
   "overview": {
     "en": "Ordered and unordered unique-value containers with insertion, membership, removal and value extraction.",
     "tr": "Ekleme, üyelik, kaldırma ve değer alma sağlayan sıralı/sırasız tekil-değer koleksiyonları."
@@ -46,7 +46,7 @@
       "qualified": "Std::Collections",
       "signature": "realm Collections",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Collections::UnorderedSet",
       "signature": "object UnorderedSet<T>",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Collections::UnorderedSet::values",
       "signature": "values: Dict<T, bool>",
       "visibility": "private",
-      "line": 6,
+      "line": 9,
       "modifiers": [
         "private"
       ],
@@ -122,7 +122,7 @@
       "qualified": "Std::Collections::UnorderedSet::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [
         "public"
       ],
@@ -156,7 +156,7 @@
       "qualified": "Std::Collections::UnorderedSet::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 12,
+      "line": 16,
       "modifiers": [
         "public"
       ],
@@ -190,7 +190,7 @@
       "qualified": "Std::Collections::UnorderedSet::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 16,
+      "line": 21,
       "modifiers": [
         "public"
       ],
@@ -224,7 +224,7 @@
       "qualified": "Std::Collections::UnorderedSet::Add",
       "signature": "fn Add(value: T) -> bool",
       "visibility": "public",
-      "line": 20,
+      "line": 26,
       "modifiers": [
         "public"
       ],
@@ -258,7 +258,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Add(value: T) -> bool {\n                if (self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Set(value, true);\n                return true;\n            \n}",
+      "implementation": "fn Add(value: T) -> bool {\n                if (self.values.ContainsKey(value)) return false;\n                self.values.Set(value, true);\n                return true;\n            \n}",
       "usage": "receiver.Add(value)"
     },
     {
@@ -270,7 +270,7 @@
       "qualified": "Std::Collections::UnorderedSet::Insert",
       "signature": "fn Insert(value: T) -> bool",
       "visibility": "public",
-      "line": 28,
+      "line": 33,
       "modifiers": [
         "public"
       ],
@@ -316,7 +316,7 @@
       "qualified": "Std::Collections::UnorderedSet::Contains",
       "signature": "fn Contains(value: T) -> bool",
       "visibility": "public",
-      "line": 32,
+      "line": 38,
       "modifiers": [
         "public"
       ],
@@ -362,7 +362,7 @@
       "qualified": "Std::Collections::UnorderedSet::Find",
       "signature": "fn Find(value: T) -> Std::Option<T>",
       "visibility": "public",
-      "line": 36,
+      "line": 43,
       "modifiers": [
         "public"
       ],
@@ -396,7 +396,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Find(value: T) -> Std::Option<T> {\n                if (self.Contains(value)) { return Std::Some<T>(value); }\n                return Std::None<T>();\n            \n}",
+      "implementation": "fn Find(value: T) -> Std::Option<T> {\n                if (self.Contains(value)) return Std::Some<T>(value);\n                return Std::None<T>();\n            \n}",
       "usage": "receiver.Find(value)"
     },
     {
@@ -408,7 +408,7 @@
       "qualified": "Std::Collections::UnorderedSet::Remove",
       "signature": "fn Remove(value: T) -> bool",
       "visibility": "public",
-      "line": 41,
+      "line": 49,
       "modifiers": [
         "public"
       ],
@@ -442,7 +442,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Remove(value: T) -> bool {\n                if (not self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Remove(value);\n                return true;\n            \n}",
+      "implementation": "fn Remove(value: T) -> bool {\n                if (not self.values.ContainsKey(value)) return false;\n                self.values.Remove(value);\n                return true;\n            \n}",
       "usage": "receiver.Remove(value)"
     },
     {
@@ -454,7 +454,7 @@
       "qualified": "Std::Collections::UnorderedSet::Clear",
       "signature": "fn Clear()",
       "visibility": "public",
-      "line": 49,
+      "line": 56,
       "modifiers": [
         "public"
       ],
@@ -488,7 +488,7 @@
       "qualified": "Std::Collections::UnorderedSet::Values",
       "signature": "fn Values() -> T[]",
       "visibility": "public",
-      "line": 53,
+      "line": 61,
       "modifiers": [
         "public"
       ],
@@ -522,7 +522,7 @@
       "qualified": "Std::Collections::UnorderedSet::ToArray",
       "signature": "fn ToArray() -> T[]",
       "visibility": "public",
-      "line": 57,
+      "line": 66,
       "modifiers": [
         "public"
       ],
@@ -556,7 +556,7 @@
       "qualified": "Std::Collections::UnorderedSet::Clone",
       "signature": "fn Clone() -> UnorderedSet<T>",
       "visibility": "public",
-      "line": 61,
+      "line": 71,
       "modifiers": [
         "public"
       ],
@@ -578,7 +578,7 @@
         "en": "Returns UnorderedSet<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan UnorderedSet<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Clone() -> UnorderedSet<T> {\n                mut copy = UnorderedSet<T>();\n                for (value in self.Values()) {\n                    copy.Add(value);\n                }\n                return copy;\n            \n}",
+      "implementation": "fn Clone() -> UnorderedSet<T> {\n                mut copy = UnorderedSet<T>();\n                for (value in self.Values())\n                {\n                    copy.Add(value);\n                }\n\n                return copy;\n            \n}",
       "usage": "receiver.Clone()"
     },
     {
@@ -590,7 +590,7 @@
       "qualified": "Std::Collections::UnorderedSet::SetEquals",
       "signature": "fn SetEquals(other: UnorderedSet<T>) -> bool",
       "visibility": "public",
-      "line": 69,
+      "line": 82,
       "modifiers": [
         "public"
       ],
@@ -624,7 +624,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SetEquals(other: UnorderedSet<T>) -> bool {\n                if (self.Count() != other.Count()) { return false; }\n                for (value in self.Values()) {\n                    if (not other.Contains(value)) { return false; }\n                }\n                return true;\n            \n}",
+      "implementation": "fn SetEquals(other: UnorderedSet<T>) -> bool {\n                if (self.Count() != other.Count()) return false;\n                for (value in self.Values())\n                {\n                    if (not other.Contains(value)) return false;\n                }\n\n                return true;\n            \n}",
       "usage": "receiver.SetEquals(other)"
     },
     {
@@ -636,7 +636,7 @@
       "qualified": "Std::Collections::OrderedSet",
       "signature": "object OrderedSet<T>",
       "visibility": "public",
-      "line": 78,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -662,7 +662,7 @@
       "qualified": "Std::Collections::OrderedSet::values",
       "signature": "values: Tree<T, bool>",
       "visibility": "private",
-      "line": 79,
+      "line": 96,
       "modifiers": [
         "private"
       ],
@@ -688,7 +688,7 @@
       "qualified": "Std::Collections::OrderedSet::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 81,
+      "line": 98,
       "modifiers": [
         "public"
       ],
@@ -722,7 +722,7 @@
       "qualified": "Std::Collections::OrderedSet::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 85,
+      "line": 103,
       "modifiers": [
         "public"
       ],
@@ -756,7 +756,7 @@
       "qualified": "Std::Collections::OrderedSet::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 89,
+      "line": 108,
       "modifiers": [
         "public"
       ],
@@ -790,7 +790,7 @@
       "qualified": "Std::Collections::OrderedSet::Add",
       "signature": "fn Add(value: T) -> bool",
       "visibility": "public",
-      "line": 93,
+      "line": 113,
       "modifiers": [
         "public"
       ],
@@ -824,7 +824,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Add(value: T) -> bool {\n                if (self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Set(value, true);\n                return true;\n            \n}",
+      "implementation": "fn Add(value: T) -> bool {\n                if (self.values.ContainsKey(value)) return false;\n                self.values.Set(value, true);\n                return true;\n            \n}",
       "usage": "receiver.Add(value)"
     },
     {
@@ -836,7 +836,7 @@
       "qualified": "Std::Collections::OrderedSet::Insert",
       "signature": "fn Insert(value: T) -> bool",
       "visibility": "public",
-      "line": 101,
+      "line": 120,
       "modifiers": [
         "public"
       ],
@@ -882,7 +882,7 @@
       "qualified": "Std::Collections::OrderedSet::Contains",
       "signature": "fn Contains(value: T) -> bool",
       "visibility": "public",
-      "line": 105,
+      "line": 125,
       "modifiers": [
         "public"
       ],
@@ -928,7 +928,7 @@
       "qualified": "Std::Collections::OrderedSet::Find",
       "signature": "fn Find(value: T) -> Std::Option<T>",
       "visibility": "public",
-      "line": 109,
+      "line": 130,
       "modifiers": [
         "public"
       ],
@@ -962,7 +962,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Find(value: T) -> Std::Option<T> {\n                if (self.Contains(value)) { return Std::Some<T>(value); }\n                return Std::None<T>();\n            \n}",
+      "implementation": "fn Find(value: T) -> Std::Option<T> {\n                if (self.Contains(value)) return Std::Some<T>(value);\n                return Std::None<T>();\n            \n}",
       "usage": "receiver.Find(value)"
     },
     {
@@ -974,7 +974,7 @@
       "qualified": "Std::Collections::OrderedSet::Remove",
       "signature": "fn Remove(value: T) -> bool",
       "visibility": "public",
-      "line": 114,
+      "line": 136,
       "modifiers": [
         "public"
       ],
@@ -1008,7 +1008,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Remove(value: T) -> bool {\n                if (not self.values.ContainsKey(value)) {\n                    return false;\n                }\n                self.values.Remove(value);\n                return true;\n            \n}",
+      "implementation": "fn Remove(value: T) -> bool {\n                if (not self.values.ContainsKey(value)) return false;\n                self.values.Remove(value);\n                return true;\n            \n}",
       "usage": "receiver.Remove(value)"
     },
     {
@@ -1020,7 +1020,7 @@
       "qualified": "Std::Collections::OrderedSet::Clear",
       "signature": "fn Clear()",
       "visibility": "public",
-      "line": 122,
+      "line": 143,
       "modifiers": [
         "public"
       ],
@@ -1054,7 +1054,7 @@
       "qualified": "Std::Collections::OrderedSet::Values",
       "signature": "fn Values() -> T[]",
       "visibility": "public",
-      "line": 126,
+      "line": 148,
       "modifiers": [
         "public"
       ],
@@ -1088,7 +1088,7 @@
       "qualified": "Std::Collections::OrderedSet::ToArray",
       "signature": "fn ToArray() -> T[]",
       "visibility": "public",
-      "line": 130,
+      "line": 153,
       "modifiers": [
         "public"
       ],
@@ -1122,7 +1122,7 @@
       "qualified": "Std::Collections::OrderedSet::Clone",
       "signature": "fn Clone() -> OrderedSet<T>",
       "visibility": "public",
-      "line": 134,
+      "line": 158,
       "modifiers": [
         "public"
       ],
@@ -1144,7 +1144,7 @@
         "en": "Returns OrderedSet<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan OrderedSet<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Clone() -> OrderedSet<T> {\n                mut copy = OrderedSet<T>();\n                for (value in self.Values()) {\n                    copy.Add(value);\n                }\n                return copy;\n            \n}",
+      "implementation": "fn Clone() -> OrderedSet<T> {\n                mut copy = OrderedSet<T>();\n                for (value in self.Values())\n                {\n                    copy.Add(value);\n                }\n\n                return copy;\n            \n}",
       "usage": "receiver.Clone()"
     },
     {
@@ -1156,7 +1156,7 @@
       "qualified": "Std::Collections::OrderedSet::SetEquals",
       "signature": "fn SetEquals(other: OrderedSet<T>) -> bool",
       "visibility": "public",
-      "line": 142,
+      "line": 169,
       "modifiers": [
         "public"
       ],
@@ -1190,7 +1190,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SetEquals(other: OrderedSet<T>) -> bool {\n                if (self.Count() != other.Count()) { return false; }\n                for (value in self.Values()) {\n                    if (not other.Contains(value)) { return false; }\n                }\n                return true;\n            \n}",
+      "implementation": "fn SetEquals(other: OrderedSet<T>) -> bool {\n                if (self.Count() != other.Count()) return false;\n                for (value in self.Values())\n                {\n                    if (not other.Contains(value)) return false;\n                }\n\n                return true;\n            \n}",
       "usage": "receiver.SetEquals(other)"
     },
     {
@@ -1202,7 +1202,7 @@
       "qualified": "Std::Collections::OrderedSet::First",
       "signature": "fn First() -> T",
       "visibility": "public",
-      "line": 150,
+      "line": 180,
       "modifiers": [
         "public"
       ],
@@ -1236,7 +1236,7 @@
       "qualified": "Std::Collections::OrderedSet::FirstOption",
       "signature": "fn FirstOption() -> Std::Option<T>",
       "visibility": "public",
-      "line": 154,
+      "line": 185,
       "modifiers": [
         "public"
       ],
@@ -1258,7 +1258,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn FirstOption() -> Std::Option<T> {\n                if (self.Empty()) { return Std::None<T>(); }\n                return Std::Some<T>(self.First());\n            \n}",
+      "implementation": "fn FirstOption() -> Std::Option<T> {\n                if (self.Empty()) return Std::None<T>();\n                return Std::Some<T>(self.First());\n            \n}",
       "usage": "receiver.FirstOption()"
     },
     {
@@ -1270,7 +1270,7 @@
       "qualified": "Std::Collections::OrderedSet::Last",
       "signature": "fn Last() -> T",
       "visibility": "public",
-      "line": 159,
+      "line": 191,
       "modifiers": [
         "public"
       ],
@@ -1304,7 +1304,7 @@
       "qualified": "Std::Collections::OrderedSet::LastOption",
       "signature": "fn LastOption() -> Std::Option<T>",
       "visibility": "public",
-      "line": 163,
+      "line": 196,
       "modifiers": [
         "public"
       ],
@@ -1326,7 +1326,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn LastOption() -> Std::Option<T> {\n                if (self.Empty()) { return Std::None<T>(); }\n                return Std::Some<T>(self.Last());\n            \n}",
+      "implementation": "fn LastOption() -> Std::Option<T> {\n                if (self.Empty()) return Std::None<T>();\n                return Std::Some<T>(self.Last());\n            \n}",
       "usage": "receiver.LastOption()"
     },
     {
@@ -1338,7 +1338,7 @@
       "qualified": "Std::Collections::Set",
       "signature": "type Set<T> = UnorderedSet<T>",
       "visibility": "public",
-      "line": 169,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1364,7 +1364,7 @@
       "qualified": "Std::Collections::HashSet",
       "signature": "type HashSet<T> = UnorderedSet<T>",
       "visibility": "public",
-      "line": 170,
+      "line": 205,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1390,7 +1390,7 @@
       "qualified": "Std::Collections::TreeSet",
       "signature": "type TreeSet<T> = OrderedSet<T>",
       "visibility": "public",
-      "line": 171,
+      "line": 207,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1416,7 +1416,7 @@
       "qualified": "Std::Sets",
       "signature": "realm Sets",
       "visibility": "public",
-      "line": 174,
+      "line": 210,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -1440,7 +1440,7 @@
       "qualified": "Std::Sets::Set",
       "signature": "type Set<T> = Collections::UnorderedSet<T>",
       "visibility": "public",
-      "line": 175,
+      "line": 212,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1466,7 +1466,7 @@
       "qualified": "Std::Sets::UnorderedSet",
       "signature": "type UnorderedSet<T> = Collections::UnorderedSet<T>",
       "visibility": "public",
-      "line": 176,
+      "line": 214,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1492,7 +1492,7 @@
       "qualified": "Std::Sets::OrderedSet",
       "signature": "type OrderedSet<T> = Collections::OrderedSet<T>",
       "visibility": "public",
-      "line": 177,
+      "line": 216,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1518,7 +1518,7 @@
       "qualified": "Std::Set",
       "signature": "type Set<T> = Collections::UnorderedSet<T>",
       "visibility": "public",
-      "line": 180,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1544,7 +1544,7 @@
       "qualified": "Std::UnorderedSet",
       "signature": "type UnorderedSet<T> = Collections::UnorderedSet<T>",
       "visibility": "public",
-      "line": 181,
+      "line": 221,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1570,7 +1570,7 @@
       "qualified": "Std::OrderedSet",
       "signature": "type OrderedSet<T> = Collections::OrderedSet<T>",
       "visibility": "public",
-      "line": 182,
+      "line": 223,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

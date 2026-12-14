@@ -2,7 +2,7 @@
   "name": "Process",
   "baseline": "0.21.2",
   "sourcePath": "std/Process.wio",
-  "sourceSha256": "56c0d35959a28a3c54f883b4d4aa5880dcaa9da3299a6c00676acbdf5b62433b",
+  "sourceSha256": "07dba572fc77baaccc4d5e5498176db47d454c9094440a4c1e32af442db92b41",
   "overview": {
     "en": "Executable discovery, argument-vector launch, capture, managed child pipes, wait/termination and asynchronous process I/O.",
     "tr": "Executable keşfi, argüman listesiyle başlatma, capture, yönetilen child pipe, bekleme/sonlandırma ve async process G/Ç."
@@ -49,7 +49,7 @@
       "qualified": "Std::Processes",
       "signature": "realm Processes",
       "visibility": "public",
-      "line": 5,
+      "line": 6,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -73,7 +73,7 @@
       "qualified": "Std::Processes::Error",
       "signature": "enum Error",
       "visibility": "public",
-      "line": 10,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -97,7 +97,7 @@
       "qualified": "Std::Processes::Error::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 11,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -121,7 +121,7 @@
       "qualified": "Std::Processes::Error::empty_program",
       "signature": "empty_program = 1u8",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -145,7 +145,7 @@
       "qualified": "Std::Processes::Error::invalid_working_directory",
       "signature": "invalid_working_directory = 2u8",
       "visibility": "public",
-      "line": 13,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -169,7 +169,7 @@
       "qualified": "Std::Processes::Error::launch_failed",
       "signature": "launch_failed = 3u8",
       "visibility": "public",
-      "line": 14,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -193,7 +193,7 @@
       "qualified": "Std::Processes::Error::pipe_failed",
       "signature": "pipe_failed = 4u8",
       "visibility": "public",
-      "line": 15,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -217,7 +217,7 @@
       "qualified": "Std::Processes::Error::process_closed",
       "signature": "process_closed = 5u8",
       "visibility": "public",
-      "line": 16,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -241,7 +241,7 @@
       "qualified": "Std::Processes::Error::wait_failed",
       "signature": "wait_failed = 6u8",
       "visibility": "public",
-      "line": 17,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -265,7 +265,7 @@
       "qualified": "Std::Processes::Error::terminate_failed",
       "signature": "terminate_failed = 7u8",
       "visibility": "public",
-      "line": 18,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -289,7 +289,7 @@
       "qualified": "Std::Processes::Error::cancelled",
       "signature": "cancelled = 8u8",
       "visibility": "public",
-      "line": 19,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -313,7 +313,7 @@
       "qualified": "Std::Processes::ErrorNone",
       "signature": "const ErrorNone: Error = Error::none",
       "visibility": "public",
-      "line": 22,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -337,7 +337,7 @@
       "qualified": "Std::Processes::ErrorEmptyProgram",
       "signature": "const ErrorEmptyProgram: Error = Error::empty_program",
       "visibility": "public",
-      "line": 23,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -361,7 +361,7 @@
       "qualified": "Std::Processes::ErrorInvalidWorkingDirectory",
       "signature": "const ErrorInvalidWorkingDirectory: Error = Error::invalid_working_directory",
       "visibility": "public",
-      "line": 24,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -385,7 +385,7 @@
       "qualified": "Std::Processes::ErrorLaunchFailed",
       "signature": "const ErrorLaunchFailed: Error = Error::launch_failed",
       "visibility": "public",
-      "line": 25,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -409,7 +409,7 @@
       "qualified": "Std::Processes::ErrorPipeFailed",
       "signature": "const ErrorPipeFailed: Error = Error::pipe_failed",
       "visibility": "public",
-      "line": 26,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -433,7 +433,7 @@
       "qualified": "Std::Processes::ErrorProcessClosed",
       "signature": "const ErrorProcessClosed: Error = Error::process_closed",
       "visibility": "public",
-      "line": 27,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -457,7 +457,7 @@
       "qualified": "Std::Processes::ErrorWaitFailed",
       "signature": "const ErrorWaitFailed: Error = Error::wait_failed",
       "visibility": "public",
-      "line": 28,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -481,7 +481,7 @@
       "qualified": "Std::Processes::ErrorTerminateFailed",
       "signature": "const ErrorTerminateFailed: Error = Error::terminate_failed",
       "visibility": "public",
-      "line": 29,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -505,7 +505,7 @@
       "qualified": "Std::Processes::ErrorCancelled",
       "signature": "const ErrorCancelled: Error = Error::cancelled",
       "visibility": "public",
-      "line": 30,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -529,7 +529,7 @@
       "qualified": "Std::Processes::ErrorName",
       "signature": "fn ErrorName(error: Error) -> string",
       "visibility": "public",
-      "line": 33,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Map the module's error discriminator to a readable name.",
@@ -573,7 +573,7 @@
       "qualified": "Std::Processes::ErrorCode",
       "signature": "fn ErrorCode(error: Error) -> i32",
       "visibility": "public",
-      "line": 36,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
@@ -617,7 +617,7 @@
       "qualified": "Std::Processes::ExecutableSuffix",
       "signature": "fn ExecutableSuffix() -> string",
       "visibility": "public",
-      "line": 39,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Return the target platform's executable suffix.",
@@ -649,7 +649,7 @@
       "qualified": "Std::Processes::ExecutablePath",
       "signature": "fn ExecutablePath() -> string",
       "visibility": "public",
-      "line": 42,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Return the current executable's resolved path.",
@@ -681,7 +681,7 @@
       "qualified": "Std::Processes::SharedLibrarySuffix",
       "signature": "fn SharedLibrarySuffix() -> string",
       "visibility": "public",
-      "line": 45,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Return the platform's shared-library suffix.",
@@ -713,7 +713,7 @@
       "qualified": "Std::Processes::StaticLibrarySuffix",
       "signature": "fn StaticLibrarySuffix() -> string",
       "visibility": "public",
-      "line": 48,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Return the platform's static-library suffix.",
@@ -745,7 +745,7 @@
       "qualified": "Std::Processes::FindExecutable",
       "signature": "fn FindExecutable(name: string) -> string",
       "visibility": "public",
-      "line": 51,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Resolve an executable using the helper's search policy.",
@@ -787,9 +787,9 @@
       "name": "TryRunResultNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::TryRunResultNative",
-      "signature": "fn TryRunResultNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
+      "signature": "fn TryRunResultNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 54,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Execute the declared callback/process/work contract. Inspect status and output parameters.",
@@ -887,7 +887,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryRunResultNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string) -> bool;",
+      "implementation": "fn TryRunResultNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string ) -> bool;",
       "usage": "Std::Processes::TryRunResultNative(command, args, workingDirectory, exitCode, error, nativeError, message)"
     },
     {
@@ -899,7 +899,7 @@
       "qualified": "Std::Processes::Output",
       "signature": "component Output",
       "visibility": "public",
-      "line": 63,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -923,8 +923,10 @@
       "qualified": "Std::Processes::Output::exitCode",
       "signature": "exitCode: i32",
       "visibility": "public",
-      "line": 64,
-      "modifiers": [],
+      "line": 77,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -947,8 +949,10 @@
       "qualified": "Std::Processes::Output::text",
       "signature": "text: string",
       "visibility": "public",
-      "line": 65,
-      "modifiers": [],
+      "line": 78,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -971,7 +975,7 @@
       "qualified": "Std::Processes::PipeChunk",
       "signature": "component PipeChunk",
       "visibility": "public",
-      "line": 68,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -995,8 +999,10 @@
       "qualified": "Std::Processes::PipeChunk::bytes",
       "signature": "bytes: string",
       "visibility": "public",
-      "line": 69,
-      "modifiers": [],
+      "line": 83,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1019,8 +1025,10 @@
       "qualified": "Std::Processes::PipeChunk::eof",
       "signature": "eof: bool",
       "visibility": "public",
-      "line": 70,
-      "modifiers": [],
+      "line": 84,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1041,15 +1049,17 @@
       "name": "OnConstruct",
       "owner": "Std::Processes::PipeChunk",
       "qualified": "Std::Processes::PipeChunk::OnConstruct",
-      "signature": "OnConstruct(bytes: string, eof: bool)",
+      "signature": "fn OnConstruct(bytes: string, eof: bool)",
       "visibility": "public",
-      "line": 72,
-      "modifiers": [],
+      "line": 86,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -1086,7 +1096,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(bytes: string, eof: bool) {\n                self.bytes = bytes;\n                self.eof = eof;\n            \n}",
+      "implementation": "fn OnConstruct(bytes: string, eof: bool) {\n                self.bytes = bytes;\n                self.eof = eof;\n            \n}",
       "usage": "Std::Processes::PipeChunk(bytes, eof)"
     },
     {
@@ -1096,9 +1106,9 @@
       "name": "TryRunCaptureNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::TryRunCaptureNative",
-      "signature": "fn TryRunCaptureNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
+      "signature": "fn TryRunCaptureNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 79,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Run/capture child process output under the declared launch/exit contract. Inspect status and output parameters.",
@@ -1207,7 +1217,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryRunCaptureNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string) -> bool;",
+      "implementation": "fn TryRunCaptureNative( command: string, args: string[], workingDirectory: string, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string ) -> bool;",
       "usage": "Std::Processes::TryRunCaptureNative(command, args, workingDirectory, exitCode, output, error, nativeError, message)"
     },
     {
@@ -1219,7 +1229,7 @@
       "qualified": "Std::Processes::RunAsyncNative",
       "signature": "fn RunAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 90,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Execute the declared callback/process/work contract.",
@@ -1285,7 +1295,7 @@
       "qualified": "Std::Processes::CaptureAsyncNative",
       "signature": "fn CaptureAsyncNative(command: string, args: string[], workingDirectory: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 93,
+      "line": 109,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Run/capture child process output under the declared launch/exit contract.",
@@ -1349,9 +1359,9 @@
       "name": "DecodeAsyncNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::DecodeAsyncNative",
-      "signature": "fn DecodeAsyncNative(payload: string, succeeded: ref bool, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string)",
+      "signature": "fn DecodeAsyncNative( payload: string, succeeded: ref bool, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string )",
       "visibility": "public",
-      "line": 96,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Validate and decode the supplied representation.",
@@ -1449,7 +1459,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeAsyncNative(payload: string, succeeded: ref bool, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string);",
+      "implementation": "fn DecodeAsyncNative( payload: string, succeeded: ref bool, exitCode: ref i32, output: ref string, error: ref Error, nativeError: ref i32, message: ref string );",
       "usage": "Std::Processes::DecodeAsyncNative(payload, succeeded, exitCode, output, error, nativeError, message)"
     },
     {
@@ -1459,9 +1469,9 @@
       "name": "SpawnNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::SpawnNative",
-      "signature": "fn SpawnNative(command: string, args: string[], workingDirectory: string, handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
+      "signature": "fn SpawnNative( command: string, args: string[], workingDirectory: string, handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 100,
+      "line": 123,
       "modifiers": [],
       "description": {
         "en": "Start owned work or a child process according to the declared module.",
@@ -1559,7 +1569,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn SpawnNative(command: string, args: string[], workingDirectory: string, handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string) -> bool;",
+      "implementation": "fn SpawnNative( command: string, args: string[], workingDirectory: string, handle: ref opaque?, error: ref Error, nativeError: ref i32, message: ref string ) -> bool;",
       "usage": "Std::Processes::SpawnNative(command, args, workingDirectory, handle, error, nativeError, message)"
     },
     {
@@ -1569,9 +1579,9 @@
       "name": "ProcessReadStdoutNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::ProcessReadStdoutNative",
-      "signature": "fn ProcessReadStdoutNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
+      "signature": "fn ProcessReadStdoutNative( handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 104,
+      "line": 134,
       "modifiers": [],
       "description": {
         "en": "Process operation. Read the child process's stdout pipe.",
@@ -1669,7 +1679,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ProcessReadStdoutNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool;",
+      "implementation": "fn ProcessReadStdoutNative( handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string ) -> bool;",
       "usage": "Std::Processes::ProcessReadStdoutNative(handle, maximumBytes, bytes, eof, error, nativeError, message)"
     },
     {
@@ -1679,9 +1689,9 @@
       "name": "ProcessReadStderrNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::ProcessReadStderrNative",
-      "signature": "fn ProcessReadStderrNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
+      "signature": "fn ProcessReadStderrNative( handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 108,
+      "line": 145,
       "modifiers": [],
       "description": {
         "en": "Process operation. Read the child process's stderr pipe.",
@@ -1779,7 +1789,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ProcessReadStderrNative(handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool;",
+      "implementation": "fn ProcessReadStderrNative( handle: opaque, maximumBytes: usize, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string ) -> bool;",
       "usage": "Std::Processes::ProcessReadStderrNative(handle, maximumBytes, bytes, eof, error, nativeError, message)"
     },
     {
@@ -1789,9 +1799,9 @@
       "name": "ProcessWriteStdinNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::ProcessWriteStdinNative",
-      "signature": "fn ProcessWriteStdinNative(handle: opaque, bytes: string, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
+      "signature": "fn ProcessWriteStdinNative( handle: opaque, bytes: string, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 112,
+      "line": 156,
       "modifiers": [],
       "description": {
         "en": "Process operation. Write bytes/text to the child's stdin pipe.",
@@ -1878,7 +1888,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ProcessWriteStdinNative(handle: opaque, bytes: string, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string) -> bool;",
+      "implementation": "fn ProcessWriteStdinNative( handle: opaque, bytes: string, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string ) -> bool;",
       "usage": "Std::Processes::ProcessWriteStdinNative(handle, bytes, written, error, nativeError, message)"
     },
     {
@@ -1890,7 +1900,7 @@
       "qualified": "Std::Processes::ProcessCloseStdinNative",
       "signature": "fn ProcessCloseStdinNative(handle: opaque, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 116,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Process operation. Close the child-input pipe to signal end of input.",
@@ -1967,7 +1977,7 @@
       "qualified": "Std::Processes::ProcessWaitNative",
       "signature": "fn ProcessWaitNative(handle: opaque, exitCode: ref i32, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 120,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Process operation. Wait according to the owner's condition/future/process contract.",
@@ -2055,7 +2065,7 @@
       "qualified": "Std::Processes::ProcessIsRunningNative",
       "signature": "fn ProcessIsRunningNative(handle: opaque, running: ref bool, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 124,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Process operation. Query whether the child process is still running.",
@@ -2143,7 +2153,7 @@
       "qualified": "Std::Processes::ProcessTerminateNative",
       "signature": "fn ProcessTerminateNative(handle: opaque, error: ref Error, nativeError: ref i32, message: ref string) -> bool",
       "visibility": "public",
-      "line": 128,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Process operation. Request native child-process termination under the OS contract.",
@@ -2220,7 +2230,7 @@
       "qualified": "Std::Processes::ProcessCloseNative",
       "signature": "fn ProcessCloseNative(handle: opaque)",
       "visibility": "public",
-      "line": 132,
+      "line": 178,
       "modifiers": [],
       "description": {
         "en": "Process operation. Close the owned resource according to its error/idempotence contract.",
@@ -2264,7 +2274,7 @@
       "qualified": "Std::Processes::LiveProcessCount",
       "signature": "fn LiveProcessCount() -> u64",
       "visibility": "public",
-      "line": 135,
+      "line": 181,
       "modifiers": [],
       "description": {
         "en": "Report the runtime's live tracked process-resource count.",
@@ -2296,7 +2306,7 @@
       "qualified": "Std::Processes::ProcessReadStdoutAsyncNative",
       "signature": "fn ProcessReadStdoutAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>",
       "visibility": "public",
-      "line": 138,
+      "line": 184,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Process operation. Read the child process's stdout pipe.",
@@ -2351,7 +2361,7 @@
       "qualified": "Std::Processes::ProcessReadStderrAsyncNative",
       "signature": "fn ProcessReadStderrAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>",
       "visibility": "public",
-      "line": 141,
+      "line": 187,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Process operation. Read the child process's stderr pipe.",
@@ -2406,7 +2416,7 @@
       "qualified": "Std::Processes::ProcessWriteStdinAsyncNative",
       "signature": "fn ProcessWriteStdinAsyncNative(handle: opaque, bytes: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 144,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Process operation. Write bytes/text to the child's stdin pipe.",
@@ -2461,7 +2471,7 @@
       "qualified": "Std::Processes::ProcessWaitAsyncNative",
       "signature": "fn ProcessWaitAsyncNative(handle: opaque) -> coroutine<string>",
       "visibility": "public",
-      "line": 147,
+      "line": 193,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Process operation. Wait according to the owner's condition/future/process contract.",
@@ -2503,9 +2513,9 @@
       "name": "DecodeStreamAsyncNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::DecodeStreamAsyncNative",
-      "signature": "fn DecodeStreamAsyncNative(payload: string, succeeded: ref bool, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string)",
+      "signature": "fn DecodeStreamAsyncNative( payload: string, succeeded: ref bool, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string )",
       "visibility": "public",
-      "line": 150,
+      "line": 196,
       "modifiers": [],
       "description": {
         "en": "Decode the native asynchronous completion into its declared outcome.",
@@ -2603,7 +2613,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeStreamAsyncNative(payload: string, succeeded: ref bool, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string);",
+      "implementation": "fn DecodeStreamAsyncNative( payload: string, succeeded: ref bool, bytes: ref string, eof: ref bool, error: ref Error, nativeError: ref i32, message: ref string );",
       "usage": "Std::Processes::DecodeStreamAsyncNative(payload, succeeded, bytes, eof, error, nativeError, message)"
     },
     {
@@ -2613,9 +2623,9 @@
       "name": "DecodeWriteAsyncNative",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::DecodeWriteAsyncNative",
-      "signature": "fn DecodeWriteAsyncNative(payload: string, succeeded: ref bool, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string)",
+      "signature": "fn DecodeWriteAsyncNative( payload: string, succeeded: ref bool, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string )",
       "visibility": "public",
-      "line": 154,
+      "line": 207,
       "modifiers": [],
       "description": {
         "en": "Decode the native asynchronous completion into its declared outcome.",
@@ -2702,7 +2712,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeWriteAsyncNative(payload: string, succeeded: ref bool, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string);",
+      "implementation": "fn DecodeWriteAsyncNative( payload: string, succeeded: ref bool, written: ref usize, error: ref Error, nativeError: ref i32, message: ref string );",
       "usage": "Std::Processes::DecodeWriteAsyncNative(payload, succeeded, written, error, nativeError, message)"
     },
     {
@@ -2714,7 +2724,7 @@
       "qualified": "Std::Processes::MakeProcessResultError",
       "signature": "fn MakeProcessResultError(error: Error, nativeError: i32, message: string) -> Std::ResultError",
       "visibility": "public",
-      "line": 157,
+      "line": 216,
       "modifiers": [],
       "description": {
         "en": "Adapt process failures to structured ResultError.",
@@ -2768,7 +2778,7 @@
         "en": "Returns Std::ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Std::ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn MakeProcessResultError(error: Error, nativeError: i32, message: string) -> Std::ResultError {\n            mut finalMessage = message;\n            if (finalMessage == \"\") {\n                finalMessage = \"process error \" + ErrorName(error);\n            }\n\n            return Std::MakeResultError(Std::ResultDomain::runtime, ErrorCode(error), nativeError fit i64, finalMessage);\n        \n}",
+      "implementation": "fn MakeProcessResultError(error: Error, nativeError: i32, message: string) -> Std::ResultError {\n            mut finalMessage = message;\n            if (finalMessage == \"\")\n            {\n                finalMessage = \"process error \" + ErrorName(error);\n            }\n\n            return Std::MakeResultError(Std::ResultDomain::runtime, ErrorCode(error), nativeError fit i64, finalMessage);\n        \n}",
       "usage": "Std::Processes::MakeProcessResultError(error, nativeError, message)"
     },
     {
@@ -2780,7 +2790,7 @@
       "qualified": "Std::Processes::Run",
       "signature": "fn Run(command: string, args: string[], workingDirectory: string) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 166,
+      "line": 227,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
@@ -2834,7 +2844,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Run(command: string, args: string[], workingDirectory: string) -> Std::Result<i32> {\n            mut exitCode = 0;\n            mut error = Error::none;\n            mut nativeError = 0;\n            mut message = \"\";\n\n            if (TryRunResultNative(command, args, workingDirectory, ref exitCode, ref error, ref nativeError, ref message)) {\n                return Std::Ok<i32>(exitCode);\n            }\n\n            return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Run(command: string, args: string[], workingDirectory: string) -> Std::Result<i32> {\n            mut exitCode = 0;\n            mut error = Error::none;\n            mut nativeError = 0;\n            mut message = \"\";\n\n            if (TryRunResultNative(command, args, workingDirectory, ref exitCode, ref error, ref nativeError, ref message))\n            {\n                return Std::Ok<i32>(exitCode);\n            }\n\n            return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Processes::Run(command, args, workingDirectory)"
     },
     {
@@ -2846,7 +2856,7 @@
       "qualified": "Std::Processes::Run",
       "signature": "fn Run(command: string, args: string[]) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 179,
+      "line": 242,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
@@ -2901,7 +2911,7 @@
       "qualified": "Std::Processes::Capture",
       "signature": "fn Capture(command: string, args: string[], workingDirectory: string) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 183,
+      "line": 247,
       "modifiers": [],
       "description": {
         "en": "Run/capture child process output under the declared launch/exit contract.",
@@ -2955,7 +2965,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Capture(command: string, args: string[], workingDirectory: string) -> Std::Result<Output> {\n            mut output = Output();\n            mut error = Error::none;\n            mut nativeError = 0;\n            mut message = \"\";\n            if (TryRunCaptureNative(\n                    command, args, workingDirectory,\n                    ref output.exitCode, ref output.text,\n                    ref error, ref nativeError, ref message)) {\n                return Std::Ok(output);\n            }\n            return Std::Err<Output>(MakeProcessResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Capture(command: string, args: string[], workingDirectory: string) -> Std::Result<Output> {\n            mut output = Output();\n            mut error = Error::none;\n            mut nativeError = 0;\n            mut message = \"\";\n            if (\n                TryRunCaptureNative(\n                    command,\n                    args,\n                    workingDirectory,\n                    ref output.exitCode,\n                    ref output.text,\n                    ref error,\n                    ref nativeError,\n                    ref message\n                )\n            )\n            {\n                return Std::Ok(output);\n            }\n\n            return Std::Err<Output>(MakeProcessResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Processes::Capture(command, args, workingDirectory)"
     },
     {
@@ -2967,7 +2977,7 @@
       "qualified": "Std::Processes::Capture",
       "signature": "fn Capture(command: string, args: string[]) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 197,
+      "line": 272,
       "modifiers": [],
       "description": {
         "en": "Run/capture child process output under the declared launch/exit contract.",
@@ -3022,7 +3032,7 @@
       "qualified": "Std::Processes::AwaitCancellableI32",
       "signature": "async fn AwaitCancellableI32(task: futures::Task<Std::Result<i32> >, token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 201,
+      "line": 277,
       "modifiers": [
         "async"
       ],
@@ -3067,7 +3077,7 @@
         "en": "Calling produces coroutine<Std::Result<i32>>; await observes the eventual Std::Result<i32>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<i32>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<i32> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableI32(task: futures::Task<Std::Result<i32> >, token: futures::CancellationToken) -> Std::Result<i32> {\n            let outcome = await futures::TryWithCancellation<Std::Result<i32> >(task, token);\n            if (outcome.IsNone()) {\n                return Std::Err<i32>(MakeProcessResultError(\n                    Error::cancelled, 0, \"process operation cancelled\"));\n            }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableI32(task: futures::Task<Std::Result<i32> >, token: futures::CancellationToken) -> Std::Result<i32> {\n            let outcome = await futures::TryWithCancellation<Std::Result<i32> >(task, token);\n            if (outcome.IsNone())\n            {\n                return Std::Err<i32>(MakeProcessResultError(Error::cancelled, 0, \"process operation cancelled\"));\n            }\n\n            return outcome.Value();\n        \n}",
       "usage": "Std::Processes::AwaitCancellableI32(task, token)"
     },
     {
@@ -3079,7 +3089,7 @@
       "qualified": "Std::Processes::AwaitCancellableOutput",
       "signature": "async fn AwaitCancellableOutput(task: futures::Task<Std::Result<Output> >, token: futures::CancellationToken) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 211,
+      "line": 288,
       "modifiers": [
         "async"
       ],
@@ -3124,7 +3134,7 @@
         "en": "Calling produces coroutine<Std::Result<Output>>; await observes the eventual Std::Result<Output>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Output>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Output> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableOutput(task: futures::Task<Std::Result<Output> >, token: futures::CancellationToken) -> Std::Result<Output> {\n            let outcome = await futures::TryWithCancellation<Std::Result<Output> >(task, token);\n            if (outcome.IsNone()) {\n                return Std::Err<Output>(MakeProcessResultError(\n                    Error::cancelled, 0, \"process operation cancelled\"));\n            }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableOutput(task: futures::Task<Std::Result<Output> >, token: futures::CancellationToken) -> Std::Result<Output> {\n            let outcome = await futures::TryWithCancellation<Std::Result<Output> >(task, token);\n            if (outcome.IsNone())\n            {\n                return Std::Err<Output>(MakeProcessResultError(Error::cancelled, 0, \"process operation cancelled\"));\n            }\n\n            return outcome.Value();\n        \n}",
       "usage": "Std::Processes::AwaitCancellableOutput(task, token)"
     },
     {
@@ -3134,9 +3144,9 @@
       "name": "AwaitCancellableChunk",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::AwaitCancellableChunk",
-      "signature": "async fn AwaitCancellableChunk(task: futures::Task<Std::Result<PipeChunk> >, token: futures::CancellationToken) -> Std::Result<PipeChunk>",
+      "signature": "async fn AwaitCancellableChunk( task: futures::Task<Std::Result<PipeChunk> >, token: futures::CancellationToken ) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 221,
+      "line": 299,
       "modifiers": [
         "async"
       ],
@@ -3181,7 +3191,7 @@
         "en": "Calling produces coroutine<Std::Result<PipeChunk>>; await observes the eventual Std::Result<PipeChunk>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<PipeChunk>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<PipeChunk> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableChunk(task: futures::Task<Std::Result<PipeChunk> >, token: futures::CancellationToken) -> Std::Result<PipeChunk> {\n            let outcome = await futures::TryWithCancellation<Std::Result<PipeChunk> >(task, token);\n            if (outcome.IsNone()) {\n                return Std::Err<PipeChunk>(MakeProcessResultError(\n                    Error::cancelled, 0, \"process operation cancelled\"));\n            }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableChunk( task: futures::Task<Std::Result<PipeChunk> >, token: futures::CancellationToken ) -> Std::Result<PipeChunk> {\n            let outcome = await futures::TryWithCancellation<Std::Result<PipeChunk> >(task, token);\n            if (outcome.IsNone())\n            {\n                return Std::Err<PipeChunk>(MakeProcessResultError(Error::cancelled, 0, \"process operation cancelled\"));\n            }\n\n            return outcome.Value();\n        \n}",
       "usage": "Std::Processes::AwaitCancellableChunk(task, token)"
     },
     {
@@ -3193,7 +3203,7 @@
       "qualified": "Std::Processes::AwaitCancellableString",
       "signature": "async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 231,
+      "line": 313,
       "modifiers": [
         "async"
       ],
@@ -3238,7 +3248,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string> {\n            let outcome = await futures::TryWithCancellation<Std::Result<string> >(task, token);\n            if (outcome.IsNone()) {\n                return Std::Err<string>(MakeProcessResultError(\n                    Error::cancelled, 0, \"process operation cancelled\"));\n            }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string> {\n            let outcome = await futures::TryWithCancellation<Std::Result<string> >(task, token);\n            if (outcome.IsNone())\n            {\n                return Std::Err<string>(MakeProcessResultError(Error::cancelled, 0, \"process operation cancelled\"));\n            }\n\n            return outcome.Value();\n        \n}",
       "usage": "Std::Processes::AwaitCancellableString(task, token)"
     },
     {
@@ -3250,7 +3260,7 @@
       "qualified": "Std::Processes::AwaitCancellableSize",
       "signature": "async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 241,
+      "line": 324,
       "modifiers": [
         "async"
       ],
@@ -3295,7 +3305,7 @@
         "en": "Calling produces coroutine<Std::Result<usize>>; await observes the eventual Std::Result<usize>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<usize> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize> {\n            let outcome = await futures::TryWithCancellation<Std::Result<usize> >(task, token);\n            if (outcome.IsNone()) {\n                return Std::Err<usize>(MakeProcessResultError(\n                    Error::cancelled, 0, \"process operation cancelled\"));\n            }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize> {\n            let outcome = await futures::TryWithCancellation<Std::Result<usize> >(task, token);\n            if (outcome.IsNone())\n            {\n                return Std::Err<usize>(MakeProcessResultError(Error::cancelled, 0, \"process operation cancelled\"));\n            }\n\n            return outcome.Value();\n        \n}",
       "usage": "Std::Processes::AwaitCancellableSize(task, token)"
     },
     {
@@ -3307,7 +3317,7 @@
       "qualified": "Std::Processes::Process",
       "signature": "object Process",
       "visibility": "public",
-      "line": 251,
+      "line": 335,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3331,7 +3341,7 @@
       "qualified": "Std::Processes::Process::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 252,
+      "line": 337,
       "modifiers": [
         "private"
       ],
@@ -3357,7 +3367,7 @@
       "qualified": "Std::Processes::Process::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 253,
+      "line": 338,
       "modifiers": [
         "private"
       ],
@@ -3383,7 +3393,7 @@
       "qualified": "Std::Processes::Process::OnConstruct",
       "signature": "fn OnConstruct(handle: opaque)",
       "visibility": "public",
-      "line": 255,
+      "line": 340,
       "modifiers": [
         "public"
       ],
@@ -3429,7 +3439,7 @@
       "qualified": "Std::Processes::Process::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 260,
+      "line": 346,
       "modifiers": [
         "public"
       ],
@@ -3451,7 +3461,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.Close();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -3463,7 +3473,7 @@
       "qualified": "Std::Processes::Process::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 261,
+      "line": 351,
       "modifiers": [
         "public"
       ],
@@ -3485,7 +3495,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsClosed() -> bool {\n return self.closed; \n}",
+      "implementation": "fn IsClosed() -> bool {\n                return self.closed;\n            \n}",
       "usage": "receiver.IsClosed()"
     },
     {
@@ -3497,7 +3507,7 @@
       "qualified": "Std::Processes::Process::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 263,
+      "line": 356,
       "modifiers": [
         "public"
       ],
@@ -3519,7 +3529,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Close() {\n                if (not self.closed) {\n                    ProcessCloseNative(self.handle);\n                    self.closed = true;\n                }\n            \n}",
+      "implementation": "fn Close() {\n                if (not self.closed)\n                {\n                    ProcessCloseNative(self.handle);\n                    self.closed = true;\n                }\n            \n}",
       "usage": "receiver.Close()"
     },
     {
@@ -3531,7 +3541,7 @@
       "qualified": "Std::Processes::Process::ReadStdout",
       "signature": "fn ReadStdout(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 270,
+      "line": 365,
       "modifiers": [
         "public"
       ],
@@ -3565,7 +3575,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadStdout(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed) {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                mut bytes = \"\"; mut eof = false; mut error = Error::none;\n                mut nativeError = 0; mut message = \"\";\n                if (ProcessReadStdoutNative(self.handle, maximumBytes, ref bytes, ref eof,\n                        ref error, ref nativeError, ref message)) {\n                    return Std::Ok(PipeChunk(bytes, eof));\n                }\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "fn ReadStdout(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed)\n                {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                mut bytes = \"\";\n                mut eof = false;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                if (ProcessReadStdoutNative(self.handle, maximumBytes, ref bytes, ref eof,\n                    ref error, ref nativeError, ref message))\n                {\n                    return Std::Ok(PipeChunk(bytes, eof));\n                }\n\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.ReadStdout(maximumBytes)"
     },
     {
@@ -3577,7 +3587,7 @@
       "qualified": "Std::Processes::Process::ReadStderr",
       "signature": "fn ReadStderr(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 284,
+      "line": 386,
       "modifiers": [
         "public"
       ],
@@ -3611,7 +3621,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadStderr(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed) {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                mut bytes = \"\"; mut eof = false; mut error = Error::none;\n                mut nativeError = 0; mut message = \"\";\n                if (ProcessReadStderrNative(self.handle, maximumBytes, ref bytes, ref eof,\n                        ref error, ref nativeError, ref message)) {\n                    return Std::Ok(PipeChunk(bytes, eof));\n                }\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "fn ReadStderr(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed)\n                {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                mut bytes = \"\";\n                mut eof = false;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                if (ProcessReadStderrNative(self.handle, maximumBytes, ref bytes, ref eof,\n                    ref error, ref nativeError, ref message))\n                {\n                    return Std::Ok(PipeChunk(bytes, eof));\n                }\n\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.ReadStderr(maximumBytes)"
     },
     {
@@ -3623,7 +3633,7 @@
       "qualified": "Std::Processes::Process::WriteStdin",
       "signature": "fn WriteStdin(bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 298,
+      "line": 407,
       "modifiers": [
         "public"
       ],
@@ -3657,7 +3667,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteStdin(bytes: string) -> Std::Result<usize> {\n                if (self.closed) {\n                    return Std::Err<usize>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                mut written = 0usize; mut error = Error::none;\n                mut nativeError = 0; mut message = \"\";\n                if (ProcessWriteStdinNative(self.handle, bytes, ref written,\n                        ref error, ref nativeError, ref message)) {\n                    return Std::Ok(written);\n                }\n                return Std::Err<usize>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "fn WriteStdin(bytes: string) -> Std::Result<usize> {\n                if (self.closed)\n                {\n                    return Std::Err<usize>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                mut written = 0usize;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                if (ProcessWriteStdinNative(self.handle, bytes, ref written,\n                    ref error, ref nativeError, ref message))\n                {\n                    return Std::Ok(written);\n                }\n\n                return Std::Err<usize>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.WriteStdin(bytes)"
     },
     {
@@ -3669,7 +3679,7 @@
       "qualified": "Std::Processes::Process::CloseStdin",
       "signature": "fn CloseStdin() -> Std::UnitResult",
       "visibility": "public",
-      "line": 312,
+      "line": 427,
       "modifiers": [
         "public"
       ],
@@ -3691,7 +3701,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CloseStdin() -> Std::UnitResult {\n                if (self.closed) {\n                    return Std::ErrUnit(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                mut error = Error::none; mut nativeError = 0; mut message = \"\";\n                if (ProcessCloseStdinNative(self.handle, ref error, ref nativeError, ref message)) {\n                    return Std::OkUnit();\n                }\n                return Std::ErrUnit(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "fn CloseStdin() -> Std::UnitResult {\n                if (self.closed)\n                {\n                    return Std::ErrUnit(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                if (ProcessCloseStdinNative(self.handle, ref error, ref nativeError, ref message)) return Std::OkUnit();\n                return Std::ErrUnit(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.CloseStdin()"
     },
     {
@@ -3703,7 +3713,7 @@
       "qualified": "Std::Processes::Process::Wait",
       "signature": "fn Wait() -> Std::Result<i32>",
       "visibility": "public",
-      "line": 324,
+      "line": 441,
       "modifiers": [
         "public"
       ],
@@ -3725,7 +3735,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Wait() -> Std::Result<i32> {\n                if (self.closed) {\n                    return Std::Err<i32>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                mut exitCode = -1; mut error = Error::none;\n                mut nativeError = 0; mut message = \"\";\n                if (ProcessWaitNative(self.handle, ref exitCode, ref error, ref nativeError, ref message)) {\n                    return Std::Ok(exitCode);\n                }\n                return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "fn Wait() -> Std::Result<i32> {\n                if (self.closed)\n                {\n                    return Std::Err<i32>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                mut exitCode = -1;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                if (ProcessWaitNative(self.handle, ref exitCode, ref error, ref nativeError, ref message)) return Std::Ok(exitCode);\n                return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.Wait()"
     },
     {
@@ -3737,7 +3747,7 @@
       "qualified": "Std::Processes::Process::IsRunning",
       "signature": "fn IsRunning() -> Std::Result<bool>",
       "visibility": "public",
-      "line": 337,
+      "line": 456,
       "modifiers": [
         "public"
       ],
@@ -3759,7 +3769,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn IsRunning() -> Std::Result<bool> {\n                if (self.closed) {\n                    return Std::Err<bool>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                mut running = false; mut error = Error::none;\n                mut nativeError = 0; mut message = \"\";\n                if (ProcessIsRunningNative(self.handle, ref running, ref error, ref nativeError, ref message)) {\n                    return Std::Ok(running);\n                }\n                return Std::Err<bool>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "fn IsRunning() -> Std::Result<bool> {\n                if (self.closed)\n                {\n                    return Std::Err<bool>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                mut running = false;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                if (ProcessIsRunningNative(self.handle, ref running, ref error, ref nativeError, ref message)) return Std::Ok(running);\n                return Std::Err<bool>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.IsRunning()"
     },
     {
@@ -3771,7 +3781,7 @@
       "qualified": "Std::Processes::Process::Terminate",
       "signature": "fn Terminate() -> Std::UnitResult",
       "visibility": "public",
-      "line": 350,
+      "line": 471,
       "modifiers": [
         "public"
       ],
@@ -3793,7 +3803,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Terminate() -> Std::UnitResult {\n                if (self.closed) {\n                    return Std::ErrUnit(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                mut error = Error::none; mut nativeError = 0; mut message = \"\";\n                if (ProcessTerminateNative(self.handle, ref error, ref nativeError, ref message)) {\n                    return Std::OkUnit();\n                }\n                return Std::ErrUnit(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "fn Terminate() -> Std::UnitResult {\n                if (self.closed)\n                {\n                    return Std::ErrUnit(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                if (ProcessTerminateNative(self.handle, ref error, ref nativeError, ref message)) return Std::OkUnit();\n                return Std::ErrUnit(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.Terminate()"
     },
     {
@@ -3805,7 +3815,7 @@
       "qualified": "Std::Processes::Process::ReadStdoutAsync",
       "signature": "async fn ReadStdoutAsync(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 362,
+      "line": 485,
       "modifiers": [
         "public",
         "async"
@@ -3840,7 +3850,7 @@
         "en": "Calling produces coroutine<Std::Result<PipeChunk>>; await observes the eventual Std::Result<PipeChunk>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<PipeChunk>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<PipeChunk> değerini gözler."
       },
-      "implementation": "async fn ReadStdoutAsync(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed) {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                let payload = await ProcessReadStdoutAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false; mut bytes = \"\"; mut eof = false;\n                mut error = Error::none; mut nativeError = 0; mut message = \"\";\n                DecodeStreamAsyncNative(payload, ref succeeded, ref bytes, ref eof,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) { return Std::Ok(PipeChunk(bytes, eof)); }\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "async fn ReadStdoutAsync(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed)\n                {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                let payload = await ProcessReadStdoutAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false;\n                mut bytes = \"\";\n                mut eof = false;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                DecodeStreamAsyncNative(payload, ref succeeded, ref bytes, ref eof,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) return Std::Ok(PipeChunk(bytes, eof));\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.ReadStdoutAsync(maximumBytes)"
     },
     {
@@ -3852,7 +3862,7 @@
       "qualified": "Std::Processes::Process::ReadStderrAsync",
       "signature": "async fn ReadStderrAsync(maximumBytes: usize) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 376,
+      "line": 505,
       "modifiers": [
         "public",
         "async"
@@ -3887,7 +3897,7 @@
         "en": "Calling produces coroutine<Std::Result<PipeChunk>>; await observes the eventual Std::Result<PipeChunk>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<PipeChunk>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<PipeChunk> değerini gözler."
       },
-      "implementation": "async fn ReadStderrAsync(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed) {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                let payload = await ProcessReadStderrAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false; mut bytes = \"\"; mut eof = false;\n                mut error = Error::none; mut nativeError = 0; mut message = \"\";\n                DecodeStreamAsyncNative(payload, ref succeeded, ref bytes, ref eof,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) { return Std::Ok(PipeChunk(bytes, eof)); }\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "async fn ReadStderrAsync(maximumBytes: usize) -> Std::Result<PipeChunk> {\n                if (self.closed)\n                {\n                    return Std::Err<PipeChunk>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                let payload = await ProcessReadStderrAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false;\n                mut bytes = \"\";\n                mut eof = false;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                DecodeStreamAsyncNative(payload, ref succeeded, ref bytes, ref eof,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) return Std::Ok(PipeChunk(bytes, eof));\n                return Std::Err<PipeChunk>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.ReadStderrAsync(maximumBytes)"
     },
     {
@@ -3899,7 +3909,7 @@
       "qualified": "Std::Processes::Process::ReadAllStdoutAsync",
       "signature": "async fn ReadAllStdoutAsync() -> Std::Result<string>",
       "visibility": "public",
-      "line": 390,
+      "line": 525,
       "modifiers": [
         "public",
         "async"
@@ -3922,7 +3932,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn ReadAllStdoutAsync() -> Std::Result<string> {\n                mut output = \"\";\n                while (true) {\n                    let next = await self.ReadStdoutAsync(4096usize);\n                    if (next.IsError()) { return Std::Err<string>(next.ErrorValue()); }\n                    output += next.Value().bytes;\n                    if (next.Value().eof) { return Std::Ok(output); }\n                }\n                return Std::Ok(output);\n            \n}",
+      "implementation": "async fn ReadAllStdoutAsync() -> Std::Result<string> {\n                mut output = \"\";\n                while (true)\n                {\n                    let next = await self.ReadStdoutAsync(4096usize);\n                    if (next.IsError()) return Std::Err<string>(next.ErrorValue());\n                    output += next.Value().bytes;\n                    if (next.Value().eof) return Std::Ok(output);\n                }\n\n                return Std::Ok(output);\n            \n}",
       "usage": "receiver.ReadAllStdoutAsync()"
     },
     {
@@ -3934,7 +3944,7 @@
       "qualified": "Std::Processes::Process::ReadAllStderrAsync",
       "signature": "async fn ReadAllStderrAsync() -> Std::Result<string>",
       "visibility": "public",
-      "line": 401,
+      "line": 539,
       "modifiers": [
         "public",
         "async"
@@ -3957,7 +3967,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn ReadAllStderrAsync() -> Std::Result<string> {\n                mut output = \"\";\n                while (true) {\n                    let next = await self.ReadStderrAsync(4096usize);\n                    if (next.IsError()) { return Std::Err<string>(next.ErrorValue()); }\n                    output += next.Value().bytes;\n                    if (next.Value().eof) { return Std::Ok(output); }\n                }\n                return Std::Ok(output);\n            \n}",
+      "implementation": "async fn ReadAllStderrAsync() -> Std::Result<string> {\n                mut output = \"\";\n                while (true)\n                {\n                    let next = await self.ReadStderrAsync(4096usize);\n                    if (next.IsError()) return Std::Err<string>(next.ErrorValue());\n                    output += next.Value().bytes;\n                    if (next.Value().eof) return Std::Ok(output);\n                }\n\n                return Std::Ok(output);\n            \n}",
       "usage": "receiver.ReadAllStderrAsync()"
     },
     {
@@ -3969,7 +3979,7 @@
       "qualified": "Std::Processes::Process::WriteStdinAsync",
       "signature": "async fn WriteStdinAsync(bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 412,
+      "line": 553,
       "modifiers": [
         "public",
         "async"
@@ -4004,7 +4014,7 @@
         "en": "Calling produces coroutine<Std::Result<usize>>; await observes the eventual Std::Result<usize>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<usize> değerini gözler."
       },
-      "implementation": "async fn WriteStdinAsync(bytes: string) -> Std::Result<usize> {\n                if (self.closed) {\n                    return Std::Err<usize>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                let payload = await ProcessWriteStdinAsyncNative(self.handle, bytes);\n                mut succeeded = false; mut written = 0usize;\n                mut error = Error::none; mut nativeError = 0; mut message = \"\";\n                DecodeWriteAsyncNative(payload, ref succeeded, ref written,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) { return Std::Ok(written); }\n                return Std::Err<usize>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "async fn WriteStdinAsync(bytes: string) -> Std::Result<usize> {\n                if (self.closed)\n                {\n                    return Std::Err<usize>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                let payload = await ProcessWriteStdinAsyncNative(self.handle, bytes);\n                mut succeeded = false;\n                mut written = 0usize;\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                DecodeWriteAsyncNative(payload, ref succeeded, ref written,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) return Std::Ok(written);\n                return Std::Err<usize>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.WriteStdinAsync(bytes)"
     },
     {
@@ -4016,7 +4026,7 @@
       "qualified": "Std::Processes::Process::WaitAsync",
       "signature": "async fn WaitAsync() -> Std::Result<i32>",
       "visibility": "public",
-      "line": 426,
+      "line": 572,
       "modifiers": [
         "public",
         "async"
@@ -4039,7 +4049,7 @@
         "en": "Calling produces coroutine<Std::Result<i32>>; await observes the eventual Std::Result<i32>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<i32>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<i32> değerini gözler."
       },
-      "implementation": "async fn WaitAsync() -> Std::Result<i32> {\n                if (self.closed) {\n                    return Std::Err<i32>(MakeProcessResultError(\n                        Error::process_closed, 0, \"process is closed\"));\n                }\n                let payload = await ProcessWaitAsyncNative(self.handle);\n                mut succeeded = false; mut exitCode = -1; mut output = \"\";\n                mut error = Error::none; mut nativeError = 0; mut message = \"\";\n                DecodeAsyncNative(payload, ref succeeded, ref exitCode, ref output,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) { return Std::Ok(exitCode); }\n                return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n            \n}",
+      "implementation": "async fn WaitAsync() -> Std::Result<i32> {\n                if (self.closed)\n                {\n                    return Std::Err<i32>(MakeProcessResultError(Error::process_closed, 0, \"process is closed\"));\n                }\n\n                let payload = await ProcessWaitAsyncNative(self.handle);\n                mut succeeded = false;\n                mut exitCode = -1;\n                mut output = \"\";\n                mut error = Error::none;\n                mut nativeError = 0;\n                mut message = \"\";\n                DecodeAsyncNative(payload, ref succeeded, ref exitCode, ref output,\n                    ref error, ref nativeError, ref message);\n                if (succeeded) return Std::Ok(exitCode);\n                return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n            \n}",
       "usage": "receiver.WaitAsync()"
     },
     {
@@ -4051,7 +4061,7 @@
       "qualified": "Std::Processes::Process::ReadStdoutAsync",
       "signature": "async fn ReadStdoutAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 440,
+      "line": 592,
       "modifiers": [
         "public",
         "async"
@@ -4097,7 +4107,7 @@
         "en": "Calling produces coroutine<Std::Result<PipeChunk>>; await observes the eventual Std::Result<PipeChunk>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<PipeChunk>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<PipeChunk> değerini gözler."
       },
-      "implementation": "async fn ReadStdoutAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk> {\n                return await AwaitCancellableChunk(\n                    self.ReadStdoutAsync(maximumBytes), token);\n            \n}",
+      "implementation": "async fn ReadStdoutAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk> {\n                return await AwaitCancellableChunk(self.ReadStdoutAsync(maximumBytes), token);\n            \n}",
       "usage": "receiver.ReadStdoutAsync(maximumBytes, token)"
     },
     {
@@ -4109,7 +4119,7 @@
       "qualified": "Std::Processes::Process::ReadStderrAsync",
       "signature": "async fn ReadStderrAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk>",
       "visibility": "public",
-      "line": 446,
+      "line": 597,
       "modifiers": [
         "public",
         "async"
@@ -4155,7 +4165,7 @@
         "en": "Calling produces coroutine<Std::Result<PipeChunk>>; await observes the eventual Std::Result<PipeChunk>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<PipeChunk>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<PipeChunk> değerini gözler."
       },
-      "implementation": "async fn ReadStderrAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk> {\n                return await AwaitCancellableChunk(\n                    self.ReadStderrAsync(maximumBytes), token);\n            \n}",
+      "implementation": "async fn ReadStderrAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<PipeChunk> {\n                return await AwaitCancellableChunk(self.ReadStderrAsync(maximumBytes), token);\n            \n}",
       "usage": "receiver.ReadStderrAsync(maximumBytes, token)"
     },
     {
@@ -4165,9 +4175,9 @@
       "name": "ReadAllStdoutAsync",
       "owner": "Std::Processes::Process",
       "qualified": "Std::Processes::Process::ReadAllStdoutAsync",
-      "signature": "async fn ReadAllStdoutAsync( token: futures::CancellationToken) -> Std::Result<string>",
+      "signature": "async fn ReadAllStdoutAsync(token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 452,
+      "line": 602,
       "modifiers": [
         "public",
         "async"
@@ -4202,7 +4212,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn ReadAllStdoutAsync( token: futures::CancellationToken) -> Std::Result<string> {\n                return await AwaitCancellableString(self.ReadAllStdoutAsync(), token);\n            \n}",
+      "implementation": "async fn ReadAllStdoutAsync(token: futures::CancellationToken) -> Std::Result<string> {\n                return await AwaitCancellableString(self.ReadAllStdoutAsync(), token);\n            \n}",
       "usage": "receiver.ReadAllStdoutAsync(token)"
     },
     {
@@ -4212,9 +4222,9 @@
       "name": "ReadAllStderrAsync",
       "owner": "Std::Processes::Process",
       "qualified": "Std::Processes::Process::ReadAllStderrAsync",
-      "signature": "async fn ReadAllStderrAsync( token: futures::CancellationToken) -> Std::Result<string>",
+      "signature": "async fn ReadAllStderrAsync(token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 457,
+      "line": 607,
       "modifiers": [
         "public",
         "async"
@@ -4249,7 +4259,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn ReadAllStderrAsync( token: futures::CancellationToken) -> Std::Result<string> {\n                return await AwaitCancellableString(self.ReadAllStderrAsync(), token);\n            \n}",
+      "implementation": "async fn ReadAllStderrAsync(token: futures::CancellationToken) -> Std::Result<string> {\n                return await AwaitCancellableString(self.ReadAllStderrAsync(), token);\n            \n}",
       "usage": "receiver.ReadAllStderrAsync(token)"
     },
     {
@@ -4261,7 +4271,7 @@
       "qualified": "Std::Processes::Process::WriteStdinAsync",
       "signature": "async fn WriteStdinAsync(bytes: string, token: futures::CancellationToken) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 462,
+      "line": 612,
       "modifiers": [
         "public",
         "async"
@@ -4317,9 +4327,9 @@
       "name": "WaitAsync",
       "owner": "Std::Processes::Process",
       "qualified": "Std::Processes::Process::WaitAsync",
-      "signature": "async fn WaitAsync( token: futures::CancellationToken) -> Std::Result<i32>",
+      "signature": "async fn WaitAsync(token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 467,
+      "line": 617,
       "modifiers": [
         "public",
         "async"
@@ -4354,7 +4364,7 @@
         "en": "Calling produces coroutine<Std::Result<i32>>; await observes the eventual Std::Result<i32>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<i32>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<i32> değerini gözler."
       },
-      "implementation": "async fn WaitAsync( token: futures::CancellationToken) -> Std::Result<i32> {\n                return await AwaitCancellableI32(self.WaitAsync(), token);\n            \n}",
+      "implementation": "async fn WaitAsync(token: futures::CancellationToken) -> Std::Result<i32> {\n                return await AwaitCancellableI32(self.WaitAsync(), token);\n            \n}",
       "usage": "receiver.WaitAsync(token)"
     },
     {
@@ -4366,7 +4376,7 @@
       "qualified": "Std::Processes::Spawn",
       "signature": "fn Spawn(command: string, args: string[], workingDirectory: string) -> Std::Result<Process>",
       "visibility": "public",
-      "line": 473,
+      "line": 623,
       "modifiers": [],
       "description": {
         "en": "Start owned work or a child process according to the declared module.",
@@ -4420,7 +4430,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Spawn(command: string, args: string[], workingDirectory: string) -> Std::Result<Process> {\n            mut handle: opaque? = null; mut error = Error::none;\n            mut nativeError = 0; mut message = \"\";\n            if (SpawnNative(command, args, workingDirectory, ref handle,\n                    ref error, ref nativeError, ref message)) {\n                if (handle != null) { return Std::Ok(Process(handle)); }\n            }\n            return Std::Err<Process>(MakeProcessResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Spawn(command: string, args: string[], workingDirectory: string) -> Std::Result<Process> {\n            mut handle: opaque? = null;\n            mut error = Error::none;\n            mut nativeError = 0;\n            mut message = \"\";\n            if (SpawnNative(command, args, workingDirectory, ref handle,\n                ref error, ref nativeError, ref message))\n            {\n                if (handle != null) return Std::Ok(Process(handle));\n            }\n\n            return Std::Err<Process>(MakeProcessResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Processes::Spawn(command, args, workingDirectory)"
     },
     {
@@ -4432,7 +4442,7 @@
       "qualified": "Std::Processes::Spawn",
       "signature": "fn Spawn(command: string, args: string[]) -> Std::Result<Process>",
       "visibility": "public",
-      "line": 483,
+      "line": 638,
       "modifiers": [],
       "description": {
         "en": "Start owned work or a child process according to the declared module.",
@@ -4487,7 +4497,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 487,
+      "line": 643,
       "modifiers": [
         "async"
       ],
@@ -4543,7 +4553,7 @@
         "en": "Calling produces coroutine<Std::Result<i32>>; await observes the eventual Std::Result<i32>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<i32>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<i32> değerini gözler."
       },
-      "implementation": "async fn RunAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<i32> {\n            let payload = await RunAsyncNative(command, args, workingDirectory);\n            mut succeeded = false; mut exitCode = 0; mut output = \"\";\n            mut error = Error::none; mut nativeError = 0; mut message = \"\";\n            DecodeAsyncNative(payload, ref succeeded, ref exitCode, ref output,\n                ref error, ref nativeError, ref message);\n            if (succeeded) { return Std::Ok<i32>(exitCode); }\n            return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n        \n}",
+      "implementation": "async fn RunAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<i32> {\n            let payload = await RunAsyncNative(command, args, workingDirectory);\n            mut succeeded = false;\n            mut exitCode = 0;\n            mut output = \"\";\n            mut error = Error::none;\n            mut nativeError = 0;\n            mut message = \"\";\n            DecodeAsyncNative(payload, ref succeeded, ref exitCode, ref output,\n                ref error, ref nativeError, ref message);\n            if (succeeded) return Std::Ok<i32>(exitCode);\n            return Std::Err<i32>(MakeProcessResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Processes::RunAsync(command, args, workingDirectory)"
     },
     {
@@ -4555,7 +4565,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[]) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 497,
+      "line": 658,
       "modifiers": [
         "async"
       ],
@@ -4612,7 +4622,7 @@
       "qualified": "Std::Processes::CaptureAsync",
       "signature": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 501,
+      "line": 663,
       "modifiers": [
         "async"
       ],
@@ -4668,7 +4678,7 @@
         "en": "Calling produces coroutine<Std::Result<Output>>; await observes the eventual Std::Result<Output>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Output>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Output> değerini gözler."
       },
-      "implementation": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<Output> {\n            let payload = await CaptureAsyncNative(command, args, workingDirectory);\n            mut succeeded = false; mut exitCode = 0; mut output = \"\";\n            mut error = Error::none; mut nativeError = 0; mut message = \"\";\n            DecodeAsyncNative(payload, ref succeeded, ref exitCode, ref output,\n                ref error, ref nativeError, ref message);\n            if (not succeeded) { return Std::Err<Output>(MakeProcessResultError(error, nativeError, message)); }\n            mut value = Output();\n            value.exitCode = exitCode;\n            value.text = output;\n            return Std::Ok<Output>(value);\n        \n}",
+      "implementation": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string) -> Std::Result<Output> {\n            let payload = await CaptureAsyncNative(command, args, workingDirectory);\n            mut succeeded = false;\n            mut exitCode = 0;\n            mut output = \"\";\n            mut error = Error::none;\n            mut nativeError = 0;\n            mut message = \"\";\n            DecodeAsyncNative(payload, ref succeeded, ref exitCode, ref output,\n                ref error, ref nativeError, ref message);\n            if (not succeeded) return Std::Err<Output>(MakeProcessResultError(error, nativeError, message));\n            mut value = Output();\n            value.exitCode = exitCode;\n            value.text = output;\n            return Std::Ok<Output>(value);\n        \n}",
       "usage": "Std::Processes::CaptureAsync(command, args, workingDirectory)"
     },
     {
@@ -4680,7 +4690,7 @@
       "qualified": "Std::Processes::CaptureAsync",
       "signature": "async fn CaptureAsync(command: string, args: string[]) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 514,
+      "line": 681,
       "modifiers": [
         "async"
       ],
@@ -4737,7 +4747,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 518,
+      "line": 686,
       "modifiers": [
         "async"
       ],
@@ -4804,7 +4814,7 @@
         "en": "Calling produces coroutine<Std::Result<i32>>; await observes the eventual Std::Result<i32>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<i32>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<i32> değerini gözler."
       },
-      "implementation": "async fn RunAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<i32> {\n            return await AwaitCancellableI32(\n                RunAsync(command, args, workingDirectory), token);\n        \n}",
+      "implementation": "async fn RunAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<i32> {\n            return await AwaitCancellableI32(RunAsync(command, args, workingDirectory), token);\n        \n}",
       "usage": "Std::Processes::RunAsync(command, args, workingDirectory, token)"
     },
     {
@@ -4816,7 +4826,7 @@
       "qualified": "Std::Processes::RunAsync",
       "signature": "async fn RunAsync(command: string, args: string[], token: futures::CancellationToken) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 524,
+      "line": 691,
       "modifiers": [
         "async"
       ],
@@ -4882,9 +4892,9 @@
       "name": "CaptureAsync",
       "owner": "Std::Processes",
       "qualified": "Std::Processes::CaptureAsync",
-      "signature": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<Output>",
+      "signature": "async fn CaptureAsync( command: string, args: string[], workingDirectory: string, token: futures::CancellationToken ) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 529,
+      "line": 696,
       "modifiers": [
         "async"
       ],
@@ -4951,7 +4961,7 @@
         "en": "Calling produces coroutine<Std::Result<Output>>; await observes the eventual Std::Result<Output>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Output>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Output> değerini gözler."
       },
-      "implementation": "async fn CaptureAsync(command: string, args: string[], workingDirectory: string, token: futures::CancellationToken) -> Std::Result<Output> {\n            return await AwaitCancellableOutput(\n                CaptureAsync(command, args, workingDirectory), token);\n        \n}",
+      "implementation": "async fn CaptureAsync( command: string, args: string[], workingDirectory: string, token: futures::CancellationToken ) -> Std::Result<Output> {\n            return await AwaitCancellableOutput(CaptureAsync(command, args, workingDirectory), token);\n        \n}",
       "usage": "Std::Processes::CaptureAsync(command, args, workingDirectory, token)"
     },
     {
@@ -4963,7 +4973,7 @@
       "qualified": "Std::Processes::CaptureAsync",
       "signature": "async fn CaptureAsync(command: string, args: string[], token: futures::CancellationToken) -> Std::Result<Output>",
       "visibility": "public",
-      "line": 535,
+      "line": 706,
       "modifiers": [
         "async"
       ],
@@ -5031,7 +5041,7 @@
       "qualified": "Std::ProcessError",
       "signature": "type ProcessError = Processes::Error",
       "visibility": "public",
-      "line": 540,
+      "line": 712,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -5055,7 +5065,7 @@
       "qualified": "Std::ProcessOutput",
       "signature": "type ProcessOutput = Processes::Output",
       "visibility": "public",
-      "line": 541,
+      "line": 714,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -5079,7 +5089,7 @@
       "qualified": "Std::ProcessPipeChunk",
       "signature": "type ProcessPipeChunk = Processes::PipeChunk",
       "visibility": "public",
-      "line": 542,
+      "line": 716,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -5103,7 +5113,7 @@
       "qualified": "Std::Process",
       "signature": "type Process = Processes::Process",
       "visibility": "public",
-      "line": 543,
+      "line": 718,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

@@ -2,7 +2,7 @@
   "name": "Regex",
   "baseline": "0.21.2",
   "sourcePath": "std/Regex.wio",
-  "sourceSha256": "d442d2b3e66361c61bc71e3b6fc5eb9def8e5fff931319c326b1cd88fde51831",
+  "sourceSha256": "fc6cebd76c3b3ecdbb12085a055f9e878454c882b94f51aa8677cd2c8da2c644",
   "overview": {
     "en": "Regular-expression matching/search/replacement/splitting, detailed captures and bounded-safety helpers.",
     "tr": "Regex eşleme/arama/değiştirme/bölme, ayrıntılı capture ve sınırlı güvenlik yardımcıları."
@@ -48,7 +48,7 @@
       "qualified": "Std::RegularExpressions",
       "signature": "realm RegularExpressions",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::RegularExpressions::Error",
       "signature": "enum Error",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -96,7 +96,7 @@
       "qualified": "Std::RegularExpressions::Error::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -120,7 +120,7 @@
       "qualified": "Std::RegularExpressions::Error::invalid_pattern",
       "signature": "invalid_pattern = 1u8",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -144,7 +144,7 @@
       "qualified": "Std::RegularExpressions::Error::runtime_error",
       "signature": "runtime_error = 2u8",
       "visibility": "public",
-      "line": 11,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -168,7 +168,7 @@
       "qualified": "Std::RegularExpressions::Error::limit_exceeded",
       "signature": "limit_exceeded = 3u8",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -192,7 +192,7 @@
       "qualified": "Std::RegularExpressions::Capture",
       "signature": "component Capture",
       "visibility": "public",
-      "line": 15,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -216,8 +216,10 @@
       "qualified": "Std::RegularExpressions::Capture::matched",
       "signature": "matched: bool",
       "visibility": "public",
-      "line": 16,
-      "modifiers": [],
+      "line": 20,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -240,8 +242,10 @@
       "qualified": "Std::RegularExpressions::Capture::byteIndex",
       "signature": "byteIndex: usize",
       "visibility": "public",
-      "line": 17,
-      "modifiers": [],
+      "line": 21,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -264,8 +268,10 @@
       "qualified": "Std::RegularExpressions::Capture::byteLength",
       "signature": "byteLength: usize",
       "visibility": "public",
-      "line": 18,
-      "modifiers": [],
+      "line": 22,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -288,8 +294,10 @@
       "qualified": "Std::RegularExpressions::Capture::value",
       "signature": "value: string",
       "visibility": "public",
-      "line": 19,
-      "modifiers": [],
+      "line": 23,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -312,7 +320,7 @@
       "qualified": "Std::RegularExpressions::Match",
       "signature": "component Match",
       "visibility": "public",
-      "line": 22,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -336,8 +344,10 @@
       "qualified": "Std::RegularExpressions::Match::found",
       "signature": "found: bool",
       "visibility": "public",
-      "line": 23,
-      "modifiers": [],
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -360,8 +370,10 @@
       "qualified": "Std::RegularExpressions::Match::index",
       "signature": "index: usize",
       "visibility": "public",
-      "line": 24,
-      "modifiers": [],
+      "line": 29,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -384,8 +396,10 @@
       "qualified": "Std::RegularExpressions::Match::length",
       "signature": "length: usize",
       "visibility": "public",
-      "line": 25,
-      "modifiers": [],
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -408,8 +422,10 @@
       "qualified": "Std::RegularExpressions::Match::value",
       "signature": "value: string",
       "visibility": "public",
-      "line": 26,
-      "modifiers": [],
+      "line": 31,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -432,8 +448,10 @@
       "qualified": "Std::RegularExpressions::Match::groups",
       "signature": "groups: string[]",
       "visibility": "public",
-      "line": 27,
-      "modifiers": [],
+      "line": 32,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -456,8 +474,10 @@
       "qualified": "Std::RegularExpressions::Match::captures",
       "signature": "captures: Capture[]",
       "visibility": "public",
-      "line": 28,
-      "modifiers": [],
+      "line": 33,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -480,7 +500,7 @@
       "qualified": "Std::RegularExpressions::ErrorName",
       "signature": "fn ErrorName(error: Error) -> string",
       "visibility": "public",
-      "line": 32,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Map the module's error discriminator to a readable name.",
@@ -524,7 +544,7 @@
       "qualified": "Std::RegularExpressions::ErrorCode",
       "signature": "fn ErrorCode(error: Error) -> i32",
       "visibility": "public",
-      "line": 35,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
@@ -566,9 +586,9 @@
       "name": "TryIsMatchNative",
       "owner": "Std::RegularExpressions",
       "qualified": "Std::RegularExpressions::TryIsMatchNative",
-      "signature": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string) -> bool",
+      "signature": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Test regex matching while preserving invalid-pattern errors. Inspect status and output parameters.",
@@ -655,7 +675,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string) -> bool;",
+      "implementation": "fn TryIsMatchNative( input: string, pattern: string, ignoreCase: bool, matched: ref bool, error: ref Error, message: ref string ) -> bool;",
       "usage": "Std::RegularExpressions::TryIsMatchNative(input, pattern, ignoreCase, matched, error, message)"
     },
     {
@@ -665,9 +685,9 @@
       "name": "TryFindNative",
       "owner": "Std::RegularExpressions",
       "qualified": "Std::RegularExpressions::TryFindNative",
-      "signature": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string) -> bool",
+      "signature": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Search for a matching value using this overload's absence contract. Inspect status and output parameters.",
@@ -798,7 +818,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string) -> bool;",
+      "implementation": "fn TryFindNative( input: string, pattern: string, ignoreCase: bool, found: ref bool, index: ref usize, length: ref usize, value: ref string, groups: ref string[], error: ref Error, message: ref string ) -> bool;",
       "usage": "Std::RegularExpressions::TryFindNative(input, pattern, ignoreCase, found, index, length, value, groups, error, message)"
     },
     {
@@ -808,9 +828,9 @@
       "name": "TryFindAllNative",
       "owner": "Std::RegularExpressions",
       "qualified": "Std::RegularExpressions::TryFindAllNative",
-      "signature": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string) -> bool",
+      "signature": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 60,
+      "line": 67,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Find matches according to the declared result/capture contract. Inspect status and output parameters.",
@@ -897,7 +917,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string) -> bool;",
+      "implementation": "fn TryFindAllNative( input: string, pattern: string, ignoreCase: bool, matches: ref string[], error: ref Error, message: ref string ) -> bool;",
       "usage": "Std::RegularExpressions::TryFindAllNative(input, pattern, ignoreCase, matches, error, message)"
     },
     {
@@ -907,9 +927,9 @@
       "name": "TryFindAllDetailedNative",
       "owner": "Std::RegularExpressions",
       "qualified": "Std::RegularExpressions::TryFindAllDetailedNative",
-      "signature": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string) -> bool",
+      "signature": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 69,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Return detailed regex matches and captures. Inspect status and output parameters.",
@@ -1095,7 +1115,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string) -> bool;",
+      "implementation": "fn TryFindAllDetailedNative( input: string, pattern: string, ignoreCase: bool, maxMatches: usize, maxCaptureGroups: usize, values: ref string[], indices: ref usize[], lengths: ref usize[], captureValues: ref string[], captureIndices: ref usize[], captureLengths: ref usize[], captureMatched: ref u8[], captureCounts: ref usize[], error: ref Error, message: ref string ) -> bool;",
       "usage": "Std::RegularExpressions::TryFindAllDetailedNative(input, pattern, ignoreCase, maxMatches, maxCaptureGroups, values, indices, lengths, captureValues, captureIndices, captureLengths, captureMatched, captureCounts, error, message)"
     },
     {
@@ -1105,9 +1125,9 @@
       "name": "TryReplaceNative",
       "owner": "Std::RegularExpressions",
       "qualified": "Std::RegularExpressions::TryReplaceNative",
-      "signature": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string) -> bool",
+      "signature": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 87,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Produce or apply the replacement according to this overload's receiver/result contract. Inspect status and output parameters.",
@@ -1205,7 +1225,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string) -> bool;",
+      "implementation": "fn TryReplaceNative( input: string, pattern: string, replacement: string, ignoreCase: bool, output: ref string, error: ref Error, message: ref string ) -> bool;",
       "usage": "Std::RegularExpressions::TryReplaceNative(input, pattern, replacement, ignoreCase, output, error, message)"
     },
     {
@@ -1215,9 +1235,9 @@
       "name": "TrySplitNative",
       "owner": "Std::RegularExpressions",
       "qualified": "Std::RegularExpressions::TrySplitNative",
-      "signature": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string) -> bool",
+      "signature": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 97,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Split contents according to the declared delimiter/pattern contract. Inspect status and output parameters.",
@@ -1304,7 +1324,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string) -> bool;",
+      "implementation": "fn TrySplitNative( input: string, pattern: string, ignoreCase: bool, output: ref string[], error: ref Error, message: ref string ) -> bool;",
       "usage": "Std::RegularExpressions::TrySplitNative(input, pattern, ignoreCase, output, error, message)"
     },
     {
@@ -1316,7 +1336,7 @@
       "qualified": "Std::RegularExpressions::Escape",
       "signature": "fn Escape(value: string) -> string",
       "visibility": "public",
-      "line": 106,
+      "line": 117,
       "modifiers": [],
       "description": {
         "en": "Escape text for the module's regex/JSON syntax.",
@@ -1360,7 +1380,7 @@
       "qualified": "Std::RegularExpressions::PatternLooksSafe",
       "signature": "fn PatternLooksSafe(pattern: string) -> bool",
       "visibility": "public",
-      "line": 109,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Apply a heuristic regex-pattern safety check, not a proof of bounded execution.",
@@ -1404,7 +1424,7 @@
       "qualified": "Std::RegularExpressions::Limits",
       "signature": "component Limits",
       "visibility": "public",
-      "line": 111,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -1428,8 +1448,10 @@
       "qualified": "Std::RegularExpressions::Limits::maxInputBytes",
       "signature": "maxInputBytes: usize",
       "visibility": "public",
-      "line": 112,
-      "modifiers": [],
+      "line": 124,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1452,8 +1474,10 @@
       "qualified": "Std::RegularExpressions::Limits::maxPatternBytes",
       "signature": "maxPatternBytes: usize",
       "visibility": "public",
-      "line": 113,
-      "modifiers": [],
+      "line": 125,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1476,8 +1500,10 @@
       "qualified": "Std::RegularExpressions::Limits::maxMatches",
       "signature": "maxMatches: usize",
       "visibility": "public",
-      "line": 114,
-      "modifiers": [],
+      "line": 126,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1500,8 +1526,10 @@
       "qualified": "Std::RegularExpressions::Limits::maxCaptureGroups",
       "signature": "maxCaptureGroups: usize",
       "visibility": "public",
-      "line": 115,
-      "modifiers": [],
+      "line": 127,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -1524,7 +1552,7 @@
       "qualified": "Std::RegularExpressions::DefaultLimits",
       "signature": "fn DefaultLimits() -> Limits",
       "visibility": "public",
-      "line": 118,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Construct the module's default operation limits.",
@@ -1556,7 +1584,7 @@
       "qualified": "Std::RegularExpressions::CheckSafety",
       "signature": "fn CheckSafety(input: string, pattern: string, limits: Limits) -> Std::UnitResult",
       "visibility": "public",
-      "line": 127,
+      "line": 140,
       "modifiers": [],
       "description": {
         "en": "Validate a pattern/input against the declared limits.",
@@ -1610,7 +1638,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CheckSafety(input: string, pattern: string, limits: Limits) -> Std::UnitResult {\n            if (input.Count() > limits.maxInputBytes or pattern.Count() > limits.maxPatternBytes) {\n                return Std::ErrUnit(Std::MakeResultError(\n                    Std::ResultDomain::runtime, 3, \"Regular-expression input limit exceeded.\"));\n            }\n            if (not PatternLooksSafe(pattern)) {\n                return Std::ErrUnit(Std::MakeResultError(\n                    Std::ResultDomain::runtime, 4, \"Potentially unsafe regular-expression pattern rejected.\"));\n            }\n            return Std::OkUnit();\n        \n}",
+      "implementation": "fn CheckSafety(input: string, pattern: string, limits: Limits) -> Std::UnitResult {\n            if (input.Count() > limits.maxInputBytes or pattern.Count() > limits.maxPatternBytes)\n            {\n                return Std::ErrUnit(Std::MakeResultError(Std::ResultDomain::runtime, 3, \"Regular-expression input limit exceeded.\"));\n            }\n\n            if (not PatternLooksSafe(pattern))\n            {\n                return Std::ErrUnit(\n                    Std::MakeResultError(Std::ResultDomain::runtime, 4, \"Potentially unsafe regular-expression pattern rejected.\")\n                );\n            }\n\n            return Std::OkUnit();\n        \n}",
       "usage": "Std::RegularExpressions::CheckSafety(input, pattern, limits)"
     },
     {
@@ -1622,7 +1650,7 @@
       "qualified": "Std::RegularExpressions::IsMatchSafe",
       "signature": "fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 139,
+      "line": 157,
       "modifiers": [],
       "description": {
         "en": "Apply declared regex safety limits before matching.",
@@ -1676,7 +1704,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> Std::Result<bool> {\n            let safety = CheckSafety(input, pattern, limits);\n            if (safety.IsError()) { return Std::Err<bool>(safety.ErrorValue()); }\n            return IsMatch(input, pattern);\n        \n}",
+      "implementation": "fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> Std::Result<bool> {\n            let safety = CheckSafety(input, pattern, limits);\n            if (safety.IsError()) return Std::Err<bool>(safety.ErrorValue());\n            return IsMatch(input, pattern);\n        \n}",
       "usage": "Std::RegularExpressions::IsMatchSafe(input, pattern, limits)"
     },
     {
@@ -1688,7 +1716,7 @@
       "qualified": "Std::RegularExpressions::MakeError",
       "signature": "fn MakeError(error: Error, message: string) -> Std::ResultError",
       "visibility": "public",
-      "line": 145,
+      "line": 164,
       "modifiers": [],
       "description": {
         "en": "Construct this module's structured error value.",
@@ -1731,7 +1759,7 @@
         "en": "Returns Std::ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Std::ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn MakeError(error: Error, message: string) -> Std::ResultError {\n            mut finalMessage = message;\n            if (finalMessage == \"\") {\n                finalMessage = \"regex error \" + ErrorName(error);\n            }\n            return Std::MakeResultError(Std::ResultDomain::runtime, ErrorCode(error), finalMessage);\n        \n}",
+      "implementation": "fn MakeError(error: Error, message: string) -> Std::ResultError {\n            mut finalMessage = message;\n            if (finalMessage == \"\")\n            {\n                finalMessage = \"regex error \" + ErrorName(error);\n            }\n\n            return Std::MakeResultError(Std::ResultDomain::runtime, ErrorCode(error), finalMessage);\n        \n}",
       "usage": "Std::RegularExpressions::MakeError(error, message)"
     },
     {
@@ -1743,7 +1771,7 @@
       "qualified": "Std::RegularExpressions::IsMatch",
       "signature": "fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 153,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Test regex matching while preserving invalid-pattern errors.",
@@ -1797,7 +1825,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> Std::Result<bool> {\n            mut matched = false;\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryIsMatchNative(input, pattern, ignoreCase, ref matched, ref error, ref message)) {\n                return Std::Ok<bool>(matched);\n            }\n            return Std::Err<bool>(MakeError(error, message));\n        \n}",
+      "implementation": "fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> Std::Result<bool> {\n            mut matched = false;\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryIsMatchNative(input, pattern, ignoreCase, ref matched, ref error, ref message)) return Std::Ok<bool>(matched);\n            return Std::Err<bool>(MakeError(error, message));\n        \n}",
       "usage": "Std::RegularExpressions::IsMatch(input, pattern, ignoreCase)"
     },
     {
@@ -1809,7 +1837,7 @@
       "qualified": "Std::RegularExpressions::IsMatch",
       "signature": "fn IsMatch(input: string, pattern: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 163,
+      "line": 184,
       "modifiers": [],
       "description": {
         "en": "Test regex matching while preserving invalid-pattern errors.",
@@ -1864,7 +1892,7 @@
       "qualified": "Std::RegularExpressions::Find",
       "signature": "fn Find(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match>",
       "visibility": "public",
-      "line": 167,
+      "line": 189,
       "modifiers": [],
       "description": {
         "en": "Search for a matching value using this overload's absence contract.",
@@ -1918,7 +1946,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Find(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match> {\n            mut result = Match();\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryFindNative(\n                    input,\n                    pattern,\n                    ignoreCase,\n                    ref result.found,\n                    ref result.index,\n                    ref result.length,\n                    ref result.value,\n                    ref result.groups,\n                    ref error,\n                    ref message)) {\n                return Std::Ok<Match>(result);\n            }\n            return Std::Err<Match>(MakeError(error, message));\n        \n}",
+      "implementation": "fn Find(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match> {\n            mut result = Match();\n            mut error = Error::none;\n            mut message = \"\";\n            if (\n                TryFindNative(\n                    input,\n                    pattern,\n                    ignoreCase,\n                    ref result.found,\n                    ref result.index,\n                    ref result.length,\n                    ref result.value,\n                    ref result.groups,\n                    ref error,\n                    ref message\n                )\n            )\n            {\n                return Std::Ok<Match>(result);\n            }\n\n            return Std::Err<Match>(MakeError(error, message));\n        \n}",
       "usage": "Std::RegularExpressions::Find(input, pattern, ignoreCase)"
     },
     {
@@ -1930,7 +1958,7 @@
       "qualified": "Std::RegularExpressions::Find",
       "signature": "fn Find(input: string, pattern: string) -> Std::Result<Match>",
       "visibility": "public",
-      "line": 187,
+      "line": 215,
       "modifiers": [],
       "description": {
         "en": "Search for a matching value using this overload's absence contract.",
@@ -1985,7 +2013,7 @@
       "qualified": "Std::RegularExpressions::FindAll",
       "signature": "fn FindAll(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 191,
+      "line": 220,
       "modifiers": [],
       "description": {
         "en": "Find matches according to the declared result/capture contract.",
@@ -2039,7 +2067,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FindAll(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]> {\n            mut matches: string[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryFindAllNative(input, pattern, ignoreCase, ref matches, ref error, ref message)) {\n                return Std::Ok<string[]>(matches);\n            }\n            return Std::Err<string[]>(MakeError(error, message));\n        \n}",
+      "implementation": "fn FindAll(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]> {\n            mut matches: string[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryFindAllNative(input, pattern, ignoreCase, ref matches, ref error, ref message)) return Std::Ok<string[]>(matches);\n            return Std::Err<string[]>(MakeError(error, message));\n        \n}",
       "usage": "Std::RegularExpressions::FindAll(input, pattern, ignoreCase)"
     },
     {
@@ -2051,7 +2079,7 @@
       "qualified": "Std::RegularExpressions::FindAll",
       "signature": "fn FindAll(input: string, pattern: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 201,
+      "line": 229,
       "modifiers": [],
       "description": {
         "en": "Find matches according to the declared result/capture contract.",
@@ -2104,9 +2132,9 @@
       "name": "FindAllMatchesSafe",
       "owner": "Std::RegularExpressions",
       "qualified": "Std::RegularExpressions::FindAllMatchesSafe",
-      "signature": "fn FindAllMatchesSafe( input: string, pattern: string, ignoreCase: bool, limits: Limits ) -> Std::Result<Match[]>",
+      "signature": "fn FindAllMatchesSafe(input: string, pattern: string, ignoreCase: bool, limits: Limits) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 205,
+      "line": 234,
       "modifiers": [],
       "description": {
         "en": "Return detailed matches after declared safety checks.",
@@ -2171,7 +2199,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FindAllMatchesSafe( input: string, pattern: string, ignoreCase: bool, limits: Limits ) -> Std::Result<Match[]> {\n            let safety = CheckSafety(input, pattern, limits);\n            if (safety.IsError()) { return Std::Err<Match[]>(safety.ErrorValue()); }\n\n            mut values: string[] = [];\n            mut indices: usize[] = [];\n            mut lengths: usize[] = [];\n            mut captureValues: string[] = [];\n            mut captureIndices: usize[] = [];\n            mut captureLengths: usize[] = [];\n            mut captureMatched: u8[] = [];\n            mut captureCounts: usize[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (not TryFindAllDetailedNative(\n                    input,\n                    pattern,\n                    ignoreCase,\n                    limits.maxMatches,\n                    limits.maxCaptureGroups,\n                    ref values,\n                    ref indices,\n                    ref lengths,\n                    ref captureValues,\n                    ref captureIndices,\n                    ref captureLengths,\n                    ref captureMatched,\n                    ref captureCounts,\n                    ref error,\n                    ref message)) {\n                return Std::Err<Match[]>(MakeError(error, message));\n            }\n\n            mut matches: Match[] = [];\n            mut captureOffset = 0usize;\n            mut matchIndex = 0usize;\n            while (matchIndex < values.Count()) {\n                mut found = Match();\n                found.found = true;\n                found.index = indices[matchIndex];\n                found.length = lengths[matchIndex];\n                found.value = values[matchIndex];\n                found.groups = [];\n                found.captures = [];\n                mut groupIndex = 0usize;\n                while (groupIndex < captureCounts[matchIndex]) {\n                    let flatIndex = captureOffset + groupIndex;\n                    mut capture = Capture();\n                    capture.matched = captureMatched[flatIndex] != 0u8;\n                    capture.byteIndex = captureIndices[flatIndex];\n                    capture.byteLength = captureLengths[flatIndex];\n                    capture.value = captureValues[flatIndex];\n                    found.groups.Push(capture.value);\n                    found.captures.Push(capture);\n                    groupIndex += 1usize;\n                }\n                captureOffset += captureCounts[matchIndex];\n                matches.Push(found);\n                matchIndex += 1usize;\n            }\n            return Std::Ok(matches);\n        \n}",
+      "implementation": "fn FindAllMatchesSafe(input: string, pattern: string, ignoreCase: bool, limits: Limits) -> Std::Result<Match[]> {\n            let safety = CheckSafety(input, pattern, limits);\n            if (safety.IsError()) return Std::Err<Match[]>(safety.ErrorValue());\n\n            mut values: string[] = [];\n            mut indices: usize[] = [];\n            mut lengths: usize[] = [];\n            mut captureValues: string[] = [];\n            mut captureIndices: usize[] = [];\n            mut captureLengths: usize[] = [];\n            mut captureMatched: u8[] = [];\n            mut captureCounts: usize[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (\n                not TryFindAllDetailedNative(\n                    input,\n                    pattern,\n                    ignoreCase,\n                    limits.maxMatches,\n                    limits.maxCaptureGroups,\n                    ref values,\n                    ref indices,\n                    ref lengths,\n                    ref captureValues,\n                    ref captureIndices,\n                    ref captureLengths,\n                    ref captureMatched,\n                    ref captureCounts,\n                    ref error,\n                    ref message\n                )\n            )\n            {\n                return Std::Err<Match[]>(MakeError(error, message));\n            }\n\n            mut matches: Match[] = [];\n            mut captureOffset = 0usize;\n            mut matchIndex = 0usize;\n            while (matchIndex < values.Count())\n            {\n                mut found = Match();\n                found.found = true;\n                found.index = indices[matchIndex];\n                found.length = lengths[matchIndex];\n                found.value = values[matchIndex];\n                found.groups = [];\n                found.captures = [];\n                mut groupIndex = 0usize;\n                while (groupIndex < captureCounts[matchIndex])\n                {\n                    let flatIndex = captureOffset + groupIndex;\n                    mut capture = Capture();\n                    capture.matched = captureMatched[flatIndex] != 0u8;\n                    capture.byteIndex = captureIndices[flatIndex];\n                    capture.byteLength = captureLengths[flatIndex];\n                    capture.value = captureValues[flatIndex];\n                    found.groups.Push(capture.value);\n                    found.captures.Push(capture);\n                    groupIndex += 1usize;\n                }\n\n                captureOffset += captureCounts[matchIndex];\n                matches.Push(found);\n                matchIndex += 1usize;\n            }\n\n            return Std::Ok(matches);\n        \n}",
       "usage": "Std::RegularExpressions::FindAllMatchesSafe(input, pattern, ignoreCase, limits)"
     },
     {
@@ -2183,7 +2211,7 @@
       "qualified": "Std::RegularExpressions::FindAllMatches",
       "signature": "fn FindAllMatches(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 273,
+      "line": 306,
       "modifiers": [],
       "description": {
         "en": "Return detailed regex matches and captures.",
@@ -2249,7 +2277,7 @@
       "qualified": "Std::RegularExpressions::FindAllMatches",
       "signature": "fn FindAllMatches(input: string, pattern: string) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 277,
+      "line": 311,
       "modifiers": [],
       "description": {
         "en": "Return detailed regex matches and captures.",
@@ -2304,7 +2332,7 @@
       "qualified": "Std::RegularExpressions::Replace",
       "signature": "fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> Std::Result<string>",
       "visibility": "public",
-      "line": 281,
+      "line": 316,
       "modifiers": [],
       "description": {
         "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
@@ -2369,7 +2397,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> Std::Result<string> {\n            mut output = \"\";\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryReplaceNative(input, pattern, replacement, ignoreCase, ref output, ref error, ref message)) {\n                return Std::Ok<string>(output);\n            }\n            return Std::Err<string>(MakeError(error, message));\n        \n}",
+      "implementation": "fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> Std::Result<string> {\n            mut output = \"\";\n            mut error = Error::none;\n            mut message = \"\";\n            if (TryReplaceNative(input, pattern, replacement, ignoreCase, ref output, ref error, ref message))\n            {\n                return Std::Ok<string>(output);\n            }\n\n            return Std::Err<string>(MakeError(error, message));\n        \n}",
       "usage": "Std::RegularExpressions::Replace(input, pattern, replacement, ignoreCase)"
     },
     {
@@ -2381,7 +2409,7 @@
       "qualified": "Std::RegularExpressions::Replace",
       "signature": "fn Replace(input: string, pattern: string, replacement: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 291,
+      "line": 329,
       "modifiers": [],
       "description": {
         "en": "Produce or apply the replacement according to this overload's receiver/result contract.",
@@ -2447,7 +2475,7 @@
       "qualified": "Std::RegularExpressions::Split",
       "signature": "fn Split(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 295,
+      "line": 334,
       "modifiers": [],
       "description": {
         "en": "Split contents according to the declared delimiter/pattern contract.",
@@ -2501,7 +2529,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Split(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]> {\n            mut output: string[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (TrySplitNative(input, pattern, ignoreCase, ref output, ref error, ref message)) {\n                return Std::Ok<string[]>(output);\n            }\n            return Std::Err<string[]>(MakeError(error, message));\n        \n}",
+      "implementation": "fn Split(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]> {\n            mut output: string[] = [];\n            mut error = Error::none;\n            mut message = \"\";\n            if (TrySplitNative(input, pattern, ignoreCase, ref output, ref error, ref message)) return Std::Ok<string[]>(output);\n            return Std::Err<string[]>(MakeError(error, message));\n        \n}",
       "usage": "Std::RegularExpressions::Split(input, pattern, ignoreCase)"
     },
     {
@@ -2513,7 +2541,7 @@
       "qualified": "Std::RegularExpressions::Split",
       "signature": "fn Split(input: string, pattern: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 305,
+      "line": 343,
       "modifiers": [],
       "description": {
         "en": "Split contents according to the declared delimiter/pattern contract.",
@@ -2568,7 +2596,7 @@
       "qualified": "Std::RegularExpressions::Regex",
       "signature": "object Regex",
       "visibility": "public",
-      "line": 309,
+      "line": 348,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2592,7 +2620,7 @@
       "qualified": "Std::RegularExpressions::Regex::pattern",
       "signature": "pattern: string",
       "visibility": "private",
-      "line": 310,
+      "line": 350,
       "modifiers": [
         "private"
       ],
@@ -2618,7 +2646,7 @@
       "qualified": "Std::RegularExpressions::Regex::ignoreCase",
       "signature": "ignoreCase: bool",
       "visibility": "private",
-      "line": 311,
+      "line": 351,
       "modifiers": [
         "private"
       ],
@@ -2644,7 +2672,7 @@
       "qualified": "Std::RegularExpressions::Regex::OnConstruct",
       "signature": "fn OnConstruct(pattern: string)",
       "visibility": "public",
-      "line": 313,
+      "line": 353,
       "modifiers": [
         "public"
       ],
@@ -2690,7 +2718,7 @@
       "qualified": "Std::RegularExpressions::Regex::OnConstruct",
       "signature": "fn OnConstruct(pattern: string, ignoreCase: bool)",
       "visibility": "public",
-      "line": 318,
+      "line": 359,
       "modifiers": [
         "public"
       ],
@@ -2747,7 +2775,7 @@
       "qualified": "Std::RegularExpressions::Regex::IsMatch",
       "signature": "fn IsMatch(input: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 323,
+      "line": 365,
       "modifiers": [
         "public"
       ],
@@ -2793,7 +2821,7 @@
       "qualified": "Std::RegularExpressions::Regex::Find",
       "signature": "fn Find(input: string) -> Std::Result<Match>",
       "visibility": "public",
-      "line": 327,
+      "line": 370,
       "modifiers": [
         "public"
       ],
@@ -2839,7 +2867,7 @@
       "qualified": "Std::RegularExpressions::Regex::FindAll",
       "signature": "fn FindAll(input: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 331,
+      "line": 375,
       "modifiers": [
         "public"
       ],
@@ -2885,7 +2913,7 @@
       "qualified": "Std::RegularExpressions::Regex::FindAllMatches",
       "signature": "fn FindAllMatches(input: string) -> Std::Result<Match[]>",
       "visibility": "public",
-      "line": 335,
+      "line": 380,
       "modifiers": [
         "public"
       ],
@@ -2931,7 +2959,7 @@
       "qualified": "Std::RegularExpressions::Regex::Replace",
       "signature": "fn Replace(input: string, replacement: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 339,
+      "line": 385,
       "modifiers": [
         "public"
       ],
@@ -2988,7 +3016,7 @@
       "qualified": "Std::RegularExpressions::Regex::Split",
       "signature": "fn Split(input: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 343,
+      "line": 390,
       "modifiers": [
         "public"
       ],
@@ -3034,7 +3062,7 @@
       "qualified": "Std::Regex",
       "signature": "type Regex = RegularExpressions::Regex",
       "visibility": "public",
-      "line": 348,
+      "line": 397,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3058,7 +3086,7 @@
       "qualified": "Std::RegexError",
       "signature": "type RegexError = RegularExpressions::Error",
       "visibility": "public",
-      "line": 349,
+      "line": 399,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3082,7 +3110,7 @@
       "qualified": "Std::RegexCapture",
       "signature": "type RegexCapture = RegularExpressions::Capture",
       "visibility": "public",
-      "line": 350,
+      "line": 401,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3106,7 +3134,7 @@
       "qualified": "Std::RegexMatch",
       "signature": "type RegexMatch = RegularExpressions::Match",
       "visibility": "public",
-      "line": 351,
+      "line": 403,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3130,7 +3158,7 @@
       "qualified": "Std::RegexLimits",
       "signature": "type RegexLimits = RegularExpressions::Limits",
       "visibility": "public",
-      "line": 352,
+      "line": 405,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

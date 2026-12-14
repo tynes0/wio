@@ -1,5 +1,7 @@
-realm Std {
-    realm Environment {
+realm Std
+{
+    realm Environment
+    {
         using cpp::header("std_process.h");
 
         [Native, CppName(wio::runtime::std_environment::TryGet)]
@@ -56,33 +58,37 @@ realm Std {
         [Native, CppName(wio::runtime::std_environment::SetCurrentDirectory)]
         fn SetCurrentDirectory(path: string) -> bool;
 
-        fn Get(name: string, fallback: string) -> string {
+        fn Get(name: string, fallback: string) -> string
+        {
             mut value = "";
-            if (TryGet(name, ref value)) {
-                return value;
-            }
+            if (TryGet(name, ref value)) return value;
             return fallback;
         }
 
-        fn Get(name: string) -> string {
+        fn Get(name: string) -> string
+        {
             return Get(name, "");
         }
 
-        fn Has(name: string) -> bool {
+        fn Has(name: string) -> bool
+        {
             mut value = "";
             return TryGet(name, ref value);
         }
 
-        fn GetUser(name: string, fallback: string) -> string {
+        fn GetUser(name: string, fallback: string) -> string
+        {
             mut value = "";
             return TryGetUser(name, ref value) ? value : fallback;
         }
 
-        fn GetUser(name: string) -> string {
+        fn GetUser(name: string) -> string
+        {
             return GetUser(name, "");
         }
 
-        fn HasUser(name: string) -> bool {
+        fn HasUser(name: string) -> bool
+        {
             mut value = "";
             return TryGetUser(name, ref value);
         }

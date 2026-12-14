@@ -1,9 +1,11 @@
+use Std::Attribute as Attribute;
 use Std::Option as Options;
 use Std::Result as Results;
-use Std::Attribute as Attribute;
 
-realm Std {
-    realm Concurrency {
+realm Std
+{
+    realm Concurrency
+    {
         using cpp::header("std_concurrency.h");
 
         [Native, CppName(wio::runtime::std_concurrency::MutexCreate)]
@@ -21,15 +23,45 @@ realm Std {
         [Native, CppName(wio::runtime::std_concurrency::MutexUnlock)]
         fn MutexUnlock(handle: opaque);
 
-        object Mutex {
+        object Mutex
+        {
             private handle: opaque;
             private disposed: bool;
-            public fn OnConstruct() { self.handle = MutexCreate(); self.disposed = false; }
-            public fn OnDestruct() { if (not self.disposed) { MutexDestroy(self.handle); self.disposed = true; } }
-            public fn Lock() { MutexLock(self.handle); }
-            public fn TryLock() -> bool { return MutexTryLock(self.handle); }
-            public fn Unlock() { MutexUnlock(self.handle); }
-            public fn NativeHandle() -> opaque { return self.handle; }
+
+            public fn OnConstruct()
+            {
+                self.handle = MutexCreate();
+                self.disposed = false;
+            }
+
+            public fn OnDestruct()
+            {
+                if (not self.disposed)
+                {
+                    MutexDestroy(self.handle);
+                    self.disposed = true;
+                }
+            }
+
+            public fn Lock()
+            {
+                MutexLock(self.handle);
+            }
+
+            public fn TryLock() -> bool
+            {
+                return MutexTryLock(self.handle);
+            }
+
+            public fn Unlock()
+            {
+                MutexUnlock(self.handle);
+            }
+
+            public fn NativeHandle() -> opaque
+            {
+                return self.handle;
+            }
         }
 
         [Native, CppName(wio::runtime::std_concurrency::ConditionCreate)]
@@ -50,19 +82,45 @@ realm Std {
         [Native, CppName(wio::runtime::std_concurrency::ConditionNotifyAll)]
         fn ConditionNotifyAll(handle: opaque);
 
-        object ConditionVariable {
+        object ConditionVariable
+        {
             private handle: opaque;
             private disposed: bool;
-            public fn OnConstruct() { self.handle = ConditionCreate(); self.disposed = false; }
-            public fn OnDestruct() {
-                if (not self.disposed) { ConditionDestroy(self.handle); self.disposed = true; }
+
+            public fn OnConstruct()
+            {
+                self.handle = ConditionCreate();
+                self.disposed = false;
             }
-            public fn Wait(mutex: ref Mutex) { ConditionWait(self.handle, mutex.NativeHandle()); }
-            public fn WaitFor(mutex: ref Mutex, milliseconds: u64) -> bool {
+
+            public fn OnDestruct()
+            {
+                if (not self.disposed)
+                {
+                    ConditionDestroy(self.handle);
+                    self.disposed = true;
+                }
+            }
+
+            public fn Wait(mutex: ref Mutex)
+            {
+                ConditionWait(self.handle, mutex.NativeHandle());
+            }
+
+            public fn WaitFor(mutex: ref Mutex, milliseconds: u64) -> bool
+            {
                 return ConditionWaitFor(self.handle, mutex.NativeHandle(), milliseconds);
             }
-            public fn NotifyOne() { ConditionNotifyOne(self.handle); }
-            public fn NotifyAll() { ConditionNotifyAll(self.handle); }
+
+            public fn NotifyOne()
+            {
+                ConditionNotifyOne(self.handle);
+            }
+
+            public fn NotifyAll()
+            {
+                ConditionNotifyAll(self.handle);
+            }
         }
 
         [Native, CppName(wio::runtime::std_concurrency::AtomicI64Create)]
@@ -86,17 +144,54 @@ realm Std {
         [Native, CppName(wio::runtime::std_concurrency::AtomicI64CompareExchange)]
         fn AtomicCompareExchange(handle: opaque, expected: ref i64, desired: i64) -> bool;
 
-        object AtomicI64 {
+        object AtomicI64
+        {
             private handle: opaque;
             private disposed: bool;
-            public fn OnConstruct() { self.handle = AtomicCreate(0i64); self.disposed = false; }
-            public fn OnConstruct(initial: i64) { self.handle = AtomicCreate(initial); self.disposed = false; }
-            public fn OnDestruct() { if (not self.disposed) { AtomicDestroy(self.handle); self.disposed = true; } }
-            public fn Load() -> i64 { return AtomicLoad(self.handle); }
-            public fn Store(value: i64) { AtomicStore(self.handle, value); }
-            public fn Exchange(value: i64) -> i64 { return AtomicExchange(self.handle, value); }
-            public fn Add(value: i64) -> i64 { return AtomicAdd(self.handle, value); }
-            public fn CompareExchange(expected: ref i64, desired: i64) -> bool {
+
+            public fn OnConstruct()
+            {
+                self.handle = AtomicCreate(0i64);
+                self.disposed = false;
+            }
+
+            public fn OnConstruct(initial: i64)
+            {
+                self.handle = AtomicCreate(initial);
+                self.disposed = false;
+            }
+
+            public fn OnDestruct()
+            {
+                if (not self.disposed)
+                {
+                    AtomicDestroy(self.handle);
+                    self.disposed = true;
+                }
+            }
+
+            public fn Load() -> i64
+            {
+                return AtomicLoad(self.handle);
+            }
+
+            public fn Store(value: i64)
+            {
+                AtomicStore(self.handle, value);
+            }
+
+            public fn Exchange(value: i64) -> i64
+            {
+                return AtomicExchange(self.handle, value);
+            }
+
+            public fn Add(value: i64) -> i64
+            {
+                return AtomicAdd(self.handle, value);
+            }
+
+            public fn CompareExchange(expected: ref i64, desired: i64) -> bool
+            {
                 return AtomicCompareExchange(self.handle, expected, desired);
             }
         }
@@ -116,59 +211,127 @@ realm Std {
         [Native, CppName(wio::runtime::std_concurrency::ThreadDestroy)]
         fn ThreadDestroy(handle: opaque);
 
-        object Thread {
+        object Thread
+        {
             private handle: opaque;
             private disposed: bool;
-            public fn OnConstruct(action: fn()) { self.handle = ThreadStart(action); self.disposed = false; }
-            public fn OnDestruct() { if (not self.disposed) { ThreadDestroy(self.handle); self.disposed = true; } }
-            public fn Joinable() -> bool { return not self.disposed and ThreadJoinable(self.handle); }
-            public fn Join() { if (not self.disposed) { ThreadJoin(self.handle); } }
-            public fn Detach() { if (not self.disposed) { ThreadDetach(self.handle); } }
+
+            public fn OnConstruct(action: fn())
+            {
+                self.handle = ThreadStart(action);
+                self.disposed = false;
+            }
+
+            public fn OnDestruct()
+            {
+                if (not self.disposed)
+                {
+                    ThreadDestroy(self.handle);
+                    self.disposed = true;
+                }
+            }
+
+            public fn Joinable() -> bool
+            {
+                return not self.disposed and ThreadJoinable(self.handle);
+            }
+
+            public fn Join()
+            {
+                if (not self.disposed)
+                {
+                    ThreadJoin(self.handle);
+                }
+            }
+
+            public fn Detach()
+            {
+                if (not self.disposed)
+                {
+                    ThreadDetach(self.handle);
+                }
+            }
         }
 
-        object CancellationToken {
+        object CancellationToken
+        {
             private state: AtomicI64;
-            public fn OnConstruct() { self.state = AtomicI64(0i64); }
-            public fn Cancel() { self.state.Store(1i64); }
-            public fn IsCancelled() -> bool { return self.state.Load() != 0i64; }
+
+            public fn OnConstruct()
+            {
+                self.state = AtomicI64(0i64);
+            }
+
+            public fn Cancel()
+            {
+                self.state.Store(1i64);
+            }
+
+            public fn IsCancelled() -> bool
+            {
+                return self.state.Load() != 0i64;
+            }
         }
 
-        object Channel<T> {
+        object Channel<T>
+        {
             private mutex: Mutex;
             private values: T[];
             private closed: bool;
 
-            public fn OnConstruct() {
+            public fn OnConstruct()
+            {
                 self.mutex = Mutex();
                 self.values = [];
                 self.closed = false;
             }
 
-            public fn Send(value: T) -> bool {
+            public fn Send(value: T) -> bool
+            {
                 self.mutex.Lock();
-                if (self.closed) { self.mutex.Unlock(); return false; }
+                if (self.closed)
+                {
+                    self.mutex.Unlock();
+                    return false;
+                }
+
                 self.values.Push(value);
                 self.mutex.Unlock();
                 return true;
             }
 
-            public fn TryReceive() -> Std::Option<T> {
+            public fn TryReceive() -> Std::Option<T>
+            {
                 self.mutex.Lock();
-                if (self.values.Empty()) { self.mutex.Unlock(); return Std::None<T>(); }
+                if (self.values.Empty())
+                {
+                    self.mutex.Unlock();
+                    return Std::None<T>();
+                }
+
                 let value = self.values[0usize];
                 self.values.RemoveAt(0usize);
                 self.mutex.Unlock();
                 return Std::Some(value);
             }
 
-            public fn Close() { self.mutex.Lock(); self.closed = true; self.mutex.Unlock(); }
-            public fn IsClosed() -> bool {
+            public fn Close()
+            {
+                self.mutex.Lock();
+                self.closed = true;
+                self.mutex.Unlock();
+            }
+
+            public fn IsClosed() -> bool
+            {
                 self.mutex.Lock();
                 let value = self.closed;
                 self.mutex.Unlock();
                 return value;
             }
-            public fn Count() -> usize {
+
+            public fn Count() -> usize
+            {
                 self.mutex.Lock();
                 let value = self.values.Count();
                 self.mutex.Unlock();
@@ -176,67 +339,112 @@ realm Std {
             }
         }
 
-        object TaskGroup {
+        object TaskGroup
+        {
             private threads: Thread[];
-            public fn OnConstruct() { self.threads = []; }
-            public fn Spawn(action: fn()) { self.threads.Push(Thread(action)); }
-            public fn JoinAll() {
-                for (task in self.threads) { task.Join(); }
+
+            public fn OnConstruct()
+            {
+                self.threads = [];
+            }
+
+            public fn Spawn(action: fn())
+            {
+                self.threads.Push(Thread(action));
+            }
+
+            public fn JoinAll()
+            {
+                for (task in self.threads)
+                {
+                    task.Join();
+                }
+
                 self.threads.Clear();
             }
-            public fn OnDestruct() { self.JoinAll(); }
+
+            public fn OnDestruct()
+            {
+                self.JoinAll();
+            }
         }
 
-        object BlockingChannel<T> {
+        object BlockingChannel<T>
+        {
             private mutex: Mutex;
             private changed: ConditionVariable;
             private values: T[];
             private closed: bool;
 
-            public fn OnConstruct() {
+            public fn OnConstruct()
+            {
                 self.mutex = Mutex();
                 self.changed = ConditionVariable();
                 self.values = [];
                 self.closed = false;
             }
 
-            public fn Send(value: T) -> bool {
+            public fn Send(value: T) -> bool
+            {
                 self.mutex.Lock();
-                if (self.closed) { self.mutex.Unlock(); return false; }
+                if (self.closed)
+                {
+                    self.mutex.Unlock();
+                    return false;
+                }
+
                 self.values.Push(value);
                 self.changed.NotifyOne();
                 self.mutex.Unlock();
                 return true;
             }
 
-            public fn Receive() -> Std::Option<T> {
+            public fn Receive() -> Std::Option<T>
+            {
                 self.mutex.Lock();
-                while (self.values.Empty() and not self.closed) {
+                while (self.values.Empty() and not self.closed)
+                {
                     self.changed.Wait(ref self.mutex);
                 }
-                if (self.values.Empty()) { self.mutex.Unlock(); return Std::None<T>(); }
+
+                if (self.values.Empty())
+                {
+                    self.mutex.Unlock();
+                    return Std::None<T>();
+                }
+
                 let value = self.values[0usize];
                 self.values.RemoveAt(0usize);
                 self.mutex.Unlock();
                 return Std::Some(value);
             }
 
-            public fn ReceiveFor(milliseconds: u64) -> Std::Option<T> {
+            public fn ReceiveFor(milliseconds: u64) -> Std::Option<T>
+            {
                 self.mutex.Lock();
-                while (self.values.Empty() and not self.closed) {
-                    if (not self.changed.WaitFor(ref self.mutex, milliseconds)) {
+                while (self.values.Empty() and not self.closed)
+                {
+                    if (not self.changed.WaitFor(ref self.mutex, milliseconds))
+                    {
                         self.mutex.Unlock();
                         return Std::None<T>();
                     }
                 }
-                if (self.values.Empty()) { self.mutex.Unlock(); return Std::None<T>(); }
+
+                if (self.values.Empty())
+                {
+                    self.mutex.Unlock();
+                    return Std::None<T>();
+                }
+
                 let value = self.values[0usize];
                 self.values.RemoveAt(0usize);
                 self.mutex.Unlock();
                 return Std::Some(value);
             }
 
-            public fn Close() {
+            public fn Close()
+            {
                 self.mutex.Lock();
                 self.closed = true;
                 self.changed.NotifyAll();
@@ -244,28 +452,59 @@ realm Std {
             }
         }
 
-        object Future<T> {
+        object Future<T>
+        {
             private state: BlockingChannel<T>;
-            public fn OnConstruct(state: BlockingChannel<T>) { self.state = state; }
-            public fn Await() -> Std::Option<T> { return self.state.Receive(); }
-            public fn AwaitFor(milliseconds: u64) -> Std::Option<T> {
+
+            public fn OnConstruct(state: BlockingChannel<T>)
+            {
+                self.state = state;
+            }
+
+            public fn Await() -> Std::Option<T>
+            {
+                return self.state.Receive();
+            }
+
+            public fn AwaitFor(milliseconds: u64) -> Std::Option<T>
+            {
                 return self.state.ReceiveFor(milliseconds);
             }
         }
 
-        object Promise<T> {
+        object Promise<T>
+        {
             private state: BlockingChannel<T>;
             private completed: bool;
-            public fn OnConstruct() { self.state = BlockingChannel<T>(); self.completed = false; }
-            public fn GetFuture() -> Future<T> { return Future<T>(self.state); }
-            public fn Complete(value: T) -> bool {
-                if (self.completed) { return false; }
+
+            public fn OnConstruct()
+            {
+                self.state = BlockingChannel<T>();
+                self.completed = false;
+            }
+
+            public fn GetFuture() -> Future<T>
+            {
+                return Future<T>(self.state);
+            }
+
+            public fn Complete(value: T) -> bool
+            {
+                if (self.completed) return false;
                 self.completed = true;
                 let sent = self.state.Send(value);
                 self.state.Close();
                 return sent;
             }
-            public fn Cancel() { if (not self.completed) { self.completed = true; self.state.Close(); } }
+
+            public fn Cancel()
+            {
+                if (not self.completed)
+                {
+                    self.completed = true;
+                    self.state.Close();
+                }
+            }
         }
 
         [Native, CppName(wio::runtime::std_concurrency::SleepMilliseconds)]
@@ -274,14 +513,24 @@ realm Std {
         [Native, CppName(wio::runtime::std_concurrency::Yield)]
         fn Yield();
     }
+
     type Mutex = Concurrency::Mutex;
+
     type ConditionVariable = Concurrency::ConditionVariable;
+
     type AtomicI64 = Concurrency::AtomicI64;
+
     type Thread = Concurrency::Thread;
+
     type CancellationToken = Concurrency::CancellationToken;
+
     type Channel<T> = Concurrency::Channel<T>;
+
     type ThreadGroup = Concurrency::TaskGroup;
+
     type BlockingChannel<T> = Concurrency::BlockingChannel<T>;
+
     type Future<T> = Concurrency::Future<T>;
+
     type Promise<T> = Concurrency::Promise<T>;
 }

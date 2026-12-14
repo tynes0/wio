@@ -2,7 +2,7 @@
   "name": "Chars",
   "baseline": "0.21.2",
   "sourcePath": "std/Chars.wio",
-  "sourceSha256": "296b8f1db091d01bc4353385b2bdd05d12e0972958adc96d4c3d61afb291876a",
+  "sourceSha256": "2a118ac3fdf08554762b7f25bd6a89c0c470d1c1ba0dd7a8faf9536897aa3138",
   "overview": {
     "en": "Byte/ASCII character classification, case conversion and digit decoding/creation.",
     "tr": "Byte/ASCII karakter sınıflandırma, harf dönüşümü ve basamak çözme/oluşturma."
@@ -48,7 +48,7 @@
       "qualified": "Std::Chars",
       "signature": "realm Chars",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Chars::IsAscii",
       "signature": "fn IsAscii(value: char) -> bool",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Test the ASCII range of the declared character/text input.",
@@ -116,7 +116,7 @@
       "qualified": "Std::Chars::IsControl",
       "signature": "fn IsControl(value: char) -> bool",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Test ASCII control-character classification.",
@@ -160,7 +160,7 @@
       "qualified": "Std::Chars::IsWhitespace",
       "signature": "fn IsWhitespace(value: char) -> bool",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Test the module's byte/Unicode whitespace classification.",
@@ -204,7 +204,7 @@
       "qualified": "Std::Chars::IsDigit",
       "signature": "fn IsDigit(value: char) -> bool",
       "visibility": "public",
-      "line": 15,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Test the declared digit-character classification.",
@@ -248,7 +248,7 @@
       "qualified": "Std::Chars::IsBinaryDigit",
       "signature": "fn IsBinaryDigit(value: char) -> bool",
       "visibility": "public",
-      "line": 18,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Test for a binary digit character.",
@@ -292,7 +292,7 @@
       "qualified": "Std::Chars::IsOctalDigit",
       "signature": "fn IsOctalDigit(value: char) -> bool",
       "visibility": "public",
-      "line": 21,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Test for an octal digit character.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Chars::IsHexDigit",
       "signature": "fn IsHexDigit(value: char) -> bool",
       "visibility": "public",
-      "line": 24,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Test for a hexadecimal digit character.",
@@ -380,7 +380,7 @@
       "qualified": "Std::Chars::IsLower",
       "signature": "fn IsLower(value: char) -> bool",
       "visibility": "public",
-      "line": 27,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Test lowercase character classification.",
@@ -424,7 +424,7 @@
       "qualified": "Std::Chars::IsUpper",
       "signature": "fn IsUpper(value: char) -> bool",
       "visibility": "public",
-      "line": 30,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Test uppercase character classification.",
@@ -468,7 +468,7 @@
       "qualified": "Std::Chars::IsAlpha",
       "signature": "fn IsAlpha(value: char) -> bool",
       "visibility": "public",
-      "line": 33,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Test alphabetic byte-character classification.",
@@ -512,7 +512,7 @@
       "qualified": "Std::Chars::IsAlphaNumeric",
       "signature": "fn IsAlphaNumeric(value: char) -> bool",
       "visibility": "public",
-      "line": 36,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Test alphabetic-or-digit byte classification.",
@@ -556,7 +556,7 @@
       "qualified": "Std::Chars::ToLower",
       "signature": "fn ToLower(value: char) -> char",
       "visibility": "public",
-      "line": 39,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Produce lowercase under the module's byte/Unicode contract.",
@@ -600,7 +600,7 @@
       "qualified": "Std::Chars::ToUpper",
       "signature": "fn ToUpper(value: char) -> char",
       "visibility": "public",
-      "line": 42,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Produce uppercase under the module's byte/Unicode contract.",
@@ -644,7 +644,7 @@
       "qualified": "Std::Chars::DigitValue",
       "signature": "fn DigitValue(value: char) -> i32",
       "visibility": "public",
-      "line": 45,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Decode a digit character using the helper's invalid-digit result.",
@@ -688,7 +688,7 @@
       "qualified": "Std::Chars::HexValue",
       "signature": "fn HexValue(value: char) -> i32",
       "visibility": "public",
-      "line": 48,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Decode a hexadecimal digit using the invalid-digit result.",
@@ -732,7 +732,7 @@
       "qualified": "Std::Chars::FromDigit",
       "signature": "fn FromDigit(value: i32, upper: bool) -> char",
       "visibility": "public",
-      "line": 51,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Create a digit character using the supplied base/case contract.",
@@ -787,7 +787,7 @@
       "qualified": "Std::Chars::FromDigit",
       "signature": "fn FromDigit(value: i32) -> char",
       "visibility": "public",
-      "line": 53,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Create a digit character using the supplied base/case contract.",
