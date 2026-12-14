@@ -1,40 +1,47 @@
 use Std::Buffer as Buffers;
 
-realm Std {
-    realm Heap {
-        object Box<T> {
+realm Std
+{
+    realm Heap
+    {
+        object Box<T>
+        {
             public value: T;
 
-            OnConstruct(value: T) {
+            private fn OnConstruct(value: T)
+            {
                 self.value = value;
             }
 
-            public fn Get() -> T {
+            public fn Get() -> T
+            {
                 return self.value;
             }
 
-            public fn Set(value: T) {
+            public fn Set(value: T)
+            {
                 self.value = value;
             }
 
-            public fn Replace(value: T) -> T {
+            public fn Replace(value: T) -> T
+            {
                 let previous = self.value;
                 self.value = value;
                 return previous;
             }
 
-            public fn Clone() -> Box<T> {
+            public fn Clone() -> Box<T>
+            {
                 return Box<T>(self.value);
             }
 
-            public fn Swap(other: ref Box<T>) {
+            public fn Swap(other: ref Box<T>)
+            {
                 let previous = self.value;
                 self.value = other.value;
                 other.value = previous;
             }
         }
-
-
     }
 
     type Box<T> = Heap::Box<T>;

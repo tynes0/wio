@@ -2,7 +2,7 @@
   "name": "Json",
   "baseline": "0.21.2",
   "sourcePath": "std/Json.wio",
-  "sourceSha256": "4119f93045acb3c6faa76bc1971f22cf1a0546e2bc3430f8317f698113cb76e4",
+  "sourceSha256": "1c9600c7429086e16457d88c650deb5228b4abdb6d008e29ffe1f1dbf43187a7",
   "overview": {
     "en": "JSON values, validated parsing, compact/pretty writing, numeric conversion, JSON Pointer and Merge Patch.",
     "tr": "JSON değeri, doğrulanan parse, sıkıştırılmış/okunabilir yazma, sayı dönüşümü, JSON Pointer ve Merge Patch."
@@ -46,7 +46,7 @@
       "qualified": "Std::Json",
       "signature": "realm Json",
       "visibility": "public",
-      "line": 8,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Json::Kind",
       "signature": "enum Kind",
       "visibility": "public",
-      "line": 10,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Json::Kind::null_value",
       "signature": "null_value = 0u8",
       "visibility": "public",
-      "line": 11,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -118,7 +118,7 @@
       "qualified": "Std::Json::Kind::boolean",
       "signature": "boolean = 1u8",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -142,7 +142,7 @@
       "qualified": "Std::Json::Kind::integer",
       "signature": "integer = 2u8",
       "visibility": "public",
-      "line": 13,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -166,7 +166,7 @@
       "qualified": "Std::Json::Kind::number",
       "signature": "number = 3u8",
       "visibility": "public",
-      "line": 14,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -190,7 +190,7 @@
       "qualified": "Std::Json::Kind::string_value",
       "signature": "string_value = 4u8",
       "visibility": "public",
-      "line": 15,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -214,7 +214,7 @@
       "qualified": "Std::Json::Kind::array_value",
       "signature": "array_value = 5u8",
       "visibility": "public",
-      "line": 16,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -238,7 +238,7 @@
       "qualified": "Std::Json::Kind::object_value",
       "signature": "object_value = 6u8",
       "visibility": "public",
-      "line": 17,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -262,7 +262,7 @@
       "qualified": "Std::Json::DuplicateKeyPolicy",
       "signature": "enum DuplicateKeyPolicy",
       "visibility": "public",
-      "line": 21,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -286,7 +286,7 @@
       "qualified": "Std::Json::DuplicateKeyPolicy::reject",
       "signature": "reject = 0u8",
       "visibility": "public",
-      "line": 22,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -310,7 +310,7 @@
       "qualified": "Std::Json::DuplicateKeyPolicy::keep_first",
       "signature": "keep_first = 1u8",
       "visibility": "public",
-      "line": 23,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -334,7 +334,7 @@
       "qualified": "Std::Json::DuplicateKeyPolicy::keep_last",
       "signature": "keep_last = 2u8",
       "visibility": "public",
-      "line": 24,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -358,7 +358,7 @@
       "qualified": "Std::Json::ParseOptions",
       "signature": "component ParseOptions",
       "visibility": "public",
-      "line": 27,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -382,8 +382,10 @@
       "qualified": "Std::Json::ParseOptions::maxDepth",
       "signature": "maxDepth: usize",
       "visibility": "public",
-      "line": 28,
-      "modifiers": [],
+      "line": 33,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -406,8 +408,10 @@
       "qualified": "Std::Json::ParseOptions::maxBytes",
       "signature": "maxBytes: usize",
       "visibility": "public",
-      "line": 29,
-      "modifiers": [],
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -430,8 +434,10 @@
       "qualified": "Std::Json::ParseOptions::duplicateKeys",
       "signature": "duplicateKeys: DuplicateKeyPolicy",
       "visibility": "public",
-      "line": 30,
-      "modifiers": [],
+      "line": 35,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -454,7 +460,7 @@
       "qualified": "Std::Json::Value",
       "signature": "object Value",
       "visibility": "public",
-      "line": 33,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -478,7 +484,7 @@
       "qualified": "Std::Json::Value::kind",
       "signature": "kind: Kind",
       "visibility": "public",
-      "line": 34,
+      "line": 40,
       "modifiers": [
         "public"
       ],
@@ -504,7 +510,7 @@
       "qualified": "Std::Json::Value::booleanValue",
       "signature": "booleanValue: bool",
       "visibility": "public",
-      "line": 35,
+      "line": 41,
       "modifiers": [
         "public"
       ],
@@ -530,7 +536,7 @@
       "qualified": "Std::Json::Value::integerText",
       "signature": "integerText: string",
       "visibility": "public",
-      "line": 36,
+      "line": 42,
       "modifiers": [
         "public"
       ],
@@ -556,7 +562,7 @@
       "qualified": "Std::Json::Value::numberValue",
       "signature": "numberValue: f64",
       "visibility": "public",
-      "line": 37,
+      "line": 43,
       "modifiers": [
         "public"
       ],
@@ -582,7 +588,7 @@
       "qualified": "Std::Json::Value::numberText",
       "signature": "numberText: string",
       "visibility": "public",
-      "line": 38,
+      "line": 44,
       "modifiers": [
         "public"
       ],
@@ -608,7 +614,7 @@
       "qualified": "Std::Json::Value::stringValue",
       "signature": "stringValue: string",
       "visibility": "public",
-      "line": 39,
+      "line": 45,
       "modifiers": [
         "public"
       ],
@@ -634,7 +640,7 @@
       "qualified": "Std::Json::Value::arrayValue",
       "signature": "arrayValue: Value[]",
       "visibility": "public",
-      "line": 40,
+      "line": 46,
       "modifiers": [
         "public"
       ],
@@ -660,7 +666,7 @@
       "qualified": "Std::Json::Value::objectValue",
       "signature": "objectValue: Dict<string, Value>",
       "visibility": "public",
-      "line": 41,
+      "line": 47,
       "modifiers": [
         "public"
       ],
@@ -686,7 +692,7 @@
       "qualified": "Std::Json::Value::IsNull",
       "signature": "fn IsNull() -> bool",
       "visibility": "public",
-      "line": 43,
+      "line": 49,
       "modifiers": [
         "public"
       ],
@@ -708,7 +714,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsNull() -> bool {\n return self.kind == Kind::null_value; \n}",
+      "implementation": "fn IsNull() -> bool {\n                return self.kind == Kind::null_value;\n            \n}",
       "usage": "receiver.IsNull()"
     },
     {
@@ -720,7 +726,7 @@
       "qualified": "Std::Json::Value::IsBool",
       "signature": "fn IsBool() -> bool",
       "visibility": "public",
-      "line": 44,
+      "line": 54,
       "modifiers": [
         "public"
       ],
@@ -742,7 +748,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsBool() -> bool {\n return self.kind == Kind::boolean; \n}",
+      "implementation": "fn IsBool() -> bool {\n                return self.kind == Kind::boolean;\n            \n}",
       "usage": "receiver.IsBool()"
     },
     {
@@ -754,7 +760,7 @@
       "qualified": "Std::Json::Value::IsInteger",
       "signature": "fn IsInteger() -> bool",
       "visibility": "public",
-      "line": 45,
+      "line": 59,
       "modifiers": [
         "public"
       ],
@@ -776,7 +782,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsInteger() -> bool {\n return self.kind == Kind::integer; \n}",
+      "implementation": "fn IsInteger() -> bool {\n                return self.kind == Kind::integer;\n            \n}",
       "usage": "receiver.IsInteger()"
     },
     {
@@ -788,7 +794,7 @@
       "qualified": "Std::Json::Value::IsNumber",
       "signature": "fn IsNumber() -> bool",
       "visibility": "public",
-      "line": 46,
+      "line": 64,
       "modifiers": [
         "public"
       ],
@@ -810,7 +816,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsNumber() -> bool {\n return self.kind == Kind::number; \n}",
+      "implementation": "fn IsNumber() -> bool {\n                return self.kind == Kind::number;\n            \n}",
       "usage": "receiver.IsNumber()"
     },
     {
@@ -822,7 +828,7 @@
       "qualified": "Std::Json::Value::IsString",
       "signature": "fn IsString() -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 69,
       "modifiers": [
         "public"
       ],
@@ -844,7 +850,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsString() -> bool {\n return self.kind == Kind::string_value; \n}",
+      "implementation": "fn IsString() -> bool {\n                return self.kind == Kind::string_value;\n            \n}",
       "usage": "receiver.IsString()"
     },
     {
@@ -856,7 +862,7 @@
       "qualified": "Std::Json::Value::IsArray",
       "signature": "fn IsArray() -> bool",
       "visibility": "public",
-      "line": 48,
+      "line": 74,
       "modifiers": [
         "public"
       ],
@@ -878,7 +884,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsArray() -> bool {\n return self.kind == Kind::array_value; \n}",
+      "implementation": "fn IsArray() -> bool {\n                return self.kind == Kind::array_value;\n            \n}",
       "usage": "receiver.IsArray()"
     },
     {
@@ -890,7 +896,7 @@
       "qualified": "Std::Json::Value::IsObject",
       "signature": "fn IsObject() -> bool",
       "visibility": "public",
-      "line": 49,
+      "line": 79,
       "modifiers": [
         "public"
       ],
@@ -912,7 +918,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsObject() -> bool {\n return self.kind == Kind::object_value; \n}",
+      "implementation": "fn IsObject() -> bool {\n                return self.kind == Kind::object_value;\n            \n}",
       "usage": "receiver.IsObject()"
     },
     {
@@ -924,7 +930,7 @@
       "qualified": "Std::Json::Value::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 50,
+      "line": 84,
       "modifiers": [
         "public"
       ],
@@ -946,7 +952,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count() -> usize {\n                if (self.IsArray()) { return self.arrayValue.Count(); }\n                if (self.IsObject()) { return self.objectValue.Count(); }\n                return 0usize;\n            \n}",
+      "implementation": "fn Count() -> usize {\n                if (self.IsArray()) return self.arrayValue.Count();\n                if (self.IsObject()) return self.objectValue.Count();\n                return 0usize;\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -958,7 +964,7 @@
       "qualified": "Std::Json::Value::BoolOr",
       "signature": "fn BoolOr(fallback: bool) -> bool",
       "visibility": "public",
-      "line": 55,
+      "line": 91,
       "modifiers": [
         "public"
       ],
@@ -992,7 +998,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn BoolOr(fallback: bool) -> bool {\n                if (self.IsBool()) { return self.booleanValue; }\n                return fallback;\n            \n}",
+      "implementation": "fn BoolOr(fallback: bool) -> bool {\n                if (self.IsBool()) return self.booleanValue;\n                return fallback;\n            \n}",
       "usage": "receiver.BoolOr(fallback)"
     },
     {
@@ -1004,7 +1010,7 @@
       "qualified": "Std::Json::Value::NumberOr",
       "signature": "fn NumberOr(fallback: f64) -> f64",
       "visibility": "public",
-      "line": 59,
+      "line": 97,
       "modifiers": [
         "public"
       ],
@@ -1038,7 +1044,7 @@
         "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn NumberOr(fallback: f64) -> f64 {\n                if (not self.IsNumber()) { return fallback; }\n                if (self.numberText == \"\") { return self.numberValue; }\n                let parsed = Convert::ParseF64(self.numberText);\n                if (parsed.IsOk()) { return parsed.Value(); }\n                return fallback;\n            \n}",
+      "implementation": "fn NumberOr(fallback: f64) -> f64 {\n                if (not self.IsNumber()) return fallback;\n                if (self.numberText == \"\") return self.numberValue;\n                let parsed = Convert::ParseF64(self.numberText);\n                if (parsed.IsOk()) return parsed.Value();\n                return fallback;\n            \n}",
       "usage": "receiver.NumberOr(fallback)"
     },
     {
@@ -1050,7 +1056,7 @@
       "qualified": "Std::Json::Value::NumberTextOr",
       "signature": "fn NumberTextOr(fallback: string) -> string",
       "visibility": "public",
-      "line": 66,
+      "line": 106,
       "modifiers": [
         "public"
       ],
@@ -1084,7 +1090,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn NumberTextOr(fallback: string) -> string {\n                if (self.IsNumber()) { return self.numberText; }\n                return fallback;\n            \n}",
+      "implementation": "fn NumberTextOr(fallback: string) -> string {\n                if (self.IsNumber()) return self.numberText;\n                return fallback;\n            \n}",
       "usage": "receiver.NumberTextOr(fallback)"
     },
     {
@@ -1096,7 +1102,7 @@
       "qualified": "Std::Json::Value::IntegerTextOr",
       "signature": "fn IntegerTextOr(fallback: string) -> string",
       "visibility": "public",
-      "line": 70,
+      "line": 112,
       "modifiers": [
         "public"
       ],
@@ -1130,7 +1136,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IntegerTextOr(fallback: string) -> string {\n                if (self.IsInteger()) { return self.integerText; }\n                return fallback;\n            \n}",
+      "implementation": "fn IntegerTextOr(fallback: string) -> string {\n                if (self.IsInteger()) return self.integerText;\n                return fallback;\n            \n}",
       "usage": "receiver.IntegerTextOr(fallback)"
     },
     {
@@ -1142,7 +1148,7 @@
       "qualified": "Std::Json::Value::I64",
       "signature": "fn I64() -> Std::Result<i64>",
       "visibility": "public",
-      "line": 74,
+      "line": 118,
       "modifiers": [
         "public"
       ],
@@ -1164,7 +1170,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn I64() -> Std::Result<i64> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i64>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI64(self.integerText);\n            \n}",
+      "implementation": "fn I64() -> Std::Result<i64> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<i64>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseI64(self.integerText);\n            \n}",
       "usage": "receiver.I64()"
     },
     {
@@ -1176,7 +1182,7 @@
       "qualified": "Std::Json::Value::I8",
       "signature": "fn I8() -> Std::Result<i8>",
       "visibility": "public",
-      "line": 81,
+      "line": 128,
       "modifiers": [
         "public"
       ],
@@ -1198,7 +1204,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn I8() -> Std::Result<i8> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i8>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI8(self.integerText);\n            \n}",
+      "implementation": "fn I8() -> Std::Result<i8> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<i8>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseI8(self.integerText);\n            \n}",
       "usage": "receiver.I8()"
     },
     {
@@ -1210,7 +1216,7 @@
       "qualified": "Std::Json::Value::I16",
       "signature": "fn I16() -> Std::Result<i16>",
       "visibility": "public",
-      "line": 88,
+      "line": 138,
       "modifiers": [
         "public"
       ],
@@ -1232,7 +1238,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn I16() -> Std::Result<i16> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i16>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI16(self.integerText);\n            \n}",
+      "implementation": "fn I16() -> Std::Result<i16> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<i16>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseI16(self.integerText);\n            \n}",
       "usage": "receiver.I16()"
     },
     {
@@ -1244,7 +1250,7 @@
       "qualified": "Std::Json::Value::I32",
       "signature": "fn I32() -> Std::Result<i32>",
       "visibility": "public",
-      "line": 95,
+      "line": 148,
       "modifiers": [
         "public"
       ],
@@ -1266,7 +1272,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn I32() -> Std::Result<i32> {\n                if (not self.IsInteger()) {\n                    return Std::Err<i32>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseI32(self.integerText);\n            \n}",
+      "implementation": "fn I32() -> Std::Result<i32> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<i32>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseI32(self.integerText);\n            \n}",
       "usage": "receiver.I32()"
     },
     {
@@ -1278,7 +1284,7 @@
       "qualified": "Std::Json::Value::U8",
       "signature": "fn U8() -> Std::Result<u8>",
       "visibility": "public",
-      "line": 102,
+      "line": 158,
       "modifiers": [
         "public"
       ],
@@ -1300,7 +1306,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn U8() -> Std::Result<u8> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u8>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU8(self.integerText);\n            \n}",
+      "implementation": "fn U8() -> Std::Result<u8> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<u8>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseU8(self.integerText);\n            \n}",
       "usage": "receiver.U8()"
     },
     {
@@ -1312,7 +1318,7 @@
       "qualified": "Std::Json::Value::U16",
       "signature": "fn U16() -> Std::Result<u16>",
       "visibility": "public",
-      "line": 109,
+      "line": 168,
       "modifiers": [
         "public"
       ],
@@ -1334,7 +1340,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn U16() -> Std::Result<u16> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u16>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU16(self.integerText);\n            \n}",
+      "implementation": "fn U16() -> Std::Result<u16> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<u16>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseU16(self.integerText);\n            \n}",
       "usage": "receiver.U16()"
     },
     {
@@ -1346,7 +1352,7 @@
       "qualified": "Std::Json::Value::U32",
       "signature": "fn U32() -> Std::Result<u32>",
       "visibility": "public",
-      "line": 116,
+      "line": 178,
       "modifiers": [
         "public"
       ],
@@ -1368,7 +1374,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn U32() -> Std::Result<u32> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u32>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU32(self.integerText);\n            \n}",
+      "implementation": "fn U32() -> Std::Result<u32> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<u32>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseU32(self.integerText);\n            \n}",
       "usage": "receiver.U32()"
     },
     {
@@ -1380,7 +1386,7 @@
       "qualified": "Std::Json::Value::U64",
       "signature": "fn U64() -> Std::Result<u64>",
       "visibility": "public",
-      "line": 123,
+      "line": 188,
       "modifiers": [
         "public"
       ],
@@ -1402,7 +1408,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn U64() -> Std::Result<u64> {\n                if (not self.IsInteger()) {\n                    return Std::Err<u64>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseU64(self.integerText);\n            \n}",
+      "implementation": "fn U64() -> Std::Result<u64> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<u64>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseU64(self.integerText);\n            \n}",
       "usage": "receiver.U64()"
     },
     {
@@ -1414,7 +1420,7 @@
       "qualified": "Std::Json::Value::ISize",
       "signature": "fn ISize() -> Std::Result<isize>",
       "visibility": "public",
-      "line": 130,
+      "line": 198,
       "modifiers": [
         "public"
       ],
@@ -1436,7 +1442,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ISize() -> Std::Result<isize> {\n                if (not self.IsInteger()) {\n                    return Std::Err<isize>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseISize(self.integerText);\n            \n}",
+      "implementation": "fn ISize() -> Std::Result<isize> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<isize>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseISize(self.integerText);\n            \n}",
       "usage": "receiver.ISize()"
     },
     {
@@ -1448,7 +1454,7 @@
       "qualified": "Std::Json::Value::USize",
       "signature": "fn USize() -> Std::Result<usize>",
       "visibility": "public",
-      "line": 137,
+      "line": 208,
       "modifiers": [
         "public"
       ],
@@ -1470,7 +1476,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn USize() -> Std::Result<usize> {\n                if (not self.IsInteger()) {\n                    return Std::Err<usize>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n                return Convert::ParseUSize(self.integerText);\n            \n}",
+      "implementation": "fn USize() -> Std::Result<usize> {\n                if (not self.IsInteger())\n                {\n                    return Std::Err<usize>(Std::MakeResultError(Std::ResultDomain::custom, 3, \"JSON value is not an integer.\"));\n                }\n\n                return Convert::ParseUSize(self.integerText);\n            \n}",
       "usage": "receiver.USize()"
     },
     {
@@ -1482,7 +1488,7 @@
       "qualified": "Std::Json::Value::StringOr",
       "signature": "fn StringOr(fallback: string) -> string",
       "visibility": "public",
-      "line": 144,
+      "line": 218,
       "modifiers": [
         "public"
       ],
@@ -1516,7 +1522,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn StringOr(fallback: string) -> string {\n                if (self.IsString()) { return self.stringValue; }\n                return fallback;\n            \n}",
+      "implementation": "fn StringOr(fallback: string) -> string {\n                if (self.IsString()) return self.stringValue;\n                return fallback;\n            \n}",
       "usage": "receiver.StringOr(fallback)"
     },
     {
@@ -1528,7 +1534,7 @@
       "qualified": "Std::Json::Value::At",
       "signature": "fn At(index: usize) -> Std::Option<Value>",
       "visibility": "public",
-      "line": 148,
+      "line": 224,
       "modifiers": [
         "public"
       ],
@@ -1562,7 +1568,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn At(index: usize) -> Std::Option<Value> {\n                if (not self.IsArray() or index >= self.arrayValue.Count()) { return Std::None<Value>(); }\n                return Std::Some<Value>(self.arrayValue[index]);\n            \n}",
+      "implementation": "fn At(index: usize) -> Std::Option<Value> {\n                if (not self.IsArray() or index >= self.arrayValue.Count()) return Std::None<Value>();\n                return Std::Some<Value>(self.arrayValue[index]);\n            \n}",
       "usage": "receiver.At(index)"
     },
     {
@@ -1574,7 +1580,7 @@
       "qualified": "Std::Json::Value::Get",
       "signature": "fn Get(key: string) -> Std::Option<Value>",
       "visibility": "public",
-      "line": 152,
+      "line": 230,
       "modifiers": [
         "public"
       ],
@@ -1608,7 +1614,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Get(key: string) -> Std::Option<Value> {\n                if (not self.IsObject() or not self.objectValue.ContainsKey(key)) { return Std::None<Value>(); }\n                return Std::Some<Value>(self.objectValue.GetOr(key, NullValue()));\n            \n}",
+      "implementation": "fn Get(key: string) -> Std::Option<Value> {\n                if (not self.IsObject() or not self.objectValue.ContainsKey(key)) return Std::None<Value>();\n                return Std::Some<Value>(self.objectValue.GetOr(key, NullValue()));\n            \n}",
       "usage": "receiver.Get(key)"
     },
     {
@@ -1620,7 +1626,7 @@
       "qualified": "Std::Json::Value::Contains",
       "signature": "fn Contains(key: string) -> bool",
       "visibility": "public",
-      "line": 156,
+      "line": 236,
       "modifiers": [
         "public"
       ],
@@ -1666,7 +1672,7 @@
       "qualified": "Std::Json::NullValue",
       "signature": "fn NullValue() -> Value",
       "visibility": "public",
-      "line": 161,
+      "line": 242,
       "modifiers": [],
       "description": {
         "en": "Construct a JSON null node.",
@@ -1698,7 +1704,7 @@
       "qualified": "Std::Json::BoolValue",
       "signature": "fn BoolValue(value: bool) -> Value",
       "visibility": "public",
-      "line": 167,
+      "line": 249,
       "modifiers": [],
       "description": {
         "en": "Construct a boolean JSON node.",
@@ -1742,7 +1748,7 @@
       "qualified": "Std::Json::NumberValue",
       "signature": "fn NumberValue(value: f64) -> Value",
       "visibility": "public",
-      "line": 174,
+      "line": 257,
       "modifiers": [],
       "description": {
         "en": "Construct a numeric JSON node using the declared finite-number policy.",
@@ -1786,7 +1792,7 @@
       "qualified": "Std::Json::NumberTextValue",
       "signature": "fn NumberTextValue(value: string) -> Value",
       "visibility": "public",
-      "line": 182,
+      "line": 266,
       "modifiers": [],
       "description": {
         "en": "Validate/preserve the supplied JSON numeric spelling.",
@@ -1830,7 +1836,7 @@
       "qualified": "Std::Json::IntegerValue",
       "signature": "fn IntegerValue(value: string) -> Value",
       "visibility": "public",
-      "line": 189,
+      "line": 274,
       "modifiers": [],
       "description": {
         "en": "Construct an exact integer JSON value.",
@@ -1874,7 +1880,7 @@
       "qualified": "Std::Json::IntegerValue",
       "signature": "fn IntegerValue(value: i32) -> Value",
       "visibility": "public",
-      "line": 196,
+      "line": 282,
       "modifiers": [],
       "description": {
         "en": "Construct an exact integer JSON value.",
@@ -1918,7 +1924,7 @@
       "qualified": "Std::Json::IntegerValue",
       "signature": "fn IntegerValue(value: i64) -> Value",
       "visibility": "public",
-      "line": 200,
+      "line": 287,
       "modifiers": [],
       "description": {
         "en": "Construct an exact integer JSON value.",
@@ -1962,7 +1968,7 @@
       "qualified": "Std::Json::IntegerValue",
       "signature": "fn IntegerValue(value: u32) -> Value",
       "visibility": "public",
-      "line": 204,
+      "line": 292,
       "modifiers": [],
       "description": {
         "en": "Construct an exact integer JSON value.",
@@ -2006,7 +2012,7 @@
       "qualified": "Std::Json::IntegerValue",
       "signature": "fn IntegerValue(value: u64) -> Value",
       "visibility": "public",
-      "line": 208,
+      "line": 297,
       "modifiers": [],
       "description": {
         "en": "Construct an exact integer JSON value.",
@@ -2050,7 +2056,7 @@
       "qualified": "Std::Json::DefaultParseOptions",
       "signature": "fn DefaultParseOptions() -> ParseOptions",
       "visibility": "public",
-      "line": 212,
+      "line": 302,
       "modifiers": [],
       "description": {
         "en": "Construct the JSON parser's default limit/options value.",
@@ -2082,7 +2088,7 @@
       "qualified": "Std::Json::StringValue",
       "signature": "fn StringValue(value: string) -> Value",
       "visibility": "public",
-      "line": 220,
+      "line": 311,
       "modifiers": [],
       "description": {
         "en": "Construct a JSON string node.",
@@ -2126,7 +2132,7 @@
       "qualified": "Std::Json::ArrayValue",
       "signature": "fn ArrayValue(values: Value[]) -> Value",
       "visibility": "public",
-      "line": 227,
+      "line": 319,
       "modifiers": [],
       "description": {
         "en": "Construct a JSON array node.",
@@ -2170,7 +2176,7 @@
       "qualified": "Std::Json::ObjectValue",
       "signature": "fn ObjectValue(values: Dict<string, Value>) -> Value",
       "visibility": "public",
-      "line": 234,
+      "line": 327,
       "modifiers": [],
       "description": {
         "en": "Construct a JSON object node.",
@@ -2214,7 +2220,7 @@
       "qualified": "Std::Json::Parser",
       "signature": "object Parser",
       "visibility": "public",
-      "line": 241,
+      "line": 335,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2238,7 +2244,7 @@
       "qualified": "Std::Json::Parser::source",
       "signature": "source: string",
       "visibility": "private",
-      "line": 242,
+      "line": 337,
       "modifiers": [
         "private"
       ],
@@ -2264,7 +2270,7 @@
       "qualified": "Std::Json::Parser::position",
       "signature": "position: usize",
       "visibility": "private",
-      "line": 243,
+      "line": 338,
       "modifiers": [
         "private"
       ],
@@ -2290,7 +2296,7 @@
       "qualified": "Std::Json::Parser::failure",
       "signature": "failure: string",
       "visibility": "private",
-      "line": 244,
+      "line": 339,
       "modifiers": [
         "private"
       ],
@@ -2316,7 +2322,7 @@
       "qualified": "Std::Json::Parser::options",
       "signature": "options: ParseOptions",
       "visibility": "private",
-      "line": 245,
+      "line": 340,
       "modifiers": [
         "private"
       ],
@@ -2340,15 +2346,17 @@
       "name": "OnConstruct",
       "owner": "Std::Json::Parser",
       "qualified": "Std::Json::Parser::OnConstruct",
-      "signature": "OnConstruct(source: string)",
+      "signature": "fn OnConstruct(source: string)",
       "visibility": "private",
-      "line": 247,
-      "modifiers": [],
+      "line": 342,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -2374,7 +2382,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(source: string) {\n                self.source = source;\n                self.position = 0usize;\n                self.failure = \"\";\n                self.options = DefaultParseOptions();\n            \n}",
+      "implementation": "fn OnConstruct(source: string) {\n                self.source = source;\n                self.position = 0usize;\n                self.failure = \"\";\n                self.options = DefaultParseOptions();\n            \n}",
       "usage": "Std::Json::Parser(source)"
     },
     {
@@ -2384,15 +2392,17 @@
       "name": "OnConstruct",
       "owner": "Std::Json::Parser",
       "qualified": "Std::Json::Parser::OnConstruct",
-      "signature": "OnConstruct(source: string, options: ParseOptions)",
+      "signature": "fn OnConstruct(source: string, options: ParseOptions)",
       "visibility": "private",
-      "line": 254,
-      "modifiers": [],
+      "line": 350,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -2429,7 +2439,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(source: string, options: ParseOptions) {\n                self.source = source;\n                self.position = 0usize;\n                self.failure = \"\";\n                self.options = options;\n            \n}",
+      "implementation": "fn OnConstruct(source: string, options: ParseOptions) {\n                self.source = source;\n                self.position = 0usize;\n                self.failure = \"\";\n                self.options = options;\n            \n}",
       "usage": "Std::Json::Parser(source, options)"
     },
     {
@@ -2441,7 +2451,7 @@
       "qualified": "Std::Json::Parser::Fail",
       "signature": "fn Fail(message: string)",
       "visibility": "private",
-      "line": 261,
+      "line": 358,
       "modifiers": [
         "private"
       ],
@@ -2475,7 +2485,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Fail(message: string) {\n                if (self.failure == \"\") {\n                    self.failure = $\"JSON parse error at byte ${self.position}: ${message}\";\n                }\n            \n}",
+      "implementation": "fn Fail(message: string) {\n                if (self.failure == \"\")\n                {\n                    self.failure = $\"JSON parse error at byte ${self.position}: ${message}\";\n                }\n            \n}",
       "usage": "receiver.Fail(message)"
     },
     {
@@ -2487,7 +2497,7 @@
       "qualified": "Std::Json::Parser::SkipWhitespace",
       "signature": "fn SkipWhitespace()",
       "visibility": "private",
-      "line": 267,
+      "line": 366,
       "modifiers": [
         "private"
       ],
@@ -2509,7 +2519,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn SkipWhitespace() {\n                while (self.position < self.source.Count()) {\n                    let current = self.source[self.position];\n                    if (current != ' ' and current != '\\t' and current != '\\r' and current != '\\n') { return; }\n                    self.position += 1usize;\n                }\n            \n}",
+      "implementation": "fn SkipWhitespace() {\n                while (self.position < self.source.Count())\n                {\n                    let current = self.source[self.position];\n                    if (current != ' ' and current != '\\t' and current != '\\r' and current != '\\n') return;\n                    self.position += 1usize;\n                }\n            \n}",
       "usage": "receiver.SkipWhitespace()"
     },
     {
@@ -2521,7 +2531,7 @@
       "qualified": "Std::Json::Parser::Consume",
       "signature": "fn Consume(text: string) -> bool",
       "visibility": "private",
-      "line": 275,
+      "line": 376,
       "modifiers": [
         "private"
       ],
@@ -2555,7 +2565,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Consume(text: string) -> bool {\n                if (self.source.Slice(self.position, text.Count()) != text) { return false; }\n                self.position += text.Count();\n                return true;\n            \n}",
+      "implementation": "fn Consume(text: string) -> bool {\n                if (self.source.Slice(self.position, text.Count()) != text) return false;\n                self.position += text.Count();\n                return true;\n            \n}",
       "usage": "receiver.Consume(text)"
     },
     {
@@ -2567,7 +2577,7 @@
       "qualified": "Std::Json::Parser::ParseStringToken",
       "signature": "fn ParseStringToken() -> string",
       "visibility": "private",
-      "line": 281,
+      "line": 383,
       "modifiers": [
         "private"
       ],
@@ -2589,7 +2599,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ParseStringToken() -> string {\n                if (self.position >= self.source.Count() or self.source[self.position] != '\"') {\n                    self.Fail(\"Expected a string.\");\n                    return \"\";\n                }\n                let start = self.position;\n                self.position += 1usize;\n                mut escaped = false;\n                while (self.position < self.source.Count()) {\n                    let current = self.source[self.position];\n                    self.position += 1usize;\n                    if (escaped) {\n                        escaped = false;\n                    } else if (current == '\\\\') {\n                        escaped = true;\n                    } else if (current == '\"') {\n                        return Serialization::UnquoteJson(\n                            self.source.Slice(start, self.position - start));\n                    } else if (current == '\\n' or current == '\\r') {\n                        self.Fail(\"Unescaped newline in string.\");\n                        return \"\";\n                    }\n                }\n                self.Fail(\"Unterminated string.\");\n                return \"\";\n            \n}",
+      "implementation": "fn ParseStringToken() -> string {\n                if (self.position >= self.source.Count() or self.source[self.position] != '\"')\n                {\n                    self.Fail(\"Expected a string.\");\n                    return \"\";\n                }\n\n                let start = self.position;\n                self.position += 1usize;\n                mut escaped = false;\n                while (self.position < self.source.Count())\n                {\n                    let current = self.source[self.position];\n                    self.position += 1usize;\n                    if (escaped)\n                    {\n                        escaped = false;\n                    }\n                    else if (current == '\\\\')\n                    {\n                        escaped = true;\n                    }\n                    else if (current == '\"')\n                    {\n                        return Serialization::UnquoteJson(self.source.Slice(start, self.position - start));\n                    }\n                    else if (current == '\\n' or current == '\\r')\n                    {\n                        self.Fail(\"Unescaped newline in string.\");\n                        return \"\";\n                    }\n                }\n\n                self.Fail(\"Unterminated string.\");\n                return \"\";\n            \n}",
       "usage": "receiver.ParseStringToken()"
     },
     {
@@ -2601,7 +2611,7 @@
       "qualified": "Std::Json::Parser::ParseNumberValue",
       "signature": "fn ParseNumberValue() -> Value",
       "visibility": "private",
-      "line": 308,
+      "line": 421,
       "modifiers": [
         "private"
       ],
@@ -2623,7 +2633,7 @@
         "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ParseNumberValue() -> Value {\n                let start = self.position;\n                while (self.position < self.source.Count()) {\n                    let current = self.source[self.position];\n                    let valid = (current >= '0' and current <= '9') or current == '-' or current == '+' or\n                                current == '.' or current == 'e' or current == 'E';\n                    if (not valid) { break; }\n                    self.position += 1usize;\n                }\n                let token = self.source.Slice(start, self.position - start);\n                if (not Serialization::IsValidJsonNumber(token)) {\n                    self.Fail(\"Invalid number grammar.\");\n                    return NullValue();\n                }\n                if (Serialization::IsJsonInteger(token)) {\n                    return IntegerValue(token);\n                }\n                return NumberTextValue(token);\n            \n}",
+      "implementation": "fn ParseNumberValue() -> Value {\n                let start = self.position;\n                while (self.position < self.source.Count())\n                {\n                    let current = self.source[self.position];\n                    let valid = (current >= '0' and current <= '9') or current == '-' or current == '+' or\n                        current == '.' or current == 'e' or current == 'E';\n                    if (not valid)\n                    {\n                        break;\n                    }\n\n                    self.position += 1usize;\n                }\n\n                let token = self.source.Slice(start, self.position - start);\n                if (not Serialization::IsValidJsonNumber(token))\n                {\n                    self.Fail(\"Invalid number grammar.\");\n                    return NullValue();\n                }\n\n                if (Serialization::IsJsonInteger(token)) return IntegerValue(token);\n                return NumberTextValue(token);\n            \n}",
       "usage": "receiver.ParseNumberValue()"
     },
     {
@@ -2635,7 +2645,7 @@
       "qualified": "Std::Json::Parser::ParseArrayValue",
       "signature": "fn ParseArrayValue(depth: usize) -> Value",
       "visibility": "private",
-      "line": 328,
+      "line": 448,
       "modifiers": [
         "private"
       ],
@@ -2669,7 +2679,7 @@
         "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ParseArrayValue(depth: usize) -> Value {\n                if (depth > self.options.maxDepth) {\n                    self.Fail(\"Maximum nesting depth exceeded.\");\n                    return NullValue();\n                }\n                self.position += 1usize;\n                mut values: Value[] = [];\n                self.SkipWhitespace();\n                if (self.position < self.source.Count() and self.source[self.position] == ']') {\n                    self.position += 1usize;\n                    return ArrayValue(values);\n                }\n                while (self.position < self.source.Count() and self.failure == \"\") {\n                    values.Push(self.ParseAny(depth));\n                    self.SkipWhitespace();\n                    if (self.position < self.source.Count() and self.source[self.position] == ']') {\n                        self.position += 1usize;\n                        return ArrayValue(values);\n                    }\n                    if (self.position >= self.source.Count() or self.source[self.position] != ',') {\n                        self.Fail(\"Expected ',' or ']' in array.\");\n                        return NullValue();\n                    }\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                }\n                self.Fail(\"Unterminated array.\");\n                return NullValue();\n            \n}",
+      "implementation": "fn ParseArrayValue(depth: usize) -> Value {\n                if (depth > self.options.maxDepth)\n                {\n                    self.Fail(\"Maximum nesting depth exceeded.\");\n                    return NullValue();\n                }\n\n                self.position += 1usize;\n                mut values: Value[] = [];\n                self.SkipWhitespace();\n                if (self.position < self.source.Count() and self.source[self.position] == ']')\n                {\n                    self.position += 1usize;\n                    return ArrayValue(values);\n                }\n\n                while (self.position < self.source.Count() and self.failure == \"\")\n                {\n                    values.Push(self.ParseAny(depth));\n                    self.SkipWhitespace();\n                    if (self.position < self.source.Count() and self.source[self.position] == ']')\n                    {\n                        self.position += 1usize;\n                        return ArrayValue(values);\n                    }\n\n                    if (self.position >= self.source.Count() or self.source[self.position] != ',')\n                    {\n                        self.Fail(\"Expected ',' or ']' in array.\");\n                        return NullValue();\n                    }\n\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                }\n\n                self.Fail(\"Unterminated array.\");\n                return NullValue();\n            \n}",
       "usage": "receiver.ParseArrayValue(depth)"
     },
     {
@@ -2681,7 +2691,7 @@
       "qualified": "Std::Json::Parser::ParseObjectValue",
       "signature": "fn ParseObjectValue(depth: usize) -> Value",
       "visibility": "private",
-      "line": 358,
+      "line": 489,
       "modifiers": [
         "private"
       ],
@@ -2715,7 +2725,7 @@
         "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ParseObjectValue(depth: usize) -> Value {\n                if (depth > self.options.maxDepth) {\n                    self.Fail(\"Maximum nesting depth exceeded.\");\n                    return NullValue();\n                }\n                self.position += 1usize;\n                mut values: Dict<string, Value> = {};\n                self.SkipWhitespace();\n                if (self.position < self.source.Count() and self.source[self.position] == '}') {\n                    self.position += 1usize;\n                    return ObjectValue(values);\n                }\n                while (self.position < self.source.Count() and self.failure == \"\") {\n                    let key = self.ParseStringToken();\n                    self.SkipWhitespace();\n                    if (self.position >= self.source.Count() or self.source[self.position] != ':') {\n                        self.Fail(\"Expected ':' after object key.\");\n                        return NullValue();\n                    }\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                    let parsedValue = self.ParseAny(depth);\n                    if (values.ContainsKey(key)) {\n                        if (self.options.duplicateKeys == DuplicateKeyPolicy::reject) {\n                            self.Fail($\"Duplicate object key '${key}'.\");\n                            return NullValue();\n                        }\n                        if (self.options.duplicateKeys == DuplicateKeyPolicy::keep_last) {\n                            values.Set(key, parsedValue);\n                        }\n                    } else {\n                        values.Set(key, parsedValue);\n                    }\n                    self.SkipWhitespace();\n                    if (self.position < self.source.Count() and self.source[self.position] == '}') {\n                        self.position += 1usize;\n                        return ObjectValue(values);\n                    }\n                    if (self.position >= self.source.Count() or self.source[self.position] != ',') {\n                        self.Fail(\"Expected ',' or '}' in object.\");\n                        return NullValue();\n                    }\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                }\n                self.Fail(\"Unterminated object.\");\n                return NullValue();\n            \n}",
+      "implementation": "fn ParseObjectValue(depth: usize) -> Value {\n                if (depth > self.options.maxDepth)\n                {\n                    self.Fail(\"Maximum nesting depth exceeded.\");\n                    return NullValue();\n                }\n\n                self.position += 1usize;\n                mut values: Dict<string, Value> = {};\n                self.SkipWhitespace();\n                if (self.position < self.source.Count() and self.source[self.position] == '}')\n                {\n                    self.position += 1usize;\n                    return ObjectValue(values);\n                }\n\n                while (self.position < self.source.Count() and self.failure == \"\")\n                {\n                    let key = self.ParseStringToken();\n                    self.SkipWhitespace();\n                    if (self.position >= self.source.Count() or self.source[self.position] != ':')\n                    {\n                        self.Fail(\"Expected ':' after object key.\");\n                        return NullValue();\n                    }\n\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                    let parsedValue = self.ParseAny(depth);\n                    if (values.ContainsKey(key))\n                    {\n                        if (self.options.duplicateKeys == DuplicateKeyPolicy::reject)\n                        {\n                            self.Fail($\"Duplicate object key '${key}'.\");\n                            return NullValue();\n                        }\n\n                        if (self.options.duplicateKeys == DuplicateKeyPolicy::keep_last)\n                        {\n                            values.Set(key, parsedValue);\n                        }\n                    }\n                    else\n                    {\n                        values.Set(key, parsedValue);\n                    }\n\n                    self.SkipWhitespace();\n                    if (self.position < self.source.Count() and self.source[self.position] == '}')\n                    {\n                        self.position += 1usize;\n                        return ObjectValue(values);\n                    }\n\n                    if (self.position >= self.source.Count() or self.source[self.position] != ',')\n                    {\n                        self.Fail(\"Expected ',' or '}' in object.\");\n                        return NullValue();\n                    }\n\n                    self.position += 1usize;\n                    self.SkipWhitespace();\n                }\n\n                self.Fail(\"Unterminated object.\");\n                return NullValue();\n            \n}",
       "usage": "receiver.ParseObjectValue(depth)"
     },
     {
@@ -2727,7 +2737,7 @@
       "qualified": "Std::Json::Parser::ParseAny",
       "signature": "fn ParseAny(depth: usize) -> Value",
       "visibility": "private",
-      "line": 407,
+      "line": 558,
       "modifiers": [
         "private"
       ],
@@ -2761,7 +2771,7 @@
         "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ParseAny(depth: usize) -> Value {\n                self.SkipWhitespace();\n                if (self.position >= self.source.Count()) {\n                    self.Fail(\"Expected a value.\");\n                    return NullValue();\n                }\n                let current = self.source[self.position];\n                if (current == '\"') { return StringValue(self.ParseStringToken()); }\n                if (current == '[') { return self.ParseArrayValue(depth + 1usize); }\n                if (current == '{') { return self.ParseObjectValue(depth + 1usize); }\n                if (self.Consume(\"true\")) { return BoolValue(true); }\n                if (self.Consume(\"false\")) { return BoolValue(false); }\n                if (self.Consume(\"null\")) { return NullValue(); }\n                if ((current >= '0' and current <= '9') or current == '-') { return self.ParseNumberValue(); }\n                self.Fail(\"Unexpected token.\");\n                return NullValue();\n            \n}",
+      "implementation": "fn ParseAny(depth: usize) -> Value {\n                self.SkipWhitespace();\n                if (self.position >= self.source.Count())\n                {\n                    self.Fail(\"Expected a value.\");\n                    return NullValue();\n                }\n\n                let current = self.source[self.position];\n                if (current == '\"') return StringValue(self.ParseStringToken());\n                if (current == '[') return self.ParseArrayValue(depth + 1usize);\n                if (current == '{') return self.ParseObjectValue(depth + 1usize);\n                if (self.Consume(\"true\")) return BoolValue(true);\n                if (self.Consume(\"false\")) return BoolValue(false);\n                if (self.Consume(\"null\")) return NullValue();\n                if ((current >= '0' and current <= '9') or current == '-') return self.ParseNumberValue();\n                self.Fail(\"Unexpected token.\");\n                return NullValue();\n            \n}",
       "usage": "receiver.ParseAny(depth)"
     },
     {
@@ -2773,7 +2783,7 @@
       "qualified": "Std::Json::Parser::Run",
       "signature": "fn Run() -> Std::Result<Value>",
       "visibility": "public",
-      "line": 425,
+      "line": 579,
       "modifiers": [
         "public"
       ],
@@ -2795,7 +2805,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Run() -> Std::Result<Value> {\n                if (self.source.Count() > self.options.maxBytes) {\n                    return Std::Err<Value>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 2, \"JSON input exceeds the configured byte limit.\"));\n                }\n                if (not Unicode::IsValidUtf8(self.source)) {\n                    return Std::Err<Value>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 2, \"JSON input is not valid UTF-8.\"));\n                }\n                let value = self.ParseAny(0usize);\n                self.SkipWhitespace();\n                if (self.failure == \"\" and self.position != self.source.Count()) {\n                    self.Fail(\"Trailing characters.\");\n                }\n                if (self.failure != \"\") {\n                    return Std::Err<Value>(Std::MakeResultError(\n                        Std::ResultDomain::custom, 1, self.failure));\n                }\n                return Std::Ok<Value>(value);\n            \n}",
+      "implementation": "fn Run() -> Std::Result<Value> {\n                if (self.source.Count() > self.options.maxBytes)\n                {\n                    return Std::Err<Value>(\n                        Std::MakeResultError(Std::ResultDomain::custom, 2, \"JSON input exceeds the configured byte limit.\")\n                    );\n                }\n\n                if (not Unicode::IsValidUtf8(self.source))\n                {\n                    return Std::Err<Value>(Std::MakeResultError(Std::ResultDomain::custom, 2, \"JSON input is not valid UTF-8.\"));\n                }\n\n                let value = self.ParseAny(0usize);\n                self.SkipWhitespace();\n                if (self.failure == \"\" and self.position != self.source.Count())\n                {\n                    self.Fail(\"Trailing characters.\");\n                }\n\n                if (self.failure != \"\")\n                {\n                    return Std::Err<Value>(Std::MakeResultError(Std::ResultDomain::custom, 1, self.failure));\n                }\n\n                return Std::Ok<Value>(value);\n            \n}",
       "usage": "receiver.Run()"
     },
     {
@@ -2807,7 +2817,7 @@
       "qualified": "Std::Json::Parse",
       "signature": "fn Parse(value: string) -> Std::Result<Value>",
       "visibility": "public",
-      "line": 447,
+      "line": 609,
       "modifiers": [],
       "description": {
         "en": "Validate and parse external text into the declared structured value.",
@@ -2851,7 +2861,7 @@
       "qualified": "Std::Json::Parse",
       "signature": "fn Parse(value: string, options: ParseOptions) -> Std::Result<Value>",
       "visibility": "public",
-      "line": 451,
+      "line": 614,
       "modifiers": [],
       "description": {
         "en": "Validate and parse external text into the declared structured value.",
@@ -2906,7 +2916,7 @@
       "qualified": "Std::Json::IsValid",
       "signature": "fn IsValid(value: string) -> bool",
       "visibility": "public",
-      "line": 455,
+      "line": 619,
       "modifiers": [],
       "description": {
         "en": "Validate the declared handle/value rather than assuming any bit pattern is valid.",
@@ -2938,7 +2948,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsValid(value: string) -> bool {\n return Parse(value).IsOk(); \n}",
+      "implementation": "fn IsValid(value: string) -> bool {\n            return Parse(value).IsOk();\n        \n}",
       "usage": "Std::Json::IsValid(value)"
     },
     {
@@ -2948,9 +2958,9 @@
       "name": "Encode",
       "owner": "Std::Json",
       "qualified": "Std::Json::Encode",
-      "signature": "fn Encode<T>( value: T, codec: Serialization::Codec<T, Value> ) -> Std::Result<Value>",
+      "signature": "fn Encode<T>(value: T, codec: Serialization::Codec<T, Value>) -> Std::Result<Value>",
       "visibility": "public",
-      "line": 457,
+      "line": 624,
       "modifiers": [],
       "description": {
         "en": "Encode the supplied value into the declared representation.",
@@ -2995,7 +3005,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Encode<T>( value: T, codec: Serialization::Codec<T, Value> ) -> Std::Result<Value> {\n            return Serialization::EncodeWith<T, Value>(value, codec);\n        \n}",
+      "implementation": "fn Encode<T>(value: T, codec: Serialization::Codec<T, Value>) -> Std::Result<Value> {\n            return Serialization::EncodeWith<T, Value>(value, codec);\n        \n}",
       "usage": "Std::Json::Encode<T>(value, codec)"
     },
     {
@@ -3005,9 +3015,9 @@
       "name": "Decode",
       "owner": "Std::Json",
       "qualified": "Std::Json::Decode",
-      "signature": "fn Decode<T>( value: Value, codec: Serialization::Codec<T, Value> ) -> Std::Result<T>",
+      "signature": "fn Decode<T>(value: Value, codec: Serialization::Codec<T, Value>) -> Std::Result<T>",
       "visibility": "public",
-      "line": 464,
+      "line": 629,
       "modifiers": [],
       "description": {
         "en": "Validate and decode the supplied representation.",
@@ -3052,7 +3062,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Decode<T>( value: Value, codec: Serialization::Codec<T, Value> ) -> Std::Result<T> {\n            return Serialization::DecodeWith<T, Value>(value, codec);\n        \n}",
+      "implementation": "fn Decode<T>(value: Value, codec: Serialization::Codec<T, Value>) -> Std::Result<T> {\n            return Serialization::DecodeWith<T, Value>(value, codec);\n        \n}",
       "usage": "Std::Json::Decode<T>(value, codec)"
     },
     {
@@ -3064,7 +3074,7 @@
       "qualified": "Std::Json::Indent",
       "signature": "fn Indent(depth: usize, width: usize) -> string",
       "visibility": "public",
-      "line": 471,
+      "line": 634,
       "modifiers": [],
       "description": {
         "en": "Produce the JSON writer's requested indentation.",
@@ -3107,7 +3117,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Indent(depth: usize, width: usize) -> string {\n            mut result = \"\";\n            mut count = 0usize;\n            while (count < depth * width) {\n                result += \" \";\n                count += 1usize;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Indent(depth: usize, width: usize) -> string {\n            mut result = \"\";\n            mut count = 0usize;\n            while (count < depth * width)\n            {\n                result += \" \";\n                count += 1usize;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Json::Indent(depth, width)"
     },
     {
@@ -3119,7 +3129,7 @@
       "qualified": "Std::Json::WriteValue",
       "signature": "fn WriteValue(value: Value, pretty: bool, depth: usize, width: usize) -> string",
       "visibility": "public",
-      "line": 481,
+      "line": 647,
       "modifiers": [],
       "description": {
         "en": "Write one JSON value through the configured writer policy.",
@@ -3184,7 +3194,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn WriteValue(value: Value, pretty: bool, depth: usize, width: usize) -> string {\n            if (value.IsNull()) { return \"null\"; }\n            if (value.IsBool()) { return match (value.booleanValue) { true: \"true\"; assumed: \"false\"; }; }\n            if (value.IsInteger()) { return value.integerText; }\n            if (value.IsNumber()) {\n                let encoded = match (value.numberText == \"\") {\n                    true: Serialization::FormatJsonNumber(value.numberValue);\n                    assumed: value.numberText;\n                };\n                if (Serialization::IsValidJsonNumber(encoded) and\n                    not Serialization::IsJsonInteger(encoded)) {\n                    return encoded;\n                }\n                return \"null\";\n            }\n            if (value.IsString()) { return Serialization::QuoteJson(value.stringValue); }\n            if (value.IsArray()) {\n                if (value.arrayValue.Empty()) { return \"[]\"; }\n                mut parts: string[] = [];\n                mut index = 0usize;\n                while (index < value.arrayValue.Count()) {\n                    let encoded = WriteValue(value.arrayValue[index], pretty, depth + 1usize, width);\n                    parts.Push(match (pretty) {\n                        true: Indent(depth + 1usize, width) + encoded;\n                        assumed: encoded;\n                    });\n                    index += 1usize;\n                }\n                if (pretty) {\n                    return \"[\\n\" + parts.Join(\",\\n\") + \"\\n\" + Indent(depth, width) + \"]\";\n                }\n                return \"[\" + parts.Join(\",\") + \"]\";\n            }\n            mut keys = value.objectValue.Keys();\n            keys.Sort();\n            if (keys.Empty()) { return \"{}\"; }\n            mut fields: string[] = [];\n            mut index = 0usize;\n            while (index < keys.Count()) {\n                let key = keys[index];\n                let separator = match (pretty) { true: \": \"; assumed: \":\"; };\n                let encoded = Serialization::QuoteJson(key) + separator +\n                    WriteValue(value.objectValue.GetOr(key, NullValue()), pretty, depth + 1usize, width);\n                fields.Push(match (pretty) {\n                    true: Indent(depth + 1usize, width) + encoded;\n                    assumed: encoded;\n                });\n                index += 1usize;\n            }\n            if (pretty) {\n                return \"{\\n\" + fields.Join(\",\\n\") + \"\\n\" + Indent(depth, width) + \"}\";\n            }\n            return \"{\" + fields.Join(\",\") + \"}\";\n        \n}",
+      "implementation": "fn WriteValue(value: Value, pretty: bool, depth: usize, width: usize) -> string {\n            if (value.IsNull()) return \"null\";\n            if (value.IsBool())\n            {\n                return match (value.booleanValue)\n                {\n                    true: \"true\";\n                    assumed: \"false\";\n                };\n            }\n\n            if (value.IsInteger()) return value.integerText;\n            if (value.IsNumber())\n            {\n                let encoded = match (value.numberText == \"\")\n                {\n                    true: Serialization::FormatJsonNumber(value.numberValue);\n                    assumed: value.numberText;\n                };\n\n                if (Serialization::IsValidJsonNumber(encoded) and\n                    not Serialization::IsJsonInteger(encoded))\n                {\n                    return encoded;\n                }\n\n                return \"null\";\n            }\n\n            if (value.IsString()) return Serialization::QuoteJson(value.stringValue);\n            if (value.IsArray())\n            {\n                if (value.arrayValue.Empty()) return \"[]\";\n                mut parts: string[] = [];\n                mut index = 0usize;\n                while (index < value.arrayValue.Count())\n                {\n                    let encoded = WriteValue(value.arrayValue[index], pretty, depth + 1usize, width);\n                    parts.Push(match (pretty)\n                    {\n                        true: Indent(depth + 1usize, width) + encoded;\n                        assumed: encoded;\n                    }\n\n                    );\n                    index += 1usize;\n                }\n\n                if (pretty) return \"[\\n\" + parts.Join(\",\\n\") + \"\\n\" + Indent(depth, width) + \"]\";\n                return \"[\" + parts.Join(\",\") + \"]\";\n            }\n\n            mut keys = value.objectValue.Keys();\n            keys.Sort();\n            if (keys.Empty()) return \"{}\";\n            mut fields: string[] = [];\n            mut index = 0usize;\n            while (index < keys.Count())\n            {\n                let key = keys[index];\n                let separator = match (pretty)\n                {\n                    true: \": \";\n                    assumed: \":\";\n                };\n\n                let encoded = Serialization::QuoteJson(key) + separator +\n                    WriteValue(value.objectValue.GetOr(key, NullValue()), pretty, depth + 1usize, width);\n                fields.Push(match (pretty)\n                {\n                    true: Indent(depth + 1usize, width) + encoded;\n                    assumed: encoded;\n                }\n\n                );\n                index += 1usize;\n            }\n\n            if (pretty) return \"{\\n\" + fields.Join(\",\\n\") + \"\\n\" + Indent(depth, width) + \"}\";\n            return \"{\" + fields.Join(\",\") + \"}\";\n        \n}",
       "usage": "Std::Json::WriteValue(value, pretty, depth, width)"
     },
     {
@@ -3196,7 +3206,7 @@
       "qualified": "Std::Json::Write",
       "signature": "fn Write(value: Value) -> string",
       "visibility": "public",
-      "line": 536,
+      "line": 730,
       "modifiers": [],
       "description": {
         "en": "Write the supplied contents according to the receiver/format contract.",
@@ -3228,7 +3238,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Write(value: Value) -> string {\n return WriteValue(value, false, 0usize, 2usize); \n}",
+      "implementation": "fn Write(value: Value) -> string {\n            return WriteValue(value, false, 0usize, 2usize);\n        \n}",
       "usage": "Std::Json::Write(value)"
     },
     {
@@ -3240,7 +3250,7 @@
       "qualified": "Std::Json::WritePretty",
       "signature": "fn WritePretty(value: Value) -> string",
       "visibility": "public",
-      "line": 537,
+      "line": 735,
       "modifiers": [],
       "description": {
         "en": "Write JSON with the declared indentation/options.",
@@ -3272,7 +3282,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn WritePretty(value: Value) -> string {\n return WriteValue(value, true, 0usize, 2usize); \n}",
+      "implementation": "fn WritePretty(value: Value) -> string {\n            return WriteValue(value, true, 0usize, 2usize);\n        \n}",
       "usage": "Std::Json::WritePretty(value)"
     },
     {
@@ -3284,7 +3294,7 @@
       "qualified": "Std::Json::WritePretty",
       "signature": "fn WritePretty(value: Value, indentWidth: usize) -> string",
       "visibility": "public",
-      "line": 538,
+      "line": 740,
       "modifiers": [],
       "description": {
         "en": "Write JSON with the declared indentation/options.",
@@ -3339,7 +3349,7 @@
       "qualified": "Std::Json::DecodePointerToken",
       "signature": "fn DecodePointerToken(value: string) -> string",
       "visibility": "public",
-      "line": 542,
+      "line": 745,
       "modifiers": [],
       "description": {
         "en": "Decode JSON Pointer escape tokens rather than ordinary URI escaping.",
@@ -3383,7 +3393,7 @@
       "qualified": "Std::Json::Pointer",
       "signature": "fn Pointer(value: Value, pointer: string) -> Std::Option<Value>",
       "visibility": "public",
-      "line": 546,
+      "line": 750,
       "modifiers": [],
       "description": {
         "en": "Resolve a JSON Pointer under the missing/invalid-path contract.",
@@ -3426,7 +3436,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Pointer(value: Value, pointer: string) -> Std::Option<Value> {\n            if (pointer == \"\") { return Std::Some(value); }\n            if (not pointer.StartsWith(\"/\")) { return Std::None<Value>(); }\n            let segments = pointer.Split(\"/\");\n            mut current = value;\n            mut index = 1usize;\n            while (index < segments.Count()) {\n                let segment = DecodePointerToken(segments[index]);\n                if (current.IsObject()) {\n                    let next = current.Get(segment);\n                    if (next.IsNone()) { return Std::None<Value>(); }\n                    current = next.Value();\n                } else if (current.IsArray()) {\n                    let parsedIndex = Convert::ParseUSize(segment);\n                    if (parsedIndex.IsError()) { return Std::None<Value>(); }\n                    let next = current.At(parsedIndex.Value());\n                    if (next.IsNone()) { return Std::None<Value>(); }\n                    current = next.Value();\n                } else {\n                    return Std::None<Value>();\n                }\n                index += 1usize;\n            }\n            return Std::Some(current);\n        \n}",
+      "implementation": "fn Pointer(value: Value, pointer: string) -> Std::Option<Value> {\n            if (pointer == \"\") return Std::Some(value);\n            if (not pointer.StartsWith(\"/\")) return Std::None<Value>();\n            let segments = pointer.Split(\"/\");\n            mut current = value;\n            mut index = 1usize;\n            while (index < segments.Count())\n            {\n                let segment = DecodePointerToken(segments[index]);\n                if (current.IsObject())\n                {\n                    let next = current.Get(segment);\n                    if (next.IsNone()) return Std::None<Value>();\n                    current = next.Value();\n                }\n                else if (current.IsArray())\n                {\n                    let parsedIndex = Convert::ParseUSize(segment);\n                    if (parsedIndex.IsError()) return Std::None<Value>();\n                    let next = current.At(parsedIndex.Value());\n                    if (next.IsNone()) return Std::None<Value>();\n                    current = next.Value();\n                }\n                else\n                {\n                    return Std::None<Value>();\n                }\n\n                index += 1usize;\n            }\n\n            return Std::Some(current);\n        \n}",
       "usage": "Std::Json::Pointer(value, pointer)"
     },
     {
@@ -3438,7 +3448,7 @@
       "qualified": "Std::Json::MergePatch",
       "signature": "fn MergePatch(target: Value, patch: Value) -> Value",
       "visibility": "public",
-      "line": 574,
+      "line": 787,
       "modifiers": [],
       "description": {
         "en": "Apply JSON Merge Patch semantics to the target value.",
@@ -3481,7 +3491,7 @@
         "en": "Returns Value directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Value döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn MergePatch(target: Value, patch: Value) -> Value {\n            if (not patch.IsObject()) { return patch; }\n            mut result = target;\n            if (not result.IsObject()) {\n                mut empty: Dict<string, Value> = {};\n                result = ObjectValue(empty);\n            }\n            let keys = patch.objectValue.Keys();\n            for (key in keys) {\n                let patchValue = patch.objectValue.GetOr(key, NullValue());\n                if (patchValue.IsNull()) {\n                    result.objectValue.Remove(key);\n                } else {\n                    let currentValue = result.objectValue.GetOr(key, NullValue());\n                    result.objectValue.Set(key, MergePatch(currentValue, patchValue));\n                }\n            }\n            return result;\n        \n}",
+      "implementation": "fn MergePatch(target: Value, patch: Value) -> Value {\n            if (not patch.IsObject()) return patch;\n            mut result = target;\n            if (not result.IsObject())\n            {\n                mut empty: Dict<string, Value> = {};\n                result = ObjectValue(empty);\n            }\n\n            let keys = patch.objectValue.Keys();\n            for (key in keys)\n            {\n                let patchValue = patch.objectValue.GetOr(key, NullValue());\n                if (patchValue.IsNull())\n                {\n                    result.objectValue.Remove(key);\n                }\n                else\n                {\n                    let currentValue = result.objectValue.GetOr(key, NullValue());\n                    result.objectValue.Set(key, MergePatch(currentValue, patchValue));\n                }\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Json::MergePatch(target, patch)"
     },
     {
@@ -3493,7 +3503,7 @@
       "qualified": "Std::Json::Escape",
       "signature": "fn Escape(value: string) -> string",
       "visibility": "public",
-      "line": 595,
+      "line": 816,
       "modifiers": [],
       "description": {
         "en": "Escape text for the module's regex/JSON syntax.",
@@ -3525,7 +3535,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Escape(value: string) -> string {\n return Serialization::EscapeJson(value); \n}",
+      "implementation": "fn Escape(value: string) -> string {\n            return Serialization::EscapeJson(value);\n        \n}",
       "usage": "Std::Json::Escape(value)"
     },
     {
@@ -3537,7 +3547,7 @@
       "qualified": "Std::Json::Quote",
       "signature": "fn Quote(value: string) -> string",
       "visibility": "public",
-      "line": 596,
+      "line": 821,
       "modifiers": [],
       "description": {
         "en": "Produce the module's escaped/quoted JSON string form.",
@@ -3569,7 +3579,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Quote(value: string) -> string {\n return Serialization::QuoteJson(value); \n}",
+      "implementation": "fn Quote(value: string) -> string {\n            return Serialization::QuoteJson(value);\n        \n}",
       "usage": "Std::Json::Quote(value)"
     },
     {
@@ -3581,7 +3591,7 @@
       "qualified": "Std::Json::Unquote",
       "signature": "fn Unquote(value: string) -> string",
       "visibility": "public",
-      "line": 597,
+      "line": 826,
       "modifiers": [],
       "description": {
         "en": "Validate/decode the quoted JSON string form.",
@@ -3613,7 +3623,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Unquote(value: string) -> string {\n return Serialization::UnquoteJson(value); \n}",
+      "implementation": "fn Unquote(value: string) -> string {\n            return Serialization::UnquoteJson(value);\n        \n}",
       "usage": "Std::Json::Unquote(value)"
     },
     {
@@ -3625,7 +3635,7 @@
       "qualified": "Std::Json::String",
       "signature": "fn String(value: string) -> string",
       "visibility": "public",
-      "line": 598,
+      "line": 831,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize a quoted JSON string.",
@@ -3657,7 +3667,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn String(value: string) -> string {\n return Serialization::ToJson(value); \n}",
+      "implementation": "fn String(value: string) -> string {\n            return Serialization::ToJson(value);\n        \n}",
       "usage": "Std::Json::String(value)"
     },
     {
@@ -3669,7 +3679,7 @@
       "qualified": "Std::Json::Bool",
       "signature": "fn Bool(value: bool) -> string",
       "visibility": "public",
-      "line": 599,
+      "line": 836,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize the declared boolean JSON value.",
@@ -3701,7 +3711,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Bool(value: bool) -> string {\n return Serialization::ToJson(value); \n}",
+      "implementation": "fn Bool(value: bool) -> string {\n            return Serialization::ToJson(value);\n        \n}",
       "usage": "Std::Json::Bool(value)"
     },
     {
@@ -3713,7 +3723,7 @@
       "qualified": "Std::Json::Number",
       "signature": "fn Number(value: i32) -> string",
       "visibility": "public",
-      "line": 600,
+      "line": 841,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize the declared JSON number.",
@@ -3745,7 +3755,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Number(value: i32) -> string {\n return Serialization::ToJson(value); \n}",
+      "implementation": "fn Number(value: i32) -> string {\n            return Serialization::ToJson(value);\n        \n}",
       "usage": "Std::Json::Number(value)"
     },
     {
@@ -3757,7 +3767,7 @@
       "qualified": "Std::Json::Number",
       "signature": "fn Number(value: i64) -> string",
       "visibility": "public",
-      "line": 601,
+      "line": 846,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize the declared JSON number.",
@@ -3789,7 +3799,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Number(value: i64) -> string {\n return Serialization::ToJson(value); \n}",
+      "implementation": "fn Number(value: i64) -> string {\n            return Serialization::ToJson(value);\n        \n}",
       "usage": "Std::Json::Number(value)"
     },
     {
@@ -3801,7 +3811,7 @@
       "qualified": "Std::Json::Number",
       "signature": "fn Number(value: f64) -> string",
       "visibility": "public",
-      "line": 602,
+      "line": 851,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize the declared JSON number.",
@@ -3833,7 +3843,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Number(value: f64) -> string {\n return Serialization::ToJson(value); \n}",
+      "implementation": "fn Number(value: f64) -> string {\n            return Serialization::ToJson(value);\n        \n}",
       "usage": "Std::Json::Number(value)"
     },
     {
@@ -3845,7 +3855,7 @@
       "qualified": "Std::Json::Array",
       "signature": "fn Array(values: string[]) -> string",
       "visibility": "public",
-      "line": 603,
+      "line": 856,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize a JSON array from the supplied elements.",
@@ -3877,7 +3887,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Array(values: string[]) -> string {\n return Serialization::ArrayJson(values); \n}",
+      "implementation": "fn Array(values: string[]) -> string {\n            return Serialization::ArrayJson(values);\n        \n}",
       "usage": "Std::Json::Array(values)"
     },
     {
@@ -3889,7 +3899,7 @@
       "qualified": "Std::Json::Field",
       "signature": "fn Field(name: string, value: string) -> string",
       "visibility": "public",
-      "line": 604,
+      "line": 861,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize one quoted-name JSON field.",
@@ -3932,7 +3942,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Field(name: string, value: string) -> string {\n return Serialization::FieldJson(name, value); \n}",
+      "implementation": "fn Field(name: string, value: string) -> string {\n            return Serialization::FieldJson(name, value);\n        \n}",
       "usage": "Std::Json::Field(name, value)"
     },
     {
@@ -3944,7 +3954,7 @@
       "qualified": "Std::Json::Object",
       "signature": "fn Object(fields: string[]) -> string",
       "visibility": "public",
-      "line": 605,
+      "line": 866,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize the declared JSON object fields.",
@@ -3976,7 +3986,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Object(fields: string[]) -> string {\n return Serialization::ObjectJson(fields); \n}",
+      "implementation": "fn Object(fields: string[]) -> string {\n            return Serialization::ObjectJson(fields);\n        \n}",
       "usage": "Std::Json::Object(fields)"
     },
     {
@@ -3988,7 +3998,7 @@
       "qualified": "Std::Json::Null",
       "signature": "fn Null() -> string",
       "visibility": "public",
-      "line": 606,
+      "line": 871,
       "modifiers": [],
       "description": {
         "en": "Construct/serialize the JSON null value.",
@@ -4008,7 +4018,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Null() -> string {\n return Serialization::NullJson(); \n}",
+      "implementation": "fn Null() -> string {\n            return Serialization::NullJson();\n        \n}",
       "usage": "Std::Json::Null()"
     },
     {
@@ -4020,7 +4030,7 @@
       "qualified": "Std::JsonValue",
       "signature": "type JsonValue = Json::Value",
       "visibility": "public",
-      "line": 608,
+      "line": 877,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4044,7 +4054,7 @@
       "qualified": "Std::JsonKind",
       "signature": "type JsonKind = Json::Kind",
       "visibility": "public",
-      "line": 609,
+      "line": 879,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4068,7 +4078,7 @@
       "qualified": "Std::JsonParseOptions",
       "signature": "type JsonParseOptions = Json::ParseOptions",
       "visibility": "public",
-      "line": 610,
+      "line": 881,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4092,7 +4102,7 @@
       "qualified": "Std::JsonDuplicateKeyPolicy",
       "signature": "type JsonDuplicateKeyPolicy = Json::DuplicateKeyPolicy",
       "visibility": "public",
-      "line": 611,
+      "line": 883,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

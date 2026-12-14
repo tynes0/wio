@@ -1,27 +1,48 @@
-realm Std {
-    realm Time {
+realm Std
+{
+    realm Time
+    {
         using cpp::header("std_time.h");
 
-        object Duration {
+        object Duration
+        {
             public nanoseconds: i64;
 
-            public fn Nanoseconds() -> i64 { return self.nanoseconds; }
-            public fn Microseconds() -> i64 { return self.nanoseconds / 1000i64; }
-            public fn Milliseconds() -> i64 { return self.nanoseconds / 1000000i64; }
-            public fn Seconds() -> f64 { return (self.nanoseconds fit f64) / 1000000000.0f64; }
+            public fn Nanoseconds() -> i64
+            {
+                return self.nanoseconds;
+            }
+
+            public fn Microseconds() -> i64
+            {
+                return self.nanoseconds / 1000i64;
+            }
+
+            public fn Milliseconds() -> i64
+            {
+                return self.nanoseconds / 1000000i64;
+            }
+
+            public fn Seconds() -> f64
+            {
+                return (self.nanoseconds fit f64) / 1000000000.0f64;
+            }
         }
 
-        object Instant {
+        object Instant
+        {
             public nanoseconds: i64;
 
-            public fn Elapsed() -> Duration {
+            public fn Elapsed() -> Duration
+            {
                 mut result = Duration();
                 result.nanoseconds = MonotonicNanoseconds() - self.nanoseconds;
                 return result;
             }
         }
 
-        object DateTime {
+        object DateTime
+        {
             public year: i32;
             public month: i32;
             public day: i32;
@@ -34,9 +55,18 @@ realm Std {
             public unixMilliseconds: i64;
             public local: bool;
 
-            public fn IsUtc() -> bool { return not self.local; }
-            public fn IsLocal() -> bool { return self.local; }
-            public fn ToIso8601() -> string {
+            public fn IsUtc() -> bool
+            {
+                return not self.local;
+            }
+
+            public fn IsLocal() -> bool
+            {
+                return self.local;
+            }
+
+            public fn ToIso8601() -> string
+            {
                 return FormatIso8601(self.unixMilliseconds, self.local);
             }
         }
@@ -77,7 +107,8 @@ realm Std {
             second: ref i32,
             millisecond: ref i32,
             weekDay: ref i32,
-            yearDay: ref i32) -> bool;
+            yearDay: ref i32
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_time::ToUnixMilliseconds)]
         fn ToUnixMillisecondsNative(
@@ -89,7 +120,8 @@ realm Std {
             second: i32,
             millisecond: i32,
             local: bool,
-            value: ref i64) -> bool;
+            value: ref i64
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_time::FormatIso8601)]
         fn FormatIso8601(unixMilliseconds: i64, local: bool) -> string;
@@ -100,31 +132,37 @@ realm Std {
         [Native, CppName(wio::runtime::std_time::LocalUtcOffsetMinutes)]
         fn LocalUtcOffsetMinutes(unixMilliseconds: i64) -> i32;
 
-        fn Nanoseconds(value: i64) -> Duration {
+        fn Nanoseconds(value: i64) -> Duration
+        {
             mut result = Duration();
             result.nanoseconds = value;
             return result;
         }
 
-        fn Microseconds(value: i64) -> Duration {
+        fn Microseconds(value: i64) -> Duration
+        {
             return Nanoseconds(value * 1000i64);
         }
 
-        fn Milliseconds(value: i64) -> Duration {
+        fn Milliseconds(value: i64) -> Duration
+        {
             return Nanoseconds(value * 1000000i64);
         }
 
-        fn Seconds(value: f64) -> Duration {
+        fn Seconds(value: f64) -> Duration
+        {
             return Nanoseconds((value * 1000000000.0f64) fit i64);
         }
 
-        fn Now() -> Instant {
+        fn Now() -> Instant
+        {
             mut result = Instant();
             result.nanoseconds = MonotonicNanoseconds();
             return result;
         }
 
-        fn FromUnixMilliseconds(value: i64, local: bool) -> DateTime {
+        fn FromUnixMilliseconds(value: i64, local: bool) -> DateTime
+        {
             mut result = DateTime();
             result.unixMilliseconds = value;
             result.local = local;
@@ -139,15 +177,18 @@ realm Std {
                 ref result.second,
                 ref result.millisecond,
                 ref result.weekDay,
-                ref result.yearDay);
+                ref result.yearDay
+            );
             return result;
         }
 
-        fn UtcNow() -> DateTime {
+        fn UtcNow() -> DateTime
+        {
             return FromUnixMilliseconds(UnixMilliseconds(), false);
         }
 
-        fn LocalNow() -> DateTime {
+        fn LocalNow() -> DateTime
+        {
             return FromUnixMilliseconds(UnixMilliseconds(), true);
         }
 
@@ -160,20 +201,11 @@ realm Std {
             second: i32,
             millisecond: i32,
             local: bool,
-            result: ref DateTime) -> bool {
+            result: ref DateTime
+        ) -> bool
+        {
             mut value = 0i64;
-            if (not ToUnixMillisecondsNative(
-                    year,
-                    month,
-                    day,
-                    hour,
-                    minute,
-                    second,
-                    millisecond,
-                    local,
-                    ref value)) {
-                return false;
-            }
+            if (not ToUnixMillisecondsNative(year, month, day, hour, minute, second, millisecond, local, ref value)) return false;
             result = FromUnixMilliseconds(value, local);
             return true;
         }

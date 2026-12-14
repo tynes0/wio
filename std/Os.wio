@@ -1,49 +1,59 @@
+use Std::Async as futures;
 use Std::FileSystem as FileSystem;
 use Std::Result as Results;
-use Std::Async as futures;
 
-realm Std {
-    realm Os {
-        enum FileChangeKind {
+realm Std
+{
+    realm Os
+    {
+        enum FileChangeKind
+        {
             created,
             modified,
             removed
         };
 
-        component FileChange {
+        component FileChange
+        {
             public path: string;
             public kind: FileChangeKind;
             public metadata: FileSystem::MetadataValue;
 
-            OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue) {
+            public fn OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue)
+            {
                 self.path = path;
                 self.kind = kind;
                 self.metadata = metadata;
             }
         }
 
-        object FileWatcher {
+        object FileWatcher
+        {
             private path: string;
             private previousWriteTime: i64;
             private previousSize: i64;
             private initialized: bool;
 
-            public fn OnConstruct(path: string) {
+            public fn OnConstruct(path: string)
+            {
                 self.path = path;
                 self.previousWriteTime = 0i64;
                 self.previousSize = -1i64;
                 self.initialized = false;
             }
 
-            public fn Poll() -> Std::Result<bool> {
+            public fn Poll() -> Std::Result<bool>
+            {
                 let current = FileSystem::Metadata(self.path);
-                if (current.IsError()) { return Std::Err<bool>(current.ErrorValue()); }
-                if (not self.initialized) {
+                if (current.IsError()) return Std::Err<bool>(current.ErrorValue());
+                if (not self.initialized)
+                {
                     self.previousWriteTime = current.Value().lastWriteTime;
                     self.previousSize = current.Value().size;
                     self.initialized = true;
                     return Std::Ok(false);
                 }
+
                 let changed = current.Value().lastWriteTime != self.previousWriteTime or
                     current.Value().size != self.previousSize;
                 self.previousWriteTime = current.Value().lastWriteTime;
@@ -52,58 +62,75 @@ realm Std {
             }
         }
 
-        async fn WatchFileAsync(pathValue: string, pollMilliseconds: u64) -> Std::Result<FileChange> {
+        async fn WatchFileAsync(pathValue: string, pollMilliseconds: u64) -> Std::Result<FileChange>
+        {
             mut interval = pollMilliseconds;
-            if (interval == 0u64) { interval = 1u64; }
+            if (interval == 0u64)
+            {
+                interval = 1u64;
+            }
 
             let initial = await FileSystem::MetadataAsync(pathValue);
             mut existed = initial.IsOk();
             mut modificationPending = false;
             mut previous = FileSystem::MetadataValue();
-            if (existed) {
+            if (existed)
+            {
                 previous = initial.Value();
-            } else if (initial.ErrorValue().code != 2) {
+            }
+            else if (initial.ErrorValue().code != 2)
+            {
                 return Std::Err<FileChange>(initial.ErrorValue());
             }
 
-            while (true) {
+            while (true)
+            {
                 await futures::Sleep(interval);
                 let current = await FileSystem::MetadataAsync(pathValue);
-                if (current.IsError()) {
-                    if (current.ErrorValue().code == 2) {
-                        if (existed) {
-                            return Std::Ok<FileChange>(FileChange(
-                                pathValue, FileChangeKind::removed, FileSystem::MetadataValue()));
+                if (current.IsError())
+                {
+                    if (current.ErrorValue().code == 2)
+                    {
+                        if (existed)
+                        {
+                            return Std::Ok<FileChange>(FileChange(pathValue, FileChangeKind::removed, FileSystem::MetadataValue()));
                         }
+
                         continue;
                     }
+
                     return Std::Err<FileChange>(current.ErrorValue());
                 }
 
-                if (not existed) {
-                    return Std::Ok<FileChange>(FileChange(
-                        pathValue, FileChangeKind::created, current.Value()));
+                if (not existed)
+                {
+                    return Std::Ok<FileChange>(FileChange(pathValue, FileChangeKind::created, current.Value()));
                 }
 
                 let changed = current.Value().lastWriteTime != previous.lastWriteTime or
                     current.Value().size != previous.size;
-                if (changed) {
+                if (changed)
+                {
                     previous = current.Value();
                     modificationPending = true;
                     continue;
                 }
-                if (modificationPending) {
-                    return Std::Ok<FileChange>(FileChange(
-                        pathValue, FileChangeKind::modified, current.Value()));
+
+                if (modificationPending)
+                {
+                    return Std::Ok<FileChange>(FileChange(pathValue, FileChangeKind::modified, current.Value()));
                 }
+
                 previous = current.Value();
             }
 
-            return Std::Err<FileChange>(Std::MakeResultError(
-                Std::ResultDomain::runtime, 1, "File watcher stopped unexpectedly."));
+            return Std::Err<FileChange>(Std::MakeResultError(Std::ResultDomain::runtime, 1, "File watcher stopped unexpectedly."));
         }
     }
+
     type FileChangeKind = Os::FileChangeKind;
+
     type FileChange = Os::FileChange;
+
     type FileWatcher = Os::FileWatcher;
 }

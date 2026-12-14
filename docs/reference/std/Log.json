@@ -2,7 +2,7 @@
   "name": "Log",
   "baseline": "0.21.2",
   "sourcePath": "std/Log.wio",
-  "sourceSha256": "9bed504d2a425abf33cb030fffe0f400f1501e729ccdc8ead9a8d1e60133ec4e",
+  "sourceSha256": "b4aadeee36cf9eac333438b5f5b9fbbd5500b60bfba633834882258c7e74df59",
   "overview": {
     "en": "Structured log fields, levels, filtering, formatting and console/result-based emission.",
     "tr": "Yapısal log alanı, seviye, filtre, biçimlendirme ve konsol/Result tabanlı yazma."
@@ -46,7 +46,7 @@
       "qualified": "Std::Log",
       "signature": "realm Log",
       "visibility": "public",
-      "line": 7,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Log::Field",
       "signature": "component Field",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Log::Field::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [
         "public"
       ],
@@ -120,7 +120,7 @@
       "qualified": "Std::Log::Field::value",
       "signature": "value: string",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [
         "public"
       ],
@@ -144,15 +144,17 @@
       "name": "OnConstruct",
       "owner": "Std::Log::Field",
       "qualified": "Std::Log::Field::OnConstruct",
-      "signature": "OnConstruct(name: string, value: string)",
+      "signature": "fn OnConstruct(name: string, value: string)",
       "visibility": "public",
-      "line": 12,
-      "modifiers": [],
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -189,7 +191,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(name: string, value: string) {\n                self.name = name;\n                self.value = value;\n            \n}",
+      "implementation": "fn OnConstruct(name: string, value: string) {\n                self.name = name;\n                self.value = value;\n            \n}",
       "usage": "Std::Log::Field(name, value)"
     },
     {
@@ -201,7 +203,7 @@
       "qualified": "Std::Log::TextField",
       "signature": "fn TextField(name: string, value: string) -> Field",
       "visibility": "public",
-      "line": 18,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Construct a structured text-valued log field.",
@@ -244,7 +246,7 @@
         "en": "Returns Field directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Field döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TextField(name: string, value: string) -> Field {\n return Field(name, Json::String(value)); \n}",
+      "implementation": "fn TextField(name: string, value: string) -> Field {\n            return Field(name, Json::String(value));\n        \n}",
       "usage": "Std::Log::TextField(name, value)"
     },
     {
@@ -256,7 +258,7 @@
       "qualified": "Std::Log::NumberField",
       "signature": "fn NumberField(name: string, value: i64) -> Field",
       "visibility": "public",
-      "line": 19,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Construct a structured numeric log field.",
@@ -299,7 +301,7 @@
         "en": "Returns Field directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Field döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn NumberField(name: string, value: i64) -> Field {\n return Field(name, Json::Number(value)); \n}",
+      "implementation": "fn NumberField(name: string, value: i64) -> Field {\n            return Field(name, Json::Number(value));\n        \n}",
       "usage": "Std::Log::NumberField(name, value)"
     },
     {
@@ -311,7 +313,7 @@
       "qualified": "Std::Log::BoolField",
       "signature": "fn BoolField(name: string, value: bool) -> Field",
       "visibility": "public",
-      "line": 20,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Construct a structured boolean log field.",
@@ -354,7 +356,7 @@
         "en": "Returns Field directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Field döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn BoolField(name: string, value: bool) -> Field {\n return Field(name, Json::Bool(value)); \n}",
+      "implementation": "fn BoolField(name: string, value: bool) -> Field {\n            return Field(name, Json::Bool(value));\n        \n}",
       "usage": "Std::Log::BoolField(name, value)"
     },
     {
@@ -366,7 +368,7 @@
       "qualified": "Std::Log::Level",
       "signature": "enum Level",
       "visibility": "public",
-      "line": 22,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -390,7 +392,7 @@
       "qualified": "Std::Log::Level::trace",
       "signature": "trace = 0",
       "visibility": "public",
-      "line": 23,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -414,7 +416,7 @@
       "qualified": "Std::Log::Level::debug",
       "signature": "debug = 1",
       "visibility": "public",
-      "line": 24,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -438,7 +440,7 @@
       "qualified": "Std::Log::Level::info",
       "signature": "info = 2",
       "visibility": "public",
-      "line": 25,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -462,7 +464,7 @@
       "qualified": "Std::Log::Level::warning",
       "signature": "warning = 3",
       "visibility": "public",
-      "line": 26,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -486,7 +488,7 @@
       "qualified": "Std::Log::Level::error",
       "signature": "error = 4",
       "visibility": "public",
-      "line": 27,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -510,7 +512,7 @@
       "qualified": "Std::Log::Level::critical",
       "signature": "critical = 5",
       "visibility": "public",
-      "line": 28,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -534,7 +536,7 @@
       "qualified": "Std::Log::Level::off",
       "signature": "off = 6",
       "visibility": "public",
-      "line": 29,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -558,7 +560,7 @@
       "qualified": "Std::Log::LevelName",
       "signature": "fn LevelName(level: Level) -> string",
       "visibility": "public",
-      "line": 32,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Return the readable log-level name.",
@@ -590,7 +592,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn LevelName(level: Level) -> string {\n            return match (level) {\n                Level::trace: \"TRACE\";\n                Level::debug: \"DEBUG\";\n                Level::info: \"INFO\";\n                Level::warning: \"WARN\";\n                Level::error: \"ERROR\";\n                Level::critical: \"CRITICAL\";\n                assumed: \"OFF\";\n            };\n        \n}",
+      "implementation": "fn LevelName(level: Level) -> string {\n            return match (level)\n            {\n                Level::trace: \"TRACE\";\n                Level::debug: \"DEBUG\";\n                Level::info: \"INFO\";\n                Level::warning: \"WARN\";\n                Level::error: \"ERROR\";\n                Level::critical: \"CRITICAL\";\n                assumed: \"OFF\";\n            };\n        \n}",
       "usage": "Std::Log::LevelName(level)"
     },
     {
@@ -602,7 +604,7 @@
       "qualified": "Std::Log::LevelRank",
       "signature": "fn LevelRank(level: Level) -> i32",
       "visibility": "public",
-      "line": 44,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Return the log-level filtering rank.",
@@ -634,7 +636,7 @@
         "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn LevelRank(level: Level) -> i32 {\n            return match (level) {\n                Level::trace: 0;\n                Level::debug: 1;\n                Level::info: 2;\n                Level::warning: 3;\n                Level::error: 4;\n                Level::critical: 5;\n                assumed: 6;\n            };\n        \n}",
+      "implementation": "fn LevelRank(level: Level) -> i32 {\n            return match (level)\n            {\n                Level::trace: 0;\n                Level::debug: 1;\n                Level::info: 2;\n                Level::warning: 3;\n                Level::error: 4;\n                Level::critical: 5;\n                assumed: 6;\n            };\n        \n}",
       "usage": "Std::Log::LevelRank(level)"
     },
     {
@@ -646,7 +648,7 @@
       "qualified": "Std::Log::Logger",
       "signature": "object Logger",
       "visibility": "public",
-      "line": 56,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -670,7 +672,7 @@
       "qualified": "Std::Log::Logger::name",
       "signature": "name: string",
       "visibility": "private",
-      "line": 57,
+      "line": 79,
       "modifiers": [
         "private"
       ],
@@ -696,7 +698,7 @@
       "qualified": "Std::Log::Logger::minimum",
       "signature": "minimum: Level",
       "visibility": "private",
-      "line": 58,
+      "line": 80,
       "modifiers": [
         "private"
       ],
@@ -722,7 +724,7 @@
       "qualified": "Std::Log::Logger::structured",
       "signature": "structured: bool",
       "visibility": "private",
-      "line": 59,
+      "line": 81,
       "modifiers": [
         "private"
       ],
@@ -748,7 +750,7 @@
       "qualified": "Std::Log::Logger::filePath",
       "signature": "filePath: string",
       "visibility": "private",
-      "line": 60,
+      "line": 82,
       "modifiers": [
         "private"
       ],
@@ -772,15 +774,17 @@
       "name": "OnConstruct",
       "owner": "Std::Log::Logger",
       "qualified": "Std::Log::Logger::OnConstruct",
-      "signature": "OnConstruct(name: string, minimum: Level, structured: bool)",
+      "signature": "fn OnConstruct(name: string, minimum: Level, structured: bool)",
       "visibility": "private",
-      "line": 62,
-      "modifiers": [],
+      "line": 84,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -828,7 +832,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(name: string, minimum: Level, structured: bool) {\n                self.name = name;\n                self.minimum = minimum;\n                self.structured = structured;\n                self.filePath = \"\";\n            \n}",
+      "implementation": "fn OnConstruct(name: string, minimum: Level, structured: bool) {\n                self.name = name;\n                self.minimum = minimum;\n                self.structured = structured;\n                self.filePath = \"\";\n            \n}",
       "usage": "Std::Log::Logger(name, minimum, structured)"
     },
     {
@@ -838,15 +842,17 @@
       "name": "OnConstruct",
       "owner": "Std::Log::Logger",
       "qualified": "Std::Log::Logger::OnConstruct",
-      "signature": "OnConstruct(name: string, minimum: Level, structured: bool, filePath: string)",
+      "signature": "fn OnConstruct(name: string, minimum: Level, structured: bool, filePath: string)",
       "visibility": "private",
-      "line": 69,
-      "modifiers": [],
+      "line": 92,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -905,7 +911,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(name: string, minimum: Level, structured: bool, filePath: string) {\n                self.name = name;\n                self.minimum = minimum;\n                self.structured = structured;\n                self.filePath = filePath;\n            \n}",
+      "implementation": "fn OnConstruct(name: string, minimum: Level, structured: bool, filePath: string) {\n                self.name = name;\n                self.minimum = minimum;\n                self.structured = structured;\n                self.filePath = filePath;\n            \n}",
       "usage": "Std::Log::Logger(name, minimum, structured, filePath)"
     },
     {
@@ -915,15 +921,17 @@
       "name": "OnConstruct",
       "owner": "Std::Log::Logger",
       "qualified": "Std::Log::Logger::OnConstruct",
-      "signature": "OnConstruct(name: string)",
+      "signature": "fn OnConstruct(name: string)",
       "visibility": "private",
-      "line": 76,
-      "modifiers": [],
+      "line": 100,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -949,7 +957,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(name: string) {\n                self.name = name;\n                self.minimum = Level::info;\n                self.structured = false;\n                self.filePath = \"\";\n            \n}",
+      "implementation": "fn OnConstruct(name: string) {\n                self.name = name;\n                self.minimum = Level::info;\n                self.structured = false;\n                self.filePath = \"\";\n            \n}",
       "usage": "Std::Log::Logger(name)"
     },
     {
@@ -961,7 +969,7 @@
       "qualified": "Std::Log::Logger::Enabled",
       "signature": "fn Enabled(level: Level) -> bool",
       "visibility": "public",
-      "line": 83,
+      "line": 108,
       "modifiers": [
         "public"
       ],
@@ -1007,7 +1015,7 @@
       "qualified": "Std::Log::Logger::Format",
       "signature": "fn Format(level: Level, message: string) -> string",
       "visibility": "public",
-      "line": 87,
+      "line": 113,
       "modifiers": [
         "public"
       ],
@@ -1064,7 +1072,7 @@
       "qualified": "Std::Log::Logger::Format",
       "signature": "fn Format(level: Level, message: string, values: Field[]) -> string",
       "visibility": "public",
-      "line": 91,
+      "line": 118,
       "modifiers": [
         "public"
       ],
@@ -1120,7 +1128,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Format(level: Level, message: string, values: Field[]) -> string {\n                if (self.structured) {\n                    mut fields: string[] = [\n                        Json::Field(\"timestamp\", Std::ToString<i64>(Time::UnixMilliseconds())),\n                        Json::Field(\"level\", Json::String(LevelName(level))),\n                        Json::Field(\"logger\", Json::String(self.name)),\n                        Json::Field(\"message\", Json::String(message))\n                    ];\n                    for (field in values) {\n                        fields.Push(Json::Field(field.name, field.value));\n                    }\n                    return Json::Object(fields);\n                }\n                mut output = $\"[${LevelName(level)}] [${self.name}] ${message}\";\n                for (field in values) { output += $\" ${field.name}=${field.value}\"; }\n                return output;\n            \n}",
+      "implementation": "fn Format(level: Level, message: string, values: Field[]) -> string {\n                if (self.structured)\n                {\n                    mut fields: string[] = [\n                        Json::Field(\"timestamp\", Std::ToString<i64>(Time::UnixMilliseconds())),\n                        Json::Field(\"level\", Json::String(LevelName(level))),\n                        Json::Field(\"logger\", Json::String(self.name)),\n                        Json::Field(\"message\", Json::String(message))\n                    ];\n                    for (field in values)\n                    {\n                        fields.Push(Json::Field(field.name, field.value));\n                    }\n\n                    return Json::Object(fields);\n                }\n\n                mut output = $\"[${LevelName(level)}] [${self.name}] ${message}\";\n                for (field in values)\n                {\n                    output += $\" ${field.name}=${field.value}\";\n                }\n\n                return output;\n            \n}",
       "usage": "receiver.Format(level, message, values)"
     },
     {
@@ -1132,7 +1140,7 @@
       "qualified": "Std::Log::Logger::WriteResult",
       "signature": "fn WriteResult(level: Level, message: string, values: Field[]) -> Std::UnitResult",
       "visibility": "public",
-      "line": 109,
+      "line": 145,
       "modifiers": [
         "public"
       ],
@@ -1188,7 +1196,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteResult(level: Level, message: string, values: Field[]) -> Std::UnitResult {\n                if (not self.Enabled(level)) { return Std::OkUnit(); }\n                let formatted = self.Format(level, message, values);\n                if (not self.filePath.Empty()) {\n                    return FileSystem::AppendText(self.filePath, formatted + \"\\n\");\n                }\n                if (LevelRank(level) >= LevelRank(Level::error)) {\n                    Console::WriteErrorLine(formatted);\n                } else {\n                    Console::Print(formatted);\n                }\n                return Std::OkUnit();\n            \n}",
+      "implementation": "fn WriteResult(level: Level, message: string, values: Field[]) -> Std::UnitResult {\n                if (not self.Enabled(level)) return Std::OkUnit();\n                let formatted = self.Format(level, message, values);\n                if (not self.filePath.Empty()) return FileSystem::AppendText(self.filePath, formatted + \"\\n\");\n                if (LevelRank(level) >= LevelRank(Level::error))\n                {\n                    Console::WriteErrorLine(formatted);\n                }\n                else\n                {\n                    Console::Print(formatted);\n                }\n\n                return Std::OkUnit();\n            \n}",
       "usage": "receiver.WriteResult(level, message, values)"
     },
     {
@@ -1200,7 +1208,7 @@
       "qualified": "Std::Log::Logger::WriteResult",
       "signature": "fn WriteResult(level: Level, message: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 123,
+      "line": 162,
       "modifiers": [
         "public"
       ],
@@ -1257,7 +1265,7 @@
       "qualified": "Std::Log::Logger::Write",
       "signature": "fn Write(level: Level, message: string)",
       "visibility": "public",
-      "line": 127,
+      "line": 167,
       "modifiers": [
         "public"
       ],
@@ -1314,7 +1322,7 @@
       "qualified": "Std::Log::Logger::Write",
       "signature": "fn Write(level: Level, message: string, values: Field[])",
       "visibility": "public",
-      "line": 131,
+      "line": 172,
       "modifiers": [
         "public"
       ],
@@ -1382,7 +1390,7 @@
       "qualified": "Std::Log::Logger::Trace",
       "signature": "fn Trace(message: string)",
       "visibility": "public",
-      "line": 135,
+      "line": 177,
       "modifiers": [
         "public"
       ],
@@ -1416,7 +1424,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Trace(message: string) {\n self.Write(Level::trace, message); \n}",
+      "implementation": "fn Trace(message: string) {\n                self.Write(Level::trace, message);\n            \n}",
       "usage": "receiver.Trace(message)"
     },
     {
@@ -1428,7 +1436,7 @@
       "qualified": "Std::Log::Logger::Debug",
       "signature": "fn Debug(message: string)",
       "visibility": "public",
-      "line": 136,
+      "line": 182,
       "modifiers": [
         "public"
       ],
@@ -1462,7 +1470,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Debug(message: string) {\n self.Write(Level::debug, message); \n}",
+      "implementation": "fn Debug(message: string) {\n                self.Write(Level::debug, message);\n            \n}",
       "usage": "receiver.Debug(message)"
     },
     {
@@ -1474,7 +1482,7 @@
       "qualified": "Std::Log::Logger::Info",
       "signature": "fn Info(message: string)",
       "visibility": "public",
-      "line": 137,
+      "line": 187,
       "modifiers": [
         "public"
       ],
@@ -1508,7 +1516,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Info(message: string) {\n self.Write(Level::info, message); \n}",
+      "implementation": "fn Info(message: string) {\n                self.Write(Level::info, message);\n            \n}",
       "usage": "receiver.Info(message)"
     },
     {
@@ -1520,7 +1528,7 @@
       "qualified": "Std::Log::Logger::Warn",
       "signature": "fn Warn(message: string)",
       "visibility": "public",
-      "line": 138,
+      "line": 192,
       "modifiers": [
         "public"
       ],
@@ -1554,7 +1562,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Warn(message: string) {\n self.Write(Level::warning, message); \n}",
+      "implementation": "fn Warn(message: string) {\n                self.Write(Level::warning, message);\n            \n}",
       "usage": "receiver.Warn(message)"
     },
     {
@@ -1566,7 +1574,7 @@
       "qualified": "Std::Log::Logger::Error",
       "signature": "fn Error(message: string)",
       "visibility": "public",
-      "line": 139,
+      "line": 197,
       "modifiers": [
         "public"
       ],
@@ -1600,7 +1608,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Error(message: string) {\n self.Write(Level::error, message); \n}",
+      "implementation": "fn Error(message: string) {\n                self.Write(Level::error, message);\n            \n}",
       "usage": "receiver.Error(message)"
     },
     {
@@ -1612,7 +1620,7 @@
       "qualified": "Std::Log::Logger::Critical",
       "signature": "fn Critical(message: string)",
       "visibility": "public",
-      "line": 140,
+      "line": 202,
       "modifiers": [
         "public"
       ],
@@ -1646,7 +1654,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Critical(message: string) {\n self.Write(Level::critical, message); \n}",
+      "implementation": "fn Critical(message: string) {\n                self.Write(Level::critical, message);\n            \n}",
       "usage": "receiver.Critical(message)"
     },
     {
@@ -1658,7 +1666,7 @@
       "qualified": "Std::LogField",
       "signature": "type LogField = Log::Field",
       "visibility": "public",
-      "line": 143,
+      "line": 209,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1682,7 +1690,7 @@
       "qualified": "Std::LogLevel",
       "signature": "type LogLevel = Log::Level",
       "visibility": "public",
-      "line": 144,
+      "line": 211,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1706,7 +1714,7 @@
       "qualified": "Std::Logger",
       "signature": "type Logger = Log::Logger",
       "visibility": "public",
-      "line": 145,
+      "line": 213,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

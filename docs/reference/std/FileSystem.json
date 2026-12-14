@@ -2,7 +2,7 @@
   "name": "FileSystem",
   "baseline": "0.21.2",
   "sourcePath": "std/FileSystem.wio",
-  "sourceSha256": "a517644e4a8136f3d155e75f58bbf745f131ff9815d604c0b0f3ce5673690571",
+  "sourceSha256": "8ddd50bf1ff285fe10e6198afa32d1642c9131f555b8fdca2a785f959bb16511",
   "overview": {
     "en": "Filesystem queries, text/line I/O, directory traversal, copying/moving/atomic replacement and asynchronous file operations.",
     "tr": "Dosya sistemi sorgusu, metin/satır G/Ç, dizin dolaşma, kopyalama/taşıma/atomik değiştirme ve asenkron dosya işlemleri."
@@ -49,7 +49,7 @@
       "qualified": "Std::FileSystem",
       "signature": "realm FileSystem",
       "visibility": "public",
-      "line": 6,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -73,7 +73,7 @@
       "qualified": "Std::FileSystem::Error",
       "signature": "enum Error",
       "visibility": "public",
-      "line": 11,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -97,7 +97,7 @@
       "qualified": "Std::FileSystem::Error::fs_none",
       "signature": "fs_none = 0",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -121,7 +121,7 @@
       "qualified": "Std::FileSystem::Error::fs_invalid_path",
       "signature": "fs_invalid_path = 1",
       "visibility": "public",
-      "line": 13,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -145,7 +145,7 @@
       "qualified": "Std::FileSystem::Error::fs_not_found",
       "signature": "fs_not_found = 2",
       "visibility": "public",
-      "line": 14,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -169,7 +169,7 @@
       "qualified": "Std::FileSystem::Error::fs_already_exists",
       "signature": "fs_already_exists = 3",
       "visibility": "public",
-      "line": 15,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -193,7 +193,7 @@
       "qualified": "Std::FileSystem::Error::fs_not_directory",
       "signature": "fs_not_directory = 4",
       "visibility": "public",
-      "line": 16,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -217,7 +217,7 @@
       "qualified": "Std::FileSystem::Error::fs_is_directory",
       "signature": "fs_is_directory = 5",
       "visibility": "public",
-      "line": 17,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -241,7 +241,7 @@
       "qualified": "Std::FileSystem::Error::fs_permission_denied",
       "signature": "fs_permission_denied = 6",
       "visibility": "public",
-      "line": 18,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -265,7 +265,7 @@
       "qualified": "Std::FileSystem::Error::fs_io",
       "signature": "fs_io = 7",
       "visibility": "public",
-      "line": 19,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -289,7 +289,7 @@
       "qualified": "Std::FileSystem::Error::fs_unsupported",
       "signature": "fs_unsupported = 8",
       "visibility": "public",
-      "line": 20,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -313,7 +313,7 @@
       "qualified": "Std::FileSystem::Error::fs_unknown",
       "signature": "fs_unknown = 9",
       "visibility": "public",
-      "line": 21,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -337,7 +337,7 @@
       "qualified": "Std::FileSystem::Error::fs_cancelled",
       "signature": "fs_cancelled = 10",
       "visibility": "public",
-      "line": 22,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -361,7 +361,7 @@
       "qualified": "Std::FileSystem::MetadataValue",
       "signature": "component MetadataValue",
       "visibility": "public",
-      "line": 25,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -385,8 +385,10 @@
       "qualified": "Std::FileSystem::MetadataValue::path",
       "signature": "path: string",
       "visibility": "public",
-      "line": 26,
-      "modifiers": [],
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -409,8 +411,10 @@
       "qualified": "Std::FileSystem::MetadataValue::isFile",
       "signature": "isFile: bool",
       "visibility": "public",
-      "line": 27,
-      "modifiers": [],
+      "line": 31,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -433,8 +437,10 @@
       "qualified": "Std::FileSystem::MetadataValue::isDirectory",
       "signature": "isDirectory: bool",
       "visibility": "public",
-      "line": 28,
-      "modifiers": [],
+      "line": 32,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -457,8 +463,10 @@
       "qualified": "Std::FileSystem::MetadataValue::size",
       "signature": "size: i64",
       "visibility": "public",
-      "line": 29,
-      "modifiers": [],
+      "line": 33,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -481,8 +489,10 @@
       "qualified": "Std::FileSystem::MetadataValue::lastWriteTime",
       "signature": "lastWriteTime: i64",
       "visibility": "public",
-      "line": 30,
-      "modifiers": [],
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -505,8 +515,10 @@
       "qualified": "Std::FileSystem::MetadataValue::executable",
       "signature": "executable: bool",
       "visibility": "public",
-      "line": 31,
-      "modifiers": [],
+      "line": 35,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -529,7 +541,7 @@
       "qualified": "Std::FileSystem::Exists",
       "signature": "fn Exists(path: string) -> bool",
       "visibility": "public",
-      "line": 35,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Test filesystem existence under the native query contract.",
@@ -573,7 +585,7 @@
       "qualified": "Std::FileSystem::IsFile",
       "signature": "fn IsFile(path: string) -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Test whether the path identifies a file.",
@@ -617,7 +629,7 @@
       "qualified": "Std::FileSystem::IsDirectory",
       "signature": "fn IsDirectory(path: string) -> bool",
       "visibility": "public",
-      "line": 41,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Test whether the path identifies a directory.",
@@ -661,7 +673,7 @@
       "qualified": "Std::FileSystem::IsDirectoryEmpty",
       "signature": "fn IsDirectoryEmpty(path: string) -> bool",
       "visibility": "public",
-      "line": 44,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Test whether a directory has no entries under the query/error contract.",
@@ -705,7 +717,7 @@
       "qualified": "Std::FileSystem::IsExecutable",
       "signature": "fn IsExecutable(path: string) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Test the platform's executable-file condition.",
@@ -749,7 +761,7 @@
       "qualified": "Std::FileSystem::TryCreateDirectories",
       "signature": "fn TryCreateDirectories(path: string) -> bool",
       "visibility": "public",
-      "line": 52,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Create the requested directory hierarchy. Inspect status and output parameters.",
@@ -793,7 +805,7 @@
       "qualified": "Std::FileSystem::TryRemove",
       "signature": "fn TryRemove(path: string) -> bool",
       "visibility": "public",
-      "line": 55,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Remove the selected item/key according to the returned removal-status contract. Inspect status and output parameters.",
@@ -837,7 +849,7 @@
       "qualified": "Std::FileSystem::TryRemoveAll",
       "signature": "fn TryRemoveAll(path: string) -> bool",
       "visibility": "public",
-      "line": 58,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Recursively remove the selected filesystem tree; this is destructive. Inspect status and output parameters.",
@@ -881,7 +893,7 @@
       "qualified": "Std::FileSystem::TryCopyFile",
       "signature": "fn TryCopyFile(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 61,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Copy one file under the overwrite/error policy. Inspect status and output parameters.",
@@ -936,7 +948,7 @@
       "qualified": "Std::FileSystem::TryCopyRecursive",
       "signature": "fn TryCopyRecursive(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 64,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Recursively copy the selected directory contents. Inspect status and output parameters.",
@@ -991,7 +1003,7 @@
       "qualified": "Std::FileSystem::TryMoveFile",
       "signature": "fn TryMoveFile(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 67,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Move/rename the selected file under the filesystem error policy. Inspect status and output parameters.",
@@ -1046,7 +1058,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveRaw",
       "signature": "fn ListFilesRecursiveRaw(path: string) -> string[]",
       "visibility": "public",
-      "line": 70,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Enumerate the selected tree's file paths.",
@@ -1090,7 +1102,7 @@
       "qualified": "Std::FileSystem::CurrentPathRaw",
       "signature": "fn CurrentPathRaw() -> string",
       "visibility": "public",
-      "line": 73,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Obtain the current filesystem working path.",
@@ -1122,7 +1134,7 @@
       "qualified": "Std::FileSystem::ReadTextRaw",
       "signature": "fn ReadTextRaw(path: string) -> string",
       "visibility": "public",
-      "line": 76,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result.",
@@ -1166,7 +1178,7 @@
       "qualified": "Std::FileSystem::TryWriteText",
       "signature": "fn TryWriteText(path: string, text: string) -> bool",
       "visibility": "public",
-      "line": 79,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the file text under the overwrite/error contract. Inspect status and output parameters.",
@@ -1221,7 +1233,7 @@
       "qualified": "Std::FileSystem::TryAppendText",
       "signature": "fn TryAppendText(path: string, text: string) -> bool",
       "visibility": "public",
-      "line": 82,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Append text to the selected file. Inspect status and output parameters.",
@@ -1276,7 +1288,7 @@
       "qualified": "Std::FileSystem::TrySetExecutable",
       "signature": "fn TrySetExecutable(path: string, executable: bool) -> bool",
       "visibility": "public",
-      "line": 85,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Set the platform-supported executable permission/state. Inspect status and output parameters.",
@@ -1331,7 +1343,7 @@
       "qualified": "Std::FileSystem::FileSizeRaw",
       "signature": "fn FileSizeRaw(path: string) -> i64",
       "visibility": "public",
-      "line": 88,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Query the selected file's size in bytes.",
@@ -1375,7 +1387,7 @@
       "qualified": "Std::FileSystem::LastWriteTimeRaw",
       "signature": "fn LastWriteTimeRaw(path: string) -> i64",
       "visibility": "public",
-      "line": 91,
+      "line": 95,
       "modifiers": [],
       "description": {
         "en": "Query the file's recorded modification time.",
@@ -1419,7 +1431,7 @@
       "qualified": "Std::FileSystem::CurrentPathNative",
       "signature": "fn CurrentPathNative(value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 94,
+      "line": 98,
       "modifiers": [],
       "description": {
         "en": "Obtain the current filesystem working path.",
@@ -1496,7 +1508,7 @@
       "qualified": "Std::FileSystem::CreateDirectoriesNative",
       "signature": "fn CreateDirectoriesNative(path: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 97,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Create the requested directory hierarchy.",
@@ -1573,7 +1585,7 @@
       "qualified": "Std::FileSystem::RemoveNative",
       "signature": "fn RemoveNative(path: string, removed: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 100,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Remove the selected item/key according to the returned removal-status contract.",
@@ -1661,7 +1673,7 @@
       "qualified": "Std::FileSystem::RemoveAllNative",
       "signature": "fn RemoveAllNative(path: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 103,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Recursively remove the selected filesystem tree; this is destructive.",
@@ -1738,7 +1750,7 @@
       "qualified": "Std::FileSystem::CopyFileNative",
       "signature": "fn CopyFileNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 106,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Copy one file under the overwrite/error policy.",
@@ -1826,7 +1838,7 @@
       "qualified": "Std::FileSystem::CopyRecursiveNative",
       "signature": "fn CopyRecursiveNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 109,
+      "line": 113,
       "modifiers": [],
       "description": {
         "en": "Recursively copy the selected directory contents.",
@@ -1914,7 +1926,7 @@
       "qualified": "Std::FileSystem::MoveFileNative",
       "signature": "fn MoveFileNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 112,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Move/rename the selected file under the filesystem error policy.",
@@ -2002,7 +2014,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicNative",
       "signature": "fn ReplaceFileAtomicNative(source: string, target: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 115,
+      "line": 119,
       "modifiers": [],
       "description": {
         "en": "Replace the destination through the module's atomic-replacement operation.",
@@ -2090,7 +2102,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveNative",
       "signature": "fn ListFilesRecursiveNative(path: string, value: ref string[], error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 118,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Enumerate the selected tree's file paths.",
@@ -2178,7 +2190,7 @@
       "qualified": "Std::FileSystem::ReadTextNative",
       "signature": "fn ReadTextNative(path: string, value: ref string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 121,
+      "line": 125,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result.",
@@ -2266,7 +2278,7 @@
       "qualified": "Std::FileSystem::WriteTextNative",
       "signature": "fn WriteTextNative(path: string, text: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 124,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Write the file text under the overwrite/error contract.",
@@ -2354,7 +2366,7 @@
       "qualified": "Std::FileSystem::AppendTextNative",
       "signature": "fn AppendTextNative(path: string, text: string, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 127,
+      "line": 131,
       "modifiers": [],
       "description": {
         "en": "Append text to the selected file.",
@@ -2442,7 +2454,7 @@
       "qualified": "Std::FileSystem::SetExecutableNative",
       "signature": "fn SetExecutableNative(path: string, executable: bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 130,
+      "line": 134,
       "modifiers": [],
       "description": {
         "en": "Set the platform-supported executable permission/state.",
@@ -2530,7 +2542,7 @@
       "qualified": "Std::FileSystem::FileSizeNative",
       "signature": "fn FileSizeNative(path: string, value: ref i64, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 133,
+      "line": 137,
       "modifiers": [],
       "description": {
         "en": "Query the selected file's size in bytes.",
@@ -2618,7 +2630,7 @@
       "qualified": "Std::FileSystem::LastWriteTimeNative",
       "signature": "fn LastWriteTimeNative(path: string, value: ref i64, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
       "visibility": "public",
-      "line": 136,
+      "line": 140,
       "modifiers": [],
       "description": {
         "en": "Query the file's recorded modification time.",
@@ -2704,9 +2716,9 @@
       "name": "MetadataNative",
       "owner": "Std::FileSystem",
       "qualified": "Std::FileSystem::MetadataNative",
-      "signature": "fn MetadataNative(path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool",
+      "signature": "fn MetadataNative( path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 139,
+      "line": 143,
       "modifiers": [],
       "description": {
         "en": "Query the structured filesystem metadata record.",
@@ -2826,7 +2838,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn MetadataNative(path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string) -> bool;",
+      "implementation": "fn MetadataNative( path: string, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string ) -> bool;",
       "usage": "Std::FileSystem::MetadataNative(path, isFile, isDirectory, size, lastWriteTime, executable, error, nativeError, message)"
     },
     {
@@ -2838,7 +2850,7 @@
       "qualified": "Std::FileSystem::ReadTextAsyncNative",
       "signature": "fn ReadTextAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 142,
+      "line": 156,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Read the file's text while preserving the declared failure result.",
@@ -2882,7 +2894,7 @@
       "qualified": "Std::FileSystem::WriteTextAsyncNative",
       "signature": "fn WriteTextAsyncNative(path: string, text: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 145,
+      "line": 159,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Write the file text under the overwrite/error contract.",
@@ -2937,7 +2949,7 @@
       "qualified": "Std::FileSystem::AppendTextAsyncNative",
       "signature": "fn AppendTextAsyncNative(path: string, text: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 148,
+      "line": 162,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Append text to the selected file.",
@@ -2992,7 +3004,7 @@
       "qualified": "Std::FileSystem::CreateDirectoriesAsyncNative",
       "signature": "fn CreateDirectoriesAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 151,
+      "line": 165,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Create the requested directory hierarchy.",
@@ -3036,7 +3048,7 @@
       "qualified": "Std::FileSystem::RemoveAsyncNative",
       "signature": "fn RemoveAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 154,
+      "line": 168,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Remove the selected item/key according to the returned removal-status contract.",
@@ -3080,7 +3092,7 @@
       "qualified": "Std::FileSystem::RemoveAllAsyncNative",
       "signature": "fn RemoveAllAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 157,
+      "line": 171,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Recursively remove the selected filesystem tree; this is destructive.",
@@ -3124,7 +3136,7 @@
       "qualified": "Std::FileSystem::CopyFileAsyncNative",
       "signature": "fn CopyFileAsyncNative(source: string, target: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 160,
+      "line": 174,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Copy one file under the overwrite/error policy.",
@@ -3179,7 +3191,7 @@
       "qualified": "Std::FileSystem::MoveFileAsyncNative",
       "signature": "fn MoveFileAsyncNative(source: string, target: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 163,
+      "line": 177,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Move/rename the selected file under the filesystem error policy.",
@@ -3234,7 +3246,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicAsyncNative",
       "signature": "fn ReplaceFileAtomicAsyncNative(source: string, target: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 166,
+      "line": 180,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Replace the destination through the module's atomic-replacement operation.",
@@ -3289,7 +3301,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveAsyncNative",
       "signature": "fn ListFilesRecursiveAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 169,
+      "line": 183,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Enumerate the selected tree's file paths.",
@@ -3333,7 +3345,7 @@
       "qualified": "Std::FileSystem::MetadataAsyncNative",
       "signature": "fn MetadataAsyncNative(path: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 172,
+      "line": 186,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Query the structured filesystem metadata record.",
@@ -3377,7 +3389,7 @@
       "qualified": "Std::FileSystem::DecodeAsyncUnit",
       "signature": "fn DecodeAsyncUnit(payload: string, succeeded: ref bool, error: ref i32, nativeError: ref i64, message: ref string)",
       "visibility": "public",
-      "line": 175,
+      "line": 189,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -3463,9 +3475,9 @@
       "name": "DecodeAsyncText",
       "owner": "Std::FileSystem",
       "qualified": "Std::FileSystem::DecodeAsyncText",
-      "signature": "fn DecodeAsyncText(payload: string, succeeded: ref bool, value: ref string, error: ref i32, nativeError: ref i64, message: ref string)",
+      "signature": "fn DecodeAsyncText( payload: string, succeeded: ref bool, value: ref string, error: ref i32, nativeError: ref i64, message: ref string )",
       "visibility": "public",
-      "line": 179,
+      "line": 192,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -3552,7 +3564,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeAsyncText(payload: string, succeeded: ref bool, value: ref string, error: ref i32, nativeError: ref i64, message: ref string);",
+      "implementation": "fn DecodeAsyncText( payload: string, succeeded: ref bool, value: ref string, error: ref i32, nativeError: ref i64, message: ref string );",
       "usage": "Std::FileSystem::DecodeAsyncText(payload, succeeded, value, error, nativeError, message)"
     },
     {
@@ -3562,9 +3574,9 @@
       "name": "DecodeAsyncBoolean",
       "owner": "Std::FileSystem",
       "qualified": "Std::FileSystem::DecodeAsyncBoolean",
-      "signature": "fn DecodeAsyncBoolean(payload: string, succeeded: ref bool, value: ref bool, error: ref i32, nativeError: ref i64, message: ref string)",
+      "signature": "fn DecodeAsyncBoolean( payload: string, succeeded: ref bool, value: ref bool, error: ref i32, nativeError: ref i64, message: ref string )",
       "visibility": "public",
-      "line": 183,
+      "line": 202,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -3651,7 +3663,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeAsyncBoolean(payload: string, succeeded: ref bool, value: ref bool, error: ref i32, nativeError: ref i64, message: ref string);",
+      "implementation": "fn DecodeAsyncBoolean( payload: string, succeeded: ref bool, value: ref bool, error: ref i32, nativeError: ref i64, message: ref string );",
       "usage": "Std::FileSystem::DecodeAsyncBoolean(payload, succeeded, value, error, nativeError, message)"
     },
     {
@@ -3661,9 +3673,9 @@
       "name": "DecodeAsyncTexts",
       "owner": "Std::FileSystem",
       "qualified": "Std::FileSystem::DecodeAsyncTexts",
-      "signature": "fn DecodeAsyncTexts(payload: string, succeeded: ref bool, values: ref string[], error: ref i32, nativeError: ref i64, message: ref string)",
+      "signature": "fn DecodeAsyncTexts( payload: string, succeeded: ref bool, values: ref string[], error: ref i32, nativeError: ref i64, message: ref string )",
       "visibility": "public",
-      "line": 187,
+      "line": 212,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -3750,7 +3762,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeAsyncTexts(payload: string, succeeded: ref bool, values: ref string[], error: ref i32, nativeError: ref i64, message: ref string);",
+      "implementation": "fn DecodeAsyncTexts( payload: string, succeeded: ref bool, values: ref string[], error: ref i32, nativeError: ref i64, message: ref string );",
       "usage": "Std::FileSystem::DecodeAsyncTexts(payload, succeeded, values, error, nativeError, message)"
     },
     {
@@ -3760,9 +3772,9 @@
       "name": "DecodeAsyncMetadata",
       "owner": "Std::FileSystem",
       "qualified": "Std::FileSystem::DecodeAsyncMetadata",
-      "signature": "fn DecodeAsyncMetadata(payload: string, succeeded: ref bool, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string)",
+      "signature": "fn DecodeAsyncMetadata( payload: string, succeeded: ref bool, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string )",
       "visibility": "public",
-      "line": 191,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -3893,7 +3905,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeAsyncMetadata(payload: string, succeeded: ref bool, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string);",
+      "implementation": "fn DecodeAsyncMetadata( payload: string, succeeded: ref bool, isFile: ref bool, isDirectory: ref bool, size: ref i64, lastWriteTime: ref i64, executable: ref bool, error: ref i32, nativeError: ref i64, message: ref string );",
       "usage": "Std::FileSystem::DecodeAsyncMetadata(payload, succeeded, isFile, isDirectory, size, lastWriteTime, executable, error, nativeError, message)"
     },
     {
@@ -3905,7 +3917,7 @@
       "qualified": "Std::FileSystem::Failure",
       "signature": "fn Failure<T>(code: i32, nativeCode: i64, message: string) -> Std::Result<T>",
       "visibility": "public",
-      "line": 194,
+      "line": 235,
       "modifiers": [],
       "description": {
         "en": "Return the declared failure payload/context.",
@@ -3973,7 +3985,7 @@
       "qualified": "Std::FileSystem::CreateDirectories",
       "signature": "fn CreateDirectories(path: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 198,
+      "line": 240,
       "modifiers": [],
       "description": {
         "en": "Create the requested directory hierarchy.",
@@ -4005,7 +4017,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CreateDirectories(path: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (CreateDirectoriesNative(path, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn CreateDirectories(path: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (CreateDirectoriesNative(path, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::CreateDirectories(path)"
     },
     {
@@ -4017,7 +4029,7 @@
       "qualified": "Std::FileSystem::Remove",
       "signature": "fn Remove(path: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 204,
+      "line": 249,
       "modifiers": [],
       "description": {
         "en": "Remove the selected item/key according to the returned removal-status contract.",
@@ -4049,7 +4061,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Remove(path: string) -> Std::Result<bool> {\n            mut removed = false; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (RemoveNative(path, ref removed, ref code, ref nativeCode, ref message)) { return Std::Ok<bool>(removed); }\n            return Failure<bool>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn Remove(path: string) -> Std::Result<bool> {\n            mut removed = false;\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (RemoveNative(path, ref removed, ref code, ref nativeCode, ref message)) return Std::Ok<bool>(removed);\n            return Failure<bool>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::Remove(path)"
     },
     {
@@ -4061,7 +4073,7 @@
       "qualified": "Std::FileSystem::RemoveAll",
       "signature": "fn RemoveAll(path: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 210,
+      "line": 259,
       "modifiers": [],
       "description": {
         "en": "Recursively remove the selected filesystem tree; this is destructive.",
@@ -4093,7 +4105,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn RemoveAll(path: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (RemoveAllNative(path, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn RemoveAll(path: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (RemoveAllNative(path, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::RemoveAll(path)"
     },
     {
@@ -4105,7 +4117,7 @@
       "qualified": "Std::FileSystem::CopyFile",
       "signature": "fn CopyFile(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 216,
+      "line": 268,
       "modifiers": [],
       "description": {
         "en": "Copy one file under the overwrite/error policy.",
@@ -4148,7 +4160,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CopyFile(source: string, target: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (CopyFileNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn CopyFile(source: string, target: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (CopyFileNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::CopyFile(source, target)"
     },
     {
@@ -4160,7 +4172,7 @@
       "qualified": "Std::FileSystem::CopyRecursive",
       "signature": "fn CopyRecursive(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 222,
+      "line": 277,
       "modifiers": [],
       "description": {
         "en": "Recursively copy the selected directory contents.",
@@ -4203,7 +4215,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CopyRecursive(source: string, target: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (CopyRecursiveNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn CopyRecursive(source: string, target: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (CopyRecursiveNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::CopyRecursive(source, target)"
     },
     {
@@ -4215,7 +4227,7 @@
       "qualified": "Std::FileSystem::MoveFile",
       "signature": "fn MoveFile(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 228,
+      "line": 286,
       "modifiers": [],
       "description": {
         "en": "Move/rename the selected file under the filesystem error policy.",
@@ -4258,7 +4270,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn MoveFile(source: string, target: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (MoveFileNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn MoveFile(source: string, target: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (MoveFileNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::MoveFile(source, target)"
     },
     {
@@ -4270,7 +4282,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomic",
       "signature": "fn ReplaceFileAtomic(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 234,
+      "line": 295,
       "modifiers": [],
       "description": {
         "en": "Replace the destination through the module's atomic-replacement operation.",
@@ -4313,7 +4325,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReplaceFileAtomic(source: string, target: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (ReplaceFileAtomicNative(source, target, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn ReplaceFileAtomic(source: string, target: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (ReplaceFileAtomicNative(source, target, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::ReplaceFileAtomic(source, target)"
     },
     {
@@ -4325,7 +4337,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursive",
       "signature": "fn ListFilesRecursive(path: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 240,
+      "line": 304,
       "modifiers": [],
       "description": {
         "en": "Enumerate the selected tree's file paths.",
@@ -4357,7 +4369,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ListFilesRecursive(path: string) -> Std::Result<string[]> {\n            mut value: string[] = []; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (ListFilesRecursiveNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok(value); }\n            return Failure<string[]>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn ListFilesRecursive(path: string) -> Std::Result<string[]> {\n            mut value: string[] = [];\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (ListFilesRecursiveNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok(value);\n            return Failure<string[]>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::ListFilesRecursive(path)"
     },
     {
@@ -4369,7 +4381,7 @@
       "qualified": "Std::FileSystem::CurrentPath",
       "signature": "fn CurrentPath() -> Std::Result<string>",
       "visibility": "public",
-      "line": 246,
+      "line": 314,
       "modifiers": [],
       "description": {
         "en": "Obtain the current filesystem working path.",
@@ -4389,7 +4401,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CurrentPath() -> Std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (CurrentPathNative(ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<string>(value); }\n            return Failure<string>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn CurrentPath() -> Std::Result<string> {\n            mut value = \"\";\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (CurrentPathNative(ref value, ref code, ref nativeCode, ref message)) return Std::Ok<string>(value);\n            return Failure<string>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::CurrentPath()"
     },
     {
@@ -4401,7 +4413,7 @@
       "qualified": "Std::FileSystem::ReadText",
       "signature": "fn ReadText(path: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 252,
+      "line": 324,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result.",
@@ -4433,7 +4445,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadText(path: string) -> Std::Result<string> {\n            mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (ReadTextNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<string>(value); }\n            return Failure<string>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn ReadText(path: string) -> Std::Result<string> {\n            mut value = \"\";\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (ReadTextNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<string>(value);\n            return Failure<string>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::ReadText(path)"
     },
     {
@@ -4445,7 +4457,7 @@
       "qualified": "Std::FileSystem::WriteText",
       "signature": "fn WriteText(path: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 258,
+      "line": 334,
       "modifiers": [],
       "description": {
         "en": "Write the file text under the overwrite/error contract.",
@@ -4488,7 +4500,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteText(path: string, text: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (WriteTextNative(path, text, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn WriteText(path: string, text: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (WriteTextNative(path, text, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::WriteText(path, text)"
     },
     {
@@ -4500,7 +4512,7 @@
       "qualified": "Std::FileSystem::AppendText",
       "signature": "fn AppendText(path: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 264,
+      "line": 343,
       "modifiers": [],
       "description": {
         "en": "Append text to the selected file.",
@@ -4543,7 +4555,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn AppendText(path: string, text: string) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (AppendTextNative(path, text, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn AppendText(path: string, text: string) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (AppendTextNative(path, text, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::AppendText(path, text)"
     },
     {
@@ -4555,7 +4567,7 @@
       "qualified": "Std::FileSystem::SetExecutable",
       "signature": "fn SetExecutable(path: string, executable: bool) -> Std::UnitResult",
       "visibility": "public",
-      "line": 270,
+      "line": 352,
       "modifiers": [],
       "description": {
         "en": "Set the platform-supported executable permission/state.",
@@ -4598,7 +4610,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn SetExecutable(path: string, executable: bool) -> Std::UnitResult {\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (SetExecutableNative(path, executable, ref code, ref nativeCode, ref message)) { return Std::OkUnit(); }\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn SetExecutable(path: string, executable: bool) -> Std::UnitResult {\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (SetExecutableNative(path, executable, ref code, ref nativeCode, ref message)) return Std::OkUnit();\n            return Failure<Std::ResultUnit>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::SetExecutable(path, executable)"
     },
     {
@@ -4610,7 +4622,7 @@
       "qualified": "Std::FileSystem::FileSize",
       "signature": "fn FileSize(path: string) -> Std::Result<i64>",
       "visibility": "public",
-      "line": 276,
+      "line": 361,
       "modifiers": [],
       "description": {
         "en": "Query the selected file's size in bytes.",
@@ -4642,7 +4654,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FileSize(path: string) -> Std::Result<i64> {\n            mut value = 0i64; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (FileSizeNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<i64>(value); }\n            return Failure<i64>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn FileSize(path: string) -> Std::Result<i64> {\n            mut value = 0i64;\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (FileSizeNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<i64>(value);\n            return Failure<i64>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::FileSize(path)"
     },
     {
@@ -4654,7 +4666,7 @@
       "qualified": "Std::FileSystem::LastWriteTime",
       "signature": "fn LastWriteTime(path: string) -> Std::Result<i64>",
       "visibility": "public",
-      "line": 282,
+      "line": 371,
       "modifiers": [],
       "description": {
         "en": "Query the file's recorded modification time.",
@@ -4686,7 +4698,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn LastWriteTime(path: string) -> Std::Result<i64> {\n            mut value = 0i64; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (LastWriteTimeNative(path, ref value, ref code, ref nativeCode, ref message)) { return Std::Ok<i64>(value); }\n            return Failure<i64>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn LastWriteTime(path: string) -> Std::Result<i64> {\n            mut value = 0i64;\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (LastWriteTimeNative(path, ref value, ref code, ref nativeCode, ref message)) return Std::Ok<i64>(value);\n            return Failure<i64>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::LastWriteTime(path)"
     },
     {
@@ -4698,7 +4710,7 @@
       "qualified": "Std::FileSystem::Metadata",
       "signature": "fn Metadata(pathValue: string) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 288,
+      "line": 381,
       "modifiers": [],
       "description": {
         "en": "Query the structured filesystem metadata record.",
@@ -4730,7 +4742,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Metadata(pathValue: string) -> Std::Result<MetadataValue> {\n            mut isFile = false; mut isDirectory = false; mut size = -1i64; mut lastWriteTime = 0i64; mut executable = false;\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            if (not MetadataNative(pathValue, ref isFile, ref isDirectory, ref size, ref lastWriteTime, ref executable, ref code, ref nativeCode, ref message)) {\n                return Failure<MetadataValue>(code, nativeCode, message);\n            }\n            mut value = MetadataValue();\n            value.path = pathValue; value.isFile = isFile; value.isDirectory = isDirectory;\n            value.size = size; value.lastWriteTime = lastWriteTime; value.executable = executable;\n            return Std::Ok<MetadataValue>(value);\n        \n}",
+      "implementation": "fn Metadata(pathValue: string) -> Std::Result<MetadataValue> {\n            mut isFile = false;\n            mut isDirectory = false;\n            mut size = -1i64;\n            mut lastWriteTime = 0i64;\n            mut executable = false;\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            if (\n                not MetadataNative(\n                    pathValue,\n                    ref isFile,\n                    ref isDirectory,\n                    ref size,\n                    ref lastWriteTime,\n                    ref executable,\n                    ref code,\n                    ref nativeCode,\n                    ref message\n                )\n            )\n            {\n                return Failure<MetadataValue>(code, nativeCode, message);\n            }\n\n            mut value = MetadataValue();\n            value.path = pathValue;\n            value.isFile = isFile;\n            value.isDirectory = isDirectory;\n            value.size = size;\n            value.lastWriteTime = lastWriteTime;\n            value.executable = executable;\n            return Std::Ok<MetadataValue>(value);\n        \n}",
       "usage": "Std::FileSystem::Metadata(pathValue)"
     },
     {
@@ -4742,7 +4754,7 @@
       "qualified": "Std::FileSystem::FinishAsyncUnit",
       "signature": "fn FinishAsyncUnit(payload: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 300,
+      "line": 418,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4774,7 +4786,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FinishAsyncUnit(payload: string) -> Std::UnitResult {\n            mut succeeded = false; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            DecodeAsyncUnit(payload, ref succeeded, ref code, ref nativeCode, ref message);\n            if (succeeded) { return Std::OkUnit(); }\n            return Std::ErrUnit(Std::MakeResultError(Std::ResultDomain::fs, code, nativeCode, message));\n        \n}",
+      "implementation": "fn FinishAsyncUnit(payload: string) -> Std::UnitResult {\n            mut succeeded = false;\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            DecodeAsyncUnit(payload, ref succeeded, ref code, ref nativeCode, ref message);\n            if (succeeded) return Std::OkUnit();\n            return Std::ErrUnit(Std::MakeResultError(Std::ResultDomain::fs, code, nativeCode, message));\n        \n}",
       "usage": "Std::FileSystem::FinishAsyncUnit(payload)"
     },
     {
@@ -4786,7 +4798,7 @@
       "qualified": "Std::FileSystem::FinishAsyncText",
       "signature": "fn FinishAsyncText(payload: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 307,
+      "line": 429,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4818,7 +4830,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FinishAsyncText(payload: string) -> Std::Result<string> {\n            mut succeeded = false; mut value = \"\"; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            DecodeAsyncText(payload, ref succeeded, ref value, ref code, ref nativeCode, ref message);\n            if (succeeded) { return Std::Ok<string>(value); }\n            return Failure<string>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn FinishAsyncText(payload: string) -> Std::Result<string> {\n            mut succeeded = false;\n            mut value = \"\";\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            DecodeAsyncText(payload, ref succeeded, ref value, ref code, ref nativeCode, ref message);\n            if (succeeded) return Std::Ok<string>(value);\n            return Failure<string>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::FinishAsyncText(payload)"
     },
     {
@@ -4830,7 +4842,7 @@
       "qualified": "Std::FileSystem::FinishAsyncBoolean",
       "signature": "fn FinishAsyncBoolean(payload: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 314,
+      "line": 441,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4862,7 +4874,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FinishAsyncBoolean(payload: string) -> Std::Result<bool> {\n            mut succeeded = false; mut value = false; mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            DecodeAsyncBoolean(payload, ref succeeded, ref value, ref code, ref nativeCode, ref message);\n            if (succeeded) { return Std::Ok<bool>(value); }\n            return Failure<bool>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn FinishAsyncBoolean(payload: string) -> Std::Result<bool> {\n            mut succeeded = false;\n            mut value = false;\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            DecodeAsyncBoolean(payload, ref succeeded, ref value, ref code, ref nativeCode, ref message);\n            if (succeeded) return Std::Ok<bool>(value);\n            return Failure<bool>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::FinishAsyncBoolean(payload)"
     },
     {
@@ -4874,7 +4886,7 @@
       "qualified": "Std::FileSystem::FinishAsyncTexts",
       "signature": "fn FinishAsyncTexts(payload: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 321,
+      "line": 453,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4906,7 +4918,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FinishAsyncTexts(payload: string) -> Std::Result<string[]> {\n            mut succeeded = false; mut values: string[] = [];\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            DecodeAsyncTexts(payload, ref succeeded, ref values, ref code, ref nativeCode, ref message);\n            if (succeeded) { return Std::Ok<string[]>(values); }\n            return Failure<string[]>(code, nativeCode, message);\n        \n}",
+      "implementation": "fn FinishAsyncTexts(payload: string) -> Std::Result<string[]> {\n            mut succeeded = false;\n            mut values: string[] = [];\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            DecodeAsyncTexts(payload, ref succeeded, ref values, ref code, ref nativeCode, ref message);\n            if (succeeded) return Std::Ok<string[]>(values);\n            return Failure<string[]>(code, nativeCode, message);\n        \n}",
       "usage": "Std::FileSystem::FinishAsyncTexts(payload)"
     },
     {
@@ -4918,7 +4930,7 @@
       "qualified": "Std::FileSystem::FinishAsyncMetadata",
       "signature": "fn FinishAsyncMetadata(pathValue: string, payload: string) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 329,
+      "line": 465,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -4961,7 +4973,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FinishAsyncMetadata(pathValue: string, payload: string) -> Std::Result<MetadataValue> {\n            mut succeeded = false;\n            mut isFile = false; mut isDirectory = false; mut size = -1i64;\n            mut lastWriteTime = 0i64; mut executable = false;\n            mut code = 0; mut nativeCode = 0i64; mut message = \"\";\n            DecodeAsyncMetadata(payload, ref succeeded, ref isFile, ref isDirectory,\n                ref size, ref lastWriteTime, ref executable, ref code, ref nativeCode, ref message);\n            if (not succeeded) { return Failure<MetadataValue>(code, nativeCode, message); }\n            mut value = MetadataValue();\n            value.path = pathValue; value.isFile = isFile; value.isDirectory = isDirectory;\n            value.size = size; value.lastWriteTime = lastWriteTime; value.executable = executable;\n            return Std::Ok<MetadataValue>(value);\n        \n}",
+      "implementation": "fn FinishAsyncMetadata(pathValue: string, payload: string) -> Std::Result<MetadataValue> {\n            mut succeeded = false;\n            mut isFile = false;\n            mut isDirectory = false;\n            mut size = -1i64;\n            mut lastWriteTime = 0i64;\n            mut executable = false;\n            mut code = 0;\n            mut nativeCode = 0i64;\n            mut message = \"\";\n            DecodeAsyncMetadata(payload, ref succeeded, ref isFile, ref isDirectory,\n                ref size, ref lastWriteTime, ref executable, ref code, ref nativeCode, ref message);\n            if (not succeeded) return Failure<MetadataValue>(code, nativeCode, message);\n            mut value = MetadataValue();\n            value.path = pathValue;\n            value.isFile = isFile;\n            value.isDirectory = isDirectory;\n            value.size = size;\n            value.lastWriteTime = lastWriteTime;\n            value.executable = executable;\n            return Std::Ok<MetadataValue>(value);\n        \n}",
       "usage": "Std::FileSystem::FinishAsyncMetadata(pathValue, payload)"
     },
     {
@@ -4973,7 +4985,7 @@
       "qualified": "Std::FileSystem::ReadTextAsync",
       "signature": "async fn ReadTextAsync(pathValue: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 343,
+      "line": 489,
       "modifiers": [
         "async"
       ],
@@ -5019,7 +5031,7 @@
       "qualified": "Std::FileSystem::WriteTextAsync",
       "signature": "async fn WriteTextAsync(pathValue: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 347,
+      "line": 494,
       "modifiers": [
         "async"
       ],
@@ -5076,7 +5088,7 @@
       "qualified": "Std::FileSystem::AppendTextAsync",
       "signature": "async fn AppendTextAsync(pathValue: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 351,
+      "line": 499,
       "modifiers": [
         "async"
       ],
@@ -5133,7 +5145,7 @@
       "qualified": "Std::FileSystem::CreateDirectoriesAsync",
       "signature": "async fn CreateDirectoriesAsync(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 355,
+      "line": 504,
       "modifiers": [
         "async"
       ],
@@ -5179,7 +5191,7 @@
       "qualified": "Std::FileSystem::RemoveAsync",
       "signature": "async fn RemoveAsync(pathValue: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 359,
+      "line": 509,
       "modifiers": [
         "async"
       ],
@@ -5225,7 +5237,7 @@
       "qualified": "Std::FileSystem::RemoveAllAsync",
       "signature": "async fn RemoveAllAsync(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 363,
+      "line": 514,
       "modifiers": [
         "async"
       ],
@@ -5271,7 +5283,7 @@
       "qualified": "Std::FileSystem::CopyFileAsync",
       "signature": "async fn CopyFileAsync(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 367,
+      "line": 519,
       "modifiers": [
         "async"
       ],
@@ -5328,7 +5340,7 @@
       "qualified": "Std::FileSystem::MoveFileAsync",
       "signature": "async fn MoveFileAsync(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 371,
+      "line": 524,
       "modifiers": [
         "async"
       ],
@@ -5385,7 +5397,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicAsync",
       "signature": "async fn ReplaceFileAtomicAsync(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 375,
+      "line": 529,
       "modifiers": [
         "async"
       ],
@@ -5442,7 +5454,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveAsync",
       "signature": "async fn ListFilesRecursiveAsync(pathValue: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 379,
+      "line": 534,
       "modifiers": [
         "async"
       ],
@@ -5488,7 +5500,7 @@
       "qualified": "Std::FileSystem::MetadataAsync",
       "signature": "async fn MetadataAsync(pathValue: string) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 383,
+      "line": 539,
       "modifiers": [
         "async"
       ],
@@ -5534,7 +5546,7 @@
       "qualified": "Std::FileSystem::AwaitCancellablePayload",
       "signature": "async fn AwaitCancellablePayload(task: futures::Task<string>, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 387,
+      "line": 544,
       "modifiers": [
         "async"
       ],
@@ -5579,7 +5591,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellablePayload(task: futures::Task<string>, token: futures::CancellationToken) -> Std::Result<string> {\n            let outcome = await futures::TryWithCancellation<string>(task, token);\n            if (outcome.IsNone()) {\n                return Failure<string>(10, 0i64, \"filesystem operation cancelled\");\n            }\n            return Std::Ok<string>(outcome.Value());\n        \n}",
+      "implementation": "async fn AwaitCancellablePayload(task: futures::Task<string>, token: futures::CancellationToken) -> Std::Result<string> {\n            let outcome = await futures::TryWithCancellation<string>(task, token);\n            if (outcome.IsNone()) return Failure<string>(10, 0i64, \"filesystem operation cancelled\");\n            return Std::Ok<string>(outcome.Value());\n        \n}",
       "usage": "Std::FileSystem::AwaitCancellablePayload(task, token)"
     },
     {
@@ -5591,7 +5603,7 @@
       "qualified": "Std::FileSystem::ReadTextAsync",
       "signature": "async fn ReadTextAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 396,
+      "line": 551,
       "modifiers": [
         "async"
       ],
@@ -5636,7 +5648,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn ReadTextAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string> {\n            let payload = await AwaitCancellablePayload(ReadTextAsyncNative(pathValue), token);\n            if (payload.IsError()) { return Std::Err<string>(payload.ErrorValue()); }\n            return FinishAsyncText(payload.Value());\n        \n}",
+      "implementation": "async fn ReadTextAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string> {\n            let payload = await AwaitCancellablePayload(ReadTextAsyncNative(pathValue), token);\n            if (payload.IsError()) return Std::Err<string>(payload.ErrorValue());\n            return FinishAsyncText(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::ReadTextAsync(pathValue, token)"
     },
     {
@@ -5648,7 +5660,7 @@
       "qualified": "Std::FileSystem::WriteTextAsync",
       "signature": "async fn WriteTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 402,
+      "line": 558,
       "modifiers": [
         "async"
       ],
@@ -5704,7 +5716,7 @@
         "en": "Calling produces coroutine<Std::UnitResult>; await observes the eventual Std::UnitResult, not a placeholder.",
         "tr": "Çağrı coroutine<Std::UnitResult> üretir; await geçici varsayılanı değil tamamlanan Std::UnitResult değerini gözler."
       },
-      "implementation": "async fn WriteTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(WriteTextAsyncNative(pathValue, text), token);\n            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }\n            return FinishAsyncUnit(payload.Value());\n        \n}",
+      "implementation": "async fn WriteTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(WriteTextAsyncNative(pathValue, text), token);\n            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());\n            return FinishAsyncUnit(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::WriteTextAsync(pathValue, text, token)"
     },
     {
@@ -5716,7 +5728,7 @@
       "qualified": "Std::FileSystem::AppendTextAsync",
       "signature": "async fn AppendTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 408,
+      "line": 565,
       "modifiers": [
         "async"
       ],
@@ -5772,7 +5784,7 @@
         "en": "Calling produces coroutine<Std::UnitResult>; await observes the eventual Std::UnitResult, not a placeholder.",
         "tr": "Çağrı coroutine<Std::UnitResult> üretir; await geçici varsayılanı değil tamamlanan Std::UnitResult değerini gözler."
       },
-      "implementation": "async fn AppendTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(AppendTextAsyncNative(pathValue, text), token);\n            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }\n            return FinishAsyncUnit(payload.Value());\n        \n}",
+      "implementation": "async fn AppendTextAsync(pathValue: string, text: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(AppendTextAsyncNative(pathValue, text), token);\n            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());\n            return FinishAsyncUnit(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::AppendTextAsync(pathValue, text, token)"
     },
     {
@@ -5784,7 +5796,7 @@
       "qualified": "Std::FileSystem::CreateDirectoriesAsync",
       "signature": "async fn CreateDirectoriesAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 414,
+      "line": 572,
       "modifiers": [
         "async"
       ],
@@ -5829,7 +5841,7 @@
         "en": "Calling produces coroutine<Std::UnitResult>; await observes the eventual Std::UnitResult, not a placeholder.",
         "tr": "Çağrı coroutine<Std::UnitResult> üretir; await geçici varsayılanı değil tamamlanan Std::UnitResult değerini gözler."
       },
-      "implementation": "async fn CreateDirectoriesAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(CreateDirectoriesAsyncNative(pathValue), token);\n            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }\n            return FinishAsyncUnit(payload.Value());\n        \n}",
+      "implementation": "async fn CreateDirectoriesAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(CreateDirectoriesAsyncNative(pathValue), token);\n            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());\n            return FinishAsyncUnit(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::CreateDirectoriesAsync(pathValue, token)"
     },
     {
@@ -5841,7 +5853,7 @@
       "qualified": "Std::FileSystem::RemoveAsync",
       "signature": "async fn RemoveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 420,
+      "line": 579,
       "modifiers": [
         "async"
       ],
@@ -5886,7 +5898,7 @@
         "en": "Calling produces coroutine<Std::Result<bool>>; await observes the eventual Std::Result<bool>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<bool>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<bool> değerini gözler."
       },
-      "implementation": "async fn RemoveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<bool> {\n            let payload = await AwaitCancellablePayload(RemoveAsyncNative(pathValue), token);\n            if (payload.IsError()) { return Std::Err<bool>(payload.ErrorValue()); }\n            return FinishAsyncBoolean(payload.Value());\n        \n}",
+      "implementation": "async fn RemoveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<bool> {\n            let payload = await AwaitCancellablePayload(RemoveAsyncNative(pathValue), token);\n            if (payload.IsError()) return Std::Err<bool>(payload.ErrorValue());\n            return FinishAsyncBoolean(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::RemoveAsync(pathValue, token)"
     },
     {
@@ -5898,7 +5910,7 @@
       "qualified": "Std::FileSystem::RemoveAllAsync",
       "signature": "async fn RemoveAllAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 426,
+      "line": 586,
       "modifiers": [
         "async"
       ],
@@ -5943,7 +5955,7 @@
         "en": "Calling produces coroutine<Std::UnitResult>; await observes the eventual Std::UnitResult, not a placeholder.",
         "tr": "Çağrı coroutine<Std::UnitResult> üretir; await geçici varsayılanı değil tamamlanan Std::UnitResult değerini gözler."
       },
-      "implementation": "async fn RemoveAllAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(RemoveAllAsyncNative(pathValue), token);\n            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }\n            return FinishAsyncUnit(payload.Value());\n        \n}",
+      "implementation": "async fn RemoveAllAsync(pathValue: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(RemoveAllAsyncNative(pathValue), token);\n            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());\n            return FinishAsyncUnit(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::RemoveAllAsync(pathValue, token)"
     },
     {
@@ -5955,7 +5967,7 @@
       "qualified": "Std::FileSystem::CopyFileAsync",
       "signature": "async fn CopyFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 432,
+      "line": 593,
       "modifiers": [
         "async"
       ],
@@ -6011,7 +6023,7 @@
         "en": "Calling produces coroutine<Std::UnitResult>; await observes the eventual Std::UnitResult, not a placeholder.",
         "tr": "Çağrı coroutine<Std::UnitResult> üretir; await geçici varsayılanı değil tamamlanan Std::UnitResult değerini gözler."
       },
-      "implementation": "async fn CopyFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(CopyFileAsyncNative(source, target), token);\n            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }\n            return FinishAsyncUnit(payload.Value());\n        \n}",
+      "implementation": "async fn CopyFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(CopyFileAsyncNative(source, target), token);\n            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());\n            return FinishAsyncUnit(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::CopyFileAsync(source, target, token)"
     },
     {
@@ -6023,7 +6035,7 @@
       "qualified": "Std::FileSystem::MoveFileAsync",
       "signature": "async fn MoveFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 438,
+      "line": 600,
       "modifiers": [
         "async"
       ],
@@ -6079,7 +6091,7 @@
         "en": "Calling produces coroutine<Std::UnitResult>; await observes the eventual Std::UnitResult, not a placeholder.",
         "tr": "Çağrı coroutine<Std::UnitResult> üretir; await geçici varsayılanı değil tamamlanan Std::UnitResult değerini gözler."
       },
-      "implementation": "async fn MoveFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(MoveFileAsyncNative(source, target), token);\n            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }\n            return FinishAsyncUnit(payload.Value());\n        \n}",
+      "implementation": "async fn MoveFileAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(MoveFileAsyncNative(source, target), token);\n            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());\n            return FinishAsyncUnit(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::MoveFileAsync(source, target, token)"
     },
     {
@@ -6091,7 +6103,7 @@
       "qualified": "Std::FileSystem::ReplaceFileAtomicAsync",
       "signature": "async fn ReplaceFileAtomicAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult",
       "visibility": "public",
-      "line": 444,
+      "line": 607,
       "modifiers": [
         "async"
       ],
@@ -6147,7 +6159,7 @@
         "en": "Calling produces coroutine<Std::UnitResult>; await observes the eventual Std::UnitResult, not a placeholder.",
         "tr": "Çağrı coroutine<Std::UnitResult> üretir; await geçici varsayılanı değil tamamlanan Std::UnitResult değerini gözler."
       },
-      "implementation": "async fn ReplaceFileAtomicAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(ReplaceFileAtomicAsyncNative(source, target), token);\n            if (payload.IsError()) { return Std::ErrUnit(payload.ErrorValue()); }\n            return FinishAsyncUnit(payload.Value());\n        \n}",
+      "implementation": "async fn ReplaceFileAtomicAsync(source: string, target: string, token: futures::CancellationToken) -> Std::UnitResult {\n            let payload = await AwaitCancellablePayload(ReplaceFileAtomicAsyncNative(source, target), token);\n            if (payload.IsError()) return Std::ErrUnit(payload.ErrorValue());\n            return FinishAsyncUnit(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::ReplaceFileAtomicAsync(source, target, token)"
     },
     {
@@ -6159,7 +6171,7 @@
       "qualified": "Std::FileSystem::ListFilesRecursiveAsync",
       "signature": "async fn ListFilesRecursiveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 450,
+      "line": 614,
       "modifiers": [
         "async"
       ],
@@ -6204,7 +6216,7 @@
         "en": "Calling produces coroutine<Std::Result<string[]>>; await observes the eventual Std::Result<string[]>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string[]>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string[]> değerini gözler."
       },
-      "implementation": "async fn ListFilesRecursiveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string[]> {\n            let payload = await AwaitCancellablePayload(ListFilesRecursiveAsyncNative(pathValue), token);\n            if (payload.IsError()) { return Std::Err<string[]>(payload.ErrorValue()); }\n            return FinishAsyncTexts(payload.Value());\n        \n}",
+      "implementation": "async fn ListFilesRecursiveAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<string[]> {\n            let payload = await AwaitCancellablePayload(ListFilesRecursiveAsyncNative(pathValue), token);\n            if (payload.IsError()) return Std::Err<string[]>(payload.ErrorValue());\n            return FinishAsyncTexts(payload.Value());\n        \n}",
       "usage": "Std::FileSystem::ListFilesRecursiveAsync(pathValue, token)"
     },
     {
@@ -6216,7 +6228,7 @@
       "qualified": "Std::FileSystem::MetadataAsync",
       "signature": "async fn MetadataAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<MetadataValue>",
       "visibility": "public",
-      "line": 456,
+      "line": 621,
       "modifiers": [
         "async"
       ],
@@ -6261,7 +6273,7 @@
         "en": "Calling produces coroutine<Std::Result<MetadataValue>>; await observes the eventual Std::Result<MetadataValue>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<MetadataValue>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<MetadataValue> değerini gözler."
       },
-      "implementation": "async fn MetadataAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<MetadataValue> {\n            let payload = await AwaitCancellablePayload(MetadataAsyncNative(pathValue), token);\n            if (payload.IsError()) { return Std::Err<MetadataValue>(payload.ErrorValue()); }\n            return FinishAsyncMetadata(pathValue, payload.Value());\n        \n}",
+      "implementation": "async fn MetadataAsync(pathValue: string, token: futures::CancellationToken) -> Std::Result<MetadataValue> {\n            let payload = await AwaitCancellablePayload(MetadataAsyncNative(pathValue), token);\n            if (payload.IsError()) return Std::Err<MetadataValue>(payload.ErrorValue());\n            return FinishAsyncMetadata(pathValue, payload.Value());\n        \n}",
       "usage": "Std::FileSystem::MetadataAsync(pathValue, token)"
     },
     {
@@ -6273,7 +6285,7 @@
       "qualified": "Std::FileSystem::IsMissing",
       "signature": "fn IsMissing(path: string) -> bool",
       "visibility": "public",
-      "line": 462,
+      "line": 628,
       "modifiers": [],
       "description": {
         "en": "Classify the filesystem error as a missing-path condition.",
@@ -6305,7 +6317,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsMissing(path: string) -> bool {\n return not Exists(path); \n}",
+      "implementation": "fn IsMissing(path: string) -> bool {\n            return not Exists(path);\n        \n}",
       "usage": "Std::FileSystem::IsMissing(path)"
     },
     {
@@ -6317,7 +6329,7 @@
       "qualified": "Std::FileSystem::CurrentDirectory",
       "signature": "fn CurrentDirectory() -> Std::Result<string>",
       "visibility": "public",
-      "line": 464,
+      "line": 633,
       "modifiers": [],
       "description": {
         "en": "Obtain the process working directory.",
@@ -6337,7 +6349,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CurrentDirectory() -> Std::Result<string> {\n return CurrentPath(); \n}",
+      "implementation": "fn CurrentDirectory() -> Std::Result<string> {\n            return CurrentPath();\n        \n}",
       "usage": "Std::FileSystem::CurrentDirectory()"
     },
     {
@@ -6349,7 +6361,7 @@
       "qualified": "Std::FileSystem::EnsureDirectory",
       "signature": "fn EnsureDirectory(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 466,
+      "line": 638,
       "modifiers": [],
       "description": {
         "en": "Ensure the requested directory exists under the error contract.",
@@ -6381,7 +6393,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn EnsureDirectory(pathValue: string) -> Std::UnitResult {\n            if (Exists(pathValue)) {\n                if (IsDirectory(pathValue)) { return Std::OkUnit(); }\n                return Failure<Std::ResultUnit>(4, 0i64, \"Path exists but is not a directory: \" + pathValue);\n            }\n            return CreateDirectories(pathValue);\n        \n}",
+      "implementation": "fn EnsureDirectory(pathValue: string) -> Std::UnitResult {\n            if (Exists(pathValue))\n            {\n                if (IsDirectory(pathValue)) return Std::OkUnit();\n                return Failure<Std::ResultUnit>(4, 0i64, \"Path exists but is not a directory: \" + pathValue);\n            }\n\n            return CreateDirectories(pathValue);\n        \n}",
       "usage": "Std::FileSystem::EnsureDirectory(pathValue)"
     },
     {
@@ -6393,7 +6405,7 @@
       "qualified": "Std::FileSystem::ReadTextOr",
       "signature": "fn ReadTextOr(pathValue: string, fallback: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 474,
+      "line": 649,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the supplied fallback under the declared failure/absence policy.",
@@ -6436,7 +6448,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadTextOr(pathValue: string, fallback: string) -> Std::Result<string> {\n            let value = ReadText(pathValue);\n            if (value.IsOk()) { return value; }\n            if (value.ErrorValue().code == 2) { return Std::Ok<string>(fallback); }\n            return value;\n        \n}",
+      "implementation": "fn ReadTextOr(pathValue: string, fallback: string) -> Std::Result<string> {\n            let value = ReadText(pathValue);\n            if (value.IsOk()) return value;\n            if (value.ErrorValue().code == 2) return Std::Ok<string>(fallback);\n            return value;\n        \n}",
       "usage": "Std::FileSystem::ReadTextOr(pathValue, fallback)"
     },
     {
@@ -6448,7 +6460,7 @@
       "qualified": "Std::FileSystem::ReadTextOrEmpty",
       "signature": "fn ReadTextOrEmpty(pathValue: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 481,
+      "line": 657,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the helper's empty fallback on its declared failure path.",
@@ -6480,7 +6492,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadTextOrEmpty(pathValue: string) -> Std::Result<string> {\n return ReadTextOr(pathValue, \"\"); \n}",
+      "implementation": "fn ReadTextOrEmpty(pathValue: string) -> Std::Result<string> {\n            return ReadTextOr(pathValue, \"\");\n        \n}",
       "usage": "Std::FileSystem::ReadTextOrEmpty(pathValue)"
     },
     {
@@ -6492,7 +6504,7 @@
       "qualified": "Std::FileSystem::ReadTextTrimmed",
       "signature": "fn ReadTextTrimmed(pathValue: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 483,
+      "line": 662,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Trim the resulting text.",
@@ -6524,7 +6536,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadTextTrimmed(pathValue: string) -> Std::Result<string> {\n            let value = ReadTextOrEmpty(pathValue);\n            if (value.IsError()) { return value; }\n            return Std::Ok<string>(value.Value().Trim());\n        \n}",
+      "implementation": "fn ReadTextTrimmed(pathValue: string) -> Std::Result<string> {\n            let value = ReadTextOrEmpty(pathValue);\n            if (value.IsError()) return value;\n            return Std::Ok<string>(value.Value().Trim());\n        \n}",
       "usage": "Std::FileSystem::ReadTextTrimmed(pathValue)"
     },
     {
@@ -6536,7 +6548,7 @@
       "qualified": "Std::FileSystem::EnsureParentDirectory",
       "signature": "fn EnsureParentDirectory(filePath: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 489,
+      "line": 669,
       "modifiers": [],
       "description": {
         "en": "Ensure the destination's parent directory exists.",
@@ -6568,7 +6580,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn EnsureParentDirectory(filePath: string) -> Std::UnitResult {\n            let parent = Path::ParentPath(filePath);\n            if (parent == \"\") { return Std::OkUnit(); }\n            return EnsureDirectory(parent);\n        \n}",
+      "implementation": "fn EnsureParentDirectory(filePath: string) -> Std::UnitResult {\n            let parent = Path::ParentPath(filePath);\n            if (parent == \"\") return Std::OkUnit();\n            return EnsureDirectory(parent);\n        \n}",
       "usage": "Std::FileSystem::EnsureParentDirectory(filePath)"
     },
     {
@@ -6580,7 +6592,7 @@
       "qualified": "Std::FileSystem::DeleteIfExists",
       "signature": "fn DeleteIfExists(pathValue: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 495,
+      "line": 676,
       "modifiers": [],
       "description": {
         "en": "Remove the selected path when present under the helper's error policy.",
@@ -6612,7 +6624,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn DeleteIfExists(pathValue: string) -> Std::UnitResult {\n            if (not Exists(pathValue)) { return Std::OkUnit(); }\n            let removed = Remove(pathValue);\n            if (removed.IsError()) { return Std::ErrUnit(removed.ErrorValue()); }\n            return Std::OkUnit();\n        \n}",
+      "implementation": "fn DeleteIfExists(pathValue: string) -> Std::UnitResult {\n            if (not Exists(pathValue)) return Std::OkUnit();\n            let removed = Remove(pathValue);\n            if (removed.IsError()) return Std::ErrUnit(removed.ErrorValue());\n            return Std::OkUnit();\n        \n}",
       "usage": "Std::FileSystem::DeleteIfExists(pathValue)"
     },
     {
@@ -6624,7 +6636,7 @@
       "qualified": "Std::FileSystem::WriteTextEnsured",
       "signature": "fn WriteTextEnsured(filePath: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 502,
+      "line": 684,
       "modifiers": [],
       "description": {
         "en": "Write the file text under the overwrite/error contract. Ensure the required destination directories.",
@@ -6667,7 +6679,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteTextEnsured(filePath: string, text: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(filePath);\n            if (ensured.IsError()) { return ensured; }\n            return WriteText(filePath, text);\n        \n}",
+      "implementation": "fn WriteTextEnsured(filePath: string, text: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(filePath);\n            if (ensured.IsError()) return ensured;\n            return WriteText(filePath, text);\n        \n}",
       "usage": "Std::FileSystem::WriteTextEnsured(filePath, text)"
     },
     {
@@ -6679,7 +6691,7 @@
       "qualified": "Std::FileSystem::AppendTextEnsured",
       "signature": "fn AppendTextEnsured(filePath: string, text: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 508,
+      "line": 691,
       "modifiers": [],
       "description": {
         "en": "Append text to the selected file. Ensure the required destination directories.",
@@ -6722,7 +6734,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn AppendTextEnsured(filePath: string, text: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(filePath);\n            if (ensured.IsError()) { return ensured; }\n            return AppendText(filePath, text);\n        \n}",
+      "implementation": "fn AppendTextEnsured(filePath: string, text: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(filePath);\n            if (ensured.IsError()) return ensured;\n            return AppendText(filePath, text);\n        \n}",
       "usage": "Std::FileSystem::AppendTextEnsured(filePath, text)"
     },
     {
@@ -6734,7 +6746,7 @@
       "qualified": "Std::FileSystem::MakeExecutable",
       "signature": "fn MakeExecutable(filePath: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 514,
+      "line": 698,
       "modifiers": [],
       "description": {
         "en": "Apply executable permissions/state through the convenience helper.",
@@ -6766,7 +6778,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn MakeExecutable(filePath: string) -> Std::UnitResult {\n return SetExecutable(filePath, true); \n}",
+      "implementation": "fn MakeExecutable(filePath: string) -> Std::UnitResult {\n            return SetExecutable(filePath, true);\n        \n}",
       "usage": "Std::FileSystem::MakeExecutable(filePath)"
     },
     {
@@ -6778,7 +6790,7 @@
       "qualified": "Std::FileSystem::AppendLine",
       "signature": "fn AppendLine(filePath: string, line: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 516,
+      "line": 703,
       "modifiers": [],
       "description": {
         "en": "Append text followed by the declared line ending.",
@@ -6821,7 +6833,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn AppendLine(filePath: string, line: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(filePath);\n            if (ensured.IsError()) { return ensured; }\n            mut prefix = \"\";\n            if (Exists(filePath)) {\n                let current = ReadText(filePath);\n                if (current.IsError()) { return Std::ErrUnit(current.ErrorValue()); }\n                if (not current.Value().EndsWith(\"\\n\") and not current.Value().EndsWith(\"\\r\")) { prefix = \"\\n\"; }\n            }\n            return AppendText(filePath, prefix + line + \"\\n\");\n        \n}",
+      "implementation": "fn AppendLine(filePath: string, line: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(filePath);\n            if (ensured.IsError()) return ensured;\n            mut prefix = \"\";\n            if (Exists(filePath))\n            {\n                let current = ReadText(filePath);\n                if (current.IsError()) return Std::ErrUnit(current.ErrorValue());\n                if (not current.Value().EndsWith(\"\\n\") and not current.Value().EndsWith(\"\\r\"))\n                {\n                    prefix = \"\\n\";\n                }\n            }\n\n            return AppendText(filePath, prefix + line + \"\\n\");\n        \n}",
       "usage": "Std::FileSystem::AppendLine(filePath, line)"
     },
     {
@@ -6833,7 +6845,7 @@
       "qualified": "Std::FileSystem::Touch",
       "signature": "fn Touch(filePath: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 528,
+      "line": 721,
       "modifiers": [],
       "description": {
         "en": "Create/update the selected file through the helper's touch contract.",
@@ -6865,7 +6877,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Touch(filePath: string) -> Std::UnitResult {\n            if (Exists(filePath)) { return Std::OkUnit(); }\n            return WriteTextEnsured(filePath, \"\");\n        \n}",
+      "implementation": "fn Touch(filePath: string) -> Std::UnitResult {\n            if (Exists(filePath)) return Std::OkUnit();\n            return WriteTextEnsured(filePath, \"\");\n        \n}",
       "usage": "Std::FileSystem::Touch(filePath)"
     },
     {
@@ -6877,7 +6889,7 @@
       "qualified": "Std::FileSystem::ReadLines",
       "signature": "fn ReadLines(pathValue: string) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 533,
+      "line": 727,
       "modifiers": [],
       "description": {
         "en": "Read text and split it into declared line values.",
@@ -6909,7 +6921,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadLines(pathValue: string) -> Std::Result<string[]> {\n            let read = ReadText(pathValue);\n            if (read.IsError()) { return Std::Err<string[]>(read.ErrorValue()); }\n            let text = read.Value().Replace(\"\\r\\n\", \"\\n\").Replace(\"\\r\", \"\\n\");\n            if (text == \"\") { return Std::Ok<string[]>([]); }\n            let lines = text.Split(\"\\n\");\n            if (text.EndsWith(\"\\n\") and not lines.Empty()) { return Std::Ok(lines.Slice(0usize, lines.Count() - 1usize)); }\n            return Std::Ok(lines);\n        \n}",
+      "implementation": "fn ReadLines(pathValue: string) -> Std::Result<string[]> {\n            let read = ReadText(pathValue);\n            if (read.IsError()) return Std::Err<string[]>(read.ErrorValue());\n            let text = read.Value().Replace(\"\\r\\n\", \"\\n\").Replace(\"\\r\", \"\\n\");\n            if (text == \"\") return Std::Ok<string[]>([]);\n            let lines = text.Split(\"\\n\");\n            if (text.EndsWith(\"\\n\") and not lines.Empty()) return Std::Ok(lines.Slice(0usize, lines.Count() - 1usize));\n            return Std::Ok(lines);\n        \n}",
       "usage": "Std::FileSystem::ReadLines(pathValue)"
     },
     {
@@ -6921,7 +6933,7 @@
       "qualified": "Std::FileSystem::WriteLines",
       "signature": "fn WriteLines(pathValue: string, lines: string[]) -> Std::UnitResult",
       "visibility": "public",
-      "line": 543,
+      "line": 738,
       "modifiers": [],
       "description": {
         "en": "Write the supplied lines using the line-ending contract.",
@@ -6964,7 +6976,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteLines(pathValue: string, lines: string[]) -> Std::UnitResult {\n return WriteText(pathValue, lines.Join(\"\\n\")); \n}",
+      "implementation": "fn WriteLines(pathValue: string, lines: string[]) -> Std::UnitResult {\n            return WriteText(pathValue, lines.Join(\"\\n\"));\n        \n}",
       "usage": "Std::FileSystem::WriteLines(pathValue, lines)"
     },
     {
@@ -6976,7 +6988,7 @@
       "qualified": "Std::FileSystem::WriteLinesEnsured",
       "signature": "fn WriteLinesEnsured(pathValue: string, lines: string[]) -> Std::UnitResult",
       "visibility": "public",
-      "line": 545,
+      "line": 743,
       "modifiers": [],
       "description": {
         "en": "Write the supplied lines using the line-ending contract. Ensure the required destination directories.",
@@ -7019,7 +7031,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteLinesEnsured(pathValue: string, lines: string[]) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(pathValue);\n            if (ensured.IsError()) { return ensured; }\n            return WriteLines(pathValue, lines);\n        \n}",
+      "implementation": "fn WriteLinesEnsured(pathValue: string, lines: string[]) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(pathValue);\n            if (ensured.IsError()) return ensured;\n            return WriteLines(pathValue, lines);\n        \n}",
       "usage": "Std::FileSystem::WriteLinesEnsured(pathValue, lines)"
     },
     {
@@ -7031,7 +7043,7 @@
       "qualified": "Std::FileSystem::CopyFileEnsured",
       "signature": "fn CopyFileEnsured(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 551,
+      "line": 750,
       "modifiers": [],
       "description": {
         "en": "Copy one file under the overwrite/error policy. Ensure the required destination directories.",
@@ -7074,7 +7086,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn CopyFileEnsured(source: string, target: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(target);\n            if (ensured.IsError()) { return ensured; }\n            return CopyFile(source, target);\n        \n}",
+      "implementation": "fn CopyFileEnsured(source: string, target: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(target);\n            if (ensured.IsError()) return ensured;\n            return CopyFile(source, target);\n        \n}",
       "usage": "Std::FileSystem::CopyFileEnsured(source, target)"
     },
     {
@@ -7086,7 +7098,7 @@
       "qualified": "Std::FileSystem::MoveFileEnsured",
       "signature": "fn MoveFileEnsured(source: string, target: string) -> Std::UnitResult",
       "visibility": "public",
-      "line": 557,
+      "line": 757,
       "modifiers": [],
       "description": {
         "en": "Move/rename the selected file under the filesystem error policy. Ensure the required destination directories.",
@@ -7129,7 +7141,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn MoveFileEnsured(source: string, target: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(target);\n            if (ensured.IsError()) { return ensured; }\n            return MoveFile(source, target);\n        \n}",
+      "implementation": "fn MoveFileEnsured(source: string, target: string) -> Std::UnitResult {\n            let ensured = EnsureParentDirectory(target);\n            if (ensured.IsError()) return ensured;\n            return MoveFile(source, target);\n        \n}",
       "usage": "Std::FileSystem::MoveFileEnsured(source, target)"
     },
     {
@@ -7141,7 +7153,7 @@
       "qualified": "Std::FileSystem::HasText",
       "signature": "fn HasText(pathValue: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 563,
+      "line": 764,
       "modifiers": [],
       "description": {
         "en": "Test file text content according to the helper's read/failure policy.",
@@ -7173,7 +7185,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn HasText(pathValue: string) -> Std::Result<bool> {\n            if (not Exists(pathValue)) { return Std::Ok<bool>(false); }\n            let size = FileSize(pathValue);\n            if (size.IsError()) { return Std::Err<bool>(size.ErrorValue()); }\n            return Std::Ok<bool>(size.Value() > 0i64);\n        \n}",
+      "implementation": "fn HasText(pathValue: string) -> Std::Result<bool> {\n            if (not Exists(pathValue)) return Std::Ok<bool>(false);\n            let size = FileSize(pathValue);\n            if (size.IsError()) return Std::Err<bool>(size.ErrorValue());\n            return Std::Ok<bool>(size.Value() > 0i64);\n        \n}",
       "usage": "Std::FileSystem::HasText(pathValue)"
     },
     {
@@ -7185,7 +7197,7 @@
       "qualified": "Std::FileSystem::TryEnsureDirectory",
       "signature": "fn TryEnsureDirectory(pathValue: string) -> bool",
       "visibility": "public",
-      "line": 571,
+      "line": 773,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Ensure the requested directory exists under the error contract. Inspect status and output parameters.",
@@ -7217,7 +7229,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryEnsureDirectory(pathValue: string) -> bool {\n return EnsureDirectory(pathValue).IsOk(); \n}",
+      "implementation": "fn TryEnsureDirectory(pathValue: string) -> bool {\n            return EnsureDirectory(pathValue).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryEnsureDirectory(pathValue)"
     },
     {
@@ -7229,7 +7241,7 @@
       "qualified": "Std::FileSystem::TryEnsureParentDirectory",
       "signature": "fn TryEnsureParentDirectory(filePath: string) -> bool",
       "visibility": "public",
-      "line": 572,
+      "line": 778,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Ensure the destination's parent directory exists. Inspect status and output parameters.",
@@ -7261,7 +7273,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryEnsureParentDirectory(filePath: string) -> bool {\n return EnsureParentDirectory(filePath).IsOk(); \n}",
+      "implementation": "fn TryEnsureParentDirectory(filePath: string) -> bool {\n            return EnsureParentDirectory(filePath).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryEnsureParentDirectory(filePath)"
     },
     {
@@ -7273,7 +7285,7 @@
       "qualified": "Std::FileSystem::TryWriteTextEnsured",
       "signature": "fn TryWriteTextEnsured(filePath: string, text: string) -> bool",
       "visibility": "public",
-      "line": 573,
+      "line": 783,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the file text under the overwrite/error contract. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7316,7 +7328,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryWriteTextEnsured(filePath: string, text: string) -> bool {\n return WriteTextEnsured(filePath, text).IsOk(); \n}",
+      "implementation": "fn TryWriteTextEnsured(filePath: string, text: string) -> bool {\n            return WriteTextEnsured(filePath, text).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryWriteTextEnsured(filePath, text)"
     },
     {
@@ -7328,7 +7340,7 @@
       "qualified": "Std::FileSystem::TryAppendTextEnsured",
       "signature": "fn TryAppendTextEnsured(filePath: string, text: string) -> bool",
       "visibility": "public",
-      "line": 574,
+      "line": 788,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Append text to the selected file. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7371,7 +7383,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryAppendTextEnsured(filePath: string, text: string) -> bool {\n return AppendTextEnsured(filePath, text).IsOk(); \n}",
+      "implementation": "fn TryAppendTextEnsured(filePath: string, text: string) -> bool {\n            return AppendTextEnsured(filePath, text).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryAppendTextEnsured(filePath, text)"
     },
     {
@@ -7383,7 +7395,7 @@
       "qualified": "Std::FileSystem::TryDeleteIfExists",
       "signature": "fn TryDeleteIfExists(pathValue: string) -> bool",
       "visibility": "public",
-      "line": 575,
+      "line": 793,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Remove the selected path when present under the helper's error policy. Inspect status and output parameters.",
@@ -7415,7 +7427,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryDeleteIfExists(pathValue: string) -> bool {\n return DeleteIfExists(pathValue).IsOk(); \n}",
+      "implementation": "fn TryDeleteIfExists(pathValue: string) -> bool {\n            return DeleteIfExists(pathValue).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryDeleteIfExists(pathValue)"
     },
     {
@@ -7427,7 +7439,7 @@
       "qualified": "Std::FileSystem::TryAppendLine",
       "signature": "fn TryAppendLine(filePath: string, line: string) -> bool",
       "visibility": "public",
-      "line": 576,
+      "line": 798,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Append text followed by the declared line ending. Inspect status and output parameters.",
@@ -7470,7 +7482,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryAppendLine(filePath: string, line: string) -> bool {\n return AppendLine(filePath, line).IsOk(); \n}",
+      "implementation": "fn TryAppendLine(filePath: string, line: string) -> bool {\n            return AppendLine(filePath, line).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryAppendLine(filePath, line)"
     },
     {
@@ -7482,7 +7494,7 @@
       "qualified": "Std::FileSystem::TryTouch",
       "signature": "fn TryTouch(filePath: string) -> bool",
       "visibility": "public",
-      "line": 577,
+      "line": 803,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Create/update the selected file through the helper's touch contract. Inspect status and output parameters.",
@@ -7514,7 +7526,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryTouch(filePath: string) -> bool {\n return Touch(filePath).IsOk(); \n}",
+      "implementation": "fn TryTouch(filePath: string) -> bool {\n            return Touch(filePath).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryTouch(filePath)"
     },
     {
@@ -7526,7 +7538,7 @@
       "qualified": "Std::FileSystem::TryMakeExecutable",
       "signature": "fn TryMakeExecutable(filePath: string) -> bool",
       "visibility": "public",
-      "line": 578,
+      "line": 808,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Apply executable permissions/state through the convenience helper. Inspect status and output parameters.",
@@ -7558,7 +7570,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryMakeExecutable(filePath: string) -> bool {\n return MakeExecutable(filePath).IsOk(); \n}",
+      "implementation": "fn TryMakeExecutable(filePath: string) -> bool {\n            return MakeExecutable(filePath).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryMakeExecutable(filePath)"
     },
     {
@@ -7570,7 +7582,7 @@
       "qualified": "Std::FileSystem::ReadTextOrRaw",
       "signature": "fn ReadTextOrRaw(pathValue: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 579,
+      "line": 813,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the supplied fallback under the declared failure/absence policy.",
@@ -7613,7 +7625,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ReadTextOrRaw(pathValue: string, fallback: string) -> string {\n return ReadTextOr(pathValue, fallback).ValueOr(fallback); \n}",
+      "implementation": "fn ReadTextOrRaw(pathValue: string, fallback: string) -> string {\n            return ReadTextOr(pathValue, fallback).ValueOr(fallback);\n        \n}",
       "usage": "Std::FileSystem::ReadTextOrRaw(pathValue, fallback)"
     },
     {
@@ -7625,7 +7637,7 @@
       "qualified": "Std::FileSystem::ReadTextOrEmptyRaw",
       "signature": "fn ReadTextOrEmptyRaw(pathValue: string) -> string",
       "visibility": "public",
-      "line": 580,
+      "line": 818,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Use the helper's empty fallback on its declared failure path.",
@@ -7657,7 +7669,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ReadTextOrEmptyRaw(pathValue: string) -> string {\n return ReadTextOrRaw(pathValue, \"\"); \n}",
+      "implementation": "fn ReadTextOrEmptyRaw(pathValue: string) -> string {\n            return ReadTextOrRaw(pathValue, \"\");\n        \n}",
       "usage": "Std::FileSystem::ReadTextOrEmptyRaw(pathValue)"
     },
     {
@@ -7669,7 +7681,7 @@
       "qualified": "Std::FileSystem::ReadTextTrimmedRaw",
       "signature": "fn ReadTextTrimmedRaw(pathValue: string) -> string",
       "visibility": "public",
-      "line": 581,
+      "line": 823,
       "modifiers": [],
       "description": {
         "en": "Read the file's text while preserving the declared failure result. Trim the resulting text.",
@@ -7701,7 +7713,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ReadTextTrimmedRaw(pathValue: string) -> string {\n return ReadTextOrEmptyRaw(pathValue).Trim(); \n}",
+      "implementation": "fn ReadTextTrimmedRaw(pathValue: string) -> string {\n            return ReadTextOrEmptyRaw(pathValue).Trim();\n        \n}",
       "usage": "Std::FileSystem::ReadTextTrimmedRaw(pathValue)"
     },
     {
@@ -7713,7 +7725,7 @@
       "qualified": "Std::FileSystem::ReadLinesRaw",
       "signature": "fn ReadLinesRaw(pathValue: string) -> string[]",
       "visibility": "public",
-      "line": 582,
+      "line": 828,
       "modifiers": [],
       "description": {
         "en": "Read text and split it into declared line values.",
@@ -7745,7 +7757,7 @@
         "en": "Returns string[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ReadLinesRaw(pathValue: string) -> string[] {\n return ReadLines(pathValue).ValueOr([]); \n}",
+      "implementation": "fn ReadLinesRaw(pathValue: string) -> string[] {\n            return ReadLines(pathValue).ValueOr([]);\n        \n}",
       "usage": "Std::FileSystem::ReadLinesRaw(pathValue)"
     },
     {
@@ -7757,7 +7769,7 @@
       "qualified": "Std::FileSystem::TryWriteLines",
       "signature": "fn TryWriteLines(pathValue: string, lines: string[]) -> bool",
       "visibility": "public",
-      "line": 583,
+      "line": 833,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the supplied lines using the line-ending contract. Inspect status and output parameters.",
@@ -7800,7 +7812,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryWriteLines(pathValue: string, lines: string[]) -> bool {\n return WriteLines(pathValue, lines).IsOk(); \n}",
+      "implementation": "fn TryWriteLines(pathValue: string, lines: string[]) -> bool {\n            return WriteLines(pathValue, lines).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryWriteLines(pathValue, lines)"
     },
     {
@@ -7812,7 +7824,7 @@
       "qualified": "Std::FileSystem::TryWriteLinesEnsured",
       "signature": "fn TryWriteLinesEnsured(pathValue: string, lines: string[]) -> bool",
       "visibility": "public",
-      "line": 584,
+      "line": 838,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the supplied lines using the line-ending contract. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7855,7 +7867,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryWriteLinesEnsured(pathValue: string, lines: string[]) -> bool {\n return WriteLinesEnsured(pathValue, lines).IsOk(); \n}",
+      "implementation": "fn TryWriteLinesEnsured(pathValue: string, lines: string[]) -> bool {\n            return WriteLinesEnsured(pathValue, lines).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryWriteLinesEnsured(pathValue, lines)"
     },
     {
@@ -7867,7 +7879,7 @@
       "qualified": "Std::FileSystem::TryCopyFileEnsured",
       "signature": "fn TryCopyFileEnsured(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 585,
+      "line": 843,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Copy one file under the overwrite/error policy. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7910,7 +7922,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryCopyFileEnsured(source: string, target: string) -> bool {\n return CopyFileEnsured(source, target).IsOk(); \n}",
+      "implementation": "fn TryCopyFileEnsured(source: string, target: string) -> bool {\n            return CopyFileEnsured(source, target).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryCopyFileEnsured(source, target)"
     },
     {
@@ -7922,7 +7934,7 @@
       "qualified": "Std::FileSystem::TryMoveFileEnsured",
       "signature": "fn TryMoveFileEnsured(source: string, target: string) -> bool",
       "visibility": "public",
-      "line": 586,
+      "line": 848,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Move/rename the selected file under the filesystem error policy. Ensure the required destination directories. Inspect status and output parameters.",
@@ -7965,7 +7977,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryMoveFileEnsured(source: string, target: string) -> bool {\n return MoveFileEnsured(source, target).IsOk(); \n}",
+      "implementation": "fn TryMoveFileEnsured(source: string, target: string) -> bool {\n            return MoveFileEnsured(source, target).IsOk();\n        \n}",
       "usage": "Std::FileSystem::TryMoveFileEnsured(source, target)"
     },
     {
@@ -7977,7 +7989,7 @@
       "qualified": "Std::FileSystem::HasTextRaw",
       "signature": "fn HasTextRaw(pathValue: string) -> bool",
       "visibility": "public",
-      "line": 587,
+      "line": 853,
       "modifiers": [],
       "description": {
         "en": "Test file text content according to the helper's read/failure policy.",
@@ -8009,7 +8021,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn HasTextRaw(pathValue: string) -> bool {\n return HasText(pathValue).ValueOr(false); \n}",
+      "implementation": "fn HasTextRaw(pathValue: string) -> bool {\n            return HasText(pathValue).ValueOr(false);\n        \n}",
       "usage": "Std::FileSystem::HasTextRaw(pathValue)"
     },
     {
@@ -8021,7 +8033,7 @@
       "qualified": "Std::FileSystemError",
       "signature": "type FileSystemError = FileSystem::Error",
       "visibility": "public",
-      "line": 589,
+      "line": 859,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -8045,7 +8057,7 @@
       "qualified": "Std::FileMetadata",
       "signature": "type FileMetadata = FileSystem::MetadataValue",
       "visibility": "public",
-      "line": 590,
+      "line": 861,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

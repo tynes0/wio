@@ -1,12 +1,15 @@
 use Std::Option;
 
-realm Std {
-    realm Reflect {
+realm Std
+{
+    realm Reflect
+    {
         using cpp::header("enum_reflection.h");
         using cpp::header("type_reflection.h");
 
         [Native, Type(u8), CppName(wio::runtime::ReflectedTypeKind)]
-        enum Kind {
+        enum Kind
+        {
             unknown = 0u8,
             primitive_type = 1u8,
             enum_type = 2u8,
@@ -19,52 +22,58 @@ realm Std {
             reference_type = 9u8
         };
 
-        component FieldInfo {
-            name: string;
-            typeName: string;
-            access: string;
+        component FieldInfo
+        {
+            public name: string;
+            public typeName: string;
+            public access: string;
         }
 
-        component BehavioralProcessorInfo {
-            attributeName: string;
-            processorType: string;
-            phase: string;
-            hook: string;
-            mode: string;
+        component BehavioralProcessorInfo
+        {
+            public attributeName: string;
+            public processorType: string;
+            public phase: string;
+            public hook: string;
+            public mode: string;
         }
 
-        component MethodInfo {
-            name: string;
-            signature: string;
-            access: string;
-            behavioralPipeline: BehavioralProcessorInfo[];
+        component MethodInfo
+        {
+            public name: string;
+            public signature: string;
+            public access: string;
+            public behavioralPipeline: BehavioralProcessorInfo[];
         }
 
-        component TypeInfo {
-            name: string;
-            kind: Kind;
-            size: usize;
-            alignment: usize;
-            genericParameters: string[];
-            genericArguments: string[];
-            fields: FieldInfo[];
-            methods: MethodInfo[];
-            baseTypes: string[];
+        component TypeInfo
+        {
+            public name: string;
+            public kind: Kind;
+            public size: usize;
+            public alignment: usize;
+            public genericParameters: string[];
+            public genericArguments: string[];
+            public fields: FieldInfo[];
+            public methods: MethodInfo[];
+            public baseTypes: string[];
         }
 
-        component AttributeArgumentInfo {
-            name: string;
-            typeName: string;
-            value: string;
-            usedDefault: bool;
+        component AttributeArgumentInfo
+        {
+            public name: string;
+            public typeName: string;
+            public value: string;
+            public usedDefault: bool;
         }
 
-        component AttributeInfo {
-            name: string;
-            stableTypeId: u64;
-            retention: string;
-            origin: string;
-            arguments: AttributeArgumentInfo[];
+        component AttributeInfo
+        {
+            public name: string;
+            public stableTypeId: u64;
+            public retention: string;
+            public origin: string;
+            public arguments: AttributeArgumentInfo[];
         }
 
         [Native, CppName(wio::runtime::ReflectedTypeName)]
@@ -160,7 +169,8 @@ realm Std {
         [Native, CppName(wio::runtime::ReflectedTypeAttributeArgumentOffsets)]
         fn TypeAttributeArgumentOffsetsNative<T>() -> usize[];
 
-        fn TypeAttributeInfo<T>() -> AttributeInfo[] {
+        fn TypeAttributeInfo<T>() -> AttributeInfo[]
+        {
             let names = TypeAttributeNamesNative<T>();
             let stableIds = TypeAttributeStableIdsNative<T>();
             let retentions = TypeAttributeRetentionsNative<T>();
@@ -173,7 +183,8 @@ realm Std {
 
             mut result: AttributeInfo[] = [];
             mut attributeIndex = 0usize;
-            while (attributeIndex < names.Count()) {
+            while (attributeIndex < names.Count())
+            {
                 mut info = AttributeInfo();
                 info.name = names[attributeIndex];
                 info.stableTypeId = stableIds[attributeIndex];
@@ -181,7 +192,8 @@ realm Std {
                 info.origin = origins[attributeIndex];
 
                 mut argumentIndex = argumentOffsets[attributeIndex];
-                while (argumentIndex < argumentOffsets[attributeIndex + 1usize]) {
+                while (argumentIndex < argumentOffsets[attributeIndex + 1usize])
+                {
                     mut argument = AttributeArgumentInfo();
                     argument.name = argumentNames[argumentIndex];
                     argument.typeName = argumentTypes[argumentIndex];
@@ -190,9 +202,11 @@ realm Std {
                     info.arguments.Push(argument);
                     argumentIndex += 1usize;
                 }
+
                 result.Push(info);
                 attributeIndex += 1usize;
             }
+
             return result;
         }
 
@@ -202,27 +216,35 @@ realm Std {
         [Native, CppName(wio::runtime::ReflectedFieldAttributeOffsets)]
         fn FieldAttributeOffsetsNative<T>() -> usize[];
 
-        fn FieldAttributes<T>(fieldName: string) -> string[] {
+        fn FieldAttributes<T>(fieldName: string) -> string[]
+        {
             let fields = FieldNames<T>();
             let names = FieldAttributeNamesNative<T>();
             let offsets = FieldAttributeOffsetsNative<T>();
             mut index = 0usize;
-            while (index < fields.Count()) {
-                if (fields[index] == fieldName and offsets.Count() > index + 1usize) {
+            while (index < fields.Count())
+            {
+                if (fields[index] == fieldName and offsets.Count() > index + 1usize)
+                {
                     mut result: string[] = [];
                     mut cursor = offsets[index];
-                    while (cursor < offsets[index + 1usize]) {
+                    while (cursor < offsets[index + 1usize])
+                    {
                         result.Push(names[cursor]);
                         cursor += 1usize;
                     }
+
                     return result;
                 }
+
                 index += 1usize;
             }
+
             return [];
         }
 
-        fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[] {
+        fn MethodBehavioralPipeline<T>(methodName: string) -> BehavioralProcessorInfo[]
+        {
             let methods = MethodNames<T>();
             let attributeNames = MethodBehaviorAttributeNamesNative<T>();
             let processorTypes = MethodBehaviorProcessorTypesNative<T>();
@@ -232,11 +254,14 @@ realm Std {
             let offsets = MethodBehaviorOffsetsNative<T>();
 
             mut methodIndex = 0usize;
-            while (methodIndex < methods.Count()) {
-                if (methods[methodIndex] == methodName and offsets.Count() > methodIndex + 1usize) {
+            while (methodIndex < methods.Count())
+            {
+                if (methods[methodIndex] == methodName and offsets.Count() > methodIndex + 1usize)
+                {
                     mut result: BehavioralProcessorInfo[] = [];
                     mut cursor = offsets[methodIndex];
-                    while (cursor < offsets[methodIndex + 1usize]) {
+                    while (cursor < offsets[methodIndex + 1usize])
+                    {
                         mut processor = BehavioralProcessorInfo();
                         processor.attributeName = attributeNames[cursor];
                         processor.processorType = processorTypes[cursor];
@@ -246,14 +271,18 @@ realm Std {
                         result.Push(processor);
                         cursor += 1usize;
                     }
+
                     return result;
                 }
+
                 methodIndex += 1usize;
             }
+
             return [];
         }
 
-        fn Describe<T>() -> TypeInfo {
+        fn Describe<T>() -> TypeInfo
+        {
             mut result = TypeInfo();
             result.name = TypeName<T>();
             result.kind = TypeKind<T>();
@@ -267,7 +296,8 @@ realm Std {
             let fieldTypes = FieldTypes<T>();
             let fieldAccess = FieldAccess<T>();
             mut fieldIndex = 0usize;
-            while (fieldIndex < fieldNames.Count()) {
+            while (fieldIndex < fieldNames.Count())
+            {
                 mut field = FieldInfo();
                 field.name = fieldNames[fieldIndex];
                 field.typeName = fieldTypes[fieldIndex];
@@ -280,7 +310,8 @@ realm Std {
             let methodSignatures = MethodSignatures<T>();
             let methodAccess = MethodAccess<T>();
             mut methodIndex = 0usize;
-            while (methodIndex < methodNames.Count()) {
+            while (methodIndex < methodNames.Count())
+            {
                 mut method = MethodInfo();
                 method.name = methodNames[methodIndex];
                 method.signature = methodSignatures[methodIndex];
@@ -289,6 +320,7 @@ realm Std {
                 result.methods.Push(method);
                 methodIndex += 1usize;
             }
+
             return result;
         }
 
@@ -373,87 +405,103 @@ realm Std {
         [Native, CppName(wio::runtime::EnumFromRaw)]
         fn FromValue<T>(value: usize) -> T;
 
-        fn TryFromValue<T>(value: i8) -> Std::Option<T> {
+        fn TryFromValue<T>(value: i8) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: i16) -> Std::Option<T> {
+        fn TryFromValue<T>(value: i16) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: i32) -> Std::Option<T> {
+        fn TryFromValue<T>(value: i32) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: i64) -> Std::Option<T> {
+        fn TryFromValue<T>(value: i64) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: isize) -> Std::Option<T> {
+        fn TryFromValue<T>(value: isize) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: u8) -> Std::Option<T> {
+        fn TryFromValue<T>(value: u8) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: u16) -> Std::Option<T> {
+        fn TryFromValue<T>(value: u16) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: u32) -> Std::Option<T> {
+        fn TryFromValue<T>(value: u32) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: u64) -> Std::Option<T> {
+        fn TryFromValue<T>(value: u64) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn TryFromValue<T>(value: usize) -> Std::Option<T> {
+        fn TryFromValue<T>(value: usize) -> Std::Option<T>
+        {
             mut output: T;
-            if (TryFromValueNative<T>(value, ref output)) { return Std::Some<T>(output); }
+            if (TryFromValueNative<T>(value, ref output)) return Std::Some<T>(output);
             return Std::None<T>();
         }
 
-        fn Has<T>(value: T, mask: T) -> bool {
+        fn Has<T>(value: T, mask: T) -> bool
+        {
             return (value & mask) == mask;
         }
 
-        fn HasAny<T>(value: T, mask: T) -> bool {
+        fn HasAny<T>(value: T, mask: T) -> bool
+        {
             return (value & mask) != (mask ^ mask);
         }
 
-        fn With<T>(value: T, mask: T) -> T {
+        fn With<T>(value: T, mask: T) -> T
+        {
             return value | mask;
         }
 
-        fn Without<T>(value: T, mask: T) -> T {
+        fn Without<T>(value: T, mask: T) -> T
+        {
             return value ^ (value & mask);
         }
 
-        fn Toggle<T>(value: T, mask: T) -> T {
+        fn Toggle<T>(value: T, mask: T) -> T
+        {
             return value ^ mask;
         }
 
-        fn Clear<T>(value: T) -> T {
+        fn Clear<T>(value: T) -> T
+        {
             return value ^ value;
         }
     }

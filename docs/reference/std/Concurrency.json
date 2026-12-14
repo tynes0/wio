@@ -2,7 +2,7 @@
   "name": "Concurrency",
   "baseline": "0.21.2",
   "sourcePath": "std/Concurrency.wio",
-  "sourceSha256": "2e61be5b49d4c425eca11f7e0c09c6e9c84c7314aa36fe4ea0ae7ac737c47b57",
+  "sourceSha256": "254edd9d8bace32be4e8067b8c37d37511aca892bb986b05b0225dc9bc53095c",
   "overview": {
     "en": "Mutexes, condition variables, atomic integers, native threads, channels and future/promise coordination.",
     "tr": "Mutex, condition variable, atomik tamsayı, native thread, kanal ve future/promise eşgüdümü."
@@ -48,7 +48,7 @@
       "qualified": "Std::Concurrency",
       "signature": "realm Concurrency",
       "visibility": "public",
-      "line": 6,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Concurrency::MutexCreate",
       "signature": "fn MutexCreate() -> opaque",
       "visibility": "public",
-      "line": 10,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Create the module's configured value/resource.",
@@ -104,7 +104,7 @@
       "qualified": "Std::Concurrency::MutexDestroy",
       "signature": "fn MutexDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 13,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Destroy the native resource under its ownership contract.",
@@ -148,7 +148,7 @@
       "qualified": "Std::Concurrency::MutexLock",
       "signature": "fn MutexLock(handle: opaque)",
       "visibility": "public",
-      "line": 16,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Acquire the mutex using its synchronization contract.",
@@ -192,7 +192,7 @@
       "qualified": "Std::Concurrency::MutexTryLock",
       "signature": "fn MutexTryLock(handle: opaque) -> bool",
       "visibility": "public",
-      "line": 19,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Attempt the operation: Acquire the mutex using its synchronization contract. Inspect status and output parameters.",
@@ -236,7 +236,7 @@
       "qualified": "Std::Concurrency::MutexUnlock",
       "signature": "fn MutexUnlock(handle: opaque)",
       "visibility": "public",
-      "line": 22,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Mutex operation. Release the caller's permitted mutex ownership.",
@@ -280,7 +280,7 @@
       "qualified": "Std::Concurrency::Mutex",
       "signature": "object Mutex",
       "visibility": "public",
-      "line": 24,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -304,7 +304,7 @@
       "qualified": "Std::Concurrency::Mutex::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 25,
+      "line": 28,
       "modifiers": [
         "private"
       ],
@@ -330,7 +330,7 @@
       "qualified": "Std::Concurrency::Mutex::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 26,
+      "line": 29,
       "modifiers": [
         "private"
       ],
@@ -356,7 +356,7 @@
       "qualified": "Std::Concurrency::Mutex::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 27,
+      "line": 31,
       "modifiers": [
         "public"
       ],
@@ -378,7 +378,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct() {\n self.handle = MutexCreate(); self.disposed = false; \n}",
+      "implementation": "fn OnConstruct() {\n                self.handle = MutexCreate();\n                self.disposed = false;\n            \n}",
       "usage": "Std::Concurrency::Mutex()"
     },
     {
@@ -390,7 +390,7 @@
       "qualified": "Std::Concurrency::Mutex::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 28,
+      "line": 37,
       "modifiers": [
         "public"
       ],
@@ -412,7 +412,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n if (not self.disposed) { MutexDestroy(self.handle); self.disposed = true; } \n}",
+      "implementation": "fn OnDestruct() {\n                if (not self.disposed)\n                {\n                    MutexDestroy(self.handle);\n                    self.disposed = true;\n                }\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -424,7 +424,7 @@
       "qualified": "Std::Concurrency::Mutex::Lock",
       "signature": "fn Lock()",
       "visibility": "public",
-      "line": 29,
+      "line": 46,
       "modifiers": [
         "public"
       ],
@@ -446,7 +446,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Lock() {\n MutexLock(self.handle); \n}",
+      "implementation": "fn Lock() {\n                MutexLock(self.handle);\n            \n}",
       "usage": "receiver.Lock()"
     },
     {
@@ -458,7 +458,7 @@
       "qualified": "Std::Concurrency::Mutex::TryLock",
       "signature": "fn TryLock() -> bool",
       "visibility": "public",
-      "line": 30,
+      "line": 51,
       "modifiers": [
         "public"
       ],
@@ -480,7 +480,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryLock() -> bool {\n return MutexTryLock(self.handle); \n}",
+      "implementation": "fn TryLock() -> bool {\n                return MutexTryLock(self.handle);\n            \n}",
       "usage": "receiver.TryLock()"
     },
     {
@@ -492,7 +492,7 @@
       "qualified": "Std::Concurrency::Mutex::Unlock",
       "signature": "fn Unlock()",
       "visibility": "public",
-      "line": 31,
+      "line": 56,
       "modifiers": [
         "public"
       ],
@@ -514,7 +514,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Unlock() {\n MutexUnlock(self.handle); \n}",
+      "implementation": "fn Unlock() {\n                MutexUnlock(self.handle);\n            \n}",
       "usage": "receiver.Unlock()"
     },
     {
@@ -526,7 +526,7 @@
       "qualified": "Std::Concurrency::Mutex::NativeHandle",
       "signature": "fn NativeHandle() -> opaque",
       "visibility": "public",
-      "line": 32,
+      "line": 61,
       "modifiers": [
         "public"
       ],
@@ -548,7 +548,7 @@
         "en": "Returns opaque directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan opaque döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn NativeHandle() -> opaque {\n return self.handle; \n}",
+      "implementation": "fn NativeHandle() -> opaque {\n                return self.handle;\n            \n}",
       "usage": "receiver.NativeHandle()"
     },
     {
@@ -560,7 +560,7 @@
       "qualified": "Std::Concurrency::ConditionCreate",
       "signature": "fn ConditionCreate() -> opaque",
       "visibility": "public",
-      "line": 36,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Create the module's configured value/resource.",
@@ -592,7 +592,7 @@
       "qualified": "Std::Concurrency::ConditionDestroy",
       "signature": "fn ConditionDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 39,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Destroy the native resource under its ownership contract.",
@@ -636,7 +636,7 @@
       "qualified": "Std::Concurrency::ConditionWait",
       "signature": "fn ConditionWait(handle: opaque, mutex: opaque)",
       "visibility": "public",
-      "line": 42,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wait according to the owner's condition/future/process contract.",
@@ -691,7 +691,7 @@
       "qualified": "Std::Concurrency::ConditionWaitFor",
       "signature": "fn ConditionWaitFor(handle: opaque, mutex: opaque, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 45,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wait up to the declared timeout on the calling thread.",
@@ -757,7 +757,7 @@
       "qualified": "Std::Concurrency::ConditionNotifyOne",
       "signature": "fn ConditionNotifyOne(handle: opaque)",
       "visibility": "public",
-      "line": 48,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wake one eligible condition-variable waiter.",
@@ -801,7 +801,7 @@
       "qualified": "Std::Concurrency::ConditionNotifyAll",
       "signature": "fn ConditionNotifyAll(handle: opaque)",
       "visibility": "public",
-      "line": 51,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Condition operation. Wake all eligible condition-variable waiters.",
@@ -845,7 +845,7 @@
       "qualified": "Std::Concurrency::ConditionVariable",
       "signature": "object ConditionVariable",
       "visibility": "public",
-      "line": 53,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -869,7 +869,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 54,
+      "line": 87,
       "modifiers": [
         "private"
       ],
@@ -895,7 +895,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 55,
+      "line": 88,
       "modifiers": [
         "private"
       ],
@@ -921,7 +921,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 56,
+      "line": 90,
       "modifiers": [
         "public"
       ],
@@ -943,7 +943,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct() {\n self.handle = ConditionCreate(); self.disposed = false; \n}",
+      "implementation": "fn OnConstruct() {\n                self.handle = ConditionCreate();\n                self.disposed = false;\n            \n}",
       "usage": "Std::Concurrency::ConditionVariable()"
     },
     {
@@ -955,7 +955,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 57,
+      "line": 96,
       "modifiers": [
         "public"
       ],
@@ -977,7 +977,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n                if (not self.disposed) { ConditionDestroy(self.handle); self.disposed = true; }\n            \n}",
+      "implementation": "fn OnDestruct() {\n                if (not self.disposed)\n                {\n                    ConditionDestroy(self.handle);\n                    self.disposed = true;\n                }\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -989,7 +989,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::Wait",
       "signature": "fn Wait(mutex: ref Mutex)",
       "visibility": "public",
-      "line": 60,
+      "line": 105,
       "modifiers": [
         "public"
       ],
@@ -1023,7 +1023,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Wait(mutex: ref Mutex) {\n ConditionWait(self.handle, mutex.NativeHandle()); \n}",
+      "implementation": "fn Wait(mutex: ref Mutex) {\n                ConditionWait(self.handle, mutex.NativeHandle());\n            \n}",
       "usage": "receiver.Wait(mutex)"
     },
     {
@@ -1035,7 +1035,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::WaitFor",
       "signature": "fn WaitFor(mutex: ref Mutex, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 61,
+      "line": 110,
       "modifiers": [
         "public"
       ],
@@ -1092,7 +1092,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::NotifyOne",
       "signature": "fn NotifyOne()",
       "visibility": "public",
-      "line": 64,
+      "line": 115,
       "modifiers": [
         "public"
       ],
@@ -1114,7 +1114,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn NotifyOne() {\n ConditionNotifyOne(self.handle); \n}",
+      "implementation": "fn NotifyOne() {\n                ConditionNotifyOne(self.handle);\n            \n}",
       "usage": "receiver.NotifyOne()"
     },
     {
@@ -1126,7 +1126,7 @@
       "qualified": "Std::Concurrency::ConditionVariable::NotifyAll",
       "signature": "fn NotifyAll()",
       "visibility": "public",
-      "line": 65,
+      "line": 120,
       "modifiers": [
         "public"
       ],
@@ -1148,7 +1148,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn NotifyAll() {\n ConditionNotifyAll(self.handle); \n}",
+      "implementation": "fn NotifyAll() {\n                ConditionNotifyAll(self.handle);\n            \n}",
       "usage": "receiver.NotifyAll()"
     },
     {
@@ -1160,7 +1160,7 @@
       "qualified": "Std::Concurrency::AtomicCreate",
       "signature": "fn AtomicCreate(initial: i64) -> opaque",
       "visibility": "public",
-      "line": 69,
+      "line": 127,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Create the module's configured value/resource.",
@@ -1204,7 +1204,7 @@
       "qualified": "Std::Concurrency::AtomicDestroy",
       "signature": "fn AtomicDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 72,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Destroy the native resource under its ownership contract.",
@@ -1248,7 +1248,7 @@
       "qualified": "Std::Concurrency::AtomicLoad",
       "signature": "fn AtomicLoad(handle: opaque) -> i64",
       "visibility": "public",
-      "line": 75,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Atomically read the stored integer under the declared memory contract.",
@@ -1292,7 +1292,7 @@
       "qualified": "Std::Concurrency::AtomicStore",
       "signature": "fn AtomicStore(handle: opaque, value: i64)",
       "visibility": "public",
-      "line": 78,
+      "line": 136,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Atomically replace the stored integer.",
@@ -1347,7 +1347,7 @@
       "qualified": "Std::Concurrency::AtomicExchange",
       "signature": "fn AtomicExchange(handle: opaque, value: i64) -> i64",
       "visibility": "public",
-      "line": 81,
+      "line": 139,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Atomically replace a value and return the specified previous/result value.",
@@ -1402,7 +1402,7 @@
       "qualified": "Std::Concurrency::AtomicAdd",
       "signature": "fn AtomicAdd(handle: opaque, value: i64) -> i64",
       "visibility": "public",
-      "line": 84,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Add the operands or insert the declared item according to its owner.",
@@ -1457,7 +1457,7 @@
       "qualified": "Std::Concurrency::AtomicCompareExchange",
       "signature": "fn AtomicCompareExchange(handle: opaque, expected: ref i64, desired: i64) -> bool",
       "visibility": "public",
-      "line": 87,
+      "line": 145,
       "modifiers": [],
       "description": {
         "en": "Atomic operation. Compare the expected value and conditionally perform the atomic replacement.",
@@ -1523,7 +1523,7 @@
       "qualified": "Std::Concurrency::AtomicI64",
       "signature": "object AtomicI64",
       "visibility": "public",
-      "line": 89,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1547,7 +1547,7 @@
       "qualified": "Std::Concurrency::AtomicI64::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 90,
+      "line": 149,
       "modifiers": [
         "private"
       ],
@@ -1573,7 +1573,7 @@
       "qualified": "Std::Concurrency::AtomicI64::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 91,
+      "line": 150,
       "modifiers": [
         "private"
       ],
@@ -1599,7 +1599,7 @@
       "qualified": "Std::Concurrency::AtomicI64::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 92,
+      "line": 152,
       "modifiers": [
         "public"
       ],
@@ -1621,7 +1621,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct() {\n self.handle = AtomicCreate(0i64); self.disposed = false; \n}",
+      "implementation": "fn OnConstruct() {\n                self.handle = AtomicCreate(0i64);\n                self.disposed = false;\n            \n}",
       "usage": "Std::Concurrency::AtomicI64()"
     },
     {
@@ -1633,7 +1633,7 @@
       "qualified": "Std::Concurrency::AtomicI64::OnConstruct",
       "signature": "fn OnConstruct(initial: i64)",
       "visibility": "public",
-      "line": 93,
+      "line": 158,
       "modifiers": [
         "public"
       ],
@@ -1667,7 +1667,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct(initial: i64) {\n self.handle = AtomicCreate(initial); self.disposed = false; \n}",
+      "implementation": "fn OnConstruct(initial: i64) {\n                self.handle = AtomicCreate(initial);\n                self.disposed = false;\n            \n}",
       "usage": "Std::Concurrency::AtomicI64(initial)"
     },
     {
@@ -1679,7 +1679,7 @@
       "qualified": "Std::Concurrency::AtomicI64::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 94,
+      "line": 164,
       "modifiers": [
         "public"
       ],
@@ -1701,7 +1701,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n if (not self.disposed) { AtomicDestroy(self.handle); self.disposed = true; } \n}",
+      "implementation": "fn OnDestruct() {\n                if (not self.disposed)\n                {\n                    AtomicDestroy(self.handle);\n                    self.disposed = true;\n                }\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -1713,7 +1713,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Load",
       "signature": "fn Load() -> i64",
       "visibility": "public",
-      "line": 95,
+      "line": 173,
       "modifiers": [
         "public"
       ],
@@ -1735,7 +1735,7 @@
         "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Load() -> i64 {\n return AtomicLoad(self.handle); \n}",
+      "implementation": "fn Load() -> i64 {\n                return AtomicLoad(self.handle);\n            \n}",
       "usage": "receiver.Load()"
     },
     {
@@ -1747,7 +1747,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Store",
       "signature": "fn Store(value: i64)",
       "visibility": "public",
-      "line": 96,
+      "line": 178,
       "modifiers": [
         "public"
       ],
@@ -1781,7 +1781,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Store(value: i64) {\n AtomicStore(self.handle, value); \n}",
+      "implementation": "fn Store(value: i64) {\n                AtomicStore(self.handle, value);\n            \n}",
       "usage": "receiver.Store(value)"
     },
     {
@@ -1793,7 +1793,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Exchange",
       "signature": "fn Exchange(value: i64) -> i64",
       "visibility": "public",
-      "line": 97,
+      "line": 183,
       "modifiers": [
         "public"
       ],
@@ -1827,7 +1827,7 @@
         "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Exchange(value: i64) -> i64 {\n return AtomicExchange(self.handle, value); \n}",
+      "implementation": "fn Exchange(value: i64) -> i64 {\n                return AtomicExchange(self.handle, value);\n            \n}",
       "usage": "receiver.Exchange(value)"
     },
     {
@@ -1839,7 +1839,7 @@
       "qualified": "Std::Concurrency::AtomicI64::Add",
       "signature": "fn Add(value: i64) -> i64",
       "visibility": "public",
-      "line": 98,
+      "line": 188,
       "modifiers": [
         "public"
       ],
@@ -1873,7 +1873,7 @@
         "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Add(value: i64) -> i64 {\n return AtomicAdd(self.handle, value); \n}",
+      "implementation": "fn Add(value: i64) -> i64 {\n                return AtomicAdd(self.handle, value);\n            \n}",
       "usage": "receiver.Add(value)"
     },
     {
@@ -1885,7 +1885,7 @@
       "qualified": "Std::Concurrency::AtomicI64::CompareExchange",
       "signature": "fn CompareExchange(expected: ref i64, desired: i64) -> bool",
       "visibility": "public",
-      "line": 99,
+      "line": 193,
       "modifiers": [
         "public"
       ],
@@ -1942,7 +1942,7 @@
       "qualified": "Std::Concurrency::ThreadStart",
       "signature": "fn ThreadStart([Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> opaque",
       "visibility": "public",
-      "line": 105,
+      "line": 200,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Start the declared task/resource operation without inventing a completed payload.",
@@ -1988,7 +1988,7 @@
       "qualified": "Std::Concurrency::ThreadJoinable",
       "signature": "fn ThreadJoinable(handle: opaque) -> bool",
       "visibility": "public",
-      "line": 108,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Test whether the thread still has a joinable execution claim.",
@@ -2032,7 +2032,7 @@
       "qualified": "Std::Concurrency::ThreadJoin",
       "signature": "fn ThreadJoin(handle: opaque)",
       "visibility": "public",
-      "line": 111,
+      "line": 206,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Combine values using the declared separator or join owned work according to the owner type.",
@@ -2076,7 +2076,7 @@
       "qualified": "Std::Concurrency::ThreadDetach",
       "signature": "fn ThreadDetach(handle: opaque)",
       "visibility": "public",
-      "line": 114,
+      "line": 209,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Let work continue outside structured ownership under its shutdown policy.",
@@ -2120,7 +2120,7 @@
       "qualified": "Std::Concurrency::ThreadDestroy",
       "signature": "fn ThreadDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 117,
+      "line": 212,
       "modifiers": [],
       "description": {
         "en": "Thread operation. Destroy the native resource under its ownership contract.",
@@ -2164,7 +2164,7 @@
       "qualified": "Std::Concurrency::Thread",
       "signature": "object Thread",
       "visibility": "public",
-      "line": 119,
+      "line": 214,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2188,7 +2188,7 @@
       "qualified": "Std::Concurrency::Thread::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 120,
+      "line": 216,
       "modifiers": [
         "private"
       ],
@@ -2214,7 +2214,7 @@
       "qualified": "Std::Concurrency::Thread::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 121,
+      "line": 217,
       "modifiers": [
         "private"
       ],
@@ -2240,7 +2240,7 @@
       "qualified": "Std::Concurrency::Thread::OnConstruct",
       "signature": "fn OnConstruct(action: fn())",
       "visibility": "public",
-      "line": 122,
+      "line": 219,
       "modifiers": [
         "public"
       ],
@@ -2274,7 +2274,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct(action: fn()) {\n self.handle = ThreadStart(action); self.disposed = false; \n}",
+      "implementation": "fn OnConstruct(action: fn()) {\n                self.handle = ThreadStart(action);\n                self.disposed = false;\n            \n}",
       "usage": "Std::Concurrency::Thread(action)"
     },
     {
@@ -2286,7 +2286,7 @@
       "qualified": "Std::Concurrency::Thread::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 123,
+      "line": 225,
       "modifiers": [
         "public"
       ],
@@ -2308,7 +2308,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n if (not self.disposed) { ThreadDestroy(self.handle); self.disposed = true; } \n}",
+      "implementation": "fn OnDestruct() {\n                if (not self.disposed)\n                {\n                    ThreadDestroy(self.handle);\n                    self.disposed = true;\n                }\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -2320,7 +2320,7 @@
       "qualified": "Std::Concurrency::Thread::Joinable",
       "signature": "fn Joinable() -> bool",
       "visibility": "public",
-      "line": 124,
+      "line": 234,
       "modifiers": [
         "public"
       ],
@@ -2342,7 +2342,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Joinable() -> bool {\n return not self.disposed and ThreadJoinable(self.handle); \n}",
+      "implementation": "fn Joinable() -> bool {\n                return not self.disposed and ThreadJoinable(self.handle);\n            \n}",
       "usage": "receiver.Joinable()"
     },
     {
@@ -2354,7 +2354,7 @@
       "qualified": "Std::Concurrency::Thread::Join",
       "signature": "fn Join()",
       "visibility": "public",
-      "line": 125,
+      "line": 239,
       "modifiers": [
         "public"
       ],
@@ -2376,7 +2376,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Join() {\n if (not self.disposed) { ThreadJoin(self.handle); } \n}",
+      "implementation": "fn Join() {\n                if (not self.disposed)\n                {\n                    ThreadJoin(self.handle);\n                }\n            \n}",
       "usage": "receiver.Join()"
     },
     {
@@ -2388,7 +2388,7 @@
       "qualified": "Std::Concurrency::Thread::Detach",
       "signature": "fn Detach()",
       "visibility": "public",
-      "line": 126,
+      "line": 247,
       "modifiers": [
         "public"
       ],
@@ -2410,7 +2410,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Detach() {\n if (not self.disposed) { ThreadDetach(self.handle); } \n}",
+      "implementation": "fn Detach() {\n                if (not self.disposed)\n                {\n                    ThreadDetach(self.handle);\n                }\n            \n}",
       "usage": "receiver.Detach()"
     },
     {
@@ -2422,7 +2422,7 @@
       "qualified": "Std::Concurrency::CancellationToken",
       "signature": "object CancellationToken",
       "visibility": "public",
-      "line": 129,
+      "line": 256,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2446,7 +2446,7 @@
       "qualified": "Std::Concurrency::CancellationToken::state",
       "signature": "state: AtomicI64",
       "visibility": "private",
-      "line": 130,
+      "line": 258,
       "modifiers": [
         "private"
       ],
@@ -2472,7 +2472,7 @@
       "qualified": "Std::Concurrency::CancellationToken::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 131,
+      "line": 260,
       "modifiers": [
         "public"
       ],
@@ -2494,7 +2494,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct() {\n self.state = AtomicI64(0i64); \n}",
+      "implementation": "fn OnConstruct() {\n                self.state = AtomicI64(0i64);\n            \n}",
       "usage": "Std::Concurrency::CancellationToken()"
     },
     {
@@ -2506,7 +2506,7 @@
       "qualified": "Std::Concurrency::CancellationToken::Cancel",
       "signature": "fn Cancel()",
       "visibility": "public",
-      "line": 132,
+      "line": 265,
       "modifiers": [
         "public"
       ],
@@ -2528,7 +2528,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Cancel() {\n self.state.Store(1i64); \n}",
+      "implementation": "fn Cancel() {\n                self.state.Store(1i64);\n            \n}",
       "usage": "receiver.Cancel()"
     },
     {
@@ -2540,7 +2540,7 @@
       "qualified": "Std::Concurrency::CancellationToken::IsCancelled",
       "signature": "fn IsCancelled() -> bool",
       "visibility": "public",
-      "line": 133,
+      "line": 270,
       "modifiers": [
         "public"
       ],
@@ -2562,7 +2562,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsCancelled() -> bool {\n return self.state.Load() != 0i64; \n}",
+      "implementation": "fn IsCancelled() -> bool {\n                return self.state.Load() != 0i64;\n            \n}",
       "usage": "receiver.IsCancelled()"
     },
     {
@@ -2574,7 +2574,7 @@
       "qualified": "Std::Concurrency::Channel",
       "signature": "object Channel<T>",
       "visibility": "public",
-      "line": 136,
+      "line": 276,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2600,7 +2600,7 @@
       "qualified": "Std::Concurrency::Channel::mutex",
       "signature": "mutex: Mutex",
       "visibility": "private",
-      "line": 137,
+      "line": 278,
       "modifiers": [
         "private"
       ],
@@ -2626,7 +2626,7 @@
       "qualified": "Std::Concurrency::Channel::values",
       "signature": "values: T[]",
       "visibility": "private",
-      "line": 138,
+      "line": 279,
       "modifiers": [
         "private"
       ],
@@ -2652,7 +2652,7 @@
       "qualified": "Std::Concurrency::Channel::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 139,
+      "line": 280,
       "modifiers": [
         "private"
       ],
@@ -2678,7 +2678,7 @@
       "qualified": "Std::Concurrency::Channel::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 141,
+      "line": 282,
       "modifiers": [
         "public"
       ],
@@ -2712,7 +2712,7 @@
       "qualified": "Std::Concurrency::Channel::Send",
       "signature": "fn Send(value: T) -> bool",
       "visibility": "public",
-      "line": 147,
+      "line": 289,
       "modifiers": [
         "public"
       ],
@@ -2746,7 +2746,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Send(value: T) -> bool {\n                self.mutex.Lock();\n                if (self.closed) { self.mutex.Unlock(); return false; }\n                self.values.Push(value);\n                self.mutex.Unlock();\n                return true;\n            \n}",
+      "implementation": "fn Send(value: T) -> bool {\n                self.mutex.Lock();\n                if (self.closed)\n                {\n                    self.mutex.Unlock();\n                    return false;\n                }\n\n                self.values.Push(value);\n                self.mutex.Unlock();\n                return true;\n            \n}",
       "usage": "receiver.Send(value)"
     },
     {
@@ -2758,7 +2758,7 @@
       "qualified": "Std::Concurrency::Channel::TryReceive",
       "signature": "fn TryReceive() -> Std::Option<T>",
       "visibility": "public",
-      "line": 155,
+      "line": 303,
       "modifiers": [
         "public"
       ],
@@ -2780,7 +2780,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryReceive() -> Std::Option<T> {\n                self.mutex.Lock();\n                if (self.values.Empty()) { self.mutex.Unlock(); return Std::None<T>(); }\n                let value = self.values[0usize];\n                self.values.RemoveAt(0usize);\n                self.mutex.Unlock();\n                return Std::Some(value);\n            \n}",
+      "implementation": "fn TryReceive() -> Std::Option<T> {\n                self.mutex.Lock();\n                if (self.values.Empty())\n                {\n                    self.mutex.Unlock();\n                    return Std::None<T>();\n                }\n\n                let value = self.values[0usize];\n                self.values.RemoveAt(0usize);\n                self.mutex.Unlock();\n                return Std::Some(value);\n            \n}",
       "usage": "receiver.TryReceive()"
     },
     {
@@ -2792,7 +2792,7 @@
       "qualified": "Std::Concurrency::Channel::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 164,
+      "line": 318,
       "modifiers": [
         "public"
       ],
@@ -2814,7 +2814,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Close() {\n self.mutex.Lock(); self.closed = true; self.mutex.Unlock(); \n}",
+      "implementation": "fn Close() {\n                self.mutex.Lock();\n                self.closed = true;\n                self.mutex.Unlock();\n            \n}",
       "usage": "receiver.Close()"
     },
     {
@@ -2826,7 +2826,7 @@
       "qualified": "Std::Concurrency::Channel::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 165,
+      "line": 325,
       "modifiers": [
         "public"
       ],
@@ -2860,7 +2860,7 @@
       "qualified": "Std::Concurrency::Channel::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 171,
+      "line": 333,
       "modifiers": [
         "public"
       ],
@@ -2894,7 +2894,7 @@
       "qualified": "Std::Concurrency::TaskGroup",
       "signature": "object TaskGroup",
       "visibility": "public",
-      "line": 179,
+      "line": 342,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2918,7 +2918,7 @@
       "qualified": "Std::Concurrency::TaskGroup::threads",
       "signature": "threads: Thread[]",
       "visibility": "private",
-      "line": 180,
+      "line": 344,
       "modifiers": [
         "private"
       ],
@@ -2944,7 +2944,7 @@
       "qualified": "Std::Concurrency::TaskGroup::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 181,
+      "line": 346,
       "modifiers": [
         "public"
       ],
@@ -2966,7 +2966,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct() {\n self.threads = []; \n}",
+      "implementation": "fn OnConstruct() {\n                self.threads = [];\n            \n}",
       "usage": "Std::Concurrency::TaskGroup()"
     },
     {
@@ -2978,7 +2978,7 @@
       "qualified": "Std::Concurrency::TaskGroup::Spawn",
       "signature": "fn Spawn(action: fn())",
       "visibility": "public",
-      "line": 182,
+      "line": 351,
       "modifiers": [
         "public"
       ],
@@ -3012,7 +3012,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Spawn(action: fn()) {\n self.threads.Push(Thread(action)); \n}",
+      "implementation": "fn Spawn(action: fn()) {\n                self.threads.Push(Thread(action));\n            \n}",
       "usage": "receiver.Spawn(action)"
     },
     {
@@ -3024,7 +3024,7 @@
       "qualified": "Std::Concurrency::TaskGroup::JoinAll",
       "signature": "fn JoinAll()",
       "visibility": "public",
-      "line": 183,
+      "line": 356,
       "modifiers": [
         "public"
       ],
@@ -3046,7 +3046,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn JoinAll() {\n                for (task in self.threads) { task.Join(); }\n                self.threads.Clear();\n            \n}",
+      "implementation": "fn JoinAll() {\n                for (task in self.threads)\n                {\n                    task.Join();\n                }\n\n                self.threads.Clear();\n            \n}",
       "usage": "receiver.JoinAll()"
     },
     {
@@ -3058,7 +3058,7 @@
       "qualified": "Std::Concurrency::TaskGroup::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 187,
+      "line": 366,
       "modifiers": [
         "public"
       ],
@@ -3080,7 +3080,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.JoinAll(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.JoinAll();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -3092,7 +3092,7 @@
       "qualified": "Std::Concurrency::BlockingChannel",
       "signature": "object BlockingChannel<T>",
       "visibility": "public",
-      "line": 190,
+      "line": 372,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3118,7 +3118,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::mutex",
       "signature": "mutex: Mutex",
       "visibility": "private",
-      "line": 191,
+      "line": 374,
       "modifiers": [
         "private"
       ],
@@ -3144,7 +3144,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::changed",
       "signature": "changed: ConditionVariable",
       "visibility": "private",
-      "line": 192,
+      "line": 375,
       "modifiers": [
         "private"
       ],
@@ -3170,7 +3170,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::values",
       "signature": "values: T[]",
       "visibility": "private",
-      "line": 193,
+      "line": 376,
       "modifiers": [
         "private"
       ],
@@ -3196,7 +3196,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 194,
+      "line": 377,
       "modifiers": [
         "private"
       ],
@@ -3222,7 +3222,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 196,
+      "line": 379,
       "modifiers": [
         "public"
       ],
@@ -3256,7 +3256,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::Send",
       "signature": "fn Send(value: T) -> bool",
       "visibility": "public",
-      "line": 203,
+      "line": 387,
       "modifiers": [
         "public"
       ],
@@ -3290,7 +3290,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Send(value: T) -> bool {\n                self.mutex.Lock();\n                if (self.closed) { self.mutex.Unlock(); return false; }\n                self.values.Push(value);\n                self.changed.NotifyOne();\n                self.mutex.Unlock();\n                return true;\n            \n}",
+      "implementation": "fn Send(value: T) -> bool {\n                self.mutex.Lock();\n                if (self.closed)\n                {\n                    self.mutex.Unlock();\n                    return false;\n                }\n\n                self.values.Push(value);\n                self.changed.NotifyOne();\n                self.mutex.Unlock();\n                return true;\n            \n}",
       "usage": "receiver.Send(value)"
     },
     {
@@ -3302,7 +3302,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::Receive",
       "signature": "fn Receive() -> Std::Option<T>",
       "visibility": "public",
-      "line": 212,
+      "line": 402,
       "modifiers": [
         "public"
       ],
@@ -3324,7 +3324,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Receive() -> Std::Option<T> {\n                self.mutex.Lock();\n                while (self.values.Empty() and not self.closed) {\n                    self.changed.Wait(ref self.mutex);\n                }\n                if (self.values.Empty()) { self.mutex.Unlock(); return Std::None<T>(); }\n                let value = self.values[0usize];\n                self.values.RemoveAt(0usize);\n                self.mutex.Unlock();\n                return Std::Some(value);\n            \n}",
+      "implementation": "fn Receive() -> Std::Option<T> {\n                self.mutex.Lock();\n                while (self.values.Empty() and not self.closed)\n                {\n                    self.changed.Wait(ref self.mutex);\n                }\n\n                if (self.values.Empty())\n                {\n                    self.mutex.Unlock();\n                    return Std::None<T>();\n                }\n\n                let value = self.values[0usize];\n                self.values.RemoveAt(0usize);\n                self.mutex.Unlock();\n                return Std::Some(value);\n            \n}",
       "usage": "receiver.Receive()"
     },
     {
@@ -3336,7 +3336,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::ReceiveFor",
       "signature": "fn ReceiveFor(milliseconds: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 224,
+      "line": 422,
       "modifiers": [
         "public"
       ],
@@ -3370,7 +3370,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn ReceiveFor(milliseconds: u64) -> Std::Option<T> {\n                self.mutex.Lock();\n                while (self.values.Empty() and not self.closed) {\n                    if (not self.changed.WaitFor(ref self.mutex, milliseconds)) {\n                        self.mutex.Unlock();\n                        return Std::None<T>();\n                    }\n                }\n                if (self.values.Empty()) { self.mutex.Unlock(); return Std::None<T>(); }\n                let value = self.values[0usize];\n                self.values.RemoveAt(0usize);\n                self.mutex.Unlock();\n                return Std::Some(value);\n            \n}",
+      "implementation": "fn ReceiveFor(milliseconds: u64) -> Std::Option<T> {\n                self.mutex.Lock();\n                while (self.values.Empty() and not self.closed)\n                {\n                    if (not self.changed.WaitFor(ref self.mutex, milliseconds))\n                    {\n                        self.mutex.Unlock();\n                        return Std::None<T>();\n                    }\n                }\n\n                if (self.values.Empty())\n                {\n                    self.mutex.Unlock();\n                    return Std::None<T>();\n                }\n\n                let value = self.values[0usize];\n                self.values.RemoveAt(0usize);\n                self.mutex.Unlock();\n                return Std::Some(value);\n            \n}",
       "usage": "receiver.ReceiveFor(milliseconds)"
     },
     {
@@ -3382,7 +3382,7 @@
       "qualified": "Std::Concurrency::BlockingChannel::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 239,
+      "line": 446,
       "modifiers": [
         "public"
       ],
@@ -3416,7 +3416,7 @@
       "qualified": "Std::Concurrency::Future",
       "signature": "object Future<T>",
       "visibility": "public",
-      "line": 247,
+      "line": 455,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3442,7 +3442,7 @@
       "qualified": "Std::Concurrency::Future::state",
       "signature": "state: BlockingChannel<T>",
       "visibility": "private",
-      "line": 248,
+      "line": 457,
       "modifiers": [
         "private"
       ],
@@ -3468,7 +3468,7 @@
       "qualified": "Std::Concurrency::Future::OnConstruct",
       "signature": "fn OnConstruct(state: BlockingChannel<T>)",
       "visibility": "public",
-      "line": 249,
+      "line": 459,
       "modifiers": [
         "public"
       ],
@@ -3502,7 +3502,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct(state: BlockingChannel<T>) {\n self.state = state; \n}",
+      "implementation": "fn OnConstruct(state: BlockingChannel<T>) {\n                self.state = state;\n            \n}",
       "usage": "Std::Concurrency::Future<T>(state)"
     },
     {
@@ -3514,7 +3514,7 @@
       "qualified": "Std::Concurrency::Future::Await",
       "signature": "fn Await() -> Std::Option<T>",
       "visibility": "public",
-      "line": 250,
+      "line": 464,
       "modifiers": [
         "public"
       ],
@@ -3536,7 +3536,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Await() -> Std::Option<T> {\n return self.state.Receive(); \n}",
+      "implementation": "fn Await() -> Std::Option<T> {\n                return self.state.Receive();\n            \n}",
       "usage": "receiver.Await()"
     },
     {
@@ -3548,7 +3548,7 @@
       "qualified": "Std::Concurrency::Future::AwaitFor",
       "signature": "fn AwaitFor(milliseconds: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 251,
+      "line": 469,
       "modifiers": [
         "public"
       ],
@@ -3594,7 +3594,7 @@
       "qualified": "Std::Concurrency::Promise",
       "signature": "object Promise<T>",
       "visibility": "public",
-      "line": 256,
+      "line": 475,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3620,7 +3620,7 @@
       "qualified": "Std::Concurrency::Promise::state",
       "signature": "state: BlockingChannel<T>",
       "visibility": "private",
-      "line": 257,
+      "line": 477,
       "modifiers": [
         "private"
       ],
@@ -3646,7 +3646,7 @@
       "qualified": "Std::Concurrency::Promise::completed",
       "signature": "completed: bool",
       "visibility": "private",
-      "line": 258,
+      "line": 478,
       "modifiers": [
         "private"
       ],
@@ -3672,7 +3672,7 @@
       "qualified": "Std::Concurrency::Promise::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 259,
+      "line": 480,
       "modifiers": [
         "public"
       ],
@@ -3694,7 +3694,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct() {\n self.state = BlockingChannel<T>(); self.completed = false; \n}",
+      "implementation": "fn OnConstruct() {\n                self.state = BlockingChannel<T>();\n                self.completed = false;\n            \n}",
       "usage": "Std::Concurrency::Promise<T>()"
     },
     {
@@ -3706,7 +3706,7 @@
       "qualified": "Std::Concurrency::Promise::GetFuture",
       "signature": "fn GetFuture() -> Future<T>",
       "visibility": "public",
-      "line": 260,
+      "line": 486,
       "modifiers": [
         "public"
       ],
@@ -3728,7 +3728,7 @@
         "en": "Returns Future<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Future<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn GetFuture() -> Future<T> {\n return Future<T>(self.state); \n}",
+      "implementation": "fn GetFuture() -> Future<T> {\n                return Future<T>(self.state);\n            \n}",
       "usage": "receiver.GetFuture()"
     },
     {
@@ -3740,7 +3740,7 @@
       "qualified": "Std::Concurrency::Promise::Complete",
       "signature": "fn Complete(value: T) -> bool",
       "visibility": "public",
-      "line": 261,
+      "line": 491,
       "modifiers": [
         "public"
       ],
@@ -3774,7 +3774,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Complete(value: T) -> bool {\n                if (self.completed) { return false; }\n                self.completed = true;\n                let sent = self.state.Send(value);\n                self.state.Close();\n                return sent;\n            \n}",
+      "implementation": "fn Complete(value: T) -> bool {\n                if (self.completed) return false;\n                self.completed = true;\n                let sent = self.state.Send(value);\n                self.state.Close();\n                return sent;\n            \n}",
       "usage": "receiver.Complete(value)"
     },
     {
@@ -3786,7 +3786,7 @@
       "qualified": "Std::Concurrency::Promise::Cancel",
       "signature": "fn Cancel()",
       "visibility": "public",
-      "line": 268,
+      "line": 500,
       "modifiers": [
         "public"
       ],
@@ -3808,7 +3808,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Cancel() {\n if (not self.completed) { self.completed = true; self.state.Close(); } \n}",
+      "implementation": "fn Cancel() {\n                if (not self.completed)\n                {\n                    self.completed = true;\n                    self.state.Close();\n                }\n            \n}",
       "usage": "receiver.Cancel()"
     },
     {
@@ -3820,7 +3820,7 @@
       "qualified": "Std::Concurrency::Sleep",
       "signature": "fn Sleep(milliseconds: u64)",
       "visibility": "public",
-      "line": 272,
+      "line": 511,
       "modifiers": [],
       "description": {
         "en": "Suspend/wait for the declared delay; inspect the owner's async/blocking contract.",
@@ -3864,7 +3864,7 @@
       "qualified": "Std::Concurrency::Yield",
       "signature": "fn Yield()",
       "visibility": "public",
-      "line": 275,
+      "line": 514,
       "modifiers": [],
       "description": {
         "en": "Yield execution through the selected runtime scheduling boundary.",
@@ -3896,7 +3896,7 @@
       "qualified": "Std::Mutex",
       "signature": "type Mutex = Concurrency::Mutex",
       "visibility": "public",
-      "line": 277,
+      "line": 517,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3920,7 +3920,7 @@
       "qualified": "Std::ConditionVariable",
       "signature": "type ConditionVariable = Concurrency::ConditionVariable",
       "visibility": "public",
-      "line": 278,
+      "line": 519,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3944,7 +3944,7 @@
       "qualified": "Std::AtomicI64",
       "signature": "type AtomicI64 = Concurrency::AtomicI64",
       "visibility": "public",
-      "line": 279,
+      "line": 521,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3968,7 +3968,7 @@
       "qualified": "Std::Thread",
       "signature": "type Thread = Concurrency::Thread",
       "visibility": "public",
-      "line": 280,
+      "line": 523,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3992,7 +3992,7 @@
       "qualified": "Std::CancellationToken",
       "signature": "type CancellationToken = Concurrency::CancellationToken",
       "visibility": "public",
-      "line": 281,
+      "line": 525,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4016,7 +4016,7 @@
       "qualified": "Std::Channel",
       "signature": "type Channel<T> = Concurrency::Channel<T>",
       "visibility": "public",
-      "line": 282,
+      "line": 527,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4042,7 +4042,7 @@
       "qualified": "Std::ThreadGroup",
       "signature": "type ThreadGroup = Concurrency::TaskGroup",
       "visibility": "public",
-      "line": 283,
+      "line": 529,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4066,7 +4066,7 @@
       "qualified": "Std::BlockingChannel",
       "signature": "type BlockingChannel<T> = Concurrency::BlockingChannel<T>",
       "visibility": "public",
-      "line": 284,
+      "line": 531,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4092,7 +4092,7 @@
       "qualified": "Std::Future",
       "signature": "type Future<T> = Concurrency::Future<T>",
       "visibility": "public",
-      "line": 285,
+      "line": 533,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4118,7 +4118,7 @@
       "qualified": "Std::Promise",
       "signature": "type Promise<T> = Concurrency::Promise<T>",
       "visibility": "public",
-      "line": 286,
+      "line": 535,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

@@ -2,7 +2,7 @@
   "name": "Builders",
   "baseline": "0.21.2",
   "sourcePath": "std/Builders.wio",
-  "sourceSha256": "06bf0ad3cc36c1093a4c465bf598c9e8a05df393cef35f0ff981c781ce5f5d64",
+  "sourceSha256": "8c33d7b6de4069dd2f1122c38ca4daf849ab044643141f2037edd308eabbbb23",
   "overview": {
     "en": "String assembly and binary reader/writer helpers with explicit endian, variable-integer and length-prefixed data operations.",
     "tr": "String oluşturma ve açık endian, değişken tamsayı, uzunluk önekli veri işlemleriyle binary reader/writer yardımcıları."
@@ -78,7 +78,7 @@
         "en": "Reserve string capacity through the native builder helper.",
         "tr": "Native builder yardımcısıyla string kapasitesi ayırır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_builders::ReserveString)]",
+      "attributes": "[Native, CppName(wio::runtime::std_builders::ReserveString)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -133,7 +133,7 @@
         "en": "Append supplied bytes under the builder's storage contract.",
         "tr": "Builder depolama sözleşmesiyle verilen byte'ları ekler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_builders::AppendBytes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_builders::AppendBytes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -188,7 +188,7 @@
         "en": "Read a declared byte count using the source's EOF/error contract.",
         "tr": "Kaynağın EOF/hata sözleşmesiyle belirtilen byte sayısını okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_builders::ReadBytes)]",
+      "attributes": "[Native, CppName(wio::runtime::std_builders::ReadBytes)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -811,7 +811,7 @@
         "en": "Append the supplied content using the owner's storage contract.",
         "tr": "Verilen içeriği sahibin depolama sözleşmesiyle sona ekler."
       },
-      "attributes": "[apply(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, byte, f32, f64, bool)]\n            public",
+      "attributes": "[Apply(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, byte, f32, f64, bool)]\n            public",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [
@@ -951,7 +951,7 @@
         "en": "Append text followed by the declared line ending.",
         "tr": "Metni belirtilen satır sonuyla ekler."
       },
-      "attributes": "[apply(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, byte, f32, f64, bool)]\n            public",
+      "attributes": "[Apply(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, byte, f32, f64, bool)]\n            public",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [
@@ -1071,7 +1071,7 @@
       "qualified": "Std::Builders::ByteWriter",
       "signature": "object ByteWriter",
       "visibility": "public",
-      "line": 118,
+      "line": 117,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1095,7 +1095,7 @@
       "qualified": "Std::Builders::ByteWriter::bytes",
       "signature": "bytes: u8[]",
       "visibility": "private",
-      "line": 120,
+      "line": 119,
       "modifiers": [
         "private"
       ],
@@ -1121,7 +1121,7 @@
       "qualified": "Std::Builders::ByteWriter::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 122,
+      "line": 121,
       "modifiers": [
         "public"
       ],
@@ -1155,7 +1155,7 @@
       "qualified": "Std::Builders::ByteWriter::OnConstruct",
       "signature": "fn OnConstruct(capacity: usize)",
       "visibility": "public",
-      "line": 127,
+      "line": 126,
       "modifiers": [
         "public"
       ],
@@ -1201,7 +1201,7 @@
       "qualified": "Std::Builders::ByteWriter::Length",
       "signature": "fn Length() -> usize",
       "visibility": "public",
-      "line": 133,
+      "line": 132,
       "modifiers": [
         "public"
       ],
@@ -1235,7 +1235,7 @@
       "qualified": "Std::Builders::ByteWriter::Clear",
       "signature": "fn Clear()",
       "visibility": "public",
-      "line": 138,
+      "line": 137,
       "modifiers": [
         "public"
       ],
@@ -1269,7 +1269,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteU8",
       "signature": "fn WriteU8(value: u8)",
       "visibility": "public",
-      "line": 143,
+      "line": 142,
       "modifiers": [
         "public"
       ],
@@ -1315,7 +1315,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteU16LE",
       "signature": "fn WriteU16LE(value: u16)",
       "visibility": "public",
-      "line": 148,
+      "line": 147,
       "modifiers": [
         "public"
       ],
@@ -1361,7 +1361,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteU32LE",
       "signature": "fn WriteU32LE(value: u32)",
       "visibility": "public",
-      "line": 154,
+      "line": 153,
       "modifiers": [
         "public"
       ],
@@ -1407,7 +1407,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteU64LE",
       "signature": "fn WriteU64LE(value: u64)",
       "visibility": "public",
-      "line": 162,
+      "line": 161,
       "modifiers": [
         "public"
       ],
@@ -1441,7 +1441,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn WriteU64LE(value: u64) {\n                mut shift = 0u64;\n                while (shift < 64u64)\n                {\n                    self.bytes.Push(((value >> shift) & 0xffu64) fit u8);\n                    shift += 8u64;\n                }\n\n            \n}",
+      "implementation": "fn WriteU64LE(value: u64) {\n                mut shift = 0u64;\n                while (shift < 64u64)\n                {\n                    self.bytes.Push(((value >> shift) & 0xffu64) fit u8);\n                    shift += 8u64;\n                }\n            \n}",
       "usage": "receiver.WriteU64LE(value)"
     },
     {
@@ -1453,7 +1453,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteU16BE",
       "signature": "fn WriteU16BE(value: u16)",
       "visibility": "public",
-      "line": 173,
+      "line": 171,
       "modifiers": [
         "public"
       ],
@@ -1499,7 +1499,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteU32BE",
       "signature": "fn WriteU32BE(value: u32)",
       "visibility": "public",
-      "line": 179,
+      "line": 177,
       "modifiers": [
         "public"
       ],
@@ -1545,7 +1545,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteVarUInt",
       "signature": "fn WriteVarUInt(value: u64)",
       "visibility": "public",
-      "line": 187,
+      "line": 185,
       "modifiers": [
         "public"
       ],
@@ -1591,7 +1591,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteString",
       "signature": "fn WriteString(value: string)",
       "visibility": "public",
-      "line": 199,
+      "line": 197,
       "modifiers": [
         "public"
       ],
@@ -1637,7 +1637,7 @@
       "qualified": "Std::Builders::ByteWriter::WriteBytes",
       "signature": "fn WriteBytes(value: u8[])",
       "visibility": "public",
-      "line": 205,
+      "line": 203,
       "modifiers": [
         "public"
       ],
@@ -1683,7 +1683,7 @@
       "qualified": "Std::Builders::ByteWriter::ToArray",
       "signature": "fn ToArray() -> u8[]",
       "visibility": "public",
-      "line": 210,
+      "line": 208,
       "modifiers": [
         "public"
       ],
@@ -1717,7 +1717,7 @@
       "qualified": "Std::Builders::ByteReader",
       "signature": "object ByteReader",
       "visibility": "public",
-      "line": 217,
+      "line": 214,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1741,7 +1741,7 @@
       "qualified": "Std::Builders::ByteReader::bytes",
       "signature": "bytes: u8[]",
       "visibility": "private",
-      "line": 219,
+      "line": 216,
       "modifiers": [
         "private"
       ],
@@ -1767,7 +1767,7 @@
       "qualified": "Std::Builders::ByteReader::position",
       "signature": "position: usize",
       "visibility": "private",
-      "line": 221,
+      "line": 218,
       "modifiers": [
         "private"
       ],
@@ -1793,7 +1793,7 @@
       "qualified": "Std::Builders::ByteReader::OnConstruct",
       "signature": "fn OnConstruct(value: u8[])",
       "visibility": "public",
-      "line": 223,
+      "line": 220,
       "modifiers": [
         "public"
       ],
@@ -1839,7 +1839,7 @@
       "qualified": "Std::Builders::ByteReader::Position",
       "signature": "fn Position() -> usize",
       "visibility": "public",
-      "line": 229,
+      "line": 226,
       "modifiers": [
         "public"
       ],
@@ -1873,7 +1873,7 @@
       "qualified": "Std::Builders::ByteReader::Remaining",
       "signature": "fn Remaining() -> usize",
       "visibility": "public",
-      "line": 234,
+      "line": 231,
       "modifiers": [
         "public"
       ],
@@ -1907,7 +1907,7 @@
       "qualified": "Std::Builders::ByteReader::ReadU8",
       "signature": "fn ReadU8() -> Std::Result<u8>",
       "visibility": "public",
-      "line": 239,
+      "line": 236,
       "modifiers": [
         "public"
       ],
@@ -1941,7 +1941,7 @@
       "qualified": "Std::Builders::ByteReader::ReadU16LE",
       "signature": "fn ReadU16LE() -> Std::Result<u16>",
       "visibility": "public",
-      "line": 247,
+      "line": 244,
       "modifiers": [
         "public"
       ],
@@ -1975,7 +1975,7 @@
       "qualified": "Std::Builders::ByteReader::ReadU32LE",
       "signature": "fn ReadU32LE() -> Std::Result<u32>",
       "visibility": "public",
-      "line": 256,
+      "line": 253,
       "modifiers": [
         "public"
       ],
@@ -2009,7 +2009,7 @@
       "qualified": "Std::Builders::ByteReader::ReadU64LE",
       "signature": "fn ReadU64LE() -> Std::Result<u64>",
       "visibility": "public",
-      "line": 271,
+      "line": 268,
       "modifiers": [
         "public"
       ],
@@ -2043,7 +2043,7 @@
       "qualified": "Std::Builders::ByteReader::ReadU16BE",
       "signature": "fn ReadU16BE() -> Std::Result<u16>",
       "visibility": "public",
-      "line": 286,
+      "line": 283,
       "modifiers": [
         "public"
       ],
@@ -2077,7 +2077,7 @@
       "qualified": "Std::Builders::ByteReader::ReadU32BE",
       "signature": "fn ReadU32BE() -> Std::Result<u32>",
       "visibility": "public",
-      "line": 295,
+      "line": 292,
       "modifiers": [
         "public"
       ],
@@ -2111,7 +2111,7 @@
       "qualified": "Std::Builders::ByteReader::ReadVarUInt",
       "signature": "fn ReadVarUInt() -> Std::Result<u64>",
       "visibility": "public",
-      "line": 310,
+      "line": 307,
       "modifiers": [
         "public"
       ],
@@ -2145,7 +2145,7 @@
       "qualified": "Std::Builders::ByteReader::ReadBytes",
       "signature": "fn ReadBytes(count: usize) -> Std::Result<u8[]>",
       "visibility": "public",
-      "line": 337,
+      "line": 334,
       "modifiers": [
         "public"
       ],
@@ -2191,7 +2191,7 @@
       "qualified": "Std::Builders::ByteReader::ReadString",
       "signature": "fn ReadString() -> Std::Result<string>",
       "visibility": "public",
-      "line": 345,
+      "line": 342,
       "modifiers": [
         "public"
       ],
@@ -2213,7 +2213,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadString() -> Std::Result<string> {\n                let original = self.position;\n                let length = self.ReadVarUInt();\n                if (length.IsError())\n                {\n                    return Std::Err<string>(length.ErrorValue());\n                }\n\n                if (length.Value() > (self.Remaining() fit u64))\n                {\n                    self.position = original;\n                    return Std::Err<string>(ReadFailure(\n                        ReadErrorCode::unexpectedEnd, \"String length exceeds the remaining input.\"));\n                }\n\n                let count = length.Value() fit usize;\n                let value = ReadBytesNative(ref self.bytes, self.position, count);\n                if (not Unicode::IsValidUtf8(value))\n                {\n                    self.position = original;\n                    return Std::Err<string>(ReadFailure(ReadErrorCode::invalidUtf8, \"String contains invalid UTF-8.\"));\n                }\n\n                self.position += count;\n                return Std::Ok(value);\n            \n}",
+      "implementation": "fn ReadString() -> Std::Result<string> {\n                let original = self.position;\n                let length = self.ReadVarUInt();\n                if (length.IsError()) return Std::Err<string>(length.ErrorValue());\n\n                if (length.Value() > (self.Remaining() fit u64))\n                {\n                    self.position = original;\n                    return Std::Err<string>(ReadFailure(ReadErrorCode::unexpectedEnd, \"String length exceeds the remaining input.\"));\n                }\n\n                let count = length.Value() fit usize;\n                let value = ReadBytesNative(ref self.bytes, self.position, count);\n                if (not Unicode::IsValidUtf8(value))\n                {\n                    self.position = original;\n                    return Std::Err<string>(ReadFailure(ReadErrorCode::invalidUtf8, \"String contains invalid UTF-8.\"));\n                }\n\n                self.position += count;\n                return Std::Ok(value);\n            \n}",
       "usage": "receiver.ReadString()"
     },
     {
@@ -2225,7 +2225,7 @@
       "qualified": "Std::Builders::ByteReader::Reset",
       "signature": "fn Reset()",
       "visibility": "public",
-      "line": 373,
+      "line": 366,
       "modifiers": [
         "public"
       ],
@@ -2259,7 +2259,7 @@
       "qualified": "Std::StringBuilder",
       "signature": "type StringBuilder = Builders::StringBuilder",
       "visibility": "public",
-      "line": 382,
+      "line": 373,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2283,7 +2283,7 @@
       "qualified": "Std::ByteWriter",
       "signature": "type ByteWriter = Builders::ByteWriter",
       "visibility": "public",
-      "line": 383,
+      "line": 375,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2307,7 +2307,7 @@
       "qualified": "Std::ByteReader",
       "signature": "type ByteReader = Builders::ByteReader",
       "visibility": "public",
-      "line": 384,
+      "line": 377,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2331,7 +2331,7 @@
       "qualified": "Std::ReaderErrorCode",
       "signature": "type ReaderErrorCode = Builders::ReadErrorCode",
       "visibility": "public",
-      "line": 385,
+      "line": 379,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

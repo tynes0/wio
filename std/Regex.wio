@@ -1,31 +1,36 @@
 use Std::Result as Results;
 
-realm Std {
-    realm RegularExpressions {
+realm Std
+{
+    realm RegularExpressions
+    {
         using cpp::header("std_regex.h");
 
         [Native, Type(u8), CppName(wio::runtime::std_regex::RegexError)]
-        enum Error {
+        enum Error
+        {
             none = 0u8,
             invalid_pattern = 1u8,
             runtime_error = 2u8,
             limit_exceeded = 3u8
         };
 
-        component Capture {
-            matched: bool;
-            byteIndex: usize;
-            byteLength: usize;
-            value: string;
+        component Capture
+        {
+            public matched: bool;
+            public byteIndex: usize;
+            public byteLength: usize;
+            public value: string;
         }
 
-        component Match {
-            found: bool;
-            index: usize;
-            length: usize;
-            value: string;
-            groups: string[];
-            captures: Capture[];
+        component Match
+        {
+            public found: bool;
+            public index: usize;
+            public length: usize;
+            public value: string;
+            public groups: string[];
+            public captures: Capture[];
         }
 
         [Native, CppName(wio::runtime::std_regex::ToString)]
@@ -41,7 +46,8 @@ realm Std {
             ignoreCase: bool,
             matched: ref bool,
             error: ref Error,
-            message: ref string) -> bool;
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_regex::TryFind)]
         fn TryFindNative(
@@ -54,7 +60,8 @@ realm Std {
             value: ref string,
             groups: ref string[],
             error: ref Error,
-            message: ref string) -> bool;
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_regex::TryFindAll)]
         fn TryFindAllNative(
@@ -63,7 +70,8 @@ realm Std {
             ignoreCase: bool,
             matches: ref string[],
             error: ref Error,
-            message: ref string) -> bool;
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_regex::TryFindAllDetailed)]
         fn TryFindAllDetailedNative(
@@ -81,7 +89,8 @@ realm Std {
             captureMatched: ref u8[],
             captureCounts: ref usize[],
             error: ref Error,
-            message: ref string) -> bool;
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_regex::TryReplace)]
         fn TryReplaceNative(
@@ -91,7 +100,8 @@ realm Std {
             ignoreCase: bool,
             output: ref string,
             error: ref Error,
-            message: ref string) -> bool;
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_regex::TrySplit)]
         fn TrySplitNative(
@@ -100,7 +110,8 @@ realm Std {
             ignoreCase: bool,
             output: ref string[],
             error: ref Error,
-            message: ref string) -> bool;
+            message: ref string
+        ) -> bool;
 
         [Native, CppName(wio::runtime::std_regex::Escape)]
         fn Escape(value: string) -> string;
@@ -108,14 +119,16 @@ realm Std {
         [Native, CppName(wio::runtime::std_regex::PatternLooksSafe)]
         fn PatternLooksSafe(pattern: string) -> bool;
 
-        component Limits {
-            maxInputBytes: usize;
-            maxPatternBytes: usize;
-            maxMatches: usize;
-            maxCaptureGroups: usize;
+        component Limits
+        {
+            public maxInputBytes: usize;
+            public maxPatternBytes: usize;
+            public maxMatches: usize;
+            public maxCaptureGroups: usize;
         }
 
-        fn DefaultLimits() -> Limits {
+        fn DefaultLimits() -> Limits
+        {
             mut limits = Limits();
             limits.maxInputBytes = 1048576usize;
             limits.maxPatternBytes = 4096usize;
@@ -124,51 +137,62 @@ realm Std {
             return limits;
         }
 
-        fn CheckSafety(input: string, pattern: string, limits: Limits) -> Std::UnitResult {
-            if (input.Count() > limits.maxInputBytes or pattern.Count() > limits.maxPatternBytes) {
-                return Std::ErrUnit(Std::MakeResultError(
-                    Std::ResultDomain::runtime, 3, "Regular-expression input limit exceeded."));
+        fn CheckSafety(input: string, pattern: string, limits: Limits) -> Std::UnitResult
+        {
+            if (input.Count() > limits.maxInputBytes or pattern.Count() > limits.maxPatternBytes)
+            {
+                return Std::ErrUnit(Std::MakeResultError(Std::ResultDomain::runtime, 3, "Regular-expression input limit exceeded."));
             }
-            if (not PatternLooksSafe(pattern)) {
-                return Std::ErrUnit(Std::MakeResultError(
-                    Std::ResultDomain::runtime, 4, "Potentially unsafe regular-expression pattern rejected."));
+
+            if (not PatternLooksSafe(pattern))
+            {
+                return Std::ErrUnit(
+                    Std::MakeResultError(Std::ResultDomain::runtime, 4, "Potentially unsafe regular-expression pattern rejected.")
+                );
             }
+
             return Std::OkUnit();
         }
 
-        fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> Std::Result<bool> {
+        fn IsMatchSafe(input: string, pattern: string, limits: Limits) -> Std::Result<bool>
+        {
             let safety = CheckSafety(input, pattern, limits);
-            if (safety.IsError()) { return Std::Err<bool>(safety.ErrorValue()); }
+            if (safety.IsError()) return Std::Err<bool>(safety.ErrorValue());
             return IsMatch(input, pattern);
         }
 
-        fn MakeError(error: Error, message: string) -> Std::ResultError {
+        fn MakeError(error: Error, message: string) -> Std::ResultError
+        {
             mut finalMessage = message;
-            if (finalMessage == "") {
+            if (finalMessage == "")
+            {
                 finalMessage = "regex error " + ErrorName(error);
             }
+
             return Std::MakeResultError(Std::ResultDomain::runtime, ErrorCode(error), finalMessage);
         }
 
-        fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> Std::Result<bool> {
+        fn IsMatch(input: string, pattern: string, ignoreCase: bool) -> Std::Result<bool>
+        {
             mut matched = false;
             mut error = Error::none;
             mut message = "";
-            if (TryIsMatchNative(input, pattern, ignoreCase, ref matched, ref error, ref message)) {
-                return Std::Ok<bool>(matched);
-            }
+            if (TryIsMatchNative(input, pattern, ignoreCase, ref matched, ref error, ref message)) return Std::Ok<bool>(matched);
             return Std::Err<bool>(MakeError(error, message));
         }
 
-        fn IsMatch(input: string, pattern: string) -> Std::Result<bool> {
+        fn IsMatch(input: string, pattern: string) -> Std::Result<bool>
+        {
             return IsMatch(input, pattern, false);
         }
 
-        fn Find(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match> {
+        fn Find(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match>
+        {
             mut result = Match();
             mut error = Error::none;
             mut message = "";
-            if (TryFindNative(
+            if (
+                TryFindNative(
                     input,
                     pattern,
                     ignoreCase,
@@ -178,38 +202,39 @@ realm Std {
                     ref result.value,
                     ref result.groups,
                     ref error,
-                    ref message)) {
+                    ref message
+                )
+            )
+            {
                 return Std::Ok<Match>(result);
             }
+
             return Std::Err<Match>(MakeError(error, message));
         }
 
-        fn Find(input: string, pattern: string) -> Std::Result<Match> {
+        fn Find(input: string, pattern: string) -> Std::Result<Match>
+        {
             return Find(input, pattern, false);
         }
 
-        fn FindAll(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]> {
+        fn FindAll(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]>
+        {
             mut matches: string[] = [];
             mut error = Error::none;
             mut message = "";
-            if (TryFindAllNative(input, pattern, ignoreCase, ref matches, ref error, ref message)) {
-                return Std::Ok<string[]>(matches);
-            }
+            if (TryFindAllNative(input, pattern, ignoreCase, ref matches, ref error, ref message)) return Std::Ok<string[]>(matches);
             return Std::Err<string[]>(MakeError(error, message));
         }
 
-        fn FindAll(input: string, pattern: string) -> Std::Result<string[]> {
+        fn FindAll(input: string, pattern: string) -> Std::Result<string[]>
+        {
             return FindAll(input, pattern, false);
         }
 
-        fn FindAllMatchesSafe(
-            input: string,
-            pattern: string,
-            ignoreCase: bool,
-            limits: Limits
-        ) -> Std::Result<Match[]> {
+        fn FindAllMatchesSafe(input: string, pattern: string, ignoreCase: bool, limits: Limits) -> Std::Result<Match[]>
+        {
             let safety = CheckSafety(input, pattern, limits);
-            if (safety.IsError()) { return Std::Err<Match[]>(safety.ErrorValue()); }
+            if (safety.IsError()) return Std::Err<Match[]>(safety.ErrorValue());
 
             mut values: string[] = [];
             mut indices: usize[] = [];
@@ -221,7 +246,8 @@ realm Std {
             mut captureCounts: usize[] = [];
             mut error = Error::none;
             mut message = "";
-            if (not TryFindAllDetailedNative(
+            if (
+                not TryFindAllDetailedNative(
                     input,
                     pattern,
                     ignoreCase,
@@ -236,14 +262,18 @@ realm Std {
                     ref captureMatched,
                     ref captureCounts,
                     ref error,
-                    ref message)) {
+                    ref message
+                )
+            )
+            {
                 return Std::Err<Match[]>(MakeError(error, message));
             }
 
             mut matches: Match[] = [];
             mut captureOffset = 0usize;
             mut matchIndex = 0usize;
-            while (matchIndex < values.Count()) {
+            while (matchIndex < values.Count())
+            {
                 mut found = Match();
                 found.found = true;
                 found.index = indices[matchIndex];
@@ -252,7 +282,8 @@ realm Std {
                 found.groups = [];
                 found.captures = [];
                 mut groupIndex = 0usize;
-                while (groupIndex < captureCounts[matchIndex]) {
+                while (groupIndex < captureCounts[matchIndex])
+                {
                     let flatIndex = captureOffset + groupIndex;
                     mut capture = Capture();
                     capture.matched = captureMatched[flatIndex] != 0u8;
@@ -263,91 +294,113 @@ realm Std {
                     found.captures.Push(capture);
                     groupIndex += 1usize;
                 }
+
                 captureOffset += captureCounts[matchIndex];
                 matches.Push(found);
                 matchIndex += 1usize;
             }
+
             return Std::Ok(matches);
         }
 
-        fn FindAllMatches(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match[]> {
+        fn FindAllMatches(input: string, pattern: string, ignoreCase: bool) -> Std::Result<Match[]>
+        {
             return FindAllMatchesSafe(input, pattern, ignoreCase, DefaultLimits());
         }
 
-        fn FindAllMatches(input: string, pattern: string) -> Std::Result<Match[]> {
+        fn FindAllMatches(input: string, pattern: string) -> Std::Result<Match[]>
+        {
             return FindAllMatches(input, pattern, false);
         }
 
-        fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> Std::Result<string> {
+        fn Replace(input: string, pattern: string, replacement: string, ignoreCase: bool) -> Std::Result<string>
+        {
             mut output = "";
             mut error = Error::none;
             mut message = "";
-            if (TryReplaceNative(input, pattern, replacement, ignoreCase, ref output, ref error, ref message)) {
+            if (TryReplaceNative(input, pattern, replacement, ignoreCase, ref output, ref error, ref message))
+            {
                 return Std::Ok<string>(output);
             }
+
             return Std::Err<string>(MakeError(error, message));
         }
 
-        fn Replace(input: string, pattern: string, replacement: string) -> Std::Result<string> {
+        fn Replace(input: string, pattern: string, replacement: string) -> Std::Result<string>
+        {
             return Replace(input, pattern, replacement, false);
         }
 
-        fn Split(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]> {
+        fn Split(input: string, pattern: string, ignoreCase: bool) -> Std::Result<string[]>
+        {
             mut output: string[] = [];
             mut error = Error::none;
             mut message = "";
-            if (TrySplitNative(input, pattern, ignoreCase, ref output, ref error, ref message)) {
-                return Std::Ok<string[]>(output);
-            }
+            if (TrySplitNative(input, pattern, ignoreCase, ref output, ref error, ref message)) return Std::Ok<string[]>(output);
             return Std::Err<string[]>(MakeError(error, message));
         }
 
-        fn Split(input: string, pattern: string) -> Std::Result<string[]> {
+        fn Split(input: string, pattern: string) -> Std::Result<string[]>
+        {
             return Split(input, pattern, false);
         }
 
-        object Regex {
+        object Regex
+        {
             private pattern: string;
             private ignoreCase: bool;
 
-            public fn OnConstruct(pattern: string) {
+            public fn OnConstruct(pattern: string)
+            {
                 self.pattern = pattern;
                 self.ignoreCase = false;
             }
 
-            public fn OnConstruct(pattern: string, ignoreCase: bool) {
+            public fn OnConstruct(pattern: string, ignoreCase: bool)
+            {
                 self.pattern = pattern;
                 self.ignoreCase = ignoreCase;
             }
 
-            public fn IsMatch(input: string) -> Std::Result<bool> {
+            public fn IsMatch(input: string) -> Std::Result<bool>
+            {
                 return RegularExpressions::IsMatch(input, self.pattern, self.ignoreCase);
             }
 
-            public fn Find(input: string) -> Std::Result<Match> {
+            public fn Find(input: string) -> Std::Result<Match>
+            {
                 return RegularExpressions::Find(input, self.pattern, self.ignoreCase);
             }
 
-            public fn FindAll(input: string) -> Std::Result<string[]> {
+            public fn FindAll(input: string) -> Std::Result<string[]>
+            {
                 return RegularExpressions::FindAll(input, self.pattern, self.ignoreCase);
             }
 
-            public fn FindAllMatches(input: string) -> Std::Result<Match[]> {
+            public fn FindAllMatches(input: string) -> Std::Result<Match[]>
+            {
                 return RegularExpressions::FindAllMatches(input, self.pattern, self.ignoreCase);
             }
 
-            public fn Replace(input: string, replacement: string) -> Std::Result<string> {
+            public fn Replace(input: string, replacement: string) -> Std::Result<string>
+            {
                 return RegularExpressions::Replace(input, self.pattern, replacement, self.ignoreCase);
             }
 
-            public fn Split(input: string) -> Std::Result<string[]> {
+            public fn Split(input: string) -> Std::Result<string[]>
+            {
                 return RegularExpressions::Split(input, self.pattern, self.ignoreCase);
             }
         }
     }
+
     type Regex = RegularExpressions::Regex;
+
     type RegexError = RegularExpressions::Error;
+
     type RegexCapture = RegularExpressions::Capture;
+
     type RegexMatch = RegularExpressions::Match;
+
     type RegexLimits = RegularExpressions::Limits;
 }

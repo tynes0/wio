@@ -2,7 +2,7 @@
   "name": "Io",
   "baseline": "0.21.2",
   "sourcePath": "std/Io.wio",
-  "sourceSha256": "6985d5f69684b8615d68edcf97740901774cf20ef3989c18147ab489db2b0fda",
+  "sourceSha256": "428514a57111e6a2e52ec1c4496ab1acf4370409e20cca61a1a6a561696ddd2b",
   "overview": {
     "en": "Native file handles, open modes, byte/text reads and writes, cursors and structured I/O errors.",
     "tr": "Native file handle, açma modları, byte/metin okuma-yazma, cursor ve yapısal G/Ç hataları."
@@ -48,7 +48,7 @@
       "qualified": "Std::Io",
       "signature": "realm Io",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Io::File",
       "signature": "component File",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Io::NativeErrorCode",
       "signature": "type NativeErrorCode = u64",
       "visibility": "public",
-      "line": 10,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -120,7 +120,7 @@
       "qualified": "Std::Io::OpenMode",
       "signature": "flagset OpenMode",
       "visibility": "public",
-      "line": 13,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Named combinable flags under the declared bit representation.",
@@ -144,7 +144,7 @@
       "qualified": "Std::Io::OpenMode::none",
       "signature": "none = 0u32",
       "visibility": "public",
-      "line": 14,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -168,7 +168,7 @@
       "qualified": "Std::Io::OpenMode::read",
       "signature": "read = 1u32 << 0u32",
       "visibility": "public",
-      "line": 15,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -192,7 +192,7 @@
       "qualified": "Std::Io::OpenMode::write",
       "signature": "write = 1u32 << 1u32",
       "visibility": "public",
-      "line": 16,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -216,7 +216,7 @@
       "qualified": "Std::Io::OpenMode::append",
       "signature": "append = 1u32 << 2u32",
       "visibility": "public",
-      "line": 17,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -240,7 +240,7 @@
       "qualified": "Std::Io::OpenMode::create",
       "signature": "create = 1u32 << 3u32",
       "visibility": "public",
-      "line": 18,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -264,7 +264,7 @@
       "qualified": "Std::Io::OpenMode::create_new",
       "signature": "create_new = 1u32 << 4u32",
       "visibility": "public",
-      "line": 19,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -288,7 +288,7 @@
       "qualified": "Std::Io::OpenMode::truncate",
       "signature": "truncate = 1u32 << 5u32",
       "visibility": "public",
-      "line": 20,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -312,7 +312,7 @@
       "qualified": "Std::Io::OpenMode::binary",
       "signature": "binary = 1u32 << 6u32",
       "visibility": "public",
-      "line": 21,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Io::OpenMode::text",
       "signature": "text = 1u32 << 7u32",
       "visibility": "public",
-      "line": 22,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -360,7 +360,7 @@
       "qualified": "Std::Io::OpenMode::share_read",
       "signature": "share_read = 1u32 << 8u32",
       "visibility": "public",
-      "line": 23,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -384,7 +384,7 @@
       "qualified": "Std::Io::OpenMode::share_write",
       "signature": "share_write = 1u32 << 9u32",
       "visibility": "public",
-      "line": 24,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -408,7 +408,7 @@
       "qualified": "Std::Io::OpenMode::share_delete",
       "signature": "share_delete = 1u32 << 10u32",
       "visibility": "public",
-      "line": 25,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -432,7 +432,7 @@
       "qualified": "Std::Io::OpenMode::sequential",
       "signature": "sequential = 1u32 << 11u32",
       "visibility": "public",
-      "line": 26,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -456,7 +456,7 @@
       "qualified": "Std::Io::OpenMode::random_access",
       "signature": "random_access = 1u32 << 12u32",
       "visibility": "public",
-      "line": 27,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -480,7 +480,7 @@
       "qualified": "Std::Io::OpenMode::write_through",
       "signature": "write_through = 1u32 << 13u32",
       "visibility": "public",
-      "line": 28,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -504,7 +504,7 @@
       "qualified": "Std::Io::OpenMode::temporary",
       "signature": "temporary = 1u32 << 14u32",
       "visibility": "public",
-      "line": 29,
+      "line": 34,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -528,7 +528,7 @@
       "qualified": "Std::Io::OpenMode::delete_on_close",
       "signature": "delete_on_close = 1u32 << 15u32",
       "visibility": "public",
-      "line": 30,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -552,7 +552,7 @@
       "qualified": "Std::Io::OpenMode::inheritable",
       "signature": "inheritable = 1u32 << 16u32",
       "visibility": "public",
-      "line": 31,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -576,7 +576,7 @@
       "qualified": "Std::Io::FileError",
       "signature": "enum FileError",
       "visibility": "public",
-      "line": 35,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -600,7 +600,7 @@
       "qualified": "Std::Io::FileError::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 36,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -624,7 +624,7 @@
       "qualified": "Std::Io::FileError::null_path",
       "signature": "null_path = 1u8",
       "visibility": "public",
-      "line": 37,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -648,7 +648,7 @@
       "qualified": "Std::Io::FileError::empty_path",
       "signature": "empty_path = 2u8",
       "visibility": "public",
-      "line": 38,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -672,7 +672,7 @@
       "qualified": "Std::Io::FileError::invalid_path",
       "signature": "invalid_path = 3u8",
       "visibility": "public",
-      "line": 39,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -696,7 +696,7 @@
       "qualified": "Std::Io::FileError::invalid_utf8",
       "signature": "invalid_utf8 = 4u8",
       "visibility": "public",
-      "line": 40,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -720,7 +720,7 @@
       "qualified": "Std::Io::FileError::allocation_failed",
       "signature": "allocation_failed = 5u8",
       "visibility": "public",
-      "line": 41,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -744,7 +744,7 @@
       "qualified": "Std::Io::FileError::invalid_argument",
       "signature": "invalid_argument = 6u8",
       "visibility": "public",
-      "line": 42,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -768,7 +768,7 @@
       "qualified": "Std::Io::FileError::invalid_mode",
       "signature": "invalid_mode = 7u8",
       "visibility": "public",
-      "line": 43,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -792,7 +792,7 @@
       "qualified": "Std::Io::FileError::unsupported_mode",
       "signature": "unsupported_mode = 8u8",
       "visibility": "public",
-      "line": 44,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -816,7 +816,7 @@
       "qualified": "Std::Io::FileError::already_open",
       "signature": "already_open = 9u8",
       "visibility": "public",
-      "line": 45,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -840,7 +840,7 @@
       "qualified": "Std::Io::FileError::not_open",
       "signature": "not_open = 10u8",
       "visibility": "public",
-      "line": 46,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -864,7 +864,7 @@
       "qualified": "Std::Io::FileError::open_failed",
       "signature": "open_failed = 11u8",
       "visibility": "public",
-      "line": 47,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -888,7 +888,7 @@
       "qualified": "Std::Io::FileError::close_failed",
       "signature": "close_failed = 12u8",
       "visibility": "public",
-      "line": 48,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -912,7 +912,7 @@
       "qualified": "Std::Io::FileError::sync_failed",
       "signature": "sync_failed = 13u8",
       "visibility": "public",
-      "line": 49,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -936,7 +936,7 @@
       "qualified": "Std::Io::FileError::seek_failed",
       "signature": "seek_failed = 14u8",
       "visibility": "public",
-      "line": 50,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -960,7 +960,7 @@
       "qualified": "Std::Io::FileError::tell_failed",
       "signature": "tell_failed = 15u8",
       "visibility": "public",
-      "line": 51,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -984,7 +984,7 @@
       "qualified": "Std::Io::FileError::size_failed",
       "signature": "size_failed = 16u8",
       "visibility": "public",
-      "line": 52,
+      "line": 58,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1008,7 +1008,7 @@
       "qualified": "Std::Io::SeekOrigin",
       "signature": "enum SeekOrigin",
       "visibility": "public",
-      "line": 56,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -1032,7 +1032,7 @@
       "qualified": "Std::Io::SeekOrigin::begin",
       "signature": "begin = 0u8",
       "visibility": "public",
-      "line": 57,
+      "line": 64,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1056,7 +1056,7 @@
       "qualified": "Std::Io::SeekOrigin::current",
       "signature": "current = 1u8",
       "visibility": "public",
-      "line": 58,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1080,7 +1080,7 @@
       "qualified": "Std::Io::SeekOrigin::end",
       "signature": "end = 2u8",
       "visibility": "public",
-      "line": 59,
+      "line": 66,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1104,7 +1104,7 @@
       "qualified": "Std::Io::ReadError",
       "signature": "enum ReadError",
       "visibility": "public",
-      "line": 63,
+      "line": 70,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -1128,7 +1128,7 @@
       "qualified": "Std::Io::ReadError::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 64,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1152,7 +1152,7 @@
       "qualified": "Std::Io::ReadError::null_file",
       "signature": "null_file = 1u8",
       "visibility": "public",
-      "line": 65,
+      "line": 73,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1176,7 +1176,7 @@
       "qualified": "Std::Io::ReadError::invalid_argument",
       "signature": "invalid_argument = 2u8",
       "visibility": "public",
-      "line": 66,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1200,7 +1200,7 @@
       "qualified": "Std::Io::ReadError::eof",
       "signature": "eof = 3u8",
       "visibility": "public",
-      "line": 67,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1224,7 +1224,7 @@
       "qualified": "Std::Io::ReadError::io_error",
       "signature": "io_error = 4u8",
       "visibility": "public",
-      "line": 68,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1248,7 +1248,7 @@
       "qualified": "Std::Io::ReadError::partial_read",
       "signature": "partial_read = 5u8",
       "visibility": "public",
-      "line": 69,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1272,7 +1272,7 @@
       "qualified": "Std::Io::ReadError::platform_error",
       "signature": "platform_error = 6u8",
       "visibility": "public",
-      "line": 70,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1296,7 +1296,7 @@
       "qualified": "Std::Io::WriteError",
       "signature": "enum WriteError",
       "visibility": "public",
-      "line": 74,
+      "line": 82,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -1320,7 +1320,7 @@
       "qualified": "Std::Io::WriteError::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 75,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1344,7 +1344,7 @@
       "qualified": "Std::Io::WriteError::null_file",
       "signature": "null_file = 1u8",
       "visibility": "public",
-      "line": 76,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1368,7 +1368,7 @@
       "qualified": "Std::Io::WriteError::null_data",
       "signature": "null_data = 2u8",
       "visibility": "public",
-      "line": 77,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1392,7 +1392,7 @@
       "qualified": "Std::Io::WriteError::size_overflow",
       "signature": "size_overflow = 3u8",
       "visibility": "public",
-      "line": 78,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1416,7 +1416,7 @@
       "qualified": "Std::Io::WriteError::io_error",
       "signature": "io_error = 4u8",
       "visibility": "public",
-      "line": 79,
+      "line": 88,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1440,7 +1440,7 @@
       "qualified": "Std::Io::WriteError::partial_write",
       "signature": "partial_write = 5u8",
       "visibility": "public",
-      "line": 80,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -1464,7 +1464,7 @@
       "qualified": "Std::Io::OpenModeNone",
       "signature": "const OpenModeNone: OpenMode = OpenMode::none",
       "visibility": "public",
-      "line": 83,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1488,7 +1488,7 @@
       "qualified": "Std::Io::OpenModeRead",
       "signature": "const OpenModeRead: OpenMode = OpenMode::read",
       "visibility": "public",
-      "line": 84,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1512,7 +1512,7 @@
       "qualified": "Std::Io::OpenModeWrite",
       "signature": "const OpenModeWrite: OpenMode = OpenMode::write",
       "visibility": "public",
-      "line": 85,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1536,7 +1536,7 @@
       "qualified": "Std::Io::OpenModeAppend",
       "signature": "const OpenModeAppend: OpenMode = OpenMode::append",
       "visibility": "public",
-      "line": 86,
+      "line": 98,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1560,7 +1560,7 @@
       "qualified": "Std::Io::OpenModeCreate",
       "signature": "const OpenModeCreate: OpenMode = OpenMode::create",
       "visibility": "public",
-      "line": 87,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1584,7 +1584,7 @@
       "qualified": "Std::Io::OpenModeCreateNew",
       "signature": "const OpenModeCreateNew: OpenMode = OpenMode::create_new",
       "visibility": "public",
-      "line": 88,
+      "line": 102,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1608,7 +1608,7 @@
       "qualified": "Std::Io::OpenModeTruncate",
       "signature": "const OpenModeTruncate: OpenMode = OpenMode::truncate",
       "visibility": "public",
-      "line": 89,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1632,7 +1632,7 @@
       "qualified": "Std::Io::OpenModeBinary",
       "signature": "const OpenModeBinary: OpenMode = OpenMode::binary",
       "visibility": "public",
-      "line": 90,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1656,7 +1656,7 @@
       "qualified": "Std::Io::OpenModeText",
       "signature": "const OpenModeText: OpenMode = OpenMode::text",
       "visibility": "public",
-      "line": 91,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1680,7 +1680,7 @@
       "qualified": "Std::Io::OpenModeShareRead",
       "signature": "const OpenModeShareRead: OpenMode = OpenMode::share_read",
       "visibility": "public",
-      "line": 92,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1704,7 +1704,7 @@
       "qualified": "Std::Io::OpenModeShareWrite",
       "signature": "const OpenModeShareWrite: OpenMode = OpenMode::share_write",
       "visibility": "public",
-      "line": 93,
+      "line": 112,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1728,7 +1728,7 @@
       "qualified": "Std::Io::OpenModeShareDelete",
       "signature": "const OpenModeShareDelete: OpenMode = OpenMode::share_delete",
       "visibility": "public",
-      "line": 94,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1752,7 +1752,7 @@
       "qualified": "Std::Io::OpenModeSequential",
       "signature": "const OpenModeSequential: OpenMode = OpenMode::sequential",
       "visibility": "public",
-      "line": 95,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1776,7 +1776,7 @@
       "qualified": "Std::Io::OpenModeRandomAccess",
       "signature": "const OpenModeRandomAccess: OpenMode = OpenMode::random_access",
       "visibility": "public",
-      "line": 96,
+      "line": 118,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1800,7 +1800,7 @@
       "qualified": "Std::Io::OpenModeWriteThrough",
       "signature": "const OpenModeWriteThrough: OpenMode = OpenMode::write_through",
       "visibility": "public",
-      "line": 97,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1824,7 +1824,7 @@
       "qualified": "Std::Io::OpenModeTemporary",
       "signature": "const OpenModeTemporary: OpenMode = OpenMode::temporary",
       "visibility": "public",
-      "line": 98,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1848,7 +1848,7 @@
       "qualified": "Std::Io::OpenModeDeleteOnClose",
       "signature": "const OpenModeDeleteOnClose: OpenMode = OpenMode::delete_on_close",
       "visibility": "public",
-      "line": 99,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1872,7 +1872,7 @@
       "qualified": "Std::Io::OpenModeInheritable",
       "signature": "const OpenModeInheritable: OpenMode = OpenMode::inheritable",
       "visibility": "public",
-      "line": 100,
+      "line": 126,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1896,7 +1896,7 @@
       "qualified": "Std::Io::OpenRead",
       "signature": "const OpenRead: OpenMode = OpenMode::read | OpenMode::share_read | OpenMode::sequential",
       "visibility": "public",
-      "line": 102,
+      "line": 128,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1920,7 +1920,7 @@
       "qualified": "Std::Io::OpenReadBinary",
       "signature": "const OpenReadBinary: OpenMode = OpenRead | OpenMode::binary",
       "visibility": "public",
-      "line": 103,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1944,7 +1944,7 @@
       "qualified": "Std::Io::OpenWrite",
       "signature": "const OpenWrite: OpenMode = OpenMode::write | OpenMode::create | OpenMode::truncate | OpenMode::share_read",
       "visibility": "public",
-      "line": 104,
+      "line": 132,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1968,7 +1968,7 @@
       "qualified": "Std::Io::OpenWriteBinary",
       "signature": "const OpenWriteBinary: OpenMode = OpenWrite | OpenMode::binary",
       "visibility": "public",
-      "line": 105,
+      "line": 134,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -1992,7 +1992,7 @@
       "qualified": "Std::Io::OpenAppend",
       "signature": "const OpenAppend: OpenMode = OpenMode::write | OpenMode::append | OpenMode::create | OpenMode::share_read",
       "visibility": "public",
-      "line": 106,
+      "line": 136,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2016,7 +2016,7 @@
       "qualified": "Std::Io::OpenAppendBinary",
       "signature": "const OpenAppendBinary: OpenMode = OpenAppend | OpenMode::binary",
       "visibility": "public",
-      "line": 107,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2040,7 +2040,7 @@
       "qualified": "Std::Io::OpenReadWriteExisting",
       "signature": "const OpenReadWriteExisting: OpenMode = OpenMode::read | OpenMode::write | OpenMode::share_read",
       "visibility": "public",
-      "line": 108,
+      "line": 140,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2064,7 +2064,7 @@
       "qualified": "Std::Io::OpenReadWriteCreate",
       "signature": "const OpenReadWriteCreate: OpenMode = OpenMode::read | OpenMode::write | OpenMode::create | OpenMode::share_read",
       "visibility": "public",
-      "line": 109,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2088,7 +2088,7 @@
       "qualified": "Std::Io::OpenReadWriteTruncate",
       "signature": "const OpenReadWriteTruncate: OpenMode = OpenMode::read | OpenMode::write | OpenMode::create | OpenMode::truncate | OpenMode::share_read",
       "visibility": "public",
-      "line": 110,
+      "line": 144,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2112,7 +2112,7 @@
       "qualified": "Std::Io::FileErrorNone",
       "signature": "const FileErrorNone: FileError = FileError::none",
       "visibility": "public",
-      "line": 112,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2136,7 +2136,7 @@
       "qualified": "Std::Io::FileErrorNullPath",
       "signature": "const FileErrorNullPath: FileError = FileError::null_path",
       "visibility": "public",
-      "line": 113,
+      "line": 149,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2160,7 +2160,7 @@
       "qualified": "Std::Io::FileErrorEmptyPath",
       "signature": "const FileErrorEmptyPath: FileError = FileError::empty_path",
       "visibility": "public",
-      "line": 114,
+      "line": 151,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2184,7 +2184,7 @@
       "qualified": "Std::Io::FileErrorInvalidPath",
       "signature": "const FileErrorInvalidPath: FileError = FileError::invalid_path",
       "visibility": "public",
-      "line": 115,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2208,7 +2208,7 @@
       "qualified": "Std::Io::FileErrorInvalidUtf8",
       "signature": "const FileErrorInvalidUtf8: FileError = FileError::invalid_utf8",
       "visibility": "public",
-      "line": 116,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2232,7 +2232,7 @@
       "qualified": "Std::Io::FileErrorAllocationFailed",
       "signature": "const FileErrorAllocationFailed: FileError = FileError::allocation_failed",
       "visibility": "public",
-      "line": 117,
+      "line": 157,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2256,7 +2256,7 @@
       "qualified": "Std::Io::FileErrorInvalidArgument",
       "signature": "const FileErrorInvalidArgument: FileError = FileError::invalid_argument",
       "visibility": "public",
-      "line": 118,
+      "line": 159,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2280,7 +2280,7 @@
       "qualified": "Std::Io::FileErrorInvalidMode",
       "signature": "const FileErrorInvalidMode: FileError = FileError::invalid_mode",
       "visibility": "public",
-      "line": 119,
+      "line": 161,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2304,7 +2304,7 @@
       "qualified": "Std::Io::FileErrorUnsupportedMode",
       "signature": "const FileErrorUnsupportedMode: FileError = FileError::unsupported_mode",
       "visibility": "public",
-      "line": 120,
+      "line": 163,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2328,7 +2328,7 @@
       "qualified": "Std::Io::FileErrorAlreadyOpen",
       "signature": "const FileErrorAlreadyOpen: FileError = FileError::already_open",
       "visibility": "public",
-      "line": 121,
+      "line": 165,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2352,7 +2352,7 @@
       "qualified": "Std::Io::FileErrorNotOpen",
       "signature": "const FileErrorNotOpen: FileError = FileError::not_open",
       "visibility": "public",
-      "line": 122,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2376,7 +2376,7 @@
       "qualified": "Std::Io::FileErrorOpenFailed",
       "signature": "const FileErrorOpenFailed: FileError = FileError::open_failed",
       "visibility": "public",
-      "line": 123,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2400,7 +2400,7 @@
       "qualified": "Std::Io::FileErrorCloseFailed",
       "signature": "const FileErrorCloseFailed: FileError = FileError::close_failed",
       "visibility": "public",
-      "line": 124,
+      "line": 171,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2424,7 +2424,7 @@
       "qualified": "Std::Io::FileErrorSyncFailed",
       "signature": "const FileErrorSyncFailed: FileError = FileError::sync_failed",
       "visibility": "public",
-      "line": 125,
+      "line": 173,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2448,7 +2448,7 @@
       "qualified": "Std::Io::FileErrorSeekFailed",
       "signature": "const FileErrorSeekFailed: FileError = FileError::seek_failed",
       "visibility": "public",
-      "line": 126,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2472,7 +2472,7 @@
       "qualified": "Std::Io::FileErrorTellFailed",
       "signature": "const FileErrorTellFailed: FileError = FileError::tell_failed",
       "visibility": "public",
-      "line": 127,
+      "line": 177,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2496,7 +2496,7 @@
       "qualified": "Std::Io::FileErrorSizeFailed",
       "signature": "const FileErrorSizeFailed: FileError = FileError::size_failed",
       "visibility": "public",
-      "line": 128,
+      "line": 179,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2520,7 +2520,7 @@
       "qualified": "Std::Io::SeekBegin",
       "signature": "const SeekBegin: SeekOrigin = SeekOrigin::begin",
       "visibility": "public",
-      "line": 130,
+      "line": 181,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2544,7 +2544,7 @@
       "qualified": "Std::Io::SeekCurrent",
       "signature": "const SeekCurrent: SeekOrigin = SeekOrigin::current",
       "visibility": "public",
-      "line": 131,
+      "line": 183,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2568,7 +2568,7 @@
       "qualified": "Std::Io::SeekEnd",
       "signature": "const SeekEnd: SeekOrigin = SeekOrigin::end",
       "visibility": "public",
-      "line": 132,
+      "line": 185,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2592,7 +2592,7 @@
       "qualified": "Std::Io::ReadErrorNone",
       "signature": "const ReadErrorNone: ReadError = ReadError::none",
       "visibility": "public",
-      "line": 134,
+      "line": 187,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2616,7 +2616,7 @@
       "qualified": "Std::Io::ReadErrorNullFile",
       "signature": "const ReadErrorNullFile: ReadError = ReadError::null_file",
       "visibility": "public",
-      "line": 135,
+      "line": 189,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2640,7 +2640,7 @@
       "qualified": "Std::Io::ReadErrorInvalidArgument",
       "signature": "const ReadErrorInvalidArgument: ReadError = ReadError::invalid_argument",
       "visibility": "public",
-      "line": 136,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2664,7 +2664,7 @@
       "qualified": "Std::Io::ReadErrorEndOfFile",
       "signature": "const ReadErrorEndOfFile: ReadError = ReadError::eof",
       "visibility": "public",
-      "line": 137,
+      "line": 193,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2688,7 +2688,7 @@
       "qualified": "Std::Io::ReadErrorIoError",
       "signature": "const ReadErrorIoError: ReadError = ReadError::io_error",
       "visibility": "public",
-      "line": 138,
+      "line": 195,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2712,7 +2712,7 @@
       "qualified": "Std::Io::ReadErrorPartialRead",
       "signature": "const ReadErrorPartialRead: ReadError = ReadError::partial_read",
       "visibility": "public",
-      "line": 139,
+      "line": 197,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2736,7 +2736,7 @@
       "qualified": "Std::Io::ReadErrorPlatformError",
       "signature": "const ReadErrorPlatformError: ReadError = ReadError::platform_error",
       "visibility": "public",
-      "line": 140,
+      "line": 199,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2760,7 +2760,7 @@
       "qualified": "Std::Io::WriteErrorNone",
       "signature": "const WriteErrorNone: WriteError = WriteError::none",
       "visibility": "public",
-      "line": 142,
+      "line": 201,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2784,7 +2784,7 @@
       "qualified": "Std::Io::WriteErrorNullFile",
       "signature": "const WriteErrorNullFile: WriteError = WriteError::null_file",
       "visibility": "public",
-      "line": 143,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2808,7 +2808,7 @@
       "qualified": "Std::Io::WriteErrorNullData",
       "signature": "const WriteErrorNullData: WriteError = WriteError::null_data",
       "visibility": "public",
-      "line": 144,
+      "line": 205,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2832,7 +2832,7 @@
       "qualified": "Std::Io::WriteErrorSizeOverflow",
       "signature": "const WriteErrorSizeOverflow: WriteError = WriteError::size_overflow",
       "visibility": "public",
-      "line": 145,
+      "line": 207,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2856,7 +2856,7 @@
       "qualified": "Std::Io::WriteErrorIoError",
       "signature": "const WriteErrorIoError: WriteError = WriteError::io_error",
       "visibility": "public",
-      "line": 146,
+      "line": 209,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2880,7 +2880,7 @@
       "qualified": "Std::Io::WriteErrorPartialWrite",
       "signature": "const WriteErrorPartialWrite: WriteError = WriteError::partial_write",
       "visibility": "public",
-      "line": 147,
+      "line": 211,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -2904,7 +2904,7 @@
       "qualified": "Std::Io::HasOpenModeFlag",
       "signature": "fn HasOpenModeFlag(value: OpenMode, mask: OpenMode) -> bool",
       "visibility": "public",
-      "line": 149,
+      "line": 213,
       "modifiers": [],
       "description": {
         "en": "Test a bit in the file open-mode flags.",
@@ -2959,7 +2959,7 @@
       "qualified": "Std::Io::FileErrorName",
       "signature": "fn FileErrorName(error: FileError) -> string",
       "visibility": "public",
-      "line": 154,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Map the module's error discriminator to a readable name.",
@@ -3003,7 +3003,7 @@
       "qualified": "Std::Io::ReadErrorName",
       "signature": "fn ReadErrorName(error: ReadError) -> string",
       "visibility": "public",
-      "line": 157,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Map the module's error discriminator to a readable name.",
@@ -3047,7 +3047,7 @@
       "qualified": "Std::Io::WriteErrorName",
       "signature": "fn WriteErrorName(error: WriteError) -> string",
       "visibility": "public",
-      "line": 160,
+      "line": 225,
       "modifiers": [],
       "description": {
         "en": "Map the module's error discriminator to a readable name.",
@@ -3091,7 +3091,7 @@
       "qualified": "Std::Io::FileErrorCode",
       "signature": "fn FileErrorCode(error: FileError) -> i32",
       "visibility": "public",
-      "line": 163,
+      "line": 228,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
@@ -3135,7 +3135,7 @@
       "qualified": "Std::Io::ReadErrorCode",
       "signature": "fn ReadErrorCode(error: ReadError) -> i32",
       "visibility": "public",
-      "line": 166,
+      "line": 231,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
@@ -3179,7 +3179,7 @@
       "qualified": "Std::Io::WriteErrorCode",
       "signature": "fn WriteErrorCode(error: WriteError) -> i32",
       "visibility": "public",
-      "line": 169,
+      "line": 234,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
@@ -3223,7 +3223,7 @@
       "qualified": "Std::Io::NativeErrorCodeValue",
       "signature": "fn NativeErrorCodeValue(value: NativeErrorCode) -> i64",
       "visibility": "public",
-      "line": 172,
+      "line": 237,
       "modifiers": [],
       "description": {
         "en": "Expose the numeric native error discriminator.",
@@ -3267,7 +3267,7 @@
       "qualified": "Std::Io::InvalidNativeHandle",
       "signature": "fn InvalidNativeHandle() -> usize",
       "visibility": "public",
-      "line": 175,
+      "line": 240,
       "modifiers": [],
       "description": {
         "en": "Return the native invalid-handle sentinel.",
@@ -3299,7 +3299,7 @@
       "qualified": "Std::Io::IsOpen",
       "signature": "fn IsOpen(file: File) -> bool",
       "visibility": "public",
-      "line": 178,
+      "line": 243,
       "modifiers": [],
       "description": {
         "en": "Test whether the file resource is open.",
@@ -3343,7 +3343,7 @@
       "qualified": "Std::Io::IsReadable",
       "signature": "fn IsReadable(file: File) -> bool",
       "visibility": "public",
-      "line": 181,
+      "line": 246,
       "modifiers": [],
       "description": {
         "en": "Test whether the file mode permits reading.",
@@ -3387,7 +3387,7 @@
       "qualified": "Std::Io::IsWritable",
       "signature": "fn IsWritable(file: File) -> bool",
       "visibility": "public",
-      "line": 184,
+      "line": 249,
       "modifiers": [],
       "description": {
         "en": "Test whether the file mode permits writing.",
@@ -3431,7 +3431,7 @@
       "qualified": "Std::Io::IsAppendOnly",
       "signature": "fn IsAppendOnly(file: File) -> bool",
       "visibility": "public",
-      "line": 187,
+      "line": 252,
       "modifiers": [],
       "description": {
         "en": "Test append-only file-mode state.",
@@ -3475,7 +3475,7 @@
       "qualified": "Std::Io::OpenRaw",
       "signature": "fn OpenRaw(path: string, mode: OpenMode) -> File",
       "visibility": "public",
-      "line": 190,
+      "line": 255,
       "modifiers": [],
       "description": {
         "en": "Open the file using the declared mode/error contract.",
@@ -3530,7 +3530,7 @@
       "qualified": "Std::Io::Attach",
       "signature": "fn Attach(handle: usize, mode: OpenMode) -> File",
       "visibility": "public",
-      "line": 193,
+      "line": 258,
       "modifiers": [],
       "description": {
         "en": "Attach the supplied native file identity under the declared ownership mode.",
@@ -3585,7 +3585,7 @@
       "qualified": "Std::Io::Reset",
       "signature": "fn Reset(file: ref File, handle: usize, mode: OpenMode)",
       "visibility": "public",
-      "line": 196,
+      "line": 261,
       "modifiers": [],
       "description": {
         "en": "Restore the owner's declared initial state/cursor.",
@@ -3651,7 +3651,7 @@
       "qualified": "Std::Io::Release",
       "signature": "fn Release(file: ref File) -> usize",
       "visibility": "public",
-      "line": 199,
+      "line": 264,
       "modifiers": [],
       "description": {
         "en": "Release/transfer the stored resource claim according to its owner type.",
@@ -3695,7 +3695,7 @@
       "qualified": "Std::Io::CloseRaw",
       "signature": "fn CloseRaw(file: ref File)",
       "visibility": "public",
-      "line": 202,
+      "line": 267,
       "modifiers": [],
       "description": {
         "en": "Close the owned resource according to its error/idempotence contract.",
@@ -3739,7 +3739,7 @@
       "qualified": "Std::Io::Sync",
       "signature": "fn Sync(file: ref File)",
       "visibility": "public",
-      "line": 205,
+      "line": 270,
       "modifiers": [],
       "description": {
         "en": "Flush/synchronize the file according to the native operation contract.",
@@ -3783,7 +3783,7 @@
       "qualified": "Std::Io::Seek",
       "signature": "fn Seek(file: ref File, offset: i64, origin: SeekOrigin)",
       "visibility": "public",
-      "line": 208,
+      "line": 273,
       "modifiers": [],
       "description": {
         "en": "Move the cursor according to the requested origin/offset contract.",
@@ -3849,7 +3849,7 @@
       "qualified": "Std::Io::Seek",
       "signature": "fn Seek(file: ref File, offset: i64)",
       "visibility": "public",
-      "line": 210,
+      "line": 275,
       "modifiers": [],
       "description": {
         "en": "Move the cursor according to the requested origin/offset contract.",
@@ -3904,7 +3904,7 @@
       "qualified": "Std::Io::Tell",
       "signature": "fn Tell(file: File) -> i64",
       "visibility": "public",
-      "line": 215,
+      "line": 281,
       "modifiers": [],
       "description": {
         "en": "Report the current file offset.",
@@ -3948,7 +3948,7 @@
       "qualified": "Std::Io::SizeRaw",
       "signature": "fn SizeRaw(file: File) -> u64",
       "visibility": "public",
-      "line": 218,
+      "line": 284,
       "modifiers": [],
       "description": {
         "en": "Report the owner's size under the declared units.",
@@ -3992,7 +3992,7 @@
       "qualified": "Std::Io::ReadSome",
       "signature": "fn ReadSome(file: ref File, maxSize: usize) -> string",
       "visibility": "public",
-      "line": 221,
+      "line": 287,
       "modifiers": [],
       "description": {
         "en": "Read currently requested/available data under the partial-read contract.",
@@ -4047,7 +4047,7 @@
       "qualified": "Std::Io::ReadSomeBytes",
       "signature": "fn ReadSomeBytes(file: ref File, maxSize: usize) -> u8[]",
       "visibility": "public",
-      "line": 224,
+      "line": 290,
       "modifiers": [],
       "description": {
         "en": "Read a byte sequence with explicit partial-read behavior.",
@@ -4102,7 +4102,7 @@
       "qualified": "Std::Io::ReadRaw",
       "signature": "fn ReadRaw(file: ref File, size: usize) -> string",
       "visibility": "public",
-      "line": 227,
+      "line": 293,
       "modifiers": [],
       "description": {
         "en": "Read the declared unit/count from the source.",
@@ -4157,7 +4157,7 @@
       "qualified": "Std::Io::ReadBytes",
       "signature": "fn ReadBytes(file: ref File, size: usize) -> u8[]",
       "visibility": "public",
-      "line": 230,
+      "line": 296,
       "modifiers": [],
       "description": {
         "en": "Read a declared byte count using the source's EOF/error contract.",
@@ -4212,13 +4212,13 @@
       "qualified": "Std::Io::ReadBytesInto",
       "signature": "fn ReadBytesInto(file: ref File, buffer: ref u8[]) -> usize",
       "visibility": "public",
-      "line": 236,
+      "line": 302,
       "modifiers": [],
       "description": {
         "en": "Read into the supplied byte storage, preserving count/error state.",
         "tr": "Sayı/hata durumunu koruyarak verilen byte depolamasına okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_io::ReadByteValuesInto)]",
+      "attributes": "[Native, CppName(wio::runtime::std_io::ReadByteValuesInto)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -4267,13 +4267,13 @@
       "qualified": "Std::Io::ReadSomeBytesInto",
       "signature": "fn ReadSomeBytesInto(file: ref File, buffer: ref u8[]) -> usize",
       "visibility": "public",
-      "line": 239,
+      "line": 305,
       "modifiers": [],
       "description": {
         "en": "Read a possibly partial byte count into existing storage.",
         "tr": "Mevcut depolamaya kısmi olabilen byte sayısıyla okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_io::ReadSomeByteValuesInto)]",
+      "attributes": "[Native, CppName(wio::runtime::std_io::ReadSomeByteValuesInto)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -4322,7 +4322,7 @@
       "qualified": "Std::Io::ReadChar",
       "signature": "fn ReadChar(file: ref File) -> char",
       "visibility": "public",
-      "line": 242,
+      "line": 308,
       "modifiers": [],
       "description": {
         "en": "Read the next byte character under the EOF contract.",
@@ -4366,7 +4366,7 @@
       "qualified": "Std::Io::ReadCount",
       "signature": "fn ReadCount(file: ref File, count: usize) -> string",
       "visibility": "public",
-      "line": 245,
+      "line": 311,
       "modifiers": [],
       "description": {
         "en": "Read the requested count under the declared EOF/error contract.",
@@ -4421,7 +4421,7 @@
       "qualified": "Std::Io::ReadAllRaw",
       "signature": "fn ReadAllRaw(file: ref File) -> string",
       "visibility": "public",
-      "line": 248,
+      "line": 314,
       "modifiers": [],
       "description": {
         "en": "Read the remaining source contents.",
@@ -4465,7 +4465,7 @@
       "qualified": "Std::Io::ReadUntil",
       "signature": "fn ReadUntil(file: ref File, delimiter: char, includeDelimiter: bool, stopOnEof: bool) -> string",
       "visibility": "public",
-      "line": 251,
+      "line": 317,
       "modifiers": [],
       "description": {
         "en": "Read through the declared delimiter/limit contract.",
@@ -4542,7 +4542,7 @@
       "qualified": "Std::Io::ReadUntil",
       "signature": "fn ReadUntil(file: ref File, delimiter: char, includeDelimiter: bool) -> string",
       "visibility": "public",
-      "line": 253,
+      "line": 319,
       "modifiers": [],
       "description": {
         "en": "Read through the declared delimiter/limit contract.",
@@ -4608,7 +4608,7 @@
       "qualified": "Std::Io::ReadLineRaw",
       "signature": "fn ReadLineRaw(file: ref File, trimCarriageReturn: bool) -> string",
       "visibility": "public",
-      "line": 258,
+      "line": 325,
       "modifiers": [],
       "description": {
         "en": "Read through the line boundary under the declared EOF policy.",
@@ -4663,7 +4663,7 @@
       "qualified": "Std::Io::ReadLineRaw",
       "signature": "fn ReadLineRaw(file: ref File) -> string",
       "visibility": "public",
-      "line": 260,
+      "line": 327,
       "modifiers": [],
       "description": {
         "en": "Read through the line boundary under the declared EOF policy.",
@@ -4707,7 +4707,7 @@
       "qualified": "Std::Io::ReadWord",
       "signature": "fn ReadWord(file: ref File) -> string",
       "visibility": "public",
-      "line": 265,
+      "line": 333,
       "modifiers": [],
       "description": {
         "en": "Read the next word under the delimiter/EOF contract.",
@@ -4751,7 +4751,7 @@
       "qualified": "Std::Io::WriteRaw",
       "signature": "fn WriteRaw(file: ref File, value: string) -> usize",
       "visibility": "public",
-      "line": 268,
+      "line": 336,
       "modifiers": [],
       "description": {
         "en": "Write the supplied contents according to the receiver/format contract.",
@@ -4806,7 +4806,7 @@
       "qualified": "Std::Io::WriteBytes",
       "signature": "fn WriteBytes(file: ref File, bytes: u8[]) -> usize",
       "visibility": "public",
-      "line": 271,
+      "line": 339,
       "modifiers": [],
       "description": {
         "en": "Write a byte sequence without numeric-to-text formatting.",
@@ -4861,13 +4861,13 @@
       "qualified": "Std::Io::WriteBytesRange",
       "signature": "fn WriteBytesRange(file: ref File, bytes: view u8[], offset: usize, count: usize) -> usize",
       "visibility": "public",
-      "line": 276,
+      "line": 344,
       "modifiers": [],
       "description": {
         "en": "Write only the selected byte-array region.",
         "tr": "Yalnızca seçilen byte-dizi bölgesini yazar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::std_io::WriteByteValuesRange)]",
+      "attributes": "[Native, CppName(wio::runtime::std_io::WriteByteValuesRange)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -4938,7 +4938,7 @@
       "qualified": "Std::Io::WriteLineRaw",
       "signature": "fn WriteLineRaw(file: ref File) -> usize",
       "visibility": "public",
-      "line": 279,
+      "line": 347,
       "modifiers": [],
       "description": {
         "en": "Write a value followed by the configured line ending.",
@@ -4982,7 +4982,7 @@
       "qualified": "Std::Io::WriteLineRaw",
       "signature": "fn WriteLineRaw(file: ref File, value: string) -> usize",
       "visibility": "public",
-      "line": 282,
+      "line": 350,
       "modifiers": [],
       "description": {
         "en": "Write a value followed by the configured line ending.",
@@ -5035,9 +5035,9 @@
       "name": "TryOpenResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TryOpenResultNative",
-      "signature": "fn TryOpenResultNative(path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TryOpenResultNative( path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 285,
+      "line": 353,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Open the file using the declared mode/error contract. Inspect status and output parameters.",
@@ -5124,7 +5124,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryOpenResultNative(path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TryOpenResultNative( path: string, mode: OpenMode, file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TryOpenResultNative(path, mode, file, error, nativeError, message)"
     },
     {
@@ -5136,7 +5136,7 @@
       "qualified": "Std::Io::TryCloseResultNative",
       "signature": "fn TryCloseResultNative(file: ref File, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
       "visibility": "public",
-      "line": 288,
+      "line": 363,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Close the owned resource according to its error/idempotence contract. Inspect status and output parameters.",
@@ -5211,9 +5211,9 @@
       "name": "TrySizeResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TrySizeResultNative",
-      "signature": "fn TrySizeResultNative(file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TrySizeResultNative( file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 291,
+      "line": 366,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Report the owner's size under the declared units. Inspect status and output parameters.",
@@ -5289,7 +5289,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TrySizeResultNative(file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TrySizeResultNative( file: File, value: ref u64, error: ref FileError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TrySizeResultNative(file, value, error, nativeError, message)"
     },
     {
@@ -5299,9 +5299,9 @@
       "name": "TryReadResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TryReadResultNative",
-      "signature": "fn TryReadResultNative(file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TryReadResultNative( file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 294,
+      "line": 375,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Read the declared unit/count from the source. Inspect status and output parameters.",
@@ -5388,7 +5388,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReadResultNative(file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TryReadResultNative( file: ref File, size: usize, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TryReadResultNative(file, size, value, error, nativeError, message)"
     },
     {
@@ -5398,9 +5398,9 @@
       "name": "TryReadAllResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TryReadAllResultNative",
-      "signature": "fn TryReadAllResultNative(file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TryReadAllResultNative( file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 297,
+      "line": 385,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Read the remaining source contents. Inspect status and output parameters.",
@@ -5476,7 +5476,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReadAllResultNative(file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TryReadAllResultNative( file: ref File, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TryReadAllResultNative(file, value, error, nativeError, message)"
     },
     {
@@ -5486,9 +5486,9 @@
       "name": "TryReadLineResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TryReadLineResultNative",
-      "signature": "fn TryReadLineResultNative(file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TryReadLineResultNative( file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 300,
+      "line": 394,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Read through the line boundary under the declared EOF policy. Inspect status and output parameters.",
@@ -5575,7 +5575,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReadLineResultNative(file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TryReadLineResultNative( file: ref File, trimCarriageReturn: bool, value: ref string, error: ref ReadError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TryReadLineResultNative(file, trimCarriageReturn, value, error, nativeError, message)"
     },
     {
@@ -5585,9 +5585,9 @@
       "name": "TryWriteResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TryWriteResultNative",
-      "signature": "fn TryWriteResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TryWriteResultNative( file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 303,
+      "line": 404,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the supplied contents according to the receiver/format contract. Inspect status and output parameters.",
@@ -5674,7 +5674,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryWriteResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TryWriteResultNative( file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TryWriteResultNative(file, value, written, error, nativeError, message)"
     },
     {
@@ -5684,9 +5684,9 @@
       "name": "TryWriteLineResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TryWriteLineResultNative",
-      "signature": "fn TryWriteLineResultNative(file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TryWriteLineResultNative( file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 306,
+      "line": 414,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write a value followed by the configured line ending. Inspect status and output parameters.",
@@ -5762,7 +5762,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryWriteLineResultNative(file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TryWriteLineResultNative( file: ref File, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TryWriteLineResultNative(file, written, error, nativeError, message)"
     },
     {
@@ -5772,9 +5772,9 @@
       "name": "TryWriteLineValueResultNative",
       "owner": "Std::Io",
       "qualified": "Std::Io::TryWriteLineValueResultNative",
-      "signature": "fn TryWriteLineValueResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool",
+      "signature": "fn TryWriteLineValueResultNative( file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool",
       "visibility": "public",
-      "line": 309,
+      "line": 423,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Write the typed value followed by the configured line ending. Inspect status and output parameters.",
@@ -5861,7 +5861,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryWriteLineValueResultNative(file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string) -> bool;",
+      "implementation": "fn TryWriteLineValueResultNative( file: ref File, value: string, written: ref usize, error: ref WriteError, nativeError: ref NativeErrorCode, message: ref string ) -> bool;",
       "usage": "Std::Io::TryWriteLineValueResultNative(file, value, written, error, nativeError, message)"
     },
     {
@@ -5873,7 +5873,7 @@
       "qualified": "Std::Io::FileResultError",
       "signature": "fn FileResultError(error: FileError, nativeError: NativeErrorCode, message: string) -> ResultError",
       "visibility": "public",
-      "line": 311,
+      "line": 432,
       "modifiers": [],
       "description": {
         "en": "Adapt file-open/close status to structured Result error identity.",
@@ -5939,7 +5939,7 @@
       "qualified": "Std::Io::ReadResultError",
       "signature": "fn ReadResultError(error: ReadError, nativeError: NativeErrorCode, message: string) -> ResultError",
       "visibility": "public",
-      "line": 315,
+      "line": 437,
       "modifiers": [],
       "description": {
         "en": "Adapt read status to structured Result error identity.",
@@ -6005,7 +6005,7 @@
       "qualified": "Std::Io::WriteResultError",
       "signature": "fn WriteResultError(error: WriteError, nativeError: NativeErrorCode, message: string) -> ResultError",
       "visibility": "public",
-      "line": 319,
+      "line": 442,
       "modifiers": [],
       "description": {
         "en": "Adapt write status to structured Result error identity.",
@@ -6071,7 +6071,7 @@
       "qualified": "Std::Io::OpenReadText",
       "signature": "fn OpenReadText(path: string) -> Result<File>",
       "visibility": "public",
-      "line": 323,
+      "line": 447,
       "modifiers": [],
       "description": {
         "en": "Open a text file for reading.",
@@ -6115,7 +6115,7 @@
       "qualified": "Std::Io::OpenReadBinaryFile",
       "signature": "fn OpenReadBinaryFile(path: string) -> Result<File>",
       "visibility": "public",
-      "line": 327,
+      "line": 452,
       "modifiers": [],
       "description": {
         "en": "Open a binary file for reading.",
@@ -6159,7 +6159,7 @@
       "qualified": "Std::Io::OpenWriteText",
       "signature": "fn OpenWriteText(path: string) -> Result<File>",
       "visibility": "public",
-      "line": 331,
+      "line": 457,
       "modifiers": [],
       "description": {
         "en": "Open a text file for writing under its overwrite policy.",
@@ -6203,7 +6203,7 @@
       "qualified": "Std::Io::OpenWriteBinaryFile",
       "signature": "fn OpenWriteBinaryFile(path: string) -> Result<File>",
       "visibility": "public",
-      "line": 335,
+      "line": 462,
       "modifiers": [],
       "description": {
         "en": "Open a binary file for writing under its overwrite policy.",
@@ -6247,7 +6247,7 @@
       "qualified": "Std::Io::OpenAppendText",
       "signature": "fn OpenAppendText(path: string) -> Result<File>",
       "visibility": "public",
-      "line": 339,
+      "line": 467,
       "modifiers": [],
       "description": {
         "en": "Open a text file for append using the declared mode/error contract.",
@@ -6291,7 +6291,7 @@
       "qualified": "Std::Io::OpenAppendBinaryFile",
       "signature": "fn OpenAppendBinaryFile(path: string) -> Result<File>",
       "visibility": "public",
-      "line": 343,
+      "line": 472,
       "modifiers": [],
       "description": {
         "en": "Open a binary file for append using the declared mode/error contract.",
@@ -6335,7 +6335,7 @@
       "qualified": "Std::Io::Open",
       "signature": "fn Open(path: string, mode: OpenMode) -> Result<File>",
       "visibility": "public",
-      "line": 347,
+      "line": 477,
       "modifiers": [],
       "description": {
         "en": "Open the file using the declared mode/error contract.",
@@ -6378,7 +6378,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Open(path: string, mode: OpenMode) -> Result<File> {\n            mut file = File();\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryOpenResultNative(path, mode, ref file, ref error, ref nativeError, ref message)) {\n                return Result<File>(file);\n            }\n\n            return Std::Err<File>(FileResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Open(path: string, mode: OpenMode) -> Result<File> {\n            mut file = File();\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryOpenResultNative(path, mode, ref file, ref error, ref nativeError, ref message)) return Result<File>(file);\n\n            return Std::Err<File>(FileResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Open(path, mode)"
     },
     {
@@ -6390,7 +6390,7 @@
       "qualified": "Std::Io::Close",
       "signature": "fn Close(file: ref File) -> UnitResult",
       "visibility": "public",
-      "line": 360,
+      "line": 489,
       "modifiers": [],
       "description": {
         "en": "Close the owned resource according to its error/idempotence contract.",
@@ -6422,7 +6422,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Close(file: ref File) -> UnitResult {\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryCloseResultNative(file, ref error, ref nativeError, ref message)) {\n                return UnitResult(ResultUnit());\n            }\n\n            return Std::ErrUnit(FileResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Close(file: ref File) -> UnitResult {\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryCloseResultNative(file, ref error, ref nativeError, ref message)) return UnitResult(ResultUnit());\n\n            return Std::ErrUnit(FileResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Close(file)"
     },
     {
@@ -6434,7 +6434,7 @@
       "qualified": "Std::Io::Size",
       "signature": "fn Size(file: File) -> Result<u64>",
       "visibility": "public",
-      "line": 372,
+      "line": 500,
       "modifiers": [],
       "description": {
         "en": "Report the owner's size under the declared units.",
@@ -6466,7 +6466,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Size(file: File) -> Result<u64> {\n            mut value = 0u64;\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TrySizeResultNative(file, ref value, ref error, ref nativeError, ref message)) {\n                return Result<u64>(value);\n            }\n\n            return Std::Err<u64>(FileResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Size(file: File) -> Result<u64> {\n            mut value = 0u64;\n            mut error = FileError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TrySizeResultNative(file, ref value, ref error, ref nativeError, ref message)) return Result<u64>(value);\n\n            return Std::Err<u64>(FileResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Size(file)"
     },
     {
@@ -6478,7 +6478,7 @@
       "qualified": "Std::Io::Read",
       "signature": "fn Read(file: ref File, size: usize) -> Result<string>",
       "visibility": "public",
-      "line": 385,
+      "line": 512,
       "modifiers": [],
       "description": {
         "en": "Read the declared unit/count from the source.",
@@ -6521,7 +6521,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Read(file: ref File, size: usize) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadResultNative(file, size, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Read(file: ref File, size: usize) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadResultNative(file, size, ref value, ref error, ref nativeError, ref message)) return Result<string>(value);\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Read(file, size)"
     },
     {
@@ -6533,7 +6533,7 @@
       "qualified": "Std::Io::ReadAll",
       "signature": "fn ReadAll(file: ref File) -> Result<string>",
       "visibility": "public",
-      "line": 398,
+      "line": 524,
       "modifiers": [],
       "description": {
         "en": "Read the remaining source contents.",
@@ -6565,7 +6565,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadAll(file: ref File) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadAllResultNative(file, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn ReadAll(file: ref File) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadAllResultNative(file, ref value, ref error, ref nativeError, ref message)) return Result<string>(value);\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::ReadAll(file)"
     },
     {
@@ -6577,7 +6577,7 @@
       "qualified": "Std::Io::ReadLine",
       "signature": "fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string>",
       "visibility": "public",
-      "line": 411,
+      "line": 536,
       "modifiers": [],
       "description": {
         "en": "Read through the line boundary under the declared EOF policy.",
@@ -6620,7 +6620,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadLineResultNative(file, trimCarriageReturn, ref value, ref error, ref nativeError, ref message)) {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn ReadLine(file: ref File, trimCarriageReturn: bool) -> Result<string> {\n            mut value = \"\";\n            mut error = ReadError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryReadLineResultNative(file, trimCarriageReturn, ref value, ref error, ref nativeError, ref message))\n            {\n                return Result<string>(value);\n            }\n\n            return Std::Err<string>(ReadResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::ReadLine(file, trimCarriageReturn)"
     },
     {
@@ -6632,7 +6632,7 @@
       "qualified": "Std::Io::ReadLine",
       "signature": "fn ReadLine(file: ref File) -> Result<string>",
       "visibility": "public",
-      "line": 424,
+      "line": 551,
       "modifiers": [],
       "description": {
         "en": "Read through the line boundary under the declared EOF policy.",
@@ -6676,7 +6676,7 @@
       "qualified": "Std::Io::Write",
       "signature": "fn Write(file: ref File, value: string) -> Result<usize>",
       "visibility": "public",
-      "line": 428,
+      "line": 556,
       "modifiers": [],
       "description": {
         "en": "Write the supplied contents according to the receiver/format contract.",
@@ -6719,7 +6719,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Write(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn Write(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteResultNative(file, value, ref written, ref error, ref nativeError, ref message)) return Result<usize>(written);\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::Write(file, value)"
     },
     {
@@ -6731,7 +6731,7 @@
       "qualified": "Std::Io::WriteLine",
       "signature": "fn WriteLine(file: ref File) -> Result<usize>",
       "visibility": "public",
-      "line": 441,
+      "line": 568,
       "modifiers": [],
       "description": {
         "en": "Write a value followed by the configured line ending.",
@@ -6763,7 +6763,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteLine(file: ref File) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineResultNative(file, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn WriteLine(file: ref File) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineResultNative(file, ref written, ref error, ref nativeError, ref message)) return Result<usize>(written);\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::WriteLine(file)"
     },
     {
@@ -6775,7 +6775,7 @@
       "qualified": "Std::Io::WriteLine",
       "signature": "fn WriteLine(file: ref File, value: string) -> Result<usize>",
       "visibility": "public",
-      "line": 454,
+      "line": 580,
       "modifiers": [],
       "description": {
         "en": "Write a value followed by the configured line ending.",
@@ -6818,7 +6818,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn WriteLine(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineValueResultNative(file, value, ref written, ref error, ref nativeError, ref message)) {\n                return Result<usize>(written);\n            }\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
+      "implementation": "fn WriteLine(file: ref File, value: string) -> Result<usize> {\n            mut written = 0usize;\n            mut error = WriteError::none;\n            mut nativeError = 0u64;\n            mut message = \"\";\n\n            if (TryWriteLineValueResultNative(file, value, ref written, ref error, ref nativeError, ref message))\n            {\n                return Result<usize>(written);\n            }\n\n            return Std::Err<usize>(WriteResultError(error, nativeError, message));\n        \n}",
       "usage": "Std::Io::WriteLine(file, value)"
     },
     {
@@ -6830,7 +6830,7 @@
       "qualified": "Std::Io::OpenResult",
       "signature": "fn OpenResult(path: string, mode: OpenMode) -> Result<File>",
       "visibility": "public",
-      "line": 467,
+      "line": 595,
       "modifiers": [],
       "description": {
         "en": "Open the file using the declared mode/error contract.",
@@ -6885,7 +6885,7 @@
       "qualified": "Std::Io::CloseResult",
       "signature": "fn CloseResult(file: ref File) -> UnitResult",
       "visibility": "public",
-      "line": 471,
+      "line": 600,
       "modifiers": [],
       "description": {
         "en": "Close the owned resource according to its error/idempotence contract.",
@@ -6929,7 +6929,7 @@
       "qualified": "Std::Io::SizeResult",
       "signature": "fn SizeResult(file: File) -> Result<u64>",
       "visibility": "public",
-      "line": 475,
+      "line": 605,
       "modifiers": [],
       "description": {
         "en": "Report the owner's size under the declared units.",
@@ -6973,7 +6973,7 @@
       "qualified": "Std::Io::ReadResult",
       "signature": "fn ReadResult(file: ref File, size: usize) -> Result<string>",
       "visibility": "public",
-      "line": 479,
+      "line": 610,
       "modifiers": [],
       "description": {
         "en": "Read the declared unit/count from the source.",
@@ -7028,7 +7028,7 @@
       "qualified": "Std::Io::ReadAllResult",
       "signature": "fn ReadAllResult(file: ref File) -> Result<string>",
       "visibility": "public",
-      "line": 483,
+      "line": 615,
       "modifiers": [],
       "description": {
         "en": "Read the remaining source contents.",
@@ -7072,7 +7072,7 @@
       "qualified": "Std::Io::ReadLineResult",
       "signature": "fn ReadLineResult(file: ref File, trimCarriageReturn: bool) -> Result<string>",
       "visibility": "public",
-      "line": 487,
+      "line": 620,
       "modifiers": [],
       "description": {
         "en": "Read through the line boundary under the declared EOF policy.",
@@ -7127,7 +7127,7 @@
       "qualified": "Std::Io::ReadLineResult",
       "signature": "fn ReadLineResult(file: ref File) -> Result<string>",
       "visibility": "public",
-      "line": 491,
+      "line": 625,
       "modifiers": [],
       "description": {
         "en": "Read through the line boundary under the declared EOF policy.",
@@ -7171,7 +7171,7 @@
       "qualified": "Std::Io::WriteResult",
       "signature": "fn WriteResult(file: ref File, value: string) -> Result<usize>",
       "visibility": "public",
-      "line": 495,
+      "line": 630,
       "modifiers": [],
       "description": {
         "en": "Write the supplied contents according to the receiver/format contract.",
@@ -7226,7 +7226,7 @@
       "qualified": "Std::Io::WriteLineResult",
       "signature": "fn WriteLineResult(file: ref File) -> Result<usize>",
       "visibility": "public",
-      "line": 499,
+      "line": 635,
       "modifiers": [],
       "description": {
         "en": "Write a value followed by the configured line ending.",
@@ -7270,7 +7270,7 @@
       "qualified": "Std::Io::WriteLineResult",
       "signature": "fn WriteLineResult(file: ref File, value: string) -> Result<usize>",
       "visibility": "public",
-      "line": 503,
+      "line": 640,
       "modifiers": [],
       "description": {
         "en": "Write a value followed by the configured line ending.",
@@ -7325,7 +7325,7 @@
       "qualified": "Std::File",
       "signature": "type File = Io::File",
       "visibility": "public",
-      "line": 507,
+      "line": 646,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7349,7 +7349,7 @@
       "qualified": "Std::FileOpenMode",
       "signature": "type FileOpenMode = Io::OpenMode",
       "visibility": "public",
-      "line": 508,
+      "line": 648,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7373,7 +7373,7 @@
       "qualified": "Std::FileError",
       "signature": "type FileError = Io::FileError",
       "visibility": "public",
-      "line": 509,
+      "line": 650,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7397,7 +7397,7 @@
       "qualified": "Std::SeekOrigin",
       "signature": "type SeekOrigin = Io::SeekOrigin",
       "visibility": "public",
-      "line": 510,
+      "line": 652,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7421,7 +7421,7 @@
       "qualified": "Std::FileReadError",
       "signature": "type FileReadError = Io::ReadError",
       "visibility": "public",
-      "line": 511,
+      "line": 654,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7445,7 +7445,7 @@
       "qualified": "Std::FileWriteError",
       "signature": "type FileWriteError = Io::WriteError",
       "visibility": "public",
-      "line": 512,
+      "line": 656,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

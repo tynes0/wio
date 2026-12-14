@@ -2,7 +2,7 @@
   "name": "Assert",
   "baseline": "0.21.2",
   "sourcePath": "std/Assert.wio",
-  "sourceSha256": "954f73fcbcab216a4e17c657db4a1670c395b5d3c4faf472f26058ef98eec088",
+  "sourceSha256": "d6d73d6e6d6a2f82663fb6d6ce450d917c7036c11e8239d142dcfbca3c85984e",
   "overview": {
     "en": "Assertions and explicit failures for invariants, tests, numeric tolerance, sequences and container expectations.",
     "tr": "Değişmezler, testler, sayısal tolerans, diziler ve koleksiyon beklentileri için assertion ve açık hata işlemleri."
@@ -48,7 +48,7 @@
       "qualified": "Std::Assert",
       "signature": "realm Assert",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Assert::Fail",
       "signature": "fn Fail(message: string)",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Report a failure through this module's failure boundary.",
@@ -116,7 +116,7 @@
       "qualified": "Std::Assert::Require",
       "signature": "fn Require(condition: bool, message: string)",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Require an invariant; fail when the condition is false.",
@@ -171,7 +171,7 @@
       "qualified": "Std::Assert::Unreachable",
       "signature": "fn Unreachable(message: string)",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Report execution of a path declared unreachable.",
@@ -215,7 +215,7 @@
       "qualified": "Std::Assert::That",
       "signature": "fn That(condition: bool, message: string)",
       "visibility": "public",
-      "line": 14,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Assert the supplied condition.",
@@ -270,7 +270,7 @@
       "qualified": "Std::Assert::FailIf",
       "signature": "fn FailIf(condition: bool, message: string)",
       "visibility": "public",
-      "line": 18,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Fail when the supplied condition holds.",
@@ -313,7 +313,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn FailIf(condition: bool, message: string) {\n            if (condition) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn FailIf(condition: bool, message: string) {\n            if (condition)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::FailIf(condition, message)"
     },
     {
@@ -325,7 +325,7 @@
       "qualified": "Std::Assert::NotImplementedYet",
       "signature": "fn NotImplementedYet()",
       "visibility": "public",
-      "line": 24,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Fail explicitly for behavior not implemented by the application.",
@@ -357,7 +357,7 @@
       "qualified": "Std::Assert::NotImplementedYet",
       "signature": "fn NotImplementedYet(message: string)",
       "visibility": "public",
-      "line": 28,
+      "line": 34,
       "modifiers": [],
       "description": {
         "en": "Fail explicitly for behavior not implemented by the application.",
@@ -401,7 +401,7 @@
       "qualified": "Std::Assert::Equal",
       "signature": "fn Equal<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 32,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Assert equality under the overload's comparison contract.",
@@ -457,7 +457,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Equal<T>(left: T, right: T, message: string) {\n            if (left != right) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn Equal<T>(left: T, right: T, message: string) {\n            if (left != right)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::Equal<T>(left, right, message)"
     },
     {
@@ -469,7 +469,7 @@
       "qualified": "Std::Assert::Equal",
       "signature": "fn Equal(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 38,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Assert equality under the overload's comparison contract.",
@@ -523,7 +523,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Equal(left: string, right: string, message: string) {\n            if (left != right) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn Equal(left: string, right: string, message: string) {\n            if (left != right)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::Equal(left, right, message)"
     },
     {
@@ -535,7 +535,7 @@
       "qualified": "Std::Assert::NotEqual",
       "signature": "fn NotEqual<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 44,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Assert inequality under the overload's comparison contract.",
@@ -591,7 +591,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn NotEqual<T>(left: T, right: T, message: string) {\n            if (left == right) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn NotEqual<T>(left: T, right: T, message: string) {\n            if (left == right)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::NotEqual<T>(left, right, message)"
     },
     {
@@ -603,7 +603,7 @@
       "qualified": "Std::Assert::NotEqual",
       "signature": "fn NotEqual(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 50,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Assert inequality under the overload's comparison contract.",
@@ -657,7 +657,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn NotEqual(left: string, right: string, message: string) {\n            if (left == right) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn NotEqual(left: string, right: string, message: string) {\n            if (left == right)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::NotEqual(left, right, message)"
     },
     {
@@ -669,7 +669,7 @@
       "qualified": "Std::Assert::Expect",
       "signature": "fn Expect(condition: bool, message: string)",
       "visibility": "public",
-      "line": 56,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Assert the declared expectation and fail with context otherwise.",
@@ -724,7 +724,7 @@
       "qualified": "Std::Assert::ExpectTrue",
       "signature": "fn ExpectTrue(condition: bool, message: string)",
       "visibility": "public",
-      "line": 60,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Require a true condition.",
@@ -779,7 +779,7 @@
       "qualified": "Std::Assert::ExpectFalse",
       "signature": "fn ExpectFalse(condition: bool, message: string)",
       "visibility": "public",
-      "line": 64,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Require a false condition.",
@@ -834,7 +834,7 @@
       "qualified": "Std::Assert::ExpectEqual",
       "signature": "fn ExpectEqual<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 68,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Require the expected and actual values to compare equal.",
@@ -902,7 +902,7 @@
       "qualified": "Std::Assert::ExpectEqual",
       "signature": "fn ExpectEqual(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 72,
+      "line": 91,
       "modifiers": [],
       "description": {
         "en": "Require the expected and actual values to compare equal.",
@@ -968,7 +968,7 @@
       "qualified": "Std::Assert::ExpectNotEqual",
       "signature": "fn ExpectNotEqual<T>(left: T, right: T, message: string)",
       "visibility": "public",
-      "line": 76,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Require the compared values to differ.",
@@ -1036,7 +1036,7 @@
       "qualified": "Std::Assert::ExpectNotEqual",
       "signature": "fn ExpectNotEqual(left: string, right: string, message: string)",
       "visibility": "public",
-      "line": 80,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Require the compared values to differ.",
@@ -1102,7 +1102,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string)",
       "visibility": "public",
-      "line": 84,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1167,7 +1167,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn InRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn InRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string) {\n            if (value < minValue or value > maxValue)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::InRangeInclusive(value, minValue, maxValue, message)"
     },
     {
@@ -1179,7 +1179,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string)",
       "visibility": "public",
-      "line": 90,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1244,7 +1244,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn InRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn InRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string) {\n            if (value < minValue or value > maxValue)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::InRangeInclusive(value, minValue, maxValue, message)"
     },
     {
@@ -1256,7 +1256,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string)",
       "visibility": "public",
-      "line": 96,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1321,7 +1321,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn InRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn InRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string) {\n            if (value < minValue or value > maxValue)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::InRangeInclusive(value, minValue, maxValue, message)"
     },
     {
@@ -1333,7 +1333,7 @@
       "qualified": "Std::Assert::InRangeInclusive",
       "signature": "fn InRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string)",
       "visibility": "public",
-      "line": 102,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -1398,7 +1398,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn InRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string) {\n            if (value < minValue or value > maxValue) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn InRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string) {\n            if (value < minValue or value > maxValue)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::InRangeInclusive(value, minValue, maxValue, message)"
     },
     {
@@ -1410,7 +1410,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: i32, minValue: i32, maxValue: i32, message: string)",
       "visibility": "public",
-      "line": 108,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1487,7 +1487,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: i64, minValue: i64, maxValue: i64, message: string)",
       "visibility": "public",
-      "line": 112,
+      "line": 143,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1564,7 +1564,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: f32, minValue: f32, maxValue: f32, message: string)",
       "visibility": "public",
-      "line": 116,
+      "line": 148,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1641,7 +1641,7 @@
       "qualified": "Std::Assert::ExpectRangeInclusive",
       "signature": "fn ExpectRangeInclusive(value: f64, minValue: f64, maxValue: f64, message: string)",
       "visibility": "public",
-      "line": 120,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Assert the declared RangeInclusive condition and report the supplied diagnostic on failure.",
@@ -1718,7 +1718,7 @@
       "qualified": "Std::Assert::ExpectEmpty",
       "signature": "fn ExpectEmpty<T>(values: T[], message: string)",
       "visibility": "public",
-      "line": 124,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Assert the declared Empty condition and report the supplied diagnostic on failure.",
@@ -1763,7 +1763,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectEmpty<T>(values: T[], message: string) {\n            if (not values.Empty()) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectEmpty<T>(values: T[], message: string) {\n            if (not values.Empty())\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectEmpty<T>(values, message)"
     },
     {
@@ -1775,7 +1775,7 @@
       "qualified": "Std::Assert::ExpectNotEmpty",
       "signature": "fn ExpectNotEmpty<T>(values: T[], message: string)",
       "visibility": "public",
-      "line": 130,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Assert the declared NotEmpty condition and report the supplied diagnostic on failure.",
@@ -1820,7 +1820,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectNotEmpty<T>(values: T[], message: string) {\n            if (values.Empty()) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectNotEmpty<T>(values: T[], message: string) {\n            if (values.Empty())\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectNotEmpty<T>(values, message)"
     },
     {
@@ -1832,7 +1832,7 @@
       "qualified": "Std::Assert::ExpectStringEmpty",
       "signature": "fn ExpectStringEmpty(value: string, message: string)",
       "visibility": "public",
-      "line": 136,
+      "line": 174,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringEmpty condition and report the supplied diagnostic on failure.",
@@ -1875,7 +1875,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectStringEmpty(value: string, message: string) {\n            if (value != \"\") {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectStringEmpty(value: string, message: string) {\n            if (value != \"\")\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectStringEmpty(value, message)"
     },
     {
@@ -1887,7 +1887,7 @@
       "qualified": "Std::Assert::ExpectStringNotEmpty",
       "signature": "fn ExpectStringNotEmpty(value: string, message: string)",
       "visibility": "public",
-      "line": 142,
+      "line": 182,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringNotEmpty condition and report the supplied diagnostic on failure.",
@@ -1930,7 +1930,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectStringNotEmpty(value: string, message: string) {\n            if (value == \"\") {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectStringNotEmpty(value: string, message: string) {\n            if (value == \"\")\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectStringNotEmpty(value, message)"
     },
     {
@@ -1942,7 +1942,7 @@
       "qualified": "Std::Assert::ExpectContains",
       "signature": "fn ExpectContains<T>(values: T[], target: T, message: string)",
       "visibility": "public",
-      "line": 148,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Assert the declared Contains condition and report the supplied diagnostic on failure.",
@@ -1998,7 +1998,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectContains<T>(values: T[], target: T, message: string) {\n            if (not values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectContains<T>(values: T[], target: T, message: string) {\n            if (not values.Contains(target))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectContains<T>(values, target, message)"
     },
     {
@@ -2010,7 +2010,7 @@
       "qualified": "Std::Assert::ExpectContains",
       "signature": "fn ExpectContains(values: string[], target: string, message: string)",
       "visibility": "public",
-      "line": 154,
+      "line": 198,
       "modifiers": [],
       "description": {
         "en": "Assert the declared Contains condition and report the supplied diagnostic on failure.",
@@ -2064,7 +2064,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectContains(values: string[], target: string, message: string) {\n            if (not values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectContains(values: string[], target: string, message: string) {\n            if (not values.Contains(target))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectContains(values, target, message)"
     },
     {
@@ -2076,7 +2076,7 @@
       "qualified": "Std::Assert::ExpectNotContains",
       "signature": "fn ExpectNotContains<T>(values: T[], target: T, message: string)",
       "visibility": "public",
-      "line": 160,
+      "line": 206,
       "modifiers": [],
       "description": {
         "en": "Assert the declared NotContains condition and report the supplied diagnostic on failure.",
@@ -2132,7 +2132,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectNotContains<T>(values: T[], target: T, message: string) {\n            if (values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectNotContains<T>(values: T[], target: T, message: string) {\n            if (values.Contains(target))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectNotContains<T>(values, target, message)"
     },
     {
@@ -2144,7 +2144,7 @@
       "qualified": "Std::Assert::ExpectNotContains",
       "signature": "fn ExpectNotContains(values: string[], target: string, message: string)",
       "visibility": "public",
-      "line": 166,
+      "line": 214,
       "modifiers": [],
       "description": {
         "en": "Assert the declared NotContains condition and report the supplied diagnostic on failure.",
@@ -2198,7 +2198,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectNotContains(values: string[], target: string, message: string) {\n            if (values.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectNotContains(values: string[], target: string, message: string) {\n            if (values.Contains(target))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectNotContains(values, target, message)"
     },
     {
@@ -2210,7 +2210,7 @@
       "qualified": "Std::Assert::ExpectStringContains",
       "signature": "fn ExpectStringContains(value: string, target: string, message: string)",
       "visibility": "public",
-      "line": 172,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringContains condition and report the supplied diagnostic on failure.",
@@ -2264,7 +2264,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectStringContains(value: string, target: string, message: string) {\n            if (not value.Contains(target)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectStringContains(value: string, target: string, message: string) {\n            if (not value.Contains(target))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectStringContains(value, target, message)"
     },
     {
@@ -2276,7 +2276,7 @@
       "qualified": "Std::Assert::ExpectStringStartsWith",
       "signature": "fn ExpectStringStartsWith(value: string, prefix: string, message: string)",
       "visibility": "public",
-      "line": 178,
+      "line": 230,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringStartsWith condition and report the supplied diagnostic on failure.",
@@ -2330,7 +2330,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectStringStartsWith(value: string, prefix: string, message: string) {\n            if (not value.StartsWith(prefix)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectStringStartsWith(value: string, prefix: string, message: string) {\n            if (not value.StartsWith(prefix))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectStringStartsWith(value, prefix, message)"
     },
     {
@@ -2342,7 +2342,7 @@
       "qualified": "Std::Assert::ExpectStringEndsWith",
       "signature": "fn ExpectStringEndsWith(value: string, suffix: string, message: string)",
       "visibility": "public",
-      "line": 184,
+      "line": 238,
       "modifiers": [],
       "description": {
         "en": "Assert the declared StringEndsWith condition and report the supplied diagnostic on failure.",
@@ -2396,7 +2396,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectStringEndsWith(value: string, suffix: string, message: string) {\n            if (not value.EndsWith(suffix)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectStringEndsWith(value: string, suffix: string, message: string) {\n            if (not value.EndsWith(suffix))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectStringEndsWith(value, suffix, message)"
     },
     {
@@ -2408,7 +2408,7 @@
       "qualified": "Std::Assert::ExpectNear",
       "signature": "fn ExpectNear(left: f32, right: f32, epsilon: f32, message: string)",
       "visibility": "public",
-      "line": 190,
+      "line": 246,
       "modifiers": [],
       "description": {
         "en": "Require numeric values within the supplied tolerance.",
@@ -2473,7 +2473,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectNear(left: f32, right: f32, epsilon: f32, message: string) {\n            mut delta = left - right;\n            if (delta < 0.0f) {\n                delta = -delta;\n            }\n\n            if (delta > epsilon) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectNear(left: f32, right: f32, epsilon: f32, message: string) {\n            mut delta = left - right;\n            if (delta < 0.0f)\n            {\n                delta = -delta;\n            }\n\n            if (delta > epsilon)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectNear(left, right, epsilon, message)"
     },
     {
@@ -2485,7 +2485,7 @@
       "qualified": "Std::Assert::ExpectNear",
       "signature": "fn ExpectNear(left: f64, right: f64, epsilon: f64, message: string)",
       "visibility": "public",
-      "line": 201,
+      "line": 260,
       "modifiers": [],
       "description": {
         "en": "Require numeric values within the supplied tolerance.",
@@ -2550,7 +2550,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectNear(left: f64, right: f64, epsilon: f64, message: string) {\n            mut delta = left - right;\n            if (delta < 0.0) {\n                delta = -delta;\n            }\n\n            if (delta > epsilon) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectNear(left: f64, right: f64, epsilon: f64, message: string) {\n            mut delta = left - right;\n            if (delta < 0.0)\n            {\n                delta = -delta;\n            }\n\n            if (delta > epsilon)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectNear(left, right, epsilon, message)"
     },
     {
@@ -2562,7 +2562,7 @@
       "qualified": "Std::Assert::ExpectSequenceEqual",
       "signature": "fn ExpectSequenceEqual<T>(left: T[], right: T[], message: string)",
       "visibility": "public",
-      "line": 212,
+      "line": 274,
       "modifiers": [],
       "description": {
         "en": "Require matching lengths and corresponding sequence values.",
@@ -2618,7 +2618,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectSequenceEqual<T>(left: T[], right: T[], message: string) {\n            if (left.Count() != right.Count()) {\n                Fail(message);\n            }\n\n            mut index: usize = 0usize;\n            while (index < left.Count()) {\n                if (left[index] != right[index]) {\n                    Fail(message);\n                }\n\n                index += 1usize;\n            }\n        \n}",
+      "implementation": "fn ExpectSequenceEqual<T>(left: T[], right: T[], message: string) {\n            if (left.Count() != right.Count())\n            {\n                Fail(message);\n            }\n\n            mut index: usize = 0usize;\n            while (index < left.Count())\n            {\n                if (left[index] != right[index])\n                {\n                    Fail(message);\n                }\n\n                index += 1usize;\n            }\n        \n}",
       "usage": "Std::Assert::ExpectSequenceEqual<T>(left, right, message)"
     },
     {
@@ -2630,7 +2630,7 @@
       "qualified": "Std::Assert::ExpectDictHasKey",
       "signature": "fn ExpectDictHasKey<K, V>(values: Dict<K, V>, key: K, message: string)",
       "visibility": "public",
-      "line": 227,
+      "line": 293,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictHasKey condition and report the supplied diagnostic on failure.",
@@ -2687,7 +2687,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectDictHasKey<K, V>(values: Dict<K, V>, key: K, message: string) {\n            if (not values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectDictHasKey<K, V>(values: Dict<K, V>, key: K, message: string) {\n            if (not values.ContainsKey(key))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectDictHasKey<K, V>(values, key, message)"
     },
     {
@@ -2699,7 +2699,7 @@
       "qualified": "Std::Assert::ExpectDictHasKey",
       "signature": "fn ExpectDictHasKey<V>(values: Dict<string, V>, key: string, message: string)",
       "visibility": "public",
-      "line": 233,
+      "line": 301,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictHasKey condition and report the supplied diagnostic on failure.",
@@ -2755,7 +2755,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectDictHasKey<V>(values: Dict<string, V>, key: string, message: string) {\n            if (not values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectDictHasKey<V>(values: Dict<string, V>, key: string, message: string) {\n            if (not values.ContainsKey(key))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectDictHasKey<V>(values, key, message)"
     },
     {
@@ -2767,7 +2767,7 @@
       "qualified": "Std::Assert::ExpectDictMissingKey",
       "signature": "fn ExpectDictMissingKey<K, V>(values: Dict<K, V>, key: K, message: string)",
       "visibility": "public",
-      "line": 239,
+      "line": 309,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictMissingKey condition and report the supplied diagnostic on failure.",
@@ -2824,7 +2824,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectDictMissingKey<K, V>(values: Dict<K, V>, key: K, message: string) {\n            if (values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectDictMissingKey<K, V>(values: Dict<K, V>, key: K, message: string) {\n            if (values.ContainsKey(key))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectDictMissingKey<K, V>(values, key, message)"
     },
     {
@@ -2836,7 +2836,7 @@
       "qualified": "Std::Assert::ExpectDictMissingKey",
       "signature": "fn ExpectDictMissingKey<V>(values: Dict<string, V>, key: string, message: string)",
       "visibility": "public",
-      "line": 245,
+      "line": 317,
       "modifiers": [],
       "description": {
         "en": "Assert the declared DictMissingKey condition and report the supplied diagnostic on failure.",
@@ -2892,7 +2892,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectDictMissingKey<V>(values: Dict<string, V>, key: string, message: string) {\n            if (values.ContainsKey(key)) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectDictMissingKey<V>(values: Dict<string, V>, key: string, message: string) {\n            if (values.ContainsKey(key))\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectDictMissingKey<V>(values, key, message)"
     },
     {
@@ -2904,7 +2904,7 @@
       "qualified": "Std::Assert::ExpectTreeCount",
       "signature": "fn ExpectTreeCount<K, V>(values: Tree<K, V>, expectedCount: usize, message: string)",
       "visibility": "public",
-      "line": 251,
+      "line": 325,
       "modifiers": [],
       "description": {
         "en": "Assert the declared TreeCount condition and report the supplied diagnostic on failure.",
@@ -2961,7 +2961,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn ExpectTreeCount<K, V>(values: Tree<K, V>, expectedCount: usize, message: string) {\n            if (values.Count() != expectedCount) {\n                Fail(message);\n            }\n        \n}",
+      "implementation": "fn ExpectTreeCount<K, V>(values: Tree<K, V>, expectedCount: usize, message: string) {\n            if (values.Count() != expectedCount)\n            {\n                Fail(message);\n            }\n        \n}",
       "usage": "Std::Assert::ExpectTreeCount<K, V>(values, expectedCount, message)"
     },
     {
@@ -2973,7 +2973,7 @@
       "qualified": "Std::Assert::Todo",
       "signature": "fn Todo(message: string)",
       "visibility": "public",
-      "line": 257,
+      "line": 333,
       "modifiers": [],
       "description": {
         "en": "Report the explicitly unfinished execution path.",

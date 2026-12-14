@@ -2,7 +2,7 @@
   "name": "Benchmark",
   "baseline": "0.21.2",
   "sourcePath": "std/Benchmark.wio",
-  "sourceSha256": "a49d96fd6f2a8cecd799751a0a9825381450f99408ce474441004ac692e743f2",
+  "sourceSha256": "99036760e2261e51ceb0d0844ae6af480ac392c014eb68716e6444477fcf8895",
   "overview": {
     "en": "Monotonic timing, observable input/output sinks, calibration, statistics, process-memory observations and benchmark report construction.",
     "tr": "Monoton zamanlama, gözlemlenebilir girdi/çıktı, kalibrasyon, istatistik, process bellek gözlemi ve benchmark raporu üretimi."
@@ -78,7 +78,7 @@
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
         "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::MemorySnapshot)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::MemorySnapshot)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -258,7 +258,7 @@
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
         "tr": "Nominal değer türü. Alan/oluşturmaya bakın; değer depolama kopyası object handle paylaşımından farklıdır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::AllocationSnapshot)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::AllocationSnapshot)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -542,7 +542,7 @@
         "en": "Read the module's current monotonic/time instant in its declared representation.",
         "tr": "Modülün mevcut monoton/zaman anını bildirilen gösterimde okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::Now)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::Now)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -574,7 +574,7 @@
         "en": "Consume the declared input or publish a benchmark sink according to the owner.",
         "tr": "Sahibine göre bildirilen girdiyi tüketir veya benchmark sink yayımlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::Consume)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::Consume)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -618,7 +618,7 @@
         "en": "Supply the declared runtime input/read operation according to the module.",
         "tr": "Modüle göre bildirilen runtime girdi/okuma işlemini sağlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::InputU64)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::InputU64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -662,7 +662,7 @@
         "en": "Supply the declared runtime input/read operation according to the module.",
         "tr": "Modüle göre bildirilen runtime girdi/okuma işlemini sağlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::InputI64)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::InputI64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -706,7 +706,7 @@
         "en": "Supply the declared runtime input/read operation according to the module.",
         "tr": "Modüle göre bildirilen runtime girdi/okuma işlemini sağlar."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::InputF64)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::InputF64)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -750,7 +750,7 @@
         "en": "Observe process memory counters where the platform supports them.",
         "tr": "Platform destekliyorsa process bellek sayaçlarını gözler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::Memory)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::Memory)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -782,7 +782,7 @@
         "en": "Test whether allocation diagnostics are available for this build.",
         "tr": "Bu build'de allocation tanılamasının bulunmasını denetler."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::AllocationAvailable)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::AllocationAvailable)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -814,7 +814,7 @@
         "en": "Begin an explicitly instrumented allocation observation window.",
         "tr": "Açık ölçümlenmiş allocation gözlem penceresini başlatır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::BeginAllocations)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::BeginAllocations)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -846,7 +846,7 @@
         "en": "Read the allocation diagnostic snapshot.",
         "tr": "Allocation tanı snapshot'ını okur."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::Allocations)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::Allocations)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -878,7 +878,7 @@
         "en": "End the allocation diagnostic window.",
         "tr": "Allocation tanı penceresini bitirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::EndAllocations)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::EndAllocations)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -910,7 +910,7 @@
         "en": "Execute the benchmark callback under the declared measurement contract.",
         "tr": "Benchmark callback'ini ölçüm sözleşmesiyle yürütür."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::Execute)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::Execute)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1003,13 +1003,13 @@
       "qualified": "Std::Benchmark::FingerprintNative",
       "signature": "fn FingerprintNative(path: string) -> string",
       "visibility": "public",
-      "line": 72,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Hash/identify the declared source/artifact inputs.",
         "tr": "Bildirilen kaynak/çıktı girdilerini hash'ler/kimliklendirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::Fingerprint)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::Fingerprint)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1047,13 +1047,13 @@
       "qualified": "Std::Benchmark::SelfFingerprintNative",
       "signature": "fn SelfFingerprintNative() -> string",
       "visibility": "public",
-      "line": 75,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Identify the running benchmark artifact.",
         "tr": "Çalışan benchmark çıktısını kimliklendirir."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::SelfFingerprint)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::SelfFingerprint)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1079,13 +1079,13 @@
       "qualified": "Std::Benchmark::EnvironmentNative",
       "signature": "fn EnvironmentNative() -> string",
       "visibility": "public",
-      "line": 78,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Capture the declared benchmark environment metadata.",
         "tr": "Benchmark ortam metadata'sını alır."
       },
-      "attributes": "[native, cpp::name(wio::runtime::benchmark::Environment)]",
+      "attributes": "[Native, CppName(wio::runtime::benchmark::Environment)]",
       "ownerKind": "realm",
       "ownerNative": false,
       "genericParameters": [],
@@ -1111,7 +1111,7 @@
       "qualified": "Std::Benchmark::Statistics",
       "signature": "component Statistics",
       "visibility": "public",
-      "line": 80,
+      "line": 79,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -1135,7 +1135,7 @@
       "qualified": "Std::Benchmark::Statistics::count",
       "signature": "count: usize",
       "visibility": "public",
-      "line": 82,
+      "line": 81,
       "modifiers": [
         "public"
       ],
@@ -1161,7 +1161,7 @@
       "qualified": "Std::Benchmark::Statistics::minimum",
       "signature": "minimum: f64",
       "visibility": "public",
-      "line": 83,
+      "line": 82,
       "modifiers": [
         "public"
       ],
@@ -1187,7 +1187,7 @@
       "qualified": "Std::Benchmark::Statistics::maximum",
       "signature": "maximum: f64",
       "visibility": "public",
-      "line": 84,
+      "line": 83,
       "modifiers": [
         "public"
       ],
@@ -1213,7 +1213,7 @@
       "qualified": "Std::Benchmark::Statistics::mean",
       "signature": "mean: f64",
       "visibility": "public",
-      "line": 85,
+      "line": 84,
       "modifiers": [
         "public"
       ],
@@ -1239,7 +1239,7 @@
       "qualified": "Std::Benchmark::Statistics::median",
       "signature": "median: f64",
       "visibility": "public",
-      "line": 86,
+      "line": 85,
       "modifiers": [
         "public"
       ],
@@ -1265,7 +1265,7 @@
       "qualified": "Std::Benchmark::Statistics::p90",
       "signature": "p90: f64",
       "visibility": "public",
-      "line": 87,
+      "line": 86,
       "modifiers": [
         "public"
       ],
@@ -1291,7 +1291,7 @@
       "qualified": "Std::Benchmark::Statistics::p95",
       "signature": "p95: f64",
       "visibility": "public",
-      "line": 88,
+      "line": 87,
       "modifiers": [
         "public"
       ],
@@ -1317,7 +1317,7 @@
       "qualified": "Std::Benchmark::Statistics::p99",
       "signature": "p99: f64",
       "visibility": "public",
-      "line": 89,
+      "line": 88,
       "modifiers": [
         "public"
       ],
@@ -1343,7 +1343,7 @@
       "qualified": "Std::Benchmark::Statistics::standardDeviation",
       "signature": "standardDeviation: f64",
       "visibility": "public",
-      "line": 90,
+      "line": 89,
       "modifiers": [
         "public"
       ],
@@ -1369,7 +1369,7 @@
       "qualified": "Std::Benchmark::Statistics::medianAbsoluteDeviation",
       "signature": "medianAbsoluteDeviation: f64",
       "visibility": "public",
-      "line": 91,
+      "line": 90,
       "modifiers": [
         "public"
       ],
@@ -1395,7 +1395,7 @@
       "qualified": "Std::Benchmark::Statistics::standardError",
       "signature": "standardError: f64",
       "visibility": "public",
-      "line": 92,
+      "line": 91,
       "modifiers": [
         "public"
       ],
@@ -1421,7 +1421,7 @@
       "qualified": "Std::Benchmark::Statistics::mean95Low",
       "signature": "mean95Low: f64",
       "visibility": "public",
-      "line": 93,
+      "line": 92,
       "modifiers": [
         "public"
       ],
@@ -1447,7 +1447,7 @@
       "qualified": "Std::Benchmark::Statistics::mean95High",
       "signature": "mean95High: f64",
       "visibility": "public",
-      "line": 94,
+      "line": 93,
       "modifiers": [
         "public"
       ],
@@ -1473,7 +1473,7 @@
       "qualified": "Std::Benchmark::Statistics::relativeRange",
       "signature": "relativeRange: f64",
       "visibility": "public",
-      "line": 95,
+      "line": 94,
       "modifiers": [
         "public"
       ],
@@ -1499,7 +1499,7 @@
       "qualified": "Std::Benchmark::Statistics::relativeDrift",
       "signature": "relativeDrift: f64",
       "visibility": "public",
-      "line": 96,
+      "line": 95,
       "modifiers": [
         "public"
       ],
@@ -1525,7 +1525,7 @@
       "qualified": "Std::Benchmark::Statistics::stable",
       "signature": "stable: bool",
       "visibility": "public",
-      "line": 97,
+      "line": 96,
       "modifiers": [
         "public"
       ],
@@ -1551,7 +1551,7 @@
       "qualified": "Std::Benchmark::Report",
       "signature": "object Report",
       "visibility": "public",
-      "line": 100,
+      "line": 99,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1575,7 +1575,7 @@
       "qualified": "Std::Benchmark::Report::label",
       "signature": "label: string",
       "visibility": "private",
-      "line": 102,
+      "line": 101,
       "modifiers": [
         "private"
       ],
@@ -1601,7 +1601,7 @@
       "qualified": "Std::Benchmark::Report::samples",
       "signature": "samples: f64[]",
       "visibility": "private",
-      "line": 103,
+      "line": 102,
       "modifiers": [
         "private"
       ],
@@ -1627,7 +1627,7 @@
       "qualified": "Std::Benchmark::Report::statistics",
       "signature": "statistics: Statistics",
       "visibility": "private",
-      "line": 104,
+      "line": 103,
       "modifiers": [
         "private"
       ],
@@ -1653,7 +1653,7 @@
       "qualified": "Std::Benchmark::Report::iterations",
       "signature": "iterations: usize",
       "visibility": "private",
-      "line": 105,
+      "line": 104,
       "modifiers": [
         "private"
       ],
@@ -1679,7 +1679,7 @@
       "qualified": "Std::Benchmark::Report::checksum",
       "signature": "checksum: u64",
       "visibility": "private",
-      "line": 106,
+      "line": 105,
       "modifiers": [
         "private"
       ],
@@ -1705,7 +1705,7 @@
       "qualified": "Std::Benchmark::Report::OnConstruct",
       "signature": "fn OnConstruct(label: string, samples: f64[], statistics: Statistics, iterations: usize, checksum: u64)",
       "visibility": "public",
-      "line": 108,
+      "line": 107,
       "modifiers": [
         "public"
       ],
@@ -1795,7 +1795,7 @@
       "qualified": "Std::Benchmark::Report::Name",
       "signature": "fn Name() -> string",
       "visibility": "public",
-      "line": 118,
+      "line": 116,
       "modifiers": [
         "public"
       ],
@@ -1829,7 +1829,7 @@
       "qualified": "Std::Benchmark::Report::Samples",
       "signature": "fn Samples() -> f64[]",
       "visibility": "public",
-      "line": 123,
+      "line": 121,
       "modifiers": [
         "public"
       ],
@@ -1863,7 +1863,7 @@
       "qualified": "Std::Benchmark::Report::Summary",
       "signature": "fn Summary() -> Statistics",
       "visibility": "public",
-      "line": 128,
+      "line": 126,
       "modifiers": [
         "public"
       ],
@@ -1897,7 +1897,7 @@
       "qualified": "Std::Benchmark::Report::NanosecondsPerOperation",
       "signature": "fn NanosecondsPerOperation() -> f64",
       "visibility": "public",
-      "line": 133,
+      "line": 131,
       "modifiers": [
         "public"
       ],
@@ -1931,7 +1931,7 @@
       "qualified": "Std::Benchmark::Report::Checksum",
       "signature": "fn Checksum() -> u64",
       "visibility": "public",
-      "line": 138,
+      "line": 136,
       "modifiers": [
         "public"
       ],
@@ -1965,7 +1965,7 @@
       "qualified": "Std::Benchmark::Report::Operations",
       "signature": "fn Operations() -> usize",
       "visibility": "public",
-      "line": 143,
+      "line": 141,
       "modifiers": [
         "public"
       ],
@@ -1999,7 +1999,7 @@
       "qualified": "Std::Benchmark::Failure",
       "signature": "fn Failure<T>(message: string) -> Std::Result<T>",
       "visibility": "public",
-      "line": 149,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Return the declared failure payload/context.",
@@ -2045,7 +2045,7 @@
       "qualified": "Std::Benchmark::BeginAllocations",
       "signature": "fn BeginAllocations() -> Std::UnitResult",
       "visibility": "public",
-      "line": 154,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Begin an explicitly instrumented allocation observation window.",
@@ -2065,7 +2065,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn BeginAllocations() -> Std::UnitResult {\n            // Prepare success transport BEFORE opening the diagnostic window.\n            // Returning this handle must not count the Result allocation itself.\n            let success = Std::OkUnit();\n            if (not AllocationAvailable())\n            {\n                return Failure<Std::ResultUnit>(\"Allocation diagnostics are not enabled in this executable.\");\n            }\n\n            if (not BeginAllocationsNative())\n            {\n                return Failure<Std::ResultUnit>(\"Allocation window is active or still owns live allocations.\");\n            }\n\n            return success;\n        \n}",
+      "implementation": "fn BeginAllocations() -> Std::UnitResult {\n            // Prepare success transport BEFORE opening the diagnostic window.\n            // Returning this handle must not count the Result allocation itself.\n            let success = Std::OkUnit();\n            if (not AllocationAvailable()) return Failure<Std::ResultUnit>(\"Allocation diagnostics are not enabled in this executable.\");\n\n            if (not BeginAllocationsNative())\n            {\n                return Failure<Std::ResultUnit>(\"Allocation window is active or still owns live allocations.\");\n            }\n\n            return success;\n        \n}",
       "usage": "Std::Benchmark::BeginAllocations()"
     },
     {
@@ -2077,7 +2077,7 @@
       "qualified": "Std::Benchmark::Execute",
       "signature": "fn Execute(program: string, args: string[], cwd: string, timeoutMs: i64, outputLimit: usize, cpu: i32) -> Std::Result<Json::Value>",
       "visibility": "public",
-      "line": 172,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Execute the benchmark callback under the declared measurement contract.",
@@ -2176,7 +2176,7 @@
       "qualified": "Std::Benchmark::Fingerprint",
       "signature": "fn Fingerprint(path: string) -> Std::Result<Json::Value>",
       "visibility": "public",
-      "line": 178,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Hash/identify the declared source/artifact inputs.",
@@ -2220,7 +2220,7 @@
       "qualified": "Std::Benchmark::Environment",
       "signature": "fn Environment() -> Std::Result<Json::Value>",
       "visibility": "public",
-      "line": 191,
+      "line": 185,
       "modifiers": [],
       "description": {
         "en": "Capture the declared benchmark environment metadata.",
@@ -2252,7 +2252,7 @@
       "qualified": "Std::Benchmark::Sorted",
       "signature": "fn Sorted(values: f64[]) -> f64[]",
       "visibility": "public",
-      "line": 197,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Produce an ordered copy of the declared values.",
@@ -2296,7 +2296,7 @@
       "qualified": "Std::Benchmark::Percentile",
       "signature": "fn Percentile(values: f64[], fraction: f64) -> Std::Result<f64>",
       "visibility": "public",
-      "line": 209,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Compute the declared sample percentile.",
@@ -2339,7 +2339,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Percentile(values: f64[], fraction: f64) -> Std::Result<f64> {\n            if (values.Count() == 0usize or values.Count() > 10000usize\n                or not Math::IsFinite(fraction) or fraction < 0.0 or fraction > 1.0)\n            {\n                return Failure<f64>(\"Require 1..10000 samples and a finite quantile in [0,1].\");\n            }\n\n            for (value in values)\n            {\n                if (not Math::IsFinite(value) or value <= 0.0) return Failure<f64>(\"Invalid sample.\");\n            }\n\n            return Std::Ok(QuantileSorted(Sorted(values), fraction));\n        \n}",
+      "implementation": "fn Percentile(values: f64[], fraction: f64) -> Std::Result<f64> {\n            if (values.Count() == 0usize or values.Count() > 10000usize or\n                not Math::IsFinite(fraction) or fraction < 0.0 or fraction > 1.0)\n            {\n                return Failure<f64>(\"Require 1..10000 samples and a finite quantile in [0,1].\");\n            }\n\n            for (value in values)\n            {\n                if (not Math::IsFinite(value) or value <= 0.0) return Failure<f64>(\"Invalid sample.\");\n            }\n\n            return Std::Ok(QuantileSorted(Sorted(values), fraction));\n        \n}",
       "usage": "Std::Benchmark::Percentile(values, fraction)"
     },
     {
@@ -2351,7 +2351,7 @@
       "qualified": "Std::Benchmark::QuantileSorted",
       "signature": "fn QuantileSorted(values: f64[], fraction: f64) -> f64",
       "visibility": "public",
-      "line": 225,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Compute a quantile from already ordered observations.",
@@ -2406,7 +2406,7 @@
       "qualified": "Std::Benchmark::AnalyzeWithLimits",
       "signature": "fn AnalyzeWithLimits(values: f64[], maximumRange: f64, maximumDrift: f64) -> Std::Result<Statistics>",
       "visibility": "public",
-      "line": 234,
+      "line": 228,
       "modifiers": [],
       "description": {
         "en": "Compute statistics and apply the explicit qualification limits.",
@@ -2460,7 +2460,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn AnalyzeWithLimits(values: f64[], maximumRange: f64, maximumDrift: f64) -> Std::Result<Statistics> {\n            if (values.Count() < 3usize or values.Count() > 10000usize)\n            {\n                return Failure<Statistics>(\"Require 3..10000 samples.\");\n            }\n\n            if (not Math::IsFinite(maximumRange) or not Math::IsFinite(maximumDrift)\n                or maximumRange <= 0.0 or maximumDrift <= 0.0)\n            {\n                return Failure<Statistics>(\"Stability limits must be finite and positive.\");\n            }\n\n            mut summary = Statistics();\n            summary.count = values.Count();\n            mut mean = 0.0;\n            mut m2 = 0.0;\n            mut count = 0.0;\n            for (value in values)\n            {\n                if (not Math::IsFinite(value) or value <= 0.0)\n                {\n                    return Failure<Statistics>(\"Samples must be finite positive nanosecond durations.\");\n                }\n\n                count += 1.0;\n                let delta = value - mean;\n                mean += delta / count;\n                m2 += delta * (value - mean);\n            }\n\n            let sorted = Sorted(values);\n            summary.minimum = sorted[0usize];\n            summary.maximum = sorted[sorted.Count() - 1usize];\n            summary.mean = mean;\n            summary.median = QuantileSorted(sorted, 0.5);\n            summary.p90 = QuantileSorted(sorted, 0.90);\n            summary.p95 = QuantileSorted(sorted, 0.95);\n            summary.p99 = QuantileSorted(sorted, 0.99);\n            summary.standardDeviation = Math::Sqrt(m2 / (count - 1.0));\n            summary.standardError = summary.standardDeviation / Math::Sqrt(count);\n            summary.mean95Low = mean - 1.96 * summary.standardError;\n            summary.mean95High = mean + 1.96 * summary.standardError;\n            summary.relativeRange = (summary.maximum - summary.minimum) / summary.median;\n            mut deviations: f64[] = [];\n            mut early: f64[] = [];\n            mut late: f64[] = [];\n            let half = values.Count() / 2usize;\n            for (index in 0usize..<values.Count())\n            {\n                deviations.Push(Math::Abs(values[index] - summary.median));\n                if (index < half)\n                {\n                    early.Push(values[index]);\n                }\n\n                if (index >= values.Count() - half)\n                {\n                    late.Push(values[index]);\n                }\n            }\n\n            summary.medianAbsoluteDeviation = QuantileSorted(Sorted(deviations), 0.5);\n            summary.relativeDrift = Math::Abs(QuantileSorted(Sorted(early), 0.5)\n                - QuantileSorted(Sorted(late), 0.5)) / summary.median;\n            summary.stable = summary.relativeRange <= maximumRange and summary.relativeDrift <= maximumDrift;\n            if (not Math::IsFinite(summary.standardDeviation) or not Math::IsFinite(summary.mean95High))\n            {\n                return Failure<Statistics>(\"Sample magnitude overflows statistics.\");\n            }\n\n            return Std::Ok(summary);\n        \n}",
+      "implementation": "fn AnalyzeWithLimits(values: f64[], maximumRange: f64, maximumDrift: f64) -> Std::Result<Statistics> {\n            if (values.Count() < 3usize or values.Count() > 10000usize) return Failure<Statistics>(\"Require 3..10000 samples.\");\n\n            if (not Math::IsFinite(maximumRange) or not Math::IsFinite(maximumDrift) or\n                maximumRange <= 0.0 or maximumDrift <= 0.0)\n            {\n                return Failure<Statistics>(\"Stability limits must be finite and positive.\");\n            }\n\n            mut summary = Statistics();\n            summary.count = values.Count();\n            mut mean = 0.0;\n            mut m2 = 0.0;\n            mut count = 0.0;\n            for (value in values)\n            {\n                if (not Math::IsFinite(value) or value <= 0.0)\n                {\n                    return Failure<Statistics>(\"Samples must be finite positive nanosecond durations.\");\n                }\n\n                count += 1.0;\n                let delta = value - mean;\n                mean += delta / count;\n                m2 += delta * (value - mean);\n            }\n\n            let sorted = Sorted(values);\n            summary.minimum = sorted[0usize];\n            summary.maximum = sorted[sorted.Count() - 1usize];\n            summary.mean = mean;\n            summary.median = QuantileSorted(sorted, 0.5);\n            summary.p90 = QuantileSorted(sorted, 0.90);\n            summary.p95 = QuantileSorted(sorted, 0.95);\n            summary.p99 = QuantileSorted(sorted, 0.99);\n            summary.standardDeviation = Math::Sqrt(m2 / (count - 1.0));\n            summary.standardError = summary.standardDeviation / Math::Sqrt(count);\n            summary.mean95Low = mean - 1.96 * summary.standardError;\n            summary.mean95High = mean + 1.96 * summary.standardError;\n            summary.relativeRange = (summary.maximum - summary.minimum) / summary.median;\n            mut deviations: f64[] = [];\n            mut early: f64[] = [];\n            mut late: f64[] = [];\n            let half = values.Count() / 2usize;\n            for (index in 0usize..<values.Count())\n            {\n                deviations.Push(Math::Abs(values[index] - summary.median));\n                if (index < half)\n                {\n                    early.Push(values[index]);\n                }\n\n                if (index >= values.Count() - half)\n                {\n                    late.Push(values[index]);\n                }\n            }\n\n            summary.medianAbsoluteDeviation = QuantileSorted(Sorted(deviations), 0.5);\n            summary.relativeDrift = Math::Abs(QuantileSorted(Sorted(early), 0.5)\n                - QuantileSorted(Sorted(late), 0.5)) / summary.median;\n            summary.stable = summary.relativeRange <= maximumRange and summary.relativeDrift <= maximumDrift;\n            if (not Math::IsFinite(summary.standardDeviation) or not Math::IsFinite(summary.mean95High))\n            {\n                return Failure<Statistics>(\"Sample magnitude overflows statistics.\");\n            }\n\n            return Std::Ok(summary);\n        \n}",
       "usage": "Std::Benchmark::AnalyzeWithLimits(values, maximumRange, maximumDrift)"
     },
     {
@@ -2472,7 +2472,7 @@
       "qualified": "Std::Benchmark::Analyze",
       "signature": "fn Analyze(values: f64[]) -> Std::Result<Statistics>",
       "visibility": "public",
-      "line": 308,
+      "line": 299,
       "modifiers": [],
       "description": {
         "en": "Compute descriptive benchmark statistics.",
@@ -2514,9 +2514,9 @@
       "name": "Run",
       "owner": "Std::Benchmark",
       "qualified": "Std::Benchmark::Run",
-      "signature": "fn Run(name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64) -> Std::Result<Report>",
+      "signature": "fn Run( name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64 ) -> Std::Result<Report>",
       "visibility": "public",
-      "line": 313,
+      "line": 304,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
@@ -2603,7 +2603,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Run(name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64) -> Std::Result<Report> {\n            if (iterations == 0usize or warmups > 10000usize or repetitions < 3usize or repetitions > 10000usize)\n            {\n                return Failure<Report>(\"Invalid benchmark iterations/warmups/repetitions.\");\n            }\n\n            mut samples: f64[] = [];\n            for (round in 0usize..<warmups + repetitions)\n            {\n                let start = Now();\n                let actual = action(Input(iterations fit u64) fit usize);\n                Consume(actual);\n                let elapsed = Now() - start;\n                if (actual != expected) return Failure<Report>(\"Benchmark checksum mismatch: \" + name);\n                if (elapsed <= 0) return Failure<Report>(\"Workload is below clock resolution; increase iterations.\");\n                if (round >= warmups)\n                {\n                    samples.Push(elapsed fit f64);\n                }\n            }\n\n            let summary = Analyze(samples);\n            if (summary.IsError()) return Std::Err<Report>(summary.ErrorValue());\n            return Std::Ok(Report(name, samples, summary.Value(), iterations, expected));\n        \n}",
+      "implementation": "fn Run( name: string, iterations: usize, warmups: usize, repetitions: usize, action: fn(usize) -> u64, expected: u64 ) -> Std::Result<Report> {\n            if (iterations == 0usize or warmups > 10000usize or repetitions < 3usize or repetitions > 10000usize)\n            {\n                return Failure<Report>(\"Invalid benchmark iterations/warmups/repetitions.\");\n            }\n\n            mut samples: f64[] = [];\n            for (round in 0usize..<warmups + repetitions)\n            {\n                let start = Now();\n                let actual = action(Input(iterations fit u64) fit usize);\n                Consume(actual);\n                let elapsed = Now() - start;\n                if (actual != expected) return Failure<Report>(\"Benchmark checksum mismatch: \" + name);\n                if (elapsed <= 0) return Failure<Report>(\"Workload is below clock resolution; increase iterations.\");\n                if (round >= warmups)\n                {\n                    samples.Push(elapsed fit f64);\n                }\n            }\n\n            let summary = Analyze(samples);\n            if (summary.IsError()) return Std::Err<Report>(summary.ErrorValue());\n            return Std::Ok(Report(name, samples, summary.Value(), iterations, expected));\n        \n}",
       "usage": "Std::Benchmark::Run(name, iterations, warmups, repetitions, action, expected)"
     },
     {
@@ -2615,7 +2615,7 @@
       "qualified": "Std::Benchmark::Calibrate",
       "signature": "fn Calibrate(action: fn(usize) -> u64, targetNanoseconds: i64, maximumIterations: usize) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 341,
+      "line": 338,
       "modifiers": [],
       "description": {
         "en": "Select a workload repetition count under the target measurement duration.",
@@ -2669,7 +2669,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Calibrate(action: fn(usize) -> u64, targetNanoseconds: i64, maximumIterations: usize) -> Std::Result<usize> {\n            if (targetNanoseconds < 1 or maximumIterations < 1usize)\n            {\n                return Failure<usize>(\"Calibration target and maximum iterations must be positive.\");\n            }\n\n            mut iterations = 1usize;\n            while (true)\n            {\n                let start = Now();\n                let checksum = action(Input(iterations fit u64) fit usize);\n                Consume(checksum);\n                let elapsed = Now() - start;\n                if (elapsed >= targetNanoseconds) return Std::Ok(iterations);\n                if (iterations >= maximumIterations)\n                {\n                    return Failure<usize>(\"Calibration hit maximum iterations before target duration.\");\n                }\n\n                iterations = iterations > maximumIterations / 2usize ? maximumIterations : iterations * 2usize;\n            }\n\n            return Failure<usize>(\"Calibration did not complete.\");\n        \n}",
+      "implementation": "fn Calibrate(action: fn(usize) -> u64, targetNanoseconds: i64, maximumIterations: usize) -> Std::Result<usize> {\n            if (targetNanoseconds < 1 or maximumIterations < 1usize)\n            {\n                return Failure<usize>(\"Calibration target and maximum iterations must be positive.\");\n            }\n\n            mut iterations = 1usize;\n            while (true)\n            {\n                let start = Now();\n                let checksum = action(Input(iterations fit u64) fit usize);\n                Consume(checksum);\n                let elapsed = Now() - start;\n                if (elapsed >= targetNanoseconds) return Std::Ok(iterations);\n                if (iterations >= maximumIterations) return Failure<usize>(\"Calibration hit maximum iterations before target duration.\");\n\n                iterations = iterations > maximumIterations / 2usize ? maximumIterations : iterations * 2usize;\n            }\n\n            return Failure<usize>(\"Calibration did not complete.\");\n        \n}",
       "usage": "Std::Benchmark::Calibrate(action, targetNanoseconds, maximumIterations)"
     },
     {
@@ -2681,7 +2681,7 @@
       "qualified": "Std::Benchmark::SummaryJson",
       "signature": "fn SummaryJson(summary: Statistics) -> Json::Value",
       "visibility": "public",
-      "line": 368,
+      "line": 361,
       "modifiers": [],
       "description": {
         "en": "Serialize the declared benchmark observation/report as JSON.",
@@ -2725,7 +2725,7 @@
       "qualified": "Std::Benchmark::Protocol",
       "signature": "fn Protocol(elapsedNanoseconds: i64, operations: u64, checksum: u64) -> string",
       "visibility": "public",
-      "line": 390,
+      "line": 383,
       "modifiers": [],
       "description": {
         "en": "Construct the declared machine-readable benchmark protocol record.",
@@ -2791,7 +2791,7 @@
       "qualified": "Std::Benchmark::ReportJson",
       "signature": "fn ReportJson(report: Report) -> Json::Value",
       "visibility": "public",
-      "line": 400,
+      "line": 393,
       "modifiers": [],
       "description": {
         "en": "Serialize the declared benchmark observation/report as JSON.",
@@ -2835,7 +2835,7 @@
       "qualified": "Std::Benchmark::MemoryJson",
       "signature": "fn MemoryJson(snapshot: MemorySnapshot) -> Json::Value",
       "visibility": "public",
-      "line": 418,
+      "line": 411,
       "modifiers": [],
       "description": {
         "en": "Serialize the declared benchmark observation/report as JSON.",
@@ -2879,7 +2879,7 @@
       "qualified": "Std::Benchmark::AllocationJson",
       "signature": "fn AllocationJson(snapshot: AllocationSnapshot) -> Json::Value",
       "visibility": "public",
-      "line": 428,
+      "line": 421,
       "modifiers": [],
       "description": {
         "en": "Serialize the declared benchmark observation/report as JSON.",
@@ -2923,7 +2923,7 @@
       "qualified": "Std::MemorySnapshot",
       "signature": "type MemorySnapshot = Benchmark::MemorySnapshot",
       "visibility": "public",
-      "line": 449,
+      "line": 443,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2947,7 +2947,7 @@
       "qualified": "Std::AllocationSnapshot",
       "signature": "type AllocationSnapshot = Benchmark::AllocationSnapshot",
       "visibility": "public",
-      "line": 450,
+      "line": 445,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2971,7 +2971,7 @@
       "qualified": "Std::BenchmarkStatistics",
       "signature": "type BenchmarkStatistics = Benchmark::Statistics",
       "visibility": "public",
-      "line": 451,
+      "line": 447,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2995,7 +2995,7 @@
       "qualified": "Std::BenchmarkReport",
       "signature": "type BenchmarkReport = Benchmark::Report",
       "visibility": "public",
-      "line": 452,
+      "line": 449,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

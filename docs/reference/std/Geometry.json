@@ -2,7 +2,7 @@
   "name": "Geometry",
   "baseline": "0.21.2",
   "sourcePath": "std/Geometry.wio",
-  "sourceSha256": "993b3119da0b1c7ca6b6db6be8fe20b201f7550f88f78625b0f9e28838754426",
+  "sourceSha256": "80b244d53e3d865a8c5bd83da177696ae34798dd9855eda8d8dd539a94527caa",
   "overview": {
     "en": "Point, size, rectangle and color values with containment/intersection and RGBA packing helpers.",
     "tr": "Point, size, rectangle ve color değerleri; içerme/kesişim ve RGBA paketleme yardımcıları."
@@ -46,7 +46,7 @@
       "qualified": "Std::Geometry",
       "signature": "realm Geometry",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Geometry::Point",
       "signature": "component Point",
       "visibility": "public",
-      "line": 3,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -94,8 +94,10 @@
       "qualified": "Std::Geometry::Point::x",
       "signature": "x: f64",
       "visibility": "public",
-      "line": 4,
-      "modifiers": [],
+      "line": 7,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -118,8 +120,10 @@
       "qualified": "Std::Geometry::Point::y",
       "signature": "y: f64",
       "visibility": "public",
-      "line": 5,
-      "modifiers": [],
+      "line": 8,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -140,15 +144,17 @@
       "name": "OnConstruct",
       "owner": "Std::Geometry::Point",
       "qualified": "Std::Geometry::Point::OnConstruct",
-      "signature": "OnConstruct(x: f64, y: f64)",
+      "signature": "fn OnConstruct(x: f64, y: f64)",
       "visibility": "public",
-      "line": 6,
-      "modifiers": [],
+      "line": 10,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -185,7 +191,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(x: f64, y: f64) {\n self.x = x; self.y = y; \n}",
+      "implementation": "fn OnConstruct(x: f64, y: f64) {\n                self.x = x;\n                self.y = y;\n            \n}",
       "usage": "Std::Geometry::Point(x, y)"
     },
     {
@@ -197,7 +203,7 @@
       "qualified": "Std::Geometry::Size",
       "signature": "component Size",
       "visibility": "public",
-      "line": 9,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -221,8 +227,10 @@
       "qualified": "Std::Geometry::Size::width",
       "signature": "width: f64",
       "visibility": "public",
-      "line": 10,
-      "modifiers": [],
+      "line": 19,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -245,8 +253,10 @@
       "qualified": "Std::Geometry::Size::height",
       "signature": "height: f64",
       "visibility": "public",
-      "line": 11,
-      "modifiers": [],
+      "line": 20,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -267,15 +277,17 @@
       "name": "OnConstruct",
       "owner": "Std::Geometry::Size",
       "qualified": "Std::Geometry::Size::OnConstruct",
-      "signature": "OnConstruct(width: f64, height: f64)",
+      "signature": "fn OnConstruct(width: f64, height: f64)",
       "visibility": "public",
-      "line": 12,
-      "modifiers": [],
+      "line": 22,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -312,7 +324,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(width: f64, height: f64) {\n self.width = width; self.height = height; \n}",
+      "implementation": "fn OnConstruct(width: f64, height: f64) {\n                self.width = width;\n                self.height = height;\n            \n}",
       "usage": "Std::Geometry::Size(width, height)"
     },
     {
@@ -324,7 +336,7 @@
       "qualified": "Std::Geometry::Rect",
       "signature": "component Rect",
       "visibility": "public",
-      "line": 15,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -348,8 +360,10 @@
       "qualified": "Std::Geometry::Rect::x",
       "signature": "x: f64",
       "visibility": "public",
-      "line": 16,
-      "modifiers": [],
+      "line": 31,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -372,8 +386,10 @@
       "qualified": "Std::Geometry::Rect::y",
       "signature": "y: f64",
       "visibility": "public",
-      "line": 17,
-      "modifiers": [],
+      "line": 32,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -396,8 +412,10 @@
       "qualified": "Std::Geometry::Rect::width",
       "signature": "width: f64",
       "visibility": "public",
-      "line": 18,
-      "modifiers": [],
+      "line": 33,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -420,8 +438,10 @@
       "qualified": "Std::Geometry::Rect::height",
       "signature": "height: f64",
       "visibility": "public",
-      "line": 19,
-      "modifiers": [],
+      "line": 34,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -442,15 +462,17 @@
       "name": "OnConstruct",
       "owner": "Std::Geometry::Rect",
       "qualified": "Std::Geometry::Rect::OnConstruct",
-      "signature": "OnConstruct(x: f64, y: f64, width: f64, height: f64)",
+      "signature": "fn OnConstruct(x: f64, y: f64, width: f64, height: f64)",
       "visibility": "public",
-      "line": 20,
-      "modifiers": [],
+      "line": 36,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -509,7 +531,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(x: f64, y: f64, width: f64, height: f64) {\n                self.x = x; self.y = y; self.width = width; self.height = height;\n            \n}",
+      "implementation": "fn OnConstruct(x: f64, y: f64, width: f64, height: f64) {\n                self.x = x;\n                self.y = y;\n                self.width = width;\n                self.height = height;\n            \n}",
       "usage": "Std::Geometry::Rect(x, y, width, height)"
     },
     {
@@ -521,7 +543,7 @@
       "qualified": "Std::Geometry::Contains",
       "signature": "fn Contains(rect: Rect, point: Point) -> bool",
       "visibility": "public",
-      "line": 25,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Test membership using the supported comparison contract.",
@@ -576,7 +598,7 @@
       "qualified": "Std::Geometry::Intersects",
       "signature": "fn Intersects(left: Rect, right: Rect) -> bool",
       "visibility": "public",
-      "line": 30,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Test overlap of the declared geometry values.",
@@ -631,7 +653,7 @@
       "qualified": "Std::Geometry::Color",
       "signature": "component Color",
       "visibility": "public",
-      "line": 35,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -655,8 +677,10 @@
       "qualified": "Std::Geometry::Color::r",
       "signature": "r: u8",
       "visibility": "public",
-      "line": 36,
-      "modifiers": [],
+      "line": 59,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -679,8 +703,10 @@
       "qualified": "Std::Geometry::Color::g",
       "signature": "g: u8",
       "visibility": "public",
-      "line": 37,
-      "modifiers": [],
+      "line": 60,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -703,8 +729,10 @@
       "qualified": "Std::Geometry::Color::b",
       "signature": "b: u8",
       "visibility": "public",
-      "line": 38,
-      "modifiers": [],
+      "line": 61,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -727,8 +755,10 @@
       "qualified": "Std::Geometry::Color::a",
       "signature": "a: u8",
       "visibility": "public",
-      "line": 39,
-      "modifiers": [],
+      "line": 62,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -749,15 +779,17 @@
       "name": "OnConstruct",
       "owner": "Std::Geometry::Color",
       "qualified": "Std::Geometry::Color::OnConstruct",
-      "signature": "OnConstruct(r: u8, g: u8, b: u8, a: u8)",
+      "signature": "fn OnConstruct(r: u8, g: u8, b: u8, a: u8)",
       "visibility": "public",
-      "line": 40,
-      "modifiers": [],
+      "line": 64,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -816,7 +848,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(r: u8, g: u8, b: u8, a: u8) {\n                self.r = r; self.g = g; self.b = b; self.a = a;\n            \n}",
+      "implementation": "fn OnConstruct(r: u8, g: u8, b: u8, a: u8) {\n                self.r = r;\n                self.g = g;\n                self.b = b;\n                self.a = a;\n            \n}",
       "usage": "Std::Geometry::Color(r, g, b, a)"
     },
     {
@@ -828,7 +860,7 @@
       "qualified": "Std::Geometry::Rgba",
       "signature": "fn Rgba(r: u8, g: u8, b: u8, a: u8) -> Color",
       "visibility": "public",
-      "line": 45,
+      "line": 73,
       "modifiers": [],
       "description": {
         "en": "Construct a color from explicit RGBA channels.",
@@ -893,7 +925,7 @@
         "en": "Returns Color directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Color döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Rgba(r: u8, g: u8, b: u8, a: u8) -> Color {\n return Color(r, g, b, a); \n}",
+      "implementation": "fn Rgba(r: u8, g: u8, b: u8, a: u8) -> Color {\n            return Color(r, g, b, a);\n        \n}",
       "usage": "Std::Geometry::Rgba(r, g, b, a)"
     },
     {
@@ -905,7 +937,7 @@
       "qualified": "Std::Geometry::Rgb",
       "signature": "fn Rgb(r: u8, g: u8, b: u8) -> Color",
       "visibility": "public",
-      "line": 46,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Construct a color from RGB channels using the declared alpha policy.",
@@ -959,7 +991,7 @@
         "en": "Returns Color directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Color döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Rgb(r: u8, g: u8, b: u8) -> Color {\n return Color(r, g, b, 255u8); \n}",
+      "implementation": "fn Rgb(r: u8, g: u8, b: u8) -> Color {\n            return Color(r, g, b, 255u8);\n        \n}",
       "usage": "Std::Geometry::Rgb(r, g, b)"
     },
     {
@@ -971,7 +1003,7 @@
       "qualified": "Std::Geometry::PackRgba",
       "signature": "fn PackRgba(value: Color) -> u32",
       "visibility": "public",
-      "line": 47,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Pack channels into the declared integer representation.",
@@ -1015,7 +1047,7 @@
       "qualified": "Std::Point",
       "signature": "type Point = Geometry::Point",
       "visibility": "public",
-      "line": 52,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1039,7 +1071,7 @@
       "qualified": "Std::Size",
       "signature": "type Size = Geometry::Size",
       "visibility": "public",
-      "line": 53,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1063,7 +1095,7 @@
       "qualified": "Std::Rect",
       "signature": "type Rect = Geometry::Rect",
       "visibility": "public",
-      "line": 54,
+      "line": 94,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1087,7 +1119,7 @@
       "qualified": "Std::Color",
       "signature": "type Color = Geometry::Color",
       "visibility": "public",
-      "line": 55,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

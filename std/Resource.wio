@@ -1,47 +1,56 @@
-realm Std {
-    realm Resource {
+realm Std
+{
+    realm Resource
+    {
         mut liveResourceCount: usize = 0usize;
 
-        object Borrowed<T> {
+        object Borrowed<T>
+        {
             private value: T;
 
-            OnConstruct(value: T) {
+            private fn OnConstruct(value: T)
+            {
                 self.value = value;
             }
 
-            public fn Value() -> T {
+            public fn Value() -> T
+            {
                 return self.value;
             }
         }
 
-        object Owned<T> {
+        object Owned<T>
+        {
             private value: T;
             private closer: fn(T);
             private disposed: bool;
 
-            OnConstruct(value: T, closer: fn(T)) {
+            private fn OnConstruct(value: T, closer: fn(T))
+            {
                 self.value = value;
                 self.closer = closer;
                 self.disposed = false;
                 liveResourceCount += 1usize;
             }
 
-            OnDestruct() {
-                if (not self.disposed) {
+            private fn OnDestruct()
+            {
+                if (not self.disposed)
+                {
                     self.disposed = true;
                     liveResourceCount -= 1usize;
                     self.closer(self.value);
                 }
             }
 
-            public fn IsDisposed() -> bool {
+            public fn IsDisposed() -> bool
+            {
                 return self.disposed;
             }
 
-            public fn Dispose() -> bool {
-                if (self.disposed) {
-                    return false;
-                }
+            public fn Dispose() -> bool
+            {
+                if (self.disposed) return false;
 
                 self.disposed = true;
                 liveResourceCount -= 1usize;
@@ -49,16 +58,20 @@ realm Std {
                 return true;
             }
 
-            public fn Value() -> T {
-                if (self.disposed) {
+            public fn Value() -> T
+            {
+                if (self.disposed)
+                {
                     Std::Panic("resource::Owned<T>.Value cannot access a disposed resource.");
                 }
 
                 return self.value;
             }
 
-            public fn Release() -> T {
-                if (self.disposed) {
+            public fn Release() -> T
+            {
+                if (self.disposed)
+                {
                     Std::Panic("resource::Owned<T>.Release cannot release a disposed resource.");
                 }
 
@@ -67,8 +80,10 @@ realm Std {
                 return self.value;
             }
 
-            public fn Borrow() -> Borrowed<T> {
-                if (self.disposed) {
+            public fn Borrow() -> Borrowed<T>
+            {
+                if (self.disposed)
+                {
                     Std::Panic("resource::Owned<T>.Borrow cannot borrow a disposed resource.");
                 }
 
@@ -76,18 +91,23 @@ realm Std {
             }
         }
 
-        fn MakeOwned<T>(value: T, closer: fn(T)) -> Owned<T> {
+        fn MakeOwned<T>(value: T, closer: fn(T)) -> Owned<T>
+        {
             return Owned<T>(value, closer);
         }
 
-        fn MakeBorrowed<T>(value: T) -> Borrowed<T> {
+        fn MakeBorrowed<T>(value: T) -> Borrowed<T>
+        {
             return Borrowed<T>(value);
         }
 
-        fn LiveResourceCount() -> usize {
+        fn LiveResourceCount() -> usize
+        {
             return liveResourceCount;
         }
     }
+
     type Borrowed<T> = Resource::Borrowed<T>;
+
     type Owned<T> = Resource::Owned<T>;
 }

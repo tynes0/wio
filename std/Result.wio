@@ -1,11 +1,13 @@
-realm Std {
+realm Std
+{
     using cpp::header("std_assert.h");
 
     [Native, CppName(wio::runtime::std_assert::Fail)]
     fn Panic(message: string);
 
     [Type(i32)]
-    enum ResultDomain {
+    enum ResultDomain
+    {
         none = 0,
         console = 1,
         io = 2,
@@ -16,7 +18,8 @@ realm Std {
     };
 
     [Type(i32)]
-    enum ResultCode {
+    enum ResultCode
+    {
         Unknown = 1,
         InvalidArgument = 2,
         OutOfRange = 3,
@@ -36,27 +39,34 @@ realm Std {
         WouldBlock = 17
     };
 
-    component ResultUnit {}
+    component ResultUnit
+    {
+    }
 
     flag ResultFailure;
 
-    component ResultError {
-        domain: ResultDomain;
-        code: i32;
-        nativeCode: i64;
-        message: string;
+    component ResultError
+    {
+        public domain: ResultDomain;
+        public code: i32;
+        public nativeCode: i64;
+        public message: string;
     }
 
-    extension ResultErrorMethods for ResultError {
-        public view fn Matches(domain: ResultDomain, code: i32) -> bool {
+    extension ResultErrorMethods for ResultError
+    {
+        public view fn Matches(domain: ResultDomain, code: i32) -> bool
+        {
             return self.domain == domain and self.code == code;
         }
 
-        public view fn Is(code: ResultCode) -> bool {
+        public view fn Is(code: ResultCode) -> bool
+        {
             return self.domain == ResultDomain::standard and self.code == code.Value();
         }
 
-        public view fn WithContext(context: string) -> ResultError {
+        public view fn WithContext(context: string) -> ResultError
+        {
             mut result = deref self;
             if (context == "") return result;
 
@@ -65,12 +75,14 @@ realm Std {
         }
     }
 
-    object Result<T> {
+    object Result<T>
+    {
         private ok: bool;
         private value: T;
         private error: ResultError;
 
-        public OnConstruct(value: T) {
+        public fn OnConstruct(value: T)
+        {
             self.ok = true;
             self.value = value;
             self.error = ResultError();
@@ -80,42 +92,46 @@ realm Std {
             self.error.message = "";
         }
 
-        public OnConstruct(error: ResultError, tag: ResultFailure) {
+        public fn OnConstruct(error: ResultError, tag: ResultFailure)
+        {
             self.ok = false;
             self.error = error;
         }
 
-        public fn IsOk() -> bool {
+        public fn IsOk() -> bool
+        {
             return self.ok;
         }
 
-        public fn IsError() -> bool {
+        public fn IsError() -> bool
+        {
             return not self.ok;
         }
 
-        public fn IsError(code: ResultCode) -> bool {
+        public fn IsError(code: ResultCode) -> bool
+        {
             return not self.ok and self.error.Is(code);
         }
 
-        public fn HasValue() -> bool {
+        public fn HasValue() -> bool
+        {
             return self.ok;
         }
 
-        public fn Value() -> T {
-            if (self.ok) {
-                return self.value;
-            }
+        public fn Value() -> T
+        {
+            if (self.ok) return self.value;
 
             Panic("Result<T> does not contain a success value.");
             return self.value;
         }
 
-        public fn Unwrap() -> T {
-            if (self.ok) {
-                return self.value;
-            }
+        public fn Unwrap() -> T
+        {
+            if (self.ok) return self.value;
 
-            if (self.error.message != "") {
+            if (self.error.message != "")
+            {
                 Panic(self.error.message);
             }
 
@@ -123,52 +139,50 @@ realm Std {
             return self.value;
         }
 
-        public fn ValueOr(fallback: T) -> T {
-            if (self.ok) {
-                return self.value;
-            }
+        public fn ValueOr(fallback: T) -> T
+        {
+            if (self.ok) return self.value;
 
             return fallback;
         }
 
-        public fn ErrorValue() -> ResultError {
+        public fn ErrorValue() -> ResultError
+        {
             return self.error;
         }
 
-        public fn Map<U>(transform: fn(T) -> U) -> Result<U> {
-            if (self.ok) {
-                return Std::Ok<U>(transform(self.value));
-            }
+        public fn Map<U>(transform: fn(T) -> U) -> Result<U>
+        {
+            if (self.ok) return Std::Ok<U>(transform(self.value));
 
             return Std::Err<U>(self.error);
         }
 
-        public fn MapError(transform: fn(ResultError) -> ResultError) -> Result<T> {
-            if (self.ok) {
-                return Std::Ok<T>(self.value);
-            }
+        public fn MapError(transform: fn(ResultError) -> ResultError) -> Result<T>
+        {
+            if (self.ok) return Std::Ok<T>(self.value);
 
             return Std::Err<T>(transform(self.error));
         }
 
-        public fn AndThen<U>(transform: fn(T) -> Result<U>) -> Result<U> {
-            if (self.ok) {
-                return transform(self.value);
-            }
+        public fn AndThen<U>(transform: fn(T) -> Result<U>) -> Result<U>
+        {
+            if (self.ok) return transform(self.value);
 
             return Std::Err<U>(self.error);
         }
 
-        public fn OrElse(recover: fn(ResultError) -> Result<T>) -> Result<T> {
-            if (self.ok) {
-                return Std::Ok<T>(self.value);
-            }
+        public fn OrElse(recover: fn(ResultError) -> Result<T>) -> Result<T>
+        {
+            if (self.ok) return Std::Ok<T>(self.value);
 
             return recover(self.error);
         }
 
-        public fn Inspect(action: fn(T)) -> Result<T> {
-            if (self.ok) {
+        public fn Inspect(action: fn(T)) -> Result<T>
+        {
+            if (self.ok)
+            {
                 action(self.value);
                 return Std::Ok<T>(self.value);
             }
@@ -176,8 +190,10 @@ realm Std {
             return Std::Err<T>(self.error);
         }
 
-        public fn InspectError(action: fn(ResultError)) -> Result<T> {
-            if (not self.ok) {
+        public fn InspectError(action: fn(ResultError)) -> Result<T>
+        {
+            if (not self.ok)
+            {
                 action(self.error);
                 return Std::Err<T>(self.error);
             }
@@ -187,17 +203,21 @@ realm Std {
     }
 
     type ResultValue<T> = Result<T>;
+
     type UnitResult = Result<ResultUnit>;
 
-    fn MakeResultError(code: ResultCode, message: string) -> ResultError {
+    fn MakeResultError(code: ResultCode, message: string) -> ResultError
+    {
         return MakeResultError(ResultDomain::standard, code.Value(), message);
     }
 
-    fn MakeResultError(code: ResultCode, nativeCode: i64, message: string) -> ResultError {
+    fn MakeResultError(code: ResultCode, nativeCode: i64, message: string) -> ResultError
+    {
         return MakeResultError(ResultDomain::standard, code.Value(), nativeCode, message);
     }
 
-    fn MakeResultError(domain: ResultDomain, code: i32, message: string) -> ResultError {
+    fn MakeResultError(domain: ResultDomain, code: i32, message: string) -> ResultError
+    {
         mut error = ResultError();
         error.domain = domain;
         error.code = code;
@@ -206,7 +226,8 @@ realm Std {
         return error;
     }
 
-    fn MakeResultError(domain: ResultDomain, code: i32, nativeCode: i64, message: string) -> ResultError {
+    fn MakeResultError(domain: ResultDomain, code: i32, nativeCode: i64, message: string) -> ResultError
+    {
         mut error = ResultError();
         error.domain = domain;
         error.code = code;
@@ -215,111 +236,137 @@ realm Std {
         return error;
     }
 
-    fn Ok<T>(value: T) -> Result<T> {
+    fn Ok<T>(value: T) -> Result<T>
+    {
         return Result<T>(value);
     }
 
-    fn OkUnit() -> UnitResult {
+    fn OkUnit() -> UnitResult
+    {
         return UnitResult(ResultUnit());
     }
 
-    fn Err<T>(error: ResultError) -> Result<T> {
+    fn Err<T>(error: ResultError) -> Result<T>
+    {
         return Result<T>(error, ResultFailure());
     }
 
-    fn ErrUnit(error: ResultError) -> UnitResult {
+    fn ErrUnit(error: ResultError) -> UnitResult
+    {
         return Err<ResultUnit>(error);
     }
 
-    fn OkResultValue<T>(value: T) -> Result<T> {
+    fn OkResultValue<T>(value: T) -> Result<T>
+    {
         return Ok<T>(value);
     }
 
-    fn OkUnitResult() -> UnitResult {
+    fn OkUnitResult() -> UnitResult
+    {
         return OkUnit();
     }
 
-    fn ErrResultValue<T>(error: ResultError) -> Result<T> {
+    fn ErrResultValue<T>(error: ResultError) -> Result<T>
+    {
         return Err<T>(error);
     }
 
-    fn Flatten<T>(nested: Result<Result<T> >) -> Result<T> {
-        if (nested.IsOk()) {
-            return nested.Value();
-        }
+    fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>
+    {
+        if (nested.IsOk()) return nested.Value();
 
         return Err<T>(nested.ErrorValue());
     }
 
-    fn ErrLike<T>(error: ResultError, typeHint: T) -> Result<T> {
+    fn ErrLike<T>(error: ResultError, typeHint: T) -> Result<T>
+    {
         return Err<T>(error);
     }
 
-    fn Collect<T>(values: Result<T>[]) -> Result<T[]> {
+    fn Collect<T>(values: Result<T>[]) -> Result<T[]>
+    {
         mut collected: T[] = [];
         collected.Reserve(values.Count());
-        for (value in values) {
-            if (value.IsError()) {
-                return ErrLike(value.ErrorValue(), collected);
-            }
+        for (value in values)
+        {
+            if (value.IsError()) return ErrLike(value.ErrorValue(), collected);
             collected.Push(value.Value());
         }
+
         return Ok(collected);
     }
 
-    fn Sequence<T>(values: Result<T>[]) -> Result<T[]> {
+    fn Sequence<T>(values: Result<T>[]) -> Result<T[]>
+    {
         return Collect<T>(values);
     }
 
-    realm Results {
+    realm Results
+    {
         type Domain = ResultDomain;
+
         type Code = ResultCode;
+
         type Unit = ResultUnit;
+
         type Error = ResultError;
+
         type Result<T> = Std::Result<T>;
+
         type UnitResult = Std::UnitResult;
 
-        fn MakeError(code: Code, message: string) -> Error {
+        fn MakeError(code: Code, message: string) -> Error
+        {
             return MakeResultError(code, message);
         }
 
-        fn MakeError(code: Code, nativeCode: i64, message: string) -> Error {
+        fn MakeError(code: Code, nativeCode: i64, message: string) -> Error
+        {
             return MakeResultError(code, nativeCode, message);
         }
 
-        fn MakeError(domain: Domain, code: i32, message: string) -> Error {
+        fn MakeError(domain: Domain, code: i32, message: string) -> Error
+        {
             return MakeResultError(domain, code, message);
         }
 
-        fn MakeError(domain: Domain, code: i32, nativeCode: i64, message: string) -> Error {
+        fn MakeError(domain: Domain, code: i32, nativeCode: i64, message: string) -> Error
+        {
             return MakeResultError(domain, code, nativeCode, message);
         }
 
-        fn Ok<T>(value: T) -> Result<T> {
+        fn Ok<T>(value: T) -> Result<T>
+        {
             return Std::Ok<T>(value);
         }
 
-        fn OkUnit() -> UnitResult {
+        fn OkUnit() -> UnitResult
+        {
             return Std::OkUnit();
         }
 
-        fn ErrUnit(error: Error) -> UnitResult {
+        fn ErrUnit(error: Error) -> UnitResult
+        {
             return Std::ErrUnit(error);
         }
 
-        fn Err<T>(error: Error) -> Result<T> {
+        fn Err<T>(error: Error) -> Result<T>
+        {
             return Std::Err<T>(error);
         }
 
-        fn Flatten<T>(nested: Result<Result<T> >) -> Result<T> {
+        fn Flatten<T>(nested: Result<Result<T> >) -> Result<T>
+        {
             return Std::Flatten<T>(nested);
         }
 
-        fn Collect<T>(values: Result<T>[]) -> Result<T[]> {
+        fn Collect<T>(values: Result<T>[]) -> Result<T[]>
+        {
             return Std::Collect<T>(values);
         }
 
-        fn Sequence<T>(values: Result<T>[]) -> Result<T[]> {
+        fn Sequence<T>(values: Result<T>[]) -> Result<T[]>
+        {
             return Std::Sequence<T>(values);
         }
     }

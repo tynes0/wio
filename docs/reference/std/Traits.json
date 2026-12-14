@@ -2,7 +2,7 @@
   "name": "Traits",
   "baseline": "0.21.2",
   "sourcePath": "std/Traits.wio",
-  "sourceSha256": "daa62026bddb5206ace9494f3316c08495bf3b4287a120bdadb5b4f7977b0242",
+  "sourceSha256": "8950c4d6d78e5ccff04d79c9945a19faa37a452981f15506d4879cf08c12f8d1",
   "overview": {
     "en": "Compiler-known category facts and the declaration model for user-defined generic traits/constraints.",
     "tr": "Derleyicinin tür kategori bilgileri ve kullanıcı generic trait/constraint bildirim modeli."
@@ -48,7 +48,7 @@
       "qualified": "Std::Traits",
       "signature": "realm Traits",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Traits::IsInteger",
       "signature": "interface IsInteger<T>",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -98,7 +98,7 @@
       "qualified": "Std::Traits::IsNumeric",
       "signature": "interface IsNumeric<T>",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -124,7 +124,7 @@
       "qualified": "Std::Traits::IsFloating",
       "signature": "interface IsFloating<T>",
       "visibility": "public",
-      "line": 11,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -150,7 +150,7 @@
       "qualified": "Std::Traits::IsSigned",
       "signature": "interface IsSigned<T>",
       "visibility": "public",
-      "line": 14,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -176,7 +176,7 @@
       "qualified": "Std::Traits::IsUnsigned",
       "signature": "interface IsUnsigned<T>",
       "visibility": "public",
-      "line": 17,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -202,7 +202,7 @@
       "qualified": "Std::Traits::IsEnum",
       "signature": "interface IsEnum<T>",
       "visibility": "public",
-      "line": 20,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -228,7 +228,7 @@
       "qualified": "Std::Traits::IsFlagset",
       "signature": "interface IsFlagset<T>",
       "visibility": "public",
-      "line": 23,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -254,7 +254,7 @@
       "qualified": "Std::Traits::IsObject",
       "signature": "interface IsObject<T>",
       "visibility": "public",
-      "line": 26,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -280,7 +280,7 @@
       "qualified": "Std::Traits::IsComponent",
       "signature": "interface IsComponent<T>",
       "visibility": "public",
-      "line": 29,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -306,7 +306,7 @@
       "qualified": "Std::Traits::IsInterface",
       "signature": "interface IsInterface<T>",
       "visibility": "public",
-      "line": 32,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -332,7 +332,7 @@
       "qualified": "Std::Traits::IsArray",
       "signature": "interface IsArray<T>",
       "visibility": "public",
-      "line": 35,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -358,7 +358,7 @@
       "qualified": "Std::Traits::IsReference",
       "signature": "interface IsReference<T>",
       "visibility": "public",
-      "line": 38,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -384,7 +384,7 @@
       "qualified": "Std::Traits::IsIntegerType",
       "signature": "fn IsIntegerType<T>() -> bool",
       "visibility": "public",
-      "line": 45,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Integer type fact for the generic argument.",
@@ -418,7 +418,7 @@
       "qualified": "Std::Traits::IsNumericType",
       "signature": "fn IsNumericType<T>() -> bool",
       "visibility": "public",
-      "line": 48,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Numeric type fact for the generic argument.",
@@ -452,7 +452,7 @@
       "qualified": "Std::Traits::IsFloatingType",
       "signature": "fn IsFloatingType<T>() -> bool",
       "visibility": "public",
-      "line": 51,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Floating type fact for the generic argument.",
@@ -486,7 +486,7 @@
       "qualified": "Std::Traits::IsSignedType",
       "signature": "fn IsSignedType<T>() -> bool",
       "visibility": "public",
-      "line": 54,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Signed type fact for the generic argument.",
@@ -520,7 +520,7 @@
       "qualified": "Std::Traits::IsUnsignedType",
       "signature": "fn IsUnsignedType<T>() -> bool",
       "visibility": "public",
-      "line": 57,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Unsigned type fact for the generic argument.",
@@ -554,7 +554,7 @@
       "qualified": "Std::Traits::IsArrayType",
       "signature": "fn IsArrayType<T>() -> bool",
       "visibility": "public",
-      "line": 60,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Array type fact for the generic argument.",
@@ -588,7 +588,7 @@
       "qualified": "Std::Traits::IsPrimitiveType",
       "signature": "fn IsPrimitiveType<T>() -> bool",
       "visibility": "public",
-      "line": 63,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Primitive type fact for the generic argument.",
@@ -622,7 +622,7 @@
       "qualified": "Std::Traits::IsStringType",
       "signature": "fn IsStringType<T>() -> bool",
       "visibility": "public",
-      "line": 66,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported String type fact for the generic argument.",
@@ -656,7 +656,7 @@
       "qualified": "Std::Traits::IsTextType",
       "signature": "fn IsTextType<T>() -> bool",
       "visibility": "public",
-      "line": 69,
+      "line": 83,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Text type fact for the generic argument.",
@@ -690,7 +690,7 @@
       "qualified": "Std::Traits::IsDictionaryType",
       "signature": "fn IsDictionaryType<T>() -> bool",
       "visibility": "public",
-      "line": 72,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Dictionary type fact for the generic argument.",
@@ -724,7 +724,7 @@
       "qualified": "Std::Traits::IsEnumType",
       "signature": "fn IsEnumType<T>() -> bool",
       "visibility": "public",
-      "line": 75,
+      "line": 89,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Enum type fact for the generic argument.",
@@ -758,7 +758,7 @@
       "qualified": "Std::Traits::IsFlagsetType",
       "signature": "fn IsFlagsetType<T>() -> bool",
       "visibility": "public",
-      "line": 78,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Flagset type fact for the generic argument.",
@@ -792,7 +792,7 @@
       "qualified": "Std::Traits::IsObjectType",
       "signature": "fn IsObjectType<T>() -> bool",
       "visibility": "public",
-      "line": 81,
+      "line": 95,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Object type fact for the generic argument.",
@@ -826,7 +826,7 @@
       "qualified": "Std::Traits::IsComponentType",
       "signature": "fn IsComponentType<T>() -> bool",
       "visibility": "public",
-      "line": 84,
+      "line": 98,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Component type fact for the generic argument.",
@@ -860,7 +860,7 @@
       "qualified": "Std::Traits::IsInterfaceType",
       "signature": "fn IsInterfaceType<T>() -> bool",
       "visibility": "public",
-      "line": 87,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Interface type fact for the generic argument.",
@@ -894,7 +894,7 @@
       "qualified": "Std::Traits::IsSameType",
       "signature": "fn IsSameType<Left, Right>() -> bool",
       "visibility": "public",
-      "line": 90,
+      "line": 104,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported Same type fact for the generic argument.",
@@ -929,7 +929,7 @@
       "qualified": "Std::Traits::IsDefaultConstructible",
       "signature": "fn IsDefaultConstructible<T>() -> bool",
       "visibility": "public",
-      "line": 93,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported DefaultConstructible type fact for the generic argument.",
@@ -963,7 +963,7 @@
       "qualified": "Std::Traits::IsCopyConstructible",
       "signature": "fn IsCopyConstructible<T>() -> bool",
       "visibility": "public",
-      "line": 96,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Query the compiler-supported CopyConstructible type fact for the generic argument.",

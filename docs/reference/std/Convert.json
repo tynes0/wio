@@ -2,7 +2,7 @@
   "name": "Convert",
   "baseline": "0.21.2",
   "sourcePath": "std/Convert.wio",
-  "sourceSha256": "9669c9cb09e76ab67665494a0ee6364eeca584d66a48ebb69b36f1b0aa0abd9b",
+  "sourceSha256": "53b5d6ea7e8df71d534c28bfea0db3dbb6f3bc3a2d337ded97bf33b1dfcd6bb2",
   "overview": {
     "en": "Typed numeric/boolean parsing, base formatting and generic value-to-string conversion.",
     "tr": "Türlü sayı/boolean ayrıştırma, taban biçimlendirme ve generic değerden string dönüşümü."
@@ -48,7 +48,7 @@
       "qualified": "Std::ToString",
       "signature": "fn ToString<T>(value: T) -> string",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Convert",
       "signature": "realm Convert",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -118,7 +118,7 @@
       "qualified": "Std::Convert::ParseError",
       "signature": "enum ParseError",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -142,7 +142,7 @@
       "qualified": "Std::Convert::ParseError::none",
       "signature": "none = 0u8",
       "visibility": "public",
-      "line": 13,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -166,7 +166,7 @@
       "qualified": "Std::Convert::ParseError::empty",
       "signature": "empty = 1u8",
       "visibility": "public",
-      "line": 14,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -190,7 +190,7 @@
       "qualified": "Std::Convert::ParseError::invalid_format",
       "signature": "invalid_format = 2u8",
       "visibility": "public",
-      "line": 15,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -214,7 +214,7 @@
       "qualified": "Std::Convert::ParseError::trailing_characters",
       "signature": "trailing_characters = 3u8",
       "visibility": "public",
-      "line": 16,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -238,7 +238,7 @@
       "qualified": "Std::Convert::ParseError::out_of_range",
       "signature": "out_of_range = 4u8",
       "visibility": "public",
-      "line": 17,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -262,7 +262,7 @@
       "qualified": "Std::Convert::ParseError::invalid_base",
       "signature": "invalid_base = 5u8",
       "visibility": "public",
-      "line": 18,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Foreign enum/flag member. Its bound native value is not assumed to equal a Wio ordinal index.",
@@ -286,7 +286,7 @@
       "qualified": "Std::Convert::ErrorMessage",
       "signature": "fn ErrorMessage(error: ParseError) -> string",
       "visibility": "public",
-      "line": 22,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Return the module's diagnostic error text.",
@@ -330,7 +330,7 @@
       "qualified": "Std::Convert::ErrorCode",
       "signature": "fn ErrorCode(error: ParseError) -> i32",
       "visibility": "public",
-      "line": 25,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Expose the module's stable numeric error code.",
@@ -374,7 +374,7 @@
       "qualified": "Std::Convert::TryParseI8Native",
       "signature": "fn TryParseI8Native(value: string, outValue: ref i8, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 28,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i8; preserve the exact direct, status or Result return contract below.",
@@ -451,7 +451,7 @@
       "qualified": "Std::Convert::TryParseI16Native",
       "signature": "fn TryParseI16Native(value: string, outValue: ref i16, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 31,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i16; preserve the exact direct, status or Result return contract below.",
@@ -528,7 +528,7 @@
       "qualified": "Std::Convert::TryParseI32Native",
       "signature": "fn TryParseI32Native(value: string, outValue: ref i32, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 34,
+      "line": 38,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i32; preserve the exact direct, status or Result return contract below.",
@@ -605,7 +605,7 @@
       "qualified": "Std::Convert::TryParseI64Native",
       "signature": "fn TryParseI64Native(value: string, outValue: ref i64, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 37,
+      "line": 41,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i64; preserve the exact direct, status or Result return contract below.",
@@ -682,7 +682,7 @@
       "qualified": "Std::Convert::TryParseU8Native",
       "signature": "fn TryParseU8Native(value: string, outValue: ref u8, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 40,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u8; preserve the exact direct, status or Result return contract below.",
@@ -759,7 +759,7 @@
       "qualified": "Std::Convert::TryParseU16Native",
       "signature": "fn TryParseU16Native(value: string, outValue: ref u16, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 43,
+      "line": 47,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u16; preserve the exact direct, status or Result return contract below.",
@@ -836,7 +836,7 @@
       "qualified": "Std::Convert::TryParseU32Native",
       "signature": "fn TryParseU32Native(value: string, outValue: ref u32, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 46,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u32; preserve the exact direct, status or Result return contract below.",
@@ -913,7 +913,7 @@
       "qualified": "Std::Convert::TryParseU64Native",
       "signature": "fn TryParseU64Native(value: string, outValue: ref u64, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 49,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u64; preserve the exact direct, status or Result return contract below.",
@@ -990,7 +990,7 @@
       "qualified": "Std::Convert::TryParseISizeNative",
       "signature": "fn TryParseISizeNative(value: string, outValue: ref isize, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 52,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to isize; preserve the exact direct, status or Result return contract below.",
@@ -1067,7 +1067,7 @@
       "qualified": "Std::Convert::TryParseUSizeNative",
       "signature": "fn TryParseUSizeNative(value: string, outValue: ref usize, error: ref ParseError, base: i32) -> bool",
       "visibility": "public",
-      "line": 55,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to usize; preserve the exact direct, status or Result return contract below.",
@@ -1144,7 +1144,7 @@
       "qualified": "Std::Convert::TryParseF32Native",
       "signature": "fn TryParseF32Native(value: string, outValue: ref f32, error: ref ParseError) -> bool",
       "visibility": "public",
-      "line": 58,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f32; preserve the exact direct, status or Result return contract below.",
@@ -1210,7 +1210,7 @@
       "qualified": "Std::Convert::TryParseF64Native",
       "signature": "fn TryParseF64Native(value: string, outValue: ref f64, error: ref ParseError) -> bool",
       "visibility": "public",
-      "line": 61,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f64; preserve the exact direct, status or Result return contract below.",
@@ -1276,7 +1276,7 @@
       "qualified": "Std::Convert::TryParseBoolNative",
       "signature": "fn TryParseBoolNative(value: string, outValue: ref bool, error: ref ParseError) -> bool",
       "visibility": "public",
-      "line": 64,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to bool; preserve the exact direct, status or Result return contract below.",
@@ -1342,7 +1342,7 @@
       "qualified": "Std::Convert::IntegerToString",
       "signature": "fn IntegerToString(value: i64, base: i32, upper: bool) -> string",
       "visibility": "public",
-      "line": 67,
+      "line": 71,
       "modifiers": [],
       "description": {
         "en": "Format the integer using the declared numeric base/case.",
@@ -1408,7 +1408,7 @@
       "qualified": "Std::Convert::IntegerToString",
       "signature": "fn IntegerToString(value: u64, base: i32, upper: bool) -> string",
       "visibility": "public",
-      "line": 70,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Format the integer using the declared numeric base/case.",
@@ -1474,7 +1474,7 @@
       "qualified": "Std::Convert::ToString",
       "signature": "fn ToString<T>(value: T) -> string",
       "visibility": "public",
-      "line": 72,
+      "line": 76,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -1520,7 +1520,7 @@
       "qualified": "Std::Convert::ToString",
       "signature": "fn ToString(value: i64, base: i32) -> string",
       "visibility": "public",
-      "line": 76,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -1575,7 +1575,7 @@
       "qualified": "Std::Convert::ToString",
       "signature": "fn ToString(value: u64, base: i32) -> string",
       "visibility": "public",
-      "line": 80,
+      "line": 86,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -1630,7 +1630,7 @@
       "qualified": "Std::Convert::ToString",
       "signature": "fn ToString(value: i64, base: i32, upper: bool) -> string",
       "visibility": "public",
-      "line": 84,
+      "line": 91,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -1696,7 +1696,7 @@
       "qualified": "Std::Convert::ToString",
       "signature": "fn ToString(value: u64, base: i32, upper: bool) -> string",
       "visibility": "public",
-      "line": 88,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -1762,7 +1762,7 @@
       "qualified": "Std::Convert::ToHex",
       "signature": "fn ToHex(value: i64) -> string",
       "visibility": "public",
-      "line": 92,
+      "line": 101,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value as hexadecimal text.",
@@ -1806,7 +1806,7 @@
       "qualified": "Std::Convert::ToHex",
       "signature": "fn ToHex(value: u64) -> string",
       "visibility": "public",
-      "line": 96,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value as hexadecimal text.",
@@ -1850,7 +1850,7 @@
       "qualified": "Std::Convert::ToHexUpper",
       "signature": "fn ToHexUpper(value: i64) -> string",
       "visibility": "public",
-      "line": 100,
+      "line": 111,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value as uppercase hexadecimal.",
@@ -1894,7 +1894,7 @@
       "qualified": "Std::Convert::ToHexUpper",
       "signature": "fn ToHexUpper(value: u64) -> string",
       "visibility": "public",
-      "line": 104,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value as uppercase hexadecimal.",
@@ -1938,7 +1938,7 @@
       "qualified": "Std::Convert::ToBinary",
       "signature": "fn ToBinary(value: i64) -> string",
       "visibility": "public",
-      "line": 108,
+      "line": 121,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value in base two.",
@@ -1982,7 +1982,7 @@
       "qualified": "Std::Convert::ToBinary",
       "signature": "fn ToBinary(value: u64) -> string",
       "visibility": "public",
-      "line": 112,
+      "line": 126,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value in base two.",
@@ -2026,7 +2026,7 @@
       "qualified": "Std::Convert::ToOctal",
       "signature": "fn ToOctal(value: i64) -> string",
       "visibility": "public",
-      "line": 116,
+      "line": 131,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value in base eight.",
@@ -2070,7 +2070,7 @@
       "qualified": "Std::Convert::ToOctal",
       "signature": "fn ToOctal(value: u64) -> string",
       "visibility": "public",
-      "line": 120,
+      "line": 136,
       "modifiers": [],
       "description": {
         "en": "Format the numeric value in base eight.",
@@ -2114,7 +2114,7 @@
       "qualified": "Std::Convert::MakeParseResultError",
       "signature": "fn MakeParseResultError(value: string, target: string, error: ParseError) -> Std::ResultError",
       "visibility": "public",
-      "line": 124,
+      "line": 141,
       "modifiers": [],
       "description": {
         "en": "Preserve parse error identity in a ResultError value.",
@@ -2168,7 +2168,7 @@
         "en": "Returns Std::ResultError directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Std::ResultError döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn MakeParseResultError(value: string, target: string, error: ParseError) -> Std::ResultError {\n            let message = \"Cannot parse '\" + value + \"' as \" + target + \": \" + ErrorMessage(error);\n            return Std::MakeResultError(\n                Std::ResultDomain::custom,\n                ErrorCode(error),\n                ErrorCode(error) fit i64,\n                message\n            );\n        \n}",
+      "implementation": "fn MakeParseResultError(value: string, target: string, error: ParseError) -> Std::ResultError {\n            let message = \"Cannot parse '\" + value + \"' as \" + target + \": \" + ErrorMessage(error);\n            return Std::MakeResultError(Std::ResultDomain::custom, ErrorCode(error), ErrorCode(error) fit i64, message);\n        \n}",
       "usage": "Std::Convert::MakeParseResultError(value, target, error)"
     },
     {
@@ -2180,7 +2180,7 @@
       "qualified": "Std::Convert::TryToI8",
       "signature": "fn TryToI8(value: string, base: i32, outValue: ref i8) -> bool",
       "visibility": "public",
-      "line": 134,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i8; preserve the exact direct, status or Result return contract below.",
@@ -2246,7 +2246,7 @@
       "qualified": "Std::Convert::TryToI8",
       "signature": "fn TryToI8(value: string, outValue: ref i8) -> bool",
       "visibility": "public",
-      "line": 139,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i8; preserve the exact direct, status or Result return contract below.",
@@ -2301,7 +2301,7 @@
       "qualified": "Std::Convert::TryToI16",
       "signature": "fn TryToI16(value: string, base: i32, outValue: ref i16) -> bool",
       "visibility": "public",
-      "line": 143,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i16; preserve the exact direct, status or Result return contract below.",
@@ -2367,7 +2367,7 @@
       "qualified": "Std::Convert::TryToI16",
       "signature": "fn TryToI16(value: string, outValue: ref i16) -> bool",
       "visibility": "public",
-      "line": 148,
+      "line": 164,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i16; preserve the exact direct, status or Result return contract below.",
@@ -2422,7 +2422,7 @@
       "qualified": "Std::Convert::TryToI32",
       "signature": "fn TryToI32(value: string, base: i32, outValue: ref i32) -> bool",
       "visibility": "public",
-      "line": 152,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i32; preserve the exact direct, status or Result return contract below.",
@@ -2488,7 +2488,7 @@
       "qualified": "Std::Convert::TryToI32",
       "signature": "fn TryToI32(value: string, outValue: ref i32) -> bool",
       "visibility": "public",
-      "line": 157,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i32; preserve the exact direct, status or Result return contract below.",
@@ -2543,7 +2543,7 @@
       "qualified": "Std::Convert::TryToI64",
       "signature": "fn TryToI64(value: string, base: i32, outValue: ref i64) -> bool",
       "visibility": "public",
-      "line": 161,
+      "line": 180,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i64; preserve the exact direct, status or Result return contract below.",
@@ -2609,7 +2609,7 @@
       "qualified": "Std::Convert::TryToI64",
       "signature": "fn TryToI64(value: string, outValue: ref i64) -> bool",
       "visibility": "public",
-      "line": 166,
+      "line": 186,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i64; preserve the exact direct, status or Result return contract below.",
@@ -2664,7 +2664,7 @@
       "qualified": "Std::Convert::TryToU8",
       "signature": "fn TryToU8(value: string, base: i32, outValue: ref u8) -> bool",
       "visibility": "public",
-      "line": 170,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u8; preserve the exact direct, status or Result return contract below.",
@@ -2730,7 +2730,7 @@
       "qualified": "Std::Convert::TryToU8",
       "signature": "fn TryToU8(value: string, outValue: ref u8) -> bool",
       "visibility": "public",
-      "line": 175,
+      "line": 197,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u8; preserve the exact direct, status or Result return contract below.",
@@ -2785,7 +2785,7 @@
       "qualified": "Std::Convert::TryToU16",
       "signature": "fn TryToU16(value: string, base: i32, outValue: ref u16) -> bool",
       "visibility": "public",
-      "line": 179,
+      "line": 202,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u16; preserve the exact direct, status or Result return contract below.",
@@ -2851,7 +2851,7 @@
       "qualified": "Std::Convert::TryToU16",
       "signature": "fn TryToU16(value: string, outValue: ref u16) -> bool",
       "visibility": "public",
-      "line": 184,
+      "line": 208,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u16; preserve the exact direct, status or Result return contract below.",
@@ -2906,7 +2906,7 @@
       "qualified": "Std::Convert::TryToU32",
       "signature": "fn TryToU32(value: string, base: i32, outValue: ref u32) -> bool",
       "visibility": "public",
-      "line": 188,
+      "line": 213,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u32; preserve the exact direct, status or Result return contract below.",
@@ -2972,7 +2972,7 @@
       "qualified": "Std::Convert::TryToU32",
       "signature": "fn TryToU32(value: string, outValue: ref u32) -> bool",
       "visibility": "public",
-      "line": 193,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u32; preserve the exact direct, status or Result return contract below.",
@@ -3027,7 +3027,7 @@
       "qualified": "Std::Convert::TryToU64",
       "signature": "fn TryToU64(value: string, base: i32, outValue: ref u64) -> bool",
       "visibility": "public",
-      "line": 197,
+      "line": 224,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u64; preserve the exact direct, status or Result return contract below.",
@@ -3093,7 +3093,7 @@
       "qualified": "Std::Convert::TryToU64",
       "signature": "fn TryToU64(value: string, outValue: ref u64) -> bool",
       "visibility": "public",
-      "line": 202,
+      "line": 230,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u64; preserve the exact direct, status or Result return contract below.",
@@ -3148,7 +3148,7 @@
       "qualified": "Std::Convert::TryToISize",
       "signature": "fn TryToISize(value: string, base: i32, outValue: ref isize) -> bool",
       "visibility": "public",
-      "line": 206,
+      "line": 235,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to isize; preserve the exact direct, status or Result return contract below.",
@@ -3214,7 +3214,7 @@
       "qualified": "Std::Convert::TryToISize",
       "signature": "fn TryToISize(value: string, outValue: ref isize) -> bool",
       "visibility": "public",
-      "line": 211,
+      "line": 241,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to isize; preserve the exact direct, status or Result return contract below.",
@@ -3269,7 +3269,7 @@
       "qualified": "Std::Convert::TryToUSize",
       "signature": "fn TryToUSize(value: string, base: i32, outValue: ref usize) -> bool",
       "visibility": "public",
-      "line": 215,
+      "line": 246,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to usize; preserve the exact direct, status or Result return contract below.",
@@ -3335,7 +3335,7 @@
       "qualified": "Std::Convert::TryToUSize",
       "signature": "fn TryToUSize(value: string, outValue: ref usize) -> bool",
       "visibility": "public",
-      "line": 220,
+      "line": 252,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to usize; preserve the exact direct, status or Result return contract below.",
@@ -3390,7 +3390,7 @@
       "qualified": "Std::Convert::TryToF32",
       "signature": "fn TryToF32(value: string, outValue: ref f32) -> bool",
       "visibility": "public",
-      "line": 224,
+      "line": 257,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f32; preserve the exact direct, status or Result return contract below.",
@@ -3445,7 +3445,7 @@
       "qualified": "Std::Convert::TryToF64",
       "signature": "fn TryToF64(value: string, outValue: ref f64) -> bool",
       "visibility": "public",
-      "line": 229,
+      "line": 263,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f64; preserve the exact direct, status or Result return contract below.",
@@ -3500,7 +3500,7 @@
       "qualified": "Std::Convert::TryToBool",
       "signature": "fn TryToBool(value: string, outValue: ref bool) -> bool",
       "visibility": "public",
-      "line": 234,
+      "line": 269,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to bool; preserve the exact direct, status or Result return contract below.",
@@ -3555,7 +3555,7 @@
       "qualified": "Std::Convert::ParseI8",
       "signature": "fn ParseI8(value: string, base: i32) -> Std::Result<i8>",
       "visibility": "public",
-      "line": 239,
+      "line": 275,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i8; preserve the exact direct, status or Result return contract below.",
@@ -3598,7 +3598,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseI8(value: string, base: i32) -> Std::Result<i8> {\n            mut parsed = 0i8;\n            mut error = ParseError::none;\n            if (TryParseI8Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<i8>(parsed);\n            }\n            return Std::Err<i8>(MakeParseResultError(value, \"i8\", error));\n        \n}",
+      "implementation": "fn ParseI8(value: string, base: i32) -> Std::Result<i8> {\n            mut parsed = 0i8;\n            mut error = ParseError::none;\n            if (TryParseI8Native(value, ref parsed, ref error, base)) return Std::Ok<i8>(parsed);\n            return Std::Err<i8>(MakeParseResultError(value, \"i8\", error));\n        \n}",
       "usage": "Std::Convert::ParseI8(value, base)"
     },
     {
@@ -3610,7 +3610,7 @@
       "qualified": "Std::Convert::ParseI8",
       "signature": "fn ParseI8(value: string) -> Std::Result<i8>",
       "visibility": "public",
-      "line": 248,
+      "line": 283,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i8; preserve the exact direct, status or Result return contract below.",
@@ -3654,7 +3654,7 @@
       "qualified": "Std::Convert::ParseI16",
       "signature": "fn ParseI16(value: string, base: i32) -> Std::Result<i16>",
       "visibility": "public",
-      "line": 252,
+      "line": 288,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i16; preserve the exact direct, status or Result return contract below.",
@@ -3697,7 +3697,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseI16(value: string, base: i32) -> Std::Result<i16> {\n            mut parsed = 0i16;\n            mut error = ParseError::none;\n            if (TryParseI16Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<i16>(parsed);\n            }\n            return Std::Err<i16>(MakeParseResultError(value, \"i16\", error));\n        \n}",
+      "implementation": "fn ParseI16(value: string, base: i32) -> Std::Result<i16> {\n            mut parsed = 0i16;\n            mut error = ParseError::none;\n            if (TryParseI16Native(value, ref parsed, ref error, base)) return Std::Ok<i16>(parsed);\n            return Std::Err<i16>(MakeParseResultError(value, \"i16\", error));\n        \n}",
       "usage": "Std::Convert::ParseI16(value, base)"
     },
     {
@@ -3709,7 +3709,7 @@
       "qualified": "Std::Convert::ParseI16",
       "signature": "fn ParseI16(value: string) -> Std::Result<i16>",
       "visibility": "public",
-      "line": 261,
+      "line": 296,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i16; preserve the exact direct, status or Result return contract below.",
@@ -3753,7 +3753,7 @@
       "qualified": "Std::Convert::ParseI32",
       "signature": "fn ParseI32(value: string, base: i32) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 265,
+      "line": 301,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i32; preserve the exact direct, status or Result return contract below.",
@@ -3796,7 +3796,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseI32(value: string, base: i32) -> Std::Result<i32> {\n            mut parsed = 0;\n            mut error = ParseError::none;\n            if (TryParseI32Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<i32>(parsed);\n            }\n            return Std::Err<i32>(MakeParseResultError(value, \"i32\", error));\n        \n}",
+      "implementation": "fn ParseI32(value: string, base: i32) -> Std::Result<i32> {\n            mut parsed = 0;\n            mut error = ParseError::none;\n            if (TryParseI32Native(value, ref parsed, ref error, base)) return Std::Ok<i32>(parsed);\n            return Std::Err<i32>(MakeParseResultError(value, \"i32\", error));\n        \n}",
       "usage": "Std::Convert::ParseI32(value, base)"
     },
     {
@@ -3808,7 +3808,7 @@
       "qualified": "Std::Convert::ParseI32",
       "signature": "fn ParseI32(value: string) -> Std::Result<i32>",
       "visibility": "public",
-      "line": 274,
+      "line": 309,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i32; preserve the exact direct, status or Result return contract below.",
@@ -3852,7 +3852,7 @@
       "qualified": "Std::Convert::ParseI64",
       "signature": "fn ParseI64(value: string, base: i32) -> Std::Result<i64>",
       "visibility": "public",
-      "line": 278,
+      "line": 314,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i64; preserve the exact direct, status or Result return contract below.",
@@ -3895,7 +3895,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseI64(value: string, base: i32) -> Std::Result<i64> {\n            mut parsed = 0i64;\n            mut error = ParseError::none;\n            if (TryParseI64Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<i64>(parsed);\n            }\n            return Std::Err<i64>(MakeParseResultError(value, \"i64\", error));\n        \n}",
+      "implementation": "fn ParseI64(value: string, base: i32) -> Std::Result<i64> {\n            mut parsed = 0i64;\n            mut error = ParseError::none;\n            if (TryParseI64Native(value, ref parsed, ref error, base)) return Std::Ok<i64>(parsed);\n            return Std::Err<i64>(MakeParseResultError(value, \"i64\", error));\n        \n}",
       "usage": "Std::Convert::ParseI64(value, base)"
     },
     {
@@ -3907,7 +3907,7 @@
       "qualified": "Std::Convert::ParseI64",
       "signature": "fn ParseI64(value: string) -> Std::Result<i64>",
       "visibility": "public",
-      "line": 287,
+      "line": 322,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i64; preserve the exact direct, status or Result return contract below.",
@@ -3951,7 +3951,7 @@
       "qualified": "Std::Convert::ParseU8",
       "signature": "fn ParseU8(value: string, base: i32) -> Std::Result<u8>",
       "visibility": "public",
-      "line": 291,
+      "line": 327,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u8; preserve the exact direct, status or Result return contract below.",
@@ -3994,7 +3994,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseU8(value: string, base: i32) -> Std::Result<u8> {\n            mut parsed = 0u8;\n            mut error = ParseError::none;\n            if (TryParseU8Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<u8>(parsed);\n            }\n            return Std::Err<u8>(MakeParseResultError(value, \"u8\", error));\n        \n}",
+      "implementation": "fn ParseU8(value: string, base: i32) -> Std::Result<u8> {\n            mut parsed = 0u8;\n            mut error = ParseError::none;\n            if (TryParseU8Native(value, ref parsed, ref error, base)) return Std::Ok<u8>(parsed);\n            return Std::Err<u8>(MakeParseResultError(value, \"u8\", error));\n        \n}",
       "usage": "Std::Convert::ParseU8(value, base)"
     },
     {
@@ -4006,7 +4006,7 @@
       "qualified": "Std::Convert::ParseU8",
       "signature": "fn ParseU8(value: string) -> Std::Result<u8>",
       "visibility": "public",
-      "line": 300,
+      "line": 335,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u8; preserve the exact direct, status or Result return contract below.",
@@ -4050,7 +4050,7 @@
       "qualified": "Std::Convert::ParseU16",
       "signature": "fn ParseU16(value: string, base: i32) -> Std::Result<u16>",
       "visibility": "public",
-      "line": 304,
+      "line": 340,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u16; preserve the exact direct, status or Result return contract below.",
@@ -4093,7 +4093,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseU16(value: string, base: i32) -> Std::Result<u16> {\n            mut parsed = 0u16;\n            mut error = ParseError::none;\n            if (TryParseU16Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<u16>(parsed);\n            }\n            return Std::Err<u16>(MakeParseResultError(value, \"u16\", error));\n        \n}",
+      "implementation": "fn ParseU16(value: string, base: i32) -> Std::Result<u16> {\n            mut parsed = 0u16;\n            mut error = ParseError::none;\n            if (TryParseU16Native(value, ref parsed, ref error, base)) return Std::Ok<u16>(parsed);\n            return Std::Err<u16>(MakeParseResultError(value, \"u16\", error));\n        \n}",
       "usage": "Std::Convert::ParseU16(value, base)"
     },
     {
@@ -4105,7 +4105,7 @@
       "qualified": "Std::Convert::ParseU16",
       "signature": "fn ParseU16(value: string) -> Std::Result<u16>",
       "visibility": "public",
-      "line": 313,
+      "line": 348,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u16; preserve the exact direct, status or Result return contract below.",
@@ -4149,7 +4149,7 @@
       "qualified": "Std::Convert::ParseU32",
       "signature": "fn ParseU32(value: string, base: i32) -> Std::Result<u32>",
       "visibility": "public",
-      "line": 317,
+      "line": 353,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u32; preserve the exact direct, status or Result return contract below.",
@@ -4192,7 +4192,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseU32(value: string, base: i32) -> Std::Result<u32> {\n            mut parsed = 0u32;\n            mut error = ParseError::none;\n            if (TryParseU32Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<u32>(parsed);\n            }\n            return Std::Err<u32>(MakeParseResultError(value, \"u32\", error));\n        \n}",
+      "implementation": "fn ParseU32(value: string, base: i32) -> Std::Result<u32> {\n            mut parsed = 0u32;\n            mut error = ParseError::none;\n            if (TryParseU32Native(value, ref parsed, ref error, base)) return Std::Ok<u32>(parsed);\n            return Std::Err<u32>(MakeParseResultError(value, \"u32\", error));\n        \n}",
       "usage": "Std::Convert::ParseU32(value, base)"
     },
     {
@@ -4204,7 +4204,7 @@
       "qualified": "Std::Convert::ParseU32",
       "signature": "fn ParseU32(value: string) -> Std::Result<u32>",
       "visibility": "public",
-      "line": 326,
+      "line": 361,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u32; preserve the exact direct, status or Result return contract below.",
@@ -4248,7 +4248,7 @@
       "qualified": "Std::Convert::ParseU64",
       "signature": "fn ParseU64(value: string, base: i32) -> Std::Result<u64>",
       "visibility": "public",
-      "line": 330,
+      "line": 366,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u64; preserve the exact direct, status or Result return contract below.",
@@ -4291,7 +4291,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseU64(value: string, base: i32) -> Std::Result<u64> {\n            mut parsed = 0u64;\n            mut error = ParseError::none;\n            if (TryParseU64Native(value, ref parsed, ref error, base)) {\n                return Std::Ok<u64>(parsed);\n            }\n            return Std::Err<u64>(MakeParseResultError(value, \"u64\", error));\n        \n}",
+      "implementation": "fn ParseU64(value: string, base: i32) -> Std::Result<u64> {\n            mut parsed = 0u64;\n            mut error = ParseError::none;\n            if (TryParseU64Native(value, ref parsed, ref error, base)) return Std::Ok<u64>(parsed);\n            return Std::Err<u64>(MakeParseResultError(value, \"u64\", error));\n        \n}",
       "usage": "Std::Convert::ParseU64(value, base)"
     },
     {
@@ -4303,7 +4303,7 @@
       "qualified": "Std::Convert::ParseU64",
       "signature": "fn ParseU64(value: string) -> Std::Result<u64>",
       "visibility": "public",
-      "line": 339,
+      "line": 374,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u64; preserve the exact direct, status or Result return contract below.",
@@ -4347,7 +4347,7 @@
       "qualified": "Std::Convert::ParseISize",
       "signature": "fn ParseISize(value: string, base: i32) -> Std::Result<isize>",
       "visibility": "public",
-      "line": 343,
+      "line": 379,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to isize; preserve the exact direct, status or Result return contract below.",
@@ -4390,7 +4390,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseISize(value: string, base: i32) -> Std::Result<isize> {\n            mut parsed = 0isize;\n            mut error = ParseError::none;\n            if (TryParseISizeNative(value, ref parsed, ref error, base)) {\n                return Std::Ok<isize>(parsed);\n            }\n            return Std::Err<isize>(MakeParseResultError(value, \"isize\", error));\n        \n}",
+      "implementation": "fn ParseISize(value: string, base: i32) -> Std::Result<isize> {\n            mut parsed = 0isize;\n            mut error = ParseError::none;\n            if (TryParseISizeNative(value, ref parsed, ref error, base)) return Std::Ok<isize>(parsed);\n            return Std::Err<isize>(MakeParseResultError(value, \"isize\", error));\n        \n}",
       "usage": "Std::Convert::ParseISize(value, base)"
     },
     {
@@ -4402,7 +4402,7 @@
       "qualified": "Std::Convert::ParseISize",
       "signature": "fn ParseISize(value: string) -> Std::Result<isize>",
       "visibility": "public",
-      "line": 352,
+      "line": 387,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to isize; preserve the exact direct, status or Result return contract below.",
@@ -4446,7 +4446,7 @@
       "qualified": "Std::Convert::ParseUSize",
       "signature": "fn ParseUSize(value: string, base: i32) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 356,
+      "line": 392,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to usize; preserve the exact direct, status or Result return contract below.",
@@ -4489,7 +4489,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseUSize(value: string, base: i32) -> Std::Result<usize> {\n            mut parsed = 0usize;\n            mut error = ParseError::none;\n            if (TryParseUSizeNative(value, ref parsed, ref error, base)) {\n                return Std::Ok<usize>(parsed);\n            }\n            return Std::Err<usize>(MakeParseResultError(value, \"usize\", error));\n        \n}",
+      "implementation": "fn ParseUSize(value: string, base: i32) -> Std::Result<usize> {\n            mut parsed = 0usize;\n            mut error = ParseError::none;\n            if (TryParseUSizeNative(value, ref parsed, ref error, base)) return Std::Ok<usize>(parsed);\n            return Std::Err<usize>(MakeParseResultError(value, \"usize\", error));\n        \n}",
       "usage": "Std::Convert::ParseUSize(value, base)"
     },
     {
@@ -4501,7 +4501,7 @@
       "qualified": "Std::Convert::ParseUSize",
       "signature": "fn ParseUSize(value: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 365,
+      "line": 400,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to usize; preserve the exact direct, status or Result return contract below.",
@@ -4545,7 +4545,7 @@
       "qualified": "Std::Convert::ParseF32",
       "signature": "fn ParseF32(value: string) -> Std::Result<f32>",
       "visibility": "public",
-      "line": 369,
+      "line": 405,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f32; preserve the exact direct, status or Result return contract below.",
@@ -4577,7 +4577,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseF32(value: string) -> Std::Result<f32> {\n            mut parsed = 0.0f;\n            mut error = ParseError::none;\n            if (TryParseF32Native(value, ref parsed, ref error)) {\n                return Std::Ok<f32>(parsed);\n            }\n            return Std::Err<f32>(MakeParseResultError(value, \"f32\", error));\n        \n}",
+      "implementation": "fn ParseF32(value: string) -> Std::Result<f32> {\n            mut parsed = 0.0f;\n            mut error = ParseError::none;\n            if (TryParseF32Native(value, ref parsed, ref error)) return Std::Ok<f32>(parsed);\n            return Std::Err<f32>(MakeParseResultError(value, \"f32\", error));\n        \n}",
       "usage": "Std::Convert::ParseF32(value)"
     },
     {
@@ -4589,7 +4589,7 @@
       "qualified": "Std::Convert::ParseF64",
       "signature": "fn ParseF64(value: string) -> Std::Result<f64>",
       "visibility": "public",
-      "line": 378,
+      "line": 413,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f64; preserve the exact direct, status or Result return contract below.",
@@ -4621,7 +4621,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseF64(value: string) -> Std::Result<f64> {\n            mut parsed = 0.0f64;\n            mut error = ParseError::none;\n            if (TryParseF64Native(value, ref parsed, ref error)) {\n                return Std::Ok<f64>(parsed);\n            }\n            return Std::Err<f64>(MakeParseResultError(value, \"f64\", error));\n        \n}",
+      "implementation": "fn ParseF64(value: string) -> Std::Result<f64> {\n            mut parsed = 0.0f64;\n            mut error = ParseError::none;\n            if (TryParseF64Native(value, ref parsed, ref error)) return Std::Ok<f64>(parsed);\n            return Std::Err<f64>(MakeParseResultError(value, \"f64\", error));\n        \n}",
       "usage": "Std::Convert::ParseF64(value)"
     },
     {
@@ -4633,7 +4633,7 @@
       "qualified": "Std::Convert::ParseBool",
       "signature": "fn ParseBool(value: string) -> Std::Result<bool>",
       "visibility": "public",
-      "line": 387,
+      "line": 421,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to bool; preserve the exact direct, status or Result return contract below.",
@@ -4665,7 +4665,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseBool(value: string) -> Std::Result<bool> {\n            mut parsed = false;\n            mut error = ParseError::none;\n            if (TryParseBoolNative(value, ref parsed, ref error)) {\n                return Std::Ok<bool>(parsed);\n            }\n            return Std::Err<bool>(MakeParseResultError(value, \"bool\", error));\n        \n}",
+      "implementation": "fn ParseBool(value: string) -> Std::Result<bool> {\n            mut parsed = false;\n            mut error = ParseError::none;\n            if (TryParseBoolNative(value, ref parsed, ref error)) return Std::Ok<bool>(parsed);\n            return Std::Err<bool>(MakeParseResultError(value, \"bool\", error));\n        \n}",
       "usage": "Std::Convert::ParseBool(value)"
     },
     {
@@ -4677,7 +4677,7 @@
       "qualified": "Std::Convert::ToI8",
       "signature": "fn ToI8(value: string, base: i32) -> i8",
       "visibility": "public",
-      "line": 396,
+      "line": 429,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i8; preserve the exact direct, status or Result return contract below.",
@@ -4732,7 +4732,7 @@
       "qualified": "Std::Convert::ToI8",
       "signature": "fn ToI8(value: string) -> i8",
       "visibility": "public",
-      "line": 400,
+      "line": 434,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i8; preserve the exact direct, status or Result return contract below.",
@@ -4776,7 +4776,7 @@
       "qualified": "Std::Convert::ToI16",
       "signature": "fn ToI16(value: string, base: i32) -> i16",
       "visibility": "public",
-      "line": 404,
+      "line": 439,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i16; preserve the exact direct, status or Result return contract below.",
@@ -4831,7 +4831,7 @@
       "qualified": "Std::Convert::ToI16",
       "signature": "fn ToI16(value: string) -> i16",
       "visibility": "public",
-      "line": 408,
+      "line": 444,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i16; preserve the exact direct, status or Result return contract below.",
@@ -4875,7 +4875,7 @@
       "qualified": "Std::Convert::ToI32",
       "signature": "fn ToI32(value: string, base: i32) -> i32",
       "visibility": "public",
-      "line": 412,
+      "line": 449,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i32; preserve the exact direct, status or Result return contract below.",
@@ -4930,7 +4930,7 @@
       "qualified": "Std::Convert::ToI32",
       "signature": "fn ToI32(value: string) -> i32",
       "visibility": "public",
-      "line": 416,
+      "line": 454,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i32; preserve the exact direct, status or Result return contract below.",
@@ -4974,7 +4974,7 @@
       "qualified": "Std::Convert::ToI64",
       "signature": "fn ToI64(value: string, base: i32) -> i64",
       "visibility": "public",
-      "line": 420,
+      "line": 459,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i64; preserve the exact direct, status or Result return contract below.",
@@ -5029,7 +5029,7 @@
       "qualified": "Std::Convert::ToI64",
       "signature": "fn ToI64(value: string) -> i64",
       "visibility": "public",
-      "line": 424,
+      "line": 464,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to i64; preserve the exact direct, status or Result return contract below.",
@@ -5073,7 +5073,7 @@
       "qualified": "Std::Convert::ToU8",
       "signature": "fn ToU8(value: string, base: i32) -> u8",
       "visibility": "public",
-      "line": 428,
+      "line": 469,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u8; preserve the exact direct, status or Result return contract below.",
@@ -5128,7 +5128,7 @@
       "qualified": "Std::Convert::ToU8",
       "signature": "fn ToU8(value: string) -> u8",
       "visibility": "public",
-      "line": 432,
+      "line": 474,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u8; preserve the exact direct, status or Result return contract below.",
@@ -5172,7 +5172,7 @@
       "qualified": "Std::Convert::ToU16",
       "signature": "fn ToU16(value: string, base: i32) -> u16",
       "visibility": "public",
-      "line": 436,
+      "line": 479,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u16; preserve the exact direct, status or Result return contract below.",
@@ -5227,7 +5227,7 @@
       "qualified": "Std::Convert::ToU16",
       "signature": "fn ToU16(value: string) -> u16",
       "visibility": "public",
-      "line": 440,
+      "line": 484,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u16; preserve the exact direct, status or Result return contract below.",
@@ -5271,7 +5271,7 @@
       "qualified": "Std::Convert::ToU32",
       "signature": "fn ToU32(value: string, base: i32) -> u32",
       "visibility": "public",
-      "line": 444,
+      "line": 489,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u32; preserve the exact direct, status or Result return contract below.",
@@ -5326,7 +5326,7 @@
       "qualified": "Std::Convert::ToU32",
       "signature": "fn ToU32(value: string) -> u32",
       "visibility": "public",
-      "line": 448,
+      "line": 494,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u32; preserve the exact direct, status or Result return contract below.",
@@ -5370,7 +5370,7 @@
       "qualified": "Std::Convert::ToU64",
       "signature": "fn ToU64(value: string, base: i32) -> u64",
       "visibility": "public",
-      "line": 452,
+      "line": 499,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u64; preserve the exact direct, status or Result return contract below.",
@@ -5425,7 +5425,7 @@
       "qualified": "Std::Convert::ToU64",
       "signature": "fn ToU64(value: string) -> u64",
       "visibility": "public",
-      "line": 456,
+      "line": 504,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to u64; preserve the exact direct, status or Result return contract below.",
@@ -5469,7 +5469,7 @@
       "qualified": "Std::Convert::ToISize",
       "signature": "fn ToISize(value: string, base: i32) -> isize",
       "visibility": "public",
-      "line": 460,
+      "line": 509,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to isize; preserve the exact direct, status or Result return contract below.",
@@ -5524,7 +5524,7 @@
       "qualified": "Std::Convert::ToISize",
       "signature": "fn ToISize(value: string) -> isize",
       "visibility": "public",
-      "line": 464,
+      "line": 514,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to isize; preserve the exact direct, status or Result return contract below.",
@@ -5568,7 +5568,7 @@
       "qualified": "Std::Convert::ToUSize",
       "signature": "fn ToUSize(value: string, base: i32) -> usize",
       "visibility": "public",
-      "line": 468,
+      "line": 519,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to usize; preserve the exact direct, status or Result return contract below.",
@@ -5623,7 +5623,7 @@
       "qualified": "Std::Convert::ToUSize",
       "signature": "fn ToUSize(value: string) -> usize",
       "visibility": "public",
-      "line": 472,
+      "line": 524,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to usize; preserve the exact direct, status or Result return contract below.",
@@ -5667,7 +5667,7 @@
       "qualified": "Std::Convert::ToF32",
       "signature": "fn ToF32(value: string) -> f32",
       "visibility": "public",
-      "line": 476,
+      "line": 529,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f32; preserve the exact direct, status or Result return contract below.",
@@ -5711,7 +5711,7 @@
       "qualified": "Std::Convert::ToF64",
       "signature": "fn ToF64(value: string) -> f64",
       "visibility": "public",
-      "line": 480,
+      "line": 534,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to f64; preserve the exact direct, status or Result return contract below.",
@@ -5755,7 +5755,7 @@
       "qualified": "Std::Convert::ToBool",
       "signature": "fn ToBool(value: string) -> bool",
       "visibility": "public",
-      "line": 484,
+      "line": 539,
       "modifiers": [],
       "description": {
         "en": "Parse/convert the declared input to bool; preserve the exact direct, status or Result return contract below.",
@@ -5799,7 +5799,7 @@
       "qualified": "Std::ParseError",
       "signature": "type ParseError = Convert::ParseError",
       "visibility": "public",
-      "line": 488,
+      "line": 545,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

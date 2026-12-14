@@ -1,9 +1,12 @@
-realm Std {
-    realm Platform {
+realm Std
+{
+    realm Platform
+    {
         using cpp::header("std_process.h");
 
         [Native, Type(u8), CppName(wio::runtime::std_platform::OperatingSystem)]
-        enum OperatingSystem {
+        enum OperatingSystem
+        {
             unknown = 0u8,
             windows = 1u8,
             linux = 2u8,
@@ -12,7 +15,8 @@ realm Std {
         };
 
         [Native, Type(u8), CppName(wio::runtime::std_platform::Architecture)]
-        enum Architecture {
+        enum Architecture
+        {
             unknown = 0u8,
             x86 = 1u8,
             x64 = 2u8,
@@ -49,25 +53,31 @@ realm Std {
         [Native, CppName(wio::runtime::std_platform::NativeNewLine)]
         fn NativeNewLine() -> string;
 
-        fn IsWindows() -> bool {
+        fn IsWindows() -> bool
+        {
             return CurrentOperatingSystem() == OperatingSystem::windows;
         }
 
-        fn IsLinux() -> bool {
+        fn IsLinux() -> bool
+        {
             return CurrentOperatingSystem() == OperatingSystem::linux;
         }
 
-        fn IsMacOS() -> bool {
+        fn IsMacOS() -> bool
+        {
             return CurrentOperatingSystem() == OperatingSystem::macos;
         }
 
-        fn IsUnixLike() -> bool {
+        fn IsUnixLike() -> bool
+        {
             let current = CurrentOperatingSystem();
             return current == OperatingSystem::linux or
                 current == OperatingSystem::macos or
                 current == OperatingSystem::unix_like;
         }
     }
+
     type OperatingSystem = Platform::OperatingSystem;
+
     type Architecture = Platform::Architecture;
 }

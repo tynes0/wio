@@ -2,7 +2,7 @@
   "name": "Tuple",
   "baseline": "0.21.2",
   "sourcePath": "std/Tuple.wio",
-  "sourceSha256": "1608fd97b71edb17cdc5a1da842fa9a228f1c47a4159ed08889a0b0ff517ee04",
+  "sourceSha256": "40733ae582bb6f5e393756942d3da5024c2cb0390abc93889f149e26ee041762",
   "overview": {
     "en": "Typed heterogeneous tuple values with positional inspection and replacement.",
     "tr": "Konumsal inceleme/değiştirme sağlayan farklı türde tuple değerleri."
@@ -46,7 +46,7 @@
       "qualified": "Std::Tuples",
       "signature": "realm Tuples",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Tuples::SecondIndex",
       "signature": "const SecondIndex: usize = 1usize",
       "visibility": "public",
-      "line": 3,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Tuples::Tuple",
       "signature": "object Tuple<Args...>",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -120,7 +120,7 @@
       "qualified": "Std::Tuples::Tuple::data",
       "signature": "pack data: Args...",
       "visibility": "public",
-      "line": 6,
+      "line": 9,
       "modifiers": [
         "public",
         "pack"
@@ -147,7 +147,7 @@
       "qualified": "Std::Tuples::Tuple::OnConstruct",
       "signature": "fn OnConstruct(args: Args...)",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [
         "public"
       ],
@@ -193,7 +193,7 @@
       "qualified": "Std::Tuples::Tuple::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 12,
+      "line": 16,
       "modifiers": [
         "public"
       ],
@@ -227,7 +227,7 @@
       "qualified": "Std::Tuples::Tuple::Empty",
       "signature": "fn Empty() -> bool",
       "visibility": "public",
-      "line": 16,
+      "line": 21,
       "modifiers": [
         "public"
       ],
@@ -261,7 +261,7 @@
       "qualified": "Std::Tuples::Tuple::First",
       "signature": "fn First() -> Args[0usize]",
       "visibility": "public",
-      "line": 20,
+      "line": 26,
       "modifiers": [
         "public"
       ],
@@ -295,7 +295,7 @@
       "qualified": "Std::Tuples::Tuple::Second",
       "signature": "fn Second() -> Args[SecondIndex]",
       "visibility": "public",
-      "line": 24,
+      "line": 31,
       "modifiers": [
         "public"
       ],
@@ -329,7 +329,7 @@
       "qualified": "Std::Tuples::Tuple::Last",
       "signature": "fn Last() -> Args[Args.size - 1usize]",
       "visibility": "public",
-      "line": 28,
+      "line": 36,
       "modifiers": [
         "public"
       ],
@@ -363,7 +363,7 @@
       "qualified": "Std::Tuples::Tuple::Set",
       "signature": "fn Set(args: Args...)",
       "visibility": "public",
-      "line": 32,
+      "line": 41,
       "modifiers": [
         "public"
       ],
@@ -409,7 +409,7 @@
       "qualified": "Std::Tuples::Tuple::ReplaceFirst",
       "signature": "fn ReplaceFirst(value: Args[0usize])",
       "visibility": "public",
-      "line": 36,
+      "line": 46,
       "modifiers": [
         "public"
       ],
@@ -455,7 +455,7 @@
       "qualified": "Std::Tuples::Tuple::ReplaceSecond",
       "signature": "fn ReplaceSecond(value: Args[SecondIndex])",
       "visibility": "public",
-      "line": 40,
+      "line": 51,
       "modifiers": [
         "public"
       ],
@@ -501,7 +501,7 @@
       "qualified": "Std::Tuples::Tuple::ReplaceLast",
       "signature": "fn ReplaceLast(value: Args[Args.size - 1usize])",
       "visibility": "public",
-      "line": 44,
+      "line": 56,
       "modifiers": [
         "public"
       ],
@@ -547,7 +547,7 @@
       "qualified": "Std::Tuples::Make",
       "signature": "fn Make<Args...>(args: Args...) -> Tuple<Args...>",
       "visibility": "public",
-      "line": 49,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Construct a value after applying the helper's validation/default policy.",
@@ -593,7 +593,7 @@
       "qualified": "Std::Tuple",
       "signature": "type Tuple<Args...> = Tuples::Tuple<Args...>",
       "visibility": "public",
-      "line": 54,
+      "line": 68,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

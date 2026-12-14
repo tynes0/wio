@@ -2,7 +2,7 @@
   "name": "Hash",
   "baseline": "0.21.2",
   "sourcePath": "std/Hash.wio",
-  "sourceSha256": "593c83667bcb8eb5e540077ca258547a614108fd316210ea69fa8af38926a9ef",
+  "sourceSha256": "593c60e5ac07dc46140879f1be76a1e80d4590122f142db66f4519737c137446",
   "overview": {
     "en": "Fast FNV-1a hashing and SHA-256 digest/text output.",
     "tr": "Hızlı FNV-1a hash ile SHA-256 digest/metin çıktısı."
@@ -48,7 +48,7 @@
       "qualified": "Std::Hash",
       "signature": "realm Hash",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Hash::Fnv1a32",
       "signature": "fn Fnv1a32(value: string) -> u32",
       "visibility": "public",
-      "line": 8,
+      "line": 10,
       "modifiers": [],
       "description": {
         "en": "Compute the 32-bit FNV-1a hash.",
@@ -116,7 +116,7 @@
       "qualified": "Std::Hash::Fnv1a64",
       "signature": "fn Fnv1a64(value: string) -> u64",
       "visibility": "public",
-      "line": 11,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Compute the 64-bit FNV-1a hash.",
@@ -160,7 +160,7 @@
       "qualified": "Std::Hash::Fnv1a32",
       "signature": "fn Fnv1a32(value: byte[]) -> u32",
       "visibility": "public",
-      "line": 14,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Compute the 32-bit FNV-1a hash.",
@@ -204,7 +204,7 @@
       "qualified": "Std::Hash::Fnv1a64",
       "signature": "fn Fnv1a64(value: byte[]) -> u64",
       "visibility": "public",
-      "line": 17,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Compute the 64-bit FNV-1a hash.",
@@ -248,7 +248,7 @@
       "qualified": "Std::Hash::Hash",
       "signature": "fn Hash(value: string) -> u64",
       "visibility": "public",
-      "line": 19,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Compute the module's default noncryptographic FNV-1a hash.",
@@ -292,7 +292,7 @@
       "qualified": "Std::Hash::Hash",
       "signature": "fn Hash(value: byte[]) -> u64",
       "visibility": "public",
-      "line": 23,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Compute the module's default noncryptographic FNV-1a hash.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Hash::HashValue",
       "signature": "fn HashValue<T>(value: T) -> u64",
       "visibility": "public",
-      "line": 27,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Hash a value using the supported representation/equality contract.",
@@ -382,7 +382,7 @@
       "qualified": "Std::Hash::Sha256",
       "signature": "fn Sha256(value: string) -> string",
       "visibility": "public",
-      "line": 32,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Compute the declared SHA-256 text/digest representation.",
@@ -426,7 +426,7 @@
       "qualified": "Std::Hash::Sha256",
       "signature": "fn Sha256(value: byte[]) -> string",
       "visibility": "public",
-      "line": 35,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Compute the declared SHA-256 text/digest representation.",
@@ -470,7 +470,7 @@
       "qualified": "Std::Hash::Sha256Digest",
       "signature": "fn Sha256Digest(value: string) -> byte[]",
       "visibility": "public",
-      "line": 38,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Compute the SHA-256 byte digest.",
@@ -514,7 +514,7 @@
       "qualified": "Std::Hash::Sha256Digest",
       "signature": "fn Sha256Digest(value: byte[]) -> byte[]",
       "visibility": "public",
-      "line": 41,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Compute the SHA-256 byte digest.",

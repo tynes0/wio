@@ -1,6 +1,6 @@
+use Std::Json as Json;
 use Std::Math as Math;
 use Std::Result;
-use Std::Json as Json;
 
 realm Std
 {
@@ -8,7 +8,7 @@ realm Std
     {
         using cpp::header("std_benchmark.h");
 
-        [native, cpp::name(wio::runtime::benchmark::MemorySnapshot)]
+        [Native, CppName(wio::runtime::benchmark::MemorySnapshot)]
         component MemorySnapshot
         {
             public residentBytes: u64;
@@ -19,7 +19,7 @@ realm Std
             public privateAvailable: bool;
         }
 
-        [native, cpp::name(wio::runtime::benchmark::AllocationSnapshot)]
+        [Native, CppName(wio::runtime::benchmark::AllocationSnapshot)]
         component AllocationSnapshot
         {
             public allocations: u64;
@@ -34,47 +34,46 @@ realm Std
             public available: bool;
         }
 
-        [native, cpp::name(wio::runtime::benchmark::Now)]
+        [Native, CppName(wio::runtime::benchmark::Now)]
         fn Now() -> i64;
 
-        [native, cpp::name(wio::runtime::benchmark::Consume)]
+        [Native, CppName(wio::runtime::benchmark::Consume)]
         fn Consume(value: u64);
 
-        [native, cpp::name(wio::runtime::benchmark::InputU64)]
+        [Native, CppName(wio::runtime::benchmark::InputU64)]
         fn Input(value: u64) -> u64;
 
-        [native, cpp::name(wio::runtime::benchmark::InputI64)]
+        [Native, CppName(wio::runtime::benchmark::InputI64)]
         fn Input(value: i64) -> i64;
 
-        [native, cpp::name(wio::runtime::benchmark::InputF64)]
+        [Native, CppName(wio::runtime::benchmark::InputF64)]
         fn Input(value: f64) -> f64;
 
-        [native, cpp::name(wio::runtime::benchmark::Memory)]
+        [Native, CppName(wio::runtime::benchmark::Memory)]
         fn Memory() -> MemorySnapshot;
 
-        [native, cpp::name(wio::runtime::benchmark::AllocationAvailable)]
+        [Native, CppName(wio::runtime::benchmark::AllocationAvailable)]
         fn AllocationAvailable() -> bool;
 
-        [native, cpp::name(wio::runtime::benchmark::BeginAllocations)]
+        [Native, CppName(wio::runtime::benchmark::BeginAllocations)]
         fn BeginAllocationsNative() -> bool;
 
-        [native, cpp::name(wio::runtime::benchmark::Allocations)]
+        [Native, CppName(wio::runtime::benchmark::Allocations)]
         fn Allocations() -> AllocationSnapshot;
 
-        [native, cpp::name(wio::runtime::benchmark::EndAllocations)]
+        [Native, CppName(wio::runtime::benchmark::EndAllocations)]
         fn EndAllocations() -> AllocationSnapshot;
 
-        [native, cpp::name(wio::runtime::benchmark::Execute)]
-        fn ExecuteNative(program: string, args: string[], cwd: string, timeoutMs: i64,
-            outputLimit: usize, cpu: i32) -> string;
+        [Native, CppName(wio::runtime::benchmark::Execute)]
+        fn ExecuteNative(program: string, args: string[], cwd: string, timeoutMs: i64, outputLimit: usize, cpu: i32) -> string;
 
-        [native, cpp::name(wio::runtime::benchmark::Fingerprint)]
+        [Native, CppName(wio::runtime::benchmark::Fingerprint)]
         fn FingerprintNative(path: string) -> string;
 
-        [native, cpp::name(wio::runtime::benchmark::SelfFingerprint)]
+        [Native, CppName(wio::runtime::benchmark::SelfFingerprint)]
         fn SelfFingerprintNative() -> string;
 
-        [native, cpp::name(wio::runtime::benchmark::Environment)]
+        [Native, CppName(wio::runtime::benchmark::Environment)]
         fn EnvironmentNative() -> string;
 
         component Statistics
@@ -105,8 +104,7 @@ realm Std
             private iterations: usize;
             private checksum: u64;
 
-            public fn OnConstruct(label: string, samples: f64[], statistics: Statistics,
-                iterations: usize, checksum: u64)
+            public fn OnConstruct(label: string, samples: f64[], statistics: Statistics, iterations: usize, checksum: u64)
             {
                 self.label = label;
                 self.samples = samples;
@@ -156,10 +154,7 @@ realm Std
             // Prepare success transport BEFORE opening the diagnostic window.
             // Returning this handle must not count the Result allocation itself.
             let success = Std::OkUnit();
-            if (not AllocationAvailable())
-            {
-                return Failure<Std::ResultUnit>("Allocation diagnostics are not enabled in this executable.");
-            }
+            if (not AllocationAvailable()) return Failure<Std::ResultUnit>("Allocation diagnostics are not enabled in this executable.");
 
             if (not BeginAllocationsNative())
             {
@@ -169,8 +164,7 @@ realm Std
             return success;
         }
 
-        fn Execute(program: string, args: string[], cwd: string, timeoutMs: i64,
-            outputLimit: usize, cpu: i32) -> Std::Result<Json::Value>
+        fn Execute(program: string, args: string[], cwd: string, timeoutMs: i64, outputLimit: usize, cpu: i32) -> Std::Result<Json::Value>
         {
             return Json::Parse(ExecuteNative(program, args, cwd, timeoutMs, outputLimit, cpu));
         }
@@ -208,8 +202,8 @@ realm Std
 
         fn Percentile(values: f64[], fraction: f64) -> Std::Result<f64>
         {
-            if (values.Count() == 0usize or values.Count() > 10000usize
-                or not Math::IsFinite(fraction) or fraction < 0.0 or fraction > 1.0)
+            if (values.Count() == 0usize or values.Count() > 10000usize or
+                not Math::IsFinite(fraction) or fraction < 0.0 or fraction > 1.0)
             {
                 return Failure<f64>("Require 1..10000 samples and a finite quantile in [0,1].");
             }
@@ -233,13 +227,10 @@ realm Std
 
         fn AnalyzeWithLimits(values: f64[], maximumRange: f64, maximumDrift: f64) -> Std::Result<Statistics>
         {
-            if (values.Count() < 3usize or values.Count() > 10000usize)
-            {
-                return Failure<Statistics>("Require 3..10000 samples.");
-            }
+            if (values.Count() < 3usize or values.Count() > 10000usize) return Failure<Statistics>("Require 3..10000 samples.");
 
-            if (not Math::IsFinite(maximumRange) or not Math::IsFinite(maximumDrift)
-                or maximumRange <= 0.0 or maximumDrift <= 0.0)
+            if (not Math::IsFinite(maximumRange) or not Math::IsFinite(maximumDrift) or
+                maximumRange <= 0.0 or maximumDrift <= 0.0)
             {
                 return Failure<Statistics>("Stability limits must be finite and positive.");
             }
@@ -310,8 +301,14 @@ realm Std
             return AnalyzeWithLimits(values, 0.15, 0.10);
         }
 
-        fn Run(name: string, iterations: usize, warmups: usize, repetitions: usize,
-            action: fn(usize) -> u64, expected: u64) -> Std::Result<Report>
+        fn Run(
+            name: string,
+            iterations: usize,
+            warmups: usize,
+            repetitions: usize,
+            action: fn(usize) -> u64,
+            expected: u64
+        ) -> Std::Result<Report>
         {
             if (iterations == 0usize or warmups > 10000usize or repetitions < 3usize or repetitions > 10000usize)
             {
@@ -338,8 +335,7 @@ realm Std
             return Std::Ok(Report(name, samples, summary.Value(), iterations, expected));
         }
 
-        fn Calibrate(action: fn(usize) -> u64, targetNanoseconds: i64,
-            maximumIterations: usize) -> Std::Result<usize>
+        fn Calibrate(action: fn(usize) -> u64, targetNanoseconds: i64, maximumIterations: usize) -> Std::Result<usize>
         {
             if (targetNanoseconds < 1 or maximumIterations < 1usize)
             {
@@ -354,10 +350,7 @@ realm Std
                 Consume(checksum);
                 let elapsed = Now() - start;
                 if (elapsed >= targetNanoseconds) return Std::Ok(iterations);
-                if (iterations >= maximumIterations)
-                {
-                    return Failure<usize>("Calibration hit maximum iterations before target duration.");
-                }
+                if (iterations >= maximumIterations) return Failure<usize>("Calibration hit maximum iterations before target duration.");
 
                 iterations = iterations > maximumIterations / 2usize ? maximumIterations : iterations * 2usize;
             }
@@ -446,8 +439,12 @@ realm Std
             return Json::ObjectValue(values);
         }
     }
+
     type MemorySnapshot = Benchmark::MemorySnapshot;
+
     type AllocationSnapshot = Benchmark::AllocationSnapshot;
+
     type BenchmarkStatistics = Benchmark::Statistics;
+
     type BenchmarkReport = Benchmark::Report;
 }

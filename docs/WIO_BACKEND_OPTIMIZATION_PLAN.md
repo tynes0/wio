@@ -45,8 +45,8 @@ Start with builders/string/text, byte/buffer output and containers, then expand
 through the remaining std inventory. `builders` and its `binary` consumer have
 the first scoped Result/style migration and native/VM append-capacity fix. See
 [the module report](WIO_STD_BUILDERS_CONSOLIDATION.md). Remaining std modules and
-managed/string argument overhead are still open. The scoped 120-column guard
-does not freeze a language-wide formatter policy.
+managed/string argument overhead are still open. The original scoped 120-column
+proposal was superseded by the [140-column Std profile](WIO_STYLE_GUIDE.md).
 
 The next scoped slice, `79568bd`, promotes proven nonescaping synchronous string
 cells and elides single-use adjacent append snapshots without changing the ABI.

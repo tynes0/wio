@@ -77,7 +77,7 @@ and managed-object member access is not automatically being renamed.
 | ST-06 | Accepted | Unicode scalar literals use the `u'...'` direction, e.g. `u'ğ'` / `u'🌍'`. Reject invalid literals at compile time; numeric construction is checked. Do not silently reinterpret byte-oriented char. |
 | ST-07 | Accepted | Text's primary indexing/slicing unit is the Unicode scalar. Byte, grapheme and display-column operations are named distinctly. Scalar/grapheme traversal must not require an allocating array. |
 | ST-08 | Accepted | Valid Unicode, no hidden normalization or locale-dependent equality, and preserved value semantics. Internal storage/COW choices remain measurement-driven. Source-identifier support is a separate question, not implied by Unicode text values. |
-| ST-09 | Accepted | The existing nine std rules plus a 120-column/four-space std profile and idempotent formatting; user-project profiles remain configurable. These are not indentation-sensitive language rules. |
+| ST-09 | Accepted | [Wio style guide](WIO_STYLE_GUIDE.md): 140 columns, four spaces, Allman braces and idempotent formatting. Mandatory for Std; configurable in user projects. Not a language restriction. |
 
 ST-05 is an explicit boundary of the Result-first migration, not a second
 Try/Option API. Operator methods may eventually have Result-valued signatures,

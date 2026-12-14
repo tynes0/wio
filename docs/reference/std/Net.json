@@ -2,7 +2,7 @@
   "name": "Net",
   "baseline": "0.21.2",
   "sourcePath": "std/Net.wio",
-  "sourceSha256": "53a8e5433d022e3dbbe28c5e42d84b7a276827f2495bfcf2ddb83ee32ba46e2f",
+  "sourceSha256": "1b2dca415004181be0e756ee98bde509c051a4652df8b37f81fa3596c5fee34a",
   "overview": {
     "en": "URI parsing, name resolution, TCP sockets/listeners, UDP datagrams and asynchronous network operations.",
     "tr": "URI ayrıştırma, ad çözümleme, TCP socket/listener, UDP datagram ve asenkron ağ işlemleri."
@@ -49,7 +49,7 @@
       "qualified": "Std::Net",
       "signature": "realm Net",
       "visibility": "public",
-      "line": 7,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -73,7 +73,7 @@
       "qualified": "Std::Net::Uri",
       "signature": "component Uri",
       "visibility": "public",
-      "line": 11,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -97,8 +97,10 @@
       "qualified": "Std::Net::Uri::valid",
       "signature": "valid: bool",
       "visibility": "public",
-      "line": 12,
-      "modifiers": [],
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -121,8 +123,10 @@
       "qualified": "Std::Net::Uri::scheme",
       "signature": "scheme: string",
       "visibility": "public",
-      "line": 13,
-      "modifiers": [],
+      "line": 16,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -145,8 +149,10 @@
       "qualified": "Std::Net::Uri::host",
       "signature": "host: string",
       "visibility": "public",
-      "line": 14,
-      "modifiers": [],
+      "line": 17,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -169,8 +175,10 @@
       "qualified": "Std::Net::Uri::port",
       "signature": "port: u16",
       "visibility": "public",
-      "line": 15,
-      "modifiers": [],
+      "line": 18,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -193,8 +201,10 @@
       "qualified": "Std::Net::Uri::path",
       "signature": "path: string",
       "visibility": "public",
-      "line": 16,
-      "modifiers": [],
+      "line": 19,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -217,8 +227,10 @@
       "qualified": "Std::Net::Uri::query",
       "signature": "query: string",
       "visibility": "public",
-      "line": 17,
-      "modifiers": [],
+      "line": 20,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -241,8 +253,10 @@
       "qualified": "Std::Net::Uri::fragment",
       "signature": "fragment: string",
       "visibility": "public",
-      "line": 18,
-      "modifiers": [],
+      "line": 21,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -265,8 +279,10 @@
       "qualified": "Std::Net::Uri::secure",
       "signature": "secure: bool",
       "visibility": "public",
-      "line": 19,
-      "modifiers": [],
+      "line": 22,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -289,7 +305,7 @@
       "qualified": "Std::Net::ParseUri",
       "signature": "fn ParseUri(value: string) -> Std::Result<Uri>",
       "visibility": "public",
-      "line": 22,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Parse URI components without implying a full HTTP client.",
@@ -321,7 +337,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ParseUri(value: string) -> Std::Result<Uri> {\n            mut result = Uri();\n            let schemeEnd = value.IndexOf(\"://\");\n            if (schemeEnd < 0isize) {\n                return Std::Err<Uri>(Std::MakeResultError(\n                    Std::ResultDomain::runtime, 1, \"URI requires a scheme and authority.\"));\n            }\n            result.scheme = value.Take(schemeEnd fit usize).ToLower();\n            result.secure = result.scheme == \"https\" or result.scheme == \"wss\";\n            let remainder = value.Skip((schemeEnd fit usize) + 3usize);\n            let slash = remainder.IndexOf(\"/\");\n            mut authority = remainder;\n            mut tail = \"\";\n            if (slash >= 0isize) {\n                authority = remainder.Take(slash fit usize);\n                tail = remainder.Skip(slash fit usize);\n            }\n            if (authority.Empty()) {\n                return Std::Err<Uri>(Std::MakeResultError(\n                    Std::ResultDomain::runtime, 1, \"URI host cannot be empty.\"));\n            }\n\n            if (authority.StartsWith(\"[\")) {\n                let close = authority.IndexOf(\"]\");\n                if (close < 0isize) {\n                    return Std::Err<Uri>(Std::MakeResultError(\n                        Std::ResultDomain::runtime, 1, \"Invalid bracketed IPv6 authority.\"));\n                }\n                result.host = authority.Slice(1usize, (close fit usize) - 1usize);\n                if ((close fit usize) + 1usize < authority.Count()) {\n                    let portText = authority.Skip((close fit usize) + 2usize);\n                    let parsedPort = Convert::ParseU16(portText);\n                    if (parsedPort.IsError()) { return Std::Err<Uri>(parsedPort.ErrorValue()); }\n                    result.port = parsedPort.Value();\n                }\n            } else {\n                let colon = authority.LastIndexOf(\":\");\n                if (colon >= 0isize) {\n                    result.host = authority.Take(colon fit usize);\n                    let parsedPort = Convert::ParseU16(authority.Skip((colon fit usize) + 1usize));\n                    if (parsedPort.IsError()) { return Std::Err<Uri>(parsedPort.ErrorValue()); }\n                    result.port = parsedPort.Value();\n                } else {\n                    result.host = authority;\n                }\n            }\n            if (result.port == 0u16) {\n                result.port = result.secure ? 443u16 : 80u16;\n            }\n\n            let fragmentIndex = tail.IndexOf(\"#\");\n            if (fragmentIndex >= 0isize) {\n                result.fragment = tail.Skip((fragmentIndex fit usize) + 1usize);\n                tail = tail.Take(fragmentIndex fit usize);\n            }\n            let queryIndex = tail.IndexOf(\"?\");\n            if (queryIndex >= 0isize) {\n                result.query = tail.Skip((queryIndex fit usize) + 1usize);\n                result.path = tail.Take(queryIndex fit usize);\n            } else {\n                result.path = tail;\n            }\n            if (result.path.Empty()) { result.path = \"/\"; }\n            result.valid = true;\n            return Std::Ok(result);\n        \n}",
+      "implementation": "fn ParseUri(value: string) -> Std::Result<Uri> {\n            mut result = Uri();\n            let schemeEnd = value.IndexOf(\"://\");\n            if (schemeEnd < 0isize)\n            {\n                return Std::Err<Uri>(Std::MakeResultError(Std::ResultDomain::runtime, 1, \"URI requires a scheme and authority.\"));\n            }\n\n            result.scheme = value.Take(schemeEnd fit usize).ToLower();\n            result.secure = result.scheme == \"https\" or result.scheme == \"wss\";\n            let remainder = value.Skip((schemeEnd fit usize) + 3usize);\n            let slash = remainder.IndexOf(\"/\");\n            mut authority = remainder;\n            mut tail = \"\";\n            if (slash >= 0isize)\n            {\n                authority = remainder.Take(slash fit usize);\n                tail = remainder.Skip(slash fit usize);\n            }\n\n            if (authority.Empty())\n            {\n                return Std::Err<Uri>(Std::MakeResultError(Std::ResultDomain::runtime, 1, \"URI host cannot be empty.\"));\n            }\n\n            if (authority.StartsWith(\"[\"))\n            {\n                let close = authority.IndexOf(\"]\");\n                if (close < 0isize)\n                {\n                    return Std::Err<Uri>(Std::MakeResultError(Std::ResultDomain::runtime, 1, \"Invalid bracketed IPv6 authority.\"));\n                }\n\n                result.host = authority.Slice(1usize, (close fit usize) - 1usize);\n                if ((close fit usize) + 1usize < authority.Count())\n                {\n                    let portText = authority.Skip((close fit usize) + 2usize);\n                    let parsedPort = Convert::ParseU16(portText);\n                    if (parsedPort.IsError()) return Std::Err<Uri>(parsedPort.ErrorValue());\n                    result.port = parsedPort.Value();\n                }\n            }\n            else\n            {\n                let colon = authority.LastIndexOf(\":\");\n                if (colon >= 0isize)\n                {\n                    result.host = authority.Take(colon fit usize);\n                    let parsedPort = Convert::ParseU16(authority.Skip((colon fit usize) + 1usize));\n                    if (parsedPort.IsError()) return Std::Err<Uri>(parsedPort.ErrorValue());\n                    result.port = parsedPort.Value();\n                }\n                else\n                {\n                    result.host = authority;\n                }\n            }\n\n            if (result.port == 0u16)\n            {\n                result.port = result.secure ? 443u16 : 80u16;\n            }\n\n            let fragmentIndex = tail.IndexOf(\"#\");\n            if (fragmentIndex >= 0isize)\n            {\n                result.fragment = tail.Skip((fragmentIndex fit usize) + 1usize);\n                tail = tail.Take(fragmentIndex fit usize);\n            }\n\n            let queryIndex = tail.IndexOf(\"?\");\n            if (queryIndex >= 0isize)\n            {\n                result.query = tail.Skip((queryIndex fit usize) + 1usize);\n                result.path = tail.Take(queryIndex fit usize);\n            }\n            else\n            {\n                result.path = tail;\n            }\n\n            if (result.path.Empty())\n            {\n                result.path = \"/\";\n            }\n\n            result.valid = true;\n            return Std::Ok(result);\n        \n}",
       "usage": "Std::Net::ParseUri(value)"
     },
     {
@@ -333,7 +349,7 @@
       "qualified": "Std::Net::ResolveNative",
       "signature": "fn ResolveNative(host: string, port: u16, addresses: ref string[], error: ref string) -> bool",
       "visibility": "public",
-      "line": 90,
+      "line": 117,
       "modifiers": [],
       "description": {
         "en": "Resolve a host/service into the declared network addresses.",
@@ -410,7 +426,7 @@
       "qualified": "Std::Net::ConnectNative",
       "signature": "fn ConnectNative(host: string, port: u16, timeout: u64, handle: ref opaque?, error: ref string) -> bool",
       "visibility": "public",
-      "line": 93,
+      "line": 120,
       "modifiers": [],
       "description": {
         "en": "Connect the socket under the declared timeout/error policy.",
@@ -498,7 +514,7 @@
       "qualified": "Std::Net::ListenNative",
       "signature": "fn ListenNative(address: string, port: u16, backlog: i32, handle: ref opaque?, error: ref string) -> bool",
       "visibility": "public",
-      "line": 96,
+      "line": 123,
       "modifiers": [],
       "description": {
         "en": "Create a listening socket using the requested address/backlog.",
@@ -586,7 +602,7 @@
       "qualified": "Std::Net::AcceptNative",
       "signature": "fn AcceptNative(listener: opaque, handle: ref opaque?, error: ref string) -> bool",
       "visibility": "public",
-      "line": 99,
+      "line": 126,
       "modifiers": [],
       "description": {
         "en": "Accept a connection from the listener.",
@@ -652,7 +668,7 @@
       "qualified": "Std::Net::SetTimeoutNative",
       "signature": "fn SetTimeoutNative(handle: opaque, milliseconds: u64, error: ref string) -> bool",
       "visibility": "public",
-      "line": 102,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "Configure the socket's declared timeout value/units.",
@@ -718,7 +734,7 @@
       "qualified": "Std::Net::LocalPortNative",
       "signature": "fn LocalPortNative(handle: opaque) -> u16",
       "visibility": "public",
-      "line": 105,
+      "line": 132,
       "modifiers": [],
       "description": {
         "en": "Query the socket/listener's bound local port.",
@@ -762,7 +778,7 @@
       "qualified": "Std::Net::SendNative",
       "signature": "fn SendNative(handle: opaque, bytes: string, sent: ref usize, error: ref string) -> bool",
       "visibility": "public",
-      "line": 108,
+      "line": 135,
       "modifiers": [],
       "description": {
         "en": "Send the declared data through a channel/socket or other transport.",
@@ -839,7 +855,7 @@
       "qualified": "Std::Net::ReceiveNative",
       "signature": "fn ReceiveNative(handle: opaque, maximumBytes: usize, bytes: ref string, error: ref string) -> bool",
       "visibility": "public",
-      "line": 111,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Receive data under the declared pending/EOF/error contract.",
@@ -916,7 +932,7 @@
       "qualified": "Std::Net::CloseNative",
       "signature": "fn CloseNative(handle: opaque)",
       "visibility": "public",
-      "line": 114,
+      "line": 141,
       "modifiers": [],
       "description": {
         "en": "Close the owned resource according to its error/idempotence contract.",
@@ -960,7 +976,7 @@
       "qualified": "Std::Net::LiveSocketCount",
       "signature": "fn LiveSocketCount() -> u64",
       "visibility": "public",
-      "line": 117,
+      "line": 144,
       "modifiers": [],
       "description": {
         "en": "Report the runtime's live tracked socket-resource count.",
@@ -992,7 +1008,7 @@
       "qualified": "Std::Net::UdpBindNative",
       "signature": "fn UdpBindNative(address: string, port: u16, handle: ref opaque?, error: ref string) -> bool",
       "visibility": "public",
-      "line": 120,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Udp operation. Bind a UDP socket to the requested local endpoint.",
@@ -1069,7 +1085,7 @@
       "qualified": "Std::Net::UdpSendToNative",
       "signature": "fn UdpSendToNative(handle: opaque, host: string, port: u16, bytes: string, sent: ref usize, error: ref string) -> bool",
       "visibility": "public",
-      "line": 123,
+      "line": 150,
       "modifiers": [],
       "description": {
         "en": "Udp operation. Send a UDP payload to the declared destination.",
@@ -1166,9 +1182,9 @@
       "name": "UdpReceiveFromNative",
       "owner": "Std::Net",
       "qualified": "Std::Net::UdpReceiveFromNative",
-      "signature": "fn UdpReceiveFromNative(handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool",
+      "signature": "fn UdpReceiveFromNative( handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string ) -> bool",
       "visibility": "public",
-      "line": 127,
+      "line": 153,
       "modifiers": [],
       "description": {
         "en": "Udp operation. Receive a datagram together with the declared sender metadata.",
@@ -1255,7 +1271,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn UdpReceiveFromNative(handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string) -> bool;",
+      "implementation": "fn UdpReceiveFromNative( handle: opaque, maximumBytes: usize, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string ) -> bool;",
       "usage": "Std::Net::UdpReceiveFromNative(handle, maximumBytes, bytes, remoteAddress, remotePort, error)"
     },
     {
@@ -1267,7 +1283,7 @@
       "qualified": "Std::Net::ResolveAsyncNative",
       "signature": "fn ResolveAsyncNative(host: string, port: u16) -> coroutine<string>",
       "visibility": "public",
-      "line": 131,
+      "line": 163,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Resolve a host/service into the declared network addresses.",
@@ -1322,7 +1338,7 @@
       "qualified": "Std::Net::SendAsyncNative",
       "signature": "fn SendAsyncNative(handle: opaque, bytes: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 134,
+      "line": 166,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Send the declared data through a channel/socket or other transport.",
@@ -1377,7 +1393,7 @@
       "qualified": "Std::Net::ReceiveAsyncNative",
       "signature": "fn ReceiveAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>",
       "visibility": "public",
-      "line": 137,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Receive data under the declared pending/EOF/error contract.",
@@ -1432,7 +1448,7 @@
       "qualified": "Std::Net::AcceptAsyncNative",
       "signature": "fn AcceptAsyncNative(handle: opaque) -> coroutine<string>",
       "visibility": "public",
-      "line": 140,
+      "line": 172,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Accept a connection from the listener.",
@@ -1476,7 +1492,7 @@
       "qualified": "Std::Net::UdpSendToAsyncNative",
       "signature": "fn UdpSendToAsyncNative(handle: opaque, host: string, port: u16, bytes: string) -> coroutine<string>",
       "visibility": "public",
-      "line": 143,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Udp operation. Send a UDP payload to the declared destination.",
@@ -1553,7 +1569,7 @@
       "qualified": "Std::Net::UdpReceiveFromAsyncNative",
       "signature": "fn UdpReceiveFromAsyncNative(handle: opaque, maximumBytes: usize) -> coroutine<string>",
       "visibility": "public",
-      "line": 146,
+      "line": 178,
       "modifiers": [],
       "description": {
         "en": "Asynchronous form: Udp operation. Receive a datagram together with the declared sender metadata.",
@@ -1608,7 +1624,7 @@
       "qualified": "Std::Net::DecodeAsyncAddresses",
       "signature": "fn DecodeAsyncAddresses(payload: string, succeeded: ref bool, addresses: ref string[], error: ref string)",
       "visibility": "public",
-      "line": 149,
+      "line": 181,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -1685,7 +1701,7 @@
       "qualified": "Std::Net::DecodeAsyncSend",
       "signature": "fn DecodeAsyncSend(payload: string, succeeded: ref bool, count: ref usize, error: ref string)",
       "visibility": "public",
-      "line": 153,
+      "line": 184,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -1762,7 +1778,7 @@
       "qualified": "Std::Net::DecodeAsyncReceive",
       "signature": "fn DecodeAsyncReceive(payload: string, succeeded: ref bool, bytes: ref string, error: ref string)",
       "visibility": "public",
-      "line": 157,
+      "line": 187,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -1839,7 +1855,7 @@
       "qualified": "Std::Net::DecodeAsyncAccept",
       "signature": "fn DecodeAsyncAccept(payload: string, succeeded: ref bool, error: ref string)",
       "visibility": "public",
-      "line": 161,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -1903,9 +1919,9 @@
       "name": "DecodeAsyncDatagram",
       "owner": "Std::Net",
       "qualified": "Std::Net::DecodeAsyncDatagram",
-      "signature": "fn DecodeAsyncDatagram(payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string)",
+      "signature": "fn DecodeAsyncDatagram( payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string )",
       "visibility": "public",
-      "line": 165,
+      "line": 193,
       "modifiers": [],
       "description": {
         "en": "Adapt the declared async/native payload while preserving completion, cancellation and ownership.",
@@ -1992,7 +2008,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn DecodeAsyncDatagram(payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string);",
+      "implementation": "fn DecodeAsyncDatagram( payload: string, succeeded: ref bool, bytes: ref string, remoteAddress: ref string, remotePort: ref u16, error: ref string );",
       "usage": "Std::Net::DecodeAsyncDatagram(payload, succeeded, bytes, remoteAddress, remotePort, error)"
     },
     {
@@ -2004,7 +2020,7 @@
       "qualified": "Std::Net::NetError",
       "signature": "fn NetError(message: string) -> Std::ResultError",
       "visibility": "public",
-      "line": 168,
+      "line": 202,
       "modifiers": [],
       "description": {
         "en": "Construct the network error with native/status context.",
@@ -2046,9 +2062,9 @@
       "name": "AwaitCancellableAddresses",
       "owner": "Std::Net",
       "qualified": "Std::Net::AwaitCancellableAddresses",
-      "signature": "async fn AwaitCancellableAddresses(task: futures::Task<Std::Result<string[]> >, token: futures::CancellationToken) -> Std::Result<string[]>",
+      "signature": "async fn AwaitCancellableAddresses( task: futures::Task<Std::Result<string[]> >, token: futures::CancellationToken ) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 172,
+      "line": 207,
       "modifiers": [
         "async"
       ],
@@ -2093,7 +2109,7 @@
         "en": "Calling produces coroutine<Std::Result<string[]>>; await observes the eventual Std::Result<string[]>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string[]>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string[]> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableAddresses(task: futures::Task<Std::Result<string[]> >, token: futures::CancellationToken) -> Std::Result<string[]> {\n            let outcome = await futures::TryWithCancellation<Std::Result<string[]> >(task, token);\n            if (outcome.IsNone()) {\n                return Std::Err<string[]>(NetError(\"network operation cancelled\"));\n            }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableAddresses( task: futures::Task<Std::Result<string[]> >, token: futures::CancellationToken ) -> Std::Result<string[]> {\n            let outcome = await futures::TryWithCancellation<Std::Result<string[]> >(task, token);\n            if (outcome.IsNone()) return Std::Err<string[]>(NetError(\"network operation cancelled\"));\n            return outcome.Value();\n        \n}",
       "usage": "Std::Net::AwaitCancellableAddresses(task, token)"
     },
     {
@@ -2105,7 +2121,7 @@
       "qualified": "Std::Net::AwaitCancellableSize",
       "signature": "async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 181,
+      "line": 217,
       "modifiers": [
         "async"
       ],
@@ -2150,7 +2166,7 @@
         "en": "Calling produces coroutine<Std::Result<usize>>; await observes the eventual Std::Result<usize>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<usize> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize> {\n            let outcome = await futures::TryWithCancellation<Std::Result<usize> >(task, token);\n            if (outcome.IsNone()) { return Std::Err<usize>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableSize(task: futures::Task<Std::Result<usize> >, token: futures::CancellationToken) -> Std::Result<usize> {\n            let outcome = await futures::TryWithCancellation<Std::Result<usize> >(task, token);\n            if (outcome.IsNone()) return Std::Err<usize>(NetError(\"network operation cancelled\"));\n            return outcome.Value();\n        \n}",
       "usage": "Std::Net::AwaitCancellableSize(task, token)"
     },
     {
@@ -2162,7 +2178,7 @@
       "qualified": "Std::Net::AwaitCancellableString",
       "signature": "async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 188,
+      "line": 224,
       "modifiers": [
         "async"
       ],
@@ -2207,7 +2223,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string> {\n            let outcome = await futures::TryWithCancellation<Std::Result<string> >(task, token);\n            if (outcome.IsNone()) { return Std::Err<string>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableString(task: futures::Task<Std::Result<string> >, token: futures::CancellationToken) -> Std::Result<string> {\n            let outcome = await futures::TryWithCancellation<Std::Result<string> >(task, token);\n            if (outcome.IsNone()) return Std::Err<string>(NetError(\"network operation cancelled\"));\n            return outcome.Value();\n        \n}",
       "usage": "Std::Net::AwaitCancellableString(task, token)"
     },
     {
@@ -2219,7 +2235,7 @@
       "qualified": "Std::Net::Resolve",
       "signature": "fn Resolve(host: string, port: u16) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 195,
+      "line": 231,
       "modifiers": [],
       "description": {
         "en": "Resolve a host/service into the declared network addresses.",
@@ -2262,7 +2278,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Resolve(host: string, port: u16) -> Std::Result<string[]> {\n            mut addresses: string[] = [];\n            mut error = \"\";\n            if (ResolveNative(host, port, ref addresses, ref error)) { return Std::Ok(addresses); }\n            return Std::Err<string[]>(NetError(error));\n        \n}",
+      "implementation": "fn Resolve(host: string, port: u16) -> Std::Result<string[]> {\n            mut addresses: string[] = [];\n            mut error = \"\";\n            if (ResolveNative(host, port, ref addresses, ref error)) return Std::Ok(addresses);\n            return Std::Err<string[]>(NetError(error));\n        \n}",
       "usage": "Std::Net::Resolve(host, port)"
     },
     {
@@ -2274,7 +2290,7 @@
       "qualified": "Std::Net::ResolveAsync",
       "signature": "async fn ResolveAsync(host: string, port: u16) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 202,
+      "line": 239,
       "modifiers": [
         "async"
       ],
@@ -2319,7 +2335,7 @@
         "en": "Calling produces coroutine<Std::Result<string[]>>; await observes the eventual Std::Result<string[]>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string[]>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string[]> değerini gözler."
       },
-      "implementation": "async fn ResolveAsync(host: string, port: u16) -> Std::Result<string[]> {\n            let payload = await ResolveAsyncNative(host, port);\n            mut succeeded = false; mut addresses: string[] = []; mut error = \"\";\n            DecodeAsyncAddresses(payload, ref succeeded, ref addresses, ref error);\n            if (succeeded) { return Std::Ok<string[]>(addresses); }\n            return Std::Err<string[]>(NetError(error));\n        \n}",
+      "implementation": "async fn ResolveAsync(host: string, port: u16) -> Std::Result<string[]> {\n            let payload = await ResolveAsyncNative(host, port);\n            mut succeeded = false;\n            mut addresses: string[] = [];\n            mut error = \"\";\n            DecodeAsyncAddresses(payload, ref succeeded, ref addresses, ref error);\n            if (succeeded) return Std::Ok<string[]>(addresses);\n            return Std::Err<string[]>(NetError(error));\n        \n}",
       "usage": "Std::Net::ResolveAsync(host, port)"
     },
     {
@@ -2331,7 +2347,7 @@
       "qualified": "Std::Net::ResolveAsync",
       "signature": "async fn ResolveAsync(host: string, port: u16, token: futures::CancellationToken) -> Std::Result<string[]>",
       "visibility": "public",
-      "line": 210,
+      "line": 250,
       "modifiers": [
         "async"
       ],
@@ -2387,7 +2403,7 @@
         "en": "Calling produces coroutine<Std::Result<string[]>>; await observes the eventual Std::Result<string[]>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string[]>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string[]> değerini gözler."
       },
-      "implementation": "async fn ResolveAsync(host: string, port: u16, token: futures::CancellationToken) -> Std::Result<string[]> {\n            return await AwaitCancellableAddresses(\n                ResolveAsync(host, port), token);\n        \n}",
+      "implementation": "async fn ResolveAsync(host: string, port: u16, token: futures::CancellationToken) -> Std::Result<string[]> {\n            return await AwaitCancellableAddresses(ResolveAsync(host, port), token);\n        \n}",
       "usage": "Std::Net::ResolveAsync(host, port, token)"
     },
     {
@@ -2399,7 +2415,7 @@
       "qualified": "Std::Net::Socket",
       "signature": "object Socket",
       "visibility": "public",
-      "line": 216,
+      "line": 255,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -2423,7 +2439,7 @@
       "qualified": "Std::Net::Socket::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 217,
+      "line": 257,
       "modifiers": [
         "private"
       ],
@@ -2449,7 +2465,7 @@
       "qualified": "Std::Net::Socket::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 218,
+      "line": 258,
       "modifiers": [
         "private"
       ],
@@ -2475,7 +2491,7 @@
       "qualified": "Std::Net::Socket::OnConstruct",
       "signature": "fn OnConstruct(handle: opaque)",
       "visibility": "public",
-      "line": 219,
+      "line": 260,
       "modifiers": [
         "public"
       ],
@@ -2509,7 +2525,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct(handle: opaque) {\n self.handle = handle; self.closed = false; \n}",
+      "implementation": "fn OnConstruct(handle: opaque) {\n                self.handle = handle;\n                self.closed = false;\n            \n}",
       "usage": "Std::Net::Socket(handle)"
     },
     {
@@ -2521,7 +2537,7 @@
       "qualified": "Std::Net::Socket::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 220,
+      "line": 266,
       "modifiers": [
         "public"
       ],
@@ -2543,7 +2559,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.Close();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -2555,7 +2571,7 @@
       "qualified": "Std::Net::Socket::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 221,
+      "line": 271,
       "modifiers": [
         "public"
       ],
@@ -2577,7 +2593,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Close() {\n if (not self.closed) { CloseNative(self.handle); self.closed = true; } \n}",
+      "implementation": "fn Close() {\n                if (not self.closed)\n                {\n                    CloseNative(self.handle);\n                    self.closed = true;\n                }\n            \n}",
       "usage": "receiver.Close()"
     },
     {
@@ -2589,7 +2605,7 @@
       "qualified": "Std::Net::Socket::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 222,
+      "line": 280,
       "modifiers": [
         "public"
       ],
@@ -2611,7 +2627,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsClosed() -> bool {\n return self.closed; \n}",
+      "implementation": "fn IsClosed() -> bool {\n                return self.closed;\n            \n}",
       "usage": "receiver.IsClosed()"
     },
     {
@@ -2623,7 +2639,7 @@
       "qualified": "Std::Net::Socket::SetTimeout",
       "signature": "fn SetTimeout(milliseconds: u64) -> Std::UnitResult",
       "visibility": "public",
-      "line": 223,
+      "line": 285,
       "modifiers": [
         "public"
       ],
@@ -2657,7 +2673,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn SetTimeout(milliseconds: u64) -> Std::UnitResult {\n                mut error = \"\";\n                if (SetTimeoutNative(self.handle, milliseconds, ref error)) { return Std::OkUnit(); }\n                return Std::ErrUnit(NetError(error));\n            \n}",
+      "implementation": "fn SetTimeout(milliseconds: u64) -> Std::UnitResult {\n                mut error = \"\";\n                if (SetTimeoutNative(self.handle, milliseconds, ref error)) return Std::OkUnit();\n                return Std::ErrUnit(NetError(error));\n            \n}",
       "usage": "receiver.SetTimeout(milliseconds)"
     },
     {
@@ -2669,7 +2685,7 @@
       "qualified": "Std::Net::Socket::Send",
       "signature": "fn Send(bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 228,
+      "line": 292,
       "modifiers": [
         "public"
       ],
@@ -2703,7 +2719,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Send(bytes: string) -> Std::Result<usize> {\n                mut sent: usize = 0usize;\n                mut error = \"\";\n                if (SendNative(self.handle, bytes, ref sent, ref error)) { return Std::Ok(sent); }\n                return Std::Err<usize>(NetError(error));\n            \n}",
+      "implementation": "fn Send(bytes: string) -> Std::Result<usize> {\n                mut sent: usize = 0usize;\n                mut error = \"\";\n                if (SendNative(self.handle, bytes, ref sent, ref error)) return Std::Ok(sent);\n                return Std::Err<usize>(NetError(error));\n            \n}",
       "usage": "receiver.Send(bytes)"
     },
     {
@@ -2715,7 +2731,7 @@
       "qualified": "Std::Net::Socket::Receive",
       "signature": "fn Receive(maximumBytes: usize) -> Std::Result<string>",
       "visibility": "public",
-      "line": 234,
+      "line": 300,
       "modifiers": [
         "public"
       ],
@@ -2749,7 +2765,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Receive(maximumBytes: usize) -> Std::Result<string> {\n                mut bytes = \"\";\n                mut error = \"\";\n                if (ReceiveNative(self.handle, maximumBytes, ref bytes, ref error)) { return Std::Ok(bytes); }\n                return Std::Err<string>(NetError(error));\n            \n}",
+      "implementation": "fn Receive(maximumBytes: usize) -> Std::Result<string> {\n                mut bytes = \"\";\n                mut error = \"\";\n                if (ReceiveNative(self.handle, maximumBytes, ref bytes, ref error)) return Std::Ok(bytes);\n                return Std::Err<string>(NetError(error));\n            \n}",
       "usage": "receiver.Receive(maximumBytes)"
     },
     {
@@ -2761,7 +2777,7 @@
       "qualified": "Std::Net::Socket::SendAsync",
       "signature": "async fn SendAsync(bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 240,
+      "line": 308,
       "modifiers": [
         "public",
         "async"
@@ -2796,7 +2812,7 @@
         "en": "Calling produces coroutine<Std::Result<usize>>; await observes the eventual Std::Result<usize>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<usize> değerini gözler."
       },
-      "implementation": "async fn SendAsync(bytes: string) -> Std::Result<usize> {\n                if (self.closed) { return Std::Err<usize>(NetError(\"socket is closed\")); }\n                let payload = await SendAsyncNative(self.handle, bytes);\n                mut succeeded = false; mut sent = 0usize; mut error = \"\";\n                DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);\n                if (succeeded) { return Std::Ok<usize>(sent); }\n                return Std::Err<usize>(NetError(error));\n            \n}",
+      "implementation": "async fn SendAsync(bytes: string) -> Std::Result<usize> {\n                if (self.closed) return Std::Err<usize>(NetError(\"socket is closed\"));\n                let payload = await SendAsyncNative(self.handle, bytes);\n                mut succeeded = false;\n                mut sent = 0usize;\n                mut error = \"\";\n                DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);\n                if (succeeded) return Std::Ok<usize>(sent);\n                return Std::Err<usize>(NetError(error));\n            \n}",
       "usage": "receiver.SendAsync(bytes)"
     },
     {
@@ -2808,7 +2824,7 @@
       "qualified": "Std::Net::Socket::ReceiveAsync",
       "signature": "async fn ReceiveAsync(maximumBytes: usize) -> Std::Result<string>",
       "visibility": "public",
-      "line": 248,
+      "line": 320,
       "modifiers": [
         "public",
         "async"
@@ -2843,7 +2859,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn ReceiveAsync(maximumBytes: usize) -> Std::Result<string> {\n                if (self.closed) { return Std::Err<string>(NetError(\"socket is closed\")); }\n                let payload = await ReceiveAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false; mut bytes = \"\"; mut error = \"\";\n                DecodeAsyncReceive(payload, ref succeeded, ref bytes, ref error);\n                if (succeeded) { return Std::Ok<string>(bytes); }\n                return Std::Err<string>(NetError(error));\n            \n}",
+      "implementation": "async fn ReceiveAsync(maximumBytes: usize) -> Std::Result<string> {\n                if (self.closed) return Std::Err<string>(NetError(\"socket is closed\"));\n                let payload = await ReceiveAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false;\n                mut bytes = \"\";\n                mut error = \"\";\n                DecodeAsyncReceive(payload, ref succeeded, ref bytes, ref error);\n                if (succeeded) return Std::Ok<string>(bytes);\n                return Std::Err<string>(NetError(error));\n            \n}",
       "usage": "receiver.ReceiveAsync(maximumBytes)"
     },
     {
@@ -2855,7 +2871,7 @@
       "qualified": "Std::Net::Socket::SendAsync",
       "signature": "async fn SendAsync(bytes: string, token: futures::CancellationToken) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 256,
+      "line": 332,
       "modifiers": [
         "public",
         "async"
@@ -2901,7 +2917,7 @@
         "en": "Calling produces coroutine<Std::Result<usize>>; await observes the eventual Std::Result<usize>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<usize> değerini gözler."
       },
-      "implementation": "async fn SendAsync(bytes: string, token: futures::CancellationToken) -> Std::Result<usize> {\n                return await AwaitCancellableSize(\n                    self.SendAsync(bytes), token);\n            \n}",
+      "implementation": "async fn SendAsync(bytes: string, token: futures::CancellationToken) -> Std::Result<usize> {\n                return await AwaitCancellableSize(self.SendAsync(bytes), token);\n            \n}",
       "usage": "receiver.SendAsync(bytes, token)"
     },
     {
@@ -2913,7 +2929,7 @@
       "qualified": "Std::Net::Socket::ReceiveAsync",
       "signature": "async fn ReceiveAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<string>",
       "visibility": "public",
-      "line": 261,
+      "line": 337,
       "modifiers": [
         "public",
         "async"
@@ -2959,7 +2975,7 @@
         "en": "Calling produces coroutine<Std::Result<string>>; await observes the eventual Std::Result<string>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<string>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<string> değerini gözler."
       },
-      "implementation": "async fn ReceiveAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<string> {\n                return await AwaitCancellableString(\n                    self.ReceiveAsync(maximumBytes), token);\n            \n}",
+      "implementation": "async fn ReceiveAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<string> {\n                return await AwaitCancellableString(self.ReceiveAsync(maximumBytes), token);\n            \n}",
       "usage": "receiver.ReceiveAsync(maximumBytes, token)"
     },
     {
@@ -2971,7 +2987,7 @@
       "qualified": "Std::Net::Connect",
       "signature": "fn Connect(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket>",
       "visibility": "public",
-      "line": 268,
+      "line": 343,
       "modifiers": [],
       "description": {
         "en": "Connect the socket under the declared timeout/error policy.",
@@ -3025,7 +3041,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Connect(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (ConnectNative(host, port, timeoutMilliseconds, ref handle, ref error)) {\n                if (handle != null) { return Std::Ok(Socket(handle)); }\n            }\n            return Std::Err<Socket>(NetError(error));\n        \n}",
+      "implementation": "fn Connect(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (ConnectNative(host, port, timeoutMilliseconds, ref handle, ref error))\n            {\n                if (handle != null) return Std::Ok(Socket(handle));\n            }\n\n            return Std::Err<Socket>(NetError(error));\n        \n}",
       "usage": "Std::Net::Connect(host, port, timeoutMilliseconds)"
     },
     {
@@ -3037,7 +3053,7 @@
       "qualified": "Std::Net::ConnectAsync",
       "signature": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64) -> Std::Result<Socket>",
       "visibility": "public",
-      "line": 277,
+      "line": 355,
       "modifiers": [
         "async"
       ],
@@ -3105,7 +3121,7 @@
       "qualified": "Std::Net::AwaitCancellableSocket",
       "signature": "async fn AwaitCancellableSocket(task: futures::Task<Std::Result<Socket> >, token: futures::CancellationToken) -> Std::Result<Socket>",
       "visibility": "public",
-      "line": 282,
+      "line": 361,
       "modifiers": [
         "async"
       ],
@@ -3150,7 +3166,7 @@
         "en": "Calling produces coroutine<Std::Result<Socket>>; await observes the eventual Std::Result<Socket>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Socket> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableSocket(task: futures::Task<Std::Result<Socket> >, token: futures::CancellationToken) -> Std::Result<Socket> {\n            let outcome = await futures::TryWithCancellation<Std::Result<Socket> >(task, token);\n            if (outcome.IsNone()) { return Std::Err<Socket>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableSocket(task: futures::Task<Std::Result<Socket> >, token: futures::CancellationToken) -> Std::Result<Socket> {\n            let outcome = await futures::TryWithCancellation<Std::Result<Socket> >(task, token);\n            if (outcome.IsNone()) return Std::Err<Socket>(NetError(\"network operation cancelled\"));\n            return outcome.Value();\n        \n}",
       "usage": "Std::Net::AwaitCancellableSocket(task, token)"
     },
     {
@@ -3162,7 +3178,7 @@
       "qualified": "Std::Net::ConnectAsync",
       "signature": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64, token: futures::CancellationToken) -> Std::Result<Socket>",
       "visibility": "public",
-      "line": 289,
+      "line": 368,
       "modifiers": [
         "async"
       ],
@@ -3229,7 +3245,7 @@
         "en": "Calling produces coroutine<Std::Result<Socket>>; await observes the eventual Std::Result<Socket>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Socket> değerini gözler."
       },
-      "implementation": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64, token: futures::CancellationToken) -> Std::Result<Socket> {\n            return await AwaitCancellableSocket(\n                ConnectAsync(host, port, timeoutMilliseconds), token);\n        \n}",
+      "implementation": "async fn ConnectAsync(host: string, port: u16, timeoutMilliseconds: u64, token: futures::CancellationToken) -> Std::Result<Socket> {\n            return await AwaitCancellableSocket(ConnectAsync(host, port, timeoutMilliseconds), token);\n        \n}",
       "usage": "Std::Net::ConnectAsync(host, port, timeoutMilliseconds, token)"
     },
     {
@@ -3241,7 +3257,7 @@
       "qualified": "Std::Net::Listener",
       "signature": "object Listener",
       "visibility": "public",
-      "line": 295,
+      "line": 373,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3265,7 +3281,7 @@
       "qualified": "Std::Net::Listener::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 296,
+      "line": 375,
       "modifiers": [
         "private"
       ],
@@ -3291,7 +3307,7 @@
       "qualified": "Std::Net::Listener::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 297,
+      "line": 376,
       "modifiers": [
         "private"
       ],
@@ -3317,7 +3333,7 @@
       "qualified": "Std::Net::Listener::OnConstruct",
       "signature": "fn OnConstruct(handle: opaque)",
       "visibility": "public",
-      "line": 298,
+      "line": 378,
       "modifiers": [
         "public"
       ],
@@ -3351,7 +3367,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct(handle: opaque) {\n self.handle = handle; self.closed = false; \n}",
+      "implementation": "fn OnConstruct(handle: opaque) {\n                self.handle = handle;\n                self.closed = false;\n            \n}",
       "usage": "Std::Net::Listener(handle)"
     },
     {
@@ -3363,7 +3379,7 @@
       "qualified": "Std::Net::Listener::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 299,
+      "line": 384,
       "modifiers": [
         "public"
       ],
@@ -3385,7 +3401,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.Close();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -3397,7 +3413,7 @@
       "qualified": "Std::Net::Listener::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 300,
+      "line": 389,
       "modifiers": [
         "public"
       ],
@@ -3419,7 +3435,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Close() {\n if (not self.closed) { CloseNative(self.handle); self.closed = true; } \n}",
+      "implementation": "fn Close() {\n                if (not self.closed)\n                {\n                    CloseNative(self.handle);\n                    self.closed = true;\n                }\n            \n}",
       "usage": "receiver.Close()"
     },
     {
@@ -3431,7 +3447,7 @@
       "qualified": "Std::Net::Listener::LocalPort",
       "signature": "fn LocalPort() -> u16",
       "visibility": "public",
-      "line": 301,
+      "line": 398,
       "modifiers": [
         "public"
       ],
@@ -3453,7 +3469,7 @@
         "en": "Returns u16 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u16 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn LocalPort() -> u16 {\n                if (self.closed) { return 0u16; }\n                return LocalPortNative(self.handle);\n            \n}",
+      "implementation": "fn LocalPort() -> u16 {\n                if (self.closed) return 0u16;\n                return LocalPortNative(self.handle);\n            \n}",
       "usage": "receiver.LocalPort()"
     },
     {
@@ -3465,7 +3481,7 @@
       "qualified": "Std::Net::Listener::Accept",
       "signature": "fn Accept() -> Std::Result<Socket>",
       "visibility": "public",
-      "line": 305,
+      "line": 404,
       "modifiers": [
         "public"
       ],
@@ -3487,7 +3503,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Accept() -> Std::Result<Socket> {\n                if (self.closed) { return Std::Err<Socket>(NetError(\"listener is closed\")); }\n                mut accepted: opaque? = null;\n                mut error = \"\";\n                if (AcceptNative(self.handle, ref accepted, ref error)) {\n                    if (accepted != null) { return Std::Ok(Socket(accepted)); }\n                }\n                return Std::Err<Socket>(NetError(error));\n            \n}",
+      "implementation": "fn Accept() -> Std::Result<Socket> {\n                if (self.closed) return Std::Err<Socket>(NetError(\"listener is closed\"));\n                mut accepted: opaque? = null;\n                mut error = \"\";\n                if (AcceptNative(self.handle, ref accepted, ref error))\n                {\n                    if (accepted != null) return Std::Ok(Socket(accepted));\n                }\n\n                return Std::Err<Socket>(NetError(error));\n            \n}",
       "usage": "receiver.Accept()"
     },
     {
@@ -3499,7 +3515,7 @@
       "qualified": "Std::Net::Listener::AcceptAsync",
       "signature": "async fn AcceptAsync() -> Std::Result<Socket>",
       "visibility": "public",
-      "line": 314,
+      "line": 417,
       "modifiers": [
         "public",
         "async"
@@ -3522,7 +3538,7 @@
         "en": "Calling produces coroutine<Std::Result<Socket>>; await observes the eventual Std::Result<Socket>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Socket> değerini gözler."
       },
-      "implementation": "async fn AcceptAsync() -> Std::Result<Socket> {\n                if (self.closed) { return Std::Err<Socket>(NetError(\"listener is closed\")); }\n                let payload = await AcceptAsyncNative(self.handle);\n                mut succeeded = false;\n                mut error = \"\";\n                DecodeAsyncAccept(payload, ref succeeded, ref error);\n                if (self.closed) {\n                    return Std::Err<Socket>(NetError(\"listener is closed\"));\n                }\n                if (succeeded) {\n                    return self.Accept();\n                }\n                return Std::Err<Socket>(NetError(error));\n            \n}",
+      "implementation": "async fn AcceptAsync() -> Std::Result<Socket> {\n                if (self.closed) return Std::Err<Socket>(NetError(\"listener is closed\"));\n                let payload = await AcceptAsyncNative(self.handle);\n                mut succeeded = false;\n                mut error = \"\";\n                DecodeAsyncAccept(payload, ref succeeded, ref error);\n                if (self.closed) return Std::Err<Socket>(NetError(\"listener is closed\"));\n                if (succeeded) return self.Accept();\n                return Std::Err<Socket>(NetError(error));\n            \n}",
       "usage": "receiver.AcceptAsync()"
     },
     {
@@ -3534,7 +3550,7 @@
       "qualified": "Std::Net::Listener::AcceptAsync",
       "signature": "async fn AcceptAsync(token: futures::CancellationToken) -> Std::Result<Socket>",
       "visibility": "public",
-      "line": 328,
+      "line": 429,
       "modifiers": [
         "public",
         "async"
@@ -3569,7 +3585,7 @@
         "en": "Calling produces coroutine<Std::Result<Socket>>; await observes the eventual Std::Result<Socket>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Socket>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Socket> değerini gözler."
       },
-      "implementation": "async fn AcceptAsync(token: futures::CancellationToken) -> Std::Result<Socket> {\n                return await AwaitCancellableSocket(\n                    self.AcceptAsync(), token);\n            \n}",
+      "implementation": "async fn AcceptAsync(token: futures::CancellationToken) -> Std::Result<Socket> {\n                return await AwaitCancellableSocket(self.AcceptAsync(), token);\n            \n}",
       "usage": "receiver.AcceptAsync(token)"
     },
     {
@@ -3581,7 +3597,7 @@
       "qualified": "Std::Net::Listen",
       "signature": "fn Listen(address: string, port: u16, backlog: i32) -> Std::Result<Listener>",
       "visibility": "public",
-      "line": 334,
+      "line": 435,
       "modifiers": [],
       "description": {
         "en": "Create a listening socket using the requested address/backlog.",
@@ -3635,7 +3651,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Listen(address: string, port: u16, backlog: i32) -> Std::Result<Listener> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (ListenNative(address, port, backlog, ref handle, ref error)) {\n                if (handle != null) { return Std::Ok(Listener(handle)); }\n            }\n            return Std::Err<Listener>(NetError(error));\n        \n}",
+      "implementation": "fn Listen(address: string, port: u16, backlog: i32) -> Std::Result<Listener> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (ListenNative(address, port, backlog, ref handle, ref error))\n            {\n                if (handle != null) return Std::Ok(Listener(handle));\n            }\n\n            return Std::Err<Listener>(NetError(error));\n        \n}",
       "usage": "Std::Net::Listen(address, port, backlog)"
     },
     {
@@ -3647,7 +3663,7 @@
       "qualified": "Std::Net::Datagram",
       "signature": "component Datagram",
       "visibility": "public",
-      "line": 343,
+      "line": 447,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -3671,7 +3687,7 @@
       "qualified": "Std::Net::Datagram::bytes",
       "signature": "bytes: string",
       "visibility": "public",
-      "line": 344,
+      "line": 449,
       "modifiers": [
         "public"
       ],
@@ -3697,7 +3713,7 @@
       "qualified": "Std::Net::Datagram::remoteAddress",
       "signature": "remoteAddress: string",
       "visibility": "public",
-      "line": 345,
+      "line": 450,
       "modifiers": [
         "public"
       ],
@@ -3723,7 +3739,7 @@
       "qualified": "Std::Net::Datagram::remotePort",
       "signature": "remotePort: u16",
       "visibility": "public",
-      "line": 346,
+      "line": 451,
       "modifiers": [
         "public"
       ],
@@ -3747,15 +3763,17 @@
       "name": "OnConstruct",
       "owner": "Std::Net::Datagram",
       "qualified": "Std::Net::Datagram::OnConstruct",
-      "signature": "OnConstruct(bytes: string, remoteAddress: string, remotePort: u16)",
+      "signature": "fn OnConstruct(bytes: string, remoteAddress: string, remotePort: u16)",
       "visibility": "public",
-      "line": 348,
-      "modifiers": [],
+      "line": 453,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -3803,7 +3821,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(bytes: string, remoteAddress: string, remotePort: u16) {\n                self.bytes = bytes;\n                self.remoteAddress = remoteAddress;\n                self.remotePort = remotePort;\n            \n}",
+      "implementation": "fn OnConstruct(bytes: string, remoteAddress: string, remotePort: u16) {\n                self.bytes = bytes;\n                self.remoteAddress = remoteAddress;\n                self.remotePort = remotePort;\n            \n}",
       "usage": "Std::Net::Datagram(bytes, remoteAddress, remotePort)"
     },
     {
@@ -3813,9 +3831,9 @@
       "name": "AwaitCancellableDatagram",
       "owner": "Std::Net",
       "qualified": "Std::Net::AwaitCancellableDatagram",
-      "signature": "async fn AwaitCancellableDatagram(task: futures::Task<Std::Result<Datagram> >, token: futures::CancellationToken) -> Std::Result<Datagram>",
+      "signature": "async fn AwaitCancellableDatagram( task: futures::Task<Std::Result<Datagram> >, token: futures::CancellationToken ) -> Std::Result<Datagram>",
       "visibility": "public",
-      "line": 355,
+      "line": 461,
       "modifiers": [
         "async"
       ],
@@ -3860,7 +3878,7 @@
         "en": "Calling produces coroutine<Std::Result<Datagram>>; await observes the eventual Std::Result<Datagram>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Datagram>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Datagram> değerini gözler."
       },
-      "implementation": "async fn AwaitCancellableDatagram(task: futures::Task<Std::Result<Datagram> >, token: futures::CancellationToken) -> Std::Result<Datagram> {\n            let outcome = await futures::TryWithCancellation<Std::Result<Datagram> >(task, token);\n            if (outcome.IsNone()) { return Std::Err<Datagram>(NetError(\"network operation cancelled\")); }\n            return outcome.Value();\n        \n}",
+      "implementation": "async fn AwaitCancellableDatagram( task: futures::Task<Std::Result<Datagram> >, token: futures::CancellationToken ) -> Std::Result<Datagram> {\n            let outcome = await futures::TryWithCancellation<Std::Result<Datagram> >(task, token);\n            if (outcome.IsNone()) return Std::Err<Datagram>(NetError(\"network operation cancelled\"));\n            return outcome.Value();\n        \n}",
       "usage": "Std::Net::AwaitCancellableDatagram(task, token)"
     },
     {
@@ -3872,7 +3890,7 @@
       "qualified": "Std::Net::UdpSocket",
       "signature": "object UdpSocket",
       "visibility": "public",
-      "line": 362,
+      "line": 471,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3896,7 +3914,7 @@
       "qualified": "Std::Net::UdpSocket::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 363,
+      "line": 473,
       "modifiers": [
         "private"
       ],
@@ -3922,7 +3940,7 @@
       "qualified": "Std::Net::UdpSocket::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 364,
+      "line": 474,
       "modifiers": [
         "private"
       ],
@@ -3948,7 +3966,7 @@
       "qualified": "Std::Net::UdpSocket::OnConstruct",
       "signature": "fn OnConstruct(handle: opaque)",
       "visibility": "public",
-      "line": 365,
+      "line": 476,
       "modifiers": [
         "public"
       ],
@@ -3982,7 +4000,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct(handle: opaque) {\n self.handle = handle; self.closed = false; \n}",
+      "implementation": "fn OnConstruct(handle: opaque) {\n                self.handle = handle;\n                self.closed = false;\n            \n}",
       "usage": "Std::Net::UdpSocket(handle)"
     },
     {
@@ -3994,7 +4012,7 @@
       "qualified": "Std::Net::UdpSocket::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 366,
+      "line": 482,
       "modifiers": [
         "public"
       ],
@@ -4016,7 +4034,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.Close();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -4028,7 +4046,7 @@
       "qualified": "Std::Net::UdpSocket::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 367,
+      "line": 487,
       "modifiers": [
         "public"
       ],
@@ -4050,7 +4068,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Close() {\n if (not self.closed) { CloseNative(self.handle); self.closed = true; } \n}",
+      "implementation": "fn Close() {\n                if (not self.closed)\n                {\n                    CloseNative(self.handle);\n                    self.closed = true;\n                }\n            \n}",
       "usage": "receiver.Close()"
     },
     {
@@ -4062,7 +4080,7 @@
       "qualified": "Std::Net::UdpSocket::LocalPort",
       "signature": "fn LocalPort() -> u16",
       "visibility": "public",
-      "line": 368,
+      "line": 496,
       "modifiers": [
         "public"
       ],
@@ -4084,7 +4102,7 @@
         "en": "Returns u16 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u16 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn LocalPort() -> u16 {\n return LocalPortNative(self.handle); \n}",
+      "implementation": "fn LocalPort() -> u16 {\n                return LocalPortNative(self.handle);\n            \n}",
       "usage": "receiver.LocalPort()"
     },
     {
@@ -4096,7 +4114,7 @@
       "qualified": "Std::Net::UdpSocket::SetTimeout",
       "signature": "fn SetTimeout(milliseconds: u64) -> Std::UnitResult",
       "visibility": "public",
-      "line": 369,
+      "line": 501,
       "modifiers": [
         "public"
       ],
@@ -4130,7 +4148,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn SetTimeout(milliseconds: u64) -> Std::UnitResult {\n                mut error = \"\";\n                if (SetTimeoutNative(self.handle, milliseconds, ref error)) { return Std::OkUnit(); }\n                return Std::ErrUnit(NetError(error));\n            \n}",
+      "implementation": "fn SetTimeout(milliseconds: u64) -> Std::UnitResult {\n                mut error = \"\";\n                if (SetTimeoutNative(self.handle, milliseconds, ref error)) return Std::OkUnit();\n                return Std::ErrUnit(NetError(error));\n            \n}",
       "usage": "receiver.SetTimeout(milliseconds)"
     },
     {
@@ -4142,7 +4160,7 @@
       "qualified": "Std::Net::UdpSocket::SendTo",
       "signature": "fn SendTo(host: string, port: u16, bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 374,
+      "line": 508,
       "modifiers": [
         "public"
       ],
@@ -4198,7 +4216,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn SendTo(host: string, port: u16, bytes: string) -> Std::Result<usize> {\n                mut sent = 0usize;\n                mut error = \"\";\n                if (UdpSendToNative(self.handle, host, port, bytes, ref sent, ref error)) {\n                    return Std::Ok(sent);\n                }\n                return Std::Err<usize>(NetError(error));\n            \n}",
+      "implementation": "fn SendTo(host: string, port: u16, bytes: string) -> Std::Result<usize> {\n                mut sent = 0usize;\n                mut error = \"\";\n                if (UdpSendToNative(self.handle, host, port, bytes, ref sent, ref error)) return Std::Ok(sent);\n                return Std::Err<usize>(NetError(error));\n            \n}",
       "usage": "receiver.SendTo(host, port, bytes)"
     },
     {
@@ -4210,7 +4228,7 @@
       "qualified": "Std::Net::UdpSocket::ReceiveFrom",
       "signature": "fn ReceiveFrom(maximumBytes: usize) -> Std::Result<Datagram>",
       "visibility": "public",
-      "line": 382,
+      "line": 516,
       "modifiers": [
         "public"
       ],
@@ -4244,7 +4262,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn ReceiveFrom(maximumBytes: usize) -> Std::Result<Datagram> {\n                mut bytes = \"\";\n                mut address = \"\";\n                mut port = 0u16;\n                mut error = \"\";\n                if (UdpReceiveFromNative(self.handle, maximumBytes, ref bytes, ref address, ref port, ref error)) {\n                    return Std::Ok(Datagram(bytes, address, port));\n                }\n                return Std::Err<Datagram>(NetError(error));\n            \n}",
+      "implementation": "fn ReceiveFrom(maximumBytes: usize) -> Std::Result<Datagram> {\n                mut bytes = \"\";\n                mut address = \"\";\n                mut port = 0u16;\n                mut error = \"\";\n                if (UdpReceiveFromNative(self.handle, maximumBytes, ref bytes, ref address, ref port, ref error))\n                {\n                    return Std::Ok(Datagram(bytes, address, port));\n                }\n\n                return Std::Err<Datagram>(NetError(error));\n            \n}",
       "usage": "receiver.ReceiveFrom(maximumBytes)"
     },
     {
@@ -4256,7 +4274,7 @@
       "qualified": "Std::Net::UdpSocket::SendToAsync",
       "signature": "async fn SendToAsync(host: string, port: u16, bytes: string) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 392,
+      "line": 530,
       "modifiers": [
         "public",
         "async"
@@ -4313,7 +4331,7 @@
         "en": "Calling produces coroutine<Std::Result<usize>>; await observes the eventual Std::Result<usize>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<usize> değerini gözler."
       },
-      "implementation": "async fn SendToAsync(host: string, port: u16, bytes: string) -> Std::Result<usize> {\n                if (self.closed) { return Std::Err<usize>(NetError(\"socket is closed\")); }\n                let payload = await UdpSendToAsyncNative(self.handle, host, port, bytes);\n                mut succeeded = false; mut sent = 0usize; mut error = \"\";\n                DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);\n                if (succeeded) { return Std::Ok<usize>(sent); }\n                return Std::Err<usize>(NetError(error));\n            \n}",
+      "implementation": "async fn SendToAsync(host: string, port: u16, bytes: string) -> Std::Result<usize> {\n                if (self.closed) return Std::Err<usize>(NetError(\"socket is closed\"));\n                let payload = await UdpSendToAsyncNative(self.handle, host, port, bytes);\n                mut succeeded = false;\n                mut sent = 0usize;\n                mut error = \"\";\n                DecodeAsyncSend(payload, ref succeeded, ref sent, ref error);\n                if (succeeded) return Std::Ok<usize>(sent);\n                return Std::Err<usize>(NetError(error));\n            \n}",
       "usage": "receiver.SendToAsync(host, port, bytes)"
     },
     {
@@ -4325,7 +4343,7 @@
       "qualified": "Std::Net::UdpSocket::ReceiveFromAsync",
       "signature": "async fn ReceiveFromAsync(maximumBytes: usize) -> Std::Result<Datagram>",
       "visibility": "public",
-      "line": 400,
+      "line": 542,
       "modifiers": [
         "public",
         "async"
@@ -4360,7 +4378,7 @@
         "en": "Calling produces coroutine<Std::Result<Datagram>>; await observes the eventual Std::Result<Datagram>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Datagram>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Datagram> değerini gözler."
       },
-      "implementation": "async fn ReceiveFromAsync(maximumBytes: usize) -> Std::Result<Datagram> {\n                if (self.closed) { return Std::Err<Datagram>(NetError(\"socket is closed\")); }\n                let payload = await UdpReceiveFromAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false; mut bytes = \"\"; mut address = \"\";\n                mut port = 0u16; mut error = \"\";\n                DecodeAsyncDatagram(payload, ref succeeded, ref bytes, ref address, ref port, ref error);\n                if (succeeded) { return Std::Ok<Datagram>(Datagram(bytes, address, port)); }\n                return Std::Err<Datagram>(NetError(error));\n            \n}",
+      "implementation": "async fn ReceiveFromAsync(maximumBytes: usize) -> Std::Result<Datagram> {\n                if (self.closed) return Std::Err<Datagram>(NetError(\"socket is closed\"));\n                let payload = await UdpReceiveFromAsyncNative(self.handle, maximumBytes);\n                mut succeeded = false;\n                mut bytes = \"\";\n                mut address = \"\";\n                mut port = 0u16;\n                mut error = \"\";\n                DecodeAsyncDatagram(payload, ref succeeded, ref bytes, ref address, ref port, ref error);\n                if (succeeded) return Std::Ok<Datagram>(Datagram(bytes, address, port));\n                return Std::Err<Datagram>(NetError(error));\n            \n}",
       "usage": "receiver.ReceiveFromAsync(maximumBytes)"
     },
     {
@@ -4372,7 +4390,7 @@
       "qualified": "Std::Net::UdpSocket::SendToAsync",
       "signature": "async fn SendToAsync(host: string, port: u16, bytes: string, token: futures::CancellationToken) -> Std::Result<usize>",
       "visibility": "public",
-      "line": 409,
+      "line": 556,
       "modifiers": [
         "public",
         "async"
@@ -4440,7 +4458,7 @@
         "en": "Calling produces coroutine<Std::Result<usize>>; await observes the eventual Std::Result<usize>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<usize>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<usize> değerini gözler."
       },
-      "implementation": "async fn SendToAsync(host: string, port: u16, bytes: string, token: futures::CancellationToken) -> Std::Result<usize> {\n                return await AwaitCancellableSize(\n                    self.SendToAsync(host, port, bytes), token);\n            \n}",
+      "implementation": "async fn SendToAsync(host: string, port: u16, bytes: string, token: futures::CancellationToken) -> Std::Result<usize> {\n                return await AwaitCancellableSize(self.SendToAsync(host, port, bytes), token);\n            \n}",
       "usage": "receiver.SendToAsync(host, port, bytes, token)"
     },
     {
@@ -4452,7 +4470,7 @@
       "qualified": "Std::Net::UdpSocket::ReceiveFromAsync",
       "signature": "async fn ReceiveFromAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<Datagram>",
       "visibility": "public",
-      "line": 414,
+      "line": 561,
       "modifiers": [
         "public",
         "async"
@@ -4498,7 +4516,7 @@
         "en": "Calling produces coroutine<Std::Result<Datagram>>; await observes the eventual Std::Result<Datagram>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<Datagram>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<Datagram> değerini gözler."
       },
-      "implementation": "async fn ReceiveFromAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<Datagram> {\n                return await AwaitCancellableDatagram(\n                    self.ReceiveFromAsync(maximumBytes), token);\n            \n}",
+      "implementation": "async fn ReceiveFromAsync(maximumBytes: usize, token: futures::CancellationToken) -> Std::Result<Datagram> {\n                return await AwaitCancellableDatagram(self.ReceiveFromAsync(maximumBytes), token);\n            \n}",
       "usage": "receiver.ReceiveFromAsync(maximumBytes, token)"
     },
     {
@@ -4510,7 +4528,7 @@
       "qualified": "Std::Net::BindUdp",
       "signature": "fn BindUdp(address: string, port: u16) -> Std::Result<UdpSocket>",
       "visibility": "public",
-      "line": 421,
+      "line": 567,
       "modifiers": [],
       "description": {
         "en": "Bind a UDP socket to the requested local endpoint.",
@@ -4553,7 +4571,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn BindUdp(address: string, port: u16) -> Std::Result<UdpSocket> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (UdpBindNative(address, port, ref handle, ref error)) {\n                if (handle != null) { return Std::Ok(UdpSocket(handle)); }\n            }\n            return Std::Err<UdpSocket>(NetError(error));\n        \n}",
+      "implementation": "fn BindUdp(address: string, port: u16) -> Std::Result<UdpSocket> {\n            mut handle: opaque? = null;\n            mut error = \"\";\n            if (UdpBindNative(address, port, ref handle, ref error))\n            {\n                if (handle != null) return Std::Ok(UdpSocket(handle));\n            }\n\n            return Std::Err<UdpSocket>(NetError(error));\n        \n}",
       "usage": "Std::Net::BindUdp(address, port)"
     },
     {
@@ -4565,7 +4583,7 @@
       "qualified": "Std::Uri",
       "signature": "type Uri = Net::Uri",
       "visibility": "public",
-      "line": 430,
+      "line": 580,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4589,7 +4607,7 @@
       "qualified": "Std::Socket",
       "signature": "type Socket = Net::Socket",
       "visibility": "public",
-      "line": 431,
+      "line": 582,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4613,7 +4631,7 @@
       "qualified": "Std::Listener",
       "signature": "type Listener = Net::Listener",
       "visibility": "public",
-      "line": 432,
+      "line": 584,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4637,7 +4655,7 @@
       "qualified": "Std::Datagram",
       "signature": "type Datagram = Net::Datagram",
       "visibility": "public",
-      "line": 433,
+      "line": 586,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -4661,7 +4679,7 @@
       "qualified": "Std::UdpSocket",
       "signature": "type UdpSocket = Net::UdpSocket",
       "visibility": "public",
-      "line": 434,
+      "line": 588,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

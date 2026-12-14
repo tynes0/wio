@@ -2,7 +2,7 @@
   "name": "Localization",
   "baseline": "0.21.2",
   "sourcePath": "std/Localization.wio",
-  "sourceSha256": "e76d24e14d63cabe3feef980044d31d667c17c2109d2e63905b7020fd06aca34",
+  "sourceSha256": "a27b6997025db60209c67b69e77d72e8e4b5fc925397f1fef752a732cdf662b1",
   "overview": {
     "en": "Application-owned translation catalog lookup and fallback text.",
     "tr": "Uygulamanın tuttuğu çeviri kataloğunda arama ve yedek metin."
@@ -46,7 +46,7 @@
       "qualified": "Std::Localization",
       "signature": "realm Localization",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Localization::Catalog",
       "signature": "object Catalog",
       "visibility": "public",
-      "line": 3,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Localization::Catalog::values",
       "signature": "values: Dict<string, string>",
       "visibility": "private",
-      "line": 4,
+      "line": 7,
       "modifiers": [
         "private"
       ],
@@ -120,7 +120,7 @@
       "qualified": "Std::Localization::Catalog::fallback",
       "signature": "fallback: string",
       "visibility": "private",
-      "line": 5,
+      "line": 8,
       "modifiers": [
         "private"
       ],
@@ -146,7 +146,7 @@
       "qualified": "Std::Localization::Catalog::OnConstruct",
       "signature": "fn OnConstruct(fallback: string)",
       "visibility": "public",
-      "line": 6,
+      "line": 10,
       "modifiers": [
         "public"
       ],
@@ -180,7 +180,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnConstruct(fallback: string) {\n self.values = {}; self.fallback = fallback; \n}",
+      "implementation": "fn OnConstruct(fallback: string) {\n                self.values = {};\n                self.fallback = fallback;\n            \n}",
       "usage": "Std::Localization::Catalog(fallback)"
     },
     {
@@ -192,7 +192,7 @@
       "qualified": "Std::Localization::Catalog::Set",
       "signature": "fn Set(key: string, value: string)",
       "visibility": "public",
-      "line": 7,
+      "line": 16,
       "modifiers": [
         "public"
       ],
@@ -237,7 +237,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Set(key: string, value: string) {\n self.values.Set(key, value); \n}",
+      "implementation": "fn Set(key: string, value: string) {\n                self.values.Set(key, value);\n            \n}",
       "usage": "receiver.Set(key, value)"
     },
     {
@@ -249,7 +249,7 @@
       "qualified": "Std::Localization::Catalog::Translate",
       "signature": "fn Translate(key: string) -> string",
       "visibility": "public",
-      "line": 8,
+      "line": 21,
       "modifiers": [
         "public"
       ],
@@ -283,7 +283,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Translate(key: string) -> string {\n return self.values.GetOr(key, self.fallback); \n}",
+      "implementation": "fn Translate(key: string) -> string {\n                return self.values.GetOr(key, self.fallback);\n            \n}",
       "usage": "receiver.Translate(key)"
     },
     {
@@ -295,7 +295,7 @@
       "qualified": "Std::Localization::Catalog::TranslateOr",
       "signature": "fn TranslateOr(key: string, fallback: string) -> string",
       "visibility": "public",
-      "line": 9,
+      "line": 26,
       "modifiers": [
         "public"
       ],
@@ -352,7 +352,7 @@
       "qualified": "Std::Catalog",
       "signature": "type Catalog = Localization::Catalog",
       "visibility": "public",
-      "line": 14,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

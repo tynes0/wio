@@ -2,7 +2,7 @@
   "name": "Os",
   "baseline": "0.21.2",
   "sourcePath": "std/Os.wio",
-  "sourceSha256": "f653f76cf024d335ffa6eb857e325a555b7a5379d554dd760e8e446eb36895c5",
+  "sourceSha256": "7b1a27d9168aae5dc566d8829da383913840f2e5e320ee01783a088b460f8798",
   "overview": {
     "en": "Portable file-change watching and change records exposed as asynchronous work.",
     "tr": "Asenkron iş olarak sunulan taşınabilir dosya değişim izleme ve olay kayıtları."
@@ -46,7 +46,7 @@
       "qualified": "Std::Os",
       "signature": "realm Os",
       "visibility": "public",
-      "line": 6,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Os::FileChangeKind",
       "signature": "enum FileChangeKind",
       "visibility": "public",
-      "line": 7,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Os::FileChangeKind::created",
       "signature": "created",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -118,7 +118,7 @@
       "qualified": "Std::Os::FileChangeKind::modified",
       "signature": "modified",
       "visibility": "public",
-      "line": 9,
+      "line": 12,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -142,7 +142,7 @@
       "qualified": "Std::Os::FileChangeKind::removed",
       "signature": "removed",
       "visibility": "public",
-      "line": 10,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -166,7 +166,7 @@
       "qualified": "Std::Os::FileChange",
       "signature": "component FileChange",
       "visibility": "public",
-      "line": 13,
+      "line": 16,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -190,7 +190,7 @@
       "qualified": "Std::Os::FileChange::path",
       "signature": "path: string",
       "visibility": "public",
-      "line": 14,
+      "line": 18,
       "modifiers": [
         "public"
       ],
@@ -216,7 +216,7 @@
       "qualified": "Std::Os::FileChange::kind",
       "signature": "kind: FileChangeKind",
       "visibility": "public",
-      "line": 15,
+      "line": 19,
       "modifiers": [
         "public"
       ],
@@ -242,7 +242,7 @@
       "qualified": "Std::Os::FileChange::metadata",
       "signature": "metadata: FileSystem::MetadataValue",
       "visibility": "public",
-      "line": 16,
+      "line": 20,
       "modifiers": [
         "public"
       ],
@@ -266,15 +266,17 @@
       "name": "OnConstruct",
       "owner": "Std::Os::FileChange",
       "qualified": "Std::Os::FileChange::OnConstruct",
-      "signature": "OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue)",
+      "signature": "fn OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue)",
       "visibility": "public",
-      "line": 18,
-      "modifiers": [],
+      "line": 22,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -322,7 +324,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue) {\n                self.path = path;\n                self.kind = kind;\n                self.metadata = metadata;\n            \n}",
+      "implementation": "fn OnConstruct(path: string, kind: FileChangeKind, metadata: FileSystem::MetadataValue) {\n                self.path = path;\n                self.kind = kind;\n                self.metadata = metadata;\n            \n}",
       "usage": "Std::Os::FileChange(path, kind, metadata)"
     },
     {
@@ -334,7 +336,7 @@
       "qualified": "Std::Os::FileWatcher",
       "signature": "object FileWatcher",
       "visibility": "public",
-      "line": 25,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -358,7 +360,7 @@
       "qualified": "Std::Os::FileWatcher::path",
       "signature": "path: string",
       "visibility": "private",
-      "line": 26,
+      "line": 32,
       "modifiers": [
         "private"
       ],
@@ -384,7 +386,7 @@
       "qualified": "Std::Os::FileWatcher::previousWriteTime",
       "signature": "previousWriteTime: i64",
       "visibility": "private",
-      "line": 27,
+      "line": 33,
       "modifiers": [
         "private"
       ],
@@ -410,7 +412,7 @@
       "qualified": "Std::Os::FileWatcher::previousSize",
       "signature": "previousSize: i64",
       "visibility": "private",
-      "line": 28,
+      "line": 34,
       "modifiers": [
         "private"
       ],
@@ -436,7 +438,7 @@
       "qualified": "Std::Os::FileWatcher::initialized",
       "signature": "initialized: bool",
       "visibility": "private",
-      "line": 29,
+      "line": 35,
       "modifiers": [
         "private"
       ],
@@ -462,7 +464,7 @@
       "qualified": "Std::Os::FileWatcher::OnConstruct",
       "signature": "fn OnConstruct(path: string)",
       "visibility": "public",
-      "line": 31,
+      "line": 37,
       "modifiers": [
         "public"
       ],
@@ -508,7 +510,7 @@
       "qualified": "Std::Os::FileWatcher::Poll",
       "signature": "fn Poll() -> Std::Result<bool>",
       "visibility": "public",
-      "line": 38,
+      "line": 45,
       "modifiers": [
         "public"
       ],
@@ -530,7 +532,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Poll() -> Std::Result<bool> {\n                let current = FileSystem::Metadata(self.path);\n                if (current.IsError()) { return Std::Err<bool>(current.ErrorValue()); }\n                if (not self.initialized) {\n                    self.previousWriteTime = current.Value().lastWriteTime;\n                    self.previousSize = current.Value().size;\n                    self.initialized = true;\n                    return Std::Ok(false);\n                }\n                let changed = current.Value().lastWriteTime != self.previousWriteTime or\n                    current.Value().size != self.previousSize;\n                self.previousWriteTime = current.Value().lastWriteTime;\n                self.previousSize = current.Value().size;\n                return Std::Ok(changed);\n            \n}",
+      "implementation": "fn Poll() -> Std::Result<bool> {\n                let current = FileSystem::Metadata(self.path);\n                if (current.IsError()) return Std::Err<bool>(current.ErrorValue());\n                if (not self.initialized)\n                {\n                    self.previousWriteTime = current.Value().lastWriteTime;\n                    self.previousSize = current.Value().size;\n                    self.initialized = true;\n                    return Std::Ok(false);\n                }\n\n                let changed = current.Value().lastWriteTime != self.previousWriteTime or\n                    current.Value().size != self.previousSize;\n                self.previousWriteTime = current.Value().lastWriteTime;\n                self.previousSize = current.Value().size;\n                return Std::Ok(changed);\n            \n}",
       "usage": "receiver.Poll()"
     },
     {
@@ -542,7 +544,7 @@
       "qualified": "Std::Os::WatchFileAsync",
       "signature": "async fn WatchFileAsync(pathValue: string, pollMilliseconds: u64) -> Std::Result<FileChange>",
       "visibility": "public",
-      "line": 55,
+      "line": 65,
       "modifiers": [
         "async"
       ],
@@ -587,7 +589,7 @@
         "en": "Calling produces coroutine<Std::Result<FileChange>>; await observes the eventual Std::Result<FileChange>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Result<FileChange>> üretir; await geçici varsayılanı değil tamamlanan Std::Result<FileChange> değerini gözler."
       },
-      "implementation": "async fn WatchFileAsync(pathValue: string, pollMilliseconds: u64) -> Std::Result<FileChange> {\n            mut interval = pollMilliseconds;\n            if (interval == 0u64) { interval = 1u64; }\n\n            let initial = await FileSystem::MetadataAsync(pathValue);\n            mut existed = initial.IsOk();\n            mut modificationPending = false;\n            mut previous = FileSystem::MetadataValue();\n            if (existed) {\n                previous = initial.Value();\n            } else if (initial.ErrorValue().code != 2) {\n                return Std::Err<FileChange>(initial.ErrorValue());\n            }\n\n            while (true) {\n                await futures::Sleep(interval);\n                let current = await FileSystem::MetadataAsync(pathValue);\n                if (current.IsError()) {\n                    if (current.ErrorValue().code == 2) {\n                        if (existed) {\n                            return Std::Ok<FileChange>(FileChange(\n                                pathValue, FileChangeKind::removed, FileSystem::MetadataValue()));\n                        }\n                        continue;\n                    }\n                    return Std::Err<FileChange>(current.ErrorValue());\n                }\n\n                if (not existed) {\n                    return Std::Ok<FileChange>(FileChange(\n                        pathValue, FileChangeKind::created, current.Value()));\n                }\n\n                let changed = current.Value().lastWriteTime != previous.lastWriteTime or\n                    current.Value().size != previous.size;\n                if (changed) {\n                    previous = current.Value();\n                    modificationPending = true;\n                    continue;\n                }\n                if (modificationPending) {\n                    return Std::Ok<FileChange>(FileChange(\n                        pathValue, FileChangeKind::modified, current.Value()));\n                }\n                previous = current.Value();\n            }\n\n            return Std::Err<FileChange>(Std::MakeResultError(\n                Std::ResultDomain::runtime, 1, \"File watcher stopped unexpectedly.\"));\n        \n}",
+      "implementation": "async fn WatchFileAsync(pathValue: string, pollMilliseconds: u64) -> Std::Result<FileChange> {\n            mut interval = pollMilliseconds;\n            if (interval == 0u64)\n            {\n                interval = 1u64;\n            }\n\n            let initial = await FileSystem::MetadataAsync(pathValue);\n            mut existed = initial.IsOk();\n            mut modificationPending = false;\n            mut previous = FileSystem::MetadataValue();\n            if (existed)\n            {\n                previous = initial.Value();\n            }\n            else if (initial.ErrorValue().code != 2)\n            {\n                return Std::Err<FileChange>(initial.ErrorValue());\n            }\n\n            while (true)\n            {\n                await futures::Sleep(interval);\n                let current = await FileSystem::MetadataAsync(pathValue);\n                if (current.IsError())\n                {\n                    if (current.ErrorValue().code == 2)\n                    {\n                        if (existed)\n                        {\n                            return Std::Ok<FileChange>(FileChange(pathValue, FileChangeKind::removed, FileSystem::MetadataValue()));\n                        }\n\n                        continue;\n                    }\n\n                    return Std::Err<FileChange>(current.ErrorValue());\n                }\n\n                if (not existed)\n                {\n                    return Std::Ok<FileChange>(FileChange(pathValue, FileChangeKind::created, current.Value()));\n                }\n\n                let changed = current.Value().lastWriteTime != previous.lastWriteTime or\n                    current.Value().size != previous.size;\n                if (changed)\n                {\n                    previous = current.Value();\n                    modificationPending = true;\n                    continue;\n                }\n\n                if (modificationPending)\n                {\n                    return Std::Ok<FileChange>(FileChange(pathValue, FileChangeKind::modified, current.Value()));\n                }\n\n                previous = current.Value();\n            }\n\n            return Std::Err<FileChange>(Std::MakeResultError(Std::ResultDomain::runtime, 1, \"File watcher stopped unexpectedly.\"));\n        \n}",
       "usage": "Std::Os::WatchFileAsync(pathValue, pollMilliseconds)"
     },
     {
@@ -599,7 +601,7 @@
       "qualified": "Std::FileChangeKind",
       "signature": "type FileChangeKind = Os::FileChangeKind",
       "visibility": "public",
-      "line": 106,
+      "line": 131,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -623,7 +625,7 @@
       "qualified": "Std::FileChange",
       "signature": "type FileChange = Os::FileChange",
       "visibility": "public",
-      "line": 107,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -647,7 +649,7 @@
       "qualified": "Std::FileWatcher",
       "signature": "type FileWatcher = Os::FileWatcher",
       "visibility": "public",
-      "line": 108,
+      "line": 135,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

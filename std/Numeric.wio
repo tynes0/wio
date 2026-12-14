@@ -1,7 +1,9 @@
 use Std::Option as Options;
 
-realm Std {
-    realm Numeric {
+realm Std
+{
+    realm Numeric
+    {
         using cpp::header("std_utility.h");
 
         [Native, CppName(wio::runtime::std_numeric::CheckedAddI8)]
@@ -184,185 +186,214 @@ realm Std {
         [Native, CppName(wio::runtime::std_numeric::SaturatingMulUSize)]
         fn SaturatingMul(left: usize, right: usize) -> usize;
 
-        fn CheckedAdd(left: i8, right: i8) -> Std::Option<i8> {
+        fn CheckedAdd(left: i8, right: i8) -> Std::Option<i8>
+        {
             mut value = 0 fit i8;
-            if (TryAdd(left, right, ref value)) { return Std::Some<i8>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<i8>(value);
             return Std::None<i8>();
         }
 
-        fn CheckedSub(left: i8, right: i8) -> Std::Option<i8> {
+        fn CheckedSub(left: i8, right: i8) -> Std::Option<i8>
+        {
             mut value = 0 fit i8;
-            if (TrySub(left, right, ref value)) { return Std::Some<i8>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<i8>(value);
             return Std::None<i8>();
         }
 
-        fn CheckedMul(left: i8, right: i8) -> Std::Option<i8> {
+        fn CheckedMul(left: i8, right: i8) -> Std::Option<i8>
+        {
             mut value = 0 fit i8;
-            if (TryMul(left, right, ref value)) { return Std::Some<i8>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<i8>(value);
             return Std::None<i8>();
         }
 
-        fn CheckedAdd(left: i16, right: i16) -> Std::Option<i16> {
+        fn CheckedAdd(left: i16, right: i16) -> Std::Option<i16>
+        {
             mut value = 0 fit i16;
-            if (TryAdd(left, right, ref value)) { return Std::Some<i16>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<i16>(value);
             return Std::None<i16>();
         }
 
-        fn CheckedSub(left: i16, right: i16) -> Std::Option<i16> {
+        fn CheckedSub(left: i16, right: i16) -> Std::Option<i16>
+        {
             mut value = 0 fit i16;
-            if (TrySub(left, right, ref value)) { return Std::Some<i16>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<i16>(value);
             return Std::None<i16>();
         }
 
-        fn CheckedMul(left: i16, right: i16) -> Std::Option<i16> {
+        fn CheckedMul(left: i16, right: i16) -> Std::Option<i16>
+        {
             mut value = 0 fit i16;
-            if (TryMul(left, right, ref value)) { return Std::Some<i16>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<i16>(value);
             return Std::None<i16>();
         }
 
-        fn CheckedAdd(left: i32, right: i32) -> Std::Option<i32> {
+        fn CheckedAdd(left: i32, right: i32) -> Std::Option<i32>
+        {
             mut value = 0;
-            if (TryAdd(left, right, ref value)) { return Std::Some<i32>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<i32>(value);
             return Std::None<i32>();
         }
 
-        fn CheckedSub(left: i32, right: i32) -> Std::Option<i32> {
+        fn CheckedSub(left: i32, right: i32) -> Std::Option<i32>
+        {
             mut value = 0;
-            if (TrySub(left, right, ref value)) { return Std::Some<i32>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<i32>(value);
             return Std::None<i32>();
         }
 
-        fn CheckedMul(left: i32, right: i32) -> Std::Option<i32> {
+        fn CheckedMul(left: i32, right: i32) -> Std::Option<i32>
+        {
             mut value = 0;
-            if (TryMul(left, right, ref value)) { return Std::Some<i32>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<i32>(value);
             return Std::None<i32>();
         }
 
-        fn CheckedAdd(left: i64, right: i64) -> Std::Option<i64> {
+        fn CheckedAdd(left: i64, right: i64) -> Std::Option<i64>
+        {
             mut value = 0i64;
-            if (TryAdd(left, right, ref value)) { return Std::Some<i64>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<i64>(value);
             return Std::None<i64>();
         }
 
-        fn CheckedSub(left: i64, right: i64) -> Std::Option<i64> {
+        fn CheckedSub(left: i64, right: i64) -> Std::Option<i64>
+        {
             mut value = 0i64;
-            if (TrySub(left, right, ref value)) { return Std::Some<i64>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<i64>(value);
             return Std::None<i64>();
         }
 
-        fn CheckedMul(left: i64, right: i64) -> Std::Option<i64> {
+        fn CheckedMul(left: i64, right: i64) -> Std::Option<i64>
+        {
             mut value = 0i64;
-            if (TryMul(left, right, ref value)) { return Std::Some<i64>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<i64>(value);
             return Std::None<i64>();
         }
 
-        fn CheckedAdd(left: isize, right: isize) -> Std::Option<isize> {
+        fn CheckedAdd(left: isize, right: isize) -> Std::Option<isize>
+        {
             mut value = 0 fit isize;
-            if (TryAdd(left, right, ref value)) { return Std::Some<isize>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<isize>(value);
             return Std::None<isize>();
         }
 
-        fn CheckedSub(left: isize, right: isize) -> Std::Option<isize> {
+        fn CheckedSub(left: isize, right: isize) -> Std::Option<isize>
+        {
             mut value = 0 fit isize;
-            if (TrySub(left, right, ref value)) { return Std::Some<isize>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<isize>(value);
             return Std::None<isize>();
         }
 
-        fn CheckedMul(left: isize, right: isize) -> Std::Option<isize> {
+        fn CheckedMul(left: isize, right: isize) -> Std::Option<isize>
+        {
             mut value = 0 fit isize;
-            if (TryMul(left, right, ref value)) { return Std::Some<isize>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<isize>(value);
             return Std::None<isize>();
         }
 
-        fn CheckedAdd(left: u8, right: u8) -> Std::Option<u8> {
+        fn CheckedAdd(left: u8, right: u8) -> Std::Option<u8>
+        {
             mut value = 0u8;
-            if (TryAdd(left, right, ref value)) { return Std::Some<u8>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<u8>(value);
             return Std::None<u8>();
         }
 
-        fn CheckedSub(left: u8, right: u8) -> Std::Option<u8> {
+        fn CheckedSub(left: u8, right: u8) -> Std::Option<u8>
+        {
             mut value = 0u8;
-            if (TrySub(left, right, ref value)) { return Std::Some<u8>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<u8>(value);
             return Std::None<u8>();
         }
 
-        fn CheckedMul(left: u8, right: u8) -> Std::Option<u8> {
+        fn CheckedMul(left: u8, right: u8) -> Std::Option<u8>
+        {
             mut value = 0u8;
-            if (TryMul(left, right, ref value)) { return Std::Some<u8>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<u8>(value);
             return Std::None<u8>();
         }
 
-        fn CheckedAdd(left: u16, right: u16) -> Std::Option<u16> {
+        fn CheckedAdd(left: u16, right: u16) -> Std::Option<u16>
+        {
             mut value = 0 fit u16;
-            if (TryAdd(left, right, ref value)) { return Std::Some<u16>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<u16>(value);
             return Std::None<u16>();
         }
 
-        fn CheckedSub(left: u16, right: u16) -> Std::Option<u16> {
+        fn CheckedSub(left: u16, right: u16) -> Std::Option<u16>
+        {
             mut value = 0 fit u16;
-            if (TrySub(left, right, ref value)) { return Std::Some<u16>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<u16>(value);
             return Std::None<u16>();
         }
 
-        fn CheckedMul(left: u16, right: u16) -> Std::Option<u16> {
+        fn CheckedMul(left: u16, right: u16) -> Std::Option<u16>
+        {
             mut value = 0 fit u16;
-            if (TryMul(left, right, ref value)) { return Std::Some<u16>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<u16>(value);
             return Std::None<u16>();
         }
 
-        fn CheckedAdd(left: u32, right: u32) -> Std::Option<u32> {
+        fn CheckedAdd(left: u32, right: u32) -> Std::Option<u32>
+        {
             mut value = 0u32;
-            if (TryAdd(left, right, ref value)) { return Std::Some<u32>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<u32>(value);
             return Std::None<u32>();
         }
 
-        fn CheckedSub(left: u32, right: u32) -> Std::Option<u32> {
+        fn CheckedSub(left: u32, right: u32) -> Std::Option<u32>
+        {
             mut value = 0u32;
-            if (TrySub(left, right, ref value)) { return Std::Some<u32>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<u32>(value);
             return Std::None<u32>();
         }
 
-        fn CheckedMul(left: u32, right: u32) -> Std::Option<u32> {
+        fn CheckedMul(left: u32, right: u32) -> Std::Option<u32>
+        {
             mut value = 0u32;
-            if (TryMul(left, right, ref value)) { return Std::Some<u32>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<u32>(value);
             return Std::None<u32>();
         }
 
-        fn CheckedAdd(left: u64, right: u64) -> Std::Option<u64> {
+        fn CheckedAdd(left: u64, right: u64) -> Std::Option<u64>
+        {
             mut value = 0u64;
-            if (TryAdd(left, right, ref value)) { return Std::Some<u64>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<u64>(value);
             return Std::None<u64>();
         }
 
-        fn CheckedSub(left: u64, right: u64) -> Std::Option<u64> {
+        fn CheckedSub(left: u64, right: u64) -> Std::Option<u64>
+        {
             mut value = 0u64;
-            if (TrySub(left, right, ref value)) { return Std::Some<u64>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<u64>(value);
             return Std::None<u64>();
         }
 
-        fn CheckedMul(left: u64, right: u64) -> Std::Option<u64> {
+        fn CheckedMul(left: u64, right: u64) -> Std::Option<u64>
+        {
             mut value = 0u64;
-            if (TryMul(left, right, ref value)) { return Std::Some<u64>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<u64>(value);
             return Std::None<u64>();
         }
 
-        fn CheckedAdd(left: usize, right: usize) -> Std::Option<usize> {
+        fn CheckedAdd(left: usize, right: usize) -> Std::Option<usize>
+        {
             mut value = 0usize;
-            if (TryAdd(left, right, ref value)) { return Std::Some<usize>(value); }
+            if (TryAdd(left, right, ref value)) return Std::Some<usize>(value);
             return Std::None<usize>();
         }
 
-        fn CheckedSub(left: usize, right: usize) -> Std::Option<usize> {
+        fn CheckedSub(left: usize, right: usize) -> Std::Option<usize>
+        {
             mut value = 0usize;
-            if (TrySub(left, right, ref value)) { return Std::Some<usize>(value); }
+            if (TrySub(left, right, ref value)) return Std::Some<usize>(value);
             return Std::None<usize>();
         }
 
-        fn CheckedMul(left: usize, right: usize) -> Std::Option<usize> {
+        fn CheckedMul(left: usize, right: usize) -> Std::Option<usize>
+        {
             mut value = 0usize;
-            if (TryMul(left, right, ref value)) { return Std::Some<usize>(value); }
+            if (TryMul(left, right, ref value)) return Std::Some<usize>(value);
             return Std::None<usize>();
         }
-
     }
 }

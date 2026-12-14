@@ -2,7 +2,7 @@
   "name": "Unicode",
   "baseline": "0.21.2",
   "sourcePath": "std/Unicode.wio",
-  "sourceSha256": "40ce78656c89d9eea9ceb8b85ca30d95619c2207feb4d9108c05094e0d5f311c",
+  "sourceSha256": "932e646aaf563e458d6254a3d9e2b80b4965c908148c90dbe1484666c82e70c7",
   "overview": {
     "en": "Validated UTF-8/16/32 conversion, code points, graphemes, display width, classification, case folding and normalization.",
     "tr": "Doğrulanan UTF-8/16/32 dönüşümü, code point, grapheme, görüntü genişliği, sınıflandırma, case folding ve normalizasyon."
@@ -48,7 +48,7 @@
       "qualified": "Std::Unicode",
       "signature": "realm Unicode",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Unicode::DecodeError",
       "signature": "component DecodeError",
       "visibility": "public",
-      "line": 7,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -96,8 +96,10 @@
       "qualified": "Std::Unicode::DecodeError::byteOffset",
       "signature": "byteOffset: usize",
       "visibility": "public",
-      "line": 8,
-      "modifiers": [],
+      "line": 11,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -120,7 +122,7 @@
       "qualified": "Std::Unicode::NormalizationForm",
       "signature": "enum NormalizationForm",
       "visibility": "public",
-      "line": 12,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -144,7 +146,7 @@
       "qualified": "Std::Unicode::NormalizationForm::nfc",
       "signature": "nfc = 0u8",
       "visibility": "public",
-      "line": 13,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -168,7 +170,7 @@
       "qualified": "Std::Unicode::NormalizationForm::nfd",
       "signature": "nfd = 1u8",
       "visibility": "public",
-      "line": 14,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -192,7 +194,7 @@
       "qualified": "Std::Unicode::NormalizationForm::nfkc",
       "signature": "nfkc = 2u8",
       "visibility": "public",
-      "line": 15,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -216,7 +218,7 @@
       "qualified": "Std::Unicode::NormalizationForm::nfkd",
       "signature": "nfkd = 3u8",
       "visibility": "public",
-      "line": 16,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -240,7 +242,7 @@
       "qualified": "Std::Unicode::TryDecodeNative",
       "signature": "fn TryDecodeNative(value: string, output: ref u32[], errorOffset: ref usize) -> bool",
       "visibility": "public",
-      "line": 20,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Validate and decode the supplied representation. Inspect status and output parameters.",
@@ -306,7 +308,7 @@
       "qualified": "Std::Unicode::TryEncodeNative",
       "signature": "fn TryEncodeNative(value: u32[], output: ref string, errorIndex: ref usize) -> bool",
       "visibility": "public",
-      "line": 23,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Encode the supplied value into the declared representation. Inspect status and output parameters.",
@@ -372,7 +374,7 @@
       "qualified": "Std::Unicode::TryDecodeUtf16Native",
       "signature": "fn TryDecodeUtf16Native(value: u16[], output: ref string, errorIndex: ref usize) -> bool",
       "visibility": "public",
-      "line": 26,
+      "line": 30,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Validate/decode UTF-16, including surrogate-pair rules. Inspect status and output parameters.",
@@ -438,7 +440,7 @@
       "qualified": "Std::Unicode::ToUtf16Native",
       "signature": "fn ToUtf16Native(value: string) -> u16[]",
       "visibility": "public",
-      "line": 29,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Encode the Unicode input as UTF-16 code units.",
@@ -482,7 +484,7 @@
       "qualified": "Std::Unicode::IsValidUtf8",
       "signature": "fn IsValidUtf8(value: string) -> bool",
       "visibility": "public",
-      "line": 32,
+      "line": 36,
       "modifiers": [],
       "description": {
         "en": "Validate the UTF-8 byte sequence.",
@@ -526,7 +528,7 @@
       "qualified": "Std::Unicode::FromUtf8Native",
       "signature": "fn FromUtf8Native(value: string) -> text",
       "visibility": "public",
-      "line": 35,
+      "line": 39,
       "modifiers": [],
       "description": {
         "en": "Validate/decode UTF-8 into the declared Unicode representation.",
@@ -570,7 +572,7 @@
       "qualified": "Std::Unicode::ToUtf8",
       "signature": "fn ToUtf8(value: text) -> string",
       "visibility": "public",
-      "line": 38,
+      "line": 42,
       "modifiers": [],
       "description": {
         "en": "Encode the Unicode input as UTF-8 bytes.",
@@ -614,7 +616,7 @@
       "qualified": "Std::Unicode::CodePointCount",
       "signature": "fn CodePointCount(value: string) -> usize",
       "visibility": "public",
-      "line": 41,
+      "line": 45,
       "modifiers": [],
       "description": {
         "en": "Count Unicode scalar values, not bytes or graphemes.",
@@ -658,7 +660,7 @@
       "qualified": "Std::Unicode::Slice",
       "signature": "fn Slice(value: string, start: usize, count: usize) -> string",
       "visibility": "public",
-      "line": 44,
+      "line": 48,
       "modifiers": [],
       "description": {
         "en": "Select a bounded start/count region; count is not an end index.",
@@ -724,7 +726,7 @@
       "qualified": "Std::Unicode::TryAppendCodePoint",
       "signature": "fn TryAppendCodePoint(value: ref string, codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 47,
+      "line": 51,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Validate and append one Unicode scalar value. Inspect status and output parameters.",
@@ -779,7 +781,7 @@
       "qualified": "Std::Unicode::AppendByteCharacter",
       "signature": "fn AppendByteCharacter(value: ref string, character: char)",
       "visibility": "public",
-      "line": 50,
+      "line": 54,
       "modifiers": [],
       "description": {
         "en": "Append the byte represented by the supplied character.",
@@ -834,7 +836,7 @@
       "qualified": "Std::Unicode::ByteAt",
       "signature": "fn ByteAt(value: string, index: usize) -> u8",
       "visibility": "public",
-      "line": 53,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Access the explicitly indexed raw byte under its bounds contract.",
@@ -889,7 +891,7 @@
       "qualified": "Std::Unicode::AppendByte",
       "signature": "fn AppendByte(value: ref string, byte: u8)",
       "visibility": "public",
-      "line": 56,
+      "line": 60,
       "modifiers": [],
       "description": {
         "en": "Append one raw byte.",
@@ -944,7 +946,7 @@
       "qualified": "Std::Unicode::IsWhitespace",
       "signature": "fn IsWhitespace(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 59,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Test the module's byte/Unicode whitespace classification.",
@@ -988,7 +990,7 @@
       "qualified": "Std::Unicode::IsAscii",
       "signature": "fn IsAscii(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 62,
+      "line": 66,
       "modifiers": [],
       "description": {
         "en": "Test the ASCII range of the declared character/text input.",
@@ -1032,7 +1034,7 @@
       "qualified": "Std::Unicode::IsDigit",
       "signature": "fn IsDigit(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 65,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Test the declared digit-character classification.",
@@ -1076,7 +1078,7 @@
       "qualified": "Std::Unicode::IsLetter",
       "signature": "fn IsLetter(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 68,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Test Unicode letter classification.",
@@ -1120,7 +1122,7 @@
       "qualified": "Std::Unicode::ToLower",
       "signature": "fn ToLower(codePoint: u32) -> u32",
       "visibility": "public",
-      "line": 71,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Produce lowercase under the module's byte/Unicode contract.",
@@ -1164,7 +1166,7 @@
       "qualified": "Std::Unicode::ToUpper",
       "signature": "fn ToUpper(codePoint: u32) -> u32",
       "visibility": "public",
-      "line": 74,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Produce uppercase under the module's byte/Unicode contract.",
@@ -1208,7 +1210,7 @@
       "qualified": "Std::Unicode::IsCombiningMark",
       "signature": "fn IsCombiningMark(codePoint: u32) -> bool",
       "visibility": "public",
-      "line": 77,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Test Unicode combining-mark classification.",
@@ -1252,7 +1254,7 @@
       "qualified": "Std::Unicode::GraphemeCount",
       "signature": "fn GraphemeCount(value: string) -> usize",
       "visibility": "public",
-      "line": 80,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Count Unicode grapheme clusters.",
@@ -1296,7 +1298,7 @@
       "qualified": "Std::Unicode::SliceGraphemes",
       "signature": "fn SliceGraphemes(value: string, start: usize, count: usize) -> string",
       "visibility": "public",
-      "line": 83,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Slice by grapheme start/count rather than UTF-8 byte offsets.",
@@ -1362,7 +1364,7 @@
       "qualified": "Std::Unicode::DisplayWidth",
       "signature": "fn DisplayWidth(value: string) -> usize",
       "visibility": "public",
-      "line": 86,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Compute Unicode display columns rather than font-pixel width.",
@@ -1406,7 +1408,7 @@
       "qualified": "Std::Unicode::CaseFold",
       "signature": "fn CaseFold(value: string) -> string",
       "visibility": "public",
-      "line": 89,
+      "line": 93,
       "modifiers": [],
       "description": {
         "en": "Produce the Unicode case-folded representation.",
@@ -1450,7 +1452,7 @@
       "qualified": "Std::Unicode::TryNormalizeNative",
       "signature": "fn TryNormalizeNative(value: string, form: NormalizationForm, output: ref string) -> bool",
       "visibility": "public",
-      "line": 92,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Produce the owner's canonical/normalized representation under its explicit policy. Inspect status and output parameters.",
@@ -1516,7 +1518,7 @@
       "qualified": "Std::Unicode::Normalize",
       "signature": "fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string>",
       "visibility": "public",
-      "line": 94,
+      "line": 98,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
@@ -1559,7 +1561,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string> {\n            mut output = \"\";\n            if (TryNormalizeNative(value, form, ref output)) {\n                return Std::Ok(output);\n            }\n            return Std::Err<string>(Std::MakeResultError(\n                Std::ResultDomain::runtime, 5, \"Unicode normalization failed: invalid UTF-8 or form.\"\n            ));\n        \n}",
+      "implementation": "fn Normalize(value: string, form: NormalizationForm) -> Std::Result<string> {\n            mut output = \"\";\n            if (TryNormalizeNative(value, form, ref output)) return Std::Ok(output);\n            return Std::Err<string>(\n                Std::MakeResultError(Std::ResultDomain::runtime, 5, \"Unicode normalization failed: invalid UTF-8 or form.\")\n            );\n        \n}",
       "usage": "Std::Unicode::Normalize(value, form)"
     },
     {
@@ -1571,7 +1573,7 @@
       "qualified": "Std::Unicode::Normalize",
       "signature": "fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text>",
       "visibility": "public",
-      "line": 104,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Produce the owner's canonical/normalized representation under its explicit policy.",
@@ -1614,7 +1616,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text> {\n            let normalized = Normalize(ToUtf8(value), form);\n            if (normalized.IsError()) {\n                return Std::Err<text>(normalized.ErrorValue());\n            }\n            return Std::Ok(FromUtf8Native(normalized.Value()));\n        \n}",
+      "implementation": "fn Normalize(value: text, form: NormalizationForm) -> Std::Result<text> {\n            let normalized = Normalize(ToUtf8(value), form);\n            if (normalized.IsError()) return Std::Err<text>(normalized.ErrorValue());\n            return Std::Ok(FromUtf8Native(normalized.Value()));\n        \n}",
       "usage": "Std::Unicode::Normalize(value, form)"
     },
     {
@@ -1626,7 +1628,7 @@
       "qualified": "Std::Unicode::NormalizeNfc",
       "signature": "fn NormalizeNfc(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 112,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFC.",
@@ -1670,7 +1672,7 @@
       "qualified": "Std::Unicode::NormalizeNfd",
       "signature": "fn NormalizeNfd(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 115,
+      "line": 119,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFD.",
@@ -1714,7 +1716,7 @@
       "qualified": "Std::Unicode::NormalizeNfkc",
       "signature": "fn NormalizeNfkc(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 118,
+      "line": 124,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFKC.",
@@ -1758,7 +1760,7 @@
       "qualified": "Std::Unicode::NormalizeNfkd",
       "signature": "fn NormalizeNfkd(value: string) -> Std::Result<string>",
       "visibility": "public",
-      "line": 121,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "Normalize Unicode text to NFKD.",
@@ -1802,7 +1804,7 @@
       "qualified": "Std::Unicode::IsNormalized",
       "signature": "fn IsNormalized(value: string, form: NormalizationForm) -> bool",
       "visibility": "public",
-      "line": 124,
+      "line": 134,
       "modifiers": [],
       "description": {
         "en": "Test whether text is in the declared Unicode normalization form.",
@@ -1857,7 +1859,7 @@
       "qualified": "Std::Unicode::FromUtf8",
       "signature": "fn FromUtf8(value: string) -> Std::Result<text>",
       "visibility": "public",
-      "line": 129,
+      "line": 140,
       "modifiers": [],
       "description": {
         "en": "Validate/decode UTF-8 into the declared Unicode representation.",
@@ -1889,7 +1891,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FromUtf8(value: string) -> Std::Result<text> {\n            if (IsValidUtf8(value)) {\n                return Std::Ok(FromUtf8Native(value));\n            }\n            return Std::Err<text>(Std::MakeResultError(\n                Std::ResultDomain::runtime, 1, \"Invalid UTF-8 text.\"\n            ));\n        \n}",
+      "implementation": "fn FromUtf8(value: string) -> Std::Result<text> {\n            if (IsValidUtf8(value)) return Std::Ok(FromUtf8Native(value));\n            return Std::Err<text>(Std::MakeResultError(Std::ResultDomain::runtime, 1, \"Invalid UTF-8 text.\"));\n        \n}",
       "usage": "Std::Unicode::FromUtf8(value)"
     },
     {
@@ -1901,7 +1903,7 @@
       "qualified": "Std::Unicode::FromUtf16",
       "signature": "fn FromUtf16(value: u16[]) -> Std::Result<text>",
       "visibility": "public",
-      "line": 138,
+      "line": 146,
       "modifiers": [],
       "description": {
         "en": "Validate/decode UTF-16, including surrogate-pair rules.",
@@ -1933,7 +1935,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FromUtf16(value: u16[]) -> Std::Result<text> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryDecodeUtf16Native(value, ref output, ref errorIndex)) {\n                return Std::Ok(FromUtf8Native(output));\n            }\n            return Std::Err<text>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                3,\n                $\"Invalid UTF-16 at code-unit index ${errorIndex}.\"\n            ));\n        \n}",
+      "implementation": "fn FromUtf16(value: u16[]) -> Std::Result<text> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryDecodeUtf16Native(value, ref output, ref errorIndex)) return Std::Ok(FromUtf8Native(output));\n            return Std::Err<text>(Std::MakeResultError(Std::ResultDomain::runtime, 3, $\"Invalid UTF-16 at code-unit index ${errorIndex}.\"));\n        \n}",
       "usage": "Std::Unicode::FromUtf16(value)"
     },
     {
@@ -1945,7 +1947,7 @@
       "qualified": "Std::Unicode::ToUtf16",
       "signature": "fn ToUtf16(value: text) -> u16[]",
       "visibility": "public",
-      "line": 151,
+      "line": 154,
       "modifiers": [],
       "description": {
         "en": "Encode the Unicode input as UTF-16 code units.",
@@ -1989,7 +1991,7 @@
       "qualified": "Std::Unicode::FromUtf32",
       "signature": "fn FromUtf32(value: u32[]) -> Std::Result<text>",
       "visibility": "public",
-      "line": 155,
+      "line": 159,
       "modifiers": [],
       "description": {
         "en": "Validate Unicode scalar values from UTF-32 input.",
@@ -2021,7 +2023,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn FromUtf32(value: u32[]) -> Std::Result<text> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryEncodeNative(value, ref output, ref errorIndex)) {\n                return Std::Ok(FromUtf8Native(output));\n            }\n            return Std::Err<text>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                4,\n                $\"Invalid UTF-32 scalar at index ${errorIndex}.\"\n            ));\n        \n}",
+      "implementation": "fn FromUtf32(value: u32[]) -> Std::Result<text> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryEncodeNative(value, ref output, ref errorIndex)) return Std::Ok(FromUtf8Native(output));\n            return Std::Err<text>(Std::MakeResultError(Std::ResultDomain::runtime, 4, $\"Invalid UTF-32 scalar at index ${errorIndex}.\"));\n        \n}",
       "usage": "Std::Unicode::FromUtf32(value)"
     },
     {
@@ -2033,7 +2035,7 @@
       "qualified": "Std::Unicode::ToUtf32",
       "signature": "fn ToUtf32(value: text) -> u32[]",
       "visibility": "public",
-      "line": 168,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Expose validated Unicode scalar values as UTF-32 data.",
@@ -2109,7 +2111,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Decode(value: string) -> Std::Result<u32[]> {\n            mut output: u32[] = [];\n            mut errorOffset: usize = 0usize;\n            if (TryDecodeNative(value, ref output, ref errorOffset)) {\n                return Std::Ok(output);\n            }\n            return Std::Err<u32[]>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                1,\n                $\"Invalid UTF-8 at byte ${errorOffset}.\"\n            ));\n        \n}",
+      "implementation": "fn Decode(value: string) -> Std::Result<u32[]> {\n            mut output: u32[] = [];\n            mut errorOffset: usize = 0usize;\n            if (TryDecodeNative(value, ref output, ref errorOffset)) return Std::Ok(output);\n            return Std::Err<u32[]>(Std::MakeResultError(Std::ResultDomain::runtime, 1, $\"Invalid UTF-8 at byte ${errorOffset}.\"));\n        \n}",
       "usage": "Std::Unicode::Decode(value)"
     },
     {
@@ -2121,7 +2123,7 @@
       "qualified": "Std::Unicode::Encode",
       "signature": "fn Encode(value: u32[]) -> Std::Result<string>",
       "visibility": "public",
-      "line": 185,
+      "line": 180,
       "modifiers": [],
       "description": {
         "en": "Encode the supplied value into the declared representation.",
@@ -2153,7 +2155,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn Encode(value: u32[]) -> Std::Result<string> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryEncodeNative(value, ref output, ref errorIndex)) {\n                return Std::Ok(output);\n            }\n            return Std::Err<string>(Std::MakeResultError(\n                Std::ResultDomain::runtime,\n                2,\n                $\"Invalid Unicode scalar at index ${errorIndex}.\"\n            ));\n        \n}",
+      "implementation": "fn Encode(value: u32[]) -> Std::Result<string> {\n            mut output = \"\";\n            mut errorIndex: usize = 0usize;\n            if (TryEncodeNative(value, ref output, ref errorIndex)) return Std::Ok(output);\n            return Std::Err<string>(Std::MakeResultError(Std::ResultDomain::runtime, 2, $\"Invalid Unicode scalar at index ${errorIndex}.\"));\n        \n}",
       "usage": "Std::Unicode::Encode(value)"
     },
     {
@@ -2165,7 +2167,7 @@
       "qualified": "Std::Unicode::AppendCodePoint",
       "signature": "fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult",
       "visibility": "public",
-      "line": 198,
+      "line": 188,
       "modifiers": [],
       "description": {
         "en": "Validate and append one Unicode scalar value.",
@@ -2208,7 +2210,7 @@
         "en": "Returns the declared success/error value. An ordinary call preserves it; ! unwraps/panics and ? propagates from a compatible caller.",
         "tr": "Bildirilen başarı/hata değerini döndürür. Normal çağrı korur; ! açar/panic üretir, ? uyumlu çağırandan aktarır."
       },
-      "implementation": "fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult {\n            if (TryAppendCodePoint(value, codePoint)) {\n                return Std::OkUnit();\n            }\n            return Std::ErrUnit(Std::MakeResultError(\n                Std::ResultDomain::runtime, 2, \"Invalid Unicode scalar value.\"\n            ));\n        \n}",
+      "implementation": "fn AppendCodePoint(value: ref string, codePoint: u32) -> Std::UnitResult {\n            if (TryAppendCodePoint(value, codePoint)) return Std::OkUnit();\n            return Std::ErrUnit(Std::MakeResultError(Std::ResultDomain::runtime, 2, \"Invalid Unicode scalar value.\"));\n        \n}",
       "usage": "Std::Unicode::AppendCodePoint(value, codePoint)"
     }
   ],

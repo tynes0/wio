@@ -1,5 +1,7 @@
-realm Std {
-    realm Uuid {
+realm Std
+{
+    realm Uuid
+    {
         using cpp::header("std_utility.h");
 
         [Native, CppName(wio::runtime::std_uuid::NewV4)]

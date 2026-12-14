@@ -1,132 +1,167 @@
-use Std::Result as Results;
-use Std::Option as Options;
 use Std::Numeric as Numeric;
+use Std::Option as Options;
+use Std::Result as Results;
 
-realm Std {
-    realm Spans {
+realm Std
+{
+    realm Spans
+    {
         // A Span is a checked range token. The borrowed array is passed separately
         // because Wio view references intentionally cannot escape into stored fields.
-        component Span {
-            start: usize;
-            count: usize;
+        component Span
+        {
+            public start: usize;
+            public count: usize;
         }
 
-        fn End(source: Span) -> usize {
+        fn End(source: Span) -> usize
+        {
             return Numeric::SaturatingAdd(source.start, source.count);
         }
 
-        fn Empty(source: Span) -> bool {
+        fn Empty(source: Span) -> bool
+        {
             return source.count == 0usize;
         }
 
-        fn Full<T>(values: view T[]) -> Span {
+        fn Full<T>(values: view T[]) -> Span
+        {
             mut result = Span();
             result.start = 0usize;
             result.count = values.Count();
             return result;
         }
 
-        fn Make<T>(values: view T[], start: usize, count: usize) -> Span {
+        fn Make<T>(values: view T[], start: usize, count: usize) -> Span
+        {
             mut result = Span();
-            if (start >= values.Count()) {
+            if (start >= values.Count())
+            {
                 result.start = values.Count();
                 result.count = 0usize;
                 return result;
             }
+
             result.start = start;
             let available = values.Count() - start;
             result.count = count;
-            if (result.count > available) {
+            if (result.count > available)
+            {
                 result.count = available;
             }
+
             return result;
         }
 
-        fn Slice(source: Span, start: usize, count: usize) -> Span {
+        fn Slice(source: Span, start: usize, count: usize) -> Span
+        {
             mut result = Span();
-            if (start >= source.count) {
+            if (start >= source.count)
+            {
                 result.start = End(source);
                 result.count = 0usize;
                 return result;
             }
+
             result.start = Numeric::SaturatingAdd(source.start, start);
             let available = source.count - start;
             result.count = count;
-            if (result.count > available) {
+            if (result.count > available)
+            {
                 result.count = available;
             }
+
             return result;
         }
 
-        fn At<T>(values: view T[], source: Span, index: usize) -> T {
+        fn At<T>(values: view T[], source: Span, index: usize) -> T
+        {
             if (index >= source.count or source.start >= values.Count() or
-                index >= values.Count() - source.start) {
+                index >= values.Count() - source.start)
+            {
                 Std::Panic("span::At index is out of range.");
             }
+
             return values[source.start + index];
         }
 
-        fn TryAt<T>(values: view T[], source: Span, index: usize, value: ref T) -> bool {
+        fn TryAt<T>(values: view T[], source: Span, index: usize, value: ref T) -> bool
+        {
             if (index >= source.count or source.start >= values.Count() or
-                index >= values.Count() - source.start) {
+                index >= values.Count() - source.start)
+            {
                 return false;
             }
+
             value = values[source.start + index];
             return true;
         }
 
-        fn Get<T>(values: view T[], source: Span, index: usize) -> Std::Option<T> {
+        fn Get<T>(values: view T[], source: Span, index: usize) -> Std::Option<T>
+        {
             if (index >= source.count or source.start >= values.Count() or
-                index >= values.Count() - source.start) {
+                index >= values.Count() - source.start)
+            {
                 return Std::None<T>();
             }
+
             return Std::Some<T>(values[source.start + index]);
         }
 
-        fn First<T>(values: view T[], source: Span) -> Std::Option<T> {
+        fn First<T>(values: view T[], source: Span) -> Std::Option<T>
+        {
             return Get<T>(values, source, 0usize);
         }
 
-        fn Last<T>(values: view T[], source: Span) -> Std::Option<T> {
-            if (source.count == 0usize) { return Std::None<T>(); }
+        fn Last<T>(values: view T[], source: Span) -> Std::Option<T>
+        {
+            if (source.count == 0usize) return Std::None<T>();
             return Get<T>(values, source, source.count - 1usize);
         }
 
-        fn ToArray<T>(values: view T[], source: Span) -> T[] {
+        fn ToArray<T>(values: view T[], source: Span) -> T[]
+        {
             return values.Slice(source.start, source.count);
         }
 
-        fn Contains<T>(values: view T[], source: Span, target: T) -> bool {
+        fn Contains<T>(values: view T[], source: Span, target: T) -> bool
+        {
             mut index = 0usize;
             while (index < source.count and source.start < values.Count() and
-                   index < values.Count() - source.start) {
-                if (values[source.start + index] == target) {
-                    return true;
-                }
+                index < values.Count() - source.start)
+            {
+                if (values[source.start + index] == target) return true;
                 index += 1usize;
             }
+
             return false;
         }
 
-        fn Fill<T>(values: ref T[], source: Span, value: T) {
+        fn Fill<T>(values: ref T[], source: Span, value: T)
+        {
             mut index = 0usize;
             while (index < source.count and source.start < values.Count() and
-                   index < values.Count() - source.start) {
+                index < values.Count() - source.start)
+            {
                 values[source.start + index] = value;
                 index += 1usize;
             }
         }
 
-        extension SpanMethods for Span {
-            public view fn End() -> usize {
+        extension SpanMethods for Span
+        {
+            public view fn End() -> usize
+            {
                 return Spans::End(deref self);
             }
 
-            public view fn Empty() -> bool {
+            public view fn Empty() -> bool
+            {
                 return self.count == 0usize;
             }
 
-            public view fn Slice(start: usize, count: usize) -> Span {
+            public view fn Slice(start: usize, count: usize) -> Span
+            {
                 return Spans::Slice(deref self, start, count);
             }
         }

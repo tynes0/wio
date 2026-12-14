@@ -2,7 +2,7 @@
   "name": "Async",
   "baseline": "0.21.2",
   "sourcePath": "std/Async.wio",
-  "sourceSha256": "352fccd7cecfb5829672b743b3a211233f460cd99bd28d4631f7a4e38abb3ea2",
+  "sourceSha256": "5f4ac0d1d3447f3e078282141bd60a4b8307ebc452bb314ad5ee33f2c8693d32",
   "overview": {
     "en": "Shared coroutine/task handles, polling, cancellation, executor selection, structured scopes, channels and main-thread dispatch.",
     "tr": "Paylaşılan coroutine/task handle, poll, iptal, executor seçimi, yapısal kapsam, kanal ve main-thread yönlendirme."
@@ -48,7 +48,7 @@
       "qualified": "Std::Async",
       "signature": "realm Async",
       "visibility": "public",
-      "line": 6,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Async::Send",
       "signature": "interface Send",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Async::Sync",
       "signature": "interface Sync",
       "visibility": "public",
-      "line": 13,
+      "line": 18,
       "modifiers": [],
       "description": {
         "en": "Typed behavior/constraint contract implemented by an explicitly related type.",
@@ -120,7 +120,7 @@
       "qualified": "Std::Async::Task",
       "signature": "type Task<T> = coroutine<T>",
       "visibility": "public",
-      "line": 15,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -146,7 +146,7 @@
       "qualified": "Std::Async::TaskStatus",
       "signature": "enum TaskStatus",
       "visibility": "public",
-      "line": 17,
+      "line": 24,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -170,7 +170,7 @@
       "qualified": "Std::Async::TaskStatus::pending",
       "signature": "pending",
       "visibility": "public",
-      "line": 18,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -194,7 +194,7 @@
       "qualified": "Std::Async::TaskStatus::ready",
       "signature": "ready",
       "visibility": "public",
-      "line": 19,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -218,7 +218,7 @@
       "qualified": "Std::Async::TaskStatus::failed",
       "signature": "failed",
       "visibility": "public",
-      "line": 20,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -242,7 +242,7 @@
       "qualified": "Std::Async::TaskStatus::cancelled",
       "signature": "cancelled",
       "visibility": "public",
-      "line": 21,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -266,7 +266,7 @@
       "qualified": "Std::Async::TaskPoll",
       "signature": "object TaskPoll<T>",
       "visibility": "public",
-      "line": 24,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -292,7 +292,7 @@
       "qualified": "Std::Async::TaskPoll::status",
       "signature": "status: TaskStatus",
       "visibility": "private",
-      "line": 25,
+      "line": 34,
       "modifiers": [
         "private"
       ],
@@ -318,7 +318,7 @@
       "qualified": "Std::Async::TaskPoll::value",
       "signature": "value: Std::Option<T>",
       "visibility": "private",
-      "line": 26,
+      "line": 35,
       "modifiers": [
         "private"
       ],
@@ -344,7 +344,7 @@
       "qualified": "Std::Async::TaskPoll::failure",
       "signature": "failure: string",
       "visibility": "private",
-      "line": 27,
+      "line": 36,
       "modifiers": [
         "private"
       ],
@@ -370,7 +370,7 @@
       "qualified": "Std::Async::TaskPoll::OnConstruct",
       "signature": "fn OnConstruct(status: TaskStatus, value: Std::Option<T>, failure: string)",
       "visibility": "public",
-      "line": 29,
+      "line": 38,
       "modifiers": [
         "public"
       ],
@@ -438,7 +438,7 @@
       "qualified": "Std::Async::TaskPoll::Status",
       "signature": "fn Status() -> TaskStatus",
       "visibility": "public",
-      "line": 35,
+      "line": 45,
       "modifiers": [
         "public"
       ],
@@ -460,7 +460,7 @@
         "en": "Returns TaskStatus directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan TaskStatus döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Status() -> TaskStatus {\n return self.status; \n}",
+      "implementation": "fn Status() -> TaskStatus {\n                return self.status;\n            \n}",
       "usage": "receiver.Status()"
     },
     {
@@ -472,7 +472,7 @@
       "qualified": "Std::Async::TaskPoll::IsPending",
       "signature": "fn IsPending() -> bool",
       "visibility": "public",
-      "line": 36,
+      "line": 50,
       "modifiers": [
         "public"
       ],
@@ -494,7 +494,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsPending() -> bool {\n return self.status == TaskStatus::pending; \n}",
+      "implementation": "fn IsPending() -> bool {\n                return self.status == TaskStatus::pending;\n            \n}",
       "usage": "receiver.IsPending()"
     },
     {
@@ -506,7 +506,7 @@
       "qualified": "Std::Async::TaskPoll::IsReady",
       "signature": "fn IsReady() -> bool",
       "visibility": "public",
-      "line": 37,
+      "line": 55,
       "modifiers": [
         "public"
       ],
@@ -528,7 +528,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsReady() -> bool {\n return self.status == TaskStatus::ready; \n}",
+      "implementation": "fn IsReady() -> bool {\n                return self.status == TaskStatus::ready;\n            \n}",
       "usage": "receiver.IsReady()"
     },
     {
@@ -540,7 +540,7 @@
       "qualified": "Std::Async::TaskPoll::IsFailed",
       "signature": "fn IsFailed() -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 60,
       "modifiers": [
         "public"
       ],
@@ -562,7 +562,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsFailed() -> bool {\n return self.status == TaskStatus::failed; \n}",
+      "implementation": "fn IsFailed() -> bool {\n                return self.status == TaskStatus::failed;\n            \n}",
       "usage": "receiver.IsFailed()"
     },
     {
@@ -574,7 +574,7 @@
       "qualified": "Std::Async::TaskPoll::IsCancelled",
       "signature": "fn IsCancelled() -> bool",
       "visibility": "public",
-      "line": 39,
+      "line": 65,
       "modifiers": [
         "public"
       ],
@@ -596,7 +596,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsCancelled() -> bool {\n return self.status == TaskStatus::cancelled; \n}",
+      "implementation": "fn IsCancelled() -> bool {\n                return self.status == TaskStatus::cancelled;\n            \n}",
       "usage": "receiver.IsCancelled()"
     },
     {
@@ -608,7 +608,7 @@
       "qualified": "Std::Async::TaskPoll::Value",
       "signature": "fn Value() -> Std::Option<T>",
       "visibility": "public",
-      "line": 40,
+      "line": 70,
       "modifiers": [
         "public"
       ],
@@ -630,7 +630,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Value() -> Std::Option<T> {\n return self.value; \n}",
+      "implementation": "fn Value() -> Std::Option<T> {\n                return self.value;\n            \n}",
       "usage": "receiver.Value()"
     },
     {
@@ -642,7 +642,7 @@
       "qualified": "Std::Async::TaskPoll::Failure",
       "signature": "fn Failure() -> string",
       "visibility": "public",
-      "line": 41,
+      "line": 75,
       "modifiers": [
         "public"
       ],
@@ -664,7 +664,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Failure() -> string {\n return self.failure; \n}",
+      "implementation": "fn Failure() -> string {\n                return self.failure;\n            \n}",
       "usage": "receiver.Failure()"
     },
     {
@@ -676,7 +676,7 @@
       "qualified": "Std::Async::VoidTaskPoll",
       "signature": "object VoidTaskPoll",
       "visibility": "public",
-      "line": 44,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -700,7 +700,7 @@
       "qualified": "Std::Async::VoidTaskPoll::status",
       "signature": "status: TaskStatus",
       "visibility": "private",
-      "line": 45,
+      "line": 83,
       "modifiers": [
         "private"
       ],
@@ -726,7 +726,7 @@
       "qualified": "Std::Async::VoidTaskPoll::failure",
       "signature": "failure: string",
       "visibility": "private",
-      "line": 46,
+      "line": 84,
       "modifiers": [
         "private"
       ],
@@ -752,7 +752,7 @@
       "qualified": "Std::Async::VoidTaskPoll::OnConstruct",
       "signature": "fn OnConstruct(status: TaskStatus, failure: string)",
       "visibility": "public",
-      "line": 48,
+      "line": 86,
       "modifiers": [
         "public"
       ],
@@ -809,7 +809,7 @@
       "qualified": "Std::Async::VoidTaskPoll::Status",
       "signature": "fn Status() -> TaskStatus",
       "visibility": "public",
-      "line": 53,
+      "line": 92,
       "modifiers": [
         "public"
       ],
@@ -831,7 +831,7 @@
         "en": "Returns TaskStatus directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan TaskStatus döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Status() -> TaskStatus {\n return self.status; \n}",
+      "implementation": "fn Status() -> TaskStatus {\n                return self.status;\n            \n}",
       "usage": "receiver.Status()"
     },
     {
@@ -843,7 +843,7 @@
       "qualified": "Std::Async::VoidTaskPoll::IsPending",
       "signature": "fn IsPending() -> bool",
       "visibility": "public",
-      "line": 54,
+      "line": 97,
       "modifiers": [
         "public"
       ],
@@ -865,7 +865,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsPending() -> bool {\n return self.status == TaskStatus::pending; \n}",
+      "implementation": "fn IsPending() -> bool {\n                return self.status == TaskStatus::pending;\n            \n}",
       "usage": "receiver.IsPending()"
     },
     {
@@ -877,7 +877,7 @@
       "qualified": "Std::Async::VoidTaskPoll::IsReady",
       "signature": "fn IsReady() -> bool",
       "visibility": "public",
-      "line": 55,
+      "line": 102,
       "modifiers": [
         "public"
       ],
@@ -899,7 +899,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsReady() -> bool {\n return self.status == TaskStatus::ready; \n}",
+      "implementation": "fn IsReady() -> bool {\n                return self.status == TaskStatus::ready;\n            \n}",
       "usage": "receiver.IsReady()"
     },
     {
@@ -911,7 +911,7 @@
       "qualified": "Std::Async::VoidTaskPoll::IsFailed",
       "signature": "fn IsFailed() -> bool",
       "visibility": "public",
-      "line": 56,
+      "line": 107,
       "modifiers": [
         "public"
       ],
@@ -933,7 +933,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsFailed() -> bool {\n return self.status == TaskStatus::failed; \n}",
+      "implementation": "fn IsFailed() -> bool {\n                return self.status == TaskStatus::failed;\n            \n}",
       "usage": "receiver.IsFailed()"
     },
     {
@@ -945,7 +945,7 @@
       "qualified": "Std::Async::VoidTaskPoll::IsCancelled",
       "signature": "fn IsCancelled() -> bool",
       "visibility": "public",
-      "line": 57,
+      "line": 112,
       "modifiers": [
         "public"
       ],
@@ -967,7 +967,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsCancelled() -> bool {\n return self.status == TaskStatus::cancelled; \n}",
+      "implementation": "fn IsCancelled() -> bool {\n                return self.status == TaskStatus::cancelled;\n            \n}",
       "usage": "receiver.IsCancelled()"
     },
     {
@@ -979,7 +979,7 @@
       "qualified": "Std::Async::VoidTaskPoll::Failure",
       "signature": "fn Failure() -> string",
       "visibility": "public",
-      "line": 58,
+      "line": 117,
       "modifiers": [
         "public"
       ],
@@ -1001,7 +1001,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Failure() -> string {\n return self.failure; \n}",
+      "implementation": "fn Failure() -> string {\n                return self.failure;\n            \n}",
       "usage": "receiver.Failure()"
     },
     {
@@ -1013,7 +1013,7 @@
       "qualified": "Std::Async::Selection",
       "signature": "object Selection<T>",
       "visibility": "public",
-      "line": 61,
+      "line": 123,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1039,7 +1039,7 @@
       "qualified": "Std::Async::Selection::index",
       "signature": "index: usize",
       "visibility": "private",
-      "line": 62,
+      "line": 125,
       "modifiers": [
         "private"
       ],
@@ -1065,7 +1065,7 @@
       "qualified": "Std::Async::Selection::value",
       "signature": "value: T",
       "visibility": "private",
-      "line": 63,
+      "line": 126,
       "modifiers": [
         "private"
       ],
@@ -1091,7 +1091,7 @@
       "qualified": "Std::Async::Selection::OnConstruct",
       "signature": "fn OnConstruct(index: usize, value: T)",
       "visibility": "public",
-      "line": 65,
+      "line": 128,
       "modifiers": [
         "public"
       ],
@@ -1148,7 +1148,7 @@
       "qualified": "Std::Async::Selection::Index",
       "signature": "fn Index() -> usize",
       "visibility": "public",
-      "line": 70,
+      "line": 134,
       "modifiers": [
         "public"
       ],
@@ -1170,7 +1170,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Index() -> usize {\n return self.index; \n}",
+      "implementation": "fn Index() -> usize {\n                return self.index;\n            \n}",
       "usage": "receiver.Index()"
     },
     {
@@ -1182,7 +1182,7 @@
       "qualified": "Std::Async::Selection::Value",
       "signature": "fn Value() -> T",
       "visibility": "public",
-      "line": 71,
+      "line": 139,
       "modifiers": [
         "public"
       ],
@@ -1204,7 +1204,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Value() -> T {\n return self.value; \n}",
+      "implementation": "fn Value() -> T {\n                return self.value;\n            \n}",
       "usage": "receiver.Value()"
     },
     {
@@ -1216,7 +1216,7 @@
       "qualified": "Std::Async::Sleep",
       "signature": "fn Sleep(milliseconds: u64) -> coroutine<void>",
       "visibility": "public",
-      "line": 75,
+      "line": 146,
       "modifiers": [],
       "description": {
         "en": "Suspend/wait for the declared delay; inspect the owner's async/blocking contract.",
@@ -1260,7 +1260,7 @@
       "qualified": "Std::Async::Yield",
       "signature": "fn Yield() -> coroutine<void>",
       "visibility": "public",
-      "line": 78,
+      "line": 149,
       "modifiers": [],
       "description": {
         "en": "Yield execution through the selected runtime scheduling boundary.",
@@ -1292,7 +1292,7 @@
       "qualified": "Std::Async::BindMain",
       "signature": "fn BindMain()",
       "visibility": "public",
-      "line": 81,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Bind the calling thread as the main-executor owner.",
@@ -1324,7 +1324,7 @@
       "qualified": "Std::Async::DrainMain",
       "signature": "fn DrainMain() -> u64",
       "visibility": "public",
-      "line": 84,
+      "line": 155,
       "modifiers": [],
       "description": {
         "en": "Run currently queued main-executor work without waiting for future work.",
@@ -1356,7 +1356,7 @@
       "qualified": "Std::Async::MainPendingCount",
       "signature": "fn MainPendingCount() -> u64",
       "visibility": "public",
-      "line": 87,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Report queued main-executor work count.",
@@ -1388,7 +1388,7 @@
       "qualified": "Std::Async::IsMainThread",
       "signature": "fn IsMainThread() -> bool",
       "visibility": "public",
-      "line": 90,
+      "line": 161,
       "modifiers": [],
       "description": {
         "en": "Test whether the caller owns the main executor.",
@@ -1420,7 +1420,7 @@
       "qualified": "Std::Async::BlockOn",
       "signature": "fn BlockOn<T>(task: coroutine<T>) -> T",
       "visibility": "public",
-      "line": 93,
+      "line": 164,
       "modifiers": [],
       "description": {
         "en": "Synchronously wait for coroutine completion.",
@@ -1466,7 +1466,7 @@
       "qualified": "Std::Async::BlockOn",
       "signature": "fn BlockOn(task: coroutine<void>)",
       "visibility": "public",
-      "line": 96,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Synchronously wait for coroutine completion.",
@@ -1510,7 +1510,7 @@
       "qualified": "Std::Async::Start",
       "signature": "fn Start<T>(task: coroutine<T>) -> coroutine<T>",
       "visibility": "public",
-      "line": 99,
+      "line": 170,
       "modifiers": [],
       "description": {
         "en": "Start the declared task/resource operation without inventing a completed payload.",
@@ -1556,7 +1556,7 @@
       "qualified": "Std::Async::IsReady",
       "signature": "fn IsReady<T>(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 102,
+      "line": 173,
       "modifiers": [],
       "description": {
         "en": "Test whether completion is available.",
@@ -1602,7 +1602,7 @@
       "qualified": "Std::Async::IsCancelled",
       "signature": "fn IsCancelled<T>(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 105,
+      "line": 176,
       "modifiers": [],
       "description": {
         "en": "Test cancellation state without assuming forceful native termination.",
@@ -1648,7 +1648,7 @@
       "qualified": "Std::Async::IsFaulted",
       "signature": "fn IsFaulted<T>(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 108,
+      "line": 179,
       "modifiers": [],
       "description": {
         "en": "Test completed task failure state.",
@@ -1694,7 +1694,7 @@
       "qualified": "Std::Async::FailureMessage",
       "signature": "fn FailureMessage<T>(task: coroutine<T>) -> string",
       "visibility": "public",
-      "line": 111,
+      "line": 182,
       "modifiers": [],
       "description": {
         "en": "Return the completed failure's diagnostic text.",
@@ -1740,7 +1740,7 @@
       "qualified": "Std::Async::WaitFor",
       "signature": "fn WaitFor<T>(task: coroutine<T>, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 114,
+      "line": 185,
       "modifiers": [],
       "description": {
         "en": "Wait up to the declared timeout on the calling thread.",
@@ -1797,7 +1797,7 @@
       "qualified": "Std::Async::Cancel",
       "signature": "fn Cancel<T>(task: coroutine<T>)",
       "visibility": "public",
-      "line": 117,
+      "line": 188,
       "modifiers": [],
       "description": {
         "en": "Request cooperative cancellation under the owner's contract.",
@@ -1843,7 +1843,7 @@
       "qualified": "Std::Async::CancelAfter",
       "signature": "fn CancelAfter<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<void>",
       "visibility": "public",
-      "line": 120,
+      "line": 191,
       "modifiers": [],
       "description": {
         "en": "Request cancellation after the delay if work remains incomplete.",
@@ -1900,7 +1900,7 @@
       "qualified": "Std::Async::Detach",
       "signature": "fn Detach<T>(task: coroutine<T>)",
       "visibility": "public",
-      "line": 123,
+      "line": 194,
       "modifiers": [],
       "description": {
         "en": "Let work continue outside structured ownership under its shutdown policy.",
@@ -1946,7 +1946,7 @@
       "qualified": "Std::Async::Poll",
       "signature": "fn Poll<T>(task: coroutine<T>) -> TaskPoll<T>",
       "visibility": "public",
-      "line": 125,
+      "line": 196,
       "modifiers": [],
       "description": {
         "en": "Observe state without waiting for future completion.",
@@ -1980,7 +1980,7 @@
         "en": "Returns TaskPoll<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan TaskPoll<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Poll<T>(task: coroutine<T>) -> TaskPoll<T> {\n            if (IsCancelled(task)) {\n                return TaskPoll<T>(TaskStatus::cancelled, Std::None<T>(), \"\");\n            }\n            if (IsReady(task) == false) {\n                return TaskPoll<T>(TaskStatus::pending, Std::None<T>(), \"\");\n            }\n            if (IsFaulted(task)) {\n                return TaskPoll<T>(TaskStatus::failed, Std::None<T>(), FailureMessage(task));\n            }\n            return TaskPoll<T>(TaskStatus::ready, Std::Some<T>(BlockOn<T>(task)), \"\");\n        \n}",
+      "implementation": "fn Poll<T>(task: coroutine<T>) -> TaskPoll<T> {\n            if (IsCancelled(task)) return TaskPoll<T>(TaskStatus::cancelled, Std::None<T>(), \"\");\n            if (IsReady(task) == false) return TaskPoll<T>(TaskStatus::pending, Std::None<T>(), \"\");\n            if (IsFaulted(task)) return TaskPoll<T>(TaskStatus::failed, Std::None<T>(), FailureMessage(task));\n            return TaskPoll<T>(TaskStatus::ready, Std::Some<T>(BlockOn<T>(task)), \"\");\n        \n}",
       "usage": "Std::Async::Poll<T>(task)"
     },
     {
@@ -1992,7 +1992,7 @@
       "qualified": "Std::Async::Poll",
       "signature": "fn Poll(task: coroutine<void>) -> VoidTaskPoll",
       "visibility": "public",
-      "line": 138,
+      "line": 204,
       "modifiers": [],
       "description": {
         "en": "Observe state without waiting for future completion.",
@@ -2024,7 +2024,7 @@
         "en": "Returns VoidTaskPoll directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan VoidTaskPoll döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Poll(task: coroutine<void>) -> VoidTaskPoll {\n            if (IsCancelled(task)) {\n                return VoidTaskPoll(TaskStatus::cancelled, \"\");\n            }\n            if (IsReady(task) == false) {\n                return VoidTaskPoll(TaskStatus::pending, \"\");\n            }\n            if (IsFaulted(task)) {\n                return VoidTaskPoll(TaskStatus::failed, FailureMessage(task));\n            }\n            return VoidTaskPoll(TaskStatus::ready, \"\");\n        \n}",
+      "implementation": "fn Poll(task: coroutine<void>) -> VoidTaskPoll {\n            if (IsCancelled(task)) return VoidTaskPoll(TaskStatus::cancelled, \"\");\n            if (IsReady(task) == false) return VoidTaskPoll(TaskStatus::pending, \"\");\n            if (IsFaulted(task)) return VoidTaskPoll(TaskStatus::failed, FailureMessage(task));\n            return VoidTaskPoll(TaskStatus::ready, \"\");\n        \n}",
       "usage": "Std::Async::Poll(task)"
     },
     {
@@ -2036,7 +2036,7 @@
       "qualified": "Std::Async::Run",
       "signature": "fn Run<T>([Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>",
       "visibility": "public",
-      "line": 152,
+      "line": 213,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
@@ -2084,7 +2084,7 @@
       "qualified": "Std::Async::Run",
       "signature": "fn Run([Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>",
       "visibility": "public",
-      "line": 155,
+      "line": 216,
       "modifiers": [],
       "description": {
         "en": "Execute the declared callback/process/work contract.",
@@ -2130,7 +2130,7 @@
       "qualified": "Std::Async::RunBlocking",
       "signature": "fn RunBlocking<T>([Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>",
       "visibility": "public",
-      "line": 158,
+      "line": 219,
       "modifiers": [],
       "description": {
         "en": "Schedule blocking work on the dedicated bounded blocking executor.",
@@ -2178,7 +2178,7 @@
       "qualified": "Std::Async::RunBlocking",
       "signature": "fn RunBlocking([Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>",
       "visibility": "public",
-      "line": 161,
+      "line": 222,
       "modifiers": [],
       "description": {
         "en": "Schedule blocking work on the dedicated bounded blocking executor.",
@@ -2224,7 +2224,7 @@
       "qualified": "Std::Async::All",
       "signature": "fn All<T>(tasks: coroutine<T>[]) -> coroutine<T[]>",
       "visibility": "public",
-      "line": 164,
+      "line": 225,
       "modifiers": [],
       "description": {
         "en": "Await all supplied tasks and collect their results under the failure/cancellation policy.",
@@ -2270,7 +2270,7 @@
       "qualified": "Std::Async::All",
       "signature": "fn All(tasks: coroutine<void>[]) -> coroutine<void>",
       "visibility": "public",
-      "line": 167,
+      "line": 228,
       "modifiers": [],
       "description": {
         "en": "Await all supplied tasks and collect their results under the failure/cancellation policy.",
@@ -2314,7 +2314,7 @@
       "qualified": "Std::Async::Any",
       "signature": "fn Any<T>(tasks: coroutine<T>[]) -> coroutine<usize>",
       "visibility": "public",
-      "line": 170,
+      "line": 231,
       "modifiers": [],
       "description": {
         "en": "Test whether any predicate/value satisfies the declared condition.",
@@ -2360,7 +2360,7 @@
       "qualified": "Std::Async::Race",
       "signature": "fn Race<T>(tasks: coroutine<T>[]) -> coroutine<T>",
       "visibility": "public",
-      "line": 173,
+      "line": 234,
       "modifiers": [],
       "description": {
         "en": "Observe the winning completion under the losing-task cancellation policy.",
@@ -2406,7 +2406,7 @@
       "qualified": "Std::Async::Select",
       "signature": "async fn Select<T>(tasks: coroutine<T>[]) -> Selection<T>",
       "visibility": "public",
-      "line": 175,
+      "line": 236,
       "modifiers": [
         "async"
       ],
@@ -2442,7 +2442,7 @@
         "en": "Calling produces coroutine<Selection<T>>; await observes the eventual Selection<T>, not a placeholder.",
         "tr": "Çağrı coroutine<Selection<T>> üretir; await geçici varsayılanı değil tamamlanan Selection<T> değerini gözler."
       },
-      "implementation": "async fn Select<T>(tasks: coroutine<T>[]) -> Selection<T> {\n            let winner = await Any<T>(tasks);\n            let value = await tasks[winner];\n            mut index = 0usize;\n            for (task in tasks) {\n                if (index != winner) { Cancel<T>(task); }\n                index += 1usize;\n            }\n            return Selection<T>(winner, value);\n        \n}",
+      "implementation": "async fn Select<T>(tasks: coroutine<T>[]) -> Selection<T> {\n            let winner = await Any<T>(tasks);\n            let value = await tasks[winner];\n            mut index = 0usize;\n            for (task in tasks)\n            {\n                if (index != winner)\n                {\n                    Cancel<T>(task);\n                }\n\n                index += 1usize;\n            }\n\n            return Selection<T>(winner, value);\n        \n}",
       "usage": "Std::Async::Select<T>(tasks)"
     },
     {
@@ -2454,7 +2454,7 @@
       "qualified": "Std::Async::Timeout",
       "signature": "fn Timeout<T>(task: coroutine<T>, milliseconds: u64) -> coroutine<T>",
       "visibility": "public",
-      "line": 187,
+      "line": 255,
       "modifiers": [],
       "description": {
         "en": "Apply the declared completion timeout policy; inspect the actual failure/absence type.",
@@ -2511,7 +2511,7 @@
       "qualified": "Std::Async::Timeout",
       "signature": "fn Timeout(task: coroutine<void>, milliseconds: u64) -> coroutine<void>",
       "visibility": "public",
-      "line": 190,
+      "line": 258,
       "modifiers": [],
       "description": {
         "en": "Apply the declared completion timeout policy; inspect the actual failure/absence type.",
@@ -2566,7 +2566,7 @@
       "qualified": "Std::Async::Detail",
       "signature": "realm Detail",
       "visibility": "public",
-      "line": 192,
+      "line": 260,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -2590,7 +2590,7 @@
       "qualified": "Std::Async::Detail::PresentWhenReady",
       "signature": "async fn PresentWhenReady<T>(task: coroutine<T>) -> Std::Option<T>",
       "visibility": "public",
-      "line": 193,
+      "line": 262,
       "modifiers": [
         "async"
       ],
@@ -2638,7 +2638,7 @@
       "qualified": "Std::Async::Detail::AbsentAfter",
       "signature": "async fn AbsentAfter<T>(milliseconds: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 197,
+      "line": 267,
       "modifiers": [
         "async"
       ],
@@ -2686,7 +2686,7 @@
       "qualified": "Std::Async::Detail::CompletedWhenReady",
       "signature": "async fn CompletedWhenReady(task: coroutine<void>) -> bool",
       "visibility": "public",
-      "line": 202,
+      "line": 273,
       "modifiers": [
         "async"
       ],
@@ -2732,7 +2732,7 @@
       "qualified": "Std::Async::Detail::CompletedWhenReady",
       "signature": "async fn CompletedWhenReady<T>(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 207,
+      "line": 279,
       "modifiers": [
         "async"
       ],
@@ -2780,7 +2780,7 @@
       "qualified": "Std::Async::Detail::IncompleteAfter",
       "signature": "async fn IncompleteAfter(milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 212,
+      "line": 285,
       "modifiers": [
         "async"
       ],
@@ -2826,7 +2826,7 @@
       "qualified": "Std::Async::TimeoutOption",
       "signature": "async fn TimeoutOption<T>(task: coroutine<T>, milliseconds: u64) -> Std::Option<T>",
       "visibility": "public",
-      "line": 218,
+      "line": 292,
       "modifiers": [
         "async"
       ],
@@ -2873,7 +2873,7 @@
         "en": "Calling produces coroutine<Std::Option<T>>; await observes the eventual Std::Option<T>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Option<T>> üretir; await geçici varsayılanı değil tamamlanan Std::Option<T> değerini gözler."
       },
-      "implementation": "async fn TimeoutOption<T>(task: coroutine<T>, milliseconds: u64) -> Std::Option<T> {\n            // Race readiness, not Option objects. Keep Option construction in\n            // Wio; native task combinators do not need an Option method proxy.\n            let candidates: coroutine<bool>[] = [\n                Detail::CompletedWhenReady<T>(task),\n                Detail::IncompleteAfter(milliseconds)\n            ];\n            let completed = await Race<bool>(candidates);\n            if (not completed) {\n                Cancel<T>(task);\n                return Std::None<T>();\n            }\n            return Std::Some<T>(await task);\n        \n}",
+      "implementation": "async fn TimeoutOption<T>(task: coroutine<T>, milliseconds: u64) -> Std::Option<T> {\n            // Race readiness, not Option objects. Keep Option construction in\n            // Wio; native task combinators do not need an Option method proxy.\n            let candidates: coroutine<bool>[] = [\n                Detail::CompletedWhenReady<T>(task),\n                Detail::IncompleteAfter(milliseconds)\n            ];\n            let completed = await Race<bool>(candidates);\n            if (not completed)\n            {\n                Cancel<T>(task);\n                return Std::None<T>();\n            }\n\n            return Std::Some<T>(await task);\n        \n}",
       "usage": "Std::Async::TimeoutOption<T>(task, milliseconds)"
     },
     {
@@ -2885,7 +2885,7 @@
       "qualified": "Std::Async::TimeoutCompleted",
       "signature": "async fn TimeoutCompleted(task: coroutine<void>, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 233,
+      "line": 310,
       "modifiers": [
         "async"
       ],
@@ -2930,7 +2930,7 @@
         "en": "Calling produces coroutine<bool>; await observes the eventual bool, not a placeholder.",
         "tr": "Çağrı coroutine<bool> üretir; await geçici varsayılanı değil tamamlanan bool değerini gözler."
       },
-      "implementation": "async fn TimeoutCompleted(task: coroutine<void>, milliseconds: u64) -> bool {\n            let candidates: coroutine<bool>[] = [\n                Detail::CompletedWhenReady(task),\n                Detail::IncompleteAfter(milliseconds)\n            ];\n            let completed = await Race(candidates);\n            if (not completed) { Cancel<void>(task); }\n            return completed;\n        \n}",
+      "implementation": "async fn TimeoutCompleted(task: coroutine<void>, milliseconds: u64) -> bool {\n            let candidates: coroutine<bool>[] = [\n                Detail::CompletedWhenReady(task),\n                Detail::IncompleteAfter(milliseconds)\n            ];\n            let completed = await Race(candidates);\n            if (not completed)\n            {\n                Cancel<void>(task);\n            }\n\n            return completed;\n        \n}",
       "usage": "Std::Async::TimeoutCompleted(task, milliseconds)"
     },
     {
@@ -2942,7 +2942,7 @@
       "qualified": "Std::Async::WorkerCount",
       "signature": "fn WorkerCount() -> u64",
       "visibility": "public",
-      "line": 244,
+      "line": 326,
       "modifiers": [],
       "description": {
         "en": "Report continuation/CPU executor worker capacity.",
@@ -2974,7 +2974,7 @@
       "qualified": "Std::Async::BlockingWorkerCount",
       "signature": "fn BlockingWorkerCount() -> u64",
       "visibility": "public",
-      "line": 247,
+      "line": 329,
       "modifiers": [],
       "description": {
         "en": "Report dedicated blocking-worker capacity.",
@@ -3006,7 +3006,7 @@
       "qualified": "Std::Async::BlockingQueueCapacity",
       "signature": "fn BlockingQueueCapacity() -> u64",
       "visibility": "public",
-      "line": 250,
+      "line": 332,
       "modifiers": [],
       "description": {
         "en": "Report the bounded blocking queue capacity.",
@@ -3038,7 +3038,7 @@
       "qualified": "Std::Async::BlockingPendingCount",
       "signature": "fn BlockingPendingCount() -> u64",
       "visibility": "public",
-      "line": 253,
+      "line": 335,
       "modifiers": [],
       "description": {
         "en": "Report queued blocking work.",
@@ -3070,7 +3070,7 @@
       "qualified": "Std::Async::IoWorkerCount",
       "signature": "fn IoWorkerCount() -> u64",
       "visibility": "public",
-      "line": 256,
+      "line": 338,
       "modifiers": [],
       "description": {
         "en": "Report portable I/O-worker capacity.",
@@ -3102,7 +3102,7 @@
       "qualified": "Std::Async::IoQueueCapacity",
       "signature": "fn IoQueueCapacity() -> u64",
       "visibility": "public",
-      "line": 259,
+      "line": 341,
       "modifiers": [],
       "description": {
         "en": "Report bounded I/O queue capacity.",
@@ -3134,7 +3134,7 @@
       "qualified": "Std::Async::IoPendingCount",
       "signature": "fn IoPendingCount() -> u64",
       "visibility": "public",
-      "line": 262,
+      "line": 344,
       "modifiers": [],
       "description": {
         "en": "Report queued I/O work.",
@@ -3166,7 +3166,7 @@
       "qualified": "Std::Async::IsRuntimeRunning",
       "signature": "fn IsRuntimeRunning() -> bool",
       "visibility": "public",
-      "line": 265,
+      "line": 347,
       "modifiers": [],
       "description": {
         "en": "Report whether the async runtime still accepts/runs work.",
@@ -3198,7 +3198,7 @@
       "qualified": "Std::Async::ShutdownRuntime",
       "signature": "fn ShutdownRuntime()",
       "visibility": "public",
-      "line": 268,
+      "line": 350,
       "modifiers": [],
       "description": {
         "en": "Stop accepting work and drain the runtime according to shutdown policy.",
@@ -3230,7 +3230,7 @@
       "qualified": "Std::Async::CancellationToken",
       "signature": "type CancellationToken = Concurrency::CancellationToken",
       "visibility": "public",
-      "line": 270,
+      "line": 352,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -3254,7 +3254,7 @@
       "qualified": "Std::Async::WithCancellation",
       "signature": "async fn WithCancellation<T>(task: Task<T>, token: CancellationToken) -> T",
       "visibility": "public",
-      "line": 272,
+      "line": 354,
       "modifiers": [
         "async"
       ],
@@ -3301,7 +3301,7 @@
         "en": "Calling produces coroutine<T>; await observes the eventual T, not a placeholder.",
         "tr": "Çağrı coroutine<T> üretir; await geçici varsayılanı değil tamamlanan T değerini gözler."
       },
-      "implementation": "async fn WithCancellation<T>(task: Task<T>, token: CancellationToken) -> T {\n            while (not IsReady<T>(task)) {\n                if (token.IsCancelled()) {\n                    Cancel<T>(task);\n                    return await task;\n                }\n                await Sleep(1u64);\n            }\n            return await task;\n        \n}",
+      "implementation": "async fn WithCancellation<T>(task: Task<T>, token: CancellationToken) -> T {\n            while (not IsReady<T>(task))\n            {\n                if (token.IsCancelled())\n                {\n                    Cancel<T>(task);\n                    return await task;\n                }\n\n                await Sleep(1u64);\n            }\n\n            return await task;\n        \n}",
       "usage": "Std::Async::WithCancellation<T>(task, token)"
     },
     {
@@ -3313,7 +3313,7 @@
       "qualified": "Std::Async::WithCancellation",
       "signature": "async fn WithCancellation(task: Task<void>, token: CancellationToken)",
       "visibility": "public",
-      "line": 283,
+      "line": 370,
       "modifiers": [
         "async"
       ],
@@ -3358,7 +3358,7 @@
         "en": "Calling produces coroutine<void>; await observes the eventual void, not a placeholder.",
         "tr": "Çağrı coroutine<void> üretir; await geçici varsayılanı değil tamamlanan void değerini gözler."
       },
-      "implementation": "async fn WithCancellation(task: Task<void>, token: CancellationToken) {\n            while (not IsReady<void>(task)) {\n                if (token.IsCancelled()) {\n                    Cancel<void>(task);\n                    await task;\n                    return;\n                }\n                await Sleep(1u64);\n            }\n            await task;\n        \n}",
+      "implementation": "async fn WithCancellation(task: Task<void>, token: CancellationToken) {\n            while (not IsReady<void>(task))\n            {\n                if (token.IsCancelled())\n                {\n                    Cancel<void>(task);\n                    await task;\n                    return;\n                }\n\n                await Sleep(1u64);\n            }\n\n            await task;\n        \n}",
       "usage": "Std::Async::WithCancellation(task, token)"
     },
     {
@@ -3370,7 +3370,7 @@
       "qualified": "Std::Async::TryWithCancellation",
       "signature": "async fn TryWithCancellation<T>(task: Task<T>, token: CancellationToken) -> Std::Option<T>",
       "visibility": "public",
-      "line": 295,
+      "line": 387,
       "modifiers": [
         "async"
       ],
@@ -3417,7 +3417,7 @@
         "en": "Calling produces coroutine<Std::Option<T>>; await observes the eventual Std::Option<T>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Option<T>> üretir; await geçici varsayılanı değil tamamlanan Std::Option<T> değerini gözler."
       },
-      "implementation": "async fn TryWithCancellation<T>(task: Task<T>, token: CancellationToken) -> Std::Option<T> {\n            while (not IsReady<T>(task)) {\n                if (token.IsCancelled()) {\n                    Cancel<T>(task);\n                    return Std::None<T>();\n                }\n                await Sleep(1u64);\n            }\n            return Std::Some<T>(await task);\n        \n}",
+      "implementation": "async fn TryWithCancellation<T>(task: Task<T>, token: CancellationToken) -> Std::Option<T> {\n            while (not IsReady<T>(task))\n            {\n                if (token.IsCancelled())\n                {\n                    Cancel<T>(task);\n                    return Std::None<T>();\n                }\n\n                await Sleep(1u64);\n            }\n\n            return Std::Some<T>(await task);\n        \n}",
       "usage": "Std::Async::TryWithCancellation<T>(task, token)"
     },
     {
@@ -3429,7 +3429,7 @@
       "qualified": "Std::Async::TryWithCancellation",
       "signature": "async fn TryWithCancellation(task: Task<void>, token: CancellationToken) -> bool",
       "visibility": "public",
-      "line": 306,
+      "line": 403,
       "modifiers": [
         "async"
       ],
@@ -3474,7 +3474,7 @@
         "en": "Calling produces coroutine<bool>; await observes the eventual bool, not a placeholder.",
         "tr": "Çağrı coroutine<bool> üretir; await geçici varsayılanı değil tamamlanan bool değerini gözler."
       },
-      "implementation": "async fn TryWithCancellation(task: Task<void>, token: CancellationToken) -> bool {\n            while (not IsReady<void>(task)) {\n                if (token.IsCancelled()) {\n                    Cancel<void>(task);\n                    return false;\n                }\n                await Sleep(1u64);\n            }\n            await task;\n            return true;\n        \n}",
+      "implementation": "async fn TryWithCancellation(task: Task<void>, token: CancellationToken) -> bool {\n            while (not IsReady<void>(task))\n            {\n                if (token.IsCancelled())\n                {\n                    Cancel<void>(task);\n                    return false;\n                }\n\n                await Sleep(1u64);\n            }\n\n            await task;\n            return true;\n        \n}",
       "usage": "Std::Async::TryWithCancellation(task, token)"
     },
     {
@@ -3486,7 +3486,7 @@
       "qualified": "Std::Async::CancellationSource",
       "signature": "object CancellationSource",
       "visibility": "public",
-      "line": 318,
+      "line": 420,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3510,7 +3510,7 @@
       "qualified": "Std::Async::CancellationSource::token",
       "signature": "token: CancellationToken",
       "visibility": "private",
-      "line": 319,
+      "line": 422,
       "modifiers": [
         "private"
       ],
@@ -3536,7 +3536,7 @@
       "qualified": "Std::Async::CancellationSource::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 321,
+      "line": 424,
       "modifiers": [
         "public"
       ],
@@ -3570,7 +3570,7 @@
       "qualified": "Std::Async::CancellationSource::Token",
       "signature": "fn Token() -> CancellationToken",
       "visibility": "public",
-      "line": 325,
+      "line": 429,
       "modifiers": [
         "public"
       ],
@@ -3592,7 +3592,7 @@
         "en": "Returns CancellationToken directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan CancellationToken döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Token() -> CancellationToken {\n return self.token; \n}",
+      "implementation": "fn Token() -> CancellationToken {\n                return self.token;\n            \n}",
       "usage": "receiver.Token()"
     },
     {
@@ -3604,7 +3604,7 @@
       "qualified": "Std::Async::CancellationSource::Cancel",
       "signature": "fn Cancel()",
       "visibility": "public",
-      "line": 326,
+      "line": 434,
       "modifiers": [
         "public"
       ],
@@ -3626,7 +3626,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Cancel() {\n self.token.Cancel(); \n}",
+      "implementation": "fn Cancel() {\n                self.token.Cancel();\n            \n}",
       "usage": "receiver.Cancel()"
     },
     {
@@ -3638,7 +3638,7 @@
       "qualified": "Std::Async::CancellationSource::IsCancelled",
       "signature": "fn IsCancelled() -> bool",
       "visibility": "public",
-      "line": 327,
+      "line": 439,
       "modifiers": [
         "public"
       ],
@@ -3660,7 +3660,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsCancelled() -> bool {\n return self.token.IsCancelled(); \n}",
+      "implementation": "fn IsCancelled() -> bool {\n                return self.token.IsCancelled();\n            \n}",
       "usage": "receiver.IsCancelled()"
     },
     {
@@ -3672,7 +3672,7 @@
       "qualified": "Std::Async::ChannelSendStatus",
       "signature": "enum ChannelSendStatus",
       "visibility": "public",
-      "line": 330,
+      "line": 445,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -3696,7 +3696,7 @@
       "qualified": "Std::Async::ChannelSendStatus::accepted",
       "signature": "accepted",
       "visibility": "public",
-      "line": 331,
+      "line": 447,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -3720,7 +3720,7 @@
       "qualified": "Std::Async::ChannelSendStatus::backpressured",
       "signature": "backpressured",
       "visibility": "public",
-      "line": 332,
+      "line": 448,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -3744,7 +3744,7 @@
       "qualified": "Std::Async::ChannelSendStatus::closed",
       "signature": "closed",
       "visibility": "public",
-      "line": 333,
+      "line": 449,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -3768,7 +3768,7 @@
       "qualified": "Std::Async::ChannelReceiveStatus",
       "signature": "enum ChannelReceiveStatus",
       "visibility": "public",
-      "line": 336,
+      "line": 452,
       "modifiers": [],
       "description": {
         "en": "Named alternative values with the declared underlying representation; ordinal position need not equal numeric value.",
@@ -3792,7 +3792,7 @@
       "qualified": "Std::Async::ChannelReceiveStatus::available",
       "signature": "available",
       "visibility": "public",
-      "line": 337,
+      "line": 454,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -3816,7 +3816,7 @@
       "qualified": "Std::Async::ChannelReceiveStatus::empty",
       "signature": "empty",
       "visibility": "public",
-      "line": 338,
+      "line": 455,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -3840,7 +3840,7 @@
       "qualified": "Std::Async::ChannelReceiveStatus::closed",
       "signature": "closed",
       "visibility": "public",
-      "line": 339,
+      "line": 456,
       "modifiers": [],
       "description": {
         "en": "Declared enum case. The signature preserves any explicit value; otherwise declaration ordering supplies the language default.",
@@ -3864,7 +3864,7 @@
       "qualified": "Std::Async::ChannelReceivePoll",
       "signature": "object ChannelReceivePoll<T>",
       "visibility": "public",
-      "line": 342,
+      "line": 459,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -3890,7 +3890,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::status",
       "signature": "status: ChannelReceiveStatus",
       "visibility": "private",
-      "line": 343,
+      "line": 461,
       "modifiers": [
         "private"
       ],
@@ -3916,7 +3916,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::value",
       "signature": "value: Std::Option<T>",
       "visibility": "private",
-      "line": 344,
+      "line": 462,
       "modifiers": [
         "private"
       ],
@@ -3942,7 +3942,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::OnConstruct",
       "signature": "fn OnConstruct(status: ChannelReceiveStatus, value: Std::Option<T>)",
       "visibility": "public",
-      "line": 346,
+      "line": 464,
       "modifiers": [
         "public"
       ],
@@ -3999,7 +3999,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::Status",
       "signature": "fn Status() -> ChannelReceiveStatus",
       "visibility": "public",
-      "line": 351,
+      "line": 470,
       "modifiers": [
         "public"
       ],
@@ -4021,7 +4021,7 @@
         "en": "Returns ChannelReceiveStatus directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan ChannelReceiveStatus döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Status() -> ChannelReceiveStatus {\n return self.status; \n}",
+      "implementation": "fn Status() -> ChannelReceiveStatus {\n                return self.status;\n            \n}",
       "usage": "receiver.Status()"
     },
     {
@@ -4033,7 +4033,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::HasValue",
       "signature": "fn HasValue() -> bool",
       "visibility": "public",
-      "line": 352,
+      "line": 475,
       "modifiers": [
         "public"
       ],
@@ -4055,7 +4055,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn HasValue() -> bool {\n return self.status == ChannelReceiveStatus::available; \n}",
+      "implementation": "fn HasValue() -> bool {\n                return self.status == ChannelReceiveStatus::available;\n            \n}",
       "usage": "receiver.HasValue()"
     },
     {
@@ -4067,7 +4067,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::IsEmpty",
       "signature": "fn IsEmpty() -> bool",
       "visibility": "public",
-      "line": 353,
+      "line": 480,
       "modifiers": [
         "public"
       ],
@@ -4089,7 +4089,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsEmpty() -> bool {\n return self.status == ChannelReceiveStatus::empty; \n}",
+      "implementation": "fn IsEmpty() -> bool {\n                return self.status == ChannelReceiveStatus::empty;\n            \n}",
       "usage": "receiver.IsEmpty()"
     },
     {
@@ -4101,7 +4101,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 354,
+      "line": 485,
       "modifiers": [
         "public"
       ],
@@ -4123,7 +4123,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsClosed() -> bool {\n return self.status == ChannelReceiveStatus::closed; \n}",
+      "implementation": "fn IsClosed() -> bool {\n                return self.status == ChannelReceiveStatus::closed;\n            \n}",
       "usage": "receiver.IsClosed()"
     },
     {
@@ -4135,7 +4135,7 @@
       "qualified": "Std::Async::ChannelReceivePoll::Value",
       "signature": "fn Value() -> Std::Option<T>",
       "visibility": "public",
-      "line": 355,
+      "line": 490,
       "modifiers": [
         "public"
       ],
@@ -4157,7 +4157,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Value() -> Std::Option<T> {\n return self.value; \n}",
+      "implementation": "fn Value() -> Std::Option<T> {\n                return self.value;\n            \n}",
       "usage": "receiver.Value()"
     },
     {
@@ -4169,7 +4169,7 @@
       "qualified": "Std::Async::AsyncChannel",
       "signature": "object AsyncChannel<T>",
       "visibility": "public",
-      "line": 358,
+      "line": 496,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -4195,7 +4195,7 @@
       "qualified": "Std::Async::AsyncChannel::gate",
       "signature": "gate: Concurrency::Mutex",
       "visibility": "private",
-      "line": 359,
+      "line": 498,
       "modifiers": [
         "private"
       ],
@@ -4221,7 +4221,7 @@
       "qualified": "Std::Async::AsyncChannel::values",
       "signature": "values: T[]",
       "visibility": "private",
-      "line": 360,
+      "line": 499,
       "modifiers": [
         "private"
       ],
@@ -4247,7 +4247,7 @@
       "qualified": "Std::Async::AsyncChannel::capacity",
       "signature": "capacity: usize",
       "visibility": "private",
-      "line": 361,
+      "line": 500,
       "modifiers": [
         "private"
       ],
@@ -4273,7 +4273,7 @@
       "qualified": "Std::Async::AsyncChannel::closed",
       "signature": "closed: bool",
       "visibility": "private",
-      "line": 362,
+      "line": 501,
       "modifiers": [
         "private"
       ],
@@ -4299,7 +4299,7 @@
       "qualified": "Std::Async::AsyncChannel::OnConstruct",
       "signature": "fn OnConstruct(capacity: usize = 0usize)",
       "visibility": "public",
-      "line": 366,
+      "line": 505,
       "modifiers": [
         "public"
       ],
@@ -4345,7 +4345,7 @@
       "qualified": "Std::Async::AsyncChannel::TrySend",
       "signature": "fn TrySend(value: T) -> ChannelSendStatus",
       "visibility": "public",
-      "line": 373,
+      "line": 513,
       "modifiers": [
         "public"
       ],
@@ -4379,7 +4379,7 @@
         "en": "Returns ChannelSendStatus directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan ChannelSendStatus döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TrySend(value: T) -> ChannelSendStatus {\n                self.gate.Lock();\n                if (self.closed) {\n                    self.gate.Unlock();\n                    return ChannelSendStatus::closed;\n                }\n                if (self.capacity > 0usize and self.values.Count() >= self.capacity) {\n                    self.gate.Unlock();\n                    return ChannelSendStatus::backpressured;\n                }\n                self.values.Push(value);\n                self.gate.Unlock();\n                return ChannelSendStatus::accepted;\n            \n}",
+      "implementation": "fn TrySend(value: T) -> ChannelSendStatus {\n                self.gate.Lock();\n                if (self.closed)\n                {\n                    self.gate.Unlock();\n                    return ChannelSendStatus::closed;\n                }\n\n                if (self.capacity > 0usize and self.values.Count() >= self.capacity)\n                {\n                    self.gate.Unlock();\n                    return ChannelSendStatus::backpressured;\n                }\n\n                self.values.Push(value);\n                self.gate.Unlock();\n                return ChannelSendStatus::accepted;\n            \n}",
       "usage": "receiver.TrySend(value)"
     },
     {
@@ -4391,7 +4391,7 @@
       "qualified": "Std::Async::AsyncChannel::Send",
       "signature": "async fn Send(value: T) -> bool",
       "visibility": "public",
-      "line": 388,
+      "line": 533,
       "modifiers": [
         "public",
         "async"
@@ -4426,7 +4426,7 @@
         "en": "Calling produces coroutine<bool>; await observes the eventual bool, not a placeholder.",
         "tr": "Çağrı coroutine<bool> üretir; await geçici varsayılanı değil tamamlanan bool değerini gözler."
       },
-      "implementation": "async fn Send(value: T) -> bool {\n                while (true) {\n                    let status = self.TrySend(value);\n                    if (status == ChannelSendStatus::accepted) { return true; }\n                    if (status == ChannelSendStatus::closed) { return false; }\n                    await Sleep(1u64);\n                }\n                return false;\n            \n}",
+      "implementation": "async fn Send(value: T) -> bool {\n                while (true)\n                {\n                    let status = self.TrySend(value);\n                    if (status == ChannelSendStatus::accepted) return true;\n                    if (status == ChannelSendStatus::closed) return false;\n                    await Sleep(1u64);\n                }\n\n                return false;\n            \n}",
       "usage": "receiver.Send(value)"
     },
     {
@@ -4438,7 +4438,7 @@
       "qualified": "Std::Async::AsyncChannel::TryReceive",
       "signature": "fn TryReceive() -> ChannelReceivePoll<T>",
       "visibility": "public",
-      "line": 398,
+      "line": 546,
       "modifiers": [
         "public"
       ],
@@ -4460,7 +4460,7 @@
         "en": "Returns ChannelReceivePoll<T> directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan ChannelReceivePoll<T> döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryReceive() -> ChannelReceivePoll<T> {\n                self.gate.Lock();\n                if (not self.values.Empty()) {\n                    let value = self.values[0usize];\n                    self.values.RemoveAt(0usize);\n                    self.gate.Unlock();\n                    return ChannelReceivePoll<T>(\n                        ChannelReceiveStatus::available, Std::Some<T>(value));\n                }\n                let status = self.closed\n                    ? ChannelReceiveStatus::closed\n                    : ChannelReceiveStatus::empty;\n                self.gate.Unlock();\n                return ChannelReceivePoll<T>(status, Std::None<T>());\n            \n}",
+      "implementation": "fn TryReceive() -> ChannelReceivePoll<T> {\n                self.gate.Lock();\n                if (not self.values.Empty())\n                {\n                    let value = self.values[0usize];\n                    self.values.RemoveAt(0usize);\n                    self.gate.Unlock();\n                    return ChannelReceivePoll<T>(ChannelReceiveStatus::available, Std::Some<T>(value));\n                }\n\n                let status = self.closed\n                    ? ChannelReceiveStatus::closed\n                    : ChannelReceiveStatus::empty;\n                self.gate.Unlock();\n                return ChannelReceivePoll<T>(status, Std::None<T>());\n            \n}",
       "usage": "receiver.TryReceive()"
     },
     {
@@ -4472,7 +4472,7 @@
       "qualified": "Std::Async::AsyncChannel::Receive",
       "signature": "async fn Receive() -> Std::Option<T>",
       "visibility": "public",
-      "line": 414,
+      "line": 564,
       "modifiers": [
         "public",
         "async"
@@ -4495,7 +4495,7 @@
         "en": "Calling produces coroutine<Std::Option<T>>; await observes the eventual Std::Option<T>, not a placeholder.",
         "tr": "Çağrı coroutine<Std::Option<T>> üretir; await geçici varsayılanı değil tamamlanan Std::Option<T> değerini gözler."
       },
-      "implementation": "async fn Receive() -> Std::Option<T> {\n                while (true) {\n                    let current = self.TryReceive();\n                    if (current.HasValue()) { return current.Value(); }\n                    if (current.IsClosed()) { return Std::None<T>(); }\n                    await Sleep(1u64);\n                }\n                return Std::None<T>();\n            \n}",
+      "implementation": "async fn Receive() -> Std::Option<T> {\n                while (true)\n                {\n                    let current = self.TryReceive();\n                    if (current.HasValue()) return current.Value();\n                    if (current.IsClosed()) return Std::None<T>();\n                    await Sleep(1u64);\n                }\n\n                return Std::None<T>();\n            \n}",
       "usage": "receiver.Receive()"
     },
     {
@@ -4507,7 +4507,7 @@
       "qualified": "Std::Async::AsyncChannel::Close",
       "signature": "fn Close()",
       "visibility": "public",
-      "line": 424,
+      "line": 577,
       "modifiers": [
         "public"
       ],
@@ -4541,7 +4541,7 @@
       "qualified": "Std::Async::AsyncChannel::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 430,
+      "line": 584,
       "modifiers": [
         "public"
       ],
@@ -4575,7 +4575,7 @@
       "qualified": "Std::Async::AsyncChannel::IsDrained",
       "signature": "fn IsDrained() -> bool",
       "visibility": "public",
-      "line": 437,
+      "line": 592,
       "modifiers": [
         "public"
       ],
@@ -4609,7 +4609,7 @@
       "qualified": "Std::Async::AsyncChannel::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 444,
+      "line": 600,
       "modifiers": [
         "public"
       ],
@@ -4643,7 +4643,7 @@
       "qualified": "Std::Async::AsyncChannel::Capacity",
       "signature": "fn Capacity() -> usize",
       "visibility": "public",
-      "line": 451,
+      "line": 608,
       "modifiers": [
         "public"
       ],
@@ -4665,7 +4665,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Capacity() -> usize {\n return self.capacity; \n}",
+      "implementation": "fn Capacity() -> usize {\n                return self.capacity;\n            \n}",
       "usage": "receiver.Capacity()"
     },
     {
@@ -4677,7 +4677,7 @@
       "qualified": "Std::Async::AsyncChannel::IsBounded",
       "signature": "fn IsBounded() -> bool",
       "visibility": "public",
-      "line": 452,
+      "line": 613,
       "modifiers": [
         "public"
       ],
@@ -4699,7 +4699,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsBounded() -> bool {\n return self.capacity > 0usize; \n}",
+      "implementation": "fn IsBounded() -> bool {\n                return self.capacity > 0usize;\n            \n}",
       "usage": "receiver.IsBounded()"
     },
     {
@@ -4711,7 +4711,7 @@
       "qualified": "Std::Async::AsyncChannel::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 453,
+      "line": 618,
       "modifiers": [
         "public"
       ],
@@ -4733,7 +4733,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.Close(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.Close();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -4745,7 +4745,7 @@
       "qualified": "Std::Async::ScopeCreate",
       "signature": "fn ScopeCreate() -> opaque",
       "visibility": "public",
-      "line": 457,
+      "line": 625,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Create the module's configured value/resource.",
@@ -4777,7 +4777,7 @@
       "qualified": "Std::Async::ScopeDestroy",
       "signature": "fn ScopeDestroy(handle: opaque)",
       "visibility": "public",
-      "line": 460,
+      "line": 628,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Destroy the native resource under its ownership contract.",
@@ -4821,7 +4821,7 @@
       "qualified": "Std::Async::ScopeSpawn",
       "signature": "fn ScopeSpawn<T>(handle: opaque, task: coroutine<T>) -> coroutine<T>",
       "visibility": "public",
-      "line": 463,
+      "line": 631,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Start owned work or a child process according to the declared module.",
@@ -4876,9 +4876,9 @@
       "name": "ScopeRun",
       "owner": "Std::Async",
       "qualified": "Std::Async::ScopeRun",
-      "signature": "fn ScopeRun<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>",
+      "signature": "fn ScopeRun<T>(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>",
       "visibility": "public",
-      "line": 466,
+      "line": 634,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Execute the declared callback/process/work contract.",
@@ -4925,7 +4925,7 @@
         "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
         "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
       },
-      "implementation": "fn ScopeRun<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>;",
+      "implementation": "fn ScopeRun<T>(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>;",
       "usage": "Std::Async::ScopeRun<T>(handle, action)"
     },
     {
@@ -4937,7 +4937,7 @@
       "qualified": "Std::Async::ScopeRun",
       "signature": "fn ScopeRun(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>",
       "visibility": "public",
-      "line": 472,
+      "line": 637,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Execute the declared callback/process/work contract.",
@@ -4992,9 +4992,9 @@
       "name": "ScopeRunBlocking",
       "owner": "Std::Async",
       "qualified": "Std::Async::ScopeRunBlocking",
-      "signature": "fn ScopeRunBlocking<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>",
+      "signature": "fn ScopeRunBlocking<T>(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>",
       "visibility": "public",
-      "line": 475,
+      "line": 640,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Schedule blocking work on the dedicated bounded blocking executor.",
@@ -5041,7 +5041,7 @@
         "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
         "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
       },
-      "implementation": "fn ScopeRunBlocking<T>( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T ) -> coroutine<T>;",
+      "implementation": "fn ScopeRunBlocking<T>(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() -> T) -> coroutine<T>;",
       "usage": "Std::Async::ScopeRunBlocking<T>(handle, action)"
     },
     {
@@ -5051,9 +5051,9 @@
       "name": "ScopeRunBlocking",
       "owner": "Std::Async",
       "qualified": "Std::Async::ScopeRunBlocking",
-      "signature": "fn ScopeRunBlocking( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() ) -> coroutine<void>",
+      "signature": "fn ScopeRunBlocking(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>",
       "visibility": "public",
-      "line": 481,
+      "line": 643,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Schedule blocking work on the dedicated bounded blocking executor.",
@@ -5098,7 +5098,7 @@
         "en": "Returns a task handle; pending work has no invented completed payload. Inspect polling/await/block behavior separately.",
         "tr": "Task handle döndürür; bekleyen işin uydurulmuş tamamlanma değeri yoktur. Poll/await/block davranışını ayrı inceleyin."
       },
-      "implementation": "fn ScopeRunBlocking( handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn() ) -> coroutine<void>;",
+      "implementation": "fn ScopeRunBlocking(handle: opaque, [Attribute::NativeCallback(\"retained\", \"any\")] action: fn()) -> coroutine<void>;",
       "usage": "Std::Async::ScopeRunBlocking(handle, action)"
     },
     {
@@ -5110,7 +5110,7 @@
       "qualified": "Std::Async::ScopeJoin",
       "signature": "fn ScopeJoin(handle: opaque) -> coroutine<void>",
       "visibility": "public",
-      "line": 487,
+      "line": 646,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Combine values using the declared separator or join owned work according to the owner type.",
@@ -5154,7 +5154,7 @@
       "qualified": "Std::Async::ScopeCancel",
       "signature": "fn ScopeCancel(handle: opaque)",
       "visibility": "public",
-      "line": 490,
+      "line": 649,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Request cooperative cancellation under the owner's contract.",
@@ -5198,7 +5198,7 @@
       "qualified": "Std::Async::ScopeCount",
       "signature": "fn ScopeCount(handle: opaque) -> u64",
       "visibility": "public",
-      "line": 493,
+      "line": 652,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Report the number of contained items.",
@@ -5242,7 +5242,7 @@
       "qualified": "Std::Async::ScopeClosed",
       "signature": "fn ScopeClosed(handle: opaque) -> bool",
       "visibility": "public",
-      "line": 496,
+      "line": 655,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Test whether the resource/channel is closed.",
@@ -5286,7 +5286,7 @@
       "qualified": "Std::Async::ScopeDeadline",
       "signature": "fn ScopeDeadline(handle: opaque, milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 499,
+      "line": 658,
       "modifiers": [],
       "description": {
         "en": "Scope operation. Set the scope's declared completion deadline.",
@@ -5341,7 +5341,7 @@
       "qualified": "Std::Async::Scope",
       "signature": "object Scope",
       "visibility": "public",
-      "line": 501,
+      "line": 660,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -5365,7 +5365,7 @@
       "qualified": "Std::Async::Scope::handle",
       "signature": "handle: opaque",
       "visibility": "private",
-      "line": 502,
+      "line": 662,
       "modifiers": [
         "private"
       ],
@@ -5391,7 +5391,7 @@
       "qualified": "Std::Async::Scope::disposed",
       "signature": "disposed: bool",
       "visibility": "private",
-      "line": 503,
+      "line": 663,
       "modifiers": [
         "private"
       ],
@@ -5417,7 +5417,7 @@
       "qualified": "Std::Async::Scope::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 505,
+      "line": 665,
       "modifiers": [
         "public"
       ],
@@ -5451,7 +5451,7 @@
       "qualified": "Std::Async::Scope::OnConstruct",
       "signature": "fn OnConstruct(deadlineMilliseconds: u64)",
       "visibility": "public",
-      "line": 510,
+      "line": 671,
       "modifiers": [
         "public"
       ],
@@ -5497,7 +5497,7 @@
       "qualified": "Std::Async::Scope::Spawn",
       "signature": "fn Spawn<T>(task: Task<T>) -> Task<T>",
       "visibility": "public",
-      "line": 516,
+      "line": 678,
       "modifiers": [
         "public"
       ],
@@ -5545,7 +5545,7 @@
       "qualified": "Std::Async::Scope::SpawnWorker",
       "signature": "fn SpawnWorker<T>(action: fn() -> T) -> Task<T>",
       "visibility": "public",
-      "line": 520,
+      "line": 683,
       "modifiers": [
         "public"
       ],
@@ -5593,7 +5593,7 @@
       "qualified": "Std::Async::Scope::SpawnWorker",
       "signature": "fn SpawnWorker(action: fn()) -> Task<void>",
       "visibility": "public",
-      "line": 524,
+      "line": 688,
       "modifiers": [
         "public"
       ],
@@ -5639,7 +5639,7 @@
       "qualified": "Std::Async::Scope::SpawnBlocking",
       "signature": "fn SpawnBlocking<T>(action: fn() -> T) -> Task<T>",
       "visibility": "public",
-      "line": 528,
+      "line": 693,
       "modifiers": [
         "public"
       ],
@@ -5687,7 +5687,7 @@
       "qualified": "Std::Async::Scope::SpawnBlocking",
       "signature": "fn SpawnBlocking(action: fn()) -> Task<void>",
       "visibility": "public",
-      "line": 532,
+      "line": 698,
       "modifiers": [
         "public"
       ],
@@ -5733,7 +5733,7 @@
       "qualified": "Std::Async::Scope::Join",
       "signature": "async fn Join()",
       "visibility": "public",
-      "line": 536,
+      "line": 703,
       "modifiers": [
         "public",
         "async"
@@ -5768,7 +5768,7 @@
       "qualified": "Std::Async::Scope::Cancel",
       "signature": "fn Cancel()",
       "visibility": "public",
-      "line": 540,
+      "line": 708,
       "modifiers": [
         "public"
       ],
@@ -5790,7 +5790,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Cancel() {\n ScopeCancel(self.handle); \n}",
+      "implementation": "fn Cancel() {\n                ScopeCancel(self.handle);\n            \n}",
       "usage": "receiver.Cancel()"
     },
     {
@@ -5802,7 +5802,7 @@
       "qualified": "Std::Async::Scope::Count",
       "signature": "fn Count() -> u64",
       "visibility": "public",
-      "line": 541,
+      "line": 713,
       "modifiers": [
         "public"
       ],
@@ -5824,7 +5824,7 @@
         "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count() -> u64 {\n return ScopeCount(self.handle); \n}",
+      "implementation": "fn Count() -> u64 {\n                return ScopeCount(self.handle);\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -5836,7 +5836,7 @@
       "qualified": "Std::Async::Scope::IsClosed",
       "signature": "fn IsClosed() -> bool",
       "visibility": "public",
-      "line": 542,
+      "line": 718,
       "modifiers": [
         "public"
       ],
@@ -5858,7 +5858,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsClosed() -> bool {\n return ScopeClosed(self.handle); \n}",
+      "implementation": "fn IsClosed() -> bool {\n                return ScopeClosed(self.handle);\n            \n}",
       "usage": "receiver.IsClosed()"
     },
     {
@@ -5870,7 +5870,7 @@
       "qualified": "Std::Async::Scope::SetDeadline",
       "signature": "fn SetDeadline(milliseconds: u64) -> bool",
       "visibility": "public",
-      "line": 543,
+      "line": 723,
       "modifiers": [
         "public"
       ],
@@ -5916,7 +5916,7 @@
       "qualified": "Std::Async::Scope::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 547,
+      "line": 728,
       "modifiers": [
         "public"
       ],
@@ -5938,7 +5938,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n                if (not self.disposed) {\n                    ScopeDestroy(self.handle);\n                    self.disposed = true;\n                }\n            \n}",
+      "implementation": "fn OnDestruct() {\n                if (not self.disposed)\n                {\n                    ScopeDestroy(self.handle);\n                    self.disposed = true;\n                }\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -5948,9 +5948,9 @@
       "name": "SleepCancellable",
       "owner": "Std::Async",
       "qualified": "Std::Async::SleepCancellable",
-      "signature": "async fn SleepCancellable( milliseconds: u64, token: CancellationToken, pollMilliseconds: u64 = 10u64 ) -> bool",
+      "signature": "async fn SleepCancellable(milliseconds: u64, token: CancellationToken, pollMilliseconds: u64 = 10u64) -> bool",
       "visibility": "public",
-      "line": 555,
+      "line": 738,
       "modifiers": [
         "async"
       ],
@@ -6006,7 +6006,7 @@
         "en": "Calling produces coroutine<bool>; await observes the eventual bool, not a placeholder.",
         "tr": "Çağrı coroutine<bool> üretir; await geçici varsayılanı değil tamamlanan bool değerini gözler."
       },
-      "implementation": "async fn SleepCancellable( milliseconds: u64, token: CancellationToken, pollMilliseconds: u64 = 10u64 ) -> bool {\n            if (token.IsCancelled()) { return false; }\n            let quantum = pollMilliseconds == 0u64 ? 1u64 : pollMilliseconds;\n\n            mut remaining = milliseconds;\n            while (remaining > 0u64) {\n                if (token.IsCancelled()) { return false; }\n                let slice = remaining < quantum ? remaining : quantum;\n                await Sleep(slice);\n                remaining -= slice;\n            }\n            return not token.IsCancelled();\n        \n}",
+      "implementation": "async fn SleepCancellable(milliseconds: u64, token: CancellationToken, pollMilliseconds: u64 = 10u64) -> bool {\n            if (token.IsCancelled()) return false;\n            let quantum = pollMilliseconds == 0u64 ? 1u64 : pollMilliseconds;\n\n            mut remaining = milliseconds;\n            while (remaining > 0u64)\n            {\n                if (token.IsCancelled()) return false;\n                let slice = remaining < quantum ? remaining : quantum;\n                await Sleep(slice);\n                remaining -= slice;\n            }\n\n            return not token.IsCancelled();\n        \n}",
       "usage": "Std::Async::SleepCancellable(milliseconds, token, pollMilliseconds)"
     },
     {
@@ -6018,7 +6018,7 @@
       "qualified": "Std::Async::Dispatcher",
       "signature": "object Dispatcher",
       "visibility": "public",
-      "line": 574,
+      "line": 756,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -6042,7 +6042,7 @@
       "qualified": "Std::Async::Dispatcher::gate",
       "signature": "gate: Concurrency::Mutex",
       "visibility": "private",
-      "line": 575,
+      "line": 758,
       "modifiers": [
         "private"
       ],
@@ -6068,7 +6068,7 @@
       "qualified": "Std::Async::Dispatcher::actions",
       "signature": "actions: fn()[]",
       "visibility": "private",
-      "line": 576,
+      "line": 759,
       "modifiers": [
         "private"
       ],
@@ -6094,7 +6094,7 @@
       "qualified": "Std::Async::Dispatcher::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 578,
+      "line": 761,
       "modifiers": [
         "public"
       ],
@@ -6128,7 +6128,7 @@
       "qualified": "Std::Async::Dispatcher::Post",
       "signature": "fn Post(action: fn())",
       "visibility": "public",
-      "line": 583,
+      "line": 767,
       "modifiers": [
         "public"
       ],
@@ -6174,7 +6174,7 @@
       "qualified": "Std::Async::Dispatcher::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 589,
+      "line": 774,
       "modifiers": [
         "public"
       ],
@@ -6208,7 +6208,7 @@
       "qualified": "Std::Async::Dispatcher::Drain",
       "signature": "fn Drain() -> usize",
       "visibility": "public",
-      "line": 596,
+      "line": 782,
       "modifiers": [
         "public"
       ],
@@ -6230,7 +6230,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Drain() -> usize {\n                mut count = 0usize;\n                while (true) {\n                    self.gate.Lock();\n                    if (self.actions.Empty()) {\n                        self.gate.Unlock();\n                        return count;\n                    }\n                    let action = self.actions[0usize];\n                    self.actions.RemoveAt(0usize);\n                    self.gate.Unlock();\n                    action();\n                    count += 1usize;\n                }\n                return count;\n            \n}",
+      "implementation": "fn Drain() -> usize {\n                mut count = 0usize;\n                while (true)\n                {\n                    self.gate.Lock();\n                    if (self.actions.Empty())\n                    {\n                        self.gate.Unlock();\n                        return count;\n                    }\n\n                    let action = self.actions[0usize];\n                    self.actions.RemoveAt(0usize);\n                    self.gate.Unlock();\n                    action();\n                    count += 1usize;\n                }\n\n                return count;\n            \n}",
       "usage": "receiver.Drain()"
     },
     {
@@ -6242,7 +6242,7 @@
       "qualified": "Std::Async::TaskGroup",
       "signature": "object TaskGroup<T>",
       "visibility": "public",
-      "line": 614,
+      "line": 805,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -6268,7 +6268,7 @@
       "qualified": "Std::Async::TaskGroup::tasks",
       "signature": "tasks: coroutine<T>[]",
       "visibility": "private",
-      "line": 615,
+      "line": 807,
       "modifiers": [
         "private"
       ],
@@ -6294,7 +6294,7 @@
       "qualified": "Std::Async::TaskGroup::joined",
       "signature": "joined: bool",
       "visibility": "private",
-      "line": 616,
+      "line": 808,
       "modifiers": [
         "private"
       ],
@@ -6320,7 +6320,7 @@
       "qualified": "Std::Async::TaskGroup::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 618,
+      "line": 810,
       "modifiers": [
         "public"
       ],
@@ -6354,7 +6354,7 @@
       "qualified": "Std::Async::TaskGroup::Spawn",
       "signature": "fn Spawn(task: coroutine<T>) -> bool",
       "visibility": "public",
-      "line": 623,
+      "line": 816,
       "modifiers": [
         "public"
       ],
@@ -6388,7 +6388,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Spawn(task: coroutine<T>) -> bool {\n                if (self.joined) { return false; }\n                self.tasks.Push(Start<T>(task));\n                return true;\n            \n}",
+      "implementation": "fn Spawn(task: coroutine<T>) -> bool {\n                if (self.joined) return false;\n                self.tasks.Push(Start<T>(task));\n                return true;\n            \n}",
       "usage": "receiver.Spawn(task)"
     },
     {
@@ -6400,7 +6400,7 @@
       "qualified": "Std::Async::TaskGroup::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 629,
+      "line": 823,
       "modifiers": [
         "public"
       ],
@@ -6422,7 +6422,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count() -> usize {\n return self.tasks.Count(); \n}",
+      "implementation": "fn Count() -> usize {\n                return self.tasks.Count();\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -6434,7 +6434,7 @@
       "qualified": "Std::Async::TaskGroup::JoinAll",
       "signature": "async fn JoinAll() -> T[]",
       "visibility": "public",
-      "line": 631,
+      "line": 828,
       "modifiers": [
         "public",
         "async"
@@ -6469,7 +6469,7 @@
       "qualified": "Std::Async::TaskGroup::CancelAll",
       "signature": "fn CancelAll()",
       "visibility": "public",
-      "line": 638,
+      "line": 836,
       "modifiers": [
         "public"
       ],
@@ -6491,7 +6491,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn CancelAll() {\n                for (task in self.tasks) { Cancel<T>(task); }\n                self.tasks.Clear();\n                self.joined = true;\n            \n}",
+      "implementation": "fn CancelAll() {\n                for (task in self.tasks)\n                {\n                    Cancel<T>(task);\n                }\n\n                self.tasks.Clear();\n                self.joined = true;\n            \n}",
       "usage": "receiver.CancelAll()"
     },
     {
@@ -6503,7 +6503,7 @@
       "qualified": "Std::Async::TaskGroup::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 644,
+      "line": 847,
       "modifiers": [
         "public"
       ],
@@ -6525,7 +6525,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.CancelAll(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.CancelAll();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -6537,7 +6537,7 @@
       "qualified": "Std::Async::VoidTaskGroup",
       "signature": "object VoidTaskGroup",
       "visibility": "public",
-      "line": 647,
+      "line": 853,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -6561,7 +6561,7 @@
       "qualified": "Std::Async::VoidTaskGroup::tasks",
       "signature": "tasks: coroutine<void>[]",
       "visibility": "private",
-      "line": 648,
+      "line": 855,
       "modifiers": [
         "private"
       ],
@@ -6587,7 +6587,7 @@
       "qualified": "Std::Async::VoidTaskGroup::joined",
       "signature": "joined: bool",
       "visibility": "private",
-      "line": 649,
+      "line": 856,
       "modifiers": [
         "private"
       ],
@@ -6613,7 +6613,7 @@
       "qualified": "Std::Async::VoidTaskGroup::OnConstruct",
       "signature": "fn OnConstruct()",
       "visibility": "public",
-      "line": 651,
+      "line": 858,
       "modifiers": [
         "public"
       ],
@@ -6647,7 +6647,7 @@
       "qualified": "Std::Async::VoidTaskGroup::Spawn",
       "signature": "fn Spawn(task: coroutine<void>) -> bool",
       "visibility": "public",
-      "line": 656,
+      "line": 864,
       "modifiers": [
         "public"
       ],
@@ -6681,7 +6681,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Spawn(task: coroutine<void>) -> bool {\n                if (self.joined) { return false; }\n                self.tasks.Push(Start<void>(task));\n                return true;\n            \n}",
+      "implementation": "fn Spawn(task: coroutine<void>) -> bool {\n                if (self.joined) return false;\n                self.tasks.Push(Start<void>(task));\n                return true;\n            \n}",
       "usage": "receiver.Spawn(task)"
     },
     {
@@ -6693,7 +6693,7 @@
       "qualified": "Std::Async::VoidTaskGroup::Count",
       "signature": "fn Count() -> usize",
       "visibility": "public",
-      "line": 662,
+      "line": 871,
       "modifiers": [
         "public"
       ],
@@ -6715,7 +6715,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count() -> usize {\n return self.tasks.Count(); \n}",
+      "implementation": "fn Count() -> usize {\n                return self.tasks.Count();\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -6727,7 +6727,7 @@
       "qualified": "Std::Async::VoidTaskGroup::JoinAll",
       "signature": "async fn JoinAll()",
       "visibility": "public",
-      "line": 664,
+      "line": 876,
       "modifiers": [
         "public",
         "async"
@@ -6762,7 +6762,7 @@
       "qualified": "Std::Async::VoidTaskGroup::CancelAll",
       "signature": "fn CancelAll()",
       "visibility": "public",
-      "line": 670,
+      "line": 883,
       "modifiers": [
         "public"
       ],
@@ -6784,7 +6784,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn CancelAll() {\n                for (task in self.tasks) { Cancel<void>(task); }\n                self.tasks.Clear();\n                self.joined = true;\n            \n}",
+      "implementation": "fn CancelAll() {\n                for (task in self.tasks)\n                {\n                    Cancel<void>(task);\n                }\n\n                self.tasks.Clear();\n                self.joined = true;\n            \n}",
       "usage": "receiver.CancelAll()"
     },
     {
@@ -6796,7 +6796,7 @@
       "qualified": "Std::Async::VoidTaskGroup::OnDestruct",
       "signature": "fn OnDestruct()",
       "visibility": "public",
-      "line": 676,
+      "line": 894,
       "modifiers": [
         "public"
       ],
@@ -6818,7 +6818,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn OnDestruct() {\n self.CancelAll(); \n}",
+      "implementation": "fn OnDestruct() {\n                self.CancelAll();\n            \n}",
       "usage": "// Runs through lifecycle cleanup; do not manually double-release."
     },
     {
@@ -6830,7 +6830,7 @@
       "qualified": "Std::Task",
       "signature": "type Task<T> = Async::Task<T>",
       "visibility": "public",
-      "line": 679,
+      "line": 901,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -6856,7 +6856,7 @@
       "qualified": "Std::TaskStatus",
       "signature": "type TaskStatus = Async::TaskStatus",
       "visibility": "public",
-      "line": 680,
+      "line": 903,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -6880,7 +6880,7 @@
       "qualified": "Std::TaskPoll",
       "signature": "type TaskPoll<T> = Async::TaskPoll<T>",
       "visibility": "public",
-      "line": 681,
+      "line": 905,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -6906,7 +6906,7 @@
       "qualified": "Std::VoidTaskPoll",
       "signature": "type VoidTaskPoll = Async::VoidTaskPoll",
       "visibility": "public",
-      "line": 682,
+      "line": 907,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -6930,7 +6930,7 @@
       "qualified": "Std::TaskSelection",
       "signature": "type TaskSelection<T> = Async::Selection<T>",
       "visibility": "public",
-      "line": 683,
+      "line": 909,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -6956,7 +6956,7 @@
       "qualified": "Std::CancellationSource",
       "signature": "type CancellationSource = Async::CancellationSource",
       "visibility": "public",
-      "line": 684,
+      "line": 911,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -6980,7 +6980,7 @@
       "qualified": "Std::AsyncChannel",
       "signature": "type AsyncChannel<T> = Async::AsyncChannel<T>",
       "visibility": "public",
-      "line": 685,
+      "line": 913,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7006,7 +7006,7 @@
       "qualified": "Std::AsyncScope",
       "signature": "type AsyncScope = Async::Scope",
       "visibility": "public",
-      "line": 686,
+      "line": 915,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7030,7 +7030,7 @@
       "qualified": "Std::Dispatcher",
       "signature": "type Dispatcher = Async::Dispatcher",
       "visibility": "public",
-      "line": 687,
+      "line": 917,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7054,7 +7054,7 @@
       "qualified": "Std::TaskGroup",
       "signature": "type TaskGroup<T> = Async::TaskGroup<T>",
       "visibility": "public",
-      "line": 688,
+      "line": 919,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7080,7 +7080,7 @@
       "qualified": "Std::VoidTaskGroup",
       "signature": "type VoidTaskGroup = Async::VoidTaskGroup",
       "visibility": "public",
-      "line": 689,
+      "line": 921,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7104,7 +7104,7 @@
       "qualified": "Std::ChannelSendStatus",
       "signature": "type ChannelSendStatus = Async::ChannelSendStatus",
       "visibility": "public",
-      "line": 690,
+      "line": 923,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7128,7 +7128,7 @@
       "qualified": "Std::ChannelReceiveStatus",
       "signature": "type ChannelReceiveStatus = Async::ChannelReceiveStatus",
       "visibility": "public",
-      "line": 691,
+      "line": 925,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -7152,7 +7152,7 @@
       "qualified": "Std::ChannelReceivePoll",
       "signature": "type ChannelReceivePoll<T> = Async::ChannelReceivePoll<T>",
       "visibility": "public",
-      "line": 692,
+      "line": 927,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

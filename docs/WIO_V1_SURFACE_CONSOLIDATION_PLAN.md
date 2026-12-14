@@ -265,14 +265,14 @@ declarations and maintained std API examples must agree on the rules.
    return exception in rule 8 applies to an `if` statement, not a function body.
 2. **One blank line after closing a block.** Follow every function, method and
    control-flow block's closing brace with exactly one empty line before the
-   next source line. This also applies between nested closing braces and before
+   next independent source line. No blank between nested closing braces or before
    an `else` continuation; do not write `} else {` on one line. A required
    semicolon remains attached to its closing declaration. Literal/initializer
    delimiters are not control-flow blocks and must not be reformatted as such.
 3. **Private object defaults and explicit access.** Std objects keep the private
    member default; do not override it to public/protected. Write `private` or
-   `public` explicitly on every function/method signature and object member,
-   including native signatures, so access is visible at the declaration. Keep
+   `public` explicitly on every member that supports an access modifier,
+   including native methods. Free functions do not accept access modifiers. Keep
    intended public APIs explicitly public and helpers explicitly private; this
    rule is not blanket privatization or an excuse to widen access silently.
 4. **Bracket-only attributes on separate lines.** Use only `[Attribute]`
@@ -293,6 +293,7 @@ declarations and maintained std API examples must agree on the rules.
    and declarations, even when they are bodyless native functions. Treat an
    attribute group and its following declaration as one declaration unit; the
    separating blank line goes before the next unit, not inside the group.
+   Related fields are one group; separate only distinct groups.
 8. **Braced blocks with one narrow exception.** Every control-flow body uses
    braces, including `if`, `else`, loops and block-valued match branches. Only a
    single-statement early-return `if` is written without braces, on one line:
@@ -304,12 +305,9 @@ declarations and maintained std API examples must agree on the rules.
    `while (...)`, etc., never `if(...)`. This is not a request to add parentheses
    where the Wio grammar does not require them, or to write `Function (...)`.
 
-The numeric line-width limit is not frozen yet. **120 columns** is the initial
-proposal, consistent with the repository's C++ `.clang-format` setting, for both
-parameter wrapping and attribute grouping. The Wio formatter needs its own std
-profile: the C++ formatter does not implement these Wio-specific blank-line,
-visibility, attribute and early-return rules. Additional style decisions can be
-recorded later; this note does not quietly introduce more mandatory conventions.
+The [accepted Std guide](WIO_STYLE_GUIDE.md) fixes **140 columns**, four spaces
+and Allman braces. Its explicit exceptions take precedence over earlier drafts.
+The C++ `.clang-format` profile is independent.
 
 Acceptance: audit all std modules and native declaration groups against all nine
 rules; add focused syntax-aware style/formatter fixtures for nested blocks,

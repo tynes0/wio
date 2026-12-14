@@ -3,23 +3,40 @@ use Std::FileSystem as FileSystem;
 use Std::Json as Json;
 use Std::Time as Time;
 
-realm Std {
-    realm Log {
-        component Field {
+realm Std
+{
+    realm Log
+    {
+        component Field
+        {
             public name: string;
             public value: string;
 
-            OnConstruct(name: string, value: string) {
+            public fn OnConstruct(name: string, value: string)
+            {
                 self.name = name;
                 self.value = value;
             }
         }
 
-        fn TextField(name: string, value: string) -> Field { return Field(name, Json::String(value)); }
-        fn NumberField(name: string, value: i64) -> Field { return Field(name, Json::Number(value)); }
-        fn BoolField(name: string, value: bool) -> Field { return Field(name, Json::Bool(value)); }
+        fn TextField(name: string, value: string) -> Field
+        {
+            return Field(name, Json::String(value));
+        }
+
+        fn NumberField(name: string, value: i64) -> Field
+        {
+            return Field(name, Json::Number(value));
+        }
+
+        fn BoolField(name: string, value: bool) -> Field
+        {
+            return Field(name, Json::Bool(value));
+        }
+
         [Type(i32)]
-        enum Level {
+        enum Level
+        {
             trace = 0,
             debug = 1,
             info = 2,
@@ -29,8 +46,10 @@ realm Std {
             off = 6
         };
 
-        fn LevelName(level: Level) -> string {
-            return match (level) {
+        fn LevelName(level: Level) -> string
+        {
+            return match (level)
+            {
                 Level::trace: "TRACE";
                 Level::debug: "DEBUG";
                 Level::info: "INFO";
@@ -41,8 +60,10 @@ realm Std {
             };
         }
 
-        fn LevelRank(level: Level) -> i32 {
-            return match (level) {
+        fn LevelRank(level: Level) -> i32
+        {
+            return match (level)
+            {
                 Level::trace: 0;
                 Level::debug: 1;
                 Level::info: 2;
@@ -53,94 +74,141 @@ realm Std {
             };
         }
 
-        object Logger {
+        object Logger
+        {
             private name: string;
             private minimum: Level;
             private structured: bool;
             private filePath: string;
 
-            OnConstruct(name: string, minimum: Level, structured: bool) {
+            private fn OnConstruct(name: string, minimum: Level, structured: bool)
+            {
                 self.name = name;
                 self.minimum = minimum;
                 self.structured = structured;
                 self.filePath = "";
             }
 
-            OnConstruct(name: string, minimum: Level, structured: bool, filePath: string) {
+            private fn OnConstruct(name: string, minimum: Level, structured: bool, filePath: string)
+            {
                 self.name = name;
                 self.minimum = minimum;
                 self.structured = structured;
                 self.filePath = filePath;
             }
 
-            OnConstruct(name: string) {
+            private fn OnConstruct(name: string)
+            {
                 self.name = name;
                 self.minimum = Level::info;
                 self.structured = false;
                 self.filePath = "";
             }
 
-            public fn Enabled(level: Level) -> bool {
+            public fn Enabled(level: Level) -> bool
+            {
                 return LevelRank(level) >= LevelRank(self.minimum) and self.minimum != Level::off;
             }
 
-            public fn Format(level: Level, message: string) -> string {
+            public fn Format(level: Level, message: string) -> string
+            {
                 return self.Format(level, message, []);
             }
 
-            public fn Format(level: Level, message: string, values: Field[]) -> string {
-                if (self.structured) {
+            public fn Format(level: Level, message: string, values: Field[]) -> string
+            {
+                if (self.structured)
+                {
                     mut fields: string[] = [
                         Json::Field("timestamp", Std::ToString<i64>(Time::UnixMilliseconds())),
                         Json::Field("level", Json::String(LevelName(level))),
                         Json::Field("logger", Json::String(self.name)),
                         Json::Field("message", Json::String(message))
                     ];
-                    for (field in values) {
+                    for (field in values)
+                    {
                         fields.Push(Json::Field(field.name, field.value));
                     }
+
                     return Json::Object(fields);
                 }
+
                 mut output = $"[${LevelName(level)}] [${self.name}] ${message}";
-                for (field in values) { output += $" ${field.name}=${field.value}"; }
+                for (field in values)
+                {
+                    output += $" ${field.name}=${field.value}";
+                }
+
                 return output;
             }
 
-            public fn WriteResult(level: Level, message: string, values: Field[]) -> Std::UnitResult {
-                if (not self.Enabled(level)) { return Std::OkUnit(); }
+            public fn WriteResult(level: Level, message: string, values: Field[]) -> Std::UnitResult
+            {
+                if (not self.Enabled(level)) return Std::OkUnit();
                 let formatted = self.Format(level, message, values);
-                if (not self.filePath.Empty()) {
-                    return FileSystem::AppendText(self.filePath, formatted + "\n");
-                }
-                if (LevelRank(level) >= LevelRank(Level::error)) {
+                if (not self.filePath.Empty()) return FileSystem::AppendText(self.filePath, formatted + "\n");
+                if (LevelRank(level) >= LevelRank(Level::error))
+                {
                     Console::WriteErrorLine(formatted);
-                } else {
+                }
+                else
+                {
                     Console::Print(formatted);
                 }
+
                 return Std::OkUnit();
             }
 
-            public fn WriteResult(level: Level, message: string) -> Std::UnitResult {
+            public fn WriteResult(level: Level, message: string) -> Std::UnitResult
+            {
                 return self.WriteResult(level, message, []);
             }
 
-            public fn Write(level: Level, message: string) {
+            public fn Write(level: Level, message: string)
+            {
                 self.WriteResult(level, message);
             }
 
-            public fn Write(level: Level, message: string, values: Field[]) {
+            public fn Write(level: Level, message: string, values: Field[])
+            {
                 self.WriteResult(level, message, values);
             }
 
-            public fn Trace(message: string) { self.Write(Level::trace, message); }
-            public fn Debug(message: string) { self.Write(Level::debug, message); }
-            public fn Info(message: string) { self.Write(Level::info, message); }
-            public fn Warn(message: string) { self.Write(Level::warning, message); }
-            public fn Error(message: string) { self.Write(Level::error, message); }
-            public fn Critical(message: string) { self.Write(Level::critical, message); }
+            public fn Trace(message: string)
+            {
+                self.Write(Level::trace, message);
+            }
+
+            public fn Debug(message: string)
+            {
+                self.Write(Level::debug, message);
+            }
+
+            public fn Info(message: string)
+            {
+                self.Write(Level::info, message);
+            }
+
+            public fn Warn(message: string)
+            {
+                self.Write(Level::warning, message);
+            }
+
+            public fn Error(message: string)
+            {
+                self.Write(Level::error, message);
+            }
+
+            public fn Critical(message: string)
+            {
+                self.Write(Level::critical, message);
+            }
         }
     }
+
     type LogField = Log::Field;
+
     type LogLevel = Log::Level;
+
     type Logger = Log::Logger;
 }

@@ -1,14 +1,21 @@
-realm Std {
-    realm Meta {
+realm Std
+{
+    realm Meta
+    {
         using cpp::header("meta.h");
 
         const SecondIndex: usize = 1usize;
+
         const PenultimateDistance: usize = 2usize;
 
         type Head<T, Tail...> = T;
+
         type First<Ts...> = Ts[0usize];
+
         type Second<Ts...> = Ts[SecondIndex];
+
         type Last<Ts...> = Ts[Ts.size - 1usize];
+
         type Penultimate<Ts...> = Ts[Ts.size - PenultimateDistance];
 
         [Native, CppName(wio::meta::CountTypesValue)]
@@ -26,105 +33,131 @@ realm Std {
         [Native, CppName(wio::meta::UniqueTypeCountValue)]
         fn UniqueCount<Ts...>() -> usize;
 
-        fn CountValues<Args...>(args: Args...) -> usize {
+        fn CountValues<Args...>(args: Args...) -> usize
+        {
             return args.size;
         }
 
-        fn FirstValue<Args...>(args: Args...) -> Args[0usize] {
+        fn FirstValue<Args...>(args: Args...) -> Args[0usize]
+        {
             return args[0usize];
         }
 
-        fn SecondValue<Args...>(args: Args...) -> Args[SecondIndex] {
+        fn SecondValue<Args...>(args: Args...) -> Args[SecondIndex]
+        {
             return args[SecondIndex];
         }
 
-        fn LastValue<Args...>(args: Args...) -> Args[Args.size - 1usize] {
+        fn LastValue<Args...>(args: Args...) -> Args[Args.size - 1usize]
+        {
             return args[args.size - 1usize];
         }
 
-        fn PenultimateValue<Args...>(args: Args...) -> Args[Args.size - PenultimateDistance] {
+        fn PenultimateValue<Args...>(args: Args...) -> Args[Args.size - PenultimateDistance]
+        {
             return args[Args.size - PenultimateDistance];
         }
 
-        object Types<Ts...> {
-            public fn Count() -> usize {
+        object Types<Ts...>
+        {
+            public fn Count() -> usize
+            {
                 return Ts.size;
             }
 
-            public fn Empty() -> bool {
+            public fn Empty() -> bool
+            {
                 return Ts.size == 0usize;
             }
 
-            public fn Contains<T>() -> bool {
+            public fn Contains<T>() -> bool
+            {
                 return ContainsType<T, Ts...>();
             }
 
-            public fn AllSame() -> bool {
+            public fn AllSame() -> bool
+            {
                 return Std::Meta::AllSame<Ts...>();
             }
 
-            public fn IndexOf<T>() -> isize {
+            public fn IndexOf<T>() -> isize
+            {
                 return Std::Meta::IndexOf<T, Ts...>();
             }
 
-            public fn UniqueCount() -> usize {
+            public fn UniqueCount() -> usize
+            {
                 return Std::Meta::UniqueCount<Ts...>();
             }
         }
 
-        object Values<Args...> {
+        object Values<Args...>
+        {
             public pack data: Args...;
 
-            public fn OnConstruct(args: Args...) {
+            public fn OnConstruct(args: Args...)
+            {
                 self.data = args.array;
             }
 
-            public fn Count() -> usize {
+            public fn Count() -> usize
+            {
                 return self.data.size;
             }
 
-            public fn Empty() -> bool {
+            public fn Empty() -> bool
+            {
                 return self.data.size == 0usize;
             }
 
-            public fn First() -> Args[0usize] {
+            public fn First() -> Args[0usize]
+            {
                 return self.data[0usize];
             }
 
-            public fn Second() -> Args[SecondIndex] {
+            public fn Second() -> Args[SecondIndex]
+            {
                 return self.data[SecondIndex];
             }
 
-            public fn Last() -> Args[Args.size - 1usize] {
+            public fn Last() -> Args[Args.size - 1usize]
+            {
                 return self.data[self.data.size - 1usize];
             }
 
-            public fn Penultimate() -> Args[Args.size - PenultimateDistance] {
+            public fn Penultimate() -> Args[Args.size - PenultimateDistance]
+            {
                 return self.data[self.data.size - PenultimateDistance];
             }
 
-            public fn Set(args: Args...) {
+            public fn Set(args: Args...)
+            {
                 self.data = args.array;
             }
 
-            public fn ReplaceFirst(value: Args[0usize]) {
+            public fn ReplaceFirst(value: Args[0usize])
+            {
                 self.data[0usize] = value;
             }
 
-            public fn ReplaceSecond(value: Args[SecondIndex]) {
+            public fn ReplaceSecond(value: Args[SecondIndex])
+            {
                 self.data[SecondIndex] = value;
             }
 
-            public fn ReplaceLast(value: Args[Args.size - 1usize]) {
+            public fn ReplaceLast(value: Args[Args.size - 1usize])
+            {
                 self.data[self.data.size - 1usize] = value;
             }
 
-            public fn ReplacePenultimate(value: Args[Args.size - PenultimateDistance]) {
+            public fn ReplacePenultimate(value: Args[Args.size - PenultimateDistance])
+            {
                 self.data[self.data.size - PenultimateDistance] = value;
             }
         }
-
     }
+
     type Types<Ts...> = Meta::Types<Ts...>;
+
     type Values<Args...> = Meta::Values<Args...>;
 }

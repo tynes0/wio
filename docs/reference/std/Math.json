@@ -2,7 +2,7 @@
   "name": "Math",
   "baseline": "0.21.2",
   "sourcePath": "std/Math.wio",
-  "sourceSha256": "389d09aedab1fa20d16d633ef66a183529ef0040ae84800956b421d092a17d3d",
+  "sourceSha256": "6f8d06a2861b0a5b695eac023e860bedf7256cbe92bf6fae58b74756b2a63e26",
   "overview": {
     "en": "Scalar arithmetic helpers, transcendental functions, interpolation, angles, bit operations and saturating arithmetic.",
     "tr": "Skaler aritmetik, transandantal fonksiyon, interpolation, açı, bit işlemi ve saturating aritmetik."
@@ -48,7 +48,7 @@
       "qualified": "Std::Math",
       "signature": "realm Math",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Math::Pi",
       "signature": "const Pi: f64 = 3.141592653589793",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Math::Tau",
       "signature": "const Tau: f64 = 6.283185307179586",
       "visibility": "public",
-      "line": 6,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -120,7 +120,7 @@
       "qualified": "Std::Math::HalfPi",
       "signature": "const HalfPi: f64 = 1.5707963267948966",
       "visibility": "public",
-      "line": 7,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -144,7 +144,7 @@
       "qualified": "Std::Math::E",
       "signature": "const E: f64 = 2.718281828459045",
       "visibility": "public",
-      "line": 8,
+      "line": 13,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -168,7 +168,7 @@
       "qualified": "Std::Math::Sqrt2",
       "signature": "const Sqrt2: f64 = 1.4142135623730951",
       "visibility": "public",
-      "line": 9,
+      "line": 15,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -192,7 +192,7 @@
       "qualified": "Std::Math::Ln2",
       "signature": "const Ln2: f64 = 0.6931471805599453",
       "visibility": "public",
-      "line": 10,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -216,7 +216,7 @@
       "qualified": "Std::Math::Ln10",
       "signature": "const Ln10: f64 = 2.302585092994046",
       "visibility": "public",
-      "line": 11,
+      "line": 19,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -240,7 +240,7 @@
       "qualified": "Std::Math::DegToRadFactor",
       "signature": "const DegToRadFactor: f64 = Pi / 180.0",
       "visibility": "public",
-      "line": 12,
+      "line": 21,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -264,7 +264,7 @@
       "qualified": "Std::Math::RadToDegFactor",
       "signature": "const RadToDegFactor: f64 = 180.0 / Pi",
       "visibility": "public",
-      "line": 13,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -288,7 +288,7 @@
       "qualified": "Std::Math::Pi32",
       "signature": "const Pi32: f32 = Pi fit f32",
       "visibility": "public",
-      "line": 15,
+      "line": 25,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -312,7 +312,7 @@
       "qualified": "Std::Math::Tau32",
       "signature": "const Tau32: f32 = Tau fit f32",
       "visibility": "public",
-      "line": 16,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -336,7 +336,7 @@
       "qualified": "Std::Math::HalfPi32",
       "signature": "const HalfPi32: f32 = HalfPi fit f32",
       "visibility": "public",
-      "line": 17,
+      "line": 29,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -360,7 +360,7 @@
       "qualified": "Std::Math::E32",
       "signature": "const E32: f32 = E fit f32",
       "visibility": "public",
-      "line": 18,
+      "line": 31,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -384,7 +384,7 @@
       "qualified": "Std::Math::Sqrt232",
       "signature": "const Sqrt232: f32 = Sqrt2 fit f32",
       "visibility": "public",
-      "line": 19,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -408,7 +408,7 @@
       "qualified": "Std::Math::Ln232",
       "signature": "const Ln232: f32 = Ln2 fit f32",
       "visibility": "public",
-      "line": 20,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -432,7 +432,7 @@
       "qualified": "Std::Math::Ln1032",
       "signature": "const Ln1032: f32 = Ln10 fit f32",
       "visibility": "public",
-      "line": 21,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -456,7 +456,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: i8) -> i8",
       "visibility": "public",
-      "line": 24,
+      "line": 40,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -500,7 +500,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: i16) -> i16",
       "visibility": "public",
-      "line": 27,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -544,7 +544,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: i32) -> i32",
       "visibility": "public",
-      "line": 30,
+      "line": 46,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -588,7 +588,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: i64) -> i64",
       "visibility": "public",
-      "line": 33,
+      "line": 49,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -632,7 +632,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: f32) -> f32",
       "visibility": "public",
-      "line": 36,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -676,7 +676,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: f64) -> f64",
       "visibility": "public",
-      "line": 39,
+      "line": 55,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -720,7 +720,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: isize) -> isize",
       "visibility": "public",
-      "line": 41,
+      "line": 57,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -752,7 +752,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Abs(value: isize) -> isize {\n            if (value < (0isize)) {\n                return -value;\n            }\n            return value;\n        \n}",
+      "implementation": "fn Abs(value: isize) -> isize {\n            if (value < (0isize)) return -value;\n            return value;\n        \n}",
       "usage": "Std::Math::Abs(value)"
     },
     {
@@ -764,7 +764,7 @@
       "qualified": "Std::Math::Abs",
       "signature": "fn Abs(value: usize) -> usize",
       "visibility": "public",
-      "line": 48,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude under the declared integer/float policy.",
@@ -808,7 +808,7 @@
       "qualified": "Std::Math::SaturatingAbs",
       "signature": "fn SaturatingAbs(value: i8) -> i8",
       "visibility": "public",
-      "line": 53,
+      "line": 69,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude, clamping the unrepresentable signed minimum.",
@@ -852,7 +852,7 @@
       "qualified": "Std::Math::SaturatingAbs",
       "signature": "fn SaturatingAbs(value: i16) -> i16",
       "visibility": "public",
-      "line": 56,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude, clamping the unrepresentable signed minimum.",
@@ -896,7 +896,7 @@
       "qualified": "Std::Math::SaturatingAbs",
       "signature": "fn SaturatingAbs(value: i32) -> i32",
       "visibility": "public",
-      "line": 59,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude, clamping the unrepresentable signed minimum.",
@@ -940,7 +940,7 @@
       "qualified": "Std::Math::SaturatingAbs",
       "signature": "fn SaturatingAbs(value: i64) -> i64",
       "visibility": "public",
-      "line": 62,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Compute absolute magnitude, clamping the unrepresentable signed minimum.",
@@ -984,7 +984,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 65,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1039,7 +1039,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 68,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1094,7 +1094,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 71,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1149,7 +1149,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 74,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1204,7 +1204,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 77,
+      "line": 93,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1259,7 +1259,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 80,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1314,7 +1314,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 83,
+      "line": 99,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1369,7 +1369,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 86,
+      "line": 102,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1424,7 +1424,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: f32, right: f32) -> f32",
       "visibility": "public",
-      "line": 89,
+      "line": 105,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1479,7 +1479,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: f64, right: f64) -> f64",
       "visibility": "public",
-      "line": 92,
+      "line": 108,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1534,7 +1534,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: isize, right: isize) -> isize",
       "visibility": "public",
-      "line": 94,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1577,7 +1577,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Min(left: isize, right: isize) -> isize {\n            if (left < right) {\n                return left;\n            }\n            return right;\n        \n}",
+      "implementation": "fn Min(left: isize, right: isize) -> isize {\n            if (left < right) return left;\n            return right;\n        \n}",
       "usage": "Std::Math::Min(left, right)"
     },
     {
@@ -1589,7 +1589,7 @@
       "qualified": "Std::Math::Min",
       "signature": "fn Min(left: usize, right: usize) -> usize",
       "visibility": "public",
-      "line": 101,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar minimum specified by the overload.",
@@ -1632,7 +1632,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Min(left: usize, right: usize) -> usize {\n            if (left < right) {\n                return left;\n            }\n            return right;\n        \n}",
+      "implementation": "fn Min(left: usize, right: usize) -> usize {\n            if (left < right) return left;\n            return right;\n        \n}",
       "usage": "Std::Math::Min(left, right)"
     },
     {
@@ -1644,7 +1644,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 109,
+      "line": 123,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -1699,7 +1699,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 112,
+      "line": 126,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -1754,7 +1754,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 115,
+      "line": 129,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -1809,7 +1809,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 118,
+      "line": 132,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -1864,7 +1864,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 121,
+      "line": 135,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -1919,7 +1919,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 124,
+      "line": 138,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -1974,7 +1974,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 127,
+      "line": 141,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -2029,7 +2029,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 130,
+      "line": 144,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -2084,7 +2084,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: f32, right: f32) -> f32",
       "visibility": "public",
-      "line": 133,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -2139,7 +2139,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: f64, right: f64) -> f64",
       "visibility": "public",
-      "line": 136,
+      "line": 150,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -2194,7 +2194,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: isize, right: isize) -> isize",
       "visibility": "public",
-      "line": 138,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -2237,7 +2237,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Max(left: isize, right: isize) -> isize {\n            if (left < right) {\n                return right;\n            }\n            return left;\n        \n}",
+      "implementation": "fn Max(left: isize, right: isize) -> isize {\n            if (left < right) return right;\n            return left;\n        \n}",
       "usage": "Std::Math::Max(left, right)"
     },
     {
@@ -2249,7 +2249,7 @@
       "qualified": "Std::Math::Max",
       "signature": "fn Max(left: usize, right: usize) -> usize",
       "visibility": "public",
-      "line": 145,
+      "line": 158,
       "modifiers": [],
       "description": {
         "en": "Select the componentwise/scalar maximum specified by the overload.",
@@ -2292,7 +2292,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Max(left: usize, right: usize) -> usize {\n            if (left < right) {\n                return right;\n            }\n            return left;\n        \n}",
+      "implementation": "fn Max(left: usize, right: usize) -> usize {\n            if (left < right) return right;\n            return left;\n        \n}",
       "usage": "Std::Math::Max(left, right)"
     },
     {
@@ -2304,7 +2304,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: i8, minValue: i8, maxValue: i8) -> i8",
       "visibility": "public",
-      "line": 153,
+      "line": 165,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2370,7 +2370,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: i16, minValue: i16, maxValue: i16) -> i16",
       "visibility": "public",
-      "line": 156,
+      "line": 168,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2436,7 +2436,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: i32, minValue: i32, maxValue: i32) -> i32",
       "visibility": "public",
-      "line": 159,
+      "line": 171,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2502,7 +2502,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: i64, minValue: i64, maxValue: i64) -> i64",
       "visibility": "public",
-      "line": 162,
+      "line": 174,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2568,7 +2568,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: u8, minValue: u8, maxValue: u8) -> u8",
       "visibility": "public",
-      "line": 165,
+      "line": 177,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2634,7 +2634,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: u16, minValue: u16, maxValue: u16) -> u16",
       "visibility": "public",
-      "line": 168,
+      "line": 180,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2700,7 +2700,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: u32, minValue: u32, maxValue: u32) -> u32",
       "visibility": "public",
-      "line": 171,
+      "line": 183,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2766,7 +2766,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: u64, minValue: u64, maxValue: u64) -> u64",
       "visibility": "public",
-      "line": 174,
+      "line": 186,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2832,7 +2832,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: f32, minValue: f32, maxValue: f32) -> f32",
       "visibility": "public",
-      "line": 177,
+      "line": 189,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2898,7 +2898,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: f64, minValue: f64, maxValue: f64) -> f64",
       "visibility": "public",
-      "line": 180,
+      "line": 192,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -2964,7 +2964,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: isize, minValue: isize, maxValue: isize) -> isize",
       "visibility": "public",
-      "line": 182,
+      "line": 194,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -3018,7 +3018,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Clamp(value: isize, minValue: isize, maxValue: isize) -> isize {\n            let low = Min(minValue, maxValue);\n            let high = Max(minValue, maxValue);\n            if (value < low) {\n                return low;\n            }\n            if (value > high) {\n                return high;\n            }\n            return value;\n        \n}",
+      "implementation": "fn Clamp(value: isize, minValue: isize, maxValue: isize) -> isize {\n            let low = Min(minValue, maxValue);\n            let high = Max(minValue, maxValue);\n            if (value < low) return low;\n            if (value > high) return high;\n            return value;\n        \n}",
       "usage": "Std::Math::Clamp(value, minValue, maxValue)"
     },
     {
@@ -3030,7 +3030,7 @@
       "qualified": "Std::Math::Clamp",
       "signature": "fn Clamp(value: usize, minValue: usize, maxValue: usize) -> usize",
       "visibility": "public",
-      "line": 194,
+      "line": 203,
       "modifiers": [],
       "description": {
         "en": "Restrict a value to the declared lower/upper bounds.",
@@ -3084,7 +3084,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Clamp(value: usize, minValue: usize, maxValue: usize) -> usize {\n            let low = Min(minValue, maxValue);\n            let high = Max(minValue, maxValue);\n            if (value < low) {\n                return low;\n            }\n            if (value > high) {\n                return high;\n            }\n            return value;\n        \n}",
+      "implementation": "fn Clamp(value: usize, minValue: usize, maxValue: usize) -> usize {\n            let low = Min(minValue, maxValue);\n            let high = Max(minValue, maxValue);\n            if (value < low) return low;\n            if (value > high) return high;\n            return value;\n        \n}",
       "usage": "Std::Math::Clamp(value, minValue, maxValue)"
     },
     {
@@ -3096,7 +3096,7 @@
       "qualified": "Std::Math::Saturate",
       "signature": "fn Saturate(value: f32) -> f32",
       "visibility": "public",
-      "line": 207,
+      "line": 213,
       "modifiers": [],
       "description": {
         "en": "Clamp to the operation's unit interval.",
@@ -3140,7 +3140,7 @@
       "qualified": "Std::Math::Saturate",
       "signature": "fn Saturate(value: f64) -> f64",
       "visibility": "public",
-      "line": 210,
+      "line": 216,
       "modifiers": [],
       "description": {
         "en": "Clamp to the operation's unit interval.",
@@ -3184,7 +3184,7 @@
       "qualified": "Std::Math::Clamp01",
       "signature": "fn Clamp01(value: f32) -> f32",
       "visibility": "public",
-      "line": 212,
+      "line": 218,
       "modifiers": [],
       "description": {
         "en": "Clamp to the interval from zero to one.",
@@ -3228,7 +3228,7 @@
       "qualified": "Std::Math::Clamp01",
       "signature": "fn Clamp01(value: f64) -> f64",
       "visibility": "public",
-      "line": 216,
+      "line": 223,
       "modifiers": [],
       "description": {
         "en": "Clamp to the interval from zero to one.",
@@ -3272,7 +3272,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: i8) -> i8",
       "visibility": "public",
-      "line": 221,
+      "line": 229,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3316,7 +3316,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: i16) -> i16",
       "visibility": "public",
-      "line": 224,
+      "line": 232,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3360,7 +3360,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: i32) -> i32",
       "visibility": "public",
-      "line": 227,
+      "line": 235,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3404,7 +3404,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: i64) -> i64",
       "visibility": "public",
-      "line": 230,
+      "line": 238,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3448,7 +3448,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: u8) -> u8",
       "visibility": "public",
-      "line": 233,
+      "line": 241,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3492,7 +3492,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: u16) -> u16",
       "visibility": "public",
-      "line": 236,
+      "line": 244,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3536,7 +3536,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: u32) -> u32",
       "visibility": "public",
-      "line": 239,
+      "line": 247,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3580,7 +3580,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: u64) -> u64",
       "visibility": "public",
-      "line": 242,
+      "line": 250,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3624,7 +3624,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: f32) -> f32",
       "visibility": "public",
-      "line": 245,
+      "line": 253,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3668,7 +3668,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: f64) -> f64",
       "visibility": "public",
-      "line": 248,
+      "line": 256,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3712,7 +3712,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: isize) -> isize",
       "visibility": "public",
-      "line": 250,
+      "line": 258,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3744,7 +3744,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Sign(value: isize) -> isize {\n            if (value > (0 fit isize)) {\n                return 1 fit isize;\n            }\n            if (value < (0 fit isize)) {\n                return -1 fit isize;\n            }\n            return 0 fit isize;\n        \n}",
+      "implementation": "fn Sign(value: isize) -> isize {\n            if (value > (0 fit isize)) return 1 fit isize;\n            if (value < (0 fit isize)) return -1 fit isize;\n            return 0 fit isize;\n        \n}",
       "usage": "Std::Math::Sign(value)"
     },
     {
@@ -3756,7 +3756,7 @@
       "qualified": "Std::Math::Sign",
       "signature": "fn Sign(value: usize) -> usize",
       "visibility": "public",
-      "line": 260,
+      "line": 265,
       "modifiers": [],
       "description": {
         "en": "Return the sign classification in the declared result type.",
@@ -3788,7 +3788,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Sign(value: usize) -> usize {\n            if (value == 0usize) {\n                return 0usize;\n            }\n            return 1usize;\n        \n}",
+      "implementation": "fn Sign(value: usize) -> usize {\n            if (value == 0usize) return 0usize;\n            return 1usize;\n        \n}",
       "usage": "Std::Math::Sign(value)"
     },
     {
@@ -3800,7 +3800,7 @@
       "qualified": "Std::Math::SignNonZero",
       "signature": "fn SignNonZero(value: f32) -> f32",
       "visibility": "public",
-      "line": 268,
+      "line": 272,
       "modifiers": [],
       "description": {
         "en": "Return the declared nonzero sign representative.",
@@ -3844,7 +3844,7 @@
       "qualified": "Std::Math::SignNonZero",
       "signature": "fn SignNonZero(value: f64) -> f64",
       "visibility": "public",
-      "line": 271,
+      "line": 275,
       "modifiers": [],
       "description": {
         "en": "Return the declared nonzero sign representative.",
@@ -3888,7 +3888,7 @@
       "qualified": "Std::Math::Square",
       "signature": "fn Square<T>(value: T) -> T",
       "visibility": "public",
-      "line": 273,
+      "line": 277,
       "modifiers": [],
       "description": {
         "en": "Multiply a value by itself under its numeric-width contract.",
@@ -3934,7 +3934,7 @@
       "qualified": "Std::Math::Cube",
       "signature": "fn Cube<T>(value: T) -> T",
       "visibility": "public",
-      "line": 277,
+      "line": 282,
       "modifiers": [],
       "description": {
         "en": "Compute the third power under the declared numeric contract.",
@@ -3980,7 +3980,7 @@
       "qualified": "Std::Math::InRangeInclusive",
       "signature": "fn InRangeInclusive<T>(value: T, minValue: T, maxValue: T) -> bool",
       "visibility": "public",
-      "line": 281,
+      "line": 287,
       "modifiers": [],
       "description": {
         "en": "Test membership including both supplied endpoints.",
@@ -4036,7 +4036,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn InRangeInclusive<T>(value: T, minValue: T, maxValue: T) -> bool {\n            if (minValue <= maxValue) {\n                return value >= minValue and value <= maxValue;\n            }\n            return value >= maxValue and value <= minValue;\n        \n}",
+      "implementation": "fn InRangeInclusive<T>(value: T, minValue: T, maxValue: T) -> bool {\n            if (minValue <= maxValue) return value >= minValue and value <= maxValue;\n            return value >= maxValue and value <= minValue;\n        \n}",
       "usage": "Std::Math::InRangeInclusive<T>(value, minValue, maxValue)"
     },
     {
@@ -4048,7 +4048,7 @@
       "qualified": "Std::Math::InRangeExclusive",
       "signature": "fn InRangeExclusive<T>(value: T, minValue: T, maxValue: T) -> bool",
       "visibility": "public",
-      "line": 288,
+      "line": 293,
       "modifiers": [],
       "description": {
         "en": "Test membership excluding the supplied endpoints.",
@@ -4104,7 +4104,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn InRangeExclusive<T>(value: T, minValue: T, maxValue: T) -> bool {\n            if (minValue <= maxValue) {\n                return value > minValue and value < maxValue;\n            }\n            return value > maxValue and value < minValue;\n        \n}",
+      "implementation": "fn InRangeExclusive<T>(value: T, minValue: T, maxValue: T) -> bool {\n            if (minValue <= maxValue) return value > minValue and value < maxValue;\n            return value > maxValue and value < minValue;\n        \n}",
       "usage": "Std::Math::InRangeExclusive<T>(value, minValue, maxValue)"
     },
     {
@@ -4116,7 +4116,7 @@
       "qualified": "Std::Math::IsNan",
       "signature": "fn IsNan(value: f32) -> bool",
       "visibility": "public",
-      "line": 296,
+      "line": 300,
       "modifiers": [],
       "description": {
         "en": "Test whether the float/component value is NaN under the overload's aggregation rule.",
@@ -4160,7 +4160,7 @@
       "qualified": "Std::Math::IsNan",
       "signature": "fn IsNan(value: f64) -> bool",
       "visibility": "public",
-      "line": 299,
+      "line": 303,
       "modifiers": [],
       "description": {
         "en": "Test whether the float/component value is NaN under the overload's aggregation rule.",
@@ -4204,7 +4204,7 @@
       "qualified": "Std::Math::IsInf",
       "signature": "fn IsInf(value: f32) -> bool",
       "visibility": "public",
-      "line": 302,
+      "line": 306,
       "modifiers": [],
       "description": {
         "en": "Test for an infinite floating-point value.",
@@ -4248,7 +4248,7 @@
       "qualified": "Std::Math::IsInf",
       "signature": "fn IsInf(value: f64) -> bool",
       "visibility": "public",
-      "line": 305,
+      "line": 309,
       "modifiers": [],
       "description": {
         "en": "Test for an infinite floating-point value.",
@@ -4292,7 +4292,7 @@
       "qualified": "Std::Math::IsFinite",
       "signature": "fn IsFinite(value: f32) -> bool",
       "visibility": "public",
-      "line": 308,
+      "line": 312,
       "modifiers": [],
       "description": {
         "en": "Test whether the scalar/components are finite.",
@@ -4336,7 +4336,7 @@
       "qualified": "Std::Math::IsFinite",
       "signature": "fn IsFinite(value: f64) -> bool",
       "visibility": "public",
-      "line": 311,
+      "line": 315,
       "modifiers": [],
       "description": {
         "en": "Test whether the scalar/components are finite.",
@@ -4380,7 +4380,7 @@
       "qualified": "Std::Math::IsNormal",
       "signature": "fn IsNormal(value: f32) -> bool",
       "visibility": "public",
-      "line": 314,
+      "line": 318,
       "modifiers": [],
       "description": {
         "en": "Test normal floating-point classification.",
@@ -4424,7 +4424,7 @@
       "qualified": "Std::Math::IsNormal",
       "signature": "fn IsNormal(value: f64) -> bool",
       "visibility": "public",
-      "line": 317,
+      "line": 321,
       "modifiers": [],
       "description": {
         "en": "Test normal floating-point classification.",
@@ -4468,7 +4468,7 @@
       "qualified": "Std::Math::SignBit",
       "signature": "fn SignBit(value: f32) -> bool",
       "visibility": "public",
-      "line": 320,
+      "line": 324,
       "modifiers": [],
       "description": {
         "en": "Observe the floating-point sign bit, including signed zero.",
@@ -4512,7 +4512,7 @@
       "qualified": "Std::Math::SignBit",
       "signature": "fn SignBit(value: f64) -> bool",
       "visibility": "public",
-      "line": 323,
+      "line": 327,
       "modifiers": [],
       "description": {
         "en": "Observe the floating-point sign bit, including signed zero.",
@@ -4556,7 +4556,7 @@
       "qualified": "Std::Math::ApproxEq",
       "signature": "fn ApproxEq(value: f32, other: f32, epsilon: f32) -> bool",
       "visibility": "public",
-      "line": 326,
+      "line": 330,
       "modifiers": [],
       "description": {
         "en": "Compare within the explicitly supplied/default numeric tolerance.",
@@ -4622,7 +4622,7 @@
       "qualified": "Std::Math::ApproxEq",
       "signature": "fn ApproxEq(value: f64, other: f64, epsilon: f64) -> bool",
       "visibility": "public",
-      "line": 329,
+      "line": 333,
       "modifiers": [],
       "description": {
         "en": "Compare within the explicitly supplied/default numeric tolerance.",
@@ -4688,7 +4688,7 @@
       "qualified": "Std::Math::ApproxEq",
       "signature": "fn ApproxEq(value: f32, other: f32) -> bool",
       "visibility": "public",
-      "line": 331,
+      "line": 335,
       "modifiers": [],
       "description": {
         "en": "Compare within the explicitly supplied/default numeric tolerance.",
@@ -4743,7 +4743,7 @@
       "qualified": "Std::Math::ApproxEq",
       "signature": "fn ApproxEq(value: f64, other: f64) -> bool",
       "visibility": "public",
-      "line": 335,
+      "line": 340,
       "modifiers": [],
       "description": {
         "en": "Compare within the explicitly supplied/default numeric tolerance.",
@@ -4798,7 +4798,7 @@
       "qualified": "Std::Math::ApproxZero",
       "signature": "fn ApproxZero(value: f32) -> bool",
       "visibility": "public",
-      "line": 340,
+      "line": 346,
       "modifiers": [],
       "description": {
         "en": "Test proximity to zero under the specified tolerance.",
@@ -4842,7 +4842,7 @@
       "qualified": "Std::Math::ApproxZero",
       "signature": "fn ApproxZero(value: f64) -> bool",
       "visibility": "public",
-      "line": 343,
+      "line": 349,
       "modifiers": [],
       "description": {
         "en": "Test proximity to zero under the specified tolerance.",
@@ -4886,7 +4886,7 @@
       "qualified": "Std::Math::CopySign",
       "signature": "fn CopySign(value: f32, sign: f32) -> f32",
       "visibility": "public",
-      "line": 346,
+      "line": 352,
       "modifiers": [],
       "description": {
         "en": "Combine the first magnitude with the second operand's sign.",
@@ -4941,7 +4941,7 @@
       "qualified": "Std::Math::CopySign",
       "signature": "fn CopySign(value: f64, sign: f64) -> f64",
       "visibility": "public",
-      "line": 349,
+      "line": 355,
       "modifiers": [],
       "description": {
         "en": "Combine the first magnitude with the second operand's sign.",
@@ -4996,7 +4996,7 @@
       "qualified": "Std::Math::NextAfter",
       "signature": "fn NextAfter(value: f32, toward: f32) -> f32",
       "visibility": "public",
-      "line": 352,
+      "line": 358,
       "modifiers": [],
       "description": {
         "en": "Return the next representable floating value toward the target.",
@@ -5051,7 +5051,7 @@
       "qualified": "Std::Math::NextAfter",
       "signature": "fn NextAfter(value: f64, toward: f64) -> f64",
       "visibility": "public",
-      "line": 355,
+      "line": 361,
       "modifiers": [],
       "description": {
         "en": "Return the next representable floating value toward the target.",
@@ -5106,7 +5106,7 @@
       "qualified": "Std::Math::Sin",
       "signature": "fn Sin(value: f32) -> f32",
       "visibility": "public",
-      "line": 358,
+      "line": 364,
       "modifiers": [],
       "description": {
         "en": "Compute sine of the supplied radian angle.",
@@ -5150,7 +5150,7 @@
       "qualified": "Std::Math::Sin",
       "signature": "fn Sin(value: f64) -> f64",
       "visibility": "public",
-      "line": 361,
+      "line": 367,
       "modifiers": [],
       "description": {
         "en": "Compute sine of the supplied radian angle.",
@@ -5194,7 +5194,7 @@
       "qualified": "Std::Math::Cos",
       "signature": "fn Cos(value: f32) -> f32",
       "visibility": "public",
-      "line": 364,
+      "line": 370,
       "modifiers": [],
       "description": {
         "en": "Compute cosine of the supplied radian angle.",
@@ -5238,7 +5238,7 @@
       "qualified": "Std::Math::Cos",
       "signature": "fn Cos(value: f64) -> f64",
       "visibility": "public",
-      "line": 367,
+      "line": 373,
       "modifiers": [],
       "description": {
         "en": "Compute cosine of the supplied radian angle.",
@@ -5282,7 +5282,7 @@
       "qualified": "Std::Math::Tan",
       "signature": "fn Tan(value: f32) -> f32",
       "visibility": "public",
-      "line": 370,
+      "line": 376,
       "modifiers": [],
       "description": {
         "en": "Compute tangent of the supplied radian angle.",
@@ -5326,7 +5326,7 @@
       "qualified": "Std::Math::Tan",
       "signature": "fn Tan(value: f64) -> f64",
       "visibility": "public",
-      "line": 373,
+      "line": 379,
       "modifiers": [],
       "description": {
         "en": "Compute tangent of the supplied radian angle.",
@@ -5370,7 +5370,7 @@
       "qualified": "Std::Math::Asin",
       "signature": "fn Asin(value: f32) -> f32",
       "visibility": "public",
-      "line": 376,
+      "line": 382,
       "modifiers": [],
       "description": {
         "en": "Compute inverse sine with radian result.",
@@ -5414,7 +5414,7 @@
       "qualified": "Std::Math::Asin",
       "signature": "fn Asin(value: f64) -> f64",
       "visibility": "public",
-      "line": 379,
+      "line": 385,
       "modifiers": [],
       "description": {
         "en": "Compute inverse sine with radian result.",
@@ -5458,7 +5458,7 @@
       "qualified": "Std::Math::Acos",
       "signature": "fn Acos(value: f32) -> f32",
       "visibility": "public",
-      "line": 382,
+      "line": 388,
       "modifiers": [],
       "description": {
         "en": "Compute inverse cosine with radian result.",
@@ -5502,7 +5502,7 @@
       "qualified": "Std::Math::Acos",
       "signature": "fn Acos(value: f64) -> f64",
       "visibility": "public",
-      "line": 385,
+      "line": 391,
       "modifiers": [],
       "description": {
         "en": "Compute inverse cosine with radian result.",
@@ -5546,7 +5546,7 @@
       "qualified": "Std::Math::Atan",
       "signature": "fn Atan(value: f32) -> f32",
       "visibility": "public",
-      "line": 388,
+      "line": 394,
       "modifiers": [],
       "description": {
         "en": "Compute inverse tangent with radian result.",
@@ -5590,7 +5590,7 @@
       "qualified": "Std::Math::Atan",
       "signature": "fn Atan(value: f64) -> f64",
       "visibility": "public",
-      "line": 391,
+      "line": 397,
       "modifiers": [],
       "description": {
         "en": "Compute inverse tangent with radian result.",
@@ -5634,7 +5634,7 @@
       "qualified": "Std::Math::Atan2",
       "signature": "fn Atan2(y: f32, x: f32) -> f32",
       "visibility": "public",
-      "line": 394,
+      "line": 400,
       "modifiers": [],
       "description": {
         "en": "Compute a quadrant-aware radian angle from the declared coordinate order.",
@@ -5689,7 +5689,7 @@
       "qualified": "Std::Math::Atan2",
       "signature": "fn Atan2(y: f64, x: f64) -> f64",
       "visibility": "public",
-      "line": 397,
+      "line": 403,
       "modifiers": [],
       "description": {
         "en": "Compute a quadrant-aware radian angle from the declared coordinate order.",
@@ -5744,7 +5744,7 @@
       "qualified": "Std::Math::Exp",
       "signature": "fn Exp(value: f32) -> f32",
       "visibility": "public",
-      "line": 400,
+      "line": 406,
       "modifiers": [],
       "description": {
         "en": "Compute the exponential with base e.",
@@ -5788,7 +5788,7 @@
       "qualified": "Std::Math::Exp",
       "signature": "fn Exp(value: f64) -> f64",
       "visibility": "public",
-      "line": 403,
+      "line": 409,
       "modifiers": [],
       "description": {
         "en": "Compute the exponential with base e.",
@@ -5832,7 +5832,7 @@
       "qualified": "Std::Math::Exp2",
       "signature": "fn Exp2(value: f32) -> f32",
       "visibility": "public",
-      "line": 406,
+      "line": 412,
       "modifiers": [],
       "description": {
         "en": "Compute the base-two exponential.",
@@ -5876,7 +5876,7 @@
       "qualified": "Std::Math::Exp2",
       "signature": "fn Exp2(value: f64) -> f64",
       "visibility": "public",
-      "line": 409,
+      "line": 415,
       "modifiers": [],
       "description": {
         "en": "Compute the base-two exponential.",
@@ -5920,7 +5920,7 @@
       "qualified": "Std::Math::Expm1",
       "signature": "fn Expm1(value: f32) -> f32",
       "visibility": "public",
-      "line": 412,
+      "line": 418,
       "modifiers": [],
       "description": {
         "en": "Compute exp(x)-1 using the dedicated operation.",
@@ -5964,7 +5964,7 @@
       "qualified": "Std::Math::Expm1",
       "signature": "fn Expm1(value: f64) -> f64",
       "visibility": "public",
-      "line": 415,
+      "line": 421,
       "modifiers": [],
       "description": {
         "en": "Compute exp(x)-1 using the dedicated operation.",
@@ -6008,7 +6008,7 @@
       "qualified": "Std::Math::Log",
       "signature": "fn Log(value: f32) -> f32",
       "visibility": "public",
-      "line": 418,
+      "line": 424,
       "modifiers": [],
       "description": {
         "en": "Compute the natural logarithm.",
@@ -6052,7 +6052,7 @@
       "qualified": "Std::Math::Log",
       "signature": "fn Log(value: f64) -> f64",
       "visibility": "public",
-      "line": 421,
+      "line": 427,
       "modifiers": [],
       "description": {
         "en": "Compute the natural logarithm.",
@@ -6096,7 +6096,7 @@
       "qualified": "Std::Math::Log2",
       "signature": "fn Log2(value: f32) -> f32",
       "visibility": "public",
-      "line": 424,
+      "line": 430,
       "modifiers": [],
       "description": {
         "en": "Compute the base-two logarithm.",
@@ -6140,7 +6140,7 @@
       "qualified": "Std::Math::Log2",
       "signature": "fn Log2(value: f64) -> f64",
       "visibility": "public",
-      "line": 427,
+      "line": 433,
       "modifiers": [],
       "description": {
         "en": "Compute the base-two logarithm.",
@@ -6184,7 +6184,7 @@
       "qualified": "Std::Math::Log10",
       "signature": "fn Log10(value: f32) -> f32",
       "visibility": "public",
-      "line": 430,
+      "line": 436,
       "modifiers": [],
       "description": {
         "en": "Compute the base-ten logarithm.",
@@ -6228,7 +6228,7 @@
       "qualified": "Std::Math::Log10",
       "signature": "fn Log10(value: f64) -> f64",
       "visibility": "public",
-      "line": 433,
+      "line": 439,
       "modifiers": [],
       "description": {
         "en": "Compute the base-ten logarithm.",
@@ -6272,7 +6272,7 @@
       "qualified": "Std::Math::Log1p",
       "signature": "fn Log1p(value: f32) -> f32",
       "visibility": "public",
-      "line": 436,
+      "line": 442,
       "modifiers": [],
       "description": {
         "en": "Compute log(1+x) using the dedicated operation.",
@@ -6316,7 +6316,7 @@
       "qualified": "Std::Math::Log1p",
       "signature": "fn Log1p(value: f64) -> f64",
       "visibility": "public",
-      "line": 439,
+      "line": 445,
       "modifiers": [],
       "description": {
         "en": "Compute log(1+x) using the dedicated operation.",
@@ -6360,7 +6360,7 @@
       "qualified": "Std::Math::Pow",
       "signature": "fn Pow(value: f32, power: f32) -> f32",
       "visibility": "public",
-      "line": 442,
+      "line": 448,
       "modifiers": [],
       "description": {
         "en": "Raise the base to the supplied exponent.",
@@ -6415,7 +6415,7 @@
       "qualified": "Std::Math::Pow",
       "signature": "fn Pow(value: f64, power: f64) -> f64",
       "visibility": "public",
-      "line": 445,
+      "line": 451,
       "modifiers": [],
       "description": {
         "en": "Raise the base to the supplied exponent.",
@@ -6470,7 +6470,7 @@
       "qualified": "Std::Math::Sqrt",
       "signature": "fn Sqrt(value: f32) -> f32",
       "visibility": "public",
-      "line": 448,
+      "line": 454,
       "modifiers": [],
       "description": {
         "en": "Compute the square root.",
@@ -6514,7 +6514,7 @@
       "qualified": "Std::Math::Sqrt",
       "signature": "fn Sqrt(value: f64) -> f64",
       "visibility": "public",
-      "line": 451,
+      "line": 457,
       "modifiers": [],
       "description": {
         "en": "Compute the square root.",
@@ -6558,7 +6558,7 @@
       "qualified": "Std::Math::Cbrt",
       "signature": "fn Cbrt(value: f32) -> f32",
       "visibility": "public",
-      "line": 454,
+      "line": 460,
       "modifiers": [],
       "description": {
         "en": "Compute the cube root.",
@@ -6602,7 +6602,7 @@
       "qualified": "Std::Math::Cbrt",
       "signature": "fn Cbrt(value: f64) -> f64",
       "visibility": "public",
-      "line": 457,
+      "line": 463,
       "modifiers": [],
       "description": {
         "en": "Compute the cube root.",
@@ -6646,7 +6646,7 @@
       "qualified": "Std::Math::Hypot",
       "signature": "fn Hypot(left: f32, right: f32) -> f32",
       "visibility": "public",
-      "line": 460,
+      "line": 466,
       "modifiers": [],
       "description": {
         "en": "Compute the hypotenuse from the supplied components.",
@@ -6701,7 +6701,7 @@
       "qualified": "Std::Math::Hypot",
       "signature": "fn Hypot(left: f64, right: f64) -> f64",
       "visibility": "public",
-      "line": 463,
+      "line": 469,
       "modifiers": [],
       "description": {
         "en": "Compute the hypotenuse from the supplied components.",
@@ -6756,7 +6756,7 @@
       "qualified": "Std::Math::Rsqrt",
       "signature": "fn Rsqrt(value: f32) -> f32",
       "visibility": "public",
-      "line": 466,
+      "line": 472,
       "modifiers": [],
       "description": {
         "en": "Compute reciprocal square root under the declared domain policy.",
@@ -6800,7 +6800,7 @@
       "qualified": "Std::Math::Rsqrt",
       "signature": "fn Rsqrt(value: f64) -> f64",
       "visibility": "public",
-      "line": 469,
+      "line": 475,
       "modifiers": [],
       "description": {
         "en": "Compute reciprocal square root under the declared domain policy.",
@@ -6844,7 +6844,7 @@
       "qualified": "Std::Math::FastRsqrt",
       "signature": "fn FastRsqrt(value: f32) -> f32",
       "visibility": "public",
-      "line": 472,
+      "line": 478,
       "modifiers": [],
       "description": {
         "en": "Compute the fast reciprocal-square-root approximation.",
@@ -6888,7 +6888,7 @@
       "qualified": "Std::Math::FastRsqrt",
       "signature": "fn FastRsqrt(value: f64) -> f64",
       "visibility": "public",
-      "line": 475,
+      "line": 481,
       "modifiers": [],
       "description": {
         "en": "Compute the fast reciprocal-square-root approximation.",
@@ -6932,7 +6932,7 @@
       "qualified": "Std::Math::FastSqrt",
       "signature": "fn FastSqrt(value: f32) -> f32",
       "visibility": "public",
-      "line": 478,
+      "line": 484,
       "modifiers": [],
       "description": {
         "en": "Compute the fast square-root approximation.",
@@ -6976,7 +6976,7 @@
       "qualified": "Std::Math::FastSqrt",
       "signature": "fn FastSqrt(value: f64) -> f64",
       "visibility": "public",
-      "line": 481,
+      "line": 487,
       "modifiers": [],
       "description": {
         "en": "Compute the fast square-root approximation.",
@@ -7020,7 +7020,7 @@
       "qualified": "Std::Math::FastCbrt",
       "signature": "fn FastCbrt(value: f32) -> f32",
       "visibility": "public",
-      "line": 484,
+      "line": 490,
       "modifiers": [],
       "description": {
         "en": "Compute the fast cube-root approximation.",
@@ -7064,7 +7064,7 @@
       "qualified": "Std::Math::FastCbrt",
       "signature": "fn FastCbrt(value: f64) -> f64",
       "visibility": "public",
-      "line": 487,
+      "line": 493,
       "modifiers": [],
       "description": {
         "en": "Compute the fast cube-root approximation.",
@@ -7108,7 +7108,7 @@
       "qualified": "Std::Math::Floor",
       "signature": "fn Floor(value: f32) -> f32",
       "visibility": "public",
-      "line": 490,
+      "line": 496,
       "modifiers": [],
       "description": {
         "en": "Round down to the next integral floating value/component.",
@@ -7152,7 +7152,7 @@
       "qualified": "Std::Math::Floor",
       "signature": "fn Floor(value: f64) -> f64",
       "visibility": "public",
-      "line": 493,
+      "line": 499,
       "modifiers": [],
       "description": {
         "en": "Round down to the next integral floating value/component.",
@@ -7196,7 +7196,7 @@
       "qualified": "Std::Math::Ceil",
       "signature": "fn Ceil(value: f32) -> f32",
       "visibility": "public",
-      "line": 496,
+      "line": 502,
       "modifiers": [],
       "description": {
         "en": "Round up to the next integral floating value/component.",
@@ -7240,7 +7240,7 @@
       "qualified": "Std::Math::Ceil",
       "signature": "fn Ceil(value: f64) -> f64",
       "visibility": "public",
-      "line": 499,
+      "line": 505,
       "modifiers": [],
       "description": {
         "en": "Round up to the next integral floating value/component.",
@@ -7284,7 +7284,7 @@
       "qualified": "Std::Math::Trunc",
       "signature": "fn Trunc(value: f32) -> f32",
       "visibility": "public",
-      "line": 502,
+      "line": 508,
       "modifiers": [],
       "description": {
         "en": "Discard the fractional part toward zero.",
@@ -7328,7 +7328,7 @@
       "qualified": "Std::Math::Trunc",
       "signature": "fn Trunc(value: f64) -> f64",
       "visibility": "public",
-      "line": 505,
+      "line": 511,
       "modifiers": [],
       "description": {
         "en": "Discard the fractional part toward zero.",
@@ -7372,7 +7372,7 @@
       "qualified": "Std::Math::Round",
       "signature": "fn Round(value: f32) -> f32",
       "visibility": "public",
-      "line": 508,
+      "line": 514,
       "modifiers": [],
       "description": {
         "en": "Round using the declared nearest-integer policy.",
@@ -7416,7 +7416,7 @@
       "qualified": "Std::Math::Round",
       "signature": "fn Round(value: f64) -> f64",
       "visibility": "public",
-      "line": 511,
+      "line": 517,
       "modifiers": [],
       "description": {
         "en": "Round using the declared nearest-integer policy.",
@@ -7460,7 +7460,7 @@
       "qualified": "Std::Math::NearbyInt",
       "signature": "fn NearbyInt(value: f32) -> f32",
       "visibility": "public",
-      "line": 514,
+      "line": 520,
       "modifiers": [],
       "description": {
         "en": "Round to a nearby integral floating value under the runtime rounding mode.",
@@ -7504,7 +7504,7 @@
       "qualified": "Std::Math::NearbyInt",
       "signature": "fn NearbyInt(value: f64) -> f64",
       "visibility": "public",
-      "line": 517,
+      "line": 523,
       "modifiers": [],
       "description": {
         "en": "Round to a nearby integral floating value under the runtime rounding mode.",
@@ -7548,7 +7548,7 @@
       "qualified": "Std::Math::Fmod",
       "signature": "fn Fmod(left: f32, right: f32) -> f32",
       "visibility": "public",
-      "line": 520,
+      "line": 526,
       "modifiers": [],
       "description": {
         "en": "Compute floating remainder under fmod semantics.",
@@ -7603,7 +7603,7 @@
       "qualified": "Std::Math::Fmod",
       "signature": "fn Fmod(left: f64, right: f64) -> f64",
       "visibility": "public",
-      "line": 523,
+      "line": 529,
       "modifiers": [],
       "description": {
         "en": "Compute floating remainder under fmod semantics.",
@@ -7658,7 +7658,7 @@
       "qualified": "Std::Math::Remainder",
       "signature": "fn Remainder(left: f32, right: f32) -> f32",
       "visibility": "public",
-      "line": 526,
+      "line": 532,
       "modifiers": [],
       "description": {
         "en": "Compute floating remainder under the distinct remainder operation.",
@@ -7713,7 +7713,7 @@
       "qualified": "Std::Math::Remainder",
       "signature": "fn Remainder(left: f64, right: f64) -> f64",
       "visibility": "public",
-      "line": 529,
+      "line": 535,
       "modifiers": [],
       "description": {
         "en": "Compute floating remainder under the distinct remainder operation.",
@@ -7768,7 +7768,7 @@
       "qualified": "Std::Math::Fdim",
       "signature": "fn Fdim(left: f32, right: f32) -> f32",
       "visibility": "public",
-      "line": 532,
+      "line": 538,
       "modifiers": [],
       "description": {
         "en": "Compute the positive floating difference.",
@@ -7823,7 +7823,7 @@
       "qualified": "Std::Math::Fdim",
       "signature": "fn Fdim(left: f64, right: f64) -> f64",
       "visibility": "public",
-      "line": 535,
+      "line": 541,
       "modifiers": [],
       "description": {
         "en": "Compute the positive floating difference.",
@@ -7878,7 +7878,7 @@
       "qualified": "Std::Math::Fma",
       "signature": "fn Fma(a: f32, b: f32, c: f32) -> f32",
       "visibility": "public",
-      "line": 538,
+      "line": 544,
       "modifiers": [],
       "description": {
         "en": "Compute the fused multiply-add operation.",
@@ -7944,7 +7944,7 @@
       "qualified": "Std::Math::Fma",
       "signature": "fn Fma(a: f64, b: f64, c: f64) -> f64",
       "visibility": "public",
-      "line": 541,
+      "line": 547,
       "modifiers": [],
       "description": {
         "en": "Compute the fused multiply-add operation.",
@@ -8010,7 +8010,7 @@
       "qualified": "Std::Math::Fract",
       "signature": "fn Fract(value: f32) -> f32",
       "visibility": "public",
-      "line": 544,
+      "line": 550,
       "modifiers": [],
       "description": {
         "en": "Extract the fractional part under this operation's sign convention.",
@@ -8054,7 +8054,7 @@
       "qualified": "Std::Math::Fract",
       "signature": "fn Fract(value: f64) -> f64",
       "visibility": "public",
-      "line": 547,
+      "line": 553,
       "modifiers": [],
       "description": {
         "en": "Extract the fractional part under this operation's sign convention.",
@@ -8098,7 +8098,7 @@
       "qualified": "Std::Math::Lerp",
       "signature": "fn Lerp(start: f32, endValue: f32, t: f32) -> f32",
       "visibility": "public",
-      "line": 550,
+      "line": 556,
       "modifiers": [],
       "description": {
         "en": "Linearly interpolate without assuming the factor is clamped.",
@@ -8164,7 +8164,7 @@
       "qualified": "Std::Math::Lerp",
       "signature": "fn Lerp(start: f64, endValue: f64, t: f64) -> f64",
       "visibility": "public",
-      "line": 553,
+      "line": 559,
       "modifiers": [],
       "description": {
         "en": "Linearly interpolate without assuming the factor is clamped.",
@@ -8230,7 +8230,7 @@
       "qualified": "Std::Math::LerpClamped",
       "signature": "fn LerpClamped(start: f32, endValue: f32, t: f32) -> f32",
       "visibility": "public",
-      "line": 556,
+      "line": 562,
       "modifiers": [],
       "description": {
         "en": "Linearly interpolate using a clamped factor.",
@@ -8296,7 +8296,7 @@
       "qualified": "Std::Math::LerpClamped",
       "signature": "fn LerpClamped(start: f64, endValue: f64, t: f64) -> f64",
       "visibility": "public",
-      "line": 559,
+      "line": 565,
       "modifiers": [],
       "description": {
         "en": "Linearly interpolate using a clamped factor.",
@@ -8362,7 +8362,7 @@
       "qualified": "Std::Math::InvLerp",
       "signature": "fn InvLerp(start: f32, endValue: f32, value: f32) -> f32",
       "visibility": "public",
-      "line": 562,
+      "line": 568,
       "modifiers": [],
       "description": {
         "en": "Find the interpolation factor between the supplied bounds.",
@@ -8428,7 +8428,7 @@
       "qualified": "Std::Math::InvLerp",
       "signature": "fn InvLerp(start: f64, endValue: f64, value: f64) -> f64",
       "visibility": "public",
-      "line": 565,
+      "line": 571,
       "modifiers": [],
       "description": {
         "en": "Find the interpolation factor between the supplied bounds.",
@@ -8494,7 +8494,7 @@
       "qualified": "Std::Math::InvLerpClamped",
       "signature": "fn InvLerpClamped(start: f32, endValue: f32, value: f32) -> f32",
       "visibility": "public",
-      "line": 568,
+      "line": 574,
       "modifiers": [],
       "description": {
         "en": "Find and clamp the interpolation factor.",
@@ -8560,7 +8560,7 @@
       "qualified": "Std::Math::InvLerpClamped",
       "signature": "fn InvLerpClamped(start: f64, endValue: f64, value: f64) -> f64",
       "visibility": "public",
-      "line": 571,
+      "line": 577,
       "modifiers": [],
       "description": {
         "en": "Find and clamp the interpolation factor.",
@@ -8626,7 +8626,7 @@
       "qualified": "Std::Math::Remap",
       "signature": "fn Remap(value: f32, inputMin: f32, inputMax: f32, outputMin: f32, outputMax: f32) -> f32",
       "visibility": "public",
-      "line": 574,
+      "line": 580,
       "modifiers": [],
       "description": {
         "en": "Map a value between the declared source/destination intervals.",
@@ -8714,7 +8714,7 @@
       "qualified": "Std::Math::Remap",
       "signature": "fn Remap(value: f64, inputMin: f64, inputMax: f64, outputMin: f64, outputMax: f64) -> f64",
       "visibility": "public",
-      "line": 577,
+      "line": 583,
       "modifiers": [],
       "description": {
         "en": "Map a value between the declared source/destination intervals.",
@@ -8802,7 +8802,7 @@
       "qualified": "Std::Math::RemapClamped",
       "signature": "fn RemapClamped(value: f32, inputMin: f32, inputMax: f32, outputMin: f32, outputMax: f32) -> f32",
       "visibility": "public",
-      "line": 580,
+      "line": 586,
       "modifiers": [],
       "description": {
         "en": "Remap using the bounded interpolation policy.",
@@ -8890,7 +8890,7 @@
       "qualified": "Std::Math::RemapClamped",
       "signature": "fn RemapClamped(value: f64, inputMin: f64, inputMax: f64, outputMin: f64, outputMax: f64) -> f64",
       "visibility": "public",
-      "line": 583,
+      "line": 589,
       "modifiers": [],
       "description": {
         "en": "Remap using the bounded interpolation policy.",
@@ -8978,7 +8978,7 @@
       "qualified": "Std::Math::SmoothStep",
       "signature": "fn SmoothStep(edge0: f32, edge1: f32, value: f32) -> f32",
       "visibility": "public",
-      "line": 586,
+      "line": 592,
       "modifiers": [],
       "description": {
         "en": "Compute the smooth-step interpolation curve.",
@@ -9044,7 +9044,7 @@
       "qualified": "Std::Math::SmoothStep",
       "signature": "fn SmoothStep(edge0: f64, edge1: f64, value: f64) -> f64",
       "visibility": "public",
-      "line": 589,
+      "line": 595,
       "modifiers": [],
       "description": {
         "en": "Compute the smooth-step interpolation curve.",
@@ -9110,7 +9110,7 @@
       "qualified": "Std::Math::SmootherStep",
       "signature": "fn SmootherStep(edge0: f32, edge1: f32, value: f32) -> f32",
       "visibility": "public",
-      "line": 592,
+      "line": 598,
       "modifiers": [],
       "description": {
         "en": "Compute the smoother-step interpolation curve.",
@@ -9176,7 +9176,7 @@
       "qualified": "Std::Math::SmootherStep",
       "signature": "fn SmootherStep(edge0: f64, edge1: f64, value: f64) -> f64",
       "visibility": "public",
-      "line": 595,
+      "line": 601,
       "modifiers": [],
       "description": {
         "en": "Compute the smoother-step interpolation curve.",
@@ -9242,7 +9242,7 @@
       "qualified": "Std::Math::Step",
       "signature": "fn Step(edge: f32, value: f32) -> f32",
       "visibility": "public",
-      "line": 598,
+      "line": 604,
       "modifiers": [],
       "description": {
         "en": "Select the step-function side of the supplied edge.",
@@ -9297,7 +9297,7 @@
       "qualified": "Std::Math::Step",
       "signature": "fn Step(edge: f64, value: f64) -> f64",
       "visibility": "public",
-      "line": 601,
+      "line": 607,
       "modifiers": [],
       "description": {
         "en": "Select the step-function side of the supplied edge.",
@@ -9352,7 +9352,7 @@
       "qualified": "Std::Math::DegToRad",
       "signature": "fn DegToRad(value: f32) -> f32",
       "visibility": "public",
-      "line": 604,
+      "line": 610,
       "modifiers": [],
       "description": {
         "en": "Convert degrees to radians.",
@@ -9396,7 +9396,7 @@
       "qualified": "Std::Math::DegToRad",
       "signature": "fn DegToRad(value: f64) -> f64",
       "visibility": "public",
-      "line": 607,
+      "line": 613,
       "modifiers": [],
       "description": {
         "en": "Convert degrees to radians.",
@@ -9440,7 +9440,7 @@
       "qualified": "Std::Math::RadToDeg",
       "signature": "fn RadToDeg(value: f32) -> f32",
       "visibility": "public",
-      "line": 610,
+      "line": 616,
       "modifiers": [],
       "description": {
         "en": "Convert radians to degrees.",
@@ -9484,7 +9484,7 @@
       "qualified": "Std::Math::RadToDeg",
       "signature": "fn RadToDeg(value: f64) -> f64",
       "visibility": "public",
-      "line": 613,
+      "line": 619,
       "modifiers": [],
       "description": {
         "en": "Convert radians to degrees.",
@@ -9528,7 +9528,7 @@
       "qualified": "Std::Math::NormalizeAngleRad",
       "signature": "fn NormalizeAngleRad(value: f32) -> f32",
       "visibility": "public",
-      "line": 616,
+      "line": 622,
       "modifiers": [],
       "description": {
         "en": "Wrap a radian angle into the operation's canonical interval.",
@@ -9572,7 +9572,7 @@
       "qualified": "Std::Math::NormalizeAngleRad",
       "signature": "fn NormalizeAngleRad(value: f64) -> f64",
       "visibility": "public",
-      "line": 619,
+      "line": 625,
       "modifiers": [],
       "description": {
         "en": "Wrap a radian angle into the operation's canonical interval.",
@@ -9616,7 +9616,7 @@
       "qualified": "Std::Math::NormalizeAngleDeg",
       "signature": "fn NormalizeAngleDeg(value: f32) -> f32",
       "visibility": "public",
-      "line": 622,
+      "line": 628,
       "modifiers": [],
       "description": {
         "en": "Wrap a degree angle into the operation's canonical interval.",
@@ -9660,7 +9660,7 @@
       "qualified": "Std::Math::NormalizeAngleDeg",
       "signature": "fn NormalizeAngleDeg(value: f64) -> f64",
       "visibility": "public",
-      "line": 625,
+      "line": 631,
       "modifiers": [],
       "description": {
         "en": "Wrap a degree angle into the operation's canonical interval.",
@@ -9704,7 +9704,7 @@
       "qualified": "Std::Math::DeltaAngleRad",
       "signature": "fn DeltaAngleRad(fromValue: f32, toValue: f32) -> f32",
       "visibility": "public",
-      "line": 628,
+      "line": 634,
       "modifiers": [],
       "description": {
         "en": "Compute the wrapped difference between radian angles.",
@@ -9759,7 +9759,7 @@
       "qualified": "Std::Math::DeltaAngleRad",
       "signature": "fn DeltaAngleRad(fromValue: f64, toValue: f64) -> f64",
       "visibility": "public",
-      "line": 631,
+      "line": 637,
       "modifiers": [],
       "description": {
         "en": "Compute the wrapped difference between radian angles.",
@@ -9814,7 +9814,7 @@
       "qualified": "Std::Math::DeltaAngleDeg",
       "signature": "fn DeltaAngleDeg(fromValue: f32, toValue: f32) -> f32",
       "visibility": "public",
-      "line": 634,
+      "line": 640,
       "modifiers": [],
       "description": {
         "en": "Compute the wrapped difference between degree angles.",
@@ -9869,7 +9869,7 @@
       "qualified": "Std::Math::DeltaAngleDeg",
       "signature": "fn DeltaAngleDeg(fromValue: f64, toValue: f64) -> f64",
       "visibility": "public",
-      "line": 637,
+      "line": 643,
       "modifiers": [],
       "description": {
         "en": "Compute the wrapped difference between degree angles.",
@@ -9924,7 +9924,7 @@
       "qualified": "Std::Math::Wrap",
       "signature": "fn Wrap(value: f32, period: f32) -> f32",
       "visibility": "public",
-      "line": 640,
+      "line": 646,
       "modifiers": [],
       "description": {
         "en": "Wrap into the declared interval.",
@@ -9979,7 +9979,7 @@
       "qualified": "Std::Math::Wrap",
       "signature": "fn Wrap(value: f64, period: f64) -> f64",
       "visibility": "public",
-      "line": 643,
+      "line": 649,
       "modifiers": [],
       "description": {
         "en": "Wrap into the declared interval.",
@@ -10034,7 +10034,7 @@
       "qualified": "Std::Math::Repeat",
       "signature": "fn Repeat(value: f32, period: f32) -> f32",
       "visibility": "public",
-      "line": 646,
+      "line": 652,
       "modifiers": [],
       "description": {
         "en": "Wrap a scalar through the declared repetition interval.",
@@ -10089,7 +10089,7 @@
       "qualified": "Std::Math::Repeat",
       "signature": "fn Repeat(value: f64, period: f64) -> f64",
       "visibility": "public",
-      "line": 649,
+      "line": 655,
       "modifiers": [],
       "description": {
         "en": "Wrap a scalar through the declared repetition interval.",
@@ -10144,7 +10144,7 @@
       "qualified": "Std::Math::PingPong",
       "signature": "fn PingPong(value: f32, length: f32) -> f32",
       "visibility": "public",
-      "line": 652,
+      "line": 658,
       "modifiers": [],
       "description": {
         "en": "Alternate direction within the bounded repetition interval.",
@@ -10199,7 +10199,7 @@
       "qualified": "Std::Math::PingPong",
       "signature": "fn PingPong(value: f64, length: f64) -> f64",
       "visibility": "public",
-      "line": 655,
+      "line": 661,
       "modifiers": [],
       "description": {
         "en": "Alternate direction within the bounded repetition interval.",
@@ -10254,7 +10254,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 658,
+      "line": 664,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10309,7 +10309,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 661,
+      "line": 667,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10364,7 +10364,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 664,
+      "line": 670,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10419,7 +10419,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 667,
+      "line": 673,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10474,7 +10474,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 670,
+      "line": 676,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10529,7 +10529,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 673,
+      "line": 679,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10584,7 +10584,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 676,
+      "line": 682,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10639,7 +10639,7 @@
       "qualified": "Std::Math::Gcd",
       "signature": "fn Gcd(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 679,
+      "line": 685,
       "modifiers": [],
       "description": {
         "en": "Compute greatest common divisor.",
@@ -10694,7 +10694,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 682,
+      "line": 688,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -10749,7 +10749,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 685,
+      "line": 691,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -10804,7 +10804,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 688,
+      "line": 694,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -10859,7 +10859,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 691,
+      "line": 697,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -10914,7 +10914,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 694,
+      "line": 700,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -10969,7 +10969,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 697,
+      "line": 703,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -11024,7 +11024,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 700,
+      "line": 706,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -11079,7 +11079,7 @@
       "qualified": "Std::Math::Lcm",
       "signature": "fn Lcm(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 703,
+      "line": 709,
       "modifiers": [],
       "description": {
         "en": "Compute least common multiple.",
@@ -11134,7 +11134,7 @@
       "qualified": "Std::Math::PopCount",
       "signature": "fn PopCount(value: u8) -> u8",
       "visibility": "public",
-      "line": 706,
+      "line": 712,
       "modifiers": [],
       "description": {
         "en": "Count set bits in the integer width.",
@@ -11178,7 +11178,7 @@
       "qualified": "Std::Math::PopCount",
       "signature": "fn PopCount(value: u16) -> u16",
       "visibility": "public",
-      "line": 709,
+      "line": 715,
       "modifiers": [],
       "description": {
         "en": "Count set bits in the integer width.",
@@ -11222,7 +11222,7 @@
       "qualified": "Std::Math::PopCount",
       "signature": "fn PopCount(value: u32) -> u32",
       "visibility": "public",
-      "line": 712,
+      "line": 718,
       "modifiers": [],
       "description": {
         "en": "Count set bits in the integer width.",
@@ -11266,7 +11266,7 @@
       "qualified": "Std::Math::PopCount",
       "signature": "fn PopCount(value: u64) -> u64",
       "visibility": "public",
-      "line": 715,
+      "line": 721,
       "modifiers": [],
       "description": {
         "en": "Count set bits in the integer width.",
@@ -11310,7 +11310,7 @@
       "qualified": "Std::Math::CountLeadingZeros",
       "signature": "fn CountLeadingZeros(value: u8) -> u8",
       "visibility": "public",
-      "line": 718,
+      "line": 724,
       "modifiers": [],
       "description": {
         "en": "Count leading zero bits under the zero-input contract.",
@@ -11354,7 +11354,7 @@
       "qualified": "Std::Math::CountLeadingZeros",
       "signature": "fn CountLeadingZeros(value: u16) -> u16",
       "visibility": "public",
-      "line": 721,
+      "line": 727,
       "modifiers": [],
       "description": {
         "en": "Count leading zero bits under the zero-input contract.",
@@ -11398,7 +11398,7 @@
       "qualified": "Std::Math::CountLeadingZeros",
       "signature": "fn CountLeadingZeros(value: u32) -> u32",
       "visibility": "public",
-      "line": 724,
+      "line": 730,
       "modifiers": [],
       "description": {
         "en": "Count leading zero bits under the zero-input contract.",
@@ -11442,7 +11442,7 @@
       "qualified": "Std::Math::CountLeadingZeros",
       "signature": "fn CountLeadingZeros(value: u64) -> u64",
       "visibility": "public",
-      "line": 727,
+      "line": 733,
       "modifiers": [],
       "description": {
         "en": "Count leading zero bits under the zero-input contract.",
@@ -11486,7 +11486,7 @@
       "qualified": "Std::Math::CountTrailingZeros",
       "signature": "fn CountTrailingZeros(value: u8) -> u8",
       "visibility": "public",
-      "line": 730,
+      "line": 736,
       "modifiers": [],
       "description": {
         "en": "Count trailing zero bits under the zero-input contract.",
@@ -11530,7 +11530,7 @@
       "qualified": "Std::Math::CountTrailingZeros",
       "signature": "fn CountTrailingZeros(value: u16) -> u16",
       "visibility": "public",
-      "line": 733,
+      "line": 739,
       "modifiers": [],
       "description": {
         "en": "Count trailing zero bits under the zero-input contract.",
@@ -11574,7 +11574,7 @@
       "qualified": "Std::Math::CountTrailingZeros",
       "signature": "fn CountTrailingZeros(value: u32) -> u32",
       "visibility": "public",
-      "line": 736,
+      "line": 742,
       "modifiers": [],
       "description": {
         "en": "Count trailing zero bits under the zero-input contract.",
@@ -11618,7 +11618,7 @@
       "qualified": "Std::Math::CountTrailingZeros",
       "signature": "fn CountTrailingZeros(value: u64) -> u64",
       "visibility": "public",
-      "line": 739,
+      "line": 745,
       "modifiers": [],
       "description": {
         "en": "Count trailing zero bits under the zero-input contract.",
@@ -11662,7 +11662,7 @@
       "qualified": "Std::Math::RotateLeft",
       "signature": "fn RotateLeft(value: u8, amount: u8) -> u8",
       "visibility": "public",
-      "line": 742,
+      "line": 748,
       "modifiers": [],
       "description": {
         "en": "Rotate bits left within the declared width.",
@@ -11717,7 +11717,7 @@
       "qualified": "Std::Math::RotateLeft",
       "signature": "fn RotateLeft(value: u16, amount: u16) -> u16",
       "visibility": "public",
-      "line": 745,
+      "line": 751,
       "modifiers": [],
       "description": {
         "en": "Rotate bits left within the declared width.",
@@ -11772,7 +11772,7 @@
       "qualified": "Std::Math::RotateLeft",
       "signature": "fn RotateLeft(value: u32, amount: u32) -> u32",
       "visibility": "public",
-      "line": 748,
+      "line": 754,
       "modifiers": [],
       "description": {
         "en": "Rotate bits left within the declared width.",
@@ -11827,7 +11827,7 @@
       "qualified": "Std::Math::RotateLeft",
       "signature": "fn RotateLeft(value: u64, amount: u64) -> u64",
       "visibility": "public",
-      "line": 751,
+      "line": 757,
       "modifiers": [],
       "description": {
         "en": "Rotate bits left within the declared width.",
@@ -11882,7 +11882,7 @@
       "qualified": "Std::Math::RotateRight",
       "signature": "fn RotateRight(value: u8, amount: u8) -> u8",
       "visibility": "public",
-      "line": 754,
+      "line": 760,
       "modifiers": [],
       "description": {
         "en": "Rotate bits right within the declared width.",
@@ -11937,7 +11937,7 @@
       "qualified": "Std::Math::RotateRight",
       "signature": "fn RotateRight(value: u16, amount: u16) -> u16",
       "visibility": "public",
-      "line": 757,
+      "line": 763,
       "modifiers": [],
       "description": {
         "en": "Rotate bits right within the declared width.",
@@ -11992,7 +11992,7 @@
       "qualified": "Std::Math::RotateRight",
       "signature": "fn RotateRight(value: u32, amount: u32) -> u32",
       "visibility": "public",
-      "line": 760,
+      "line": 766,
       "modifiers": [],
       "description": {
         "en": "Rotate bits right within the declared width.",
@@ -12047,7 +12047,7 @@
       "qualified": "Std::Math::RotateRight",
       "signature": "fn RotateRight(value: u64, amount: u64) -> u64",
       "visibility": "public",
-      "line": 763,
+      "line": 769,
       "modifiers": [],
       "description": {
         "en": "Rotate bits right within the declared width.",
@@ -12102,7 +12102,7 @@
       "qualified": "Std::Math::NextPowerOfTwo",
       "signature": "fn NextPowerOfTwo(value: u8) -> u8",
       "visibility": "public",
-      "line": 766,
+      "line": 772,
       "modifiers": [],
       "description": {
         "en": "Find the next power-of-two boundary under the overflow policy.",
@@ -12146,7 +12146,7 @@
       "qualified": "Std::Math::NextPowerOfTwo",
       "signature": "fn NextPowerOfTwo(value: u16) -> u16",
       "visibility": "public",
-      "line": 769,
+      "line": 775,
       "modifiers": [],
       "description": {
         "en": "Find the next power-of-two boundary under the overflow policy.",
@@ -12190,7 +12190,7 @@
       "qualified": "Std::Math::NextPowerOfTwo",
       "signature": "fn NextPowerOfTwo(value: u32) -> u32",
       "visibility": "public",
-      "line": 772,
+      "line": 778,
       "modifiers": [],
       "description": {
         "en": "Find the next power-of-two boundary under the overflow policy.",
@@ -12234,7 +12234,7 @@
       "qualified": "Std::Math::NextPowerOfTwo",
       "signature": "fn NextPowerOfTwo(value: u64) -> u64",
       "visibility": "public",
-      "line": 775,
+      "line": 781,
       "modifiers": [],
       "description": {
         "en": "Find the next power-of-two boundary under the overflow policy.",
@@ -12278,7 +12278,7 @@
       "qualified": "Std::Math::PrevPowerOfTwo",
       "signature": "fn PrevPowerOfTwo(value: u8) -> u8",
       "visibility": "public",
-      "line": 778,
+      "line": 784,
       "modifiers": [],
       "description": {
         "en": "Find the previous power-of-two boundary.",
@@ -12322,7 +12322,7 @@
       "qualified": "Std::Math::PrevPowerOfTwo",
       "signature": "fn PrevPowerOfTwo(value: u16) -> u16",
       "visibility": "public",
-      "line": 781,
+      "line": 787,
       "modifiers": [],
       "description": {
         "en": "Find the previous power-of-two boundary.",
@@ -12366,7 +12366,7 @@
       "qualified": "Std::Math::PrevPowerOfTwo",
       "signature": "fn PrevPowerOfTwo(value: u32) -> u32",
       "visibility": "public",
-      "line": 784,
+      "line": 790,
       "modifiers": [],
       "description": {
         "en": "Find the previous power-of-two boundary.",
@@ -12410,7 +12410,7 @@
       "qualified": "Std::Math::PrevPowerOfTwo",
       "signature": "fn PrevPowerOfTwo(value: u64) -> u64",
       "visibility": "public",
-      "line": 787,
+      "line": 793,
       "modifiers": [],
       "description": {
         "en": "Find the previous power-of-two boundary.",
@@ -12454,7 +12454,7 @@
       "qualified": "Std::Math::IsPowerOfTwo",
       "signature": "fn IsPowerOfTwo(value: u8) -> bool",
       "visibility": "public",
-      "line": 790,
+      "line": 796,
       "modifiers": [],
       "description": {
         "en": "Test whether the value is a power of two.",
@@ -12498,7 +12498,7 @@
       "qualified": "Std::Math::IsPowerOfTwo",
       "signature": "fn IsPowerOfTwo(value: u16) -> bool",
       "visibility": "public",
-      "line": 793,
+      "line": 799,
       "modifiers": [],
       "description": {
         "en": "Test whether the value is a power of two.",
@@ -12542,7 +12542,7 @@
       "qualified": "Std::Math::IsPowerOfTwo",
       "signature": "fn IsPowerOfTwo(value: u32) -> bool",
       "visibility": "public",
-      "line": 796,
+      "line": 802,
       "modifiers": [],
       "description": {
         "en": "Test whether the value is a power of two.",
@@ -12586,7 +12586,7 @@
       "qualified": "Std::Math::IsPowerOfTwo",
       "signature": "fn IsPowerOfTwo(value: u64) -> bool",
       "visibility": "public",
-      "line": 799,
+      "line": 805,
       "modifiers": [],
       "description": {
         "en": "Test whether the value is a power of two.",
@@ -12630,7 +12630,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: i8) -> bool",
       "visibility": "public",
-      "line": 803,
+      "line": 808,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12674,7 +12674,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: i16) -> bool",
       "visibility": "public",
-      "line": 806,
+      "line": 811,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12718,7 +12718,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: i32) -> bool",
       "visibility": "public",
-      "line": 809,
+      "line": 814,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12762,7 +12762,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: i64) -> bool",
       "visibility": "public",
-      "line": 812,
+      "line": 817,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12806,7 +12806,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: u8) -> bool",
       "visibility": "public",
-      "line": 815,
+      "line": 820,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12850,7 +12850,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: u16) -> bool",
       "visibility": "public",
-      "line": 818,
+      "line": 823,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12894,7 +12894,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: u32) -> bool",
       "visibility": "public",
-      "line": 821,
+      "line": 826,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12938,7 +12938,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: u64) -> bool",
       "visibility": "public",
-      "line": 824,
+      "line": 829,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -12982,7 +12982,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: isize) -> bool",
       "visibility": "public",
-      "line": 826,
+      "line": 831,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -13026,7 +13026,7 @@
       "qualified": "Std::Math::IsEven",
       "signature": "fn IsEven(value: usize) -> bool",
       "visibility": "public",
-      "line": 830,
+      "line": 836,
       "modifiers": [],
       "description": {
         "en": "Test even integer parity.",
@@ -13070,7 +13070,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: i8) -> bool",
       "visibility": "public",
-      "line": 835,
+      "line": 842,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13114,7 +13114,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: i16) -> bool",
       "visibility": "public",
-      "line": 838,
+      "line": 845,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13158,7 +13158,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: i32) -> bool",
       "visibility": "public",
-      "line": 841,
+      "line": 848,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13202,7 +13202,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: i64) -> bool",
       "visibility": "public",
-      "line": 844,
+      "line": 851,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13246,7 +13246,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: u8) -> bool",
       "visibility": "public",
-      "line": 847,
+      "line": 854,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13290,7 +13290,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: u16) -> bool",
       "visibility": "public",
-      "line": 850,
+      "line": 857,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13334,7 +13334,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: u32) -> bool",
       "visibility": "public",
-      "line": 853,
+      "line": 860,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13378,7 +13378,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: u64) -> bool",
       "visibility": "public",
-      "line": 856,
+      "line": 863,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13422,7 +13422,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: isize) -> bool",
       "visibility": "public",
-      "line": 858,
+      "line": 865,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13466,7 +13466,7 @@
       "qualified": "Std::Math::IsOdd",
       "signature": "fn IsOdd(value: usize) -> bool",
       "visibility": "public",
-      "line": 862,
+      "line": 870,
       "modifiers": [],
       "description": {
         "en": "Test odd integer parity.",
@@ -13510,7 +13510,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 867,
+      "line": 876,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13565,7 +13565,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 870,
+      "line": 879,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13620,7 +13620,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 873,
+      "line": 882,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13675,7 +13675,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 876,
+      "line": 885,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13730,7 +13730,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 879,
+      "line": 888,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13785,7 +13785,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 882,
+      "line": 891,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13840,7 +13840,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 885,
+      "line": 894,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13895,7 +13895,7 @@
       "qualified": "Std::Math::SaturatingAdd",
       "signature": "fn SaturatingAdd(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 888,
+      "line": 897,
       "modifiers": [],
       "description": {
         "en": "Add and clamp overflow to the type's bounds.",
@@ -13950,7 +13950,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 891,
+      "line": 900,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14005,7 +14005,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 894,
+      "line": 903,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14060,7 +14060,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 897,
+      "line": 906,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14115,7 +14115,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 900,
+      "line": 909,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14170,7 +14170,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 903,
+      "line": 912,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14225,7 +14225,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 906,
+      "line": 915,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14280,7 +14280,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 909,
+      "line": 918,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14335,7 +14335,7 @@
       "qualified": "Std::Math::SaturatingSub",
       "signature": "fn SaturatingSub(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 912,
+      "line": 921,
       "modifiers": [],
       "description": {
         "en": "Subtract and clamp overflow to the type's bounds.",
@@ -14390,7 +14390,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: i8, right: i8) -> i8",
       "visibility": "public",
-      "line": 915,
+      "line": 924,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -14445,7 +14445,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: i16, right: i16) -> i16",
       "visibility": "public",
-      "line": 918,
+      "line": 927,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -14500,7 +14500,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: i32, right: i32) -> i32",
       "visibility": "public",
-      "line": 921,
+      "line": 930,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -14555,7 +14555,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: i64, right: i64) -> i64",
       "visibility": "public",
-      "line": 924,
+      "line": 933,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -14610,7 +14610,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: u8, right: u8) -> u8",
       "visibility": "public",
-      "line": 927,
+      "line": 936,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -14665,7 +14665,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: u16, right: u16) -> u16",
       "visibility": "public",
-      "line": 930,
+      "line": 939,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -14720,7 +14720,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: u32, right: u32) -> u32",
       "visibility": "public",
-      "line": 933,
+      "line": 942,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",
@@ -14775,7 +14775,7 @@
       "qualified": "Std::Math::SaturatingMul",
       "signature": "fn SaturatingMul(left: u64, right: u64) -> u64",
       "visibility": "public",
-      "line": 936,
+      "line": 945,
       "modifiers": [],
       "description": {
         "en": "Multiply and clamp overflow to the type's bounds.",

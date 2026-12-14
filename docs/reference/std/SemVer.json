@@ -2,7 +2,7 @@
   "name": "SemVer",
   "baseline": "0.21.2",
   "sourcePath": "std/SemVer.wio",
-  "sourceSha256": "eb4436bdcc60821a98b0119e5a7a56be1dca55a1f05eb87c0643571fcf0601f1",
+  "sourceSha256": "27df462fcbbe75fcacf0f3945981ffcdce99ce40986c62c123b06d5092c42b5f",
   "overview": {
     "en": "Packed u64 semantic-version components, comparison, parsing and detailed semantic-version text.",
     "tr": "u64 içine paketlenen semantic version bileşenleri, karşılaştırma, parse ve ayrıntılı sürüm metni."
@@ -48,7 +48,7 @@
       "qualified": "Std::SemVer",
       "signature": "realm SemVer",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::SemVer::PartMask",
       "signature": "const PartMask: u64 = 2097151u64",
       "visibility": "public",
-      "line": 7,
+      "line": 9,
       "modifiers": [],
       "description": {
         "en": "Constant declaration; its exact type/value expression is part of the source contract.",
@@ -96,7 +96,7 @@
       "qualified": "Std::SemVer::Version",
       "signature": "component Version",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -120,8 +120,10 @@
       "qualified": "Std::SemVer::Version::packed",
       "signature": "packed: u64",
       "visibility": "public",
-      "line": 10,
-      "modifiers": [],
+      "line": 13,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -144,13 +146,15 @@
       "qualified": "Std::SemVer::Version::operator",
       "signature": "fn operator==(right: Version) -> bool",
       "visibility": "public",
-      "line": 12,
-      "modifiers": [],
+      "line": 15,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Apply the typed operator overload shown in this signature.",
         "tr": "İmzada gösterilen tür denetimli operatör overload'ını uygular."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -176,7 +180,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn operator==(right: Version) -> bool {\n return self.packed == right.packed; \n}",
+      "implementation": "fn operator==(right: Version) -> bool {\n                return self.packed == right.packed;\n            \n}",
       "usage": "// Use the operator shown in the signature with operands of its declared types."
     },
     {
@@ -188,13 +192,15 @@
       "qualified": "Std::SemVer::Version::operator",
       "signature": "fn operator!=(right: Version) -> bool",
       "visibility": "public",
-      "line": 13,
-      "modifiers": [],
+      "line": 20,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Apply the typed operator overload shown in this signature.",
         "tr": "İmzada gösterilen tür denetimli operatör overload'ını uygular."
       },
-      "attributes": "",
+      "attributes": "public",
       "ownerKind": "component",
       "ownerNative": false,
       "genericParameters": [],
@@ -220,7 +226,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn operator!=(right: Version) -> bool {\n return self.packed != right.packed; \n}",
+      "implementation": "fn operator!=(right: Version) -> bool {\n                return self.packed != right.packed;\n            \n}",
       "usage": "// Use the operator shown in the signature with operands of its declared types."
     },
     {
@@ -232,7 +238,7 @@
       "qualified": "Std::SemVer::SemanticVersion",
       "signature": "component SemanticVersion",
       "visibility": "public",
-      "line": 16,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -256,8 +262,10 @@
       "qualified": "Std::SemVer::SemanticVersion::core",
       "signature": "core: Version",
       "visibility": "public",
-      "line": 17,
-      "modifiers": [],
+      "line": 28,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -280,8 +288,10 @@
       "qualified": "Std::SemVer::SemanticVersion::prerelease",
       "signature": "prerelease: string",
       "visibility": "public",
-      "line": 18,
-      "modifiers": [],
+      "line": 29,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -304,8 +314,10 @@
       "qualified": "Std::SemVer::SemanticVersion::build",
       "signature": "build: string",
       "visibility": "public",
-      "line": 19,
-      "modifiers": [],
+      "line": 30,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -328,7 +340,7 @@
       "qualified": "Std::SemVer::Make",
       "signature": "fn Make(major: u64, minor: u64, patch: u64) -> Version",
       "visibility": "public",
-      "line": 22,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Construct a value after applying the helper's validation/default policy.",
@@ -394,7 +406,7 @@
       "qualified": "Std::SemVer::TryMake",
       "signature": "fn TryMake(major: u64, minor: u64, patch: u64) -> Std::Option<Version>",
       "visibility": "public",
-      "line": 31,
+      "line": 43,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Construct a value after applying the helper's validation/default policy. Inspect status and output parameters.",
@@ -448,7 +460,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn TryMake(major: u64, minor: u64, patch: u64) -> Std::Option<Version> {\n            if (major > PartMask or minor > PartMask or patch > PartMask) {\n                return Std::None<Version>();\n            }\n            return Std::Some<Version>(Make(major, minor, patch));\n        \n}",
+      "implementation": "fn TryMake(major: u64, minor: u64, patch: u64) -> Std::Option<Version> {\n            if (major > PartMask or minor > PartMask or patch > PartMask) return Std::None<Version>();\n            return Std::Some<Version>(Make(major, minor, patch));\n        \n}",
       "usage": "Std::SemVer::TryMake(major, minor, patch)"
     },
     {
@@ -460,7 +472,7 @@
       "qualified": "Std::SemVer::ParsePacked",
       "signature": "fn ParsePacked(value: string, packed: ref u64) -> bool",
       "visibility": "public",
-      "line": 39,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Parse text into the packed version representation.",
@@ -513,9 +525,9 @@
       "name": "ParseDetailedNative",
       "owner": "Std::SemVer",
       "qualified": "Std::SemVer::ParseDetailedNative",
-      "signature": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string) -> bool",
+      "signature": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string ) -> bool",
       "visibility": "public",
-      "line": 42,
+      "line": 53,
       "modifiers": [],
       "description": {
         "en": "Parse full semantic-version components including prerelease/build data.",
@@ -602,7 +614,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string) -> bool;",
+      "implementation": "fn ParseDetailedNative( value: string, major: ref u64, minor: ref u64, patch: ref u64, prerelease: ref string, build: ref string ) -> bool;",
       "usage": "Std::SemVer::ParseDetailedNative(value, major, minor, patch, prerelease, build)"
     },
     {
@@ -614,7 +626,7 @@
       "qualified": "Std::SemVer::CompareText",
       "signature": "fn CompareText(left: string, right: string) -> i32",
       "visibility": "public",
-      "line": 51,
+      "line": 63,
       "modifiers": [],
       "description": {
         "en": "Compare semantic-version text through semantic parsing, not lexical order.",
@@ -669,7 +681,7 @@
       "qualified": "Std::SemVer::Parse",
       "signature": "fn Parse(value: string) -> Std::Option<Version>",
       "visibility": "public",
-      "line": 53,
+      "line": 65,
       "modifiers": [],
       "description": {
         "en": "Validate and parse external text into the declared structured value.",
@@ -701,7 +713,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Parse(value: string) -> Std::Option<Version> {\n            mut packed = 0u64;\n            if (not ParsePacked(value, ref packed)) { return Std::None<Version>(); }\n            mut result = Version();\n            result.packed = packed;\n            return Std::Some<Version>(result);\n        \n}",
+      "implementation": "fn Parse(value: string) -> Std::Option<Version> {\n            mut packed = 0u64;\n            if (not ParsePacked(value, ref packed)) return Std::None<Version>();\n            mut result = Version();\n            result.packed = packed;\n            return Std::Some<Version>(result);\n        \n}",
       "usage": "Std::SemVer::Parse(value)"
     },
     {
@@ -713,7 +725,7 @@
       "qualified": "Std::SemVer::ParseSemantic",
       "signature": "fn ParseSemantic(value: string) -> Std::Option<SemanticVersion>",
       "visibility": "public",
-      "line": 61,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Parse the detailed semantic-version value.",
@@ -745,7 +757,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn ParseSemantic(value: string) -> Std::Option<SemanticVersion> {\n            mut major = 0u64;\n            mut minor = 0u64;\n            mut patch = 0u64;\n            mut prerelease = \"\";\n            mut build = \"\";\n            if (not ParseDetailedNative(\n                    value, ref major, ref minor, ref patch, ref prerelease, ref build)) {\n                return Std::None<SemanticVersion>();\n            }\n            let core = TryMake(major, minor, patch);\n            if (core.IsNone()) { return Std::None<SemanticVersion>(); }\n            mut result = SemanticVersion();\n            result.core = core.Value();\n            result.prerelease = prerelease;\n            result.build = build;\n            return Std::Some(result);\n        \n}",
+      "implementation": "fn ParseSemantic(value: string) -> Std::Option<SemanticVersion> {\n            mut major = 0u64;\n            mut minor = 0u64;\n            mut patch = 0u64;\n            mut prerelease = \"\";\n            mut build = \"\";\n            if (not ParseDetailedNative(value, ref major, ref minor, ref patch, ref prerelease, ref build))\n            {\n                return Std::None<SemanticVersion>();\n            }\n\n            let core = TryMake(major, minor, patch);\n            if (core.IsNone()) return Std::None<SemanticVersion>();\n            mut result = SemanticVersion();\n            result.core = core.Value();\n            result.prerelease = prerelease;\n            result.build = build;\n            return Std::Some(result);\n        \n}",
       "usage": "Std::SemVer::ParseSemantic(value)"
     },
     {
@@ -757,7 +769,7 @@
       "qualified": "Std::SemVer::ToString",
       "signature": "fn ToString(value: SemanticVersion) -> string",
       "visibility": "public",
-      "line": 80,
+      "line": 95,
       "modifiers": [],
       "description": {
         "en": "Produce the declared textual representation.",
@@ -789,7 +801,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToString(value: SemanticVersion) -> string {\n            mut output = value.core.ToString();\n            if (not value.prerelease.Empty()) { output += \"-\" + value.prerelease; }\n            if (not value.build.Empty()) { output += \"+\" + value.build; }\n            return output;\n        \n}",
+      "implementation": "fn ToString(value: SemanticVersion) -> string {\n            mut output = value.core.ToString();\n            if (not value.prerelease.Empty())\n            {\n                output += \"-\" + value.prerelease;\n            }\n\n            if (not value.build.Empty())\n            {\n                output += \"+\" + value.build;\n            }\n\n            return output;\n        \n}",
       "usage": "Std::SemVer::ToString(value)"
     },
     {
@@ -801,7 +813,7 @@
       "qualified": "Std::SemVer::Compare",
       "signature": "fn Compare(left: SemanticVersion, right: SemanticVersion) -> i32",
       "visibility": "public",
-      "line": 87,
+      "line": 111,
       "modifiers": [],
       "description": {
         "en": "Compare values using the module's declared ordering result.",
@@ -856,7 +868,7 @@
       "qualified": "Std::SemVer::VersionMethods",
       "signature": "extension VersionMethods for Version",
       "visibility": "public",
-      "line": 91,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
@@ -880,7 +892,7 @@
       "qualified": "Std::SemVer::VersionMethods::Major",
       "signature": "view fn Major() -> u64",
       "visibility": "public",
-      "line": 92,
+      "line": 118,
       "modifiers": [
         "public",
         "view"
@@ -903,7 +915,7 @@
         "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Major() -> u64 {\n return (self.packed >> 42u64) & PartMask; \n}",
+      "implementation": "view fn Major() -> u64 {\n                return (self.packed >> 42u64) & PartMask;\n            \n}",
       "usage": "receiver.Major()"
     },
     {
@@ -915,7 +927,7 @@
       "qualified": "Std::SemVer::VersionMethods::Minor",
       "signature": "view fn Minor() -> u64",
       "visibility": "public",
-      "line": 93,
+      "line": 123,
       "modifiers": [
         "public",
         "view"
@@ -938,7 +950,7 @@
         "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Minor() -> u64 {\n return (self.packed >> 21u64) & PartMask; \n}",
+      "implementation": "view fn Minor() -> u64 {\n                return (self.packed >> 21u64) & PartMask;\n            \n}",
       "usage": "receiver.Minor()"
     },
     {
@@ -950,7 +962,7 @@
       "qualified": "Std::SemVer::VersionMethods::Patch",
       "signature": "view fn Patch() -> u64",
       "visibility": "public",
-      "line": 94,
+      "line": 128,
       "modifiers": [
         "public",
         "view"
@@ -973,7 +985,7 @@
         "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Patch() -> u64 {\n return self.packed & PartMask; \n}",
+      "implementation": "view fn Patch() -> u64 {\n                return self.packed & PartMask;\n            \n}",
       "usage": "receiver.Patch()"
     },
     {
@@ -985,7 +997,7 @@
       "qualified": "Std::SemVer::VersionMethods::Packed",
       "signature": "view fn Packed() -> u64",
       "visibility": "public",
-      "line": 95,
+      "line": 133,
       "modifiers": [
         "public",
         "view"
@@ -1008,7 +1020,7 @@
         "en": "Returns u64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Packed() -> u64 {\n return self.packed; \n}",
+      "implementation": "view fn Packed() -> u64 {\n                return self.packed;\n            \n}",
       "usage": "receiver.Packed()"
     },
     {
@@ -1020,7 +1032,7 @@
       "qualified": "Std::SemVer::VersionMethods::Compare",
       "signature": "view fn Compare(other: Version) -> i32",
       "visibility": "public",
-      "line": 96,
+      "line": 138,
       "modifiers": [
         "public",
         "view"
@@ -1055,7 +1067,7 @@
         "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Compare(other: Version) -> i32 {\n                if (self.packed < other.packed) { return -1; }\n                if (self.packed > other.packed) { return 1; }\n                return 0;\n            \n}",
+      "implementation": "view fn Compare(other: Version) -> i32 {\n                if (self.packed < other.packed) return -1;\n                if (self.packed > other.packed) return 1;\n                return 0;\n            \n}",
       "usage": "receiver.Compare(other)"
     },
     {
@@ -1067,7 +1079,7 @@
       "qualified": "Std::SemVer::VersionMethods::ToString",
       "signature": "view fn ToString() -> string",
       "visibility": "public",
-      "line": 101,
+      "line": 145,
       "modifiers": [
         "public",
         "view"
@@ -1102,7 +1114,7 @@
       "qualified": "Std::SemVer::VersionMethods::SetMajor",
       "signature": "ref fn SetMajor(value: u64)",
       "visibility": "public",
-      "line": 104,
+      "line": 150,
       "modifiers": [
         "public",
         "ref"
@@ -1149,7 +1161,7 @@
       "qualified": "Std::SemVer::VersionMethods::SetMinor",
       "signature": "ref fn SetMinor(value: u64)",
       "visibility": "public",
-      "line": 107,
+      "line": 155,
       "modifiers": [
         "public",
         "ref"
@@ -1196,7 +1208,7 @@
       "qualified": "Std::SemVer::VersionMethods::SetPatch",
       "signature": "ref fn SetPatch(value: u64)",
       "visibility": "public",
-      "line": 110,
+      "line": 160,
       "modifiers": [
         "public",
         "ref"
@@ -1243,7 +1255,7 @@
       "qualified": "Std::Version",
       "signature": "type Version = SemVer::Version",
       "visibility": "public",
-      "line": 115,
+      "line": 167,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -1267,7 +1279,7 @@
       "qualified": "Std::SemanticVersion",
       "signature": "type SemanticVersion = SemVer::SemanticVersion",
       "visibility": "public",
-      "line": 116,
+      "line": 169,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

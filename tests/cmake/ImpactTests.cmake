@@ -11,6 +11,11 @@ if(Python3_Interpreter_FOUND AND NOT Python3_VERSION VERSION_LESS 3.9 AND NOT CM
     wio_test_labels(wio_std_names_migration std tools migration)
     set_tests_properties(wio_std_names_migration PROPERTIES TIMEOUT 60)
 
+    add_test(NAME wio_std_style
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/tools/test_std_style.py")
+    wio_test_labels(wio_std_style std style tools)
+    set_tests_properties(wio_std_style PROPERTIES TIMEOUT 60)
+
     add_test(NAME wio_bracket_sources
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/tools/test_bracket_sources.py")
     wio_test_labels(wio_bracket_sources std migration tools)

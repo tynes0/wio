@@ -2,7 +2,7 @@
   "name": "Iterator",
   "baseline": "0.21.2",
   "sourcePath": "std/Iterator.wio",
-  "sourceSha256": "a88d747e3f8a3c5684e197a9bdb42dd6abe6f93e5954e807b1492f5db3255a29",
+  "sourceSha256": "3c4f28cab751288989725174c9faa88cc2e00af4c2ca24ba55aa46d001acb2d6",
   "overview": {
     "en": "Callback-based map/filter/fold/search operations over supported sequences.",
     "tr": "Desteklenen dizilerde callback tabanlı map/filter/fold/arama işlemleri."
@@ -46,7 +46,7 @@
       "qualified": "Std::Iterator",
       "signature": "realm Iterator",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Iterator::Map",
       "signature": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[]",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Transform values through the supplied typed callback.",
@@ -116,7 +116,7 @@
         "en": "Returns U[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan U[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[] {\n            mut output: U[] = [];\n            mut index = 0usize;\n            while (index < values.Count()) {\n                output.Push(transform(values[index]));\n                index += 1usize;\n            }\n            return output;\n        \n}",
+      "implementation": "fn Map<T, U>(values: T[], transform: fn(T) -> U) -> U[] {\n            mut output: U[] = [];\n            mut index = 0usize;\n            while (index < values.Count())\n            {\n                output.Push(transform(values[index]));\n                index += 1usize;\n            }\n\n            return output;\n        \n}",
       "usage": "Std::Iterator::Map<T, U>(values, transform)"
     },
     {
@@ -128,7 +128,7 @@
       "qualified": "Std::Iterator::Filter",
       "signature": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[]",
       "visibility": "public",
-      "line": 15,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Keep values satisfying the predicate.",
@@ -173,7 +173,7 @@
         "en": "Returns T[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut output: T[] = [];\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (predicate(values[index])) { output.Push(values[index]); }\n                index += 1usize;\n            }\n            return output;\n        \n}",
+      "implementation": "fn Filter<T>(values: T[], predicate: fn(T) -> bool) -> T[] {\n            mut output: T[] = [];\n            mut index = 0usize;\n            while (index < values.Count())\n            {\n                if (predicate(values[index]))\n                {\n                    output.Push(values[index]);\n                }\n\n                index += 1usize;\n            }\n\n            return output;\n        \n}",
       "usage": "Std::Iterator::Filter<T>(values, predicate)"
     },
     {
@@ -185,7 +185,7 @@
       "qualified": "Std::Iterator::Fold",
       "signature": "fn Fold<T, U>(values: T[], initial: U, combine: fn(U, T) -> U) -> U",
       "visibility": "public",
-      "line": 25,
+      "line": 37,
       "modifiers": [],
       "description": {
         "en": "Accumulate a sequence with the declared initial value and callback.",
@@ -242,7 +242,7 @@
         "en": "Returns U directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan U döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Fold<T, U>(values: T[], initial: U, combine: fn(U, T) -> U) -> U {\n            mut state = initial;\n            mut index = 0usize;\n            while (index < values.Count()) {\n                state = combine(state, values[index]);\n                index += 1usize;\n            }\n            return state;\n        \n}",
+      "implementation": "fn Fold<T, U>(values: T[], initial: U, combine: fn(U, T) -> U) -> U {\n            mut state = initial;\n            mut index = 0usize;\n            while (index < values.Count())\n            {\n                state = combine(state, values[index]);\n                index += 1usize;\n            }\n\n            return state;\n        \n}",
       "usage": "Std::Iterator::Fold<T, U>(values, initial, combine)"
     },
     {
@@ -254,7 +254,7 @@
       "qualified": "Std::Iterator::Any",
       "signature": "fn Any<T>(values: T[], predicate: fn(T) -> bool) -> bool",
       "visibility": "public",
-      "line": 35,
+      "line": 50,
       "modifiers": [],
       "description": {
         "en": "Test whether any predicate/value satisfies the declared condition.",
@@ -299,7 +299,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Any<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (predicate(values[index])) { return true; }\n                index += 1usize;\n            }\n            return false;\n        \n}",
+      "implementation": "fn Any<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            mut index = 0usize;\n            while (index < values.Count())\n            {\n                if (predicate(values[index])) return true;\n                index += 1usize;\n            }\n\n            return false;\n        \n}",
       "usage": "Std::Iterator::Any<T>(values, predicate)"
     },
     {
@@ -311,7 +311,7 @@
       "qualified": "Std::Iterator::All",
       "signature": "fn All<T>(values: T[], predicate: fn(T) -> bool) -> bool",
       "visibility": "public",
-      "line": 44,
+      "line": 62,
       "modifiers": [],
       "description": {
         "en": "Test/collect all values according to this overload's sequence/task contract.",
@@ -356,7 +356,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn All<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (not predicate(values[index])) { return false; }\n                index += 1usize;\n            }\n            return true;\n        \n}",
+      "implementation": "fn All<T>(values: T[], predicate: fn(T) -> bool) -> bool {\n            mut index = 0usize;\n            while (index < values.Count())\n            {\n                if (not predicate(values[index])) return false;\n                index += 1usize;\n            }\n\n            return true;\n        \n}",
       "usage": "Std::Iterator::All<T>(values, predicate)"
     },
     {
@@ -368,7 +368,7 @@
       "qualified": "Std::Iterator::Find",
       "signature": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<T>",
       "visibility": "public",
-      "line": 53,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Search for a matching value using this overload's absence contract.",
@@ -413,7 +413,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<T> {\n            mut index = 0usize;\n            while (index < values.Count()) {\n                if (predicate(values[index])) { return Std::Some<T>(values[index]); }\n                index += 1usize;\n            }\n            return Std::None<T>();\n        \n}",
+      "implementation": "fn Find<T>(values: T[], predicate: fn(T) -> bool) -> Std::Option<T> {\n            mut index = 0usize;\n            while (index < values.Count())\n            {\n                if (predicate(values[index])) return Std::Some<T>(values[index]);\n                index += 1usize;\n            }\n\n            return Std::None<T>();\n        \n}",
       "usage": "Std::Iterator::Find<T>(values, predicate)"
     }
   ],

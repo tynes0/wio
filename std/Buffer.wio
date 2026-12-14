@@ -1,130 +1,155 @@
-use Std::Result as Results;
 use Std::Option;
+use Std::Result as Results;
 
-realm Std {
-    realm Heap {
+realm Std
+{
+    realm Heap
+    {
         using cpp::header("std_utility.h");
 
         [Native, CppName(wio::runtime::std_heap::NextPoolOwnerId)]
         fn NextPoolOwnerIdNative() -> u64;
 
-        [native, cpp::name(wio::runtime::std_heap::WriteByteBuffer)]
+        [Native, CppName(wio::runtime::std_heap::WriteByteBuffer)]
         fn WriteByteBufferNative(destination: ref byte[], position: usize, source: view byte[]) -> usize;
 
-        component PoolHandle {
-            owner: u64;
-            index: usize;
-            generation: u32;
+        component PoolHandle
+        {
+            public owner: u64;
+            public index: usize;
+            public generation: u32;
         }
 
-        fn IsValid(handle: PoolHandle) -> bool {
+        fn IsValid(handle: PoolHandle) -> bool
+        {
             return handle.owner != 0u64 and handle.generation != 0u32;
         }
 
-        object ByteBuffer {
+        object ByteBuffer
+        {
             private data: byte[];
             private position: usize;
 
-            public fn OnConstruct() {
+            public fn OnConstruct()
+            {
                 self.data = [];
                 self.position = 0usize;
             }
 
-            public fn OnConstruct(capacity: usize) {
+            public fn OnConstruct(capacity: usize)
+            {
                 self.data = [];
                 self.data.Reserve(capacity);
                 self.position = 0usize;
             }
 
-            public fn OnConstruct(values: byte[]) {
+            public fn OnConstruct(values: byte[])
+            {
                 self.data = values.Clone();
                 self.position = 0usize;
             }
 
-            public fn Count() -> usize {
+            public fn Count() -> usize
+            {
                 return self.data.Count();
             }
 
-            public fn Capacity() -> usize {
+            public fn Capacity() -> usize
+            {
                 return self.data.Capacity();
             }
 
-            public fn Position() -> usize {
+            public fn Position() -> usize
+            {
                 return self.position;
             }
 
-            public fn Remaining() -> usize {
-                if (self.position >= self.data.Count()) {
-                    return 0usize;
-                }
+            public fn Remaining() -> usize
+            {
+                if (self.position >= self.data.Count()) return 0usize;
                 return self.data.Count() - self.position;
             }
 
-            public fn Empty() -> bool {
+            public fn Empty() -> bool
+            {
                 return self.data.Empty();
             }
 
-            public fn Reserve(capacity: usize) {
+            public fn Reserve(capacity: usize)
+            {
                 self.data.Reserve(capacity);
             }
 
-            public fn ShrinkToFit() {
+            public fn ShrinkToFit()
+            {
                 self.data.ShrinkToFit();
             }
 
-            public fn Rewind() {
+            public fn Rewind()
+            {
                 self.position = 0usize;
             }
 
-            public fn Seek(position: usize) -> bool {
-                if (position > self.data.Count()) {
-                    return false;
-                }
+            public fn Seek(position: usize) -> bool
+            {
+                if (position > self.data.Count()) return false;
                 self.position = position;
                 return true;
             }
 
-            public fn Clear() {
+            public fn Clear()
+            {
                 self.data.Clear();
                 self.position = 0usize;
             }
 
-            public fn Write(value: byte) {
-                if (self.position < self.data.Count()) {
+            public fn Write(value: byte)
+            {
+                if (self.position < self.data.Count())
+                {
                     self.data[self.position] = value;
-                } else {
+                }
+                else
+                {
                     self.data.Push(value);
                 }
+
                 self.position += 1usize;
             }
 
-            public fn Write(values: byte[]) {
-                for (value in values) {
+            public fn Write(values: byte[])
+            {
+                for (value in values)
+                {
                     self.Write(value);
                 }
             }
 
             // Borrowed binary block write; intentionally does not invoke the
             // virtual per-byte Write hook. Existing Write overloads are unchanged.
-            public fn WriteBlock(values: view byte[]) {
+            public fn WriteBlock(values: view byte[])
+            {
                 if (values.Empty()) return;
 
                 self.position = WriteByteBufferNative(ref self.data, self.position, values);
             }
 
-            public fn WriteU16LE(value: u16) {
+            public fn WriteU16LE(value: u16)
+            {
                 self.Write((value & 0xFFu16) fit byte);
                 self.Write(((value >> 8u16) & 0xFFu16) fit byte);
             }
 
-            public fn WriteU32LE(value: u32) {
+            public fn WriteU32LE(value: u32)
+            {
                 self.Write((value & 0xFFu32) fit byte);
                 self.Write(((value >> 8u32) & 0xFFu32) fit byte);
                 self.Write(((value >> 16u32) & 0xFFu32) fit byte);
                 self.Write(((value >> 24u32) & 0xFFu32) fit byte);
             }
 
-            public fn WriteU64LE(value: u64) {
+            public fn WriteU64LE(value: u64)
+            {
                 self.Write((value & 0xFFu64) fit byte);
                 self.Write(((value >> 8u64) & 0xFFu64) fit byte);
                 self.Write(((value >> 16u64) & 0xFFu64) fit byte);
@@ -135,36 +160,36 @@ realm Std {
                 self.Write(((value >> 56u64) & 0xFFu64) fit byte);
             }
 
-            public fn TryRead(value: ref byte) -> bool {
-                if (self.position >= self.data.Count()) {
-                    return false;
-                }
+            public fn TryRead(value: ref byte) -> bool
+            {
+                if (self.position >= self.data.Count()) return false;
                 value = self.data[self.position];
                 self.position += 1usize;
                 return true;
             }
 
-            public fn Read() -> byte {
+            public fn Read() -> byte
+            {
                 mut value = 0u8;
-                if (not self.TryRead(ref value)) {
+                if (not self.TryRead(ref value))
+                {
                     Std::Panic("ByteBuffer.Read reached the end of the buffer.");
                 }
+
                 return value;
             }
 
-            public fn TryReadU16LE(value: ref u16) -> bool {
-                if (self.Remaining() < 2usize) {
-                    return false;
-                }
+            public fn TryReadU16LE(value: ref u16) -> bool
+            {
+                if (self.Remaining() < 2usize) return false;
                 value = (self.Read() fit u16) |
                     ((self.Read() fit u16) << 8u16);
                 return true;
             }
 
-            public fn TryReadU32LE(value: ref u32) -> bool {
-                if (self.Remaining() < 4usize) {
-                    return false;
-                }
+            public fn TryReadU32LE(value: ref u32) -> bool
+            {
+                if (self.Remaining() < 4usize) return false;
                 value = (self.Read() fit u32) |
                     ((self.Read() fit u32) << 8u32) |
                     ((self.Read() fit u32) << 16u32) |
@@ -172,10 +197,9 @@ realm Std {
                 return true;
             }
 
-            public fn TryReadU64LE(value: ref u64) -> bool {
-                if (self.Remaining() < 8usize) {
-                    return false;
-                }
+            public fn TryReadU64LE(value: ref u64) -> bool
+            {
+                if (self.Remaining() < 8usize) return false;
                 value = (self.Read() fit u64) |
                     ((self.Read() fit u64) << 8u64) |
                     ((self.Read() fit u64) << 16u64) |
@@ -187,31 +211,35 @@ realm Std {
                 return true;
             }
 
-            public fn At(index: usize) -> byte {
+            public fn At(index: usize) -> byte
+            {
                 return self.data[index];
             }
 
-            public fn Get(index: usize) -> Std::Option<byte> {
+            public fn Get(index: usize) -> Std::Option<byte>
+            {
                 return self.data.Get(index);
             }
 
-            public fn Set(index: usize, value: byte) -> bool {
-                if (index >= self.data.Count()) {
-                    return false;
-                }
+            public fn Set(index: usize, value: byte) -> bool
+            {
+                if (index >= self.data.Count()) return false;
                 self.data[index] = value;
                 return true;
             }
 
-            public fn Slice(start: usize, count: usize) -> byte[] {
+            public fn Slice(start: usize, count: usize) -> byte[]
+            {
                 return self.data.Slice(start, count);
             }
 
-            public fn ToArray() -> byte[] {
+            public fn ToArray() -> byte[]
+            {
                 return self.data.Clone();
             }
 
-            public fn Clone() -> ByteBuffer {
+            public fn Clone() -> ByteBuffer
+            {
                 let copy = ByteBuffer(self.Capacity());
                 copy.WriteBlock(ref self.data);
                 copy.Seek(self.position);
@@ -219,7 +247,8 @@ realm Std {
             }
         }
 
-        object BytePool {
+        object BytePool
+        {
             private buffers: ByteBuffer[];
             private used: bit[];
             private generations: u32[];
@@ -228,7 +257,8 @@ realm Std {
             private active: usize;
             private ownerId: u64;
 
-            public fn OnConstruct(blockCapacity: usize) {
+            public fn OnConstruct(blockCapacity: usize)
+            {
                 self.buffers = [];
                 self.used = [];
                 self.generations = [];
@@ -238,22 +268,38 @@ realm Std {
                 self.ownerId = NextPoolOwnerIdNative();
             }
 
-            public fn Count() -> usize { return self.active; }
-            public fn Capacity() -> usize { return self.buffers.Count(); }
-            public fn BlockCapacity() -> usize { return self.blockCapacity; }
+            public fn Count() -> usize
+            {
+                return self.active;
+            }
 
-            public fn Rent() -> PoolHandle {
+            public fn Capacity() -> usize
+            {
+                return self.buffers.Count();
+            }
+
+            public fn BlockCapacity() -> usize
+            {
+                return self.blockCapacity;
+            }
+
+            public fn Rent() -> PoolHandle
+            {
                 mut index = 0usize;
-                if (not self.free.Empty()) {
+                if (not self.free.Empty())
+                {
                     index = self.free.Pop();
                     self.used[index] = true;
                     self.buffers[index].Clear();
-                } else {
+                }
+                else
+                {
                     index = self.buffers.Count();
                     self.buffers.Push(ByteBuffer(self.blockCapacity));
                     self.used.Push(true);
                     self.generations.Push(1u32);
                 }
+
                 self.active += 1usize;
                 mut handle = PoolHandle();
                 handle.owner = self.ownerId;
@@ -262,42 +308,49 @@ realm Std {
                 return handle;
             }
 
-            public fn Owns(handle: PoolHandle) -> bool {
+            public fn Owns(handle: PoolHandle) -> bool
+            {
                 return handle.owner == self.ownerId and
                     handle.index < self.buffers.Count() and
                     self.used[handle.index] and
                     self.generations[handle.index] == handle.generation;
             }
 
-            public fn At(handle: PoolHandle) -> ByteBuffer {
-                if (not self.Owns(handle)) {
+            public fn At(handle: PoolHandle) -> ByteBuffer
+            {
+                if (not self.Owns(handle))
+                {
                     Std::Panic("BytePool.At received a stale or foreign handle.");
                 }
+
                 return self.buffers[handle.index];
             }
 
-            public fn Get(handle: PoolHandle) -> Std::Option<ByteBuffer> {
-                if (not self.Owns(handle)) { return Std::None<ByteBuffer>(); }
+            public fn Get(handle: PoolHandle) -> Std::Option<ByteBuffer>
+            {
+                if (not self.Owns(handle)) return Std::None<ByteBuffer>();
                 return Std::Some<ByteBuffer>(self.buffers[handle.index]);
             }
 
-            public fn Return(handle: PoolHandle) -> bool {
-                if (not self.Owns(handle)) {
-                    return false;
-                }
+            public fn Return(handle: PoolHandle) -> bool
+            {
+                if (not self.Owns(handle)) return false;
                 self.buffers[handle.index].Clear();
                 self.used[handle.index] = false;
                 self.generations[handle.index] += 1u32;
-                if (self.generations[handle.index] == 0u32) {
+                if (self.generations[handle.index] == 0u32)
+                {
                     self.generations[handle.index] = 1u32;
                 }
+
                 self.free.Push(handle.index);
                 self.active -= 1usize;
                 return true;
             }
         }
 
-        object Pool<T> {
+        object Pool<T>
+        {
             private values: T[];
             private used: bit[];
             private generations: u32[];
@@ -307,7 +360,8 @@ realm Std {
             private clearReturned: bit;
             private ownerId: u64;
 
-            public fn OnConstruct() {
+            public fn OnConstruct()
+            {
                 self.values = [];
                 self.used = [];
                 self.generations = [];
@@ -317,7 +371,8 @@ realm Std {
                 self.ownerId = NextPoolOwnerIdNative();
             }
 
-            public fn OnConstruct(emptyValue: T) {
+            public fn OnConstruct(emptyValue: T)
+            {
                 self.values = [];
                 self.used = [];
                 self.generations = [];
@@ -328,21 +383,33 @@ realm Std {
                 self.ownerId = NextPoolOwnerIdNative();
             }
 
-            public fn Count() -> usize { return self.active; }
-            public fn Capacity() -> usize { return self.values.Count(); }
+            public fn Count() -> usize
+            {
+                return self.active;
+            }
 
-            public fn Rent(value: T) -> PoolHandle {
+            public fn Capacity() -> usize
+            {
+                return self.values.Count();
+            }
+
+            public fn Rent(value: T) -> PoolHandle
+            {
                 mut index = 0usize;
-                if (not self.free.Empty()) {
+                if (not self.free.Empty())
+                {
                     index = self.free.Pop();
                     self.values[index] = value;
                     self.used[index] = true;
-                } else {
+                }
+                else
+                {
                     index = self.values.Count();
                     self.values.Push(value);
                     self.used.Push(true);
                     self.generations.Push(1u32);
                 }
+
                 self.active += 1usize;
                 mut handle = PoolHandle();
                 handle.owner = self.ownerId;
@@ -351,53 +418,59 @@ realm Std {
                 return handle;
             }
 
-            public fn Owns(handle: PoolHandle) -> bool {
+            public fn Owns(handle: PoolHandle) -> bool
+            {
                 return handle.owner == self.ownerId and
                     handle.index < self.values.Count() and
                     self.used[handle.index] and
                     self.generations[handle.index] == handle.generation;
             }
 
-            public fn TryGet(handle: PoolHandle, value: ref T) -> bool {
-                if (not self.Owns(handle)) {
-                    return false;
-                }
+            public fn TryGet(handle: PoolHandle, value: ref T) -> bool
+            {
+                if (not self.Owns(handle)) return false;
                 value = self.values[handle.index];
                 return true;
             }
 
-            public fn Get(handle: PoolHandle) -> Std::Option<T> {
-                if (not self.Owns(handle)) { return Std::None<T>(); }
+            public fn Get(handle: PoolHandle) -> Std::Option<T>
+            {
+                if (not self.Owns(handle)) return Std::None<T>();
                 return Std::Some<T>(self.values[handle.index]);
             }
 
-            public fn At(handle: PoolHandle) -> T {
-                if (not self.Owns(handle)) {
+            public fn At(handle: PoolHandle) -> T
+            {
+                if (not self.Owns(handle))
+                {
                     Std::Panic("Pool<T>.At received a stale or foreign handle.");
                 }
+
                 return self.values[handle.index];
             }
 
-            public fn Set(handle: PoolHandle, value: T) -> bool {
-                if (not self.Owns(handle)) {
-                    return false;
-                }
+            public fn Set(handle: PoolHandle, value: T) -> bool
+            {
+                if (not self.Owns(handle)) return false;
                 self.values[handle.index] = value;
                 return true;
             }
 
-            public fn Return(handle: PoolHandle) -> bool {
-                if (not self.Owns(handle)) {
-                    return false;
-                }
-                if (self.clearReturned) {
+            public fn Return(handle: PoolHandle) -> bool
+            {
+                if (not self.Owns(handle)) return false;
+                if (self.clearReturned)
+                {
                     self.values[handle.index] = self.emptyValue;
                 }
+
                 self.used[handle.index] = false;
                 self.generations[handle.index] += 1u32;
-                if (self.generations[handle.index] == 0u32) {
+                if (self.generations[handle.index] == 0u32)
+                {
                     self.generations[handle.index] = 1u32;
                 }
+
                 self.free.Push(handle.index);
                 self.active -= 1usize;
                 return true;
@@ -405,15 +478,22 @@ realm Std {
         }
     }
 
-    realm Buffers {
+    realm Buffers
+    {
         type ByteBuffer = Heap::ByteBuffer;
+
         type BytePool = Heap::BytePool;
+
         type Pool<T> = Heap::Pool<T>;
+
         type PoolHandle = Heap::PoolHandle;
     }
 
     type ByteBuffer = Heap::ByteBuffer;
+
     type BytePool = Heap::BytePool;
+
     type Pool<T> = Heap::Pool<T>;
+
     type PoolHandle = Heap::PoolHandle;
 }

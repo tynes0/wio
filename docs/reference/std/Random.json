@@ -2,7 +2,7 @@
   "name": "Random",
   "baseline": "0.21.2",
   "sourcePath": "std/Random.wio",
-  "sourceSha256": "7c209b89a14166f15319adb1bb38bacf049aef6261da0b8bbfccb5e6583e56ef",
+  "sourceSha256": "c17e5e8a9ee3fabb0f5f37d484ba615320dbdfeac613d8cc187aabefbd33dfc6",
   "overview": {
     "en": "Seeded MT19937, xoroshiro128+, LXM and Wichmann-Hill generators plus secure OS random bytes.",
     "tr": "Başlangıç değerli MT19937, xoroshiro128+, LXM, Wichmann-Hill ve güvenli OS rastgele byte kaynağı."
@@ -48,7 +48,7 @@
       "qualified": "Std::RandomEngines",
       "signature": "realm RandomEngines",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::RandomEngines::SystemSeed",
       "signature": "fn SystemSeed() -> u64",
       "visibility": "public",
-      "line": 6,
+      "line": 8,
       "modifiers": [],
       "description": {
         "en": "Acquire an operating-system-derived PRNG seed.",
@@ -104,7 +104,7 @@
       "qualified": "Std::RandomEngines::SecureBytes",
       "signature": "fn SecureBytes(count: usize) -> byte[]",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Acquire random bytes from the declared secure OS source.",
@@ -148,7 +148,7 @@
       "qualified": "Std::RandomEngines::MtSeed",
       "signature": "fn MtSeed(seed: u64, state: ref u32[], index: ref usize)",
       "visibility": "public",
-      "line": 12,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Mt: Initialize/reseed the selected pseudorandom generator.",
@@ -214,7 +214,7 @@
       "qualified": "Std::RandomEngines::MtNext",
       "signature": "fn MtNext(state: ref u32[], index: ref usize) -> u32",
       "visibility": "public",
-      "line": 15,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
@@ -269,7 +269,7 @@
       "qualified": "Std::RandomEngines::MtNextF64",
       "signature": "fn MtNextF64(state: ref u32[], index: ref usize) -> f64",
       "visibility": "public",
-      "line": 18,
+      "line": 20,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
@@ -324,7 +324,7 @@
       "qualified": "Std::RandomEngines::MtNextBounded",
       "signature": "fn MtNextBounded(state: ref u32[], index: ref usize, maxExclusive: u32) -> u32",
       "visibility": "public",
-      "line": 21,
+      "line": 23,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
@@ -388,9 +388,9 @@
       "name": "MtNextI32",
       "owner": "Std::RandomEngines",
       "qualified": "Std::RandomEngines::MtNextI32",
-      "signature": "fn MtNextI32( state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32",
+      "signature": "fn MtNextI32(state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32",
       "visibility": "public",
-      "line": 24,
+      "line": 26,
       "modifiers": [],
       "description": {
         "en": "Mt: Advance the selected pseudorandom generator.",
@@ -455,7 +455,7 @@
         "en": "Returns i32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn MtNextI32( state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32;",
+      "implementation": "fn MtNextI32(state: ref u32[], index: ref usize, minInclusive: i32, maxExclusive: i32) -> i32;",
       "usage": "Std::RandomEngines::MtNextI32(state, index, minInclusive, maxExclusive)"
     },
     {
@@ -467,7 +467,7 @@
       "qualified": "Std::RandomEngines::Mt19937",
       "signature": "object Mt19937",
       "visibility": "public",
-      "line": 30,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -491,7 +491,7 @@
       "qualified": "Std::RandomEngines::Mt19937::state",
       "signature": "state: u32[]",
       "visibility": "private",
-      "line": 31,
+      "line": 30,
       "modifiers": [
         "private"
       ],
@@ -517,7 +517,7 @@
       "qualified": "Std::RandomEngines::Mt19937::index",
       "signature": "index: usize",
       "visibility": "private",
-      "line": 32,
+      "line": 31,
       "modifiers": [
         "private"
       ],
@@ -543,7 +543,7 @@
       "qualified": "Std::RandomEngines::Mt19937::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 34,
+      "line": 33,
       "modifiers": [
         "public"
       ],
@@ -623,7 +623,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextU64",
       "signature": "fn NextU64() -> u64",
       "visibility": "public",
-      "line": 43,
+      "line": 44,
       "modifiers": [
         "public"
       ],
@@ -657,7 +657,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 47,
+      "line": 49,
       "modifiers": [
         "public"
       ],
@@ -691,7 +691,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextBool",
       "signature": "fn NextBool() -> bool",
       "visibility": "public",
-      "line": 51,
+      "line": 54,
       "modifiers": [
         "public"
       ],
@@ -725,7 +725,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextU32",
       "signature": "fn NextU32(maxExclusive: u32) -> u32",
       "visibility": "public",
-      "line": 55,
+      "line": 59,
       "modifiers": [
         "public"
       ],
@@ -759,7 +759,7 @@
         "en": "Returns u32 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan u32 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn NextU32(maxExclusive: u32) -> u32 {\n                if (maxExclusive == 0u32) {\n                    return 0u32;\n                }\n                return MtNextBounded(ref self.state, ref self.index, maxExclusive);\n            \n}",
+      "implementation": "fn NextU32(maxExclusive: u32) -> u32 {\n                if (maxExclusive == 0u32) return 0u32;\n                return MtNextBounded(ref self.state, ref self.index, maxExclusive);\n            \n}",
       "usage": "receiver.NextU32(maxExclusive)"
     },
     {
@@ -771,7 +771,7 @@
       "qualified": "Std::RandomEngines::Mt19937::NextI32",
       "signature": "fn NextI32(minInclusive: i32, maxExclusive: i32) -> i32",
       "visibility": "public",
-      "line": 62,
+      "line": 65,
       "modifiers": [
         "public"
       ],
@@ -828,7 +828,7 @@
       "qualified": "Std::RandomEngines::XoroshiroSeed",
       "signature": "fn XoroshiroSeed(seed: u64, state0: ref u64, state1: ref u64)",
       "visibility": "public",
-      "line": 68,
+      "line": 72,
       "modifiers": [],
       "description": {
         "en": "Xoroshiro: Initialize/reseed the selected pseudorandom generator.",
@@ -894,7 +894,7 @@
       "qualified": "Std::RandomEngines::XoroshiroNext",
       "signature": "fn XoroshiroNext(state0: ref u64, state1: ref u64) -> u64",
       "visibility": "public",
-      "line": 71,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Xoroshiro: Advance the selected pseudorandom generator.",
@@ -949,7 +949,7 @@
       "qualified": "Std::RandomEngines::XoroshiroNextF64",
       "signature": "fn XoroshiroNextF64(state0: ref u64, state1: ref u64) -> f64",
       "visibility": "public",
-      "line": 74,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Xoroshiro: Advance the selected pseudorandom generator.",
@@ -1004,7 +1004,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus",
       "signature": "object Xoroshiro128Plus",
       "visibility": "public",
-      "line": 76,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1028,7 +1028,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::state0",
       "signature": "state0: u64",
       "visibility": "private",
-      "line": 77,
+      "line": 82,
       "modifiers": [
         "private"
       ],
@@ -1054,7 +1054,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::state1",
       "signature": "state1: u64",
       "visibility": "private",
-      "line": 78,
+      "line": 83,
       "modifiers": [
         "private"
       ],
@@ -1080,7 +1080,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 80,
+      "line": 85,
       "modifiers": [
         "public"
       ],
@@ -1126,7 +1126,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::NextU64",
       "signature": "fn NextU64() -> u64",
       "visibility": "public",
-      "line": 84,
+      "line": 90,
       "modifiers": [
         "public"
       ],
@@ -1160,7 +1160,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::NextU32",
       "signature": "fn NextU32() -> u32",
       "visibility": "public",
-      "line": 88,
+      "line": 95,
       "modifiers": [
         "public"
       ],
@@ -1194,7 +1194,7 @@
       "qualified": "Std::RandomEngines::Xoroshiro128Plus::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 92,
+      "line": 100,
       "modifiers": [
         "public"
       ],
@@ -1228,7 +1228,7 @@
       "qualified": "Std::RandomEngines::LxmSeedNative",
       "signature": "fn LxmSeedNative(seed: u64, lcg: ref u64, state0: ref u64, state1: ref u64)",
       "visibility": "public",
-      "line": 98,
+      "line": 107,
       "modifiers": [],
       "description": {
         "en": "Lxm: Initialize/reseed the selected pseudorandom generator.",
@@ -1305,7 +1305,7 @@
       "qualified": "Std::RandomEngines::LxmNextNative",
       "signature": "fn LxmNextNative(lcg: ref u64, state0: ref u64, state1: ref u64) -> u64",
       "visibility": "public",
-      "line": 101,
+      "line": 110,
       "modifiers": [],
       "description": {
         "en": "Lxm: Advance the selected pseudorandom generator.",
@@ -1371,7 +1371,7 @@
       "qualified": "Std::RandomEngines::LxmNextF64Native",
       "signature": "fn LxmNextF64Native(lcg: ref u64, state0: ref u64, state1: ref u64) -> f64",
       "visibility": "public",
-      "line": 104,
+      "line": 113,
       "modifiers": [],
       "description": {
         "en": "Lxm: Advance the selected pseudorandom generator.",
@@ -1437,7 +1437,7 @@
       "qualified": "Std::RandomEngines::Lxm",
       "signature": "object Lxm",
       "visibility": "public",
-      "line": 106,
+      "line": 115,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1461,7 +1461,7 @@
       "qualified": "Std::RandomEngines::Lxm::lcg",
       "signature": "lcg: u64",
       "visibility": "private",
-      "line": 107,
+      "line": 117,
       "modifiers": [
         "private"
       ],
@@ -1487,7 +1487,7 @@
       "qualified": "Std::RandomEngines::Lxm::state0",
       "signature": "state0: u64",
       "visibility": "private",
-      "line": 108,
+      "line": 118,
       "modifiers": [
         "private"
       ],
@@ -1513,7 +1513,7 @@
       "qualified": "Std::RandomEngines::Lxm::state1",
       "signature": "state1: u64",
       "visibility": "private",
-      "line": 109,
+      "line": 119,
       "modifiers": [
         "private"
       ],
@@ -1539,7 +1539,7 @@
       "qualified": "Std::RandomEngines::Lxm::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 111,
+      "line": 121,
       "modifiers": [
         "public"
       ],
@@ -1585,7 +1585,7 @@
       "qualified": "Std::RandomEngines::Lxm::NextU64",
       "signature": "fn NextU64() -> u64",
       "visibility": "public",
-      "line": 115,
+      "line": 126,
       "modifiers": [
         "public"
       ],
@@ -1619,7 +1619,7 @@
       "qualified": "Std::RandomEngines::Lxm::NextU32",
       "signature": "fn NextU32() -> u32",
       "visibility": "public",
-      "line": 119,
+      "line": 131,
       "modifiers": [
         "public"
       ],
@@ -1653,7 +1653,7 @@
       "qualified": "Std::RandomEngines::Lxm::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 123,
+      "line": 136,
       "modifiers": [
         "public"
       ],
@@ -1687,7 +1687,7 @@
       "qualified": "Std::RandomEngines::WichmannHillSeedNative",
       "signature": "fn WichmannHillSeedNative(seed: u64, x: ref u32, y: ref u32, z: ref u32)",
       "visibility": "public",
-      "line": 129,
+      "line": 143,
       "modifiers": [],
       "description": {
         "en": "WichmannHill: Initialize/reseed the selected pseudorandom generator.",
@@ -1764,7 +1764,7 @@
       "qualified": "Std::RandomEngines::WichmannHillNextNative",
       "signature": "fn WichmannHillNextNative(x: ref u32, y: ref u32, z: ref u32) -> u32",
       "visibility": "public",
-      "line": 132,
+      "line": 146,
       "modifiers": [],
       "description": {
         "en": "WichmannHill: Advance the selected pseudorandom generator.",
@@ -1830,7 +1830,7 @@
       "qualified": "Std::RandomEngines::WichmannHillNextF64Native",
       "signature": "fn WichmannHillNextF64Native(x: ref u32, y: ref u32, z: ref u32) -> f64",
       "visibility": "public",
-      "line": 135,
+      "line": 149,
       "modifiers": [],
       "description": {
         "en": "WichmannHill: Advance the selected pseudorandom generator.",
@@ -1896,7 +1896,7 @@
       "qualified": "Std::RandomEngines::WichmannHill",
       "signature": "object WichmannHill",
       "visibility": "public",
-      "line": 137,
+      "line": 151,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -1920,7 +1920,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::x",
       "signature": "x: u32",
       "visibility": "private",
-      "line": 138,
+      "line": 153,
       "modifiers": [
         "private"
       ],
@@ -1946,7 +1946,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::y",
       "signature": "y: u32",
       "visibility": "private",
-      "line": 139,
+      "line": 154,
       "modifiers": [
         "private"
       ],
@@ -1972,7 +1972,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::z",
       "signature": "z: u32",
       "visibility": "private",
-      "line": 140,
+      "line": 155,
       "modifiers": [
         "private"
       ],
@@ -1998,7 +1998,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::OnConstruct",
       "signature": "fn OnConstruct(seed: u64)",
       "visibility": "public",
-      "line": 142,
+      "line": 157,
       "modifiers": [
         "public"
       ],
@@ -2044,7 +2044,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::NextU32",
       "signature": "fn NextU32() -> u32",
       "visibility": "public",
-      "line": 146,
+      "line": 162,
       "modifiers": [
         "public"
       ],
@@ -2078,7 +2078,7 @@
       "qualified": "Std::RandomEngines::WichmannHill::NextF64",
       "signature": "fn NextF64() -> f64",
       "visibility": "public",
-      "line": 150,
+      "line": 167,
       "modifiers": [
         "public"
       ],
@@ -2112,7 +2112,7 @@
       "qualified": "Std::RandomEngines::Random",
       "signature": "type Random = Mt19937",
       "visibility": "public",
-      "line": 155,
+      "line": 173,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2136,7 +2136,7 @@
       "qualified": "Std::RandomEngines::Default",
       "signature": "type Default = Mt19937",
       "visibility": "public",
-      "line": 156,
+      "line": 175,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2160,7 +2160,7 @@
       "qualified": "Std::RandomEngines::Create",
       "signature": "fn Create() -> Random",
       "visibility": "public",
-      "line": 158,
+      "line": 177,
       "modifiers": [],
       "description": {
         "en": "Create the module's configured value/resource.",
@@ -2192,7 +2192,7 @@
       "qualified": "Std::RandomEngines::Create",
       "signature": "fn Create(seed: u64) -> Random",
       "visibility": "public",
-      "line": 162,
+      "line": 182,
       "modifiers": [],
       "description": {
         "en": "Create the module's configured value/resource.",
@@ -2236,7 +2236,7 @@
       "qualified": "Std::Mt19937",
       "signature": "type Mt19937 = RandomEngines::Mt19937",
       "visibility": "public",
-      "line": 166,
+      "line": 188,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2260,7 +2260,7 @@
       "qualified": "Std::Xoroshiro128Plus",
       "signature": "type Xoroshiro128Plus = RandomEngines::Xoroshiro128Plus",
       "visibility": "public",
-      "line": 167,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2284,7 +2284,7 @@
       "qualified": "Std::Lxm",
       "signature": "type Lxm = RandomEngines::Lxm",
       "visibility": "public",
-      "line": 168,
+      "line": 192,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2308,7 +2308,7 @@
       "qualified": "Std::WichmannHill",
       "signature": "type WichmannHill = RandomEngines::WichmannHill",
       "visibility": "public",
-      "line": 169,
+      "line": 194,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",
@@ -2332,7 +2332,7 @@
       "qualified": "Std::Random",
       "signature": "type Random = RandomEngines::Random",
       "visibility": "public",
-      "line": 170,
+      "line": 196,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

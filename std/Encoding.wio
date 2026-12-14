@@ -1,11 +1,16 @@
-realm Std {
-    realm Encoding {
+realm Std
+{
+    realm Encoding
+    {
         using cpp::header("std_encoding.h");
 
         [Native, CppName(wio::runtime::std_encoding::HexEncode)]
         fn HexEncode(value: string, upper: bool) -> string;
 
-        fn HexEncode(value: string) -> string { return HexEncode(value, false); }
+        fn HexEncode(value: string) -> string
+        {
+            return HexEncode(value, false);
+        }
 
         [Native, CppName(wio::runtime::std_encoding::HexDecode)]
         fn HexDecode(value: string) -> string;

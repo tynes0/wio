@@ -2,7 +2,7 @@
   "name": "Time",
   "baseline": "0.21.2",
   "sourcePath": "std/Time.wio",
-  "sourceSha256": "5afdc6851dde5dc68ef90b932d8a409d7392b5053e0a70ebc99311673d8b5e7d",
+  "sourceSha256": "05109a37f4baf6b68feb8fd9cb8e00c16f5dbb39f901f967385aa3697fc5f4d4",
   "overview": {
     "en": "Duration/instant/date-time values, monotonic elapsed clocks, Unix timestamps, sleeping and formatting.",
     "tr": "Duration/instant/date-time, monoton geçen-zaman saati, Unix damgaları, bekleme ve biçimlendirme."
@@ -48,7 +48,7 @@
       "qualified": "Std::Time",
       "signature": "realm Time",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -72,7 +72,7 @@
       "qualified": "Std::Time::Duration",
       "signature": "object Duration",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -96,7 +96,7 @@
       "qualified": "Std::Time::Duration::nanoseconds",
       "signature": "nanoseconds: i64",
       "visibility": "public",
-      "line": 6,
+      "line": 9,
       "modifiers": [
         "public"
       ],
@@ -122,7 +122,7 @@
       "qualified": "Std::Time::Duration::Nanoseconds",
       "signature": "fn Nanoseconds() -> i64",
       "visibility": "public",
-      "line": 8,
+      "line": 11,
       "modifiers": [
         "public"
       ],
@@ -144,7 +144,7 @@
         "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Nanoseconds() -> i64 {\n return self.nanoseconds; \n}",
+      "implementation": "fn Nanoseconds() -> i64 {\n                return self.nanoseconds;\n            \n}",
       "usage": "receiver.Nanoseconds()"
     },
     {
@@ -156,7 +156,7 @@
       "qualified": "Std::Time::Duration::Microseconds",
       "signature": "fn Microseconds() -> i64",
       "visibility": "public",
-      "line": 9,
+      "line": 16,
       "modifiers": [
         "public"
       ],
@@ -178,7 +178,7 @@
         "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Microseconds() -> i64 {\n return self.nanoseconds / 1000i64; \n}",
+      "implementation": "fn Microseconds() -> i64 {\n                return self.nanoseconds / 1000i64;\n            \n}",
       "usage": "receiver.Microseconds()"
     },
     {
@@ -190,7 +190,7 @@
       "qualified": "Std::Time::Duration::Milliseconds",
       "signature": "fn Milliseconds() -> i64",
       "visibility": "public",
-      "line": 10,
+      "line": 21,
       "modifiers": [
         "public"
       ],
@@ -212,7 +212,7 @@
         "en": "Returns i64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan i64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Milliseconds() -> i64 {\n return self.nanoseconds / 1000000i64; \n}",
+      "implementation": "fn Milliseconds() -> i64 {\n                return self.nanoseconds / 1000000i64;\n            \n}",
       "usage": "receiver.Milliseconds()"
     },
     {
@@ -224,7 +224,7 @@
       "qualified": "Std::Time::Duration::Seconds",
       "signature": "fn Seconds() -> f64",
       "visibility": "public",
-      "line": 11,
+      "line": 26,
       "modifiers": [
         "public"
       ],
@@ -246,7 +246,7 @@
         "en": "Returns f64 directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan f64 döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Seconds() -> f64 {\n return (self.nanoseconds fit f64) / 1000000000.0f64; \n}",
+      "implementation": "fn Seconds() -> f64 {\n                return (self.nanoseconds fit f64) / 1000000000.0f64;\n            \n}",
       "usage": "receiver.Seconds()"
     },
     {
@@ -258,7 +258,7 @@
       "qualified": "Std::Time::Instant",
       "signature": "object Instant",
       "visibility": "public",
-      "line": 14,
+      "line": 32,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -282,7 +282,7 @@
       "qualified": "Std::Time::Instant::nanoseconds",
       "signature": "nanoseconds: i64",
       "visibility": "public",
-      "line": 15,
+      "line": 34,
       "modifiers": [
         "public"
       ],
@@ -308,7 +308,7 @@
       "qualified": "Std::Time::Instant::Elapsed",
       "signature": "fn Elapsed() -> Duration",
       "visibility": "public",
-      "line": 17,
+      "line": 36,
       "modifiers": [
         "public"
       ],
@@ -342,7 +342,7 @@
       "qualified": "Std::Time::DateTime",
       "signature": "object DateTime",
       "visibility": "public",
-      "line": 24,
+      "line": 44,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -366,7 +366,7 @@
       "qualified": "Std::Time::DateTime::year",
       "signature": "year: i32",
       "visibility": "public",
-      "line": 25,
+      "line": 46,
       "modifiers": [
         "public"
       ],
@@ -392,7 +392,7 @@
       "qualified": "Std::Time::DateTime::month",
       "signature": "month: i32",
       "visibility": "public",
-      "line": 26,
+      "line": 47,
       "modifiers": [
         "public"
       ],
@@ -418,7 +418,7 @@
       "qualified": "Std::Time::DateTime::day",
       "signature": "day: i32",
       "visibility": "public",
-      "line": 27,
+      "line": 48,
       "modifiers": [
         "public"
       ],
@@ -444,7 +444,7 @@
       "qualified": "Std::Time::DateTime::hour",
       "signature": "hour: i32",
       "visibility": "public",
-      "line": 28,
+      "line": 49,
       "modifiers": [
         "public"
       ],
@@ -470,7 +470,7 @@
       "qualified": "Std::Time::DateTime::minute",
       "signature": "minute: i32",
       "visibility": "public",
-      "line": 29,
+      "line": 50,
       "modifiers": [
         "public"
       ],
@@ -496,7 +496,7 @@
       "qualified": "Std::Time::DateTime::second",
       "signature": "second: i32",
       "visibility": "public",
-      "line": 30,
+      "line": 51,
       "modifiers": [
         "public"
       ],
@@ -522,7 +522,7 @@
       "qualified": "Std::Time::DateTime::millisecond",
       "signature": "millisecond: i32",
       "visibility": "public",
-      "line": 31,
+      "line": 52,
       "modifiers": [
         "public"
       ],
@@ -548,7 +548,7 @@
       "qualified": "Std::Time::DateTime::weekDay",
       "signature": "weekDay: i32",
       "visibility": "public",
-      "line": 32,
+      "line": 53,
       "modifiers": [
         "public"
       ],
@@ -574,7 +574,7 @@
       "qualified": "Std::Time::DateTime::yearDay",
       "signature": "yearDay: i32",
       "visibility": "public",
-      "line": 33,
+      "line": 54,
       "modifiers": [
         "public"
       ],
@@ -600,7 +600,7 @@
       "qualified": "Std::Time::DateTime::unixMilliseconds",
       "signature": "unixMilliseconds: i64",
       "visibility": "public",
-      "line": 34,
+      "line": 55,
       "modifiers": [
         "public"
       ],
@@ -626,7 +626,7 @@
       "qualified": "Std::Time::DateTime::local",
       "signature": "local: bool",
       "visibility": "public",
-      "line": 35,
+      "line": 56,
       "modifiers": [
         "public"
       ],
@@ -652,7 +652,7 @@
       "qualified": "Std::Time::DateTime::IsUtc",
       "signature": "fn IsUtc() -> bool",
       "visibility": "public",
-      "line": 37,
+      "line": 58,
       "modifiers": [
         "public"
       ],
@@ -674,7 +674,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsUtc() -> bool {\n return not self.local; \n}",
+      "implementation": "fn IsUtc() -> bool {\n                return not self.local;\n            \n}",
       "usage": "receiver.IsUtc()"
     },
     {
@@ -686,7 +686,7 @@
       "qualified": "Std::Time::DateTime::IsLocal",
       "signature": "fn IsLocal() -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 63,
       "modifiers": [
         "public"
       ],
@@ -708,7 +708,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn IsLocal() -> bool {\n return self.local; \n}",
+      "implementation": "fn IsLocal() -> bool {\n                return self.local;\n            \n}",
       "usage": "receiver.IsLocal()"
     },
     {
@@ -720,7 +720,7 @@
       "qualified": "Std::Time::DateTime::ToIso8601",
       "signature": "fn ToIso8601() -> string",
       "visibility": "public",
-      "line": 39,
+      "line": 68,
       "modifiers": [
         "public"
       ],
@@ -754,7 +754,7 @@
       "qualified": "Std::Time::UnixSeconds",
       "signature": "fn UnixSeconds() -> i64",
       "visibility": "public",
-      "line": 45,
+      "line": 75,
       "modifiers": [],
       "description": {
         "en": "Read the Unix clock in seconds.",
@@ -786,7 +786,7 @@
       "qualified": "Std::Time::UnixMilliseconds",
       "signature": "fn UnixMilliseconds() -> i64",
       "visibility": "public",
-      "line": 48,
+      "line": 78,
       "modifiers": [],
       "description": {
         "en": "Read the Unix clock in milliseconds.",
@@ -818,7 +818,7 @@
       "qualified": "Std::Time::UnixNanoseconds",
       "signature": "fn UnixNanoseconds() -> i64",
       "visibility": "public",
-      "line": 51,
+      "line": 81,
       "modifiers": [],
       "description": {
         "en": "Read the Unix clock in nanoseconds.",
@@ -850,7 +850,7 @@
       "qualified": "Std::Time::MonotonicNanoseconds",
       "signature": "fn MonotonicNanoseconds() -> i64",
       "visibility": "public",
-      "line": 54,
+      "line": 84,
       "modifiers": [],
       "description": {
         "en": "Read the elapsed-time monotonic clock in nanoseconds.",
@@ -882,7 +882,7 @@
       "qualified": "Std::Time::SleepMilliseconds",
       "signature": "fn SleepMilliseconds(milliseconds: u64)",
       "visibility": "public",
-      "line": 57,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Block the caller for the requested millisecond delay.",
@@ -926,7 +926,7 @@
       "qualified": "Std::Time::SleepNanoseconds",
       "signature": "fn SleepNanoseconds(nanoseconds: u64)",
       "visibility": "public",
-      "line": 60,
+      "line": 90,
       "modifiers": [],
       "description": {
         "en": "Block the caller for the requested nanosecond delay.",
@@ -970,7 +970,7 @@
       "qualified": "Std::Time::IsLeapYear",
       "signature": "fn IsLeapYear(year: i32) -> bool",
       "visibility": "public",
-      "line": 63,
+      "line": 93,
       "modifiers": [],
       "description": {
         "en": "Test the supported calendar's leap-year rule.",
@@ -1014,7 +1014,7 @@
       "qualified": "Std::Time::DaysInMonth",
       "signature": "fn DaysInMonth(year: i32, month: i32) -> i32",
       "visibility": "public",
-      "line": 66,
+      "line": 96,
       "modifiers": [],
       "description": {
         "en": "Return the calendar month length for the declared year/month.",
@@ -1067,9 +1067,9 @@
       "name": "BreakDownNative",
       "owner": "Std::Time",
       "qualified": "Std::Time::BreakDownNative",
-      "signature": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32) -> bool",
+      "signature": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32 ) -> bool",
       "visibility": "public",
-      "line": 69,
+      "line": 99,
       "modifiers": [],
       "description": {
         "en": "Convert a Unix instant into calendar fields under the UTC/local policy.",
@@ -1211,7 +1211,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32) -> bool;",
+      "implementation": "fn BreakDownNative( unixMilliseconds: i64, local: bool, year: ref i32, month: ref i32, day: ref i32, hour: ref i32, minute: ref i32, second: ref i32, millisecond: ref i32, weekDay: ref i32, yearDay: ref i32 ) -> bool;",
       "usage": "Std::Time::BreakDownNative(unixMilliseconds, local, year, month, day, hour, minute, second, millisecond, weekDay, yearDay)"
     },
     {
@@ -1221,9 +1221,9 @@
       "name": "ToUnixMillisecondsNative",
       "owner": "Std::Time",
       "qualified": "Std::Time::ToUnixMillisecondsNative",
-      "signature": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64) -> bool",
+      "signature": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64 ) -> bool",
       "visibility": "public",
-      "line": 83,
+      "line": 114,
       "modifiers": [],
       "description": {
         "en": "Convert calendar fields to the declared Unix millisecond value.",
@@ -1343,7 +1343,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64) -> bool;",
+      "implementation": "fn ToUnixMillisecondsNative( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, value: ref i64 ) -> bool;",
       "usage": "Std::Time::ToUnixMillisecondsNative(year, month, day, hour, minute, second, millisecond, local, value)"
     },
     {
@@ -1355,7 +1355,7 @@
       "qualified": "Std::Time::FormatIso8601",
       "signature": "fn FormatIso8601(unixMilliseconds: i64, local: bool) -> string",
       "visibility": "public",
-      "line": 95,
+      "line": 127,
       "modifiers": [],
       "description": {
         "en": "Format the supplied date-time as ISO 8601.",
@@ -1410,7 +1410,7 @@
       "qualified": "Std::Time::Format",
       "signature": "fn Format(unixMilliseconds: i64, local: bool, pattern: string) -> string",
       "visibility": "public",
-      "line": 98,
+      "line": 130,
       "modifiers": [],
       "description": {
         "en": "Format the declared values/template into the returned representation.",
@@ -1476,7 +1476,7 @@
       "qualified": "Std::Time::LocalUtcOffsetMinutes",
       "signature": "fn LocalUtcOffsetMinutes(unixMilliseconds: i64) -> i32",
       "visibility": "public",
-      "line": 101,
+      "line": 133,
       "modifiers": [],
       "description": {
         "en": "Report the local UTC offset in minutes.",
@@ -1520,7 +1520,7 @@
       "qualified": "Std::Time::Nanoseconds",
       "signature": "fn Nanoseconds(value: i64) -> Duration",
       "visibility": "public",
-      "line": 103,
+      "line": 135,
       "modifiers": [],
       "description": {
         "en": "Construct/report duration in nanoseconds according to the owner/parameters.",
@@ -1564,7 +1564,7 @@
       "qualified": "Std::Time::Microseconds",
       "signature": "fn Microseconds(value: i64) -> Duration",
       "visibility": "public",
-      "line": 109,
+      "line": 142,
       "modifiers": [],
       "description": {
         "en": "Construct/report duration in microseconds.",
@@ -1608,7 +1608,7 @@
       "qualified": "Std::Time::Milliseconds",
       "signature": "fn Milliseconds(value: i64) -> Duration",
       "visibility": "public",
-      "line": 113,
+      "line": 147,
       "modifiers": [],
       "description": {
         "en": "Construct/report duration in milliseconds.",
@@ -1652,7 +1652,7 @@
       "qualified": "Std::Time::Seconds",
       "signature": "fn Seconds(value: f64) -> Duration",
       "visibility": "public",
-      "line": 117,
+      "line": 152,
       "modifiers": [],
       "description": {
         "en": "Construct/report duration in seconds.",
@@ -1696,7 +1696,7 @@
       "qualified": "Std::Time::Now",
       "signature": "fn Now() -> Instant",
       "visibility": "public",
-      "line": 121,
+      "line": 157,
       "modifiers": [],
       "description": {
         "en": "Read the module's current monotonic/time instant in its declared representation.",
@@ -1728,7 +1728,7 @@
       "qualified": "Std::Time::FromUnixMilliseconds",
       "signature": "fn FromUnixMilliseconds(value: i64, local: bool) -> DateTime",
       "visibility": "public",
-      "line": 127,
+      "line": 164,
       "modifiers": [],
       "description": {
         "en": "Construct date-time data from a Unix millisecond instant.",
@@ -1771,7 +1771,7 @@
         "en": "Returns DateTime directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan DateTime döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn FromUnixMilliseconds(value: i64, local: bool) -> DateTime {\n            mut result = DateTime();\n            result.unixMilliseconds = value;\n            result.local = local;\n            BreakDownNative(\n                value,\n                local,\n                ref result.year,\n                ref result.month,\n                ref result.day,\n                ref result.hour,\n                ref result.minute,\n                ref result.second,\n                ref result.millisecond,\n                ref result.weekDay,\n                ref result.yearDay);\n            return result;\n        \n}",
+      "implementation": "fn FromUnixMilliseconds(value: i64, local: bool) -> DateTime {\n            mut result = DateTime();\n            result.unixMilliseconds = value;\n            result.local = local;\n            BreakDownNative(\n                value,\n                local,\n                ref result.year,\n                ref result.month,\n                ref result.day,\n                ref result.hour,\n                ref result.minute,\n                ref result.second,\n                ref result.millisecond,\n                ref result.weekDay,\n                ref result.yearDay\n            );\n            return result;\n        \n}",
       "usage": "Std::Time::FromUnixMilliseconds(value, local)"
     },
     {
@@ -1783,7 +1783,7 @@
       "qualified": "Std::Time::UtcNow",
       "signature": "fn UtcNow() -> DateTime",
       "visibility": "public",
-      "line": 146,
+      "line": 185,
       "modifiers": [],
       "description": {
         "en": "Construct the current UTC date-time.",
@@ -1815,7 +1815,7 @@
       "qualified": "Std::Time::LocalNow",
       "signature": "fn LocalNow() -> DateTime",
       "visibility": "public",
-      "line": 150,
+      "line": 190,
       "modifiers": [],
       "description": {
         "en": "Construct the current local date-time.",
@@ -1845,9 +1845,9 @@
       "name": "TryCreate",
       "owner": "Std::Time",
       "qualified": "Std::Time::TryCreate",
-      "signature": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime) -> bool",
+      "signature": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime ) -> bool",
       "visibility": "public",
-      "line": 154,
+      "line": 195,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Create the module's configured value/resource. Inspect status and output parameters.",
@@ -1967,7 +1967,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime) -> bool {\n            mut value = 0i64;\n            if (not ToUnixMillisecondsNative(\n                    year,\n                    month,\n                    day,\n                    hour,\n                    minute,\n                    second,\n                    millisecond,\n                    local,\n                    ref value)) {\n                return false;\n            }\n            result = FromUnixMilliseconds(value, local);\n            return true;\n        \n}",
+      "implementation": "fn TryCreate( year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, millisecond: i32, local: bool, result: ref DateTime ) -> bool {\n            mut value = 0i64;\n            if (not ToUnixMillisecondsNative(year, month, day, hour, minute, second, millisecond, local, ref value)) return false;\n            result = FromUnixMilliseconds(value, local);\n            return true;\n        \n}",
       "usage": "Std::Time::TryCreate(year, month, day, hour, minute, second, millisecond, local, result)"
     }
   ],

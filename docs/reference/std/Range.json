@@ -2,7 +2,7 @@
   "name": "Range",
   "baseline": "0.21.2",
   "sourcePath": "std/Range.wio",
-  "sourceSha256": "23b6d5ddd7e0a5f17edbdd110128265368f2b907eaa68bed4acfbcd79555102b",
+  "sourceSha256": "721ecc4ce62a8c9c091b26f7c14a9b382d728216f7cd285e7c47766f332c4058",
   "overview": {
     "en": "Checked index-range values, membership, positional access and array materialization.",
     "tr": "Denetimli indis aralığı, üyelik, konumsal erişim ve diziye dönüştürme."
@@ -46,7 +46,7 @@
       "qualified": "Std::Range",
       "signature": "realm Range",
       "visibility": "public",
-      "line": 4,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Range::IndexRange",
       "signature": "component IndexRange",
       "visibility": "public",
-      "line": 5,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -94,8 +94,10 @@
       "qualified": "Std::Range::IndexRange::start",
       "signature": "start: isize",
       "visibility": "public",
-      "line": 6,
-      "modifiers": [],
+      "line": 9,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -118,8 +120,10 @@
       "qualified": "Std::Range::IndexRange::end",
       "signature": "end: isize",
       "visibility": "public",
-      "line": 7,
-      "modifiers": [],
+      "line": 10,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -142,8 +146,10 @@
       "qualified": "Std::Range::IndexRange::stride",
       "signature": "stride: isize",
       "visibility": "public",
-      "line": 8,
-      "modifiers": [],
+      "line": 11,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -166,7 +172,7 @@
       "qualified": "Std::Range::Make",
       "signature": "fn Make(start: isize, end: isize, stride: isize) -> IndexRange",
       "visibility": "public",
-      "line": 11,
+      "line": 14,
       "modifiers": [],
       "description": {
         "en": "Construct a value after applying the helper's validation/default policy.",
@@ -220,7 +226,7 @@
         "en": "Returns IndexRange directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan IndexRange döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Make(start: isize, end: isize, stride: isize) -> IndexRange {\n            mut result = IndexRange();\n            result.start = start;\n            result.end = end;\n            result.stride = stride;\n            if (result.stride == 0isize) { result.stride = 1isize; }\n            return result;\n        \n}",
+      "implementation": "fn Make(start: isize, end: isize, stride: isize) -> IndexRange {\n            mut result = IndexRange();\n            result.start = start;\n            result.end = end;\n            result.stride = stride;\n            if (result.stride == 0isize)\n            {\n                result.stride = 1isize;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Range::Make(start, end, stride)"
     },
     {
@@ -232,7 +238,7 @@
       "qualified": "Std::Range::Make",
       "signature": "fn Make(start: isize, end: isize) -> IndexRange",
       "visibility": "public",
-      "line": 20,
+      "line": 28,
       "modifiers": [],
       "description": {
         "en": "Construct a value after applying the helper's validation/default policy.",
@@ -287,7 +293,7 @@
       "qualified": "Std::Range::Count",
       "signature": "fn Count(source: IndexRange) -> usize",
       "visibility": "public",
-      "line": 24,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Report the number of contained items.",
@@ -319,7 +325,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Count(source: IndexRange) -> usize {\n            if (source.stride > 0isize and source.start >= source.end) { return 0usize; }\n            if (source.stride < 0isize and source.start <= source.end) { return 0usize; }\n            let distance = match (source.stride > 0isize) {\n                true: source.end - source.start;\n                assumed: source.start - source.end;\n            };\n            let stride = match (source.stride > 0isize) {\n                true: source.stride;\n                assumed: -source.stride;\n            };\n            return ((distance + stride - 1isize) / stride) fit usize;\n        \n}",
+      "implementation": "fn Count(source: IndexRange) -> usize {\n            if (source.stride > 0isize and source.start >= source.end) return 0usize;\n            if (source.stride < 0isize and source.start <= source.end) return 0usize;\n            let distance = match (source.stride > 0isize)\n            {\n                true: source.end - source.start;\n                assumed: source.start - source.end;\n            };\n\n            let stride = match (source.stride > 0isize)\n            {\n                true: source.stride;\n                assumed: -source.stride;\n            };\n\n            return ((distance + stride - 1isize) / stride) fit usize;\n        \n}",
       "usage": "Std::Range::Count(source)"
     },
     {
@@ -331,7 +337,7 @@
       "qualified": "Std::Range::Contains",
       "signature": "fn Contains(source: IndexRange, value: isize) -> bool",
       "visibility": "public",
-      "line": 38,
+      "line": 52,
       "modifiers": [],
       "description": {
         "en": "Test membership using the supported comparison contract.",
@@ -374,7 +380,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Contains(source: IndexRange, value: isize) -> bool {\n            if (source.stride > 0isize and (value < source.start or value >= source.end)) { return false; }\n            if (source.stride < 0isize and (value > source.start or value <= source.end)) { return false; }\n            return (value - source.start) % source.stride == 0isize;\n        \n}",
+      "implementation": "fn Contains(source: IndexRange, value: isize) -> bool {\n            if (source.stride > 0isize and (value < source.start or value >= source.end)) return false;\n            if (source.stride < 0isize and (value > source.start or value <= source.end)) return false;\n            return (value - source.start) % source.stride == 0isize;\n        \n}",
       "usage": "Std::Range::Contains(source, value)"
     },
     {
@@ -386,7 +392,7 @@
       "qualified": "Std::Range::Empty",
       "signature": "fn Empty(source: IndexRange) -> bool",
       "visibility": "public",
-      "line": 44,
+      "line": 59,
       "modifiers": [],
       "description": {
         "en": "Test whether the contained sequence has no items.",
@@ -430,7 +436,7 @@
       "qualified": "Std::Range::At",
       "signature": "fn At(source: IndexRange, index: usize) -> isize",
       "visibility": "public",
-      "line": 48,
+      "line": 64,
       "modifiers": [],
       "description": {
         "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
@@ -473,7 +479,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn At(source: IndexRange, index: usize) -> isize {\n            if (index >= Count(source)) {\n                Std::Panic(\"range::At index is out of range.\");\n            }\n            return source.start + (index fit isize) * source.stride;\n        \n}",
+      "implementation": "fn At(source: IndexRange, index: usize) -> isize {\n            if (index >= Count(source))\n            {\n                Std::Panic(\"range::At index is out of range.\");\n            }\n\n            return source.start + (index fit isize) * source.stride;\n        \n}",
       "usage": "Std::Range::At(source, index)"
     },
     {
@@ -485,7 +491,7 @@
       "qualified": "Std::Range::Get",
       "signature": "fn Get(source: IndexRange, index: usize) -> Std::Option<isize>",
       "visibility": "public",
-      "line": 55,
+      "line": 74,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -528,7 +534,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Get(source: IndexRange, index: usize) -> Std::Option<isize> {\n            if (index >= Count(source)) { return Std::None<isize>(); }\n            return Std::Some<isize>(source.start + (index fit isize) * source.stride);\n        \n}",
+      "implementation": "fn Get(source: IndexRange, index: usize) -> Std::Option<isize> {\n            if (index >= Count(source)) return Std::None<isize>();\n            return Std::Some<isize>(source.start + (index fit isize) * source.stride);\n        \n}",
       "usage": "Std::Range::Get(source, index)"
     },
     {
@@ -540,7 +546,7 @@
       "qualified": "Std::Range::First",
       "signature": "fn First(source: IndexRange) -> Std::Option<isize>",
       "visibility": "public",
-      "line": 60,
+      "line": 80,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element using the declared empty-value contract.",
@@ -584,7 +590,7 @@
       "qualified": "Std::Range::Last",
       "signature": "fn Last(source: IndexRange) -> Std::Option<isize>",
       "visibility": "public",
-      "line": 64,
+      "line": 85,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element using the declared empty-value contract.",
@@ -616,7 +622,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Last(source: IndexRange) -> Std::Option<isize> {\n            let count = Count(source);\n            if (count == 0usize) { return Std::None<isize>(); }\n            return Get(source, count - 1usize);\n        \n}",
+      "implementation": "fn Last(source: IndexRange) -> Std::Option<isize> {\n            let count = Count(source);\n            if (count == 0usize) return Std::None<isize>();\n            return Get(source, count - 1usize);\n        \n}",
       "usage": "Std::Range::Last(source)"
     },
     {
@@ -628,7 +634,7 @@
       "qualified": "Std::Range::ToArray",
       "signature": "fn ToArray(source: IndexRange) -> isize[]",
       "visibility": "public",
-      "line": 70,
+      "line": 92,
       "modifiers": [],
       "description": {
         "en": "Materialize the declared contents as an array.",
@@ -660,7 +666,7 @@
         "en": "Returns isize[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn ToArray(source: IndexRange) -> isize[] {\n            mut output: isize[] = [];\n            mut value = source.start;\n            while ((source.stride > 0isize and value < source.end) or\n                   (source.stride < 0isize and value > source.end)) {\n                output.Push(value);\n                value += source.stride;\n            }\n            return output;\n        \n}",
+      "implementation": "fn ToArray(source: IndexRange) -> isize[] {\n            mut output: isize[] = [];\n            mut value = source.start;\n            while ((source.stride > 0isize and value < source.end) or\n                (source.stride < 0isize and value > source.end))\n            {\n                output.Push(value);\n                value += source.stride;\n            }\n\n            return output;\n        \n}",
       "usage": "Std::Range::ToArray(source)"
     },
     {
@@ -672,7 +678,7 @@
       "qualified": "Std::Range::IndexRangeMethods",
       "signature": "extension IndexRangeMethods for IndexRange",
       "visibility": "public",
-      "line": 81,
+      "line": 106,
       "modifiers": [],
       "description": {
         "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
@@ -696,7 +702,7 @@
       "qualified": "Std::Range::IndexRangeMethods::Count",
       "signature": "view fn Count() -> usize",
       "visibility": "public",
-      "line": 82,
+      "line": 108,
       "modifiers": [
         "public",
         "view"
@@ -719,7 +725,7 @@
         "en": "Returns usize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan usize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Count() -> usize {\n return Range::Count(deref self); \n}",
+      "implementation": "view fn Count() -> usize {\n                return Range::Count(deref self);\n            \n}",
       "usage": "receiver.Count()"
     },
     {
@@ -731,7 +737,7 @@
       "qualified": "Std::Range::IndexRangeMethods::Empty",
       "signature": "view fn Empty() -> bool",
       "visibility": "public",
-      "line": 83,
+      "line": 113,
       "modifiers": [
         "public",
         "view"
@@ -754,7 +760,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Empty() -> bool {\n return Range::Empty(deref self); \n}",
+      "implementation": "view fn Empty() -> bool {\n                return Range::Empty(deref self);\n            \n}",
       "usage": "receiver.Empty()"
     },
     {
@@ -766,7 +772,7 @@
       "qualified": "Std::Range::IndexRangeMethods::Contains",
       "signature": "view fn Contains(value: isize) -> bool",
       "visibility": "public",
-      "line": 84,
+      "line": 118,
       "modifiers": [
         "public",
         "view"
@@ -801,7 +807,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn Contains(value: isize) -> bool {\n return Range::Contains(deref self, value); \n}",
+      "implementation": "view fn Contains(value: isize) -> bool {\n                return Range::Contains(deref self, value);\n            \n}",
       "usage": "receiver.Contains(value)"
     },
     {
@@ -813,7 +819,7 @@
       "qualified": "Std::Range::IndexRangeMethods::At",
       "signature": "view fn At(index: usize) -> isize",
       "visibility": "public",
-      "line": 85,
+      "line": 123,
       "modifiers": [
         "public",
         "view"
@@ -848,7 +854,7 @@
         "en": "Returns isize directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn At(index: usize) -> isize {\n return Range::At(deref self, index); \n}",
+      "implementation": "view fn At(index: usize) -> isize {\n                return Range::At(deref self, index);\n            \n}",
       "usage": "receiver.At(index)"
     },
     {
@@ -860,7 +866,7 @@
       "qualified": "Std::Range::IndexRangeMethods::Get",
       "signature": "view fn Get(index: usize) -> Std::Option<isize>",
       "visibility": "public",
-      "line": 86,
+      "line": 128,
       "modifiers": [
         "public",
         "view"
@@ -895,7 +901,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "view fn Get(index: usize) -> Std::Option<isize> {\n return Range::Get(deref self, index); \n}",
+      "implementation": "view fn Get(index: usize) -> Std::Option<isize> {\n                return Range::Get(deref self, index);\n            \n}",
       "usage": "receiver.Get(index)"
     },
     {
@@ -907,7 +913,7 @@
       "qualified": "Std::Range::IndexRangeMethods::First",
       "signature": "view fn First() -> Std::Option<isize>",
       "visibility": "public",
-      "line": 87,
+      "line": 133,
       "modifiers": [
         "public",
         "view"
@@ -930,7 +936,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "view fn First() -> Std::Option<isize> {\n return Range::First(deref self); \n}",
+      "implementation": "view fn First() -> Std::Option<isize> {\n                return Range::First(deref self);\n            \n}",
       "usage": "receiver.First()"
     },
     {
@@ -942,7 +948,7 @@
       "qualified": "Std::Range::IndexRangeMethods::Last",
       "signature": "view fn Last() -> Std::Option<isize>",
       "visibility": "public",
-      "line": 88,
+      "line": 138,
       "modifiers": [
         "public",
         "view"
@@ -965,7 +971,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "view fn Last() -> Std::Option<isize> {\n return Range::Last(deref self); \n}",
+      "implementation": "view fn Last() -> Std::Option<isize> {\n                return Range::Last(deref self);\n            \n}",
       "usage": "receiver.Last()"
     },
     {
@@ -977,7 +983,7 @@
       "qualified": "Std::Range::IndexRangeMethods::ToArray",
       "signature": "view fn ToArray() -> isize[]",
       "visibility": "public",
-      "line": 89,
+      "line": 143,
       "modifiers": [
         "public",
         "view"
@@ -1000,7 +1006,7 @@
         "en": "Returns isize[] directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan isize[] döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "view fn ToArray() -> isize[] {\n return Range::ToArray(deref self); \n}",
+      "implementation": "view fn ToArray() -> isize[] {\n                return Range::ToArray(deref self);\n            \n}",
       "usage": "receiver.ToArray()"
     },
     {
@@ -1012,7 +1018,7 @@
       "qualified": "Std::IndexRange",
       "signature": "type IndexRange = Range::IndexRange",
       "visibility": "public",
-      "line": 93,
+      "line": 150,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

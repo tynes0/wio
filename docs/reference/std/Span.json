@@ -2,7 +2,7 @@
   "name": "Span",
   "baseline": "0.21.2",
   "sourcePath": "std/Span.wio",
-  "sourceSha256": "0b5e78113a9a51f0e9563697b2bf63b97fa88de2bb81b9b2e9cc5f7dacebcee9",
+  "sourceSha256": "6bbbdd050e1283b8fa0d4325553be7d4d8f0af9a4040a66dba8f885b93f82e2c",
   "overview": {
     "en": "Checked start/count tokens used with a separately borrowed array for bounded access and mutation.",
     "tr": "Sınırlı erişim/değiştirme için ayrıca ödünç geçirilen diziyle kullanılan start/count token."
@@ -46,7 +46,7 @@
       "qualified": "Std::Spans",
       "signature": "realm Spans",
       "visibility": "public",
-      "line": 6,
+      "line": 7,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Spans::Span",
       "signature": "component Span",
       "visibility": "public",
-      "line": 9,
+      "line": 11,
       "modifiers": [],
       "description": {
         "en": "Nominal value type. Inspect its fields and construction; copying value storage differs from sharing an object handle.",
@@ -94,8 +94,10 @@
       "qualified": "Std::Spans::Span::start",
       "signature": "start: usize",
       "visibility": "public",
-      "line": 10,
-      "modifiers": [],
+      "line": 13,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -118,8 +120,10 @@
       "qualified": "Std::Spans::Span::count",
       "signature": "count: usize",
       "visibility": "public",
-      "line": 11,
-      "modifiers": [],
+      "line": 14,
+      "modifiers": [
+        "public"
+      ],
       "description": {
         "en": "Stored member with the declared type, default initializer and visibility. It is not automatically a property accessor.",
         "tr": "Türü, başlangıç değeri ve görünürlüğü bildirilen saklı alan; otomatik property erişicisi değildir."
@@ -142,7 +146,7 @@
       "qualified": "Std::Spans::End",
       "signature": "fn End(source: Span) -> usize",
       "visibility": "public",
-      "line": 14,
+      "line": 17,
       "modifiers": [],
       "description": {
         "en": "Report the owner's end position/state as its return type specifies.",
@@ -186,7 +190,7 @@
       "qualified": "Std::Spans::Empty",
       "signature": "fn Empty(source: Span) -> bool",
       "visibility": "public",
-      "line": 18,
+      "line": 22,
       "modifiers": [],
       "description": {
         "en": "Test whether the contained sequence has no items.",
@@ -230,7 +234,7 @@
       "qualified": "Std::Spans::Full",
       "signature": "fn Full<T>(values: view T[]) -> Span",
       "visibility": "public",
-      "line": 22,
+      "line": 27,
       "modifiers": [],
       "description": {
         "en": "Construct a range token covering the supplied array.",
@@ -276,7 +280,7 @@
       "qualified": "Std::Spans::Make",
       "signature": "fn Make<T>(values: view T[], start: usize, count: usize) -> Span",
       "visibility": "public",
-      "line": 29,
+      "line": 35,
       "modifiers": [],
       "description": {
         "en": "Construct a value after applying the helper's validation/default policy.",
@@ -332,7 +336,7 @@
         "en": "Returns Span directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Span döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Make<T>(values: view T[], start: usize, count: usize) -> Span {\n            mut result = Span();\n            if (start >= values.Count()) {\n                result.start = values.Count();\n                result.count = 0usize;\n                return result;\n            }\n            result.start = start;\n            let available = values.Count() - start;\n            result.count = count;\n            if (result.count > available) {\n                result.count = available;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Make<T>(values: view T[], start: usize, count: usize) -> Span {\n            mut result = Span();\n            if (start >= values.Count())\n            {\n                result.start = values.Count();\n                result.count = 0usize;\n                return result;\n            }\n\n            result.start = start;\n            let available = values.Count() - start;\n            result.count = count;\n            if (result.count > available)\n            {\n                result.count = available;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Spans::Make<T>(values, start, count)"
     },
     {
@@ -344,7 +348,7 @@
       "qualified": "Std::Spans::Slice",
       "signature": "fn Slice(source: Span, start: usize, count: usize) -> Span",
       "visibility": "public",
-      "line": 45,
+      "line": 56,
       "modifiers": [],
       "description": {
         "en": "Select a bounded start/count region; count is not an end index.",
@@ -398,7 +402,7 @@
         "en": "Returns Span directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan Span döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Slice(source: Span, start: usize, count: usize) -> Span {\n            mut result = Span();\n            if (start >= source.count) {\n                result.start = End(source);\n                result.count = 0usize;\n                return result;\n            }\n            result.start = Numeric::SaturatingAdd(source.start, start);\n            let available = source.count - start;\n            result.count = count;\n            if (result.count > available) {\n                result.count = available;\n            }\n            return result;\n        \n}",
+      "implementation": "fn Slice(source: Span, start: usize, count: usize) -> Span {\n            mut result = Span();\n            if (start >= source.count)\n            {\n                result.start = End(source);\n                result.count = 0usize;\n                return result;\n            }\n\n            result.start = Numeric::SaturatingAdd(source.start, start);\n            let available = source.count - start;\n            result.count = count;\n            if (result.count > available)\n            {\n                result.count = available;\n            }\n\n            return result;\n        \n}",
       "usage": "Std::Spans::Slice(source, start, count)"
     },
     {
@@ -410,7 +414,7 @@
       "qualified": "Std::Spans::At",
       "signature": "fn At<T>(values: view T[], source: Span, index: usize) -> T",
       "visibility": "public",
-      "line": 61,
+      "line": 77,
       "modifiers": [],
       "description": {
         "en": "Retrieve at the specified position; inspect the explicit invalid-position contract.",
@@ -466,7 +470,7 @@
         "en": "Returns T directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan T döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn At<T>(values: view T[], source: Span, index: usize) -> T {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start) {\n                Std::Panic(\"span::At index is out of range.\");\n            }\n            return values[source.start + index];\n        \n}",
+      "implementation": "fn At<T>(values: view T[], source: Span, index: usize) -> T {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start)\n            {\n                Std::Panic(\"span::At index is out of range.\");\n            }\n\n            return values[source.start + index];\n        \n}",
       "usage": "Std::Spans::At<T>(values, source, index)"
     },
     {
@@ -478,7 +482,7 @@
       "qualified": "Std::Spans::TryAt",
       "signature": "fn TryAt<T>(values: view T[], source: Span, index: usize, value: ref T) -> bool",
       "visibility": "public",
-      "line": 69,
+      "line": 88,
       "modifiers": [],
       "description": {
         "en": "Attempt the operation: Retrieve at the specified position; inspect the explicit invalid-position contract. Inspect status and output parameters.",
@@ -545,7 +549,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn TryAt<T>(values: view T[], source: Span, index: usize, value: ref T) -> bool {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start) {\n                return false;\n            }\n            value = values[source.start + index];\n            return true;\n        \n}",
+      "implementation": "fn TryAt<T>(values: view T[], source: Span, index: usize, value: ref T) -> bool {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start)\n            {\n                return false;\n            }\n\n            value = values[source.start + index];\n            return true;\n        \n}",
       "usage": "Std::Spans::TryAt<T>(values, source, index, value)"
     },
     {
@@ -557,7 +561,7 @@
       "qualified": "Std::Spans::Get",
       "signature": "fn Get<T>(values: view T[], source: Span, index: usize) -> Std::Option<T>",
       "visibility": "public",
-      "line": 78,
+      "line": 100,
       "modifiers": [],
       "description": {
         "en": "Retrieve the selected payload/element using this overload's checked or direct contract.",
@@ -613,7 +617,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Get<T>(values: view T[], source: Span, index: usize) -> Std::Option<T> {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start) {\n                return Std::None<T>();\n            }\n            return Std::Some<T>(values[source.start + index]);\n        \n}",
+      "implementation": "fn Get<T>(values: view T[], source: Span, index: usize) -> Std::Option<T> {\n            if (index >= source.count or source.start >= values.Count() or\n                index >= values.Count() - source.start)\n            {\n                return Std::None<T>();\n            }\n\n            return Std::Some<T>(values[source.start + index]);\n        \n}",
       "usage": "Std::Spans::Get<T>(values, source, index)"
     },
     {
@@ -625,7 +629,7 @@
       "qualified": "Std::Spans::First",
       "signature": "fn First<T>(values: view T[], source: Span) -> Std::Option<T>",
       "visibility": "public",
-      "line": 86,
+      "line": 111,
       "modifiers": [],
       "description": {
         "en": "Retrieve the first element using the declared empty-value contract.",
@@ -682,7 +686,7 @@
       "qualified": "Std::Spans::Last",
       "signature": "fn Last<T>(values: view T[], source: Span) -> Std::Option<T>",
       "visibility": "public",
-      "line": 90,
+      "line": 116,
       "modifiers": [],
       "description": {
         "en": "Retrieve the last element using the declared empty-value contract.",
@@ -727,7 +731,7 @@
         "en": "Returns explicit presence/absence. This is the current Option API, not a fictional Result return.",
         "tr": "Açık var/yok sonucu döndürür. Bu mevcut Option API'sidir; hayali Result dönüşü değildir."
       },
-      "implementation": "fn Last<T>(values: view T[], source: Span) -> Std::Option<T> {\n            if (source.count == 0usize) { return Std::None<T>(); }\n            return Get<T>(values, source, source.count - 1usize);\n        \n}",
+      "implementation": "fn Last<T>(values: view T[], source: Span) -> Std::Option<T> {\n            if (source.count == 0usize) return Std::None<T>();\n            return Get<T>(values, source, source.count - 1usize);\n        \n}",
       "usage": "Std::Spans::Last<T>(values, source)"
     },
     {
@@ -739,7 +743,7 @@
       "qualified": "Std::Spans::ToArray",
       "signature": "fn ToArray<T>(values: view T[], source: Span) -> T[]",
       "visibility": "public",
-      "line": 95,
+      "line": 122,
       "modifiers": [],
       "description": {
         "en": "Materialize the declared contents as an array.",
@@ -796,7 +800,7 @@
       "qualified": "Std::Spans::Contains",
       "signature": "fn Contains<T>(values: view T[], source: Span, target: T) -> bool",
       "visibility": "public",
-      "line": 99,
+      "line": 127,
       "modifiers": [],
       "description": {
         "en": "Test membership using the supported comparison contract.",
@@ -852,7 +856,7 @@
         "en": "Returns bool directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan bool döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn Contains<T>(values: view T[], source: Span, target: T) -> bool {\n            mut index = 0usize;\n            while (index < source.count and source.start < values.Count() and\n                   index < values.Count() - source.start) {\n                if (values[source.start + index] == target) {\n                    return true;\n                }\n                index += 1usize;\n            }\n            return false;\n        \n}",
+      "implementation": "fn Contains<T>(values: view T[], source: Span, target: T) -> bool {\n            mut index = 0usize;\n            while (index < source.count and source.start < values.Count() and\n                index < values.Count() - source.start)\n            {\n                if (values[source.start + index] == target) return true;\n                index += 1usize;\n            }\n\n            return false;\n        \n}",
       "usage": "Std::Spans::Contains<T>(values, source, target)"
     },
     {
@@ -864,7 +868,7 @@
       "qualified": "Std::Spans::Fill",
       "signature": "fn Fill<T>(values: ref T[], source: Span, value: T)",
       "visibility": "public",
-      "line": 111,
+      "line": 140,
       "modifiers": [],
       "description": {
         "en": "Replace existing elements with the supplied value.",
@@ -920,7 +924,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "fn Fill<T>(values: ref T[], source: Span, value: T) {\n            mut index = 0usize;\n            while (index < source.count and source.start < values.Count() and\n                   index < values.Count() - source.start) {\n                values[source.start + index] = value;\n                index += 1usize;\n            }\n        \n}",
+      "implementation": "fn Fill<T>(values: ref T[], source: Span, value: T) {\n            mut index = 0usize;\n            while (index < source.count and source.start < values.Count() and\n                index < values.Count() - source.start)\n            {\n                values[source.start + index] = value;\n                index += 1usize;\n            }\n        \n}",
       "usage": "Std::Spans::Fill<T>(values, source, value)"
     },
     {
@@ -932,7 +936,7 @@
       "qualified": "Std::Spans::SpanMethods",
       "signature": "extension SpanMethods for Span",
       "visibility": "public",
-      "line": 120,
+      "line": 151,
       "modifiers": [],
       "description": {
         "en": "External member-like operations for the declared receiver; no additional object identity is introduced.",
@@ -956,7 +960,7 @@
       "qualified": "Std::Spans::SpanMethods::End",
       "signature": "view fn End() -> usize",
       "visibility": "public",
-      "line": 121,
+      "line": 153,
       "modifiers": [
         "public",
         "view"
@@ -991,7 +995,7 @@
       "qualified": "Std::Spans::SpanMethods::Empty",
       "signature": "view fn Empty() -> bool",
       "visibility": "public",
-      "line": 125,
+      "line": 158,
       "modifiers": [
         "public",
         "view"
@@ -1026,7 +1030,7 @@
       "qualified": "Std::Spans::SpanMethods::Slice",
       "signature": "view fn Slice(start: usize, count: usize) -> Span",
       "visibility": "public",
-      "line": 129,
+      "line": 163,
       "modifiers": [
         "public",
         "view"
@@ -1084,7 +1088,7 @@
       "qualified": "Std::Span",
       "signature": "type Span = Spans::Span",
       "visibility": "public",
-      "line": 135,
+      "line": 170,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

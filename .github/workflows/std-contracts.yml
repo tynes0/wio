@@ -47,6 +47,8 @@ jobs:
         run: cmake "-DWIO_ROOT=." -P tests/cmake/std_builders_style_test.cmake
       - name: Check maintained sources for legacy attachments
         run: python tests/tools/test_bracket_sources.py
+      - name: Check Std source profile and regression fixtures
+        run: python tests/tools/test_std_style.py
 
   qualify:
     if: inputs.suite != 'sources'

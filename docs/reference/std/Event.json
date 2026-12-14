@@ -2,7 +2,7 @@
   "name": "Event",
   "baseline": "0.21.2",
   "sourcePath": "std/Event.wio",
-  "sourceSha256": "a3d494ecffb9f3d1374ad5e1a7f105cabb7c37841c016526df1c36035426eac5",
+  "sourceSha256": "f342dc572b345ad2dbfa088ec0e532033e1c5b4a9d86fbcf487d5677a0ba815f",
   "overview": {
     "en": "Event data with handled/reset state and optional typed-erased payload/context.",
     "tr": "Handled/reset durumu ve isteğe bağlı tür silmeli payload/context taşıyan olay verisi."
@@ -46,7 +46,7 @@
       "qualified": "Std::Events",
       "signature": "realm Events",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Events::Event",
       "signature": "object Event",
       "visibility": "public",
-      "line": 3,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Managed identity type. Handle copies share the object; public and private members retain their declared access.",
@@ -94,7 +94,7 @@
       "qualified": "Std::Events::Event::name",
       "signature": "name: string",
       "visibility": "public",
-      "line": 4,
+      "line": 7,
       "modifiers": [
         "public"
       ],
@@ -120,7 +120,7 @@
       "qualified": "Std::Events::Event::payload",
       "signature": "payload: any",
       "visibility": "public",
-      "line": 5,
+      "line": 8,
       "modifiers": [
         "public"
       ],
@@ -146,7 +146,7 @@
       "qualified": "Std::Events::Event::context",
       "signature": "context: any",
       "visibility": "public",
-      "line": 6,
+      "line": 9,
       "modifiers": [
         "public"
       ],
@@ -172,7 +172,7 @@
       "qualified": "Std::Events::Event::handled",
       "signature": "handled: bool",
       "visibility": "public",
-      "line": 7,
+      "line": 10,
       "modifiers": [
         "public"
       ],
@@ -196,15 +196,17 @@
       "name": "OnConstruct",
       "owner": "Std::Events::Event",
       "qualified": "Std::Events::Event::OnConstruct",
-      "signature": "OnConstruct(name: string)",
+      "signature": "fn OnConstruct(name: string)",
       "visibility": "private",
-      "line": 9,
-      "modifiers": [],
+      "line": 12,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -230,7 +232,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(name: string) {\n                self.name = name;\n                self.payload = null;\n                self.context = null;\n                self.handled = false;\n            \n}",
+      "implementation": "fn OnConstruct(name: string) {\n                self.name = name;\n                self.payload = null;\n                self.context = null;\n                self.handled = false;\n            \n}",
       "usage": "Std::Events::Event(name)"
     },
     {
@@ -240,15 +242,17 @@
       "name": "OnConstruct",
       "owner": "Std::Events::Event",
       "qualified": "Std::Events::Event::OnConstruct",
-      "signature": "OnConstruct(name: string, payload: any)",
+      "signature": "fn OnConstruct(name: string, payload: any)",
       "visibility": "private",
-      "line": 16,
-      "modifiers": [],
+      "line": 20,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -285,7 +289,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(name: string, payload: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = null;\n                self.handled = false;\n            \n}",
+      "implementation": "fn OnConstruct(name: string, payload: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = null;\n                self.handled = false;\n            \n}",
       "usage": "Std::Events::Event(name, payload)"
     },
     {
@@ -295,15 +299,17 @@
       "name": "OnConstruct",
       "owner": "Std::Events::Event",
       "qualified": "Std::Events::Event::OnConstruct",
-      "signature": "OnConstruct(name: string, payload: any, context: any)",
+      "signature": "fn OnConstruct(name: string, payload: any, context: any)",
       "visibility": "private",
-      "line": 23,
-      "modifiers": [],
+      "line": 28,
+      "modifiers": [
+        "private"
+      ],
       "description": {
         "en": "Initialize the enclosing value/object with the supplied parameters and declared defaults.",
         "tr": "İçeren değer/nesneyi verilen parametre ve varsayılanlarla başlatır."
       },
-      "attributes": "",
+      "attributes": "private",
       "ownerKind": "object",
       "ownerNative": false,
       "genericParameters": [],
@@ -351,7 +357,7 @@
         "en": "No payload is returned. Side effects and failures still follow the operation contract.",
         "tr": "Payload dönmez. Yan etki ve hatalar işlem sözleşmesini izler."
       },
-      "implementation": "OnConstruct(name: string, payload: any, context: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = context;\n                self.handled = false;\n            \n}",
+      "implementation": "fn OnConstruct(name: string, payload: any, context: any) {\n                self.name = name;\n                self.payload = payload;\n                self.context = context;\n                self.handled = false;\n            \n}",
       "usage": "Std::Events::Event(name, payload, context)"
     },
     {
@@ -363,7 +369,7 @@
       "qualified": "Std::Events::Event::Handle",
       "signature": "fn Handle()",
       "visibility": "public",
-      "line": 30,
+      "line": 36,
       "modifiers": [
         "public"
       ],
@@ -397,7 +403,7 @@
       "qualified": "Std::Events::Event::Reset",
       "signature": "fn Reset(name: string)",
       "visibility": "public",
-      "line": 34,
+      "line": 41,
       "modifiers": [
         "public"
       ],
@@ -443,7 +449,7 @@
       "qualified": "Std::Events::Event::Reset",
       "signature": "fn Reset(name: string, payload: any)",
       "visibility": "public",
-      "line": 41,
+      "line": 49,
       "modifiers": [
         "public"
       ],
@@ -500,7 +506,7 @@
       "qualified": "Std::Events::Event::Reset",
       "signature": "fn Reset(name: string, payload: any, context: any)",
       "visibility": "public",
-      "line": 48,
+      "line": 57,
       "modifiers": [
         "public"
       ],
@@ -568,7 +574,7 @@
       "qualified": "Std::Events::Event::ClearPayload",
       "signature": "fn ClearPayload()",
       "visibility": "public",
-      "line": 55,
+      "line": 65,
       "modifiers": [
         "public"
       ],
@@ -602,7 +608,7 @@
       "qualified": "Std::Events::Event::ClearContext",
       "signature": "fn ClearContext()",
       "visibility": "public",
-      "line": 59,
+      "line": 70,
       "modifiers": [
         "public"
       ],
@@ -636,7 +642,7 @@
       "qualified": "Std::Events::Event::HasPayload",
       "signature": "fn HasPayload() -> bool",
       "visibility": "public",
-      "line": 63,
+      "line": 75,
       "modifiers": [
         "public"
       ],
@@ -670,7 +676,7 @@
       "qualified": "Std::Events::Event::HasContext",
       "signature": "fn HasContext() -> bool",
       "visibility": "public",
-      "line": 67,
+      "line": 80,
       "modifiers": [
         "public"
       ],
@@ -704,7 +710,7 @@
       "qualified": "Std::Event",
       "signature": "type Event = Events::Event",
       "visibility": "public",
-      "line": 73,
+      "line": 87,
       "modifiers": [],
       "description": {
         "en": "Alias of the exact type expression in the declaration, not an independent cloned implementation.",

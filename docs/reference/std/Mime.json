@@ -2,7 +2,7 @@
   "name": "Mime",
   "baseline": "0.21.2",
   "sourcePath": "std/Mime.wio",
-  "sourceSha256": "bf8db2bdc537deaa2f5c189853bd2f0745b26a8edea6a616a1f22a7de64fc3ae",
+  "sourceSha256": "41ec9335da5969116790388b3080659eb3a587e2537e927687ec8d605417ecc2",
   "overview": {
     "en": "MIME-type lookup from file extensions and text-type classification.",
     "tr": "Dosya uzantısından MIME türü arama ve metin türü sınıflandırma."
@@ -46,7 +46,7 @@
       "qualified": "Std::Mime",
       "signature": "realm Mime",
       "visibility": "public",
-      "line": 2,
+      "line": 3,
       "modifiers": [],
       "description": {
         "en": "Namespace for qualified declarations; importing a file does not create an instance.",
@@ -70,7 +70,7 @@
       "qualified": "Std::Mime::FromExtension",
       "signature": "fn FromExtension(extension: string) -> string",
       "visibility": "public",
-      "line": 3,
+      "line": 5,
       "modifiers": [],
       "description": {
         "en": "Map a filename extension to the declared MIME fallback/type.",
@@ -102,7 +102,7 @@
         "en": "Returns string directly. A direct return is not proof that invalid input or native execution cannot fail.",
         "tr": "Doğrudan string döndürür. Doğrudan dönüş, geçersiz girdi/native yürütmenin hata veremeyeceği kanıtı değildir."
       },
-      "implementation": "fn FromExtension(extension: string) -> string {\n            mut value = extension.ToLower();\n            if (value.StartsWith(\".\")) { value = value.Skip(1usize); }\n            return match (value) {\n                \"txt\": \"text/plain; charset=utf-8\";\n                \"html\", \"htm\": \"text/html; charset=utf-8\";\n                \"css\": \"text/css; charset=utf-8\";\n                \"js\", \"mjs\": \"text/javascript; charset=utf-8\";\n                \"json\": \"application/json\";\n                \"xml\": \"application/xml\";\n                \"csv\": \"text/csv; charset=utf-8\";\n                \"png\": \"image/png\";\n                \"jpg\", \"jpeg\": \"image/jpeg\";\n                \"gif\": \"image/gif\";\n                \"svg\": \"image/svg+xml\";\n                \"pdf\": \"application/pdf\";\n                \"zip\": \"application/zip\";\n                \"wasm\": \"application/wasm\";\n                assumed: \"application/octet-stream\";\n            };\n        \n}",
+      "implementation": "fn FromExtension(extension: string) -> string {\n            mut value = extension.ToLower();\n            if (value.StartsWith(\".\"))\n            {\n                value = value.Skip(1usize);\n            }\n\n            return match (value)\n            {\n                \"txt\": \"text/plain; charset=utf-8\";\n                \"html\", \"htm\": \"text/html; charset=utf-8\";\n                \"css\": \"text/css; charset=utf-8\";\n                \"js\", \"mjs\": \"text/javascript; charset=utf-8\";\n                \"json\": \"application/json\";\n                \"xml\": \"application/xml\";\n                \"csv\": \"text/csv; charset=utf-8\";\n                \"png\": \"image/png\";\n                \"jpg\", \"jpeg\": \"image/jpeg\";\n                \"gif\": \"image/gif\";\n                \"svg\": \"image/svg+xml\";\n                \"pdf\": \"application/pdf\";\n                \"zip\": \"application/zip\";\n                \"wasm\": \"application/wasm\";\n                assumed: \"application/octet-stream\";\n            };\n        \n}",
       "usage": "Std::Mime::FromExtension(extension)"
     },
     {
@@ -114,7 +114,7 @@
       "qualified": "Std::Mime::IsText",
       "signature": "fn IsText(value: string) -> bool",
       "visibility": "public",
-      "line": 25,
+      "line": 33,
       "modifiers": [],
       "description": {
         "en": "Classify the MIME value as textual under the lookup table.",
